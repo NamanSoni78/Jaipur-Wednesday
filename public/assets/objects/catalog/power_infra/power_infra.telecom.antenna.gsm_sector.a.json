@@ -1,0 +1,270 @@
+{
+  "id": "power_infra.telecom.antenna.gsm_sector.a",
+  "label": "Single 4G/5G Panel Sector Antenna & RRU",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "antenna",
+    "5g",
+    "rooftop",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.31,
+    1.66,
+    0.65
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "radome_white",
+      "partColors": [
+        "#e4e2dc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_cream",
+      "partColors": [
+        "#d6cfbe",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#bcc0c2",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.825,
+        -0.14
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        1.55,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.06
+      ],
+      "mat": 0,
+      "rot": [
+        4.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.36,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.26
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        1.35,
+        -0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        -0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.12,
+          0.06
+        ],
+        [
+          0.0,
+          0.04,
+          -0.08
+        ],
+        [
+          0.0,
+          0.54,
+          -0.24
+        ]
+      ],
+      "r": 0.011,
+      "seg": 3,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.825,
+        -0.14
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        1.55,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.06
+      ],
+      "mat": 0,
+      "rot": [
+        4.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.36,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.26
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.825,
+        -0.14
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        1.55,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.06
+      ],
+      "mat": 0,
+      "rot": [
+        4.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "poleMount": [
+      0.0,
+      0.82,
+      -0.14
+    ]
+  },
+  "notes": "1.55m 4G/5G MIMO cellular sector panel antenna with 4-degree downtilt, rear Remote Radio Unit (RRU), and RF jumper cable."
+}

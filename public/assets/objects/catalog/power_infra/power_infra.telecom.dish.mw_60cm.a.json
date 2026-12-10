@@ -1,0 +1,199 @@
+{
+  "id": "power_infra.telecom.dish.mw_60cm.a",
+  "label": "0.6m Microwave Backhaul Radome Dish",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "dish",
+    "microwave",
+    "rooftop",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.61,
+    0.66,
+    0.514
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "radome_white",
+      "partColors": [
+        "#e4e2dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_cream",
+      "partColors": [
+        "#d6cfbe",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#bcc0c2",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        -0.22
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.06
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.12
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        -0.22
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.06
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        -0.22
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.06
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "poleMount": [
+      0.0,
+      0.32,
+      -0.22
+    ]
+  },
+  "notes": "0.6m shrouded white radome microwave point-to-point backhaul drum on pole clamp bracket."
+}

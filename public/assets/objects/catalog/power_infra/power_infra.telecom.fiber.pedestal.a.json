@@ -1,0 +1,210 @@
+{
+  "id": "power_infra.telecom.fiber.pedestal.a",
+  "label": "Roadside Fiber Optic Splice Pedestal Post",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "fiber",
+    "ground",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.35,
+    1.15,
+    0.35
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/pvc_box_a",
+      "color": "#8a9290",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/fiber_tag_a",
+      "color": "#f06818",
+      "roughness": 0.48,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "utility_grey",
+      "partColors": [
+        "#8a9290",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_green",
+      "partColors": [
+        "#426850",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_beige",
+      "partColors": [
+        "#b8b0a0",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.11,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.59,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.115,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.115,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.11,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.59,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.115,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.11,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.59,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "base": [
+      0.0,
+      0.01,
+      0.0
+    ]
+  },
+  "notes": "1.15m cylindrical roadside optical fiber distribution pedestal with orange OFC warning collar."
+}

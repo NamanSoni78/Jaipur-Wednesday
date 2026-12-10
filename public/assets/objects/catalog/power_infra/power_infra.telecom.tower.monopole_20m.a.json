@@ -1,0 +1,253 @@
+{
+  "id": "power_infra.telecom.tower.monopole_20m.a",
+  "label": "20.5m Concealed-Shroud 5G Urban Monopole",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "tower",
+    "monopole",
+    "5g",
+    "modern",
+    "night",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.66,
+    20.6,
+    1.66
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#5e6a72",
+      "roughness": 0.55,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3c5e44",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c47486",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#7c848a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#8c6248",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.38,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.5,
+        16.5
+      ],
+      "pos": [
+        0.0,
+        8.6,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.36,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        18.4,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.36,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        20.21,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.11
+      ],
+      "pos": [
+        0.0,
+        20.48,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.38,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.5,
+        16.5
+      ],
+      "pos": [
+        0.0,
+        8.6,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.36,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        18.4,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.38,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.5,
+        16.5
+      ],
+      "pos": [
+        0.0,
+        8.6,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "beacon": [
+      0.0,
+      20.48,
+      0.0
+    ]
+  },
+  "notes": "20.5m sleek concealed-radome 5G urban monopole tower with fiberglass antenna shroud and aviation warning beacon."
+}

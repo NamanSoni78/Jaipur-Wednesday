@@ -1,0 +1,217 @@
+{
+  "id": "power_infra.telecom.pole.dp_head.a",
+  "label": "Pole-Top Telecom DP Terminal Head & Drop Fan",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "hardware",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.926,
+    0.85,
+    0.826
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/pvc_box_a",
+      "color": "#363a3e",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_dp",
+      "partColors": [
+        "#363a3e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "bsnl_grey",
+      "partColors": [
+        "#9aa0a4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_beige",
+      "partColors": [
+        "#b8b0a0",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.36,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.82,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.82,
+          0.0
+        ],
+        [
+          -0.45,
+          0.55,
+          0.35
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.82,
+          0.0
+        ],
+        [
+          -0.35,
+          0.5,
+          -0.4
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.36,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.36,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mountBot": [
+      0.0,
+      0.02,
+      0.0
+    ]
+  },
+  "notes": "Pole-top 20-pair telecom Distribution Point (DP) enclosure with radiating subscriber drop-wire fan."
+}

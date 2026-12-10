@@ -1,0 +1,400 @@
+{
+  "id": "power_infra.telecom.tower.monopole_15m.a",
+  "label": "15.7m Tapered Galvanized Steel Mobile Monopole",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "tower",
+    "monopole",
+    "modern",
+    "night",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.7,
+    15.81,
+    1.41
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3c5e44",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c47486",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#7c848a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#8c6248",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.35,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.175,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.42,
+        14.4
+      ],
+      "pos": [
+        0.0,
+        7.55,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        15.2,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.1
+      ],
+      "pos": [
+        0.0,
+        15.7,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.48,
+        0.48,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        13.8,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.65,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        13.8,
+        0.62
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          13.8,
+          0.0
+        ],
+        [
+          0.0,
+          13.8,
+          0.527
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.65,
+        0.12
+      ],
+      "pos": [
+        0.5369,
+        13.8,
+        -0.31
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        120.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          13.8,
+          0.0
+        ],
+        [
+          0.4564,
+          13.8,
+          -0.2635
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.65,
+        0.12
+      ],
+      "pos": [
+        -0.5369,
+        13.8,
+        -0.31
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        240.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          13.8,
+          0.0
+        ],
+        [
+          -0.4564,
+          13.8,
+          -0.2635
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.325,
+        0.325,
+        0.273
+      ],
+      "pos": [
+        0.52,
+        11.4,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2275,
+        0.2275,
+        0.1625
+      ],
+      "pos": [
+        0.52,
+        11.4,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.35,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.175,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.42,
+        14.4
+      ],
+      "pos": [
+        0.0,
+        7.55,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.35,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.175,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.42,
+        14.4
+      ],
+      "pos": [
+        0.0,
+        7.55,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "beacon": [
+      0.0,
+      15.7,
+      0.0
+    ]
+  },
+  "notes": "15.7m urban tapered polygonal galvanized steel telecom monopole (JLN Marg / Vaishali Nagar style) with 3-sector crown and microwave drum."
+}

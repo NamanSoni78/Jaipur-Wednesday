@@ -1,0 +1,265 @@
+{
+  "id": "power_infra.telecom.antenna.omni_whip.a",
+  "label": "Rooftop Omni-Directional VHF / Wireless Whip Mast",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "antenna",
+    "rooftop",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.746,
+    3.81,
+    0.746
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3c5e44",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c47486",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#7c848a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#8c6248",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.04,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.032,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          2.2,
+          0.0
+        ],
+        [
+          0.36,
+          2.02,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          2.2,
+          0.0
+        ],
+        [
+          0.0,
+          2.02,
+          0.36
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.04,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.032,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.04,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.032,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "base": [
+      0.0,
+      0.02,
+      0.0
+    ]
+  },
+  "notes": "3.8m rooftop fiberglass omni-directional collinear whip antenna with 4 ground-plane radials (police/taxi/commercial wireless)."
+}

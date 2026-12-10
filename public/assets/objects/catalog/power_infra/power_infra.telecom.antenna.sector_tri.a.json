@@ -1,0 +1,397 @@
+{
+  "id": "power_infra.telecom.antenna.sector_tri.a",
+  "label": "3-Sector 360-Degree Cellular Antenna Crown Ring",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "antenna",
+    "5g",
+    "tower",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.501,
+    1.66,
+    1.57
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "radome_white",
+      "partColors": [
+        "#e4e2dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_cream",
+      "partColors": [
+        "#d6cfbe",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#bcc0c2",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.825,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.58,
+        0.58,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.45,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.72
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.85,
+          0.0
+        ],
+        [
+          0.0,
+          0.85,
+          0.612
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.45,
+        0.12
+      ],
+      "pos": [
+        0.6235,
+        0.85,
+        -0.36
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        120.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.85,
+          0.0
+        ],
+        [
+          0.53,
+          0.85,
+          -0.306
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.45,
+        0.12
+      ],
+      "pos": [
+        -0.6235,
+        0.85,
+        -0.36
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        240.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.85,
+          0.0
+        ],
+        [
+          -0.53,
+          0.85,
+          -0.306
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.825,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.58,
+        0.58,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.45,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.72
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.45,
+        0.12
+      ],
+      "pos": [
+        0.6235,
+        0.85,
+        -0.36
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        120.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.45,
+        0.12
+      ],
+      "pos": [
+        -0.6235,
+        0.85,
+        -0.36
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        240.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.825,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.58,
+        0.58,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.45,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.72
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.45,
+        0.12
+      ],
+      "pos": [
+        0.6235,
+        0.85,
+        -0.36
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        120.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.45,
+        0.12
+      ],
+      "pos": [
+        -0.6235,
+        0.85,
+        -0.36
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        240.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "mastBase": [
+      0.0,
+      0.02,
+      0.0
+    ]
+  },
+  "notes": "Complete 3-sector 120-degree spaced cellular antenna crown ring ready to top any monopole or rooftop mast."
+}
