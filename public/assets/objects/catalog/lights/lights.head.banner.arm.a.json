@@ -1,0 +1,269 @@
+{
+  "id": "lights.head.banner.arm.a",
+  "label": "Pole-Clamp Dual Banner Downlight Arm",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "banner",
+    "pole",
+    "mountable",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.92,
+    0.125,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "lights/galvanized_pole_a",
+      "color": "#969ea6",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#32363c",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.065,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.0625,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.0725,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0.38,
+        0.0425,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.025,
+        0.1
+      ],
+      "pos": [
+        0.38,
+        0.0125,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.065,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.0625,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.0725,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0.38,
+        0.0425,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.025,
+        0.1
+      ],
+      "pos": [
+        0.38,
+        0.0125,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.065,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.0625,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0.38,
+        0.0425,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.025,
+        0.1
+      ],
+      "pos": [
+        0.38,
+        0.0125,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.38,
+      0.0025,
+      0.0
+    ],
+    "lightEmit2": [
+      -0.38,
+      0.0025,
+      0.0
+    ]
+  },
+  "notes": "Reference: Dual-sided pole-clamp LED banner downlight arm used on Jaipur boulevard kiosks and event poles."
+}

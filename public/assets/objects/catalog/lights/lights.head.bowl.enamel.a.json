@@ -1,0 +1,244 @@
+{
+  "id": "lights.head.bowl.enamel.a",
+  "label": "Vintage Green Enamel Conical Reflector Head",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "bowl",
+    "enamel",
+    "vintage",
+    "mountable",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.48,
+    0.305,
+    0.48
+  ],
+  "materials": [
+    {
+      "tex": "lights/enamel_vintage_a",
+      "color": "#245838",
+      "roughness": 0.35,
+      "metalness": 0.42
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#34383e",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 3.0,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "vintage_green",
+      "partColors": [
+        "#245838",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#7a2b2b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cobalt_blue",
+      "partColors": [
+        "#274878",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_black",
+      "partColors": [
+        "#262a2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.045,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.255,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.24,
+          0.11
+        ],
+        [
+          0.22,
+          0.13
+        ],
+        [
+          0.14,
+          0.2
+        ],
+        [
+          0.05,
+          0.26
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.045,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.065
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.045,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.255,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.24,
+          0.11
+        ],
+        [
+          0.22,
+          0.13
+        ],
+        [
+          0.14,
+          0.2
+        ],
+        [
+          0.05,
+          0.26
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.045,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.065
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.24,
+          0.11
+        ],
+        [
+          0.22,
+          0.13
+        ],
+        [
+          0.14,
+          0.2
+        ],
+        [
+          0.05,
+          0.26
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.045,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.13,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.035,
+      0.0
+    ]
+  },
+  "notes": "Reference: Classic Indian vintage green-and-white porcelain enamel conical street/veranda reflector hood with glowing warm bulb."
+}

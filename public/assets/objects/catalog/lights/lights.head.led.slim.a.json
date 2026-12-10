@@ -1,0 +1,298 @@
+{
+  "id": "lights.head.led.slim.a",
+  "label": "Slim Colony Lane LED Street Head (3000K)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "led",
+    "street",
+    "mountable",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    0.14,
+    0.565
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#6e757c",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9ca4ac",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.9,
+      "tex": "lights/led_matrix_warm_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.2
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.075,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.063,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1716,
+        0.025,
+        0.3024
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.02,
+        0.2772
+      ],
+      "pos": [
+        -0.055,
+        0.126,
+        0.05
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.032,
+        0.3696
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.2
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.075,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.063,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1716,
+        0.025,
+        0.3024
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.032,
+        0.3696
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.075,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.063,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1716,
+        0.025,
+        0.3024
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.032,
+        0.3696
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.008,
+      0.09
+    ]
+  },
+  "notes": "Reference: Compact 45W slim die-cast LED luminaire used on Jaipur residential lanes and narrow gali brackets."
+}

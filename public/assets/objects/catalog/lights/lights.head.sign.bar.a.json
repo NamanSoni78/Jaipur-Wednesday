@@ -1,0 +1,261 @@
+{
+  "id": "lights.head.sign.bar.a",
+  "label": "Linear LED Sign-Wash Light Bar (1.15m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "sign",
+    "linear",
+    "led",
+    "shop",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.15,
+    0.105,
+    0.625
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#363b40",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2aa",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.7,
+      "tex": "lights/led_matrix_warm_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.1,
+        0.025
+      ],
+      "pos": [
+        -0.42,
+        0.054,
+        -0.2977
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.56
+      ],
+      "pos": [
+        -0.42,
+        0.054,
+        -0.0177
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.055,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.054,
+        0.2623
+      ],
+      "mat": 0,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.025,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.2723
+      ],
+      "mat": 2,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.56
+      ],
+      "pos": [
+        -0.42,
+        0.054,
+        -0.0177
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.055,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.054,
+        0.2623
+      ],
+      "mat": 0,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.025,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.2723
+      ],
+      "mat": 2,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.055,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.054,
+        0.2623
+      ],
+      "mat": 0,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.025,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.2723
+      ],
+      "mat": 2,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.014,
+      0.2723
+    ]
+  },
+  "notes": "Reference: 1.15m stand-off linear LED signboard wash bar mounted above Jaipur showroom fascias."
+}
