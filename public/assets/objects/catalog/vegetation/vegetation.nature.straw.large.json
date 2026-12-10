@@ -1,0 +1,123 @@
+{
+  "id": "vegetation.nature.straw.large",
+  "label": "Straw Heap (large)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "straw",
+    "hay",
+    "cattle",
+    "village",
+    "nature",
+    "class:default"
+  ],
+  "bbox": [
+    1.8,
+    0.6,
+    1.8
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/straw_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "golden",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "pale_dry",
+      "partColors": [
+        "#e8e0c0"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#c0b8a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.045000000000000005,
+          0
+        ],
+        [
+          0.9,
+          0.004
+        ],
+        [
+          0.81,
+          0.3
+        ],
+        [
+          0.135,
+          0.6
+        ]
+      ],
+      "seg": 9,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.045000000000000005,
+          0
+        ],
+        [
+          0.9,
+          0.004
+        ],
+        [
+          0.81,
+          0.3
+        ],
+        [
+          0.135,
+          0.6
+        ]
+      ],
+      "seg": 9,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.045000000000000005,
+          0
+        ],
+        [
+          0.9,
+          0.004
+        ],
+        [
+          0.81,
+          0.3
+        ],
+        [
+          0.135,
+          0.6
+        ]
+      ],
+      "seg": 9,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: cattle-feed straw heaps (bhutti) on plot corners and dhaba yards; golden wheat straw (AI texture) on a lathe cone."
+}

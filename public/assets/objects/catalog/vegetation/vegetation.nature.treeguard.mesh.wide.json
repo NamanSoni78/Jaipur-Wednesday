@@ -1,0 +1,397 @@
+{
+  "id": "vegetation.nature.treeguard.mesh.wide",
+  "label": "Tree Guard Mesh (wide)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "treeguard",
+    "sapling",
+    "street",
+    "municipal",
+    "class:default"
+  ],
+  "bbox": [
+    1.11,
+    1.13,
+    1.56
+  ],
+  "materials": [
+    {
+      "color": "#3f7f86",
+      "roughness": 0.6,
+      "metalness": 0.3
+    },
+    {
+      "color": "#5a6b42",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "municipal_teal",
+      "partColors": [
+        "#3f7f86",
+        null
+      ]
+    },
+    {
+      "name": "rusty",
+      "partColors": [
+        "#8a5a3a",
+        null
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3a3e42",
+        null
+      ]
+    },
+    {
+      "name": "dry_sapling",
+      "partColors": [
+        null,
+        "#d0c8a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.25,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.1
+      ],
+      "pos": [
+        0.23,
+        0.57,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.57,
+        0.23
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.57,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.21,
+          0.35,
+          0
+        ],
+        [
+          0,
+          0.35,
+          0.21
+        ],
+        [
+          -0.21,
+          0.35,
+          0
+        ],
+        [
+          0,
+          0.35,
+          -0.21
+        ],
+        [
+          0.21,
+          0.35,
+          0
+        ]
+      ],
+      "r": 0.004,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.21,
+          0.75,
+          0
+        ],
+        [
+          0,
+          0.75,
+          0.21
+        ],
+        [
+          -0.21,
+          0.75,
+          0
+        ],
+        [
+          0,
+          0.75,
+          -0.21
+        ],
+        [
+          0.21,
+          0.75,
+          0
+        ]
+      ],
+      "r": 0.004,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.21,
+          1.05,
+          0
+        ],
+        [
+          0,
+          1.05,
+          0.21
+        ],
+        [
+          -0.21,
+          1.05,
+          0
+        ],
+        [
+          0,
+          1.05,
+          -0.21
+        ],
+        [
+          0.21,
+          1.05,
+          0
+        ]
+      ],
+      "r": 0.004,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.25,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.1
+      ],
+      "pos": [
+        0.23,
+        0.57,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.57,
+        0.23
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.57,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.25,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: JFC municipal tree guards protecting saplings \u2014 green plastic mesh cylinder (new plantations) or bamboo-stick cages tied with jute. Sapling inside = tiny leaf cards. Mesh = horizontal tube rings on 4 posts."
+}

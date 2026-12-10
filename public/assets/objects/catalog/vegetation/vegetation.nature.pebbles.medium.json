@@ -1,0 +1,198 @@
+{
+  "id": "vegetation.nature.pebbles.medium",
+  "label": "River Pebble Patch (medium)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pebbles",
+    "riverbed",
+    "ground",
+    "nature",
+    "class:default"
+  ],
+  "bbox": [
+    1.44,
+    0.11,
+    0.98
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/pebbles_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "river_mix",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#b0aca4"
+      ]
+    },
+    {
+      "name": "pink_quartz",
+      "partColors": [
+        "#d8c0b8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.9799999999999999
+      ],
+      "pos": [
+        0.015,
+        0.028,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -0.685,
+        0.037,
+        -0.42
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        -0.167,
+        0.045,
+        0.025
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.054
+      ],
+      "pos": [
+        0.351,
+        0.054,
+        -0.37
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -0.531,
+        0.037,
+        0.076
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        -0.013,
+        0.045,
+        -0.319
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.9799999999999999
+      ],
+      "pos": [
+        0.015,
+        0.028,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -0.685,
+        0.037,
+        -0.42
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        -0.167,
+        0.045,
+        0.025
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.9799999999999999
+      ],
+      "pos": [
+        0.015,
+        0.028,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: dry riverbed pebble patch (Dravyavati river restoration)."
+}

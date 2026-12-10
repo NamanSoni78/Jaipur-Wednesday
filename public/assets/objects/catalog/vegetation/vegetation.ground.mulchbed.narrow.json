@@ -1,0 +1,89 @@
+{
+  "id": "vegetation.ground.mulchbed.narrow",
+  "label": "Bark Mulch Bed (narrow)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "mulch",
+    "garden",
+    "nursery",
+    "ground",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.0,
+    0.05,
+    0.6
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_mulch_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_mulch",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "old_mulch",
+      "partColors": [
+        "#b0a090"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: nursery bark-mulch bed; fresh reddish vs faded grey."
+}

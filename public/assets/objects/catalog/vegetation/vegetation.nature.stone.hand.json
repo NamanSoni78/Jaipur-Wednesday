@@ -1,0 +1,124 @@
+{
+  "id": "vegetation.nature.stone.hand",
+  "label": "Aravalli Stone (hand)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "stone",
+    "rock",
+    "nature",
+    "ground",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    0.2,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/rock_grit_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_granite",
+      "partColors": [
+        "#d8b8a8"
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#b0a8a0"
+      ]
+    },
+    {
+      "name": "dusty_lichen",
+      "partColors": [
+        "#c0b8a0"
+      ]
+    },
+    {
+      "name": "dark_basalt",
+      "partColors": [
+        "#8a8880"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.024,
+          0.06
+        ],
+        [
+          0.1168,
+          0.0729
+        ],
+        [
+          0.082,
+          0.0857
+        ],
+        [
+          0.0866,
+          0.0986
+        ],
+        [
+          0.1141,
+          0.1114
+        ],
+        [
+          0.066,
+          0.1243
+        ],
+        [
+          0.1146,
+          0.1371
+        ],
+        [
+          0.0858,
+          0.15
+        ]
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.096
+      ],
+      "pos": [
+        0,
+        0.096,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.096
+      ],
+      "pos": [
+        0,
+        0.096,
+        0
+      ],
+      "seg": 3,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Aravalli granite \u2014 the pink-grey boulders and rubble of Jaipur's hills and construction sites. Slightly irregular rock = lathe with uneven profile + scaling; natural stacks everywhere on the ridge slopes. hand stone, r=0.12m."
+}

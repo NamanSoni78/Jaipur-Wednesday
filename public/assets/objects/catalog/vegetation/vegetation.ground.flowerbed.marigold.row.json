@@ -1,0 +1,221 @@
+{
+  "id": "vegetation.ground.flowerbed.marigold.row",
+  "label": "Marigold Flower Bed (row)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "flowerbed",
+    "garden",
+    "municipal",
+    "marigold",
+    "class:vegetation"
+  ],
+  "bbox": [
+    2.0,
+    0.45,
+    1.92
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_mulch_a",
+      "color": "#8a7862",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/marigold_row_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "orange",
+      "partColors": [
+        null,
+        "#ffb060"
+      ]
+    },
+    {
+      "name": "deep_orange",
+      "partColors": [
+        null,
+        "#f09040"
+      ]
+    },
+    {
+      "name": "yellow_mix",
+      "partColors": [
+        null,
+        "#ffd070"
+      ]
+    },
+    {
+      "name": "temple_fresh",
+      "partColors": [
+        null,
+        "#ffc050"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.8,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: municipal flower beds \u2014 marigold (genda) rows on road medians and temple approaches, rose beds in parks, bark-mulch nursery beds. Low crossed cards of flowers over dark soil. Row module 2.0m for medians."
+}

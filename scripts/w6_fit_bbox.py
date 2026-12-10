@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
 """
 w6_fit_bbox.py — recomputes each vegetation recipe's bbox from the TRUE geometry
-union across parts+lod1+lod2 (recentering x/z so the pivot stays at bbox-bottom
-center), then rounds up to whole cm. Run after any recipe change; then re-run QA.
+union across parts+lod1+lod2 (lifting y so the lowest point sits at 0 and
+recentering x/z so the pivot stays at bbox-bottom center), rounds up to whole cm,
+and ITERATES until stable. Idempotent: a second run changes nothing.
 
 The bbox is a promise to Part-2 agents: it must exactly contain the geometry.
-Taking the union over ALL lods (not just parts) is required because QA checks
-lod1/lod2 against the same bbox.
+Union over ALL lods is required because QA checks lod1/lod2 against the same bbox.
+
+Per-op y/x/z placement handled:
+  raw    -> positions (y at i%3==1, x i%3==0, z i%3==2)
+  tube   -> path points (+ pos if present)
+  lathe  -> profile y is baked geometry; lift/recenter profile unless pos[1]/pos[0z]
+            already offsets it (then adjust pos instead — exactly one, never both)
+  others -> pos
 """
 import json
 import math
@@ -39,39 +46,64 @@ def union_all(d):
     return lo, hi
 
 
+def shift_parts(d, dy, dx, dz):
+    """Shift all geometry by (dx,dy,dz) handling every op's coordinate home."""
+    for lod_name in ("parts", "lod1", "lod2"):
+        for p in d.get(lod_name) or []:
+            op = p.get("op")
+            if op == "raw":
+                pos = p.get("positions")
+                if pos:
+                    p["positions"] = [
+                        pos[i] + (dx if i % 3 == 0 else dy if i % 3 == 1 else dz)
+                        for i in range(len(pos))
+                    ]
+                continue
+            if op == "tube" and "path" in p:
+                p["path"] = [[round(q[0] + dx, 4), round(q[1] + dy, 4), round(q[2] + dz, 4)]
+                             for q in p["path"]]
+                if "pos" in p:
+                    p["pos"][1] = round(p["pos"][1] + dy, 4)
+                continue
+            if op == "lathe" and "profile" in p:
+                # y may live in the profile or in pos[1]; shift pos when it already
+                # carries the y offset, else shift the profile. x/z go to pos.
+                if "pos" in p and abs(p["pos"][1]) > 1e-6:
+                    p["pos"][1] = round(p["pos"][1] + dy, 4)
+                else:
+                    p["profile"] = [[q[0], round(q[1] + dy, 4)] for q in p["profile"]]
+                if "pos" in p:
+                    p["pos"][0] = round(p["pos"][0] + dx, 4)
+                    p["pos"][2] = round(p["pos"][2] + dz, 4)
+                continue
+            if "pos" in p:
+                p["pos"][0] = round(p["pos"][0] + dx, 4)
+                p["pos"][1] = round(p["pos"][1] + dy, 4)
+                p["pos"][2] = round(p["pos"][2] + dz, 4)
+    if d.get("anchors"):
+        for v in d["anchors"].values():
+            v[0] = round(v[0] + dx, 4)
+            v[1] = round(v[1] + dy, 4)
+            v[2] = round(v[2] + dz, 4)
+
+
 def main():
     fixed = 0
     for f in sorted(CAT.glob("*.json")):
         d = json.loads(f.read_text())
         dirty = False
-        lo, hi = union_all(d)
-        # lift parts so the lowest geometry point sits at y=0 (pivot = bbox bottom)
-        if lo[1] < -0.001:
-            lift = -lo[1]
-            for lod_name in ("parts", "lod1", "lod2"):
-                for pp in d.get(lod_name) or []:
-                    if pp.get("op") == "raw":
-                        pp["positions"] = [pp["positions"][i] + lift if (i % 3 == 1) else pp["positions"][i]
-                                           for i in range(len(pp["positions"]))]
-                        dirty = True
-                    elif "pos" in pp:
-                        pp["pos"][1] = round(pp["pos"][1] + lift, 4)
-                        dirty = True
-            if "anchors" in d and d["anchors"]:
-                for k, v in d["anchors"].items():
-                    v[1] = round(v[1] + lift, 4)
-                    dirty = True
+        for _ in range(6):  # iterate lift + recenter until stable
             lo, hi = union_all(d)
-        cx = (lo[0] + hi[0]) / 2
-        cz = (lo[2] + hi[2]) / 2
-        if abs(cx) > 0.005 or abs(cz) > 0.005:
-            for lod_name in ("parts", "lod1", "lod2"):
-                for p in d.get(lod_name) or []:
-                    if p.get("op") != "raw" and "pos" in p:
-                        p["pos"][0] = round(p["pos"][0] - cx, 4)
-                        p["pos"][2] = round(p["pos"][2] - cz, 4)
+            dy = -lo[1] if abs(lo[1]) > 0.001 else 0.0
+            cx = (lo[0] + hi[0]) / 2
+            cz = (lo[2] + hi[2]) / 2
+            dx = -cx if abs(cx) > 0.001 else 0.0
+            dz = -cz if abs(cz) > 0.001 else 0.0
+            if dy == 0.0 and dx == 0.0 and dz == 0.0:
+                break
+            shift_parts(d, dy, dx, dz)
             dirty = True
-            lo, hi = union_all(d)
+        lo, hi = union_all(d)
         W = math.ceil((hi[0] - lo[0]) * 100) / 100
         H = math.ceil((hi[1] - lo[1]) * 100) / 100
         D = math.ceil((hi[2] - lo[2]) * 100) / 100

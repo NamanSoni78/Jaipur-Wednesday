@@ -1,0 +1,221 @@
+{
+  "id": "vegetation.ground.flowerbed.rose.bed",
+  "label": "Rose Flower Bed (bed)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "flowerbed",
+    "garden",
+    "municipal",
+    "rose",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.4,
+    0.45,
+    1.35
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_mulch_a",
+      "color": "#8a7862",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/rose_bed_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "red",
+      "partColors": [
+        null,
+        "#e88888"
+      ]
+    },
+    {
+      "name": "deep_red",
+      "partColors": [
+        null,
+        "#d86868"
+      ]
+    },
+    {
+      "name": "pink_mix",
+      "partColors": [
+        null,
+        "#f0a0b0"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        "#d8a0a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: municipal flower beds \u2014 marigold (genda) rows on road medians and temple approaches, rose beds in parks, bark-mulch nursery beds. Low crossed cards of flowers over dark soil."
+}

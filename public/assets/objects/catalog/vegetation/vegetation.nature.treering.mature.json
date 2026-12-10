@@ -1,0 +1,138 @@
+{
+  "id": "vegetation.nature.treering.mature",
+  "label": "Tree Base Mud Ring (mature)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "treering",
+    "mud",
+    "watering",
+    "street",
+    "ground",
+    "class:default"
+  ],
+  "bbox": [
+    1.4,
+    0.19,
+    1.4
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/mud_ring_a",
+      "color": "#8a7862",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#7a6a52",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "wet_mud",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dry_mud",
+      "partColors": [
+        "#c0a888",
+        "#b09878"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#d0c0a0",
+        "#c0b090"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.112,
+          0.0
+        ],
+        [
+          0.14,
+          0.04
+        ],
+        [
+          0.546,
+          0.06
+        ],
+        [
+          0.595,
+          0.1
+        ],
+        [
+          0.7,
+          0.14
+        ],
+        [
+          0.644,
+          0.15
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.133,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.133,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.133,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the earthen moat ring (chaal) dug around street trees and watered daily \u2014 dark wet mud ring around the trunk base. Ring r=0.7m; place under trees."
+}

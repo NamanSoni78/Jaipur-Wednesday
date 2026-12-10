@@ -1,0 +1,174 @@
+{
+  "id": "vegetation.nature.rock.boulder_big_b",
+  "label": "Aravalli Boulder (boulder_big_b)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "boulder",
+    "rock",
+    "nature",
+    "aravalli",
+    "class:default"
+  ],
+  "bbox": [
+    2.94,
+    2.55,
+    2.94
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/rock_grit_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_granite",
+      "partColors": [
+        "#d8b8a8"
+      ]
+    },
+    {
+      "name": "grey_lichen",
+      "partColors": [
+        "#b0a8a0"
+      ]
+    },
+    {
+      "name": "dark_weathered",
+      "partColors": [
+        "#8a8880"
+      ]
+    },
+    {
+      "name": "sandstone_red",
+      "partColors": [
+        "#c89a80"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.3,
+          0.735
+        ],
+        [
+          1.4431,
+          0.9064
+        ],
+        [
+          0.8258,
+          1.0779
+        ],
+        [
+          1.4146,
+          1.2493
+        ],
+        [
+          1.1004,
+          1.4207
+        ],
+        [
+          1.0086,
+          1.5921
+        ],
+        [
+          1.468,
+          1.7636
+        ],
+        [
+          0.8331,
+          1.935
+        ]
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.18,
+          0.735
+        ],
+        [
+          0.825,
+          1.275
+        ],
+        [
+          0.525,
+          1.635
+        ]
+      ],
+      "seg": 6,
+      "mat": 0,
+      "pos": [
+        0.6447,
+        0,
+        -0.45
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.3,
+          0.735
+        ],
+        [
+          1.4431,
+          0.9064
+        ],
+        [
+          0.8258,
+          1.0779
+        ],
+        [
+          1.4146,
+          1.2493
+        ],
+        [
+          1.1004,
+          1.4207
+        ],
+        [
+          1.0086,
+          1.5921
+        ],
+        [
+          1.468,
+          1.7636
+        ],
+        [
+          0.8331,
+          1.935
+        ]
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        1.275
+      ],
+      "pos": [
+        -0.1052,
+        1.275,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Aravalli granite \u2014 the pink-grey boulders and rubble of Jaipur's hills and construction sites. Slightly irregular rock = lathe with uneven profile + scaling; natural stacks everywhere on the ridge slopes. Two-lobe boulder r=1.5m; ridge + plot-corner use."
+}

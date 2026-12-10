@@ -1,0 +1,107 @@
+{
+  "id": "vegetation.ground.moss.medium",
+  "label": "Moss Patch (medium)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "moss",
+    "ground",
+    "decal",
+    "monsoon",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.9,
+    0.01,
+    0.63
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/moss_patch_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_green",
+      "partColors": [
+        "#a8c8a0"
+      ]
+    },
+    {
+      "name": "dark_shade",
+      "partColors": [
+        "#78a078"
+      ]
+    },
+    {
+      "name": "drying_brown",
+      "partColors": [
+        "#b8a878"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.63
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.63
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.63
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: monsoon moss on damp north-side walls and shaded paving \u2014 a flat decal patch (AI moss texture) laid 1cm above ground."
+}

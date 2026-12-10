@@ -1,0 +1,213 @@
+{
+  "id": "vegetation.ground.weeds.patch",
+  "label": "Weeds in Crack (patch)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "weeds",
+    "ground",
+    "pavement",
+    "urban",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.0,
+    0.32,
+    0.76
+  ],
+  "materials": [
+    {
+      "color": "#7a6a52",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/weeds_crack_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_green",
+      "partColors": [
+        null,
+        "#c8c8a0"
+      ]
+    },
+    {
+      "name": "dry_gold",
+      "partColors": [
+        null,
+        "#e8d8a0"
+      ]
+    },
+    {
+      "name": "monsoon_lush",
+      "partColors": [
+        null,
+        "#a8c088"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.015,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.0408,
+        -0.0095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.1738,
+        -0.0095
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.1538,
+        -0.0095
+      ],
+      "rot": [
+        0,
+        55,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.2
+      ],
+      "pos": [
+        0.2,
+        0.1338,
+        0.0405
+      ],
+      "rot": [
+        6,
+        110,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.015,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.0408,
+        -0.0095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.1738,
+        -0.0095
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.1538,
+        -0.0095
+      ],
+      "rot": [
+        0,
+        55,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.015,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.0408,
+        -0.0095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.1738,
+        -0.0095
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: weeds sprouting from pavement cracks and wall bases \u2014 the ubiquitous urban detail. Sparse blades + a crack patch plane."
+}

@@ -1,0 +1,223 @@
+{
+  "id": "vegetation.ground.grass.dry.large",
+  "label": "Grass Tuft dry (large)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "grass",
+    "ground",
+    "verge",
+    "dry",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.2,
+    0.7,
+    1.04
+  ],
+  "materials": [
+    {
+      "color": "#6a5a42",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/grass_dry_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "pale_gold",
+      "partColors": [
+        null,
+        "#f0e0b0"
+      ]
+    },
+    {
+      "name": "straw",
+      "partColors": [
+        null,
+        "#e8d8a0"
+      ]
+    },
+    {
+      "name": "bleached",
+      "partColors": [
+        null,
+        "#f8f0d0"
+      ]
+    },
+    {
+      "name": "scorched",
+      "partColors": [
+        null,
+        "#d8c090"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.192,
+        0.264,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        0.63
+      ],
+      "pos": [
+        0,
+        0.329,
+        0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.192,
+        0.264,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.192,
+        0.264,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Indian ground grass \u2014 mostly DRY pale-gold tufts (8 months of the year), green only where watered. Tufts = crossed cutout cards (vegetation/grass_*_cutout) with a small dark base mound; place scattered on verges, plots, kerb lines. large tuft ~1.2m."
+}

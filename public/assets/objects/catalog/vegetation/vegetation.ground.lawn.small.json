@@ -1,0 +1,107 @@
+{
+  "id": "vegetation.ground.lawn.small",
+  "label": "Lawn Patch (small)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "lawn",
+    "grass",
+    "ground",
+    "park",
+    "class:vegetation"
+  ],
+  "bbox": [
+    2.0,
+    0.01,
+    1.0
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/grass_green_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "watered_green",
+      "partColors": [
+        "#a8cc98"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#d0d8b0"
+      ]
+    },
+    {
+      "name": "dry_gold",
+      "partColors": [
+        "#e0d0a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: park lawn patch \u2014 flat grass decal, tinted per season; the dry_gold variant is most of the year."
+}

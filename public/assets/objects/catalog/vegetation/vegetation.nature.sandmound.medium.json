@@ -1,0 +1,125 @@
+{
+  "id": "vegetation.nature.sandmound.medium",
+  "label": "Riverbed Sand Mound (medium)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "sand",
+    "riverbed",
+    "nature",
+    "ground",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.35,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/sand_bed_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "golden_sand",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "pale_dry",
+      "partColors": [
+        "#e8d8b8"
+      ]
+    },
+    {
+      "name": "wet_dark",
+      "partColors": [
+        "#b8a888"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0
+        ],
+        [
+          0.8,
+          0.21
+        ],
+        [
+          1.0,
+          0.35
+        ]
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0
+        ],
+        [
+          0.8,
+          0.21
+        ],
+        [
+          1.0,
+          0.35
+        ]
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0
+        ],
+        [
+          0.8,
+          0.21
+        ],
+        [
+          1.0,
+          0.35
+        ]
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "notes": "Reference: Dravyavati (Amanishah) nallah restoration \u2014 sand mounds and bars in the mostly-dry urban riverbed."
+}

@@ -1,0 +1,124 @@
+{
+  "id": "vegetation.nature.stone.two_hand",
+  "label": "Aravalli Stone (two_hand)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "stone",
+    "rock",
+    "nature",
+    "ground",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    0.32,
+    0.4
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/rock_grit_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_granite",
+      "partColors": [
+        "#d8b8a8"
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#b0a8a0"
+      ]
+    },
+    {
+      "name": "dusty_lichen",
+      "partColors": [
+        "#c0b8a0"
+      ]
+    },
+    {
+      "name": "dark_basalt",
+      "partColors": [
+        "#8a8880"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.04,
+          0.1
+        ],
+        [
+          0.1963,
+          0.1214
+        ],
+        [
+          0.1333,
+          0.1429
+        ],
+        [
+          0.1481,
+          0.1643
+        ],
+        [
+          0.1877,
+          0.1857
+        ],
+        [
+          0.1102,
+          0.2071
+        ],
+        [
+          0.1931,
+          0.2286
+        ],
+        [
+          0.1394,
+          0.25
+        ]
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.16
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.16
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "seg": 3,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Aravalli granite \u2014 the pink-grey boulders and rubble of Jaipur's hills and construction sites. Slightly irregular rock = lathe with uneven profile + scaling; natural stacks everywhere on the ridge slopes. two_hand stone, r=0.2m."
+}
