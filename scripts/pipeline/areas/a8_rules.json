@@ -1,0 +1,292 @@
+{
+  "v": 1,
+  "area": "a8",
+  "_comment": "W8 rules for a8 (Man Sagar South, Brahmapuri East & Jhotwara East). Engine mechanics: rules apply in array order; ovAbsent = first-match-wins (a building gets exactly ONE rule per run) -> distributions are ordered p-chains ending in a catch-all (no p). Every rule sets the COMPLETE character (t + c + f + hSet + rt + rc) because f and h must stay consistent (worker: floor strips from f, top = base + h). All idsempotent via ovAbsent. Seeded p is worker-identical (round(cx*100+cz*100)).",
+  "rules": [
+    {
+      "id": "lf-shophouse",
+      "_comment": "LAKEFRONT band (north 150 m of the j5 row: c14_5+c15_5, worldRect x[1600,2400] z[-2000,-1850]). Road-facing plots (all classes <=9; the shore has cl3 Amer Rd + the cl8 promenade track): street-level shopfronts, pink_plain above, terracotta-pink plaster roofs. No tin on the lake face. p 0.75 of road-fronts.",
+      "match": {
+        "chunk": ["c14_5", "c15_5"],
+        "worldRect": [1600, -2000, 2400, -1850],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+        "ovAbsent": true,
+        "p": 0.75
+      },
+      "ops": {
+        "g": "shopfront",
+        "t": "pink_plain",
+        "c": { "palette": ["#e2b49a", "#d9a588", "#cf9b7e", "#e6cfa8"], "jitter": 0.06 },
+        "f": 3, "hSet": 1050,
+        "rt": "pink_plaster",
+        "rc": { "palette": ["#c98a6a", "#b8836a", "#d49a7a", "#b07a5e", "#d9a884"], "jitter": 0.07 }
+      }
+    },
+    {
+      "id": "lf-haveli-cream",
+      "_comment": "Lakefront fallback 1: cream plaster havelis (the Brahmapuri-side shore rows).",
+      "match": { "chunk": ["c14_5", "c15_5"], "worldRect": [1600, -2000, 2400, -1850], "ovAbsent": true, "p": 0.55 },
+      "ops": {
+        "t": "plaster_cream",
+        "c": { "palette": ["#e6cfa8", "#ddd2b8", "#d9c9a8", "#e2d9c2"], "jitter": 0.06 },
+        "f": 3, "hSet": 980,
+        "rt": "pink_plaster",
+        "rc": { "palette": ["#c98a6a", "#b8836a", "#d49a7a"], "jitter": 0.07 }
+      }
+    },
+    {
+      "id": "lf-midrise-pink",
+      "_comment": "Lakefront mid-rise rows (f 3-4 per work order): the taller pink residential facing the water.",
+      "match": { "chunk": ["c14_5", "c15_5"], "worldRect": [1600, -2000, 2400, -1850], "ovAbsent": true, "p": 0.65 },
+      "ops": {
+        "t": "pink_plain",
+        "c": { "palette": ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70"], "jitter": 0.06 },
+        "f": 4, "hSet": 1350,
+        "rt": "pink_plaster",
+        "rc": { "palette": ["#c98a6a", "#b07a5e", "#d49a7a"], "jitter": 0.07 }
+      }
+    },
+    {
+      "id": "lf-catchall",
+      "_comment": "Lakefront catch-all: cream with sandstone slab roofs (the sandstone minority).",
+      "match": { "chunk": ["c14_5", "c15_5"], "worldRect": [1600, -2000, 2400, -1850], "ovAbsent": true },
+      "ops": {
+        "t": "plaster_cream",
+        "c": { "palette": ["#e6cfa8", "#ddd2b8", "#d9c9a8"], "jitter": 0.06 },
+        "f": 3, "hSet": 1020,
+        "rt": "sandstone_slab",
+        "rc": { "palette": ["#b8836a", "#c98a6a"], "jitter": 0.07 }
+      }
+    },
+    {
+      "id": "sr-market",
+      "_comment": "SECOND ROW (c14_5/c15_5, z[-1850,-1600]): local street fronts get corner-shop ground floors.",
+      "match": {
+        "chunk": ["c14_5", "c15_5"],
+        "worldRect": [1600, -1850, 2400, -1600],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5] },
+        "ovAbsent": true,
+        "p": 0.5
+      },
+      "ops": {
+        "g": "shopfront_v2",
+        "t": "plaster_cream",
+        "c": { "palette": ["#e6cfa8", "#ddd2b8", "#d9c9a8"], "jitter": 0.06 },
+        "f": 3, "hSet": 1080,
+        "rt": "gravel_flat",
+        "rc": { "palette": ["#8a8580", "#7d7873", "#9a948e"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "sr-cream",
+      "_comment": "Second row plain houses: cream.",
+      "match": { "chunk": ["c14_5", "c15_5"], "worldRect": [1600, -1850, 2400, -1600], "ovAbsent": true, "p": 0.5 },
+      "ops": {
+        "t": "plaster_cream",
+        "c": { "palette": ["#e6cfa8", "#ddd2b8", "#d9c9a8", "#e2d9c2"], "jitter": 0.06 },
+        "f": 3, "hSet": 1000,
+        "rt": "gravel_flat",
+        "rc": { "palette": ["#8a8580", "#7d7873"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "sr-ochre",
+      "_comment": "Second row: ochre minority.",
+      "match": { "chunk": ["c14_5", "c15_5"], "worldRect": [1600, -1850, 2400, -1600], "ovAbsent": true, "p": 0.55 },
+      "ops": {
+        "t": "ochre_residential",
+        "c": { "palette": ["#d4c5a0", "#cfc0a4", "#d0bd9c"], "jitter": 0.06 },
+        "f": 3, "hSet": 1020,
+        "rt": "pink_plaster",
+        "rc": { "palette": ["#cfa090", "#c98a6a"], "jitter": 0.06 }
+      }
+    },
+    {
+      "id": "sr-white",
+      "_comment": "Second row catch-all: weathered white.",
+      "match": { "chunk": ["c14_5", "c15_5"], "worldRect": [1600, -1850, 2400, -1600], "ovAbsent": true },
+      "ops": {
+        "t": "weathered_white",
+        "c": { "palette": ["#e2d9c2", "#d8d2c0", "#e8e2d0"], "jitter": 0.06 },
+        "f": 3, "hSet": 980,
+        "rt": "gravel_flat",
+        "rc": { "palette": ["#8a8580", "#9a948e"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "market-tall",
+      "_comment": "DENSE EAST (18 chunks: c12_5..c13_7, c15_6/7, c15_8..12, c16_8..12) market streets (nearRoad<=12, cl<=5): the tall spine blocks. f5 top of the f 3-5 range. p 0.25 of street fronts.",
+      "match": {
+        "chunk": ["c12_5", "c12_6", "c12_7", "c13_5", "c13_6", "c13_7", "c15_6", "c15_7", "c15_8", "c15_9", "c15_10", "c15_11", "c15_12", "c16_8", "c16_9", "c16_10", "c16_11", "c16_12"],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5] },
+        "ovAbsent": true,
+        "p": 0.25
+      },
+      "ops": {
+        "g": "shopfront_v2",
+        "t": "commercial",
+        "c": { "palette": ["#c8c4bc", "#b8bcc4", "#c4beb4"], "jitter": 0.06 },
+        "f": 5, "hSet": 1650,
+        "rt": "gravel_flat",
+        "rc": { "palette": ["#8a8580", "#7d7873"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "market-front",
+      "_comment": "Market street fronts, standard: 4-storey walk-ups with shopfront_v2 bases, cream/pink mix above.",
+      "match": {
+        "chunk": ["c12_5", "c12_6", "c12_7", "c13_5", "c13_6", "c13_7", "c15_6", "c15_7", "c15_8", "c15_9", "c15_10", "c15_11", "c15_12", "c16_8", "c16_9", "c16_10", "c16_11", "c16_12"],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5] },
+        "ovAbsent": true,
+        "p": 0.6
+      },
+      "ops": {
+        "g": "shopfront_v2",
+        "t": "plaster_cream",
+        "c": { "palette": ["#e6cfa8", "#ddd2b8", "#d9a588", "#e2b49a", "#d9c9a8"], "jitter": 0.07 },
+        "f": 4, "hSet": 1320,
+        "rt": "gravel_flat",
+        "rc": { "palette": ["#8a8580", "#7d7873", "#9a948e"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "east-pastel",
+      "_comment": "Dense east 5-tile rotation #1 (p-chain over the non-street-front remainder): pastel.",
+      "match": { "chunk": ["c12_5", "c12_6", "c12_7", "c13_5", "c13_6", "c13_7", "c15_6", "c15_7", "c15_8", "c15_9", "c15_10", "c15_11", "c15_12", "c16_8", "c16_9", "c16_10", "c16_11", "c16_12"], "ovAbsent": true, "p": 0.2 },
+      "ops": {
+        "t": "plaster_pastel",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e2d9c2", "#e6cfa8"], "jitter": 0.07 },
+        "f": 3, "hSet": 1050,
+        "rt": "gravel_flat",
+        "rc": { "palette": ["#8a8580", "#7d7873", "#9a948e"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "east-ochre",
+      "_comment": "Rotation #2: ochre.",
+      "match": { "chunk": ["c12_5", "c12_6", "c12_7", "c13_5", "c13_6", "c13_7", "c15_6", "c15_7", "c15_8", "c15_9", "c15_10", "c15_11", "c15_12", "c16_8", "c16_9", "c16_10", "c16_11", "c16_12"], "ovAbsent": true, "p": 0.25 },
+      "ops": {
+        "t": "ochre_residential",
+        "c": { "palette": ["#d4c5a0", "#cfc0a4", "#d0bd9c", "#d9c9a8"], "jitter": 0.07 },
+        "f": 3, "hSet": 1080,
+        "rt": "gravel_flat",
+        "rc": { "palette": ["#8a8580", "#7d7873"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "east-white-tin",
+      "_comment": "Rotation #3: weathered white with TIN rusted roofs (the 15% tin of the 70/15/15 roof mix) and a 4-storey sub-profile.",
+      "match": { "chunk": ["c12_5", "c12_6", "c12_7", "c13_5", "c13_6", "c13_7", "c15_6", "c15_7", "c15_8", "c15_9", "c15_10", "c15_11", "c15_12", "c16_8", "c16_9", "c16_10", "c16_11", "c16_12"], "ovAbsent": true, "p": 0.25 },
+      "ops": {
+        "t": "weathered_white",
+        "c": { "palette": ["#e2d9c2", "#d8d2c0", "#e8e2d0"], "jitter": 0.07 },
+        "f": 4, "hSet": 1380,
+        "rt": "tin_rusted",
+        "rc": { "palette": ["#9aa4ac", "#8d959c", "#a8b0b6"], "jitter": 0.06 }
+      }
+    },
+    {
+      "id": "east-pink",
+      "_comment": "Rotation #4: pink_plain with PINK plaster roofs (the 15% pink roofs) — the Jhotwara pink minority, breaks the pink slab by contrast.",
+      "match": { "chunk": ["c12_5", "c12_6", "c12_7", "c13_5", "c13_6", "c13_7", "c15_6", "c15_7", "c15_8", "c15_9", "c15_10", "c15_11", "c15_12", "c16_8", "c16_9", "c16_10", "c16_11", "c16_12"], "ovAbsent": true, "p": 0.5 },
+      "ops": {
+        "t": "pink_plain",
+        "c": { "palette": ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70"], "jitter": 0.06 },
+        "f": 3, "hSet": 1020,
+        "rt": "pink_plaster",
+        "rc": { "palette": ["#cfa090", "#c98a6a", "#b8836a"], "jitter": 0.06 }
+      }
+    },
+    {
+      "id": "east-cream",
+      "_comment": "Rotation #5 catch-all: cream.",
+      "match": { "chunk": ["c12_5", "c12_6", "c12_7", "c13_5", "c13_6", "c13_7", "c15_6", "c15_7", "c15_8", "c15_9", "c15_10", "c15_11", "c15_12", "c16_8", "c16_9", "c16_10", "c16_11", "c16_12"], "ovAbsent": true },
+      "ops": {
+        "t": "plaster_cream",
+        "c": { "palette": ["#e6cfa8", "#ddd2b8", "#d9c9a8", "#e2d9c2"], "jitter": 0.06 },
+        "f": 3, "hSet": 1000,
+        "rt": "gravel_flat",
+        "rc": { "palette": ["#8a8580", "#7d7873", "#9a948e"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "ws-bigshed",
+      "_comment": "WORKSHOP band (NE tail i16 j5-7 = worldRect x[2400,2800] z[-2000,-800]) — honest grunge along Jamwa Ramgarh Rd. First: big-footprint tall single-storey sheds (bus garages / marble units).",
+      "match": { "worldRect": [2400, -2000, 2800, -800], "minAreaM2": 120, "ovAbsent": true, "p": 0.4 },
+      "ops": {
+        "t": "industrial_brick",
+        "c": { "palette": ["#b0a8a0", "#a8a09a", "#b8b0a8"], "jitter": 0.06 },
+        "f": 1, "hSet": 850,
+        "rt": "tin_rusted",
+        "rc": { "palette": ["#9aa4ac", "#8d959c"], "jitter": 0.06 }
+      }
+    },
+    {
+      "id": "ws-tinshed",
+      "_comment": "Workshop band: corrugated tin sheds f1 (the dominant shed type).",
+      "match": { "worldRect": [2400, -2000, 2800, -800], "ovAbsent": true, "p": 0.45 },
+      "ops": {
+        "t": "tin_shed",
+        "c": { "palette": ["#b0a8a0", "#a8a09a", "#b8b0a8", "#9aa4ac"], "jitter": 0.06 },
+        "f": 1, "hSet": 620,
+        "rt": "tin_rusted",
+        "rc": { "palette": ["#9aa4ac", "#8d959c", "#a8b0b6"], "jitter": 0.06 }
+      }
+    },
+    {
+      "id": "ws-brick",
+      "_comment": "Workshop band: brick workshop units f2.",
+      "match": { "worldRect": [2400, -2000, 2800, -800], "ovAbsent": true, "p": 0.55 },
+      "ops": {
+        "t": "industrial_brick",
+        "c": { "palette": ["#b0a8a0", "#a8a09a", "#b8b0a8"], "jitter": 0.06 },
+        "f": 2, "hSet": 680,
+        "rt": "tin_rusted",
+        "rc": { "palette": ["#9aa4ac", "#8d959c"], "jitter": 0.06 }
+      }
+    },
+    {
+      "id": "ws-yardhouse",
+      "_comment": "Workshop band catch-all: plastered yard houses (weathered white) — the real Jhotwara mix; keeps the belt from reading as a monoculture (SHARED_RULES §8 no-repetition law beats a literal all-shed reading).",
+      "match": { "worldRect": [2400, -2000, 2800, -800], "ovAbsent": true },
+      "ops": {
+        "t": "weathered_white",
+        "c": { "palette": ["#e2d9c2", "#d8d2c0", "#e8e2d0"], "jitter": 0.06 },
+        "f": 2, "hSet": 700,
+        "rt": "tin_rusted",
+        "rc": { "palette": ["#9aa4ac", "#8a8580"], "jitter": 0.06 }
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "chunk": "c14_7",
+      "xy": [1717.3, -1156.9],
+      "radius": 30,
+      "_comment": "Astrological Museum (its Overture footprint is missing; upgrade the 2 nearest anonymous buildings within 30 m into the museum block): civic r=3, red sandstone garden building with chhatris.",
+      "ops": { "r": 3, "t": "red_sandstone", "g": "commercial", "rt": "sandstone_slab", "f": 2, "hSet": 800, "ch": 2, "cr": 0, "rc": "#b8836a", "c": "#c8846a" }
+    },
+    {
+      "chunk": "c14_6",
+      "xy": [1939.7, -1578.1],
+      "radius": 30,
+      "_comment": "Karbala Masjid: r=4 religious, red_sandstone, chhatris; cr=1 crenellated parapet reads as the walled Karbala compound.",
+      "ops": { "r": 4, "t": "red_sandstone", "rt": "sandstone_slab", "f": 1, "hSet": 650, "ch": 2, "cr": 1, "rc": "#b8836a", "c": "#c8846a" }
+    },
+    {
+      "chunk": "c16_6",
+      "xy": [2694.3, -1576.1],
+      "radius": 30,
+      "_comment": "Bangali Baba Temple: r=4, red_sandstone, chhatris, crenellated compound wall.",
+      "ops": { "r": 4, "t": "red_sandstone", "rt": "sandstone_slab", "f": 1, "hSet": 700, "ch": 2, "cr": 1, "rc": "#b8836a", "c": "#c8846a" }
+    },
+    {
+      "chunk": "c16_5",
+      "xy": [2451, -1625],
+      "radius": 15,
+      "_comment": "JALMAHAL HOSPITAL (BUG-0029 fix): re-role monument->civic; modern 5-storey weathered-white block, ONE chhatri as a nod, commercial street level. The only tall landmark on the east shore.",
+      "ops": { "r": 3, "t": "weathered_white", "g": "commercial", "rt": "gravel_flat", "f": 5, "hSet": 1650, "ch": 1, "cr": 0, "rc": "#8a8580", "c": "#e2d9c2" }
+    }
+  ],
+  "suppress": []
+}
