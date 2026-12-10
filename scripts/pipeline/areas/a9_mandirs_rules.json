@@ -1,0 +1,43 @@
+{
+  "v": 1,
+  "area": "a9",
+  "_comment": "W9 surgical pass: village mandir upgrades ONLY (idx-based overrides; chunks c17_13/c18_19 have no injected buildings so indexes are stable). Run: python3 scripts/pipeline/07_area_overrides.py --rules scripts/pipeline/areas/a9_mandirs_rules.json",
+  "rules": [],
+  "overrides": [
+    {
+      "chunk": "c17_13",
+      "idx": 236,
+      "_comment": "Shri Shwet Siddhi Vinayak Mandir - 197 m2 block nearest the landmark point",
+      "ops": {
+        "t": "red_sandstone",
+        "c": "#c8846a",
+        "rc": "#b8836a",
+        "rt": "sandstone_slab",
+        "ch": 3,
+        "cr": 1,
+        "r": 6,
+        "f": 2,
+        "hSet": 760,
+        "nm": "Shri Shwet Siddhi Vinayak Mandir"
+      }
+    },
+    {
+      "chunk": "c18_19",
+      "idx": 330,
+      "_comment": "Pashupati Ashutosh Mahadev Mandir - 215 m2 block 15.7m from landmark point",
+      "ops": {
+        "t": "red_sandstone",
+        "c": "#c8846a",
+        "rc": "#b8836a",
+        "rt": "sandstone_slab",
+        "ch": 3,
+        "cr": 1,
+        "r": 6,
+        "f": 2,
+        "hSet": 760,
+        "nm": "Pashupati Ashutosh Mahadev Mandir"
+      }
+    }
+  ],
+  "suppress": []
+}
