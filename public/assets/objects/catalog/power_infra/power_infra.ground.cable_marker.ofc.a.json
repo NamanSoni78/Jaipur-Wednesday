@@ -1,0 +1,183 @@
+{
+  "id": "power_infra.ground.cable_marker.ofc.a",
+  "label": "Orange 'OFC FIBER CABLE' Route Marker Bollard",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "telecom",
+    "fiber",
+    "sign",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.25,
+    0.95,
+    0.25
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/fiber_tag_a",
+      "color": "#f06818",
+      "roughness": 0.48,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jio_orange",
+      "partColors": [
+        "#f06818",
+        null
+      ]
+    },
+    {
+      "name": "airtel_red",
+      "partColors": [
+        "#d43428",
+        null
+      ]
+    },
+    {
+      "name": "bsnl_yellow",
+      "partColors": [
+        "#e0b422",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.12,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.72,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.89,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.12,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.72,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.89,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.12,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.72,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "base": [
+      0.0,
+      0.01,
+      0.0
+    ]
+  },
+  "notes": "Roadside precast concrete/HDPE Optical Fiber Cable (OFC) route indicator post along Jaipur arterial verges."
+}

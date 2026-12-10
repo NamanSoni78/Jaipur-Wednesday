@@ -1,0 +1,166 @@
+{
+  "id": "power_infra.ground.earth_pit.castiron.a",
+  "label": "Cast-Iron Ground Earth Pit Inspection Cover",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "earthing",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.39,
+    0.1,
+    0.39
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/cast_iron_a",
+      "color": "#52585c",
+      "roughness": 0.72,
+      "metalness": 0.6
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cast_iron",
+      "partColors": [
+        "#52585c",
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#7a523c",
+        null
+      ]
+    },
+    {
+      "name": "black_tar",
+      "partColors": [
+        "#2e3032",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.05,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.03,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.02,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.05,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.03,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.05,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.03,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0.0,
+      0.07,
+      0.0
+    ]
+  },
+  "notes": "Heavy flush-mounted 320x320mm cast-iron hinged earth pit cover plate."
+}

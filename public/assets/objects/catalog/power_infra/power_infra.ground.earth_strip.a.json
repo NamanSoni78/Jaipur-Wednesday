@@ -1,0 +1,212 @@
+{
+  "id": "power_infra.ground.earth_strip.a",
+  "label": "GI / Copper Earthing Flat Bus Strip Riser (2.4m)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "earthing",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.09,
+    2.41,
+    0.9
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "color": "#b87333",
+      "roughness": 0.35,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_gi",
+      "partColors": [
+        "#c6ccd0",
+        null
+      ]
+    },
+    {
+      "name": "copper_strip",
+      "partColors": [
+        "#b87333",
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8a9096",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.012,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.22
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        2.4,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.6,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.012,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.22
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        2.4,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.6,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.012,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.22
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        2.4,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "groundEnd": [
+      0.0,
+      0.01,
+      0.44
+    ],
+    "topEnd": [
+      0.0,
+      2.38,
+      0.0
+    ]
+  },
+  "notes": "40x6mm galvanized iron / copper earthing flat strip running from ground earth pit up along substation/pole base."
+}

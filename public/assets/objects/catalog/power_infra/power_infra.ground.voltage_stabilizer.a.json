@@ -1,0 +1,257 @@
+{
+  "id": "power_infra.ground.voltage_stabilizer.a",
+  "label": "Oil-Cooled 3-Phase Servo Voltage Stabilizer (50kVA)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "stabilizer",
+    "commercial",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    1.11,
+    0.73
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/transformer_oil_a",
+      "color": "#78868e",
+      "roughness": 0.62,
+      "metalness": 0.62
+    },
+    {
+      "tex": "power_infra/radiator_fins_a",
+      "color": "#7a8286",
+      "roughness": 0.6,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/meter_face_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#8a949a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jvvnl_blue_grey",
+      "partColors": [
+        "#6c8294",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "oil_stained_dark",
+      "partColors": [
+        "#5a6064",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#9e8e74",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_industrial",
+      "partColors": [
+        "#86624c",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.1,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.95,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.05,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        1.075,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.74,
+        0.48
+      ],
+      "pos": [
+        0.45,
+        0.58,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        0.315
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.315
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.1,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.95,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.1,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.95,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "front": [
+      0.0,
+      0.58,
+      0.33
+    ]
+  },
+  "notes": "50kVA outdoor oil-cooled 3-phase servo voltage stabilizer with side radiator fins and digital voltmeter panel — common outside Jaipur clinics, showrooms, and workshops."
+}

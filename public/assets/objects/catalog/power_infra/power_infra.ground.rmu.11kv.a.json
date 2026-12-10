@@ -1,0 +1,305 @@
+{
+  "id": "power_infra.ground.rmu.11kv.a",
+  "label": "11kV Ring Main Unit (RMU) Outdoor Switchgear Kiosk",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "rmu",
+    "11kv",
+    "substation",
+    "modern",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.66,
+    2.084,
+    1.075
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#6a7a82",
+      "roughness": 0.55,
+      "metalness": 0.55
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/danger_11kv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "color": "#a8c4d8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    {
+      "color": "#44ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd44",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a949a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_green",
+      "partColors": [
+        "#426850",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#a89878",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.28,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        1.65,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        1.105,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.62,
+        0.1,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        0.02
+      ],
+      "mat": 2,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        1.48,
+        0.03
+      ],
+      "pos": [
+        -0.48,
+        1.1,
+        0.468
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        1.48,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.468
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.2
+      ],
+      "pos": [
+        -0.48,
+        1.38,
+        0.488
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.488
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.016
+      ],
+      "pos": [
+        -0.48,
+        1.64,
+        0.488
+      ],
+      "seg": 4,
+      "mat": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.28,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        1.65,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        1.105,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.28,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        1.65,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        1.105,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "front": [
+      0.0,
+      1.1,
+      0.5
+    ]
+  },
+  "notes": "3-way SF6 11kV Ring Main Unit (RMU) weatherproof outdoor switchgear cabinet installed along Jaipur undergrounded Smart City & Metro corridors."
+}

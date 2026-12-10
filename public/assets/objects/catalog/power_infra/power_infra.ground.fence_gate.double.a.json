@@ -1,0 +1,377 @@
+{
+  "id": "power_infra.ground.fence_gate.double.a",
+  "label": "Substation Double-Leaf Equipment Gate (2.8m)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "substation",
+    "fence",
+    "gate",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.93,
+    2.26,
+    0.15
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/chainlink_fence_cutout",
+      "color": "#adb4b8",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/danger_11kv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_silver",
+      "partColors": [
+        "#b8c0c4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_steel",
+      "partColors": [
+        "#8c684e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#42644c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#72787c",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.25,
+        0.08
+      ],
+      "pos": [
+        -1.42,
+        1.125,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        -0.7,
+        2.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        -0.7,
+        0.16,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.88,
+        0.05
+      ],
+      "pos": [
+        -1.34,
+        1.09,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.88,
+        0.05
+      ],
+      "pos": [
+        -0.05,
+        1.09,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.24,
+        1.82
+      ],
+      "pos": [
+        -0.7,
+        1.09,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1.5,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.32
+      ],
+      "pos": [
+        -0.7,
+        1.4,
+        0.03
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.16,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.04
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.25,
+        0.08
+      ],
+      "pos": [
+        -1.42,
+        1.125,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        -0.7,
+        2.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        -0.7,
+        0.16,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.88,
+        0.05
+      ],
+      "pos": [
+        -1.34,
+        1.09,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.88,
+        0.05
+      ],
+      "pos": [
+        -0.05,
+        1.09,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.24,
+        1.82
+      ],
+      "pos": [
+        -0.7,
+        1.09,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1.5,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.16,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.04
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.25,
+        0.08
+      ],
+      "pos": [
+        -1.42,
+        1.125,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.88,
+        0.05
+      ],
+      "pos": [
+        -1.34,
+        1.09,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.88,
+        0.05
+      ],
+      "pos": [
+        -0.05,
+        1.09,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "center": [
+      0.0,
+      0.005,
+      0.0
+    ]
+  },
+  "notes": "2.84m double-leaf chain-link substation truck-access gate with twin 11kV danger plates and center padlock drop-bolt."
+}

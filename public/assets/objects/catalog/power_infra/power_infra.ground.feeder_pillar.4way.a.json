@@ -1,0 +1,314 @@
+{
+  "id": "power_infra.ground.feeder_pillar.4way.a",
+  "label": "JVVNL 4-Way Street Feeder Pillar Cabinet",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "feeder_pillar",
+    "lt",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    1.06,
+    1.739,
+    0.696
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/feeder_paint_a",
+      "color": "#929ca0",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/louvre_vent_a",
+      "color": "#9ca2a6",
+      "roughness": 0.55,
+      "metalness": 0.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a949a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_green",
+      "partColors": [
+        "#426850",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#a89878",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.28,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.32,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.09,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        1.64,
+        0.02
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.43,
+        1.24,
+        0.025
+      ],
+      "pos": [
+        -0.225,
+        0.94,
+        0.268
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.16,
+        0.04
+      ],
+      "pos": [
+        0.02,
+        0.94,
+        0.29
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.22
+      ],
+      "pos": [
+        -0.22,
+        1.24,
+        0.285
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.26
+      ],
+      "pos": [
+        0.22,
+        0.58,
+        0.285
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.34
+      ],
+      "pos": [
+        0.468,
+        1.15,
+        0.0
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.28,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.32,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.09,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        1.64,
+        0.02
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.28,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.32,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "doorFront": [
+      0.0,
+      0.95,
+      0.3
+    ]
+  },
+  "notes": "Ubiquitous JVVNL roadside 4-way LT feeder pillar (0.92m x 1.68m x 0.52m) on raised concrete plinth with sloped rain roof, twin doors, louvers, and 440V danger plate."
+}

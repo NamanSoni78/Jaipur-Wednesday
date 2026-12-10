@@ -1,0 +1,353 @@
+{
+  "id": "power_infra.ground.fence_panel.2m.a",
+  "label": "Substation Chain-Link Fence Panel with Barbed Top (2m)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "substation",
+    "fence",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    2.21,
+    2.419,
+    0.506
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/chainlink_fence_cutout",
+      "color": "#adb4b8",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/barbed_wire_cutout",
+      "color": "#a69c92",
+      "roughness": 0.72,
+      "metalness": 0.55,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_silver",
+      "partColors": [
+        "#b8c0c4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_steel",
+      "partColors": [
+        "#8c684e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#42644c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#72787c",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.24
+      ],
+      "pos": [
+        -0.98,
+        0.09,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.05,
+        0.055
+      ],
+      "pos": [
+        -0.98,
+        1.05,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.95,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.42,
+        0.04
+      ],
+      "pos": [
+        -0.98,
+        2.22,
+        0.12
+      ],
+      "mat": 0,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.96,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.12
+      ],
+      "mat": 2,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.24
+      ],
+      "pos": [
+        -0.98,
+        0.09,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.05,
+        0.055
+      ],
+      "pos": [
+        -0.98,
+        1.05,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.95,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.24
+      ],
+      "pos": [
+        -0.98,
+        0.09,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.05,
+        0.055
+      ],
+      "pos": [
+        -0.98,
+        1.05,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "postL": [
+      -0.98,
+      0.005,
+      0.0
+    ],
+    "postR": [
+      0.98,
+      0.005,
+      0.0
+    ]
+  },
+  "notes": "2.0m x 2.4m substation perimeter chain-link fence panel using alpha-cutout diamond wire mesh and cranked 3-strand barbed-wire security top."
+}

@@ -1,0 +1,281 @@
+{
+  "id": "power_infra.ground.ups_kiosk.a",
+  "label": "Outdoor UPS / Battery Backup Kiosk Cabinet",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "ups",
+    "telecom",
+    "night",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.93,
+    1.796,
+    0.755
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/feeder_paint_a",
+      "color": "#c4c8c6",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/louvre_vent_a",
+      "color": "#9ca2a6",
+      "roughness": 0.55,
+      "metalness": 0.6
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "color": "#44ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd44",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a949a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_green",
+      "partColors": [
+        "#426850",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#a89878",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.22,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        1.45,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.945,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.08,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        1.71,
+        0.02
+      ],
+      "mat": 3,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.315
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.34
+      ],
+      "pos": [
+        0.415,
+        1.15,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.14,
+        0.04
+      ],
+      "pos": [
+        0.32,
+        1.05,
+        0.32
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "pos": [
+        -0.28,
+        1.52,
+        0.318
+      ],
+      "seg": 4,
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.22,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        1.45,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.945,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.22,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        1.45,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.945,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "front": [
+      0.0,
+      0.95,
+      0.33
+    ]
+  },
+  "notes": "Roadside traffic-signal / telecom outdoor UPS & battery enclosure with ventilation louvers and glowing green power status LED."
+}
