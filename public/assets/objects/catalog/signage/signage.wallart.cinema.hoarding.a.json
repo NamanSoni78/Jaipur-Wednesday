@@ -1,0 +1,298 @@
+{
+  "id": "signage.wallart.cinema.hoarding.a",
+  "label": "Hand-Painted Bollywood Romance Cinema Hoarding (4.6m)",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "wallart",
+    "cinema",
+    "hoarding",
+    "vintage",
+    "exterior",
+    "class:detail",
+    "lit",
+    "night"
+  ],
+  "bbox": [
+    4.74,
+    4.382,
+    2.3548
+  ],
+  "materials": [
+    {
+      "tex": "signage/art_movie_romance_a",
+      "color": "#ffffff",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_wood_frame_a",
+      "color": "#5c3a21",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#4d4a46",
+      "roughness": 0.4,
+      "metalness": 0.78
+    },
+    {
+      "color": "#fff3c4",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffca5c",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_frame",
+      "partColors": [
+        "#ffffff",
+        "#5c3a21",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_marquee",
+      "partColors": [
+        "#ffffff",
+        "#7a1c24",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#dfd5c0",
+        "#4d3d30",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        4.6,
+        2.4,
+        0.09
+      ],
+      "pos": [
+        0,
+        3.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.74,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        4.33,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.74,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        1.87,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.48,
+        2.28
+      ],
+      "pos": [
+        0,
+        3.1,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.075,
+        4.06
+      ],
+      "pos": [
+        -1.656,
+        2.03,
+        -0.09
+      ],
+      "seg": 7,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.055,
+        2.5
+      ],
+      "pos": [
+        -1.656,
+        1.15,
+        -0.58
+      ],
+      "rot": [
+        26,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        -1.656,
+        4.34,
+        0.12
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        -0.552,
+        4.34,
+        0.12
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0.552,
+        4.34,
+        0.12
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        1.656,
+        4.34,
+        0.12
+      ],
+      "seg": 6,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        4.6,
+        2.4,
+        0.09
+      ],
+      "pos": [
+        0,
+        3.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.48,
+        2.28
+      ],
+      "pos": [
+        0,
+        3.1,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.075,
+        4.06
+      ],
+      "pos": [
+        -1.656,
+        2.03,
+        -0.09
+      ],
+      "seg": 7,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        4.6,
+        2.4,
+        0.09
+      ],
+      "pos": [
+        0,
+        3.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.48,
+        2.28
+      ],
+      "pos": [
+        0,
+        3.1,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Classic Indian hand-painted Bollywood cinema hoarding (4.6x2.4m) on timber frame with warm marquee bulbs. Artwork: signage/art_movie_romance_a."
+}

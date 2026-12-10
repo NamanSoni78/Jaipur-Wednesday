@@ -1,0 +1,453 @@
+{
+  "id": "signage.wallart.map.walledcity.a",
+  "label": "Walled City Illuminated Heritage Map Pavilion Kiosk",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "wallart",
+    "map",
+    "heritage",
+    "walled_city",
+    "emissive",
+    "night",
+    "exterior",
+    "class:hero"
+  ],
+  "bbox": [
+    2.36,
+    3.65,
+    1.18
+  ],
+  "materials": [
+    {
+      "tex": "signage/wallart_map_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.0,
+      "emissive": "#ffeed6",
+      "emissiveIntensity": 1.25
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#c96f80",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f4ece6",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d4a437",
+      "roughness": 0.32,
+      "metalness": 0.85
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f80",
+        "#f4ece6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        null,
+        "#a85242",
+        "#f2e5d5",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_palace",
+      "partColors": [
+        null,
+        "#c99562",
+        "#f5eedc",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.18,
+        0.96
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.14,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        2.35,
+        0.22
+      ],
+      "pos": [
+        -0.82,
+        1.48,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.1,
+        0.28
+      ],
+      "pos": [
+        -0.82,
+        2.66,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        1.48,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.56,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        1.36
+      ],
+      "pos": [
+        0,
+        1.56,
+        0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        1.36
+      ],
+      "pos": [
+        0,
+        1.56,
+        -0.095
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.1,
+        1.18
+      ],
+      "pos": [
+        0,
+        2.76,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.12,
+          0
+        ],
+        [
+          1.12,
+          0
+        ],
+        [
+          0.75,
+          0.32
+        ],
+        [
+          0,
+          0.5
+        ],
+        [
+          -0.75,
+          0.32
+        ]
+      ],
+      "depth": 0.96,
+      "pos": [
+        0,
+        2.81,
+        -0.48
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.06,
+          0
+        ],
+        [
+          0.085,
+          0.08
+        ],
+        [
+          0.04,
+          0.18
+        ],
+        [
+          0.05,
+          0.24
+        ],
+        [
+          0.008,
+          0.34
+        ]
+      ],
+      "pos": [
+        0,
+        3.31,
+        0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.055,
+        0.16
+      ],
+      "pos": [
+        -0.95,
+        2.89,
+        0
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.18,
+        0.96
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        2.35,
+        0.22
+      ],
+      "pos": [
+        -0.82,
+        1.48,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        1.48,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.56,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        1.36
+      ],
+      "pos": [
+        0,
+        1.56,
+        0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.1,
+        1.18
+      ],
+      "pos": [
+        0,
+        2.76,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.12,
+          0
+        ],
+        [
+          1.12,
+          0
+        ],
+        [
+          0.75,
+          0.32
+        ],
+        [
+          0,
+          0.5
+        ],
+        [
+          -0.75,
+          0.32
+        ]
+      ],
+      "depth": 0.96,
+      "pos": [
+        0,
+        2.81,
+        -0.48
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        2.35,
+        0.22
+      ],
+      "pos": [
+        -0.82,
+        1.48,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        1.48,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.56,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        1.36
+      ],
+      "pos": [
+        0,
+        1.56,
+        0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.1,
+        1.18
+      ],
+      "pos": [
+        0,
+        2.76,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      1.56,
+      0.14
+    ]
+  },
+  "notes": "Reference: Jaipur Walled City illuminated tourist wayfinding map pavilion (2.36x3.65m) with sandstone pillars, pitched Rajput canopy & brass kalash finials. class:hero justified: detailed architectural tourist landmark."
+}

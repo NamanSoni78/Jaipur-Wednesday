@@ -1,0 +1,244 @@
+{
+  "id": "signage.wallart.cinema.cutout.a",
+  "label": "Freestanding Tall Bollywood Cinema Banner Board",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "wallart",
+    "cinema",
+    "hoarding",
+    "vintage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.94,
+    3.4484,
+    1.7411
+  ],
+  "materials": [
+    {
+      "tex": "signage/art_movie_action_a",
+      "color": "#ffffff",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_wood_frame_a",
+      "color": "#5c3a21",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#4d4a46",
+      "roughness": 0.4,
+      "metalness": 0.78
+    },
+    {
+      "color": "#fff3c4",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffca5c",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_frame",
+      "partColors": [
+        "#ffffff",
+        "#5c3a21",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_marquee",
+      "partColors": [
+        "#ffffff",
+        "#7a1c24",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#dfd5c0",
+        "#4d3d30",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        2.8,
+        0.09
+      ],
+      "pos": [
+        0,
+        1.9684,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.94,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        3.3984,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.94,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.5384,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.68,
+        2.68
+      ],
+      "pos": [
+        0,
+        1.9684,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.075,
+        3.02
+      ],
+      "pos": [
+        -0.648,
+        1.5784,
+        -0.09
+      ],
+      "seg": 7,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.055,
+        1.1
+      ],
+      "pos": [
+        -0.648,
+        0.5184,
+        -0.58
+      ],
+      "rot": [
+        26,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        2.8,
+        0.09
+      ],
+      "pos": [
+        0,
+        1.9684,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.68,
+        2.68
+      ],
+      "pos": [
+        0,
+        1.9684,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.075,
+        3.02
+      ],
+      "pos": [
+        -0.648,
+        1.5784,
+        -0.09
+      ],
+      "seg": 7,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        2.8,
+        0.09
+      ],
+      "pos": [
+        0,
+        1.9684,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.68,
+        2.68
+      ],
+      "pos": [
+        0,
+        1.9684,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Classic Indian hand-painted Bollywood cinema hoarding (1.8x2.8m) on timber frame with warm marquee bulbs. Artwork: signage/art_movie_action_a."
+}

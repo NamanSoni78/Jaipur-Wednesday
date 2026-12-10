@@ -1,0 +1,199 @@
+{
+  "id": "signage.wallart.govt.scheme.a",
+  "label": "Government Health & Welfare Scheme Information Board",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "wallart",
+    "civic",
+    "govt",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.75,
+    2.38,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "signage/wallart_school_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#0d4a8a",
+      "roughness": 0.4,
+      "metalness": 0.78
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#ffffff",
+        "#0d4a8a",
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#ffffff",
+        "#0d4a8a",
+        null
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#e2d9c6",
+        "#555a60",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.16,
+        0.34
+      ],
+      "pos": [
+        -0.665,
+        0.08,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.044,
+        2.38
+      ],
+      "pos": [
+        -0.665,
+        1.19,
+        0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        0.98,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.67,
+        0.9
+      ],
+      "pos": [
+        0,
+        1.84,
+        0.032
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.044,
+        2.38
+      ],
+      "pos": [
+        -0.665,
+        1.19,
+        0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        0.98,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.67,
+        0.9
+      ],
+      "pos": [
+        0,
+        1.84,
+        0.032
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        0.98,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.67,
+        0.9
+      ],
+      "pos": [
+        0,
+        1.84,
+        0.032
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Generic government public scheme information twin-pole board (1.75x2.33m)."
+}
