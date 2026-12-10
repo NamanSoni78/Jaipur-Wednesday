@@ -1,0 +1,304 @@
+{
+  "id": "vegetation.ground.verge.module",
+  "label": "Roadside Grass Verge (module)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "grass",
+    "verge",
+    "road",
+    "strip",
+    "urban",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.35,
+    0.45,
+    0.7
+  ],
+  "materials": [
+    {
+      "color": "#7a6a52",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/grass_mixed_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_gold_mix",
+      "partColors": [
+        null,
+        "#d8e0b0"
+      ]
+    },
+    {
+      "name": "monsoon",
+      "partColors": [
+        null,
+        "#a8cc98"
+      ]
+    },
+    {
+      "name": "dry_gold",
+      "partColors": [
+        null,
+        "#e8d8a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        0.175,
+        0.015,
+        0.0394
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        -1.325,
+        0.225,
+        -0.0606
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        -0.215,
+        0.225,
+        0.0694
+      ],
+      "rot": [
+        0,
+        47,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        0.895,
+        0.225,
+        -0.0006
+      ],
+      "rot": [
+        0,
+        94,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        -0.995,
+        0.225,
+        0.1294
+      ],
+      "rot": [
+        0,
+        141,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        0.115,
+        0.225,
+        0.0594
+      ],
+      "rot": [
+        0,
+        188,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        1.225,
+        0.225,
+        -0.0106
+      ],
+      "rot": [
+        0,
+        235,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        0.175,
+        0.015,
+        0.0394
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        -0.215,
+        0.225,
+        0.0694
+      ],
+      "rot": [
+        0,
+        47,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        -0.995,
+        0.225,
+        0.1294
+      ],
+      "rot": [
+        0,
+        141,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        1.225,
+        0.225,
+        -0.0106
+      ],
+      "rot": [
+        0,
+        235,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        0.175,
+        0.015,
+        0.0394
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        0.895,
+        0.225,
+        -0.0006
+      ],
+      "rot": [
+        0,
+        94,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.45
+      ],
+      "pos": [
+        1.225,
+        0.225,
+        -0.0106
+      ],
+      "rot": [
+        0,
+        235,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the grass strip between kerb and plot wall \u2014 scattered mixed tufts along a soil band."
+}

@@ -1,0 +1,402 @@
+{
+  "id": "vegetation.tree.champa.leafy",
+  "label": "Champa Frangipani (leafy)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "frangipani",
+    "temple",
+    "garden",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.0,
+    4.9,
+    3.0
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#a89880",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/bush_chandni_cutout",
+      "color": "#e8e0d0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_bloom",
+      "partColors": [
+        null,
+        "#f8f0e8"
+      ]
+    },
+    {
+      "name": "pink_center",
+      "partColors": [
+        null,
+        "#f0e0d8"
+      ]
+    },
+    {
+      "name": "leafy_green",
+      "partColors": [
+        null,
+        "#c0d0a8"
+      ]
+    },
+    {
+      "name": "bare_winter",
+      "partColors": [
+        null,
+        "#d8d0c0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.09,
+        2.4
+      ],
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.08,
+        1.2
+      ],
+      "pos": [
+        -0.28,
+        2.9,
+        0.12
+      ],
+      "rot": [
+        0,
+        0,
+        40
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.08,
+        1.0
+      ],
+      "pos": [
+        0.28,
+        2.82,
+        -0.1
+      ],
+      "rot": [
+        0,
+        0,
+        -42
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        -0.5,
+        3.4,
+        0.18
+      ],
+      "rot": [
+        0,
+        0,
+        55
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.06,
+        0.6
+      ],
+      "pos": [
+        0.52,
+        3.25,
+        -0.18
+      ],
+      "rot": [
+        0,
+        0,
+        -58
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.1,
+        2.1
+      ],
+      "pos": [
+        0,
+        4.15,
+        0
+      ],
+      "rot": [
+        72,
+        25,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.09,
+        2.4
+      ],
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.08,
+        1.2
+      ],
+      "pos": [
+        -0.28,
+        2.9,
+        0.12
+      ],
+      "rot": [
+        0,
+        0,
+        40
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.08,
+        1.0
+      ],
+      "pos": [
+        0.28,
+        2.82,
+        -0.1
+      ],
+      "rot": [
+        0,
+        0,
+        -42
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15400000000000003,
+        0.099,
+        2.4
+      ],
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.09,
+        1.1
+      ],
+      "pos": [
+        -0.25,
+        2.85,
+        0.1
+      ],
+      "rot": [
+        0,
+        0,
+        40
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.09,
+        1.0
+      ],
+      "pos": [
+        0.25,
+        2.8,
+        -0.1
+      ],
+      "rot": [
+        0,
+        0,
+        -40
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.85,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: champa (plumeria/frangipani) \u2014 the temple-garden tree with thick succulent branches and white-pink scented flowers; leafless for months, then glossy leaves."
+}

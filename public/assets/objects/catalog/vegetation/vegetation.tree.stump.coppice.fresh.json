@@ -1,0 +1,364 @@
+{
+  "id": "vegetation.tree.stump.coppice.fresh",
+  "label": "Eucalyptus Coppice Stump (fresh)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "stump",
+    "coppice",
+    "eucalyptus",
+    "cleared",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.47,
+    1.35,
+    0.82
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_eucalyptus_cutout",
+      "color": "#c8d8c0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_shoots",
+      "partColors": [
+        null,
+        "#c8e0b0"
+      ]
+    },
+    {
+      "name": "dusty_shoots",
+      "partColors": [
+        null,
+        "#d0d0a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.18,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.12
+      ],
+      "rot": [
+        -6,
+        0,
+        -7.5
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.8
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.12
+      ],
+      "rot": [
+        -32,
+        0.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        0.114,
+        0.75,
+        0.037
+      ],
+      "rot": [
+        0,
+        0,
+        -2.5
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.8
+      ],
+      "pos": [
+        0.114,
+        0.9,
+        0.037
+      ],
+      "rot": [
+        -20,
+        72.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        0.071,
+        0.75,
+        -0.097
+      ],
+      "rot": [
+        6,
+        0,
+        2.5
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.8
+      ],
+      "pos": [
+        0.071,
+        0.9,
+        -0.097
+      ],
+      "rot": [
+        -32,
+        144.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        -0.071,
+        0.75,
+        -0.097
+      ],
+      "rot": [
+        -6,
+        0,
+        7.5
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.8
+      ],
+      "pos": [
+        -0.071,
+        0.9,
+        -0.097
+      ],
+      "rot": [
+        -20,
+        216.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        -0.114,
+        0.75,
+        0.037
+      ],
+      "rot": [
+        0,
+        0,
+        -7.5
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.8
+      ],
+      "pos": [
+        -0.114,
+        0.9,
+        0.037
+      ],
+      "rot": [
+        -32,
+        288.0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.18,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.8
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.12
+      ],
+      "rot": [
+        -32,
+        0.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.8
+      ],
+      "pos": [
+        0.114,
+        0.9,
+        0.037
+      ],
+      "rot": [
+        -20,
+        72.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.8
+      ],
+      "pos": [
+        0.071,
+        0.9,
+        -0.097
+      ],
+      "rot": [
+        -32,
+        144.0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.18,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.8
+      ],
+      "pos": [
+        -0.114,
+        0.9,
+        0.037
+      ],
+      "rot": [
+        -32,
+        288.0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: cut-back eucalyptus/nilgiri \u2014 stumps coppicing with a shock of new shoots after the saw; common after storm clearing."
+}

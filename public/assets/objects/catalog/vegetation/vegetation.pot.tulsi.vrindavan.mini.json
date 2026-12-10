@@ -1,0 +1,236 @@
+{
+  "id": "vegetation.pot.tulsi.vrindavan.mini",
+  "label": "Tulsi Vrindavan Mini",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tulsi",
+    "sacred",
+    "courtyard",
+    "mini",
+    "class:default"
+  ],
+  "bbox": [
+    0.32,
+    0.53,
+    0.32
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#ece8dc",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#c85a3a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/tulsi_plant_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "whitewash",
+      "partColors": [
+        null,
+        null,
+        "#c8e0b0"
+      ]
+    },
+    {
+      "name": "aged",
+      "partColors": [
+        "#d8d0c0",
+        "#b0503a",
+        "#d0c8a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.12,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.12,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: the small chowki vrindavan for tight courtyards and shop corners."
+}

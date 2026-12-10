@@ -1,0 +1,106 @@
+{
+  "id": "vegetation.tree.palm.stump",
+  "label": "Palm Stump",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "palm",
+    "stump",
+    "cleared",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    0.43,
+    0.4
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_palm_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_cut",
+      "partColors": [
+        "#c8b898"
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#b0a890"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.2,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.41,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.2,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.2,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: cut palm stump; fibrous ringed sides."
+}

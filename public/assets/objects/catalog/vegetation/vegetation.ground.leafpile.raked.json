@@ -1,0 +1,104 @@
+{
+  "id": "vegetation.ground.leafpile.raked",
+  "label": "Raked Leaf Pile",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "leaves",
+    "pile",
+    "garden",
+    "autumn",
+    "class:default"
+  ],
+  "bbox": [
+    0.96,
+    0.19,
+    0.96
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/dry_leaves_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brown_ochre",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "pale_dry",
+      "partColors": [
+        "#e0d0b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.02,
+          0.0
+        ],
+        [
+          0.3,
+          0.004
+        ],
+        [
+          0.42,
+          0.1
+        ],
+        [
+          0.48,
+          0.16
+        ],
+        [
+          0.42,
+          0.19
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.42,
+        0.48,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.42,
+        0.48,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: the mali's raked leaf heap under the pilkhan."
+}

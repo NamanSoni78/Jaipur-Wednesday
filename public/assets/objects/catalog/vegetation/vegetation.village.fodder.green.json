@@ -1,0 +1,195 @@
+{
+  "id": "vegetation.village.fodder.green",
+  "label": "Green Fodder Bundle",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "fodder",
+    "cattle",
+    "village",
+    "green",
+    "class:default"
+  ],
+  "bbox": [
+    0.7,
+    0.45,
+    0.7
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/straw_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_sugarcane_cutout",
+      "color": "#b8d898",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#d0c0a0",
+        "#d0c0a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.02,
+          0.0
+        ],
+        [
+          0.175,
+          0.004
+        ],
+        [
+          0.35,
+          0.18
+        ],
+        [
+          0.26249999999999996,
+          0.3
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.315,
+        0.33249999999999996,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.02,
+          0.0
+        ],
+        [
+          0.175,
+          0.004
+        ],
+        [
+          0.35,
+          0.18
+        ],
+        [
+          0.26249999999999996,
+          0.3
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.02,
+          0.0
+        ],
+        [
+          0.175,
+          0.004
+        ],
+        [
+          0.35,
+          0.18
+        ],
+        [
+          0.26249999999999996,
+          0.3
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: fodder bundles \u2014 green berseem/alfalfa and dry bhusa heaps tied for the cattle shed and doodhwalas."
+}

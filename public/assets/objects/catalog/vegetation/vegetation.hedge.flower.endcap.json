@@ -1,0 +1,148 @@
+{
+  "id": "vegetation.hedge.flower.endcap",
+  "label": "Flowering Hedge End-Cap",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "endcap",
+    "garden",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.62,
+    0.78,
+    0.57
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bush_hibiscus_cutout",
+      "color": "#d0c8b8",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#44543a",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_bloom",
+      "partColors": [
+        "#ffb0a0",
+        null
+      ]
+    },
+    {
+      "name": "dusty_bloom",
+      "partColors": [
+        "#e0d0c0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "sphere",
+      "size": [
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the rounded hedge end where trimmed runs stop at gates."
+}

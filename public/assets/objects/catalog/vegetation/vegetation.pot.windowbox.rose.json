@@ -1,0 +1,206 @@
+{
+  "id": "vegetation.pot.windowbox.rose",
+  "label": "Window Box (rose)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "windowbox",
+    "balcony",
+    "rose",
+    "garden",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.8,
+    0.33,
+    0.32
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/cement_pot_a",
+      "color": "#c8b8a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/rose_bed_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "full_bloom",
+      "partColors": [
+        null,
+        "#e88888"
+      ]
+    },
+    {
+      "name": "terracotta_box",
+      "partColors": [
+        "#b87858",
+        "#e88888"
+      ]
+    },
+    {
+      "name": "teal_box",
+      "partColors": [
+        "#3f7f86",
+        "#e88888"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.0099
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.02,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.165,
+        -0.0099
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.72,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0101
+      ],
+      "rot": [
+        82,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.0299
+      ],
+      "rot": [
+        -82,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.0099
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.02,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.165,
+        -0.0099
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.72,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0101
+      ],
+      "rot": [
+        82,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.0099
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.72,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0101
+      ],
+      "rot": [
+        82,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: window box planted at sills and grille ledges."
+}

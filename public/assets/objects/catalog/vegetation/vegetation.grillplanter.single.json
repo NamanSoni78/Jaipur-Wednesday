@@ -1,0 +1,183 @@
+{
+  "id": "vegetation.grillplanter.single",
+  "label": "Window Grill Planter (single)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "planter",
+    "grill",
+    "window",
+    "old_city",
+    "balcony",
+    "class:default"
+  ],
+  "bbox": [
+    0.34,
+    0.36,
+    0.24
+  ],
+  "materials": [
+    {
+      "color": "#5a5a5a",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "vegetation/terracotta_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/bush_chandni_cutout",
+      "color": "#f0ece0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_chandni",
+      "partColors": [
+        null,
+        null,
+        "#f8f4ec"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        "#c8b8a8",
+        "#e0dcd0"
+      ]
+    },
+    {
+      "name": "painted_pots",
+      "partColors": [
+        null,
+        "#3f7f86",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.006,
+          0.0
+        ],
+        [
+          0.06,
+          0.004
+        ],
+        [
+          0.075,
+          0.02
+        ],
+        [
+          0.095,
+          0.13
+        ],
+        [
+          0.105,
+          0.16
+        ]
+      ],
+      "seg": 7,
+      "mat": 1,
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: pots standing on the old-city window grille (jaali ke lohe) \u2014 chandni and money plants at first-floor sills. Ledge at 0.9m (window-sill height)."
+}

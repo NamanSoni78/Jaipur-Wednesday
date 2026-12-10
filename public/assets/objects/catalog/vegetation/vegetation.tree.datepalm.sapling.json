@@ -1,0 +1,176 @@
+{
+  "id": "vegetation.tree.datepalm.sapling",
+  "label": "Date Palm Sapling",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "palm",
+    "sapling",
+    "date",
+    "nursery",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.9,
+    1.14,
+    0.95
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_palm_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_datepalm_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "bluish_green",
+      "partColors": [
+        null,
+        "#c8d0b8"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        "#d8cfa0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.07,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "rot": [
+        -35,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.85,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.72,
+        0
+      ],
+      "rot": [
+        -28,
+        72,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.68,
+        0
+      ],
+      "rot": [
+        -42,
+        144,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.07,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.06,
+        0.55
+      ],
+      "pos": [
+        0.12,
+        0.28,
+        0.08
+      ],
+      "rot": [
+        0,
+        0,
+        -6
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.08,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: date palm nursery sapling; few fronds on a short spear."
+}

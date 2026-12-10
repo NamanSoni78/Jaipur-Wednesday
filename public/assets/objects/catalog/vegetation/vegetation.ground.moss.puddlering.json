@@ -1,0 +1,111 @@
+{
+  "id": "vegetation.ground.moss.puddlering",
+  "label": "Monsoon Puddle Moss Ring",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "moss",
+    "puddle",
+    "monsoon",
+    "ground",
+    "decal",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.03,
+    1.0
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/moss_patch_a",
+      "color": "#88a878",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "wet_green",
+      "partColors": [
+        "#98b888"
+      ]
+    },
+    {
+      "name": "dark_shade",
+      "partColors": [
+        "#689068"
+      ]
+    },
+    {
+      "name": "drying",
+      "partColors": [
+        "#b0a880"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.04,
+          0.0
+        ],
+        [
+          0.2,
+          0.004
+        ],
+        [
+          0.24,
+          0.012
+        ],
+        [
+          0.42,
+          0.014
+        ],
+        [
+          0.5,
+          0.02
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.42,
+        0.5,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.007,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.42,
+        0.5,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.007,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: the moss ring left around drying July puddles \u2014 green fringe on damp ground."
+}
