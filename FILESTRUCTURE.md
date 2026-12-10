@@ -29,7 +29,16 @@ jaipur-wednesday/
 │   ├── WO-A-engine-fixes.md   # V0.1.1: sky/PCF/lab-params work order (executed)
 │   └── WO-B-worker-uv-fix.md  # V0.1.1: BUG-0011 per-floor UV work order (executed)
 │
+├── fleet/                     # V0.11.1: 14-agent fleet (10 GLM areas + 4 Gemini tracks)
+│   ├── README.md              # fleet index + MERGE PROTOCOL (orchestrator reads at merge time)
+│   ├── SHARED_RULES.md        # deep context every agent must read: contracts, ownership, QA, PR protocol
+│   ├── work1.md ... work10.md # GLM area work orders (a1..a10)
+│   ├── work11.md ... work14.md# Gemini quality-track work orders (ground/water, sky/materials, perf, lighting)
+│   └── reports/               # per-agent reports (wN-*.md + area report JSONs) — NO shared-file appends
+│
 ├── scripts/
+│   ├── fleet/
+│   │   └── compute_areas.py   # generates public/world/areas.json (10 areas tile the grid; no overlaps)
 │   ├── pipeline/              # Python: real Jaipur data pipeline (owner: agent A / future sessions)
 │   │   ├── requirements.txt
 │   │   ├── 00_download.py     # Overture themes + Copernicus GLO-30 DEM for the 8x8 km box
@@ -41,6 +50,10 @@ jaipur-wednesday/
 │   │   ├── 06_heroes.py       # V0.11: hero landmarks — DEM-traced Nahargarh/Jaigarh walls +
 │   │   │                       # ridge connector, procedural 5-tier Hawa Mahal, Jal Mahal base,
 │   │   │                       # named-monument upgrades, suppression (idempotent chunk patcher)
+│   │   ├── 07_area_overrides.py  # V0.11.1: rule-based per-area building override patcher
+│   │   │                       # (fleet W1-W10 write areas/aN_rules.json; stats/dry-run/apply)
+│   │   ├── areas/              # per-area rule files (a1..a10_rules.json) — one owner each
+│   │   │   └── a3_rules.example.json  # example + smoke test (bazaar shopfronts, pink jitter)
 │   │   └── run_all.sh          # full pipeline (run 06_heroes.py after this)
 │   ├── atlas/                 # Python: texture atlas generator (CC0 sources + Jaipur facades)
 │   │   └── qa.py               # seam QA: per-line P99 relative metric + VLM wrap waiver

@@ -4,6 +4,34 @@
 
 ---
 
+## [V0.11.1] 2026-12-10 — Session 4: FLEET DISPATCH (14-agent parallel upgrade prep)
+
+**Goal:** fix the critical real-GPU regressions the user reported (20 FPS at min RD, day/night look, heroGLB corruption) and build the shared infrastructure + work orders for the 14-agent fleet (10 GLM area agents + 4 Gemini quality tracks).
+
+### Done this session
+- **Real-GPU bug triage from user's 4 screenshots:** 20 FPS at min RD (BUG-0019), day white-out is REAL not SWGL-only (BUG-0021 supersedes BUG-0018's "sandbox-only" theory), night bad (BUG-0022), plain-box facades (BUG-0023), overlaps (BUG-0024), buried houses (BUG-0025), water (BUG-0026), ground (BUG-0027). All logged in Bugfix.md, assigned to fleet work orders.
+- **BUG-0019 FIXED:** ring radii now scale with render distance (`setRingRadii` in chunkStreamer.ts); slider + URL `rd` range 80–2600 m; rd=80 → ~1 full-detail chunk. rd=2000 reproduces old behavior exactly.
+- **BUG-0020 FIXED:** heroGLB.ts lines 68/84 were corrupted in the V0.11 push (file couldn't compile — the push shipped without a final tsc gate). Fixed; ALSO upgraded to multi-manifest loading (`manifest.json` + `a1..a10.json` + `w11..w14.json` merged) so fleet agents each own their hero file with zero merge conflicts.
+- **Worker ops extended:** building records gained `g` (street-level ground-floor tile — shopfront/arcade bases) and `rt` (forced roof tile). Backwards compatible; UV harness 400/400 PASS.
+- **Area system:** `scripts/fleet/compute_areas.py` → `public/world/areas.json` — 10 areas tile the 20×20 grid exactly (no overlap/gaps), each with chunk list, building counts, landmark list. Ownership = file-level, so 10 parallel PRs can't collide.
+- **Rule engine:** `scripts/pipeline/07_area_overrides.py` — area agents write JSON rules (`scripts/pipeline/areas/aN_rules.json`) with worker-identical seeded rng, matchers (chunk/worldRect/role/height/floors/area/effective-tile/nm/nearRoad/inZone/p/ovAbsent) and ops (t/g/rt/c/rc/f/rf/ch/cr/r/hSet/hAdd/mh/mark), plus per-building overrides and hero-site suppression. Tile names validated against atlas.json. End-to-end tested on a3 (dry-run + real apply + UV harness PASS + revert).
+  - KEY FINDING: walled-city Overture roles are 99% `residential` and bazaar streets are road class 5–6 — street-front rules must match by `nearRoad` distance (~12 m, all classes), NOT by role.
+- **Fleet docs:** `fleet/SHARED_RULES.md` (deep context + contracts + ownership + QA + PR protocol), `fleet/README.md` (merge protocol), `fleet/work1..10.md` (GLM area work orders), `fleet/work11..14.md` (Gemini quality tracks). Delivered as a ZIP to the user; agents also find them in the repo.
+- **Contracts updated:** SPEC-WORLD-DATA §4 (override/hero ops incl. `g`/`rt`/`ov` + area ownership), SPEC-ENGINE §9 (ring scaling) + §9a (hero multi-manifest).
+
+### Decisions (locked)
+1. **Fleet = 14 parallel PRs**: W1–W10 = geographic areas (own only their area's chunk files + `areas/aN_rules.json` + `heroes/aN.json` + `heroes/aN_*.glb` + `fleet/reports/wN-*.md`); W11 = ground/placement/water; W12 = sky/atmosphere/world materials; W13 = performance; W14 = lighting/bloom/shadows/grade. Shared engine code is FROZEN for area agents; only W11–W14 may edit it, in disjoint file sets where possible.
+2. **All reports go to per-agent files** (`fleet/reports/wN-*.md`), NOT appended to worklog.md/Bugfix.md (avoids 14-way merge conflicts on shared files; the orchestrator consolidates at merge time).
+3. **Area agents never rebuild the shared atlas** — they work with the 16 existing facade tiles + color/roof/parapet/shopfront ops; atlas v2 is W12's track.
+4. **QA on every PR:** `npx tsc --noEmit`, `node --check public/workers/chunkWorker.js`, `node scripts/qa/test_worker_uvs.js`, and screenshots via `scripts/qa/run_battery_v2.sh`-style lab URLs. No push without the gate (BUG-0020 lesson).
+
+### Handoff (fleet merge session)
+- All 14 work orders + shared rules are in `fleet/`. The user dispatches them to 14 agent instances with the PAT.
+- Merge order suggestion: W13 (perf budgets) → W12 (materials/atmosphere) → W11 (placement/ground/water) → W14 (post/lighting last, it touches the same composer files as none else) → W1..W10 (areas are data-only, merge trivially in any order).
+- Watch: engine files touched by W11–W14 (`sky.ts`/`postfx.ts` vs `water.ts`/`chunkWorker.js` vs `engine.ts`) — see SHARED_RULES ownership table for the exact split.
+
+---
+
 ## [V0.11] 2026-12-10 — Session 3: HERO LANDMARKS (fort walls, Hawa Mahal, Jal Mahal, water polish)
 
 **Goal:** V0.11 world polish — hero landmarks so the city reads as JAIPUR, not a generic Indian city.

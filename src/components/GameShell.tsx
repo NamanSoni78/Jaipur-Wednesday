@@ -120,7 +120,7 @@ function parseLabParams(search: string): LabParams | null {
   if (t !== undefined) lab.t = t;
   const pr = num("pr", 0.25, 4);
   if (pr !== undefined) lab.pr = pr;
-  const rd = num("rd", 1200, 2600);
+  const rd = num("rd", 80, 2600);
   if (rd !== undefined) lab.rd = rd;
   const fog = num("fog", 0, 100);
   if (fog !== undefined) lab.fog = fog;
@@ -640,9 +640,9 @@ export default function GameShell() {
               <input
                 className="jw-range"
                 type="range"
-                min={1200}
+                min={80}
                 max={2600}
-                step={50}
+                step={20}
                 value={settings.renderDistance}
                 onChange={(e) => applySetting("renderDistance", Number(e.target.value))}
               />

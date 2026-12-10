@@ -70,7 +70,9 @@ Chunk-local origin: `X0 = -4000+400·i` (west edge), `Z0 = -4000+400·j` (north 
 {
   "v": 1, "i": 5, "j": 9,
   "b":  [ { "p": [lx,lz, lx,lz, ...], "h": 1250, "f": 4, "mh": 0,
-            "c": [218,140,126], "rc": [190,120,100], "r": 0, "rf": 0, "nm": "optional" } ],
+            "c": [218,140,126], "rc": [190,120,100], "r": 0, "rf": 0, "nm": "optional",
+            "t": "pink_jharokha", "g": "shopfront_v2", "rt": "sandstone_slab",
+            "cr": 0, "ch": 0, "ov": "rule-id" } ],
   "rd": [ { "pts": [lx,lz, lx,lz, ...], "w": 1400, "cl": 2, "ow": 0, "nm": "MI Road" } ],
   "wa": [ { "p": [lx,lz, ...], "lvl": 1780 } ],
   "zn": [ { "p": [lx,lz, ...], "t": 1 } ],
@@ -81,6 +83,9 @@ Chunk-local origin: `X0 = -4000+400·i` (west edge), `Z0 = -4000+400·j` (north 
 ```
 
 - `b` buildings: `p` closed footprint ring (no repeated last point), ≥3 points, simplified (Douglas-Peucker 0.2 m), area ≥ 4 m². `h` = height cm (≥200), `f` = floors int, `mh` = min-height cm (building_parts above ground), `c`/`rc` = facade/roof RGB 0-255, `r` = role index (manifest.roles), `rf` = roof style index, `nm` = optional display name (≤48 chars).
+  - **Override/hero ops** (all optional; set by `06_heroes.py` and `07_area_overrides.py`, consumed by chunkWorker.js):
+    `t` = forced facade tile name (atlas.json facades.tiles key) · `g` = street-level ground-floor tile name (floor 0 only — shopfronts/arcades; V0.11.1) · `rt` = forced roof tile name (roofs.tiles key) · `cr` = 1 crenellated parapet (merlons, ring ≤2) · `ch` = chhatri count override (ring 1) · `hx` = 1 hero-injected record (stripped + re-injected by 06_heroes.py; never suppressed) · `up` = 1 upgraded monument (never suppressed) · `ov` = area-override rule id (set by 07_area_overrides.py; used for idempotent re-runs via `ovAbsent`).
+  - Ownership: chunk files belong to exactly ONE fleet area — see `public/world/areas.json` (10 areas tile the 20×20 grid; parallel agents patch disjoint files).
 - `rd` roads: `pts` polyline ≥2 points (in chunk-local cm, clipped at chunk edges — a road crossing a boundary appears in BOTH chunks with points exactly on the shared edge so the engine can weld), `w` = full width cm, `cl` = class index, `ow` = 1 if one-way, `nm` optional.
 - `wa` water: polygon ring; `lvl` = flat surface elevation in cm (RELATIVE, same datum as heightmap) = median DEM elevation sampled along the polygon boundary.
 - `zn` zones: polygon ring, `t` = zoneTypes index. Zones are clipped at chunk edges (allowed to be cut).

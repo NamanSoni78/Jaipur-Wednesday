@@ -631,6 +631,12 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
       ? tileOf(AT.facades, b.t, "plaster_cream")   // hero override (V0.11)
       : tileOf(AT.facades, pickFacade(rng, role, hM, floors, c), "plaster_cream");
     var roofTile = tileOf(AT.roofs, pickRoof(role, c), "gravel_flat");
+    // V0.11.1 area-override ops (applied by scripts/pipeline/07_area_overrides.py):
+    //   g  = street-level ground-floor facade tile (shopfronts, arcade bases)
+    //   rt = forced roof tile
+    var groundTile = null;
+    if (b.g && AT.facades.tiles[b.g]) groundTile = tileOf(AT.facades, b.g, "plaster_cream");
+    if (b.rt && AT.roofs.tiles[b.rt]) roofTile = tileOf(AT.roofs, b.rt, "gravel_flat");
     var u0 = (seed * 0.37) % 1;
     // BUG-0011: facade tile layout (atlas.json params floorsPerTile=2,
     // floorM=3.2, facadeTileWorldWidthM=4.0) — walls are emitted as PER-FLOOR
@@ -668,21 +674,23 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
         // per-floor strips: floor fl samples the v-band
         // [(fl % 2) * 0.5, +0.5] of the tile (pattern repeats every 2 floors);
         // the last strip takes the remainder up to `top`, and a short single
-        // floor still gets its FULL band (squash beats a flat-color crop)
+        // floor still gets its FULL band (squash beats a flat-color crop).
         for (var fl = 0; fl < floors; fl++) {
+          // floor 0 uses the street-level tile when the `g` op is set
+          var stripTile = fl === 0 && groundTile ? groundTile : facadeTile;
           var y0 = base + fl * FLOOR_M;
           var y1 = fl === floors - 1 ? top : base + (fl + 1) * FLOOR_M;
           if (y1 - y0 <= 0) continue; // guard: never emit an inverted strip
           var vA = (fl % 2) * 0.5;
           var vB = vA + 0.5;
           // quad: A=pi_bottom B=pj_bottom C=pj_top D=pi_top; tris (B,A,C)(A,D,C)
-          var t0 = tileUV(uA, vA, facadeTile, AT.facades);
+          var t0 = tileUV(uA, vA, stripTile, AT.facades);
           var uvA0 = [t0[0], t0[1]];
-          var t1 = tileUV(uB, vA, facadeTile, AT.facades);
+          var t1 = tileUV(uB, vA, stripTile, AT.facades);
           var uvB0 = [t1[0], t1[1]];
-          var t2 = tileUV(uB, vB, facadeTile, AT.facades, true);
+          var t2 = tileUV(uB, vB, stripTile, AT.facades, true);
           var uvB1 = [t2[0], t2[1]];
-          var t3 = tileUV(uA, vB, facadeTile, AT.facades, true);
+          var t3 = tileUV(uA, vB, stripTile, AT.facades, true);
           var uvA1 = [t3[0], t3[1]];
           var i0 = gb.v;
           gb.v += 4;

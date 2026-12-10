@@ -137,8 +137,10 @@ export class ChunkStreamer {
   private readonly chunkSizeM: number;
   private readonly halfSizeM: number;
 
-  private r3M: number;
-  private disposeM: number;
+  private r1M!: number;
+  private r2M!: number;
+  private r3M!: number;
+  private disposeM!: number;
 
   private readonly chunks = new Map<number, ChunkRec>();
   private readonly workers: Worker[] = [];
@@ -185,8 +187,7 @@ export class ChunkStreamer {
     this.gridN = manifest.gridN;
     this.chunkSizeM = manifest.chunkSizeM;
     this.halfSizeM = manifest.sizeM / 2;
-    this.r3M = renderDistanceM;
-    this.disposeM = renderDistanceM + DISPOSE_MARGIN_M;
+    this.setRingRadii(renderDistanceM);
 
     const url = resolveUrl("workers/chunkWorker.js");
     for (let w = 0; w < WORKER_COUNT; w++) {
@@ -243,9 +244,25 @@ export class ChunkStreamer {
     }
   }
 
-  setRenderDistance(d: number): void {
-    this.r3M = Math.max(R2_M + 50, d);
+  /**
+   * Ring radii scale WITH the render distance (BUG-0019): R1/R2 used to be
+   * fixed at 700/1400 m so a small rd never reduced the streamed detail —
+   * the user still paid full tri/draw-call cost at "minimum". Now:
+   *   r1 = min(700, max(rd, 350))  — 350 floor keeps the camera's own chunk
+   *                                (center up to ~283 m away) at full detail
+   *   r2 = min(1400, max(r1 + 50, rd))
+   *   r3 = max(r2 + 50, rd)
+   * rd = 2000 (default) reproduces the old 700/1400/2000 exactly.
+   */
+  private setRingRadii(rd: number): void {
+    this.r1M = Math.min(R1_M, Math.max(rd, 350));
+    this.r2M = Math.min(R2_M, Math.max(this.r1M + 50, rd));
+    this.r3M = Math.max(this.r2M + 50, rd);
     this.disposeM = this.r3M + DISPOSE_MARGIN_M;
+  }
+
+  setRenderDistance(d: number): void {
+    this.setRingRadii(d);
     this.lastRecomputeT = -1e9; // force recompute next update
   }
 
@@ -348,7 +365,7 @@ export class ChunkStreamer {
         }
 
         const desired: 0 | ChunkRing =
-          dist <= R1_M ? 1 : dist <= R2_M ? 2 : dist <= this.r3M ? 3 : 0;
+          dist <= this.r1M ? 1 : dist <= this.r2M ? 2 : dist <= this.r3M ? 3 : 0;
         if (desired === 0) {
           // between R3 and dispose radius: keep what we have, request nothing
           if (rec && rec.status !== "ready" && rec.status !== "disposed") {
