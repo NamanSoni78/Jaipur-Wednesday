@@ -1,0 +1,161 @@
+{
+  "id": "furniture.bedding.mattress.rolled.double.a",
+  "label": "Rolled Mattress (double)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "bedroom",
+    "bedding",
+    "class:default"
+  ],
+  "bbox": [
+    1.9,
+    0.24,
+    0.27
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "furniture/mattress_tick_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "white",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "blue_tick",
+      "partColors": [
+        "#c9d4e8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.115,
+        1.9
+      ],
+      "pos": [
+        0,
+        0.118,
+        0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "uv": {
+        "scale": [
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.118,
+        0.118,
+        1.89
+      ],
+      "pos": [
+        0,
+        0.118,
+        0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.225,
+        0.045
+      ],
+      "pos": [
+        0.532,
+        0.118,
+        0.11
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.225,
+        0.045
+      ],
+      "pos": [
+        -0.57,
+        0.118,
+        0.11
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.115,
+        1.9
+      ],
+      "pos": [
+        0,
+        0.118,
+        0
+      ],
+      "seg": 7,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.115,
+        1.9
+      ],
+      "pos": [
+        0,
+        0.118,
+        0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "notes": "Double rolled mattress, fresh from delivery."
+}

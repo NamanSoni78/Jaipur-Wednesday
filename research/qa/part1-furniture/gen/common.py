@@ -218,7 +218,10 @@ class Recipe:
                 f"{self.id}: variant {v['name']} has {len(v['partColors'])} colors, need {nmats}"
 
     def _bbox(self) -> List[float]:
+        # bbox is a promise: parts AND lod1 AND lod2 must all fit inside it
         bb = _geom.recipe_bounds(self.parts)
+        for arr in (self.lod1, self.lod2):
+            bb.add(_geom.recipe_bounds(arr))
         assert bb.valid(), f"{self.id}: empty geometry"
         assert bb.lo[1] > -0.006, f"{self.id}: geometry {bb.lo[1]*100:.1f}cm below floor"
 

@@ -1,0 +1,328 @@
+{
+  "id": "furniture.stool.wood.round.a",
+  "label": "Wooden Round Stool (4-leg)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "seating",
+    "stool",
+    "wood",
+    "class:default"
+  ],
+  "bbox": [
+    0.33,
+    0.45,
+    0.33
+  ],
+  "materials": [
+    {
+      "color": "#9a7448",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#6e4a2e"
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "black",
+      "partColors": [
+        "#3a3430"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.16,
+          0.005
+        ],
+        [
+          0.165,
+          0.02
+        ],
+        [
+          0.155,
+          0.03
+        ]
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.023,
+        0.43
+      ],
+      "pos": [
+        -0.115,
+        0.215,
+        0.115
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.023,
+        0.43
+      ],
+      "pos": [
+        0.115,
+        0.215,
+        0.115
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.023,
+        0.43
+      ],
+      "pos": [
+        -0.115,
+        0.215,
+        -0.115
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.023,
+        0.43
+      ],
+      "pos": [
+        0.115,
+        0.215,
+        -0.115
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.115
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.2,
+        -0.115
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.23
+      ],
+      "pos": [
+        0.115,
+        0.2,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.23
+      ],
+      "pos": [
+        -0.115,
+        0.2,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.16,
+          0.005
+        ],
+        [
+          0.165,
+          0.02
+        ],
+        [
+          0.155,
+          0.03
+        ]
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.024,
+        0.43
+      ],
+      "pos": [
+        -0.115,
+        0.215,
+        0.115
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.024,
+        0.43
+      ],
+      "pos": [
+        -0.115,
+        0.215,
+        -0.115
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.155,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.225,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: turn-leg teak stool, 330mm top x 450mm H — the Indian kitchen/dhaba staple; H-stretchers make it survive decades."
+}

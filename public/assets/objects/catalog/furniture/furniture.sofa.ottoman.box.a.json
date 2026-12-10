@@ -1,0 +1,208 @@
+{
+  "id": "furniture.sofa.ottoman.box.a",
+  "label": "Box Ottoman (cushion top)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "seating",
+    "ottoman",
+    "class:default"
+  ],
+  "bbox": [
+    0.5,
+    0.42,
+    0.5
+  ],
+  "materials": [
+    {
+      "color": "#b8a88f",
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "tex": "furniture/velvet_a"
+    },
+    {
+      "color": "#7a5230",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#3f4c74",
+        null
+      ]
+    },
+    {
+      "name": "mustard",
+      "partColors": [
+        "#c9973a",
+        null
+      ]
+    },
+    {
+      "name": "brick",
+      "partColors": [
+        "#8a3a34",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#3f7f86",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.24,
+          0.01
+        ],
+        [
+          0.245,
+          0.3
+        ],
+        [
+          0.235,
+          0.36
+        ],
+        [
+          0.245,
+          0.4
+        ],
+        [
+          0.0,
+          0.412
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 12,
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.024,
+        0.13
+      ],
+      "pos": [
+        -0.16,
+        0.065,
+        0.1
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.024,
+        0.13
+      ],
+      "pos": [
+        -0.16,
+        0.065,
+        -0.1
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.24,
+          0.01
+        ],
+        [
+          0.245,
+          0.38
+        ],
+        [
+          0.0,
+          0.4
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.024,
+        0.13
+      ],
+      "pos": [
+        -0.16,
+        0.065,
+        0.1
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.24,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.21,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Square ottoman 570x570x450mm with tufted-look cushion top; doubles as extra seating at parties."
+}
