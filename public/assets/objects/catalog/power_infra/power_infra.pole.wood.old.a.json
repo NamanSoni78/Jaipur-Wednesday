@@ -1,0 +1,506 @@
+{
+  "id": "power_infra.pole.wood.old.a",
+  "label": "Old Creosote Wooden Utility Pole (7.5m)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "pole",
+    "wood",
+    "heritage",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    1.46,
+    7.481,
+    0.3
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/wood_pole_a",
+      "color": "#9a8670",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#d6cec6",
+      "roughness": 0.8,
+      "metalness": 0.5
+    },
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#8c4a2b",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "creosote_brown",
+      "partColors": [
+        "#8a725a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#a89882",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "tarred_dark",
+      "partColors": [
+        "#5a4a3c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#847e74",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.145,
+        3.8
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.11,
+        3.7
+      ],
+      "pos": [
+        0.03,
+        5.62,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -1.2
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.12,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        3.75,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.09,
+        0.09
+      ],
+      "pos": [
+        0.05,
+        7.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.45,
+          6.98,
+          0.0
+        ],
+        [
+          0.04,
+          6.45,
+          0.0
+        ]
+      ],
+      "r": 0.015,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.55,
+          6.98,
+          0.0
+        ],
+        [
+          0.04,
+          6.45,
+          0.0
+        ]
+      ],
+      "r": 0.015,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        0.135
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0086,
+        0.0101,
+        0.0576
+      ],
+      "pos": [
+        -0.52,
+        7.0688,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.013,
+          0.0
+        ],
+        [
+          0.054,
+          0.0216
+        ],
+        [
+          0.023,
+          0.0432
+        ],
+        [
+          0.049,
+          0.0684
+        ],
+        [
+          0.0302,
+          0.0972
+        ],
+        [
+          0.018,
+          0.108
+        ],
+        [
+          0.0,
+          0.1116
+        ]
+      ],
+      "pos": [
+        -0.52,
+        7.0832,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0086,
+        0.0101,
+        0.0576
+      ],
+      "pos": [
+        -0.15,
+        7.0688,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.013,
+          0.0
+        ],
+        [
+          0.054,
+          0.0216
+        ],
+        [
+          0.023,
+          0.0432
+        ],
+        [
+          0.049,
+          0.0684
+        ],
+        [
+          0.0302,
+          0.0972
+        ],
+        [
+          0.018,
+          0.108
+        ],
+        [
+          0.0,
+          0.1116
+        ]
+      ],
+      "pos": [
+        -0.15,
+        7.0832,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0086,
+        0.0101,
+        0.0576
+      ],
+      "pos": [
+        0.25,
+        7.0688,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.013,
+          0.0
+        ],
+        [
+          0.054,
+          0.0216
+        ],
+        [
+          0.023,
+          0.0432
+        ],
+        [
+          0.049,
+          0.0684
+        ],
+        [
+          0.0302,
+          0.0972
+        ],
+        [
+          0.018,
+          0.108
+        ],
+        [
+          0.0,
+          0.1116
+        ]
+      ],
+      "pos": [
+        0.25,
+        7.0832,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0086,
+        0.0101,
+        0.0576
+      ],
+      "pos": [
+        0.62,
+        7.0688,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.013,
+          0.0
+        ],
+        [
+          0.054,
+          0.0216
+        ],
+        [
+          0.023,
+          0.0432
+        ],
+        [
+          0.049,
+          0.0684
+        ],
+        [
+          0.0302,
+          0.0972
+        ],
+        [
+          0.018,
+          0.108
+        ],
+        [
+          0.0,
+          0.1116
+        ]
+      ],
+      "pos": [
+        0.62,
+        7.0832,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.145,
+        3.8
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.11,
+        3.7
+      ],
+      "pos": [
+        0.03,
+        5.62,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -1.2
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.145,
+        3.8
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.11,
+        3.7
+      ],
+      "pos": [
+        0.03,
+        5.62,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -1.2
+      ]
+    }
+  ],
+  "anchors": {
+    "wireL": [
+      -0.52,
+      7.22,
+      0.0
+    ],
+    "wireR": [
+      0.62,
+      7.22,
+      0.0
+    ]
+  },
+  "notes": "Aged 7.5m creosote-treated wooden utility pole with slight organic bend, rusted iron collar, wooden 4-wire crossarm and porcelain pin insulators — still seen in older Jaipur outskirts & narrow lanes."
+}
