@@ -1,0 +1,141 @@
+{
+  "id": "market.shop.tubelight.box.a",
+  "label": "Shopfront Backlit Horizontal Tube-Light Sign Box",
+  "category": "market",
+  "tags": [
+    "market",
+    "shop",
+    "sign",
+    "night",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    1.884,
+    0.524,
+    0.316
+  ],
+  "materials": [
+    {
+      "color": "#38424c",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#fffaf0",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "tex": "samples/shop_sign_a",
+      "emissive": "#ffecc8",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_box",
+      "partColors": [
+        "#38424c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.52,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.064
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.8,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.156
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.14
+      ],
+      "pos": [
+        -0.82,
+        0.26,
+        -0.086
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.52,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.064
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.52,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.064
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.26,
+      0.148
+    ]
+  },
+  "notes": "1.88m horizontal shopfront backlit acrylic light-box sign with painted iron casing; glows brightly at night in Jaipur bazaars."
+}

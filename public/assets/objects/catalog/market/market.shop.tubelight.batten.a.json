@@ -1,0 +1,165 @@
+{
+  "id": "market.shop.tubelight.batten.a",
+  "label": "Shopfront 4-Foot Fluorescent Tube-Light Batten",
+  "category": "market",
+  "tags": [
+    "market",
+    "shop",
+    "light",
+    "night",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    1.244,
+    0.089,
+    0.064
+  ],
+  "materials": [
+    {
+      "color": "#e0e4e8",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#eef8ff",
+      "emissiveIntensity": 3.4
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        -0.6,
+        0.06,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.065,
+      0.0
+    ]
+  },
+  "notes": "Ubiquitous Indian 4-foot white fluorescent tube-light batten mounted above bazaar shop entrances and verandahs."
+}

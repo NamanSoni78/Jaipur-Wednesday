@@ -1,0 +1,472 @@
+{
+  "id": "market.shop.shutter.half.a",
+  "label": "Half-Open Shop Shutter with Spilling Goods & Sacks",
+  "category": "market",
+  "tags": [
+    "market",
+    "shop",
+    "shutter",
+    "bundle",
+    "bazaar",
+    "class:detail"
+  ],
+  "bbox": [
+    2.444,
+    2.554,
+    0.813
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.62,
+      "metalness": 0.55,
+      "tex": "market/shutter_metal_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#d6c4a4",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "market/wood_crate_a"
+    },
+    {
+      "color": "#d8c6a8",
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "tex": "market/jute_sack_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "market/produce_tomato_a"
+    },
+    {
+      "color": "#2868b0",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "tex": "samples/plastic_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_blue",
+      "partColors": [
+        "#ffffff",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "forest_green",
+      "partColors": [
+        "#2e5e3a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_yellow",
+      "partColors": [
+        "#c9973a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rust_grey",
+      "partColors": [
+        "#7c6a5e",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        0.34,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        -0.2345
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.24,
+        0.1
+      ],
+      "pos": [
+        -1.18,
+        1.12,
+        -0.2345
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        1.06,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.71,
+        -0.2345
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.34,
+        0.06,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.18,
+        -0.2145
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.18,
+          0.03
+        ],
+        [
+          0.22,
+          0.18
+        ],
+        [
+          0.2,
+          0.42
+        ],
+        [
+          0.12,
+          0.56
+        ],
+        [
+          0.0,
+          0.58
+        ]
+      ],
+      "pos": [
+        -0.76,
+        0.0,
+        0.1255
+      ],
+      "seg": 7,
+      "mat": 3
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.18,
+          0.03
+        ],
+        [
+          0.22,
+          0.18
+        ],
+        [
+          0.2,
+          0.42
+        ],
+        [
+          0.12,
+          0.56
+        ],
+        [
+          0.0,
+          0.58
+        ]
+      ],
+      "pos": [
+        -0.4,
+        0.0,
+        0.0655
+      ],
+      "seg": 7,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.24,
+        0.36
+      ],
+      "pos": [
+        0.56,
+        0.12,
+        0.1055
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -10.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4224,
+        0.0768,
+        0.3168
+      ],
+      "pos": [
+        0.56,
+        0.2688,
+        0.1055
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        -10.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.26,
+        0.34
+      ],
+      "pos": [
+        0.12,
+        0.13,
+        0.2055
+      ],
+      "mat": 5,
+      "rot": [
+        0.0,
+        8.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        0.34,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        -0.2345
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        1.06,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.71,
+        -0.2345
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.18,
+          0.03
+        ],
+        [
+          0.22,
+          0.18
+        ],
+        [
+          0.2,
+          0.42
+        ],
+        [
+          0.12,
+          0.56
+        ],
+        [
+          0.0,
+          0.58
+        ]
+      ],
+      "pos": [
+        -0.76,
+        0.0,
+        0.1255
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.18,
+          0.03
+        ],
+        [
+          0.22,
+          0.18
+        ],
+        [
+          0.2,
+          0.42
+        ],
+        [
+          0.12,
+          0.56
+        ],
+        [
+          0.0,
+          0.58
+        ]
+      ],
+      "pos": [
+        -0.4,
+        0.0,
+        0.0655
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.24,
+        0.36
+      ],
+      "pos": [
+        0.56,
+        0.12,
+        0.1055
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -10.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.26,
+        0.34
+      ],
+      "pos": [
+        0.12,
+        0.13,
+        0.2055
+      ],
+      "mat": 5,
+      "rot": [
+        0.0,
+        8.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        0.34,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        -0.2345
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        1.06,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.71,
+        -0.2345
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "2.44m wide Jaipur bazaar rolling metal shop shutter raised halfway with burlap grain sacks and produce crates spilling onto the threshold."
+}

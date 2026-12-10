@@ -1,0 +1,146 @@
+{
+  "id": "market.shop.shutter.open.a",
+  "label": "Open Rolled-Up Shop Shutter Frame",
+  "category": "market",
+  "tags": [
+    "market",
+    "shop",
+    "shutter",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.444,
+    2.564,
+    0.344
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.55,
+      "tex": "market/shutter_slats_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_blue",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "forest_green",
+      "partColors": [
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "mustard_yellow",
+      "partColors": [
+        "#c9973a",
+        null
+      ]
+    },
+    {
+      "name": "rust_grey",
+      "partColors": [
+        "#7c6a5e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        0.36,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.14,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.22,
+        0.1
+      ],
+      "pos": [
+        -1.18,
+        1.11,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        0.36,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        0.36,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Open 2.44m shopfront rolling shutter overhead hood box and steel guide tracks for daytime open bazaars."
+}

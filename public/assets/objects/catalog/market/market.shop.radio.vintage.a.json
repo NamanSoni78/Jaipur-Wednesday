@@ -1,0 +1,203 @@
+{
+  "id": "market.shop.radio.vintage.a",
+  "label": "Vintage Shopkeeper Transistor Radio",
+  "category": "market",
+  "tags": [
+    "market",
+    "shop",
+    "radio",
+    "paan",
+    "prop",
+    "class:default"
+  ],
+  "bbox": [
+    0.291,
+    0.418,
+    0.124
+  ],
+  "materials": [
+    {
+      "color": "#6e4424",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#282a2e",
+      "roughness": 0.45,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "walnut",
+      "partColors": [
+        "#6e4424",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "black_plastic",
+      "partColors": [
+        "#24262a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.17,
+        0.1
+      ],
+      "pos": [
+        0.0035,
+        0.085,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.13,
+        0.015
+      ],
+      "pos": [
+        0.0035,
+        0.085,
+        0.042
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.03,
+        0.018
+      ],
+      "pos": [
+        -0.0365,
+        0.125,
+        0.045
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.02
+      ],
+      "pos": [
+        0.0935,
+        0.11,
+        0.05
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.28
+      ],
+      "pos": [
+        -0.0965,
+        0.28,
+        -0.03
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -18.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.17,
+        0.1
+      ],
+      "pos": [
+        0.0035,
+        0.085,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.13,
+        0.015
+      ],
+      "pos": [
+        0.0035,
+        0.085,
+        0.042
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.17,
+        0.1
+      ],
+      "pos": [
+        0.0035,
+        0.085,
+        -0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Phillips/Murphy-style wooden & black transistor radio with chrome antenna found in Jaipur paan and chai shops."
+}
