@@ -1,0 +1,188 @@
+{
+  "id": "power_infra.hardware.bird_guard.a",
+  "label": "Insulator Bird Guard Disc & Perch Diverter",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "safety",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.37,
+    0.236,
+    0.37
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#c8c6be",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "chocolate_brown",
+      "partColors": [
+        "#7c3f24",
+        null
+      ]
+    },
+    {
+      "name": "mahogany_glaze",
+      "partColors": [
+        "#5e2c1a",
+        null
+      ]
+    },
+    {
+      "name": "cream_white",
+      "partColors": [
+        "#d8d4c8",
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#9a948c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.09,
+          0.0
+        ],
+        [
+          0.14,
+          0.22,
+          0.0
+        ]
+      ],
+      "r": 0.006,
+      "seg": 3,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.09,
+          0.0
+        ],
+        [
+          0.0,
+          0.22,
+          0.14
+        ]
+      ],
+      "r": 0.006,
+      "seg": 3,
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "base": [
+      0.0,
+      0.01,
+      0.0
+    ]
+  },
+  "notes": "360mm polymer bird-guard disc with anti-perch wire prongs mounted above 11kV bushings/insulators to prevent pigeon/peacock flashovers in Jaipur."
+}

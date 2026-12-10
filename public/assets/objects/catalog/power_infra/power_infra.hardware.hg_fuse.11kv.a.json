@@ -1,0 +1,361 @@
+{
+  "id": "power_infra.hardware.hg_fuse.11kv.a",
+  "label": "11kV 3-Phase Horn-Gap (HG) Fuse Set",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "fuse",
+    "11kv",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.76,
+    0.639,
+    0.308
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#8c4a2b",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "color": "#b87333",
+      "roughness": 0.35,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "chocolate_brown",
+      "partColors": [
+        "#7c3f24",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mahogany_glaze",
+      "partColors": [
+        "#5e2c1a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cream_white",
+      "partColors": [
+        "#d8d4c8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#9a948c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.052,
+        0.24
+      ],
+      "pos": [
+        -0.72,
+        0.2,
+        -0.08
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.72,
+          0.32,
+          -0.08
+        ],
+        [
+          -0.72,
+          0.48,
+          -0.04
+        ],
+        [
+          -0.72,
+          0.62,
+          -0.14
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.72,
+          0.32,
+          0.08
+        ],
+        [
+          -0.72,
+          0.48,
+          0.04
+        ],
+        [
+          -0.72,
+          0.62,
+          0.14
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.052,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        -0.08
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.32,
+          -0.08
+        ],
+        [
+          0.0,
+          0.48,
+          -0.04
+        ],
+        [
+          0.0,
+          0.62,
+          -0.14
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.32,
+          0.08
+        ],
+        [
+          0.0,
+          0.48,
+          0.04
+        ],
+        [
+          0.0,
+          0.62,
+          0.14
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.052,
+        0.24
+      ],
+      "pos": [
+        0.72,
+        0.2,
+        -0.08
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.72,
+          0.32,
+          -0.08
+        ],
+        [
+          0.72,
+          0.48,
+          -0.04
+        ],
+        [
+          0.72,
+          0.62,
+          -0.14
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.72,
+          0.32,
+          0.08
+        ],
+        [
+          0.72,
+          0.48,
+          0.04
+        ],
+        [
+          0.72,
+          0.62,
+          0.14
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.052,
+        0.24
+      ],
+      "pos": [
+        -0.72,
+        0.2,
+        -0.08
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.052,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        -0.08
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.052,
+        0.24
+      ],
+      "pos": [
+        0.72,
+        0.2,
+        -0.08
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "hornC": [
+      0.0,
+      0.6,
+      0.0
+    ]
+  },
+  "notes": "Classic Indian 11kV Horn-Gap (HG) fuse set with twin porcelain post insulators and diverging copper arc-quenching horns."
+}

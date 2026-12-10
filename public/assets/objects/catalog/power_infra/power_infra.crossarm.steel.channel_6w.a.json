@@ -1,0 +1,254 @@
+{
+  "id": "power_infra.crossarm.steel.channel_6w.a",
+  "label": "Heavy Double-Circuit 6-Wire Channel Crossarm",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "crossarm",
+    "steel",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.51,
+    0.76,
+    0.39
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8a9096",
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#8e6248",
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3d5e45",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.14
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.16,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.07
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.85,
+          0.64,
+          0.07
+        ],
+        [
+          0.0,
+          0.05,
+          0.07
+        ]
+      ],
+      "r": 0.02,
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.07
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.14
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.16,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.07
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.07
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.14
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.16,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.07
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "pinL": [
+      -1.15,
+      0.73,
+      0.07
+    ],
+    "pinR": [
+      1.15,
+      0.73,
+      0.07
+    ]
+  },
+  "notes": "2.5m back-to-back double MS channel crossarm for heavy 6-wire dead-end / double-circuit poles."
+}

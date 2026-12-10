@@ -1,0 +1,233 @@
+{
+  "id": "power_infra.insulator.guy.egg.a",
+  "label": "Porcelain Guy / Egg Strain Insulator",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "insulator",
+    "stay",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.116,
+    0.416,
+    0.114
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#8c4a2b",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "chocolate_brown",
+      "partColors": [
+        "#7c3f24",
+        null
+      ]
+    },
+    {
+      "name": "mahogany_glaze",
+      "partColors": [
+        "#5e2c1a",
+        null
+      ]
+    },
+    {
+      "name": "cream_white",
+      "partColors": [
+        "#d8d4c8",
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#9a948c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.038,
+          0.025
+        ],
+        [
+          0.052,
+          0.075
+        ],
+        [
+          0.038,
+          0.125
+        ],
+        [
+          0.0,
+          0.15
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.128,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.008,
+          0.0
+        ],
+        [
+          0.045,
+          0.088,
+          0.0
+        ],
+        [
+          0.045,
+          0.178,
+          0.0
+        ],
+        [
+          0.0,
+          0.228,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.398,
+          0.0
+        ],
+        [
+          -0.045,
+          0.318,
+          0.0
+        ],
+        [
+          -0.045,
+          0.228,
+          0.0
+        ],
+        [
+          0.0,
+          0.178,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.038,
+          0.025
+        ],
+        [
+          0.052,
+          0.075
+        ],
+        [
+          0.038,
+          0.125
+        ],
+        [
+          0.0,
+          0.15
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.128,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.038,
+          0.025
+        ],
+        [
+          0.052,
+          0.075
+        ],
+        [
+          0.038,
+          0.125
+        ],
+        [
+          0.0,
+          0.15
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.128,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wireBot": [
+      0.0,
+      0.018,
+      0.0
+    ],
+    "wireTop": [
+      0.0,
+      0.388,
+      0.0
+    ]
+  },
+  "notes": "Grooved porcelain egg/stay insulator inserted mid-span in pole guy wires to isolate ground-level pedestrians from energized poles."
+}

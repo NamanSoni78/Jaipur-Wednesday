@@ -1,0 +1,191 @@
+{
+  "id": "power_infra.crossarm.wood.4wire.a",
+  "label": "Weathered Wooden 4-Wire Crossarm",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "crossarm",
+    "wood",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.86,
+    0.59,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/wood_pole_a",
+      "color": "#9a8670",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#d6cec6",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "creosote_brown",
+      "partColors": [
+        "#8a725a",
+        null
+      ]
+    },
+    {
+      "name": "aged_grey",
+      "partColors": [
+        "#868076",
+        null
+      ]
+    },
+    {
+      "name": "dark_tar",
+      "partColors": [
+        "#5c4a3c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.15,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.58,
+          0.465,
+          0.0
+        ],
+        [
+          0.0,
+          0.045,
+          0.0
+        ]
+      ],
+      "r": 0.015,
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.09,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.15,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.09,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.505,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "pin1": [
+      -0.8,
+      0.555,
+      0.0
+    ],
+    "pin4": [
+      0.8,
+      0.555,
+      0.0
+    ]
+  },
+  "notes": "1.85m timber 4-wire crossarm with rusted flat-bar diagonal struts."
+}

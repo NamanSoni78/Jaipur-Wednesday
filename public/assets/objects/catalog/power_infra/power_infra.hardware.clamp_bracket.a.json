@@ -1,0 +1,181 @@
+{
+  "id": "power_infra.hardware.clamp_bracket.a",
+  "label": "Galvanized Pole Clamp & Service Anchor Bracket",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "clamp",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.314,
+    0.15,
+    0.61
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#d6cec6",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8a9096",
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#8e6248",
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3d5e45",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.07,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.18
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.28
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.26
+      ],
+      "pos": [
+        -0.14,
+        0.07,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.07,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.18
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.07,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "eye": [
+      0.0,
+      0.07,
+      0.28
+    ]
+  },
+  "notes": "Bolted galvanized MS flat pole clamp collar with protruding eye-pin for dead-ending ABC service drops."
+}
