@@ -27,6 +27,13 @@
 ### Bugs fixed this session
 BUG-0010 (water), BUG-0016 (hero injection: cm/m centroid, self-suppression, boundary trace), BUG-0017 (QA into the sun). All in Bugfix.md.
 
+### QA results (battery v5, sandbox software GL)
+- Night shots (full postfx): johari/miroad read as lit bazaar streets — dark sky, emissive windows ✓
+- Fort walls: VLM confirms the ridge wall + crenellated structure descending the hill (Nahargarh ring) ✓; merlon teeth read only at close range (1.5 m merlons sub-pixel at 100 m+ — expected)
+- Hawa Mahal hero: tiered mass visible; street-level facades show per-floor structure in the near field
+- KNOWN LIMITATION (BUG-0018, OPEN): daytime city views + GTAOPass/Bloom = white-out on headless SWGL (half-float targets); day QA shots therefore use `ao=0&bloom=0`. VERIFY ON REAL GPU next session — the full look (AO+bloom) is expected to work there.
+- Morning look at 08:30 = pale hazy sky by design (turbidity 6.5); the approved golden-hour GTA look is 17:30 — re-verify both on real GPU.
+
 ### Handoff notes
 - `06_heroes.py` is idempotent — safe to re-run after a world rebuild (`scripts/pipeline/run_all.sh` then `06_heroes.py`).
 - Worker tile overrides only apply to records WITH `t`; pickFacade unchanged for everything else.
