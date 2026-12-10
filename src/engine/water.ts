@@ -137,26 +137,31 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         // (preserves depth gradient from causeway/ground level instead of white-out)
         float NdotV = max(dot(viewDir, n), 0.0);
         float fres = pow(1.0 - NdotV, 4.0);
-        float refl = clamp(0.16 + 0.48 * fres, 0.0, 0.64);
-        // Dampen reflection right at the wet-sand rim
-        refl *= (1.0 - shoreRim * 0.65);
-        vec3 skyRefl = mix(uSkyColor * 0.75, uSkyColor, fres);
+        float refl = clamp(0.14 + 0.36 * fres, 0.0, 0.52);
+        // Dampen reflection right at the wet-sand rim and at night so depth &
+        // dark midnight water stay legible against moon-glitter
+        refl *= (1.0 - shoreRim * 0.65) * mix(1.0, 0.55, uNightFactor);
+        vec3 nightSkyTint = mix(uSkyColor, vec3(0.06, 0.10, 0.18), uNightFactor * 0.75);
+        vec3 skyRefl = mix(nightSkyTint * 0.72, nightSkyTint, fres);
         vec3 col = mix(bodyCol, skyRefl, refl);
 
         // Sun / moon glitter: crisp sparkle core + V0.11 broad sheen lobe
         vec3 sunDir = normalize(uSunDir);
         vec3 h = normalize(viewDir + sunDir);
         float NdotH = max(dot(n, h), 0.0);
-        float grazingBoost = 1.0 + 1.4 * pow(1.0 - NdotV, 2.0);
-        float specSharp = pow(NdotH, 240.0);
-        float specBroad = pow(NdotH, 42.0);
-        // Moon-glitter boost at night so 21:00 lake shows silver shimmer
-        float nightGlint = mix(1.0, 2.4, uNightFactor);
-        col += uSunColor * (specSharp * 1.9 * grazingBoost + specBroad * 0.16) * nightGlint;
+        float grazingBoost = 1.0 + 1.5 * pow(1.0 - NdotV, 2.0);
+        float specSharp = pow(NdotH, 220.0);
+        float specBroad = pow(NdotH, 36.0);
+        // Moon-glitter boost at night so 21:00 lake shows silver-blue shimmer
+        vec3 glintCol = mix(uSunColor, vec3(0.75, 0.85, 1.0), uNightFactor * 0.7);
+        float nightGlint = mix(1.0, 3.2, uNightFactor);
+        col += glintCol * (specSharp * 2.1 * grazingBoost + specBroad * 0.22) * nightGlint;
 
-        // FogExp2 match (ShaderMaterial ignores scene.fog)
+        // FogExp2 match (ShaderMaterial ignores scene.fog); dampen warm dusk-fog
+        // bleed on water when nightFactor is active (sky.ts dusk->night interp)
         float fog = 1.0 - exp(-fogDensity * fogDensity * dist * dist);
-        col = mix(col, fogColor, clamp(fog, 0.0, 1.0));
+        vec3 wFog = mix(fogColor, vec3(0.04, 0.06, 0.12), uNightFactor * 0.75);
+        col = mix(col, wFog, clamp(fog, 0.0, 1.0));
 
         // Soft shoreline alpha fade (0.60 at edge -> 0.94 in deep water)
         float alpha = mix(0.60, 0.94, smoothstep(0.0, 0.45, vDepth));
