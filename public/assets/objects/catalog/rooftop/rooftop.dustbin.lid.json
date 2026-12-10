@@ -1,0 +1,127 @@
+{
+  "id": "rooftop.dustbin.lid",
+  "label": "Terrace Dustbin with Lid",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "dustbin",
+    "waste",
+    "household",
+    "class:default"
+  ],
+  "bbox": [
+    0.67,
+    0.81,
+    0.63
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#2e5e3a",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.6,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.26,
+        0.75
+      ],
+      "pos": [
+        -0.01999999999999999,
+        0.375,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 10,
+      "capped": true,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.31,
+        0.31,
+        0.04
+      ],
+      "pos": [
+        -0.01999999999999999,
+        0.77,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 10,
+      "capped": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.23,
+        0.78,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.26,
+        0.75
+      ],
+      "pos": [
+        -0.01999999999999999,
+        0.375,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.27,
+        0.78
+      ],
+      "pos": [
+        -0.01999999999999999,
+        0.39,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "The mandatory green terrace bin (Swachh Bharat-era)."
+}

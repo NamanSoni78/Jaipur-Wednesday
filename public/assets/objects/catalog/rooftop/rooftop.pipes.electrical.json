@@ -1,0 +1,220 @@
+{
+  "id": "rooftop.pipes.electrical",
+  "label": "Electrical Conduit Run",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "pipes",
+    "electrical",
+    "conduit",
+    "class:default"
+  ],
+  "bbox": [
+    0.35,
+    2.41,
+    1.41
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d8dcd8",
+      "roughness": 0.4,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2c2e30",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e9e4d6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.4,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        -4.163336342344337e-17
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.4
+      ],
+      "pos": [
+        -0.1,
+        1.2,
+        0.11999999999999997
+      ],
+      "mat": 0,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.4
+      ],
+      "pos": [
+        0.1,
+        1.2,
+        0.11999999999999997
+      ],
+      "mat": 0,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.4
+      ],
+      "pos": [
+        -0.1,
+        1.2,
+        0.11999999999999997
+      ],
+      "mat": 0,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.18,
+        0.08
+      ],
+      "pos": [
+        0.1,
+        1.1,
+        0.13999999999999996
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.18,
+        0.08
+      ],
+      "pos": [
+        -0.1,
+        0.5,
+        0.13999999999999996
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.4
+      ],
+      "pos": [
+        0.1,
+        1.2,
+        0.11999999999999997
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.4,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        -4.163336342344337e-17
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        2.4,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        0.11999999999999997
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.4,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        -4.163336342344337e-17
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Conduit pair on clamps with two junction boxes — the terrace power wiring."
+}

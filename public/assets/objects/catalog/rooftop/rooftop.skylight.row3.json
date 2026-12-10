@@ -1,0 +1,185 @@
+{
+  "id": "rooftop.skylight.row3",
+  "label": "Skylight Dome Row (3)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "skylight",
+    "vent",
+    "row",
+    "class:detail"
+  ],
+  "bbox": [
+    1.83,
+    0.58,
+    0.57
+  ],
+  "materials": [
+    {
+      "color": "#a8c0b0",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.55
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.2
+      ],
+      "pos": [
+        -0.65,
+        0.16,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.26
+      ],
+      "pos": [
+        -0.65,
+        0.26,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.2
+      ],
+      "pos": [
+        0.65,
+        0.16,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.26
+      ],
+      "pos": [
+        0.65,
+        0.26,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 7
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.2
+      ],
+      "pos": [
+        -0.65,
+        0.16,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.26
+      ],
+      "pos": [
+        -0.65,
+        0.26,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.26
+      ],
+      "pos": [
+        0.65,
+        0.26,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.5,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Three FRP domes lighting the stairwell — tenement roofs."
+}

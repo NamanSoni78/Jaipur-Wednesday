@@ -1,0 +1,254 @@
+{
+  "id": "rooftop.tank.rain.twin",
+  "label": "Twin Rainwater Filters",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "tank",
+    "drain",
+    "water",
+    "class:detail"
+  ],
+  "bbox": [
+    1.41,
+    1.23,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#3a8a4a",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#2b57a5",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/steel_galv_a",
+      "color": "#c8ccd0",
+      "roughness": 0.45,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "pos": [
+        -0.4,
+        0.175,
+        -0.0465
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.003
+        ],
+        [
+          0.19,
+          0.3
+        ],
+        [
+          0.17,
+          0.55
+        ],
+        [
+          0.18,
+          0.62
+        ],
+        [
+          0,
+          0.621
+        ]
+      ],
+      "pos": [
+        -0.4,
+        0.35,
+        -0.0465
+      ],
+      "mat": 0,
+      "seg": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        -0.4,
+        0.85,
+        -0.0465
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "pos": [
+        0.4,
+        0.175,
+        -0.0465
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          0.18,
+          0.003
+        ],
+        [
+          0.19,
+          0.3
+        ],
+        [
+          0.17,
+          0.55
+        ],
+        [
+          0.18,
+          0.62
+        ],
+        [
+          0,
+          0.621
+        ]
+      ],
+      "pos": [
+        0.4,
+        0.35,
+        -0.0465
+      ],
+      "mat": 1,
+      "seg": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        0.4,
+        0.85,
+        -0.0465
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.4,
+          1.0,
+          0
+        ],
+        [
+          -0.4,
+          1.2,
+          0.3
+        ],
+        [
+          0.4,
+          1.2,
+          0.3
+        ],
+        [
+          0.4,
+          1.0,
+          0
+        ]
+      ],
+      "r": 0.018,
+      "mat": 2,
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.0,
+        -0.0465
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.62
+      ],
+      "pos": [
+        -0.4,
+        0.66,
+        -0.0465
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.175,
+        -0.0465
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.95,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.475,
+        -0.0465
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Two rainwater filter drums + interlink — bigger harvest installs."
+}

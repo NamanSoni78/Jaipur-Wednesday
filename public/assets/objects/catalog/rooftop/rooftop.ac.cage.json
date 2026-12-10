@@ -1,0 +1,259 @@
+{
+  "id": "rooftop.ac.cage",
+  "label": "AC Unit in Security Cage",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "ac",
+    "cage",
+    "hvac",
+    "class:default"
+  ],
+  "bbox": [
+    1.12,
+    1.06,
+    0.54
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d8d4cc",
+      "roughness": 0.5,
+      "metalness": 0.55
+    },
+    {
+      "tex": "rooftop/ac_fan_a",
+      "color": "#3a4045",
+      "roughness": 0.5,
+      "metalness": 0.3
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2e4a34",
+      "roughness": 0.5,
+      "metalness": 0.6
+    },
+    {
+      "tex": "rooftop/coop_mesh_cutout",
+      "color": "#8a9094",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        0.62,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3654,
+        0.44
+      ],
+      "pos": [
+        -0.1914,
+        0.39,
+        0.186
+      ],
+      "mat": 1,
+      "rot": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.435,
+        0.4,
+        0.02
+      ],
+      "pos": [
+        0.174,
+        0.39,
+        -0.19
+      ],
+      "mat": 0,
+      "rot": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0,
+        0.05
+      ],
+      "pos": [
+        -0.52,
+        0.5,
+        0.24
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0,
+        0.05
+      ],
+      "pos": [
+        -0.52,
+        0.5,
+        -0.24
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0,
+        0.05
+      ],
+      "pos": [
+        0.52,
+        0.5,
+        0.24
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0,
+        0.05
+      ],
+      "pos": [
+        0.52,
+        0.5,
+        -0.24
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.02,
+        0.24
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.02,
+        -0.24
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.5,
+        0.245
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        0.62,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.5,
+        0.245
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        1.0,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "AC outdoor in a welded mesh cage (theft-proofing — outdoor units get stolen!)."
+}

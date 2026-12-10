@@ -1,0 +1,275 @@
+{
+  "id": "rooftop.light.bulb.string",
+  "label": "Festival Bulb String (Diwali)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "light",
+    "festival",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    2.61,
+    2.22,
+    0.07
+  ],
+  "materials": [
+    {
+      "color": "#fff2d0",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.025,
+        2.2
+      ],
+      "pos": [
+        -1.2,
+        1.1,
+        0
+      ],
+      "mat": 1,
+      "seg": 5,
+      "capped": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.025,
+        2.2
+      ],
+      "pos": [
+        1.2,
+        1.1,
+        0
+      ],
+      "mat": 1,
+      "seg": 5,
+      "capped": true
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.2,
+          2.1,
+          0
+        ],
+        [
+          0,
+          1.9,
+          0
+        ],
+        [
+          1.2,
+          2.1,
+          0
+        ]
+      ],
+      "r": 0.003,
+      "mat": 1,
+      "seg": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -1.2,
+        1.98,
+        0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -0.8,
+        1.88,
+        0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -0.4,
+        1.8067949192431123,
+        0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.7800000000000002,
+        0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        0.3999999999999999,
+        1.8067949192431123,
+        0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        0.8,
+        1.88,
+        0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        1.2,
+        1.98,
+        0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.2,
+          2.1,
+          0
+        ],
+        [
+          0,
+          1.9,
+          0
+        ],
+        [
+          1.2,
+          2.1,
+          0
+        ]
+      ],
+      "r": 0.004,
+      "seg": 3,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -1.2,
+        1.86,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.025,
+        2.2
+      ],
+      "pos": [
+        -1.2,
+        1.1,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.6,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        2.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.05
+      ],
+      "pos": [
+        -1.2,
+        1.1,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Sagging bulb string on two poles — Diwali/wedding season terrace lighting. Emissive bulbs pop at NIGHT.",
+  "anchors": {
+    "lightEmit": [
+      0,
+      1.8,
+      0
+    ]
+  }
+}
