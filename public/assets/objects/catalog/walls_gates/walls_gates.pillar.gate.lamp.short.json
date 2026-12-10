@@ -1,0 +1,255 @@
+{
+  "id": "walls_gates.pillar.gate.lamp.short",
+  "label": "Gate Pillar lamp (1.8m short)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "pillar",
+    "gate",
+    "class:default"
+  ],
+  "bbox": [
+    0.46,
+    2.12,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_a",
+      "color": "#c8b088",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.9
+    },
+    {
+      "color": "#fff4d0",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffcf9a",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.5,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        1.1800000000000002,
+        0.36
+      ],
+      "pos": [
+        0,
+        1.09,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.1,
+        0.46
+      ],
+      "pos": [
+        0,
+        1.75,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          1.77,
+          0.12
+        ],
+        [
+          0,
+          1.96,
+          0.12
+        ],
+        [
+          0,
+          2.02,
+          0.16
+        ]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.07,
+        0.13
+      ],
+      "pos": [
+        0,
+        2.0,
+        0.16
+      ],
+      "seg": 7,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.035
+      ],
+      "pos": [
+        0,
+        2.0,
+        0.16
+      ],
+      "seg": 5,
+      "mat": 4
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      2.0,
+      0.16
+    ]
+  },
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.5,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        1.2000000000000002,
+        0.36
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        1.8,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Gate pillar variant (lamp) at 1.8m."
+}

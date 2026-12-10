@@ -1,0 +1,211 @@
+{
+  "id": "walls_gates.wall.corner.90.lime",
+  "label": "Boundary Wall Corner 90° (limewash)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "wall",
+    "corner",
+    "class:default"
+  ],
+  "bbox": [
+    3.2,
+    2.2,
+    3.2
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/lime_white_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.16,
+        0.24000000000000002
+      ],
+      "pos": [
+        0,
+        0.08,
+        1.45
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.9500000000000002,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.135,
+        1.45
+      ],
+      "mat": 0,
+      "mirror": "z",
+      "uv": {
+        "scale": [
+          1.5,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.07,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.165,
+        1.45
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        2.2,
+        0.28
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        0,
+        2.1550000000000002,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.1300000000000003,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.1450000000000002,
+        1.45
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        2.2,
+        0.28
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.1,
+        1.45
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        2.2,
+        0.28
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "90° L-corner in this finish; corner post hides the joint."
+}

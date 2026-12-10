@@ -1,0 +1,138 @@
+{
+  "id": "walls_gates.sign.plate.stem",
+  "label": "Sign Plate on Stem (gate-front)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "signage",
+    "gate",
+    "class:default"
+  ],
+  "bbox": [
+    0.34,
+    1.6,
+    0.1
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/warning_sign_a",
+      "color": "#2a4a7a",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2e3033",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.22,
+        0.012
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.7,
+        -0.03
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.22,
+        0.012
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.7,
+        -0.03
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.7,
+        -0.03
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.22,
+        0.012
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Sign plate on a stem at 1.5m — private-property boards on posts at plot lines."
+}

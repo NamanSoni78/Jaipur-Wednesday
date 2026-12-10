@@ -1,0 +1,178 @@
+{
+  "id": "walls_gates.coping.bottle.m1",
+  "label": "Bottle-Glass Coping 1m",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "coping",
+    "security",
+    "worn",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.19,
+    0.24
+  ],
+  "materials": [
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4a7a6a",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_glass",
+      "partColors": [
+        null,
+        "#4a7a6a"
+      ]
+    },
+    {
+      "name": "brown_glass",
+      "partColors": [
+        null,
+        "#6a4a2a"
+      ]
+    },
+    {
+      "name": "clear_glass",
+      "partColors": [
+        null,
+        "#b8c8cc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.1,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        0.09
+      ],
+      "pos": [
+        -0.44,
+        0.14,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        0.09
+      ],
+      "pos": [
+        -0.15000000000000002,
+        0.14,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        0.09
+      ],
+      "pos": [
+        0.13999999999999996,
+        0.14,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        0.09
+      ],
+      "pos": [
+        0.4299999999999999,
+        0.14,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.1,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.18,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1m bottle-glass coping module — short runs."
+}

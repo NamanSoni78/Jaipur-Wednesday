@@ -1,0 +1,197 @@
+{
+  "id": "walls_gates.pillar.gate.pair.l",
+  "label": "Gate Pillar Pair with Lintel (4.0m span)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "pillar",
+    "gate",
+    "assembly",
+    "class:default"
+  ],
+  "bbox": [
+    4.9,
+    2.3400000000000003,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.55,
+        0.44
+      ],
+      "pos": [
+        -2.22,
+        0.275,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        1.52,
+        0.36
+      ],
+      "pos": [
+        -2.22,
+        1.31,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.11,
+        0.46
+      ],
+      "pos": [
+        -2.22,
+        2.145,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        0,
+        2.27,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        2.2,
+        0.36
+      ],
+      "pos": [
+        -2.22,
+        1.1,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        0,
+        2.27,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        2.2,
+        0.36
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        0,
+        2.27,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Pillar pair + lintel for 4.0m gate span — entry frames for the gate sizes in this catalog."
+}

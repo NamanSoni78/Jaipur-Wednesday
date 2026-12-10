@@ -1,0 +1,128 @@
+{
+  "id": "walls_gates.fence.electric.wire",
+  "label": "Electric Fence Wire Run (3 lines)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "fence",
+    "electric",
+    "security",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    1.54,
+    0.04
+  ],
+  "materials": [
+    {
+      "color": "#3a3a3c",
+      "roughness": 0.6,
+      "metalness": 0.7
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Thin electric fence wire lines at 0.9/1.2/1.5m — attach between insulator posts; nearly invisible at distance (thin planes)."
+}

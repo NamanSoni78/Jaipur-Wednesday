@@ -1,0 +1,213 @@
+{
+  "id": "walls_gates.pillar.gate.fluted.tall",
+  "label": "Gate Pillar fluted (2.6m tall)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "pillar",
+    "gate",
+    "class:default"
+  ],
+  "bbox": [
+    0.46,
+    2.6,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_a",
+      "color": "#c8b088",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.9
+    },
+    {
+      "color": "#fff4d0",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffcf9a",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.5,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        1.98,
+        0.36
+      ],
+      "pos": [
+        0,
+        1.49,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.1,
+        0.46
+      ],
+      "pos": [
+        0,
+        2.5500000000000003,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.7000000000000002,
+        0.015
+      ],
+      "pos": [
+        -0.11,
+        1.35,
+        0.19
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "anchors": null,
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.5,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        2.0,
+        0.36
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        2.6,
+        0.4
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Gate pillar variant (fluted) at 2.6m."
+}

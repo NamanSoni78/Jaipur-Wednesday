@@ -1,0 +1,164 @@
+{
+  "id": "walls_gates.wall.mossy.h14.w1",
+  "label": "Filler Wall mossy — 1m x 1.4m",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "wall",
+    "filler",
+    "class:default"
+  ],
+  "bbox": [
+    1.06,
+    1.4,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/mossy_white_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.14,
+        0.24000000000000002
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.1899999999999997,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.7349999999999999,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.07,
+        0.26
+      ],
+      "pos": [
+        0,
+        1.365,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.3299999999999998,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.6649999999999999,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.07,
+        0.26
+      ],
+      "pos": [
+        0,
+        1.365,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.4,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.0m filler module at 1.4m — closes odd gaps in wall runs (between pilasters, gates, corners)."
+}

@@ -1,0 +1,184 @@
+{
+  "id": "walls_gates.site.nameblock.small",
+  "label": "Small Name Block (gate pedestal)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "signage",
+    "gate",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    0.6,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/warning_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.6,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.5,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.06,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.53,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.32,
+        0.132
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.32,
+        -0.132
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.5,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.32,
+        0.132
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.6,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Small name block — flat/plot markers beside smaller gates."
+}

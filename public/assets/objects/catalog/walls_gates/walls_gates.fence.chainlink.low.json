@@ -1,0 +1,181 @@
+{
+  "id": "walls_gates.fence.chainlink.low",
+  "label": "Low Chain-Link Fence (1.2m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "fence",
+    "chainlink",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    1.2,
+    0.07
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/steel_sheet_a",
+      "color": "#5a6a72",
+      "roughness": 0.45,
+      "metalness": 0.7
+    },
+    {
+      "tex": "walls_gates/chainlink_cutout",
+      "color": "#9aa2a8",
+      "roughness": 0.5,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        1.2
+      ],
+      "pos": [
+        -1.18,
+        0.6,
+        0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.3,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.625,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.3,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.625,
+        0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.34,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0,
+        1.14,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.34,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        1.2
+      ],
+      "pos": [
+        -1.18,
+        0.6,
+        0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.3,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.625,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    }
+  ],
+  "notes": "Low 1.2m chain-link — garden/plot demarcation."
+}

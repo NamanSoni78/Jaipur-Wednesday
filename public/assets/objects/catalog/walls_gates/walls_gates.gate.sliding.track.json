@@ -1,0 +1,109 @@
+{
+  "id": "walls_gates.gate.sliding.track",
+  "label": "Sliding Gate Ground Track (6m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "sliding",
+    "hardware",
+    "class:default"
+  ],
+  "bbox": [
+    6.0,
+    0.08,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/rust_heavy_a",
+      "color": "#ffffff",
+      "roughness": 0.7,
+      "metalness": 0.5
+    },
+    {
+      "color": "#3c4044",
+      "roughness": 0.55,
+      "metalness": 0.75
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        6.0,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        6.0,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.06,
+        0.16
+      ],
+      "pos": [
+        -2.5,
+        0.03,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        6.0,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        6.0,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Ground rail for sliding gates: rusted channel + joint plates; rollers run in the channel."
+}

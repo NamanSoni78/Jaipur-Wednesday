@@ -1,0 +1,170 @@
+{
+  "id": "walls_gates.gate.chainlink.b",
+  "label": "Chain-Link Gate (1.2m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "chainlink",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    1.6,
+    0.1
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/steel_sheet_a",
+      "color": "#5a6a72",
+      "roughness": 0.45,
+      "metalness": 0.7
+    },
+    {
+      "tex": "walls_gates/chainlink_cutout",
+      "color": "#9aa2a8",
+      "roughness": 0.5,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.6,
+        0.05
+      ],
+      "pos": [
+        -0.5549999999999999,
+        0.8,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5399999999999999,
+        0.06,
+        0.04
+      ],
+      "pos": [
+        -0.29,
+        1.57,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5399999999999999,
+        0.06,
+        0.04
+      ],
+      "pos": [
+        -0.29,
+        0.03,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        1.48
+      ],
+      "pos": [
+        -0.29,
+        0.8,
+        0.005
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      },
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5399999999999999,
+        1.6,
+        0.02
+      ],
+      "pos": [
+        -0.29,
+        0.8,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        1.6,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.8,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Chain-link mesh double gate 1.2m — site/plot entries; mesh cutout on both leaves."
+}

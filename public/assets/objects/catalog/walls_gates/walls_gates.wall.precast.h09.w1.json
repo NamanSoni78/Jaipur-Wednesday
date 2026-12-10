@@ -1,0 +1,164 @@
+{
+  "id": "walls_gates.wall.precast.h09.w1",
+  "label": "Filler Wall precast — 1m x 0.9m",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "wall",
+    "filler",
+    "class:default"
+  ],
+  "bbox": [
+    1.06,
+    0.9,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/precast_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.1,
+        0.24000000000000002
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.73,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.46499999999999997,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.07,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.865,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.8300000000000001,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.41500000000000004,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.07,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.865,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.9,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.0m filler module at 0.9m — closes odd gaps in wall runs (between pilasters, gates, corners)."
+}
