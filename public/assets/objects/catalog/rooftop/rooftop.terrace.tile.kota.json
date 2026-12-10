@@ -1,0 +1,101 @@
+{
+  "id": "rooftop.terrace.tile.kota",
+  "label": "Kota Stone Terrace Patch",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "terrace",
+    "floor",
+    "decal",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.51,
+    0.03,
+    1.01
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/terrace_kota_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "kota_grey",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "aged_tint",
+      "partColors": [
+        "#c9c2b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.018,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.6666666666666665,
+          1.1111111111111112
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.02,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.6666666666666665,
+          1.1111111111111112
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.02,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Kota stone slab patch 1.5 x 1.0m — the polished sitting/sleeping area on an otherwise bare slab."
+}

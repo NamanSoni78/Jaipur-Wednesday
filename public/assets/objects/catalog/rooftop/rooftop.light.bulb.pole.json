@@ -1,0 +1,230 @@
+{
+  "id": "rooftop.light.bulb.pole",
+  "label": "Night Bulb on Wire Pole",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "light",
+    "bulb",
+    "household",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    2.5,
+    0.4
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/bamboo_pole_a",
+      "color": "#c8a06a",
+      "roughness": 0.75,
+      "metalness": 0.0
+    },
+    {
+      "color": "#fff2d0",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_bulb",
+      "partColors": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cooler_led",
+      "partColors": [
+        null,
+        "#e8f0ff",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.03,
+        2.4
+      ],
+      "pos": [
+        -0.16499999999999998,
+        1.2,
+        -0.155
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.5
+      ],
+      "pos": [
+        -0.014999999999999986,
+        2.25,
+        -0.155
+      ],
+      "mat": 0,
+      "seg": 4,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        -20
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        0.09
+      ],
+      "pos": [
+        0.15500000000000003,
+        2.44,
+        -0.155
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.06,
+          2.24,
+          0
+        ],
+        [
+          0.06,
+          0.6,
+          0.05
+        ],
+        [
+          0.06,
+          0.15,
+          0.3
+        ]
+      ],
+      "r": 0.003,
+      "mat": 2,
+      "seg": 3,
+      "pos": [
+        -0.16499999999999998,
+        0.0,
+        -0.155
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.12,
+        0.06
+      ],
+      "pos": [
+        -0.10499999999999998,
+        0.1,
+        0.165
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.03,
+        2.4
+      ],
+      "pos": [
+        -0.16499999999999998,
+        1.2,
+        -0.155
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        0.09
+      ],
+      "pos": [
+        0.15500000000000003,
+        2.44,
+        -0.155
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.4,
+        0.05
+      ],
+      "pos": [
+        -0.16499999999999998,
+        1.2,
+        -0.155
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0.15500000000000003,
+        2.44,
+        -0.155
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "60W filament bulb on a bamboo pole over the terrace — the night light for summer-sleeping families (very common!). Emissive lens pops at NIGHT.",
+  "anchors": {
+    "lightEmit": [
+      0.15500000000000003,
+      2.44,
+      -0.155
+    ]
+  }
+}

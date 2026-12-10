@@ -1,0 +1,202 @@
+{
+  "id": "rooftop.bird.decoy",
+  "label": "Plastic Owl Pigeon Decoy",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "bird",
+    "deterrent",
+    "micro",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.21,
+    0.87,
+    0.21
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#b59a6a",
+      "roughness": 0.6,
+      "metalness": 0.2
+    },
+    {
+      "color": "#26282a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "owl_brown",
+      "partColors": [
+        "#b59a6a",
+        null
+      ]
+    },
+    {
+      "name": "faded",
+      "partColors": [
+        "#c9bfa8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          0.07,
+          0.02
+        ],
+        [
+          0.1,
+          0.12
+        ],
+        [
+          0.08,
+          0.22
+        ],
+        [
+          0.04,
+          0.28
+        ],
+        [
+          0,
+          0.281
+        ]
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "seg": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.06
+      ],
+      "pos": [
+        0,
+        0.78,
+        0
+      ],
+      "mat": 0,
+      "seg": 7
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.015,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.84,
+        0.05
+      ],
+      "mat": 1,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "pos": [
+        -0.035,
+        0.8,
+        0.03
+      ],
+      "mat": 1,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.08,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.62,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.3,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.65,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Plastic owl decoy on a bracket — pigeon deterrence next to the khooti (the irony: it attracts more pigeons)."
+}

@@ -1,0 +1,212 @@
+{
+  "id": "rooftop.clothesline.wallhooks",
+  "label": "Wall-to-Wall Wire Spans",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "clothesline",
+    "laundry",
+    "exterior",
+    "micro",
+    "class:default"
+  ],
+  "bbox": [
+    2.56,
+    0.61,
+    0.19
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e9e4d6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "pink",
+      "partColors": [
+        "#e8a0ac",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.6,
+        0.15
+      ],
+      "pos": [
+        -1.15,
+        0.3,
+        -0.009999999999999995
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.6,
+        0.15
+      ],
+      "pos": [
+        1.15,
+        0.3,
+        -0.009999999999999995
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.1,
+          0.45,
+          0.09
+        ],
+        [
+          1.1,
+          0.45,
+          0.09
+        ]
+      ],
+      "r": 0.003,
+      "mat": 0,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        -0.009999999999999995
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.1,
+          0.55,
+          0.09
+        ],
+        [
+          1.1,
+          0.55,
+          0.09
+        ]
+      ],
+      "r": 0.003,
+      "mat": 0,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        -0.009999999999999995
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.06
+      ],
+      "pos": [
+        -1.15,
+        0.5,
+        0.07
+      ],
+      "mat": 0,
+      "seg": 4,
+      "capped": true,
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.6,
+        0.15
+      ],
+      "pos": [
+        -1.15,
+        0.3,
+        -0.009999999999999995
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      },
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.6,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        -0.009999999999999995
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Wire spans between eyebolts on two parapet stubs — where posts aren't allowed."
+}

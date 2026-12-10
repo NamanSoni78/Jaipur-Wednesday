@@ -1,0 +1,209 @@
+{
+  "id": "rooftop.junk.almirah",
+  "label": "Old Steel Almirah on Roof",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "junk",
+    "storage",
+    "furniture",
+    "exterior",
+    "worn",
+    "class:detail"
+  ],
+  "bbox": [
+    1.03,
+    1.91,
+    0.58
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#4e8a8b",
+      "roughness": 0.6,
+      "metalness": 0.6
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    },
+    {
+      "color": "#26282a",
+      "roughness": 0.7,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#8a8f94",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.85,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.93,
+        -0.020000000000000018
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.45,
+        0.9,
+        0.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        1.35,
+        0.23199999999999998
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.08,
+        0.05
+      ],
+      "pos": [
+        -0.45,
+        0.04,
+        0.18
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.08,
+        0.05
+      ],
+      "pos": [
+        0.45,
+        0.04,
+        0.18
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.18,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        -0.020000000000000018
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.85,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.93,
+        -0.020000000000000018
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.18,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        -0.020000000000000018
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.9,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.95,
+        -0.020000000000000018
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Retired steel almirah (1.0 x 0.5 x 1.8m) put out to store junk — the universal Indian rooftop junk cupboard."
+}

@@ -1,0 +1,101 @@
+{
+  "id": "rooftop.terrace.tile.oxide",
+  "label": "Red Oxide Floor Patch",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "terrace",
+    "floor",
+    "decal",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.81,
+    0.03,
+    1.21
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/terrace_oxide_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "oxide_red",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "aged_tint",
+      "partColors": [
+        "#c9c2b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.018,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.3333333333333333
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.02,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.3333333333333333
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.02,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Red-oxide cement floor patch 1.8 x 1.2m — the traditional kitchen corner finish."
+}

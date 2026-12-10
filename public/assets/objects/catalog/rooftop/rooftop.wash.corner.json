@@ -1,0 +1,311 @@
+{
+  "id": "rooftop.wash.corner",
+  "label": "Washing Corner (Platform + Bucket + Mug)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "washing",
+    "household",
+    "water",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.12,
+    0.95,
+    1.24
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/terrace_oxide_a",
+      "color": "#9a4a42",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#c8412c",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c8ccd0",
+      "roughness": 0.3,
+      "metalness": 0.9
+    },
+    {
+      "color": "#e8e0c0",
+      "roughness": 0.4,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_bucket",
+      "partColors": [
+        null,
+        "#c8412c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_bucket",
+      "partColors": [
+        null,
+        "#2b57a5",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.6,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        -0.26
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.08999999999999997
+      ],
+      "mat": 1,
+      "rot": [
+        -90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          0.1271,
+          0.002
+        ],
+        [
+          0.155,
+          0.30360000000000004
+        ],
+        [
+          0.15965000000000001,
+          0.33
+        ],
+        [
+          0.0,
+          0.331
+        ]
+      ],
+      "pos": [
+        -0.25,
+        0.0,
+        0.29
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.405,
+          0.198,
+          0.2
+        ],
+        [
+          -0.25,
+          0.41250000000000003,
+          0.2
+        ],
+        [
+          -0.095,
+          0.198,
+          0.2
+        ]
+      ],
+      "r": 0.006,
+      "mat": 2,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.08999999999999997
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          0.05,
+          0.002
+        ],
+        [
+          0.052,
+          0.11
+        ],
+        [
+          0.056,
+          0.12
+        ],
+        [
+          0.0,
+          0.121
+        ]
+      ],
+      "pos": [
+        0.25,
+        0.65,
+        0.41
+      ],
+      "mat": 3,
+      "seg": 8
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.305,
+          0.67,
+          0.32
+        ],
+        [
+          0.32,
+          0.71,
+          0.32
+        ]
+      ],
+      "r": 0.005,
+      "mat": 3,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.08999999999999997
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.04,
+        0.14
+      ],
+      "pos": [
+        0.2,
+        0.64,
+        0.54
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.6,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        -0.26
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.16,
+        0.31
+      ],
+      "pos": [
+        -0.25,
+        0.78,
+        0.29
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.08999999999999997
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.6,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        -0.26
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Terrace washing corner: 0.6m platform + drain slope + bucket + mug + soap dish — the daily clothes-washing station."
+}

@@ -1,0 +1,141 @@
+{
+  "id": "rooftop.terrace.wp.patch.b",
+  "label": "Overlapping Bitumen Patches",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "terrace",
+    "floor",
+    "decal",
+    "repair",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.53,
+    0.04,
+    1.02
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/wp_patch_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "bitumen",
+      "partColors": [
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.015,
+        1.0
+      ],
+      "pos": [
+        -0.0061561676804184895,
+        0.0075,
+        0.0031231590914274077
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.016,
+        0.6
+      ],
+      "pos": [
+        0.2438438323195815,
+        0.0165,
+        -0.0968768409085726
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.017,
+        0.3
+      ],
+      "pos": [
+        -0.3061561676804185,
+        0.0185,
+        0.20312315909142742
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        -10,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.02,
+        1.0
+      ],
+      "pos": [
+        -0.0061561676804184895,
+        0.010499999999999999,
+        0.0031231590914274077
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.02,
+        0.6
+      ],
+      "pos": [
+        0.2438438323195815,
+        0.0165,
+        -0.0968768409085726
+      ],
+      "rot": [
+        0,
+        15,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.02,
+        1.0
+      ],
+      "pos": [
+        -0.0061561676804184895,
+        0.010499999999999999,
+        0.0031231590914274077
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Two overlapping patch layers (the leak came back) + torch-on roll edge."
+}

@@ -1,0 +1,205 @@
+{
+  "id": "rooftop.jhula.hooks",
+  "label": "Swing Hooks Beam",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "jhula",
+    "play",
+    "household",
+    "micro",
+    "class:default"
+  ],
+  "bbox": [
+    1.61,
+    0.37,
+    0.23
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f4348",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        null,
+        "#2e4a34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.18,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.26800000000000024,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.14800000000000013,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.5,
+          2.04,
+          0
+        ],
+        [
+          -0.5,
+          1.94,
+          0
+        ],
+        [
+          -0.46,
+          1.94,
+          0
+        ],
+        [
+          -0.46,
+          1.98,
+          0
+        ]
+      ],
+      "r": 0.008,
+      "mat": 0,
+      "seg": 3,
+      "pos": [
+        0.0,
+        -1.932,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.5,
+          2.04,
+          0
+        ],
+        [
+          0.5,
+          1.94,
+          0
+        ],
+        [
+          0.54,
+          1.94,
+          0
+        ],
+        [
+          0.54,
+          1.98,
+          0
+        ]
+      ],
+      "r": 0.008,
+      "mat": 0,
+      "seg": 3,
+      "pos": [
+        0.0,
+        -1.932,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.18,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.26800000000000024,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.14800000000000013,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.2,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.21799999999999997,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.11799999999999988,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Steel beam with 2 swing hooks bolted to the slab — the monsoon-swing spot (the jhula seat itself is the furniture catalog's)."
+}

@@ -1,0 +1,102 @@
+{
+  "id": "rooftop.terrace.wp.patch.a",
+  "label": "Bitumen Waterproofing Patch",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "terrace",
+    "floor",
+    "decal",
+    "repair",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.21,
+    0.03,
+    0.91
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/wp_patch_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "bitumen_black",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "aged_tint",
+      "partColors": [
+        "#c9c2b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.018,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.3333333333333333,
+          1.0
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.02,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.3333333333333333,
+          1.0
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.02,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Brush-applied bitumen patch 1.2 x 0.9m — where the leak was."
+}

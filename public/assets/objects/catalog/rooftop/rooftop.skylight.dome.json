@@ -1,0 +1,127 @@
+{
+  "id": "rooftop.skylight.dome",
+  "label": "FRP Dome Skylight",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "skylight",
+    "vent",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.61,
+    0.61,
+    0.61
+  ],
+  "materials": [
+    {
+      "color": "#a8c0b0",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.55
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "smoke_tint",
+      "partColors": [
+        "#a8c0b0",
+        null
+      ]
+    },
+    {
+      "name": "clear",
+      "partColors": [
+        "#c8d8d0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.19999999999999998,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 10,
+      "capped": true
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 9
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.19999999999999998,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "notes": "FRP dome skylight Ø0.6m on a 0.2m curb — lights the stairwell below (the smoke-tinted wobbly kind)."
+}

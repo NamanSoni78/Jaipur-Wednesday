@@ -1,0 +1,186 @@
+{
+  "id": "rooftop.kite.anchor",
+  "label": "Kite String Anchor (Brick + Reel)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "kite",
+    "play",
+    "household",
+    "micro",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.24,
+    0.25
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/brick_exposed_a",
+      "color": "#b98868",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b5986a",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "brick",
+      "partColors": [
+        "#b98868",
+        "#b5986a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.12,
+        0.12
+      ],
+      "pos": [
+        -0.049279879069580285,
+        0.06,
+        -0.027993082505176715
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.16
+      ],
+      "pos": [
+        0.0007201209304197181,
+        0.14,
+        -0.027993082505176715
+      ],
+      "mat": 2,
+      "seg": 4,
+      "capped": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.07,
+        0.09
+      ],
+      "pos": [
+        0.11072012093041972,
+        0.12,
+        0.0720069174948233
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        90,
+        30,
+        0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.05,
+          0.16,
+          0
+        ],
+        [
+          0.16,
+          0.13,
+          0.1
+        ]
+      ],
+      "r": 0.002,
+      "mat": 2,
+      "seg": 3,
+      "pos": [
+        -0.049279879069580285,
+        0.0,
+        -0.027993082505176715
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.12,
+        0.12
+      ],
+      "pos": [
+        -0.049279879069580285,
+        0.06,
+        -0.027993082505176715
+      ],
+      "rot": [
+        0,
+        15,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.07,
+        0.09
+      ],
+      "pos": [
+        0.11072012093041972,
+        0.12,
+        0.0720069174948233
+      ],
+      "rot": [
+        90,
+        30,
+        0
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.14,
+        0.16
+      ],
+      "pos": [
+        0.0007201209304197181,
+        0.07,
+        0.0020069174948232835
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Roof-edge kite anchor: brick + embedded nail + manjha reel (charkhi) hung on it — the rooftop of every August evening. Kites themselves are W21's."
+}

@@ -1,0 +1,181 @@
+{
+  "id": "rooftop.drying.mattress",
+  "label": "Mattresses Drying on Parapet",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "drying",
+    "textile",
+    "household",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.04,
+    1.01,
+    0.62
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e9e4d6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#7a8a9a",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue",
+      "partColors": [
+        null,
+        "#7a8a9a"
+      ]
+    },
+    {
+      "name": "pink",
+      "partColors": [
+        null,
+        "#c98a8a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.0,
+        0.12
+      ],
+      "pos": [
+        -0.011492422508511568,
+        0.5,
+        0.24500000000000002
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.12,
+        0.55
+      ],
+      "pos": [
+        -0.4114924225085116,
+        0.55,
+        -0.07499999999999998
+      ],
+      "mat": 1,
+      "rot": [
+        -72,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.12,
+        0.55
+      ],
+      "pos": [
+        0.4085075774914884,
+        0.55,
+        -0.035
+      ],
+      "mat": 1,
+      "rot": [
+        -68,
+        0,
+        6
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.0,
+        0.12
+      ],
+      "pos": [
+        -0.011492422508511568,
+        0.5,
+        0.24500000000000002
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.12,
+        0.55
+      ],
+      "pos": [
+        -0.4114924225085116,
+        0.55,
+        -0.07499999999999998
+      ],
+      "rot": [
+        -72,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.0,
+        0.12
+      ],
+      "pos": [
+        -0.011492422508511568,
+        0.5,
+        0.24500000000000002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.5,
+        0.5
+      ],
+      "pos": [
+        -0.011492422508511568,
+        0.4,
+        -0.054999999999999966
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Two cotton mattresses propped on the parapet edge after a spill — with wall + mattresses leaning."
+}

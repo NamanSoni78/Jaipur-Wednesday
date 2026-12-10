@@ -1,0 +1,169 @@
+{
+  "id": "rooftop.drying.chataai",
+  "label": "Chataai Mat with Rolled Quilts",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "drying",
+    "textile",
+    "household",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.92,
+    0.44,
+    1.16
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/chataai_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#b05a4a",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_stripes",
+      "partColors": [
+        "#ffffff",
+        "#b05a4a"
+      ]
+    },
+    {
+      "name": "faded",
+      "partColors": [
+        "#c9c2a8",
+        "#8a5a4a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.02,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.75
+      ],
+      "pos": [
+        -0.55,
+        0.12,
+        0.1
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.11,
+        0.7
+      ],
+      "pos": [
+        -0.5,
+        0.3,
+        0.12
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        92
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.02,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "rot": [
+        0,
+        8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        0.75
+      ],
+      "pos": [
+        -0.53,
+        0.12,
+        0.11
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.06,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Woven chataai mat spread on the terrace (1.8 x 0.9m) + two quilts sun-drying — the winter-morning ritual."
+}

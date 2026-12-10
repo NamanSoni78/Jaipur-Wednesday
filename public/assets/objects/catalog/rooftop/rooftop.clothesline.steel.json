@@ -1,0 +1,238 @@
+{
+  "id": "rooftop.clothesline.steel",
+  "label": "Steel T-Post Clothesline 3m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "clothesline",
+    "laundry",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.08,
+    1.61,
+    0.51
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f4348",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "steel_grey",
+      "partColors": [
+        "#3f4348",
+        null
+      ]
+    },
+    {
+      "name": "steel_green",
+      "partColors": [
+        "#2e4a34",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.035,
+        1.6
+      ],
+      "pos": [
+        -1.5,
+        0.8,
+        0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.5
+      ],
+      "pos": [
+        -1.5,
+        1.57,
+        0
+      ],
+      "mat": 0,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.035,
+        1.6
+      ],
+      "pos": [
+        1.5,
+        0.8,
+        0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.5
+      ],
+      "pos": [
+        1.5,
+        1.57,
+        0
+      ],
+      "mat": 0,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.5,
+          1.55,
+          -0.2
+        ],
+        [
+          1.5,
+          1.55,
+          -0.2
+        ]
+      ],
+      "r": 0.003,
+      "mat": 1,
+      "seg": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.5,
+          1.55,
+          0.0
+        ],
+        [
+          1.5,
+          1.55,
+          0.0
+        ]
+      ],
+      "r": 0.003,
+      "mat": 1,
+      "seg": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.5,
+          1.55,
+          0.2
+        ],
+        [
+          1.5,
+          1.55,
+          0.2
+        ]
+      ],
+      "r": 0.003,
+      "mat": 1,
+      "seg": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        1.6
+      ],
+      "pos": [
+        -1.5,
+        0.8,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        0,
+        1.55,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.9,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.1500000000000001,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Permanent T-post clothesline: 2 steel posts with welded cross-arms, painted. (poles + wires only — the cloth itself is W21's category)."
+}
