@@ -1,0 +1,218 @@
+{
+  "id": "glass.mirror.framed.steel.a",
+  "label": "Stainless Steel Framed Salon Mirror (60x85cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "framed",
+    "steel",
+    "commercial",
+    "class:default"
+  ],
+  "bbox": [
+    0.6,
+    0.85,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_silver_a",
+      "color": "#e6eff4",
+      "roughness": 0.05,
+      "metalness": 0.95
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#ccd4da",
+      "roughness": 0.18,
+      "metalness": 0.94
+    },
+    {
+      "color": "#42464a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss",
+      "partColors": [
+        null,
+        "#ccd4da",
+        null
+      ]
+    },
+    {
+      "name": "matte_black_steel",
+      "partColors": [
+        null,
+        "#2c3035",
+        null
+      ]
+    },
+    {
+      "name": "powder_white",
+      "partColors": [
+        null,
+        "#eae6dc",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.83,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.425,
+        -0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.85,
+        0.036
+      ],
+      "pos": [
+        -0.286,
+        0.425,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.544,
+        0.028,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.836,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.544,
+        0.028,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.014,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.544,
+        0.794
+      ],
+      "pos": [
+        0,
+        0.425,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.83,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.425,
+        -0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.85,
+        0.036
+      ],
+      "pos": [
+        -0.286,
+        0.425,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.544,
+        0.028,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.836,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.544,
+        0.028,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.014,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.83,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.425,
+        -0.01
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.425,
+      -0.02
+    ]
+  },
+  "notes": "Clean 60x85cm brushed stainless steel framed mirror for Jaipur barber shops, clinics, and hostels."
+}

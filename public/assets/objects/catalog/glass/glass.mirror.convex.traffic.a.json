@@ -1,0 +1,283 @@
+{
+  "id": "glass.mirror.convex.traffic.a",
+  "label": "Convex Traffic Blind-Spot Safety Mirror (65cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "traffic",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.68,
+    0.68,
+    0.3
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_silver_a",
+      "color": "#e2edf2",
+      "roughness": 0.04,
+      "metalness": 0.96
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e05a18",
+      "roughness": 0.52,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#6a7076",
+      "roughness": 0.18,
+      "metalness": 0.94
+    }
+  ],
+  "variants": [
+    {
+      "name": "safety_orange",
+      "partColors": [
+        null,
+        "#e05a18",
+        "#6a7076"
+      ]
+    },
+    {
+      "name": "signal_red",
+      "partColors": [
+        null,
+        "#c42c24",
+        "#6a7076"
+      ]
+    },
+    {
+      "name": "warning_yellow",
+      "partColors": [
+        null,
+        "#e2a81e",
+        "#4a5056"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.33,
+        0.33,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 14,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.3,
+          0.0
+        ],
+        [
+          0.28,
+          0.012
+        ],
+        [
+          0.2,
+          0.038
+        ],
+        [
+          0.1,
+          0.055
+        ],
+        [
+          0.0,
+          0.06
+        ]
+      ],
+      "seg": 14,
+      "pos": [
+        0,
+        0.34,
+        0.055
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.34,
+        -0.065
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.12,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.34,
+        -0.13
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.33,
+        0.33,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.3,
+          0.0
+        ],
+        [
+          0.28,
+          0.012
+        ],
+        [
+          0.2,
+          0.038
+        ],
+        [
+          0.1,
+          0.055
+        ],
+        [
+          0.0,
+          0.06
+        ]
+      ],
+      "seg": 7,
+      "pos": [
+        0,
+        0.34,
+        0.055
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.33,
+        0.33,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.3,
+          0.0
+        ],
+        [
+          0.28,
+          0.012
+        ],
+        [
+          0.2,
+          0.038
+        ],
+        [
+          0.1,
+          0.055
+        ],
+        [
+          0.0,
+          0.06
+        ]
+      ],
+      "seg": 4,
+      "pos": [
+        0,
+        0.34,
+        0.055
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.34,
+      -0.145
+    ]
+  },
+  "notes": "65cm outdoor convex polycarbonate traffic safety mirror with bright orange ABS visor and rear pole clamp. Reference: Jaipur basement parking ramps and narrow old-city bends."
+}

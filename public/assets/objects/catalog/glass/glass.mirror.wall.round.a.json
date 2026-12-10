@@ -1,0 +1,252 @@
+{
+  "id": "glass.mirror.wall.round.a",
+  "label": "Round Wall Mirror with Hanging Strap (65cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "wall",
+    "round",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.66,
+    0.78,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_silver_a",
+      "color": "#e6eff4",
+      "roughness": 0.05,
+      "metalness": 0.95
+    },
+    {
+      "tex": "glass/frame_brass_ornate_a",
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.88
+    },
+    {
+      "tex": "glass/frame_sheesham_a",
+      "color": "#5c3a22",
+      "roughness": 0.48,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brass_rim",
+      "partColors": [
+        null,
+        "#c9a227",
+        "#5c3a22"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        null,
+        "#282c30",
+        "#3a3a3a"
+      ]
+    },
+    {
+      "name": "rose_gold",
+      "partColors": [
+        null,
+        "#c48474",
+        "#7c4a38"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.325,
+        0.325,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.33,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 16,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.305,
+        0.305,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.33,
+        0.012
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 16,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.24,
+          0.54,
+          0
+        ],
+        [
+          -0.14,
+          0.67,
+          0
+        ],
+        [
+          0,
+          0.74,
+          0
+        ],
+        [
+          0.14,
+          0.67,
+          0
+        ],
+        [
+          0.24,
+          0.54,
+          0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.745,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.325,
+        0.325,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.33,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.305,
+        0.305,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.33,
+        0.012
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.325,
+        0.325,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.33,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.305,
+        0.305,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.33,
+        0.012
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.745,
+      -0.02
+    ]
+  },
+  "notes": "Modern Jaipur cafe/boutique 65cm circular mirror with thin brass perimeter band and leather hanging strap on a turned wall peg."
+}

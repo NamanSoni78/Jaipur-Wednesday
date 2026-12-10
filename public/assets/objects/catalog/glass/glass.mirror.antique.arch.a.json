@@ -1,0 +1,240 @@
+{
+  "id": "glass.mirror.antique.arch.a",
+  "label": "Antique Haveli Arch Mirror with Oxidation Spots",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "antique",
+    "heritage",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.72,
+    1.15,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_antique_a",
+      "color": "#ccc8b6",
+      "roughness": 0.14,
+      "metalness": 0.82
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#724a30",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "glass/frame_brass_ornate_a",
+      "color": "#b08c2c",
+      "roughness": 0.3,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "distressed_teak",
+      "partColors": [
+        null,
+        "#724a30",
+        "#b08c2c"
+      ]
+    },
+    {
+      "name": "jaipur_pink_aged",
+      "partColors": [
+        null,
+        "#c97486",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "faded_turquoise",
+      "partColors": [
+        null,
+        "#407a7c",
+        "#b08c2c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.88,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.44,
+        -0.006
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.35,
+          0
+        ],
+        [
+          0.35,
+          0
+        ],
+        [
+          0.28,
+          0.14
+        ],
+        [
+          0.16,
+          0.22
+        ],
+        [
+          0,
+          0.27
+        ],
+        [
+          -0.16,
+          0.22
+        ],
+        [
+          -0.28,
+          0.14
+        ]
+      ],
+      "depth": 0.045,
+      "pos": [
+        0,
+        0.88,
+        -0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.48,
+        0.016
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        0,
+        1.07,
+        0.022
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "pos": [
+        -0.28,
+        0.88,
+        0.022
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.88,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.44,
+        -0.006
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.35,
+          0
+        ],
+        [
+          0.35,
+          0
+        ],
+        [
+          0.28,
+          0.14
+        ],
+        [
+          0.16,
+          0.22
+        ],
+        [
+          0,
+          0.27
+        ],
+        [
+          -0.16,
+          0.22
+        ],
+        [
+          -0.28,
+          0.14
+        ]
+      ],
+      "depth": 0.045,
+      "pos": [
+        0,
+        0.88,
+        -0.022
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.88,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.44,
+        -0.006
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.56,
+      -0.028
+    ]
+  },
+  "notes": "Old-city Jaipur haveli arched timber mirror (72x115cm) with authentic aged desilvering foxing spots and brass studs."
+}

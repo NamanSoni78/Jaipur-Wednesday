@@ -1,0 +1,203 @@
+{
+  "id": "glass.mirror.wall.square.a",
+  "label": "Frameless Beveled Square Wall Mirror (60x60cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "wall",
+    "frameless",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.6,
+    0.6,
+    0.04
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_silver_a",
+      "color": "#e6eff4",
+      "roughness": 0.05,
+      "metalness": 0.95
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dce2e6",
+      "roughness": 0.18,
+      "metalness": 0.94
+    },
+    {
+      "color": "#4c4c4c",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver_chrome",
+      "partColors": [
+        "#e6eff4",
+        "#dce2e6",
+        null
+      ]
+    },
+    {
+      "name": "warm_bronze_mirror",
+      "partColors": [
+        "#e8d8c4",
+        "#c9a227",
+        null
+      ]
+    },
+    {
+      "name": "smoked_grey_mirror",
+      "partColors": [
+        "#a8b4be",
+        "#3c4248",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.56,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.008
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.6,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.004
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.014
+      ],
+      "pos": [
+        -0.255,
+        0.555,
+        0.012
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.014
+      ],
+      "pos": [
+        -0.255,
+        0.045,
+        0.012
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.56,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.008
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.6,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.004
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.56,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.008
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.6,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.004
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.3,
+      -0.015
+    ]
+  },
+  "notes": "Plain 60x60cm frameless beveled wall mirror mounted with 4 stainless chrome cap studs. Ubiquitous in Jaipur flats, hostels, and washbasins."
+}

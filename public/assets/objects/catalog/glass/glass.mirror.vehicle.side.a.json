@@ -1,0 +1,230 @@
+{
+  "id": "glass.mirror.vehicle.side.a",
+  "label": "Vehicle Side Wing Mirror (Auto / Truck)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "vehicle",
+    "prop",
+    "class:default"
+  ],
+  "bbox": [
+    0.28,
+    0.26,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_silver_a",
+      "color": "#e6eff4",
+      "roughness": 0.05,
+      "metalness": 0.95
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#24272a",
+      "roughness": 0.58,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8c0c6",
+      "roughness": 0.18,
+      "metalness": 0.94
+    }
+  ],
+  "variants": [
+    {
+      "name": "matte_black",
+      "partColors": [
+        null,
+        "#24272a",
+        "#b8c0c6"
+      ]
+    },
+    {
+      "name": "chrome_truck",
+      "partColors": [
+        null,
+        "#d0d8de",
+        "#dce2e6"
+      ]
+    },
+    {
+      "name": "auto_green",
+      "partColors": [
+        null,
+        "#1e5c3a",
+        "#9aa2a8"
+      ]
+    },
+    {
+      "name": "marigold_cab",
+      "partColors": [
+        null,
+        "#d89224",
+        "#32363a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.065,
+        0.04
+      ],
+      "pos": [
+        -0.125,
+        0.06,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.115,
+          0.06,
+          0
+        ],
+        [
+          -0.04,
+          0.06,
+          0
+        ],
+        [
+          0.02,
+          0.1,
+          0
+        ],
+        [
+          0.05,
+          0.14,
+          0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.19,
+        0.045
+      ],
+      "pos": [
+        0.055,
+        0.155,
+        0.01
+      ],
+      "rot": [
+        0,
+        -12,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.132,
+        0.172
+      ],
+      "pos": [
+        0.05,
+        0.155,
+        0.034
+      ],
+      "rot": [
+        0,
+        -12,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.065,
+        0.04
+      ],
+      "pos": [
+        -0.125,
+        0.06,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.19,
+        0.045
+      ],
+      "pos": [
+        0.055,
+        0.155,
+        0.01
+      ],
+      "rot": [
+        0,
+        -12,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.065,
+        0.04
+      ],
+      "pos": [
+        -0.125,
+        0.06,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.19,
+        0.045
+      ],
+      "pos": [
+        0.055,
+        0.155,
+        0.01
+      ],
+      "rot": [
+        0,
+        -12,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      -0.13,
+      0.06,
+      0
+    ]
+  },
+  "notes": "Indian commercial auto-rickshaw / mini-truck side wing mirror (28x26cm) on bent tubular steel arm. Coordinates with W12 vehicles."
+}
