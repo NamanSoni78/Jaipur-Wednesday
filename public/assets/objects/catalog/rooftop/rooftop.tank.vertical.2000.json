@@ -1,0 +1,250 @@
+{
+  "id": "rooftop.tank.vertical.2000",
+  "label": "2000 L Vertical Water Tank",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "tank",
+    "water",
+    "utility",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.33,
+    1.74,
+    1.33
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/plastic_tank_a",
+      "color": "#26282a",
+      "roughness": 0.55,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "partColors": [
+        "#26282a"
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        "#2e5e3a"
+      ]
+    },
+    {
+      "name": "blue",
+      "partColors": [
+        "#3a5f7d"
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#d8d6ce"
+      ]
+    },
+    {
+      "name": "yellow",
+      "partColors": [
+        "#d8c22e"
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.5808,
+          0.002
+        ],
+        [
+          0.6534,
+          0.0924
+        ],
+        [
+          0.66,
+          0.5544
+        ],
+        [
+          0.6369,
+          1.008
+        ],
+        [
+          0.5478,
+          1.512
+        ],
+        [
+          0.2772,
+          1.52544
+        ],
+        [
+          0.2772,
+          1.67664
+        ],
+        [
+          0.0,
+          1.68
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.2772,
+          0.002
+        ],
+        [
+          0.26056799999999997,
+          0.05
+        ],
+        [
+          0.0,
+          0.06
+        ]
+      ],
+      "pos": [
+        0,
+        1.66,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.22
+      ],
+      "pos": [
+        0.4092,
+        1.3776,
+        0.4092
+      ],
+      "mat": 0,
+      "seg": 4,
+      "capped": true,
+      "rot": [
+        90,
+        45,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          0.66,
+          0.002
+        ],
+        [
+          0.6534,
+          0.672
+        ],
+        [
+          0.6369,
+          1.008
+        ],
+        [
+          0.396,
+          1.5959999999999999
+        ],
+        [
+          0,
+          1.68
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.2772,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.7,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.66,
+        0.6336,
+        1.68
+      ],
+      "pos": [
+        0,
+        0.84,
+        0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2772,
+        0.2772,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.7,
+        0
+      ],
+      "mat": 0,
+      "seg": 5,
+      "capped": true
+    }
+  ],
+  "notes": "Sintex-style 2000L vertical loft tank, Ø1.32m x 1.68m H (real product dims; 1000L = the gold-sample 1120x1220mm). The big 2000L family/hostel tank (Ø1.32 x 1.68m)."
+}

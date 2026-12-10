@@ -1,0 +1,177 @@
+{
+  "id": "rooftop.tank.overflow.set",
+  "label": "Tank Overflow Pipe Set",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "tank",
+    "plumbing",
+    "utility",
+    "micro",
+    "class:default"
+  ],
+  "bbox": [
+    0.51,
+    1.23,
+    0.61
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d8dcd8",
+      "roughness": 0.4,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/plastic_tank_algae_a",
+      "color": "#8a9a7a",
+      "roughness": 0.7,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "pvc_white",
+      "partColors": [
+        "#d8dcd8",
+        null
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#8a9094",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          1.2,
+          0
+        ],
+        [
+          0,
+          0.6,
+          0
+        ]
+      ],
+      "r": 0.013,
+      "mat": 0,
+      "seg": 6,
+      "pos": [
+        -0.15000000000000002,
+        0.0,
+        -0.18
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.6,
+          0
+        ],
+        [
+          0.1,
+          0.08,
+          0.1
+        ]
+      ],
+      "r": 0.013,
+      "mat": 0,
+      "seg": 6,
+      "pos": [
+        -0.15000000000000002,
+        0.0,
+        -0.18
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01625
+      ],
+      "pos": [
+        -0.15000000000000002,
+        0.6,
+        -0.18
+      ],
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.02
+      ],
+      "pos": [
+        -0.15000000000000002,
+        0.64,
+        -0.18
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.6
+      ],
+      "pos": [
+        -2.7755575615628914e-17,
+        0.01,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -90,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        1.2
+      ],
+      "pos": [
+        -0.15000000000000002,
+        0.6,
+        -0.18
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.2,
+        0.03
+      ],
+      "pos": [
+        -0.15000000000000002,
+        0.6,
+        -0.18
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Overflow kit: 20mm down-run from tank height with elbow + splash shield + the green algae stain decal where it hits the floor."
+}

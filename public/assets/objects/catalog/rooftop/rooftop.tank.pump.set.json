@@ -1,0 +1,293 @@
+{
+  "id": "rooftop.tank.pump.set",
+  "label": "Monoblock Pump Set with Pipe Riser",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "pump",
+    "water",
+    "utility",
+    "plumbing",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.79,
+    1.04,
+    0.51
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2e4a5c",
+      "roughness": 0.45,
+      "metalness": 0.8
+    },
+    {
+      "tex": "rooftop/steel_galv_a",
+      "color": "#c8ccd0",
+      "roughness": 0.45,
+      "metalness": 0.75
+    },
+    {
+      "color": "#d9c22a",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "navy",
+      "partColors": [
+        "#2e4a5c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#8a9094",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        "#2e5e3a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red",
+      "partColors": [
+        "#a03028",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.06,
+        0.5
+      ],
+      "pos": [
+        -0.14,
+        0.03,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.2,
+        0.22
+      ],
+      "pos": [
+        -0.14,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        -0.14,
+        0.17,
+        0.18
+      ],
+      "mat": 0,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.24
+      ],
+      "pos": [
+        -0.34,
+        0.2,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.85
+      ],
+      "pos": [
+        0.12,
+        0.6,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        12
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.2,
+        0.1
+      ],
+      "pos": [
+        0.31,
+        0.6,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.45,
+          0.6,
+          -0.06
+        ],
+        [
+          0.45,
+          0.6,
+          -0.2
+        ]
+      ],
+      "r": 0.01,
+      "mat": 1,
+      "seg": 4,
+      "pos": [
+        -0.14,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.2,
+        0.22
+      ],
+      "pos": [
+        -0.14,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.06,
+        0.5
+      ],
+      "pos": [
+        -0.14,
+        0.03,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.85
+      ],
+      "pos": [
+        0.12,
+        0.6,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        12
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.22,
+        0.25
+      ],
+      "pos": [
+        -0.14,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.06,
+        0.5
+      ],
+      "pos": [
+        -0.14,
+        0.03,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "1HP centrifugal monoblock (0.42 x 0.2 x 0.25m) on an anti-vibration pad + 50mm suction from below + riser pipe toward the tank + starter box. Ref: CRI/Crompton monoblock dimensions."
+}

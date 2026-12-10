@@ -1,0 +1,121 @@
+{
+  "id": "rooftop.tank.base.plinth",
+  "label": "Brick Tank Plinth Pad",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "tank",
+    "plinth",
+    "utility",
+    "micro",
+    "class:default"
+  ],
+  "bbox": [
+    1.21,
+    0.21,
+    1.21
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/brick_exposed_a",
+      "color": "#b98868",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brick",
+      "partColors": [
+        "#b98868"
+      ]
+    },
+    {
+      "name": "plastered",
+      "partColors": [
+        "#e9e4d6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.18,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.02,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.2,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.2,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.2 x 1.2m brick plinth pad (2 courses) for setting a tank on — level and above the waterproofing."
+}
