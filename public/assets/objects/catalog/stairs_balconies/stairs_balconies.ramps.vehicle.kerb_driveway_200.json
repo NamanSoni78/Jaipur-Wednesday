@@ -1,0 +1,266 @@
+{
+  "id": "stairs_balconies.ramps.vehicle.kerb_driveway_200",
+  "label": "Cast Concrete Driveway Kerb-Cut Ramp (2.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "vehicle",
+    "kerb",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.24,
+    1.1
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b0aca4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/concrete_worn_a",
+      "color": "#8e8a82",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#b0aca4",
+        "#8e8a82"
+      ]
+    },
+    {
+      "name": "dusty_sand",
+      "partColors": [
+        "#b8ae9c",
+        "#968c7c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.55,
+          0.0
+        ],
+        [
+          0.55,
+          0.0
+        ],
+        [
+          0.55,
+          0.22
+        ],
+        [
+          -0.55,
+          0.04
+        ]
+      ],
+      "depth": 2.0,
+      "pos": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.143,
+        0.968
+      ],
+      "pos": [
+        -0.95,
+        0.0715,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.094,
+        0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.166,
+        -0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.202,
+        -0.44
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.55,
+          0.0
+        ],
+        [
+          0.55,
+          0.0
+        ],
+        [
+          0.55,
+          0.22
+        ],
+        [
+          -0.55,
+          0.04
+        ]
+      ],
+      "depth": 2.0,
+      "pos": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.143,
+        0.968
+      ],
+      "pos": [
+        -0.95,
+        0.0715,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.55,
+          0.0
+        ],
+        [
+          0.55,
+          0.0
+        ],
+        [
+          0.55,
+          0.22
+        ],
+        [
+          -0.55,
+          0.04
+        ]
+      ],
+      "depth": 2.0,
+      "pos": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "roadEdge": [
+      0.0,
+      0.0,
+      0.55
+    ],
+    "plinthEdge": [
+      0.0,
+      0.22,
+      -0.55
+    ]
+  },
+  "notes": "Ref: Standard Jaipur residential plot concrete driveway ramp bridging road kerb to gate plinth (22cm rise over 1.1m, coordinates with W11 road kerbs)."
+}

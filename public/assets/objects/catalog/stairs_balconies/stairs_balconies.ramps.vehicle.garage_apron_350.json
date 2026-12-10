@@ -1,0 +1,266 @@
+{
+  "id": "stairs_balconies.ramps.vehicle.garage_apron_350",
+  "label": "Wide Concrete Garage Entry Ramp Apron (3.5m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "vehicle",
+    "kerb",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.5,
+    0.3,
+    1.4
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b0aca4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/kota_stone_a",
+      "color": "#7c887e",
+      "roughness": 0.42,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_kota",
+      "partColors": [
+        "#b0aca4",
+        "#7c887e"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#9e9a92",
+        "#7e7a72"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.7,
+          0.0
+        ],
+        [
+          0.7,
+          0.0
+        ],
+        [
+          0.7,
+          0.28
+        ],
+        [
+          -0.7,
+          0.04
+        ]
+      ],
+      "depth": 3.5,
+      "pos": [
+        -1.75,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.182,
+        1.232
+      ],
+      "pos": [
+        -1.7,
+        0.091,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.064,
+        0.56
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.112,
+        0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.208,
+        -0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.256,
+        -0.56
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.7,
+          0.0
+        ],
+        [
+          0.7,
+          0.0
+        ],
+        [
+          0.7,
+          0.28
+        ],
+        [
+          -0.7,
+          0.04
+        ]
+      ],
+      "depth": 3.5,
+      "pos": [
+        -1.75,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.182,
+        1.232
+      ],
+      "pos": [
+        -1.7,
+        0.091,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.7,
+          0.0
+        ],
+        [
+          0.7,
+          0.0
+        ],
+        [
+          0.7,
+          0.28
+        ],
+        [
+          -0.7,
+          0.04
+        ]
+      ],
+      "depth": 3.5,
+      "pos": [
+        -1.75,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "roadEdge": [
+      0.0,
+      0.0,
+      0.7
+    ],
+    "plinthEdge": [
+      0.0,
+      0.28,
+      -0.7
+    ]
+  },
+  "notes": "Ref: Wide 3.5m bungalow car-porch concrete apron ramp with anti-slip ribs (28cm rise over 1.4m)."
+}

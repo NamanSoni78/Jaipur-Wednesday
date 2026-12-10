@@ -1,0 +1,266 @@
+{
+  "id": "stairs_balconies.ramps.vehicle.scooter_ribbed_120",
+  "label": "Ribbed Stone Scooter Entry Ramp (1.2m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "vehicle",
+    "kerb",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    0.3,
+    1.0
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/kota_stone_a",
+      "color": "#828e84",
+      "roughness": 0.42,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/sandstone_buff_a",
+      "color": "#c8ae84",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "kota_ribbed",
+      "partColors": [
+        "#828e84",
+        "#c8ae84"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b87052",
+        "#9e5c40"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.28
+        ],
+        [
+          -0.5,
+          0.04
+        ]
+      ],
+      "depth": 1.2,
+      "pos": [
+        -0.6,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.182,
+        0.88
+      ],
+      "pos": [
+        -0.55,
+        0.091,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.064,
+        0.4
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.112,
+        0.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.208,
+        -0.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.256,
+        -0.4
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.28
+        ],
+        [
+          -0.5,
+          0.04
+        ]
+      ],
+      "depth": 1.2,
+      "pos": [
+        -0.6,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.182,
+        0.88
+      ],
+      "pos": [
+        -0.55,
+        0.091,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.5,
+          0.28
+        ],
+        [
+          -0.5,
+          0.04
+        ]
+      ],
+      "depth": 1.2,
+      "pos": [
+        -0.6,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "roadEdge": [
+      0.0,
+      0.0,
+      0.5
+    ],
+    "plinthEdge": [
+      0.0,
+      0.28,
+      -0.5
+    ]
+  },
+  "notes": "Ref: Ubiquitous old-city Jaipur narrow 1.2m grooved Kota-stone scooter/Activa entry ramp up to house threshold."
+}

@@ -1,0 +1,217 @@
+{
+  "id": "stairs_balconies.ramps.handrail.wall_sloped_200",
+  "label": "Wall-Mounted Sloped Stair Handrail (2.0m Run)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "handrail",
+    "wall_mount",
+    "accessibility",
+    "class:default"
+  ],
+  "bbox": [
+    0.12,
+    1.4,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e2e6ea",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8bec4",
+      "roughness": 0.22,
+      "metalness": 0.94
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss",
+      "partColors": [
+        "#e2e6ea",
+        "#b8bec4"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#32383e",
+        "#282c32"
+      ]
+    },
+    {
+      "name": "champagne_ss",
+      "partColors": [
+        "#d6be86",
+        "#b8a06a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.03,
+          0.12,
+          0.96
+        ],
+        [
+          0.03,
+          1.32,
+          -0.96
+        ]
+      ],
+      "r": 0.024,
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.024,
+        0.024
+      ],
+      "pos": [
+        -0.01,
+        0.3,
+        0.672
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.012
+      ],
+      "pos": [
+        -0.054,
+        0.3,
+        0.672
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.024,
+        0.024
+      ],
+      "pos": [
+        -0.01,
+        0.72,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.012
+      ],
+      "pos": [
+        -0.054,
+        0.72,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.024,
+        0.024
+      ],
+      "pos": [
+        -0.01,
+        1.14,
+        -0.672
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.012
+      ],
+      "pos": [
+        -0.054,
+        1.14,
+        -0.672
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.03,
+          0.12,
+          0.96
+        ],
+        [
+          0.03,
+          1.32,
+          -0.96
+        ]
+      ],
+      "r": 0.024,
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.03,
+          0.12,
+          0.96
+        ],
+        [
+          0.03,
+          1.32,
+          -0.96
+        ]
+      ],
+      "r": 0.028,
+      "mat": 0,
+      "seg": 3
+    }
+  ],
+  "notes": "Ref: 31-degree wall-mounted sloped stair handrail (1.20m rise over 2.00m run — mounts directly along stair walls)."
+}

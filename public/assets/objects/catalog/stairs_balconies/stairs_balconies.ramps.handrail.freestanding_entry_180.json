@@ -1,0 +1,204 @@
+{
+  "id": "stairs_balconies.ramps.handrail.freestanding_entry_180",
+  "label": "Freestanding Entry Step Pipe Handrail (1.8m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "handrail",
+    "freestanding",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.8,
+    0.94,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#32383e",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b0aca4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "iron_concrete",
+      "partColors": [
+        "#32383e",
+        "#b0aca4"
+      ]
+    },
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#d4a428",
+        "#a8a49c"
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6b72",
+        "#c8beaa"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.03,
+        0.14
+      ],
+      "pos": [
+        -0.82,
+        0.015,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.82,
+          0.03,
+          0.0
+        ],
+        [
+          -0.82,
+          0.86,
+          0.0
+        ],
+        [
+          -0.74,
+          0.915,
+          0.0
+        ],
+        [
+          0.74,
+          0.915,
+          0.0
+        ],
+        [
+          0.82,
+          0.86,
+          0.0
+        ],
+        [
+          0.82,
+          0.03,
+          0.0
+        ]
+      ],
+      "r": 0.022,
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.64
+      ],
+      "pos": [
+        0.0,
+        0.517,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.94,
+        0.04
+      ],
+      "pos": [
+        -0.82,
+        0.47,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.68,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.9175,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.94,
+        0.04
+      ],
+      "pos": [
+        -0.82,
+        0.47,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.68,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.9175,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "start": [
+      -0.9,
+      0.0,
+      0.0
+    ],
+    "end": [
+      0.9,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: Freestanding floor-bolted inverted-U MS pipe handrail with mid-bar for plinth steps & ramps, 1.8m."
+}
