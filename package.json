@@ -6,7 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "tex:gen": "python3 tools/textures/pollinations.py",
+    "tex:resize": "python3 tools/textures/resize.py",
+    "tex:svg": "python3 tools/textures/svg2png.py",
+    "tex:qa": "python3 tools/textures/qa_textures.py",
+    "objects:index": "python3 tools/objects/build_index.py",
+    "objects:qa": "python3 tools/objects/qa_objects.py",
+    "objects:lods": "python3 tools/objects/build_lods.py"
   },
   "dependencies": {
     "next": "16.5.1",

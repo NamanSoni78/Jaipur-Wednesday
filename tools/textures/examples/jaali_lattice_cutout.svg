@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- jaali_lattice_cutout.svg — classic Rajasthani star-and-cross jaali
+       screen: 8-point stars (outer radius 128 = half the 256px period, inner
+       radius 64) whose tips touch the neighbours, plus 12px strength bridges
+       along the tile edges. Openings are transparent; stone is ivory.
+       Tiles seamlessly. Good for window screens, dividers, railing panels.
+       Name ends in _cutout -> the rasterized PNG keeps its alpha channel. -->
+  <defs>
+    <pattern id="jaali" width="256" height="256" patternUnits="userSpaceOnUse">
+      <!-- one 8-point star per tile, tips touching the tile edge midpoints -->
+      <polygon fill="#f2ead8" points="
+        256,128 187.1,152.5 218.5,218.5 152.5,187.1 128,256 103.5,187.1
+        37.5,218.5 68.9,152.5 0,128 68.9,103.5 37.5,37.5 103.5,68.9 128,0
+        152.5,68.9 218.5,37.5 187.1,103.5"/>
+      <!-- strength bridges across the corner openings (centered on the tile
+           edges; the wrap partner supplies the other half of each bridge) -->
+      <rect x="-6" y="0" width="12" height="256" fill="#f2ead8"/>
+      <rect x="0" y="-6" width="256" height="12" fill="#f2ead8"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#jaali)"/>
+</svg>

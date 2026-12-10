@@ -1,0 +1,47 @@
+{
+  "id": "samples.rooftop.tank.a",
+  "label": "Rooftop Sintex Water Tank on Stand (gold standard sample)",
+  "category": "samples",
+  "tags": ["samples", "rooftop", "utility", "exterior", "class:default"],
+  "bbox": [1.13, 1.61, 1.13],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    { "name": "black", "partColors": ["#26282a", null] },
+    { "name": "green", "partColors": ["#2e5e3a", null] },
+    { "name": "blue", "partColors": ["#3a5f7d", null] },
+    { "name": "white", "partColors": ["#d8d6ce", null] }
+  ],
+  "parts": [
+    { "op": "box", "size": [0.05, 0.34, 0.05], "pos": [-0.42, 0.17, -0.42], "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [0.05, 0.34, 0.05], "pos": [-0.42, 0.17, 0.42], "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [0.89, 0.05, 0.05], "pos": [0, 0.335, -0.42], "mat": 1, "mirror": "z" },
+    { "op": "box", "size": [0.05, 0.05, 0.89], "pos": [-0.42, 0.335, 0], "mat": 1, "mirror": "x" },
+    { "op": "lathe", "profile": [[0.0, 0.0], [0.5, 0.002], [0.555, 0.07], [0.565, 0.4], [0.545, 0.72], [0.47, 0.96], [0.35, 1.09], [0.335, 1.13], [0.335, 1.198], [0.0, 1.2]], "pos": [0, 0.34, 0], "seg": 10, "mat": 0 },
+    { "op": "lathe", "profile": [[0.0, 0.0], [0.35, 0.002], [0.34, 0.046], [0.0, 0.07]], "pos": [0, 1.54, 0], "seg": 6, "mat": 0 },
+    { "op": "cyl", "size": [0.018, 0.018, 0.22], "pos": [0.4, 1.02, 0.4], "rot": [90, 45, 0], "seg": 4, "mat": 0 }
+  ],
+  "lod1": [
+    { "op": "box", "size": [0.95, 0.34, 0.95], "pos": [0, 0.17, 0], "mat": 1 },
+    { "op": "lathe", "profile": [[0.0, 0.0], [0.5, 0.002], [0.565, 0.4], [0.545, 0.72], [0.44, 0.98], [0.335, 1.09], [0.335, 1.198], [0.0, 1.2]], "pos": [0, 0.34, 0], "seg": 6, "mat": 0 },
+    { "op": "cone", "size": [0.35, 0.06], "pos": [0, 1.57, 0], "seg": 6, "mat": 0 }
+  ],
+  "lod2": [
+    { "op": "box", "size": [0.95, 0.34, 0.95], "pos": [0, 0.17, 0], "mat": 1 },
+    { "op": "cyl", "size": [0.56, 0.5, 1.2], "pos": [0, 0.94, 0], "seg": 6, "mat": 0 },
+    { "op": "cyl", "size": [0.34, 0.34, 0.06], "pos": [0, 1.57, 0], "seg": 6, "mat": 0 }
+  ],
+  "notes": "GOLD STANDARD sample — THE lathe demo object. Reference: 1000L Sintex-style loft water tank (1120mm dia x 1220mm high, real product dims) — the single most common Jaipur rooftop fixture — on a short welded angle-iron stand. Tank body is one 10-point lathe profile (base bead -> belly -> shoulder -> neck seat for the lid), lid is a second smaller lathe, overflow stub pokes from the shoulder. Plastic uses samples/plastic_worn_a (Pollinations, neutral grey so variants multiply cleanly): black (default), green, blue, white — the four colors actually seen on Indian rooftops. Stand reuses samples/rust_metal_a. 328 tris LOD0 / 126 LOD1 / 60 LOD2 (lod2 exactly at budget). Copy this file for any lathed object: pots, urns, kalash, turned legs."
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "name": "day",
+    "url": "http://localhost:3000/objectlab?object=samples.door.wood.panel.a&light=day&lod=0&bbox=1&refcube=1",
+    "stats": {
+      "fps": 24,
+      "tris": 210,
+      "drawCalls": 10,
+      "geometries": 7,
+      "textures": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "instances": 1,
+      "effectiveLod": 0,
+      "stageScale": 0.8372093023255814
+    }
+  },
+  {
+    "name": "golden",
+    "url": "http://localhost:3000/objectlab?object=samples.door.wood.panel.a&light=golden&lod=0&bbox=1",
+    "stats": {
+      "fps": 36,
+      "tris": 210,
+      "drawCalls": 9,
+      "geometries": 6,
+      "textures": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "instances": 1,
+      "effectiveLod": 0,
+      "stageScale": 0.8372093023255814
+    }
+  },
+  {
+    "name": "night",
+    "url": "http://localhost:3000/objectlab?object=samples.door.wood.panel.a&light=night&lod=0&bbox=1",
+    "stats": {
+      "fps": 31,
+      "tris": 210,
+      "drawCalls": 9,
+      "geometries": 6,
+      "textures": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "instances": 1,
+      "effectiveLod": 0,
+      "stageScale": 0.8372093023255814
+    }
+  },
+  {
+    "name": "night-rickshaw",
+    "url": "http://localhost:3000/objectlab?object=samples.vehicle.auto.rickshaw.a&light=night&lod=0",
+    "stats": {
+      "fps": 37,
+      "tris": 1410,
+      "drawCalls": 22,
+      "geometries": 12,
+      "textures": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "instances": 1,
+      "effectiveLod": 0,
+      "stageScale": 0.6474820143884893
+    }
+  },
+  {
+    "name": "night-lamp",
+    "url": "http://localhost:3000/objectlab?object=samples.light.street.lamp.a&light=night&lod=0",
+    "stats": {
+      "fps": 29,
+      "tris": 438,
+      "drawCalls": 10,
+      "geometries": 6,
+      "textures": 5,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "instances": 1,
+      "effectiveLod": 0,
+      "stageScale": 0.27906976744186046
+    }
+  },
+  {
+    "name": "batch64",
+    "url": "http://localhost:3000/objectlab?object=samples.door.wood.panel.a&light=day&lod=1&batch=64",
+    "stats": {
+      "fps": 75,
+      "tris": 7682,
+      "drawCalls": 8,
+      "geometries": 5,
+      "textures": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "instances": 64,
+      "effectiveLod": 1,
+      "stageScale": 0.8372093023255814
+    }
+  },
+  {
+    "name": "batch64-wall",
+    "url": "http://localhost:3000/objectlab?object=samples.wall.plaster.panel.a&light=golden&lod=1&batch=64",
+    "stats": {
+      "fps": 56,
+      "tris": 3074,
+      "drawCalls": 6,
+      "geometries": 4,
+      "textures": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "instances": 64,
+      "effectiveLod": 1,
+      "stageScale": 0.5882352941176471
+    }
+  },
+  {
+    "name": "lod2",
+    "url": "http://localhost:3000/objectlab?object=samples.door.wood.panel.a&light=day&lod=2",
+    "stats": {
+      "fps": 33,
+      "tris": 50,
+      "drawCalls": 6,
+      "geometries": 4,
+      "textures": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "instances": 1,
+      "effectiveLod": 2,
+      "stageScale": 0.8372093023255814
+    }
+  },
+  {
+    "name": "wall-golden",
+    "url": "http://localhost:3000/objectlab?object=samples.wall.plaster.panel.a&light=golden&lod=0&bbox=1",
+    "stats": {
+      "fps": 31,
+      "tris": 74,
+      "drawCalls": 7,
+      "geometries": 5,
+      "textures": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "instances": 1,
+      "effectiveLod": 0,
+      "stageScale": 0.5882352941176471
+    }
+  }
+]

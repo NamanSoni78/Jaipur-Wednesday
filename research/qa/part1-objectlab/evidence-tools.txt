@@ -1,0 +1,81 @@
+== npm run objects:qa ==
+
+> jaipur-wednesday@0.1.0 objects:qa
+> python3 tools/objects/qa_objects.py
+
+==============================================================================
+OBJECT QA — placeable recipes (PART1-OBJECT-SPEC v1.0)
+==============================================================================
+  OK   public/assets/objects/catalog/samples/samples.decor.painting.a.json
+       class:default  tris 150/62/14 (budget 350/140/60)
+  OK   public/assets/objects/catalog/samples/samples.door.wood.panel.a.json
+       class:default  tris 104/60/24 (budget 350/140/60)
+  OK   public/assets/objects/catalog/samples/samples.furniture.sofa.a.json
+       class:default  tris 272/132/60 (budget 350/140/60)
+  OK   public/assets/objects/catalog/samples/samples.kitchen.gas.stove.a.json
+       class:default  tris 324/128/56 (budget 350/140/60)
+  FAIL public/assets/objects/catalog/samples/samples.light.street.lamp.a.json
+       class:default  tris 218/62/52 (budget 350/140/60)
+       E  lod1[2] (box) overshoots bbox on y max: +3.5 cm beyond tolerance 2 cm (part y range [6.215, 6.485] vs bbox [0.000, 6.450])
+  OK   public/assets/objects/catalog/samples/samples.market.thela.cart.a.json
+       class:detail  tris 560/372/156 (budget 1200/450/180)
+  OK   public/assets/objects/catalog/samples/samples.road.straight.a.json
+       class:default  tris 48/42/38 (budget 350/140/60)
+  OK   public/assets/objects/catalog/samples/samples.rooftop.tank.a.json
+       class:default  tris 328/108/60 (budget 350/140/60)
+  OK   public/assets/objects/catalog/samples/samples.sign.shop.board.a.json
+       class:default  tris 136/72/38 (budget 350/140/60)
+  OK   public/assets/objects/catalog/samples/samples.street.dustbin.a.json
+       class:default  tris 274/74/26 (budget 350/140/60)
+  OK   public/assets/objects/catalog/samples/samples.tree.neem.a.json
+       class:vegetation  tris 204/70/20 (budget 800/300/100)
+  OK   public/assets/objects/catalog/samples/samples.vehicle.auto.rickshaw.a.json
+       class:detail  tris 704/272/122 (budget 1200/450/180)
+  OK   public/assets/objects/catalog/samples/samples.wall.plaster.panel.a.json
+       class:default  tris 36/24/12 (budget 350/140/60)
+  OK   public/assets/objects/catalog/samples/samples.window.jaali.a.json
+       class:default  tris 136/52/14 (budget 350/140/60)
+------------------------------------------------------------------------------
+category           objects  errors  warnings
+samples                 14       1         0
+------------------------------------------------------------------------------
+14 recipes — FAIL (1 error(s)), 0 warning(s)
+
+== node --experimental-strip-types research/qa/part1-objectlab/selfcheck_geometry.mjs ==
+(node:6862) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/z/my-project/download/workspace/jaipur-wednesday/src/game/objects/interpreter.ts is not specified and it doesn't parse as CommonJS.
+To eliminate this warning, add "type": "module" to /home/z/my-project/download/workspace/jaipur-wednesday/package.json.
+OK   door lod0: tris=104 (partTriCount sum 104) parts[3] { mat0:12t/24v mat1:36t/72v mat2:56t/86v } eval bounds 1.050 x 2.150 x 0.135 (declared 1.05 x 2.15 x 0.18) fit=true tris=true
+OK   door lod1: tris=60 (partTriCount sum 60) parts[3] { mat0:12t/24v mat1:36t/72v mat2:12t/24v } eval bounds 1.050 x 2.150 x 0.125 (declared 1.05 x 2.15 x 0.18) fit=true tris=true
+OK   door lod2: tris=24 (partTriCount sum 24) parts[2] { mat0:12t/24v mat1:12t/24v } eval bounds 1.050 x 2.150 x 0.100 (declared 1.05 x 2.15 x 0.18) fit=true tris=true
+OK   wall lod0: tris=36 (partTriCount sum 36) parts[2] { mat0:12t/24v mat1:24t/48v } eval bounds 3.060 x 2.500 x 0.150 (declared 3.06 x 2.5 x 0.15) fit=true tris=true
+OK   wall lod1: tris=24 (partTriCount sum 24) parts[2] { mat0:12t/24v mat1:12t/24v } eval bounds 3.060 x 2.500 x 0.150 (declared 3.06 x 2.5 x 0.15) fit=true tris=true
+OK   wall lod2: tris=12 (partTriCount sum 12) parts[1] { mat0:12t/24v } eval bounds 3.060 x 2.500 x 0.120 (declared 3.06 x 2.5 x 0.15) fit=true tris=true
+SELFCHECK PASS (0 failures)
+
+== npx tsc --noEmit ==
+tsc: 0 errors (exit 0)
+
+== npm run build (tail) ==
+== npm run build ==
+  Generating static pages using 1 worker (3/5) 
+✓ Generating static pages using 1 worker (5/5) in 179ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+└ ○ /objectlab
+
+
+○  (Static)  prerendered as static content
+
+
+== npx eslint src/game/objects src/app/objectlab ==
+eslint: clean on TASK-B sources (pre-existing errors elsewhere in repo are outside TASK-B ownership)
+
+== npm run objects:index -- --min ==
+
+index.json: 14 objects in 1 categories (0 skipped) -> public/assets/objects/index.json
+
+== python3 tools/objects/build_lods.py (idempotence) ==
+build_lods: 0 recipe(s) updated, 14 already had lods, 0 failed

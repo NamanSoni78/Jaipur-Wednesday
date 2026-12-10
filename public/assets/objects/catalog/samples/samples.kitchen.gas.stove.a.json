@@ -1,0 +1,69 @@
+{
+  "id": "samples.kitchen.gas.stove.a",
+  "label": "2-Burner Stainless Gas Stove (gold standard sample)",
+  "category": "samples",
+  "tags": ["samples", "kitchen", "appliance", "interior", "class:default"],
+  "bbox": [0.6, 0.19, 0.34],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dadd",
+      "roughness": 0.35,
+      "metalness": 0.85
+    },
+    {
+      "color": "#b8862b",
+      "roughness": 0.3,
+      "metalness": 0.9
+    },
+    {
+      "color": "#3a3d40",
+      "roughness": 0.6,
+      "metalness": 0.4
+    },
+    {
+      "color": "#1c1c1e",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2e2e30",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "variants": [
+    { "name": "matte_black", "partColors": ["#3a3a3c", null, null, null, null] },
+    { "name": "pearl_white", "partColors": ["#e8e8e4", null, null, null, null] },
+    { "name": "champagne", "partColors": ["#c8b89a", null, null, null, null] }
+  ],
+  "parts": [
+    { "op": "box", "size": [0.56, 0.1, 0.28], "pos": [0, 0.05, 0], "mat": 0 },
+    { "op": "box", "size": [0.58, 0.015, 0.3], "pos": [0, 0.1075, 0], "mat": 0 },
+    { "op": "box", "size": [0.58, 0.025, 0.012], "pos": [0, 0.045, 0.146], "mat": 0 },
+    { "op": "lathe", "profile": [[0.0, 0.0], [0.08, 0.002], [0.086, 0.019], [0.0, 0.022]], "pos": [-0.145, 0.115, 0], "seg": 8, "mat": 1 },
+    { "op": "lathe", "profile": [[0.0, 0.0], [0.08, 0.002], [0.086, 0.019], [0.0, 0.022]], "pos": [0.145, 0.115, 0], "seg": 8, "mat": 1 },
+    { "op": "lathe", "profile": [[0.0, 0.0], [0.04, 0.002], [0.041, 0.025], [0.02, 0.031], [0.016, 0.048], [0.0, 0.05]], "pos": [-0.145, 0.137, 0], "seg": 6, "mat": 2 },
+    { "op": "lathe", "profile": [[0.0, 0.0], [0.04, 0.002], [0.041, 0.025], [0.02, 0.031], [0.016, 0.048], [0.0, 0.05]], "pos": [0.145, 0.137, 0], "seg": 6, "mat": 2 },
+    { "op": "lathe", "profile": [[0.0, 0.0], [0.017, 0.001], [0.019, 0.011], [0.012, 0.021], [0.0, 0.024]], "pos": [-0.16, 0.05, 0.152], "rot": [90, 0, 0], "seg": 5, "mat": 3 },
+    { "op": "lathe", "profile": [[0.0, 0.0], [0.017, 0.001], [0.019, 0.011], [0.012, 0.021], [0.0, 0.024]], "pos": [0.16, 0.05, 0.152], "rot": [90, 0, 0], "seg": 5, "mat": 3 },
+    { "op": "cyl", "size": [0.009, 0.009, 0.05], "pos": [0.22, 0.07, -0.145], "rot": [90, 0, 0], "seg": 4, "mat": 4 }
+  ],
+  "lod1": [
+    { "op": "box", "size": [0.56, 0.1, 0.28], "pos": [0, 0.05, 0], "mat": 0 },
+    { "op": "box", "size": [0.58, 0.015, 0.3], "pos": [0, 0.1075, 0], "mat": 0 },
+    { "op": "cyl", "size": [0.082, 0.082, 0.02], "pos": [-0.145, 0.125, 0], "seg": 5, "mat": 1 },
+    { "op": "cyl", "size": [0.082, 0.082, 0.02], "pos": [0.145, 0.125, 0], "seg": 5, "mat": 1 },
+    { "op": "cyl", "size": [0.035, 0.04, 0.05], "pos": [-0.145, 0.15, 0], "seg": 5, "mat": 2 },
+    { "op": "cyl", "size": [0.035, 0.04, 0.05], "pos": [0.145, 0.15, 0], "seg": 5, "mat": 2 },
+    { "op": "box", "size": [0.04, 0.04, 0.03], "pos": [-0.16, 0.05, 0.15], "mat": 3 },
+    { "op": "box", "size": [0.04, 0.04, 0.03], "pos": [0.16, 0.05, 0.15], "mat": 3 }
+  ],
+  "lod2": [
+    { "op": "box", "size": [0.56, 0.1, 0.28], "pos": [0, 0.05, 0], "mat": 0 },
+    { "op": "box", "size": [0.58, 0.015, 0.3], "pos": [0, 0.1075, 0], "mat": 0 },
+    { "op": "cyl", "size": [0.082, 0.082, 0.02], "pos": [-0.145, 0.125, 0], "seg": 4, "mat": 1 },
+    { "op": "cyl", "size": [0.082, 0.082, 0.02], "pos": [0.145, 0.125, 0], "seg": 4, "mat": 1 }
+  ],
+  "notes": "GOLD STANDARD sample. Reference: standard Indian 2-burner table gas stove (Prestige/Sunflame class): 58cm W x 30cm D, body 10cm + burners, overall height ~19cm. Brushed-SS body (samples/steel_brush_a, metalness 0.85 / roughness 0.35 per spec), brass drip trays (lathe dishes), lathe burner heads with mixer-tube steps, front-pointing black knobs, gas inlet stub at the rear. 348 tris LOD0 / 140 LOD1 / 56 LOD2. Variants tint the steel body: brushed steel (default), matte black, pearl white, champagne — the finishes actually sold in India."
+}

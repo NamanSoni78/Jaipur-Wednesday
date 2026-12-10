@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- road_zebra_a.svg — pedestrian zebra crossing, worn white thermo stripes
+       on asphalt with tonal patches. v of the texture runs along the road.
+       Tiles seamlessly along both axes. Good for crossing road segments. -->
+  <!-- asphalt base + tonal patches -->
+  <rect width="512" height="512" fill="#3b3d40"/>
+  <rect x="0" y="0" width="260" height="230" fill="#43464a" opacity="0.6"/>
+  <rect x="300" y="60" width="212" height="330" fill="#35373a" opacity="0.55"/>
+  <rect x="90" y="380" width="330" height="132" fill="#414447" opacity="0.5"/>
+  <rect x="330" y="430" width="182" height="82" fill="#383a3d" opacity="0.7"/>
+  <!-- zebra stripes: 80px tall, 128px pitch (10px stripe / 6px gap at 64px) -->
+  <g fill="#e7e5dc">
+    <rect x="0" y="48" width="512" height="80"/>
+    <rect x="0" y="176" width="512" height="80"/>
+    <rect x="0" y="304" width="512" height="80"/>
+    <rect x="0" y="432" width="512" height="80"/>
+  </g>
+  <!-- wear: asphalt showing through the stripes -->
+  <g fill="#3b3d40" opacity="0.85">
+    <rect x="60" y="70" width="46" height="14"/>
+    <rect x="210" y="102" width="70" height="12"/>
+    <rect x="392" y="60" width="34" height="16"/>
+    <rect x="18" y="198" width="30" height="12"/>
+    <rect x="256" y="222" width="60" height="14"/>
+    <rect x="460" y="206" width="40" height="12"/>
+    <rect x="120" y="330" width="52" height="16"/>
+    <rect x="300" y="362" width="36" height="12"/>
+    <rect x="88" y="452" width="58" height="12"/>
+    <rect x="360" y="484" width="52" height="14"/>
+    <rect x="472" y="458" width="26" height="12"/>
+    <!-- thin cracks across the asphalt, not the stripes -->
+    <rect x="140" y="150" width="130" height="4" opacity="0.5"/>
+    <rect x="20" y="282" width="180" height="4" opacity="0.5"/>
+    <rect x="260" y="406" width="220" height="4" opacity="0.5"/>
+  </g>
+  <!-- faded patch on one stripe for variation -->
+  <rect x="150" y="176" width="120" height="80" fill="#cfccc0" opacity="0.5"/>
+</svg>

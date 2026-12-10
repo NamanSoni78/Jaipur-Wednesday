@@ -1,0 +1,68 @@
+{
+  "id": "samples.light.street.lamp.a",
+  "label": "Municipal Street Light Pole (gold standard sample)",
+  "category": "samples",
+  "tags": ["samples", "lighting", "exterior", "infrastructure", "street", "class:default"],
+  "bbox": [0.36, 6.45, 1.32],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2e4a34",
+      "roughness": 0.5,
+      "metalness": 0.55
+    },
+    {
+      "color": "#3c4044",
+      "roughness": 0.55,
+      "metalness": 0.75
+    },
+    {
+      "color": "#fff4d0",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffcf9a",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#8f8a82",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    { "name": "graphite", "partColors": ["#3f4348", null, null, null] },
+    { "name": "jaipur_pink", "partColors": ["#b5657a", null, null, null] },
+    { "name": "saffron", "partColors": ["#c07830", null, null, null] },
+    { "name": "teal", "partColors": ["#3f7f86", null, null, null] }
+  ],
+  "parts": [
+    { "op": "box", "size": [0.36, 0.05, 0.36], "pos": [0, 0.025, -0.48], "mat": 3 },
+    { "op": "cyl", "size": [0.012, 0.012, 0.02], "pos": [-0.13, 0.06, -0.35], "mat": 1, "seg": 4, "mirror": "x" },
+    { "op": "cyl", "size": [0.012, 0.012, 0.02], "pos": [-0.13, 0.06, -0.61], "mat": 1, "seg": 4, "mirror": "x" },
+    { "op": "cyl", "size": [0.09, 0.115, 0.35], "pos": [0, 0.225, -0.48], "seg": 10, "mat": 0 },
+    { "op": "cyl", "size": [0.032, 0.068, 5.9], "pos": [0, 3.3, -0.48], "seg": 10, "mat": 0 },
+    { "op": "box", "size": [0.09, 0.2, 0.02], "pos": [0, 0.42, -0.415], "mat": 1 },
+    { "op": "tube", "path": [[0, 6.1, -0.465], [0, 6.36, -0.38], [0, 6.42, -0.06], [0, 6.3, 0.3]], "r": 0.022, "seg": 4, "mat": 0 },
+    { "op": "box", "size": [0.26, 0.09, 0.44], "pos": [0, 6.31, 0.42], "mat": 1 },
+    { "op": "box", "size": [0.22, 0.03, 0.36], "pos": [0, 6.375, 0.4], "mat": 1 },
+    { "op": "box", "size": [0.3, 0.03, 0.48], "pos": [0, 6.255, 0.42], "mat": 2 }
+  ],
+  "lod1": [
+    { "op": "box", "size": [0.36, 0.05, 0.36], "pos": [0, 0.025, -0.48], "mat": 3 },
+    { "op": "cyl", "size": [0.032, 0.068, 5.9], "pos": [0, 3.3, -0.48], "seg": 6, "mat": 0 },
+    { "op": "box", "size": [0.07, 0.07, 0.76], "pos": [0, 6.33, -0.08], "rot": [-15, 0, 0], "mat": 0 },
+    { "op": "box", "size": [0.26, 0.09, 0.44], "pos": [0, 6.31, 0.42], "mat": 1 },
+    { "op": "box", "size": [0.3, 0.03, 0.48], "pos": [0, 6.255, 0.42], "mat": 2 }
+  ],
+  "lod2": [
+    { "op": "box", "size": [0.36, 0.05, 0.36], "pos": [0, 0.025, -0.48], "mat": 3 },
+    { "op": "cyl", "size": [0.036, 0.07, 6.2], "pos": [0, 3.3, -0.48], "seg": 4, "mat": 0 },
+    { "op": "box", "size": [0.22, 0.08, 1.2], "pos": [0, 6.32, 0.04], "mat": 1 },
+    { "op": "box", "size": [0.26, 0.03, 0.44], "pos": [0, 6.28, 0.42], "mat": 2 }
+  ],
+  "anchors": {
+    "lightEmit": [0, 6.23, 0.42]
+  },
+  "notes": "GOLD STANDARD sample. Reference: standard Indian municipal 7m octagonal tapered steel street-light pole (IS-2712 style, ubiquitous on Jaipur roads) with single 0.8m arm and cobra LED head. Real proportions: base plate 360mm with 4 anchor bolts, pole 140mm dia tapering to 64mm, arm + fixture at ~6.3m, warm-white LED. Pole paint reuses samples/paint_worn_a (neutral worn painted metal) so variants tint pole paint: municipal green (default), graphite, jaipur pink (heritage zones), saffron, teal. Concrete base reuses plaster texture. Anchor lightEmit at the lens for Part-2 light anchoring. Curved arm is a tube op (48 tris); head is stacked boxes with an emissive lens slab that wraps wider than the head underside (2cm proud on all sides + below) so the glow reads from below AND from street-level grazing angles — a flat down-facing plane vanishes at grazing view. 242 tris LOD0 / 62 LOD1 / 52 LOD2."
+}

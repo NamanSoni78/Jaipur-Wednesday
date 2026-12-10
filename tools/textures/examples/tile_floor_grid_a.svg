@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512">
+  <!-- tile_floor_grid_a.svg — Jaipur sandstone courtyard floor, 2x2 tiles:
+       maroon grout, cream field, terracotta band, diamond inlay with corner
+       motifs. Slight per-tile accent variation keeps it from looking sterile.
+       Tiles seamlessly. Good for floors, terraces, courtyards. -->
+  <defs>
+    <g id="tile">
+      <!-- grout gap stays transparent-to-grout; draw grout as canvas bg -->
+      <rect x="5" y="5" width="246" height="246" fill="#e7d6b5"/>
+      <!-- terracotta border band -->
+      <rect x="17" y="17" width="222" height="222" fill="#b85c38"/>
+      <!-- inner cream field -->
+      <rect x="29" y="29" width="198" height="198" fill="#e3d2b0"/>
+      <!-- corner motifs: small terracotta diamonds -->
+      <path d="M 45,54 54,45 63,54 54,63 Z" fill="#b85c38"/>
+      <path d="M 193,54 202,45 211,54 202,63 Z" fill="#b85c38"/>
+      <path d="M 45,202 54,193 63,202 54,211 Z" fill="#b85c38"/>
+      <path d="M 193,202 202,193 211,202 202,211 Z" fill="#b85c38"/>
+      <!-- central maroon diamond inlay -->
+      <path d="M 128,62 194,128 128,194 62,128 Z" fill="#7a3327"/>
+      <!-- cream diamond inside -->
+      <path d="M 128,96 160,128 128,160 96,128 Z" fill="#e3d2b0"/>
+      <!-- small maroon eye -->
+      <circle cx="128" cy="128" r="9" fill="#7a3327"/>
+      <!-- hand-worn bevel highlight on each tile band -->
+      <path d="M 5,5 L 251,5 L 251,26 L 26,26 L 26,251 L 5,251 Z"
+            fill="#efe1c4" opacity="0.35"/>
+    </g>
+  </defs>
+  <!-- maroon grout base -->
+  <rect width="512" height="512" fill="#4a2a1e"/>
+  <use xlink:href="#tile" x="0"   y="0"/>
+  <use xlink:href="#tile" x="256" y="0"/>
+  <use xlink:href="#tile" x="0"   y="256"/>
+  <use xlink:href="#tile" x="256" y="256"/>
+</svg>

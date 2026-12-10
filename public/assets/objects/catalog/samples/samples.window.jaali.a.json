@@ -1,0 +1,64 @@
+{
+  "id": "samples.window.jaali.a",
+  "label": "Sandstone Jaali Window (gold standard sample)",
+  "category": "samples",
+  "tags": ["samples", "heritage", "exterior", "residential", "window", "class:default"],
+  "bbox": [1.32, 1.5, 0.24],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#c8b088",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/jaali_lattice_cutout",
+      "color": "#d8c8a8",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#161210",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#a8906c",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    { "name": "red_sandstone", "partColors": ["#b57a54", "#c99a78", null, "#9a6748"] },
+    { "name": "painted_white", "partColors": ["#e6e0d0", "#efe9dc", null, "#cdc5b2"] },
+    { "name": "painted_pink", "partColors": ["#d98a9a", "#e8a8b5", null, "#c27a88"] },
+    { "name": "ochre", "partColors": ["#c99a56", "#dcb078", null, "#b08548"] }
+  ],
+  "parts": [
+    { "op": "box", "size": [0.12, 1.5, 0.16], "pos": [-0.54, 0.75, 0], "mat": 0, "mirror": "x" },
+    { "op": "box", "size": [1.08, 0.12, 0.16], "pos": [0, 1.44, 0], "mat": 0 },
+    { "op": "box", "size": [1.08, 0.12, 0.16], "pos": [0, 0.06, 0], "mat": 0 },
+    { "op": "box", "size": [1.32, 0.08, 0.2], "pos": [0, 0.1, 0], "mat": 0 },
+    { "op": "box", "size": [0.08, 0.14, 0.18], "pos": [-0.5, 0.07, 0], "mat": 0, "mirror": "x" },
+    { "op": "box", "size": [0.96, 0.06, 0.06], "pos": [0, 1.35, -0.05], "mat": 3 },
+    { "op": "box", "size": [0.96, 0.06, 0.06], "pos": [0, 0.15, -0.05], "mat": 3 },
+    { "op": "box", "size": [0.06, 1.26, 0.06], "pos": [-0.45, 0.75, -0.05], "mat": 3, "mirror": "x" },
+    { "op": "plane", "size": [0.84, 1.14], "pos": [0, 0.75, -0.01], "mat": 1, "uv": { "scale": [2, 3] } },
+    { "op": "plane", "size": [0.84, 1.14], "pos": [0, 0.75, -0.075], "mat": 2 }
+  ],
+  "lod1": [
+    { "op": "box", "size": [0.12, 1.5, 0.16], "pos": [-0.54, 0.75, 0], "mat": 0, "mirror": "x" },
+    { "op": "box", "size": [1.08, 0.12, 0.16], "pos": [0, 1.44, 0], "mat": 0 },
+    { "op": "box", "size": [1.32, 0.08, 0.2], "pos": [0, 0.1, 0], "mat": 0 },
+    { "op": "plane", "size": [0.84, 1.14], "pos": [0, 0.75, -0.01], "mat": 1, "uv": { "scale": [2, 3] } },
+    { "op": "plane", "size": [0.84, 1.14], "pos": [0, 0.75, -0.075], "mat": 2 }
+  ],
+  "lod2": [
+    { "op": "box", "size": [1.2, 1.5, 0.16], "pos": [0, 0.75, 0], "mat": 0 },
+    { "op": "plane", "size": [0.84, 1.14], "pos": [0, 0.75, -0.01], "mat": 1, "uv": { "scale": [2, 3] } }
+  ],
+  "notes": "GOLD STANDARD sample. Reference: Rajasthani haveli sandstone jaali window, typical 1.2m W x 1.5m H opening in a 0.3m wall (Johari Bazaar / old-city residences). Stone frame 120mm, protruding sill 200mm deep with corbels, recessed reveal tunnel 60mm, lattice panel set 90mm deep with alphaTest cutout (samples/jaali_lattice_cutout, SVG source) and a dark interior plane behind for depth. Frame reuses samples/plaster_pink_a tinted sandstone for weathering. Shows: mirror on posts/corbels, reveal boxes for real depth, double-sided alphaTest plane, tiling UV on the lattice, variants tinting BOTH stone + lattice together. LOD strategy: reveals and corbels drop first, LOD2 keeps frame box + lattice (silhouette of a jaali window is the lattice)."
+}

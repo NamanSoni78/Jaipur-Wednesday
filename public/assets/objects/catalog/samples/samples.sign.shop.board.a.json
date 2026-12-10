@@ -1,0 +1,56 @@
+{
+  "id": "samples.sign.shop.board.a",
+  "label": "Hand-Painted Shop Signboard (gold standard sample)",
+  "category": "samples",
+  "tags": ["samples", "signage", "market", "exterior", "shop", "class:default"],
+  "bbox": [2.3, 0.74, 0.48],
+  "materials": [
+    {
+      "tex": "samples/shop_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#7a3428",
+      "roughness": 0.6,
+      "metalness": 0.1
+    },
+    {
+      "color": "#5a5a5e",
+      "roughness": 0.45,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    { "name": "deep_green", "partColors": [null, "#2e5e3a", null] },
+    { "name": "indigo", "partColors": [null, "#33527a", null] },
+    { "name": "marigold", "partColors": [null, "#c98a2a", null] },
+    { "name": "cream", "partColors": [null, "#ddd2b8", null] }
+  ],
+  "parts": [
+    { "op": "box", "size": [2.24, 0.64, 0.05], "pos": [0, 0.37, 0.207], "mat": 1 },
+    { "op": "box", "size": [2.3, 0.05, 0.07], "pos": [0, 0.025, 0.207], "mat": 1 },
+    { "op": "box", "size": [2.3, 0.05, 0.07], "pos": [0, 0.715, 0.207], "mat": 1 },
+    { "op": "plane", "size": [2.2, 0.6], "pos": [0, 0.37, 0.234], "mat": 0 },
+    { "op": "plane", "size": [2.2, 0.6], "pos": [0, 0.37, 0.18], "rot": [0, 180, 0], "mat": 1 },
+    { "op": "cyl", "size": [0.024, 0.024, 0.36], "pos": [-0.7, 0.28, -0.03], "rot": [90, 0, 0], "seg": 6, "mat": 2, "mirror": "x" },
+    { "op": "box", "size": [0.06, 0.14, 0.09], "pos": [-0.7, 0.28, 0.13], "mat": 2, "mirror": "x" },
+    { "op": "box", "size": [0.12, 0.12, 0.025], "pos": [-0.7, 0.28, -0.2225], "mat": 2, "mirror": "x" }
+  ],
+  "lod1": [
+    { "op": "box", "size": [2.24, 0.64, 0.05], "pos": [0, 0.37, 0.207], "mat": 1 },
+    { "op": "box", "size": [2.3, 0.05, 0.07], "pos": [0, 0.025, 0.207], "mat": 1 },
+    { "op": "box", "size": [2.3, 0.05, 0.07], "pos": [0, 0.715, 0.207], "mat": 1 },
+    { "op": "plane", "size": [2.2, 0.6], "pos": [0, 0.37, 0.234], "mat": 0 },
+    { "op": "plane", "size": [2.2, 0.6], "pos": [0, 0.37, 0.18], "rot": [0, 180, 0], "mat": 1 },
+    { "op": "cyl", "size": [0.024, 0.024, 0.36], "pos": [-0.7, 0.28, -0.03], "rot": [90, 0, 0], "seg": 4, "mat": 2, "mirror": "x" }
+  ],
+  "lod2": [
+    { "op": "box", "size": [2.24, 0.64, 0.05], "pos": [0, 0.37, 0.207], "mat": 1 },
+    { "op": "plane", "size": [2.2, 0.6], "pos": [0, 0.37, 0.234], "mat": 0 },
+    { "op": "box", "size": [0.06, 0.06, 0.36], "pos": [-0.7, 0.28, -0.03], "mat": 2, "mirror": "x" }
+  ],
+  "notes": "GOLD STANDARD sample. Reference: hand-painted Jaipur shop signboard on two steel pipe stubs (blade-mount against the wall above the shutter): board 2.24 x 0.64m on 25mm pipes with wall flanges + clamps, decorative top/bottom trim strips. Artwork: samples/shop_sign_a — a deterministic SVG ('JAIPUR SWEETS' + 'PURE GHEE MITHAI - SINCE 1972', mustard-on-signal-red, zigzag trims, lotus corners, baked sun-fade + monsoon drips + peeled corner), rasterized at 128px (justified: text legibility at 64px fails). Text verified readable via OCR at natural aspect. An AI/Pollinations attempt (samples/shop_sign_ai_a) was generated for comparison but AI lettering cannot be verified in this environment, so per the brief the SVG face is used. Variants tint board sides/back/trims: signal red (default), deep green, indigo, marigold, cream. 136 tris LOD0 / 70 LOD1 / 38 LOD2."
+}

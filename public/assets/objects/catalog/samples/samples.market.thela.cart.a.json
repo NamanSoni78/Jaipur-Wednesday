@@ -1,0 +1,132 @@
+{
+  "id": "samples.market.thela.cart.a",
+  "label": "Hand-Pulled Vegetable Cart Thela (gold standard sample)",
+  "category": "samples",
+  "tags": ["samples", "market", "street", "vehicle", "vendor", "class:detail"],
+  "bbox": [1.7, 1.08, 2.69],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#a07a4a",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#6b4a2a",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "color": "#3a3a3e",
+      "roughness": 0.55,
+      "metalness": 0.7
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f7f86",
+      "roughness": 0.55,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#b08a5a",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d97b2a",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "color": "#6b8a3a",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "color": "#8a3a34",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    { "name": "deep_green", "partColors": [null, null, null, "#2e5e3a", null, null, null, null] },
+    { "name": "maroon", "partColors": [null, null, null, "#7a2e2e", null, null, null, null] },
+    { "name": "mustard", "partColors": [null, null, null, "#c9973a", null, null, null, null] }
+  ],
+  "parts": [
+    { "op": "box", "size": [0.55, 0.055, 0.95], "pos": [-0.57, 0.62, -0.665], "mat": 0 },
+    { "op": "box", "size": [0.55, 0.055, 0.95], "pos": [0, 0.62, -0.665], "mat": 0 },
+    { "op": "box", "size": [0.55, 0.055, 0.95], "pos": [0.57, 0.62, -0.665], "mat": 0 },
+    { "op": "box", "size": [1.7, 0.1, 0.05], "pos": [0, 0.68, -0.165], "mat": 1 },
+    { "op": "box", "size": [0.05, 0.1, 1.0], "pos": [-0.825, 0.68, -0.665], "mat": 1, "mirror": "x" },
+    { "op": "cyl", "size": [0.022, 0.022, 1.1], "pos": [0, 0.34, -1.015], "rot": [0, 0, 90], "seg": 5, "mat": 2 },
+    { "op": "cyl", "size": [0.33, 0.33, 0.055], "pos": [-0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 12, "capped": false, "smooth": false, "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [-0.52, 0.33, -1.015], "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [-0.52, 0.33, -1.015], "rot": [60, 0, 0], "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [-0.52, 0.33, -1.015], "rot": [120, 0, 0], "mat": 1 },
+    { "op": "cyl", "size": [0.045, 0.045, 0.11], "pos": [-0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 6, "mat": 2 },
+    { "op": "cyl", "size": [0.33, 0.33, 0.055], "pos": [0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 12, "capped": false, "smooth": false, "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [0.52, 0.33, -1.015], "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [0.52, 0.33, -1.015], "rot": [60, 0, 0], "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [0.52, 0.33, -1.015], "rot": [120, 0, 0], "mat": 1 },
+    { "op": "cyl", "size": [0.045, 0.045, 0.11], "pos": [0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 6, "mat": 2 },
+    { "op": "box", "size": [0.06, 0.48, 0.06], "pos": [-0.5, 0.24, 0.3], "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [1.1, 0.08, 0.06], "pos": [0, 0.5, 0.3], "mat": 1 },
+    { "op": "box", "size": [0.07, 0.05, 1.5], "pos": [-0.5, 0.5, 0.585], "rot": [10, 0, 0], "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [1.15, 0.055, 0.055], "pos": [0, 0.34, 1.315], "mat": 1 },
+    { "op": "tube", "path": [[-0.82, 0.7, -0.915], [0, 1.06, -0.915], [0.82, 0.7, -0.915]], "r": 0.016, "seg": 3, "mat": 3 },
+    { "op": "tube", "path": [[-0.82, 0.7, -0.565], [0, 1.06, -0.565], [0.82, 0.7, -0.565]], "r": 0.016, "seg": 3, "mat": 3 },
+    { "op": "tube", "path": [[-0.82, 0.7, -0.245], [0, 1.06, -0.245], [0.82, 0.7, -0.245]], "r": 0.016, "seg": 3, "mat": 3 },
+    { "op": "tube", "path": [[0, 1.04, -0.915], [0, 1.07, -0.565], [0, 1.04, -0.245]], "r": 0.016, "seg": 3, "mat": 3 },
+    { "op": "box", "size": [0.44, 0.16, 0.3], "pos": [-0.4, 0.73, -0.865], "rot": [0, 8, 0], "mat": 4 },
+    { "op": "box", "size": [0.44, 0.16, 0.3], "pos": [0.15, 0.73, -0.915], "rot": [0, -6, 0], "mat": 4 },
+    { "op": "box", "size": [0.4, 0.14, 0.28], "pos": [0.15, 0.88, -0.885], "rot": [0, -3, 0], "mat": 4 },
+    { "op": "box", "size": [0.44, 0.16, 0.3], "pos": [0.45, 0.73, -0.565], "rot": [0, 14, 0], "mat": 4 },
+    { "op": "sphere", "size": [0.055], "pos": [-0.2, 0.7, -0.315], "seg": 5, "mat": 5 },
+    { "op": "sphere", "size": [0.05], "pos": [0.55, 0.7, -0.365], "seg": 5, "mat": 5 },
+    { "op": "cyl", "size": [0.03, 0.03, 0.2], "pos": [-0.55, 0.7, -0.345], "rot": [0, 0, 80], "seg": 5, "mat": 6 },
+    { "op": "box", "size": [0.36, 0.05, 0.26], "pos": [-0.25, 0.673, -0.565], "rot": [0, 0, 8], "mat": 7 }
+  ],
+  "lod1": [
+    { "op": "box", "size": [1.65, 0.055, 0.95], "pos": [0, 0.62, -0.665], "mat": 0 },
+    { "op": "box", "size": [1.7, 0.1, 0.05], "pos": [0, 0.68, -0.165], "mat": 1 },
+    { "op": "box", "size": [0.05, 0.1, 1.0], "pos": [-0.825, 0.68, -0.665], "mat": 1, "mirror": "x" },
+    { "op": "cyl", "size": [0.022, 0.022, 1.1], "pos": [0, 0.34, -1.015], "rot": [0, 0, 90], "seg": 5, "mat": 2 },
+    { "op": "cyl", "size": [0.33, 0.33, 0.055], "pos": [-0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 8, "capped": false, "smooth": false, "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [-0.52, 0.33, -1.015], "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [-0.52, 0.33, -1.015], "rot": [60, 0, 0], "mat": 1 },
+    { "op": "cyl", "size": [0.045, 0.045, 0.11], "pos": [-0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 6, "mat": 2 },
+    { "op": "cyl", "size": [0.33, 0.33, 0.055], "pos": [0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 8, "capped": false, "smooth": false, "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [0.52, 0.33, -1.015], "mat": 1 },
+    { "op": "box", "size": [0.045, 0.61, 0.045], "pos": [0.52, 0.33, -1.015], "rot": [60, 0, 0], "mat": 1 },
+    { "op": "cyl", "size": [0.045, 0.045, 0.11], "pos": [0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 6, "mat": 2 },
+    { "op": "box", "size": [0.06, 0.48, 0.06], "pos": [-0.5, 0.24, 0.3], "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [1.1, 0.08, 0.06], "pos": [0, 0.5, 0.3], "mat": 1 },
+    { "op": "box", "size": [0.07, 0.05, 1.5], "pos": [-0.5, 0.5, 0.585], "rot": [10, 0, 0], "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [1.15, 0.055, 0.055], "pos": [0, 0.34, 1.315], "mat": 1 },
+    { "op": "tube", "path": [[-0.82, 0.7, -0.915], [0, 1.06, -0.915], [0.82, 0.7, -0.915]], "r": 0.016, "seg": 3, "mat": 3 },
+    { "op": "tube", "path": [[-0.82, 0.7, -0.245], [0, 1.06, -0.245], [0.82, 0.7, -0.245]], "r": 0.016, "seg": 3, "mat": 3 },
+    { "op": "tube", "path": [[0, 1.04, -0.915], [0, 1.07, -0.565], [0, 1.04, -0.245]], "r": 0.016, "seg": 3, "mat": 3 },
+    { "op": "box", "size": [0.44, 0.16, 0.3], "pos": [-0.4, 0.73, -0.865], "rot": [0, 8, 0], "mat": 4 },
+    { "op": "box", "size": [0.4, 0.14, 0.28], "pos": [0.15, 0.88, -0.885], "rot": [0, -3, 0], "mat": 4 },
+    { "op": "box", "size": [0.44, 0.16, 0.3], "pos": [0.45, 0.73, -0.565], "rot": [0, 14, 0], "mat": 4 },
+    { "op": "sphere", "size": [0.055], "pos": [-0.2, 0.7, -0.315], "seg": 4, "mat": 5 }
+  ],
+  "lod2": [
+    { "op": "box", "size": [1.65, 0.055, 0.95], "pos": [0, 0.62, -0.665], "mat": 0 },
+    { "op": "box", "size": [1.7, 0.1, 0.05], "pos": [0, 0.68, -0.165], "mat": 1 },
+    { "op": "box", "size": [0.05, 0.1, 1.0], "pos": [-0.825, 0.68, -0.665], "mat": 1, "mirror": "x" },
+    { "op": "cyl", "size": [0.33, 0.33, 0.06], "pos": [-0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 6, "mat": 1 },
+    { "op": "cyl", "size": [0.33, 0.33, 0.06], "pos": [0.52, 0.33, -1.015], "rot": [0, 0, 90], "seg": 6, "mat": 1 },
+    { "op": "box", "size": [0.07, 0.05, 1.5], "pos": [-0.5, 0.5, 0.585], "rot": [10, 0, 0], "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [1.15, 0.055, 0.055], "pos": [0, 0.34, 1.315], "mat": 1 },
+    { "op": "box", "size": [1.4, 0.3, 0.5], "pos": [0, 0.85, -0.715], "mat": 4 }
+  ],
+  "anchors": {
+    "pullBar": [0, 0.34, 1.35]
+  },
+  "notes": "GOLD STANDARD sample — detail class. Reference: the classic hand-pulled vegetable cart (thela) on every Jaipur street: wooden plank bed ~1.7 x 0.95m at 0.62m height, two 0.66m spoked wheels (uncapped cylinder rim = 24 tris + 3 crossed spoke boxes rotated about the wheel axle so they stay in the wheel plane = 6 spokes + iron hub), prop legs + a cross brace under the shafts so it parks level, 1.5m handle shafts with cross pull-bar, painted tarpaulin hoop frame (3 arched tubes + ridge tube) for monsoon covers, loaded with vegetable crates (2 loose rotations + 1 stacked), 2 pumpkin spheres, a ridged gourd and a loose produce sack on the bed. Wood reuses samples/teak_panel_b at 2 tints; hoop paint reuses samples/paint_worn_a (variants: teal default / deep green / maroon / mustard). 558 tris LOD0 / 392 LOD1 / 144 LOD2. Wheels: capped:false + smooth:false rims read as faceted wooden rims; hoop material is side:double so tube arcs never vanish."
+}

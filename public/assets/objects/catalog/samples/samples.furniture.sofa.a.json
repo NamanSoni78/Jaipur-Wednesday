@@ -1,0 +1,62 @@
+{
+  "id": "samples.furniture.sofa.a",
+  "label": "3-Seater Fabric Sofa (gold standard sample)",
+  "category": "samples",
+  "tags": ["samples", "furniture", "interior", "class:default"],
+  "bbox": [2.1, 0.95, 0.92],
+  "materials": [
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#b8a88f",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#7a5230",
+      "roughness": 0.5,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    { "name": "mustard", "partColors": ["#c9973a", null] },
+    { "name": "indigo", "partColors": ["#3f4c74", null] },
+    { "name": "brick", "partColors": ["#8a3a34", null] },
+    { "name": "sage", "partColors": ["#6f7a58", null] }
+  ],
+  "parts": [
+    { "op": "cyl", "size": [0.016, 0.024, 0.14], "pos": [-0.92, 0.07, 0.34], "seg": 5, "mat": 1, "mirror": "x" },
+    { "op": "cyl", "size": [0.016, 0.024, 0.14], "pos": [-0.92, 0.07, -0.34], "seg": 5, "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [2.0, 0.24, 0.86], "pos": [0, 0.27, 0], "mat": 0, "uv": { "scale": [3, 2] } },
+    { "op": "box", "size": [0.63, 0.17, 0.62], "pos": [-0.66, 0.475, 0.08], "mat": 0 },
+    { "op": "box", "size": [0.585, 0.045, 0.57], "pos": [-0.66, 0.563, 0.07], "mat": 0 },
+    { "op": "box", "size": [0.63, 0.17, 0.62], "pos": [0, 0.475, 0.08], "mat": 0 },
+    { "op": "box", "size": [0.585, 0.045, 0.57], "pos": [0, 0.563, 0.07], "mat": 0 },
+    { "op": "box", "size": [0.63, 0.17, 0.62], "pos": [0.66, 0.475, 0.08], "mat": 0 },
+    { "op": "box", "size": [0.585, 0.045, 0.57], "pos": [0.66, 0.563, 0.07], "mat": 0 },
+    { "op": "box", "size": [2.0, 0.62, 0.2], "pos": [0, 0.55, -0.32], "mat": 0, "uv": { "scale": [3, 1] } },
+    { "op": "box", "size": [2.0, 0.09, 0.24], "pos": [0, 0.905, -0.32], "mat": 0 },
+    { "op": "box", "size": [0.62, 0.44, 0.13], "pos": [-0.66, 0.62, -0.26], "rot": [-9, 0, 0], "mat": 0 },
+    { "op": "box", "size": [0.62, 0.44, 0.13], "pos": [0, 0.62, -0.26], "rot": [-9, 0, 0], "mat": 0 },
+    { "op": "box", "size": [0.62, 0.44, 0.13], "pos": [0.66, 0.62, -0.26], "rot": [-9, 0, 0], "mat": 0 },
+    { "op": "box", "size": [0.22, 0.36, 0.8], "pos": [-0.89, 0.57, 0], "mat": 0, "mirror": "x" },
+    { "op": "box", "size": [0.25, 0.07, 0.84], "pos": [-0.89, 0.755, 0], "mat": 0, "mirror": "x" }
+  ],
+  "lod1": [
+    { "op": "box", "size": [0.05, 0.14, 0.05], "pos": [-0.92, 0.07, 0.34], "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [0.05, 0.14, 0.05], "pos": [-0.92, 0.07, -0.34], "mat": 1, "mirror": "x" },
+    { "op": "box", "size": [2.0, 0.24, 0.86], "pos": [0, 0.27, 0], "mat": 0 },
+    { "op": "box", "size": [0.63, 0.17, 0.62], "pos": [-0.66, 0.475, 0.08], "mat": 0 },
+    { "op": "box", "size": [0.63, 0.17, 0.62], "pos": [0, 0.475, 0.08], "mat": 0 },
+    { "op": "box", "size": [0.63, 0.17, 0.62], "pos": [0.66, 0.475, 0.08], "mat": 0 },
+    { "op": "box", "size": [2.0, 0.62, 0.2], "pos": [0, 0.55, -0.32], "mat": 0 },
+    { "op": "box", "size": [0.22, 0.36, 0.8], "pos": [-0.89, 0.57, 0], "mat": 0, "mirror": "x" }
+  ],
+  "lod2": [
+    { "op": "box", "size": [2.0, 0.24, 0.86], "pos": [0, 0.27, 0], "mat": 0 },
+    { "op": "box", "size": [2.0, 0.62, 0.2], "pos": [0, 0.55, -0.32], "mat": 0 },
+    { "op": "box", "size": [1.9, 0.2, 0.6], "pos": [0, 0.44, 0.06], "mat": 0 },
+    { "op": "box", "size": [0.22, 0.36, 0.8], "pos": [-0.89, 0.57, 0], "mat": 0, "mirror": "x" }
+  ],
+  "notes": "GOLD STANDARD sample. Reference: standard Indian 3-seater fabric sofa: 2.1m W x 0.9m D x 0.95m H, seat height 0.42m with 0.14m turned-wood legs (teak, reuses samples/teak_panel_b). Chamfered look achieved by stacking smaller cap boxes on cushions and armrests (real cushion piping), backrest cushions tilted -9 deg for lived-in slump, roll top on the backrest. Fabric: samples/fabric_weave_a (Pollinations, neutral undyed slub weave so variants multiply cleanly) at 272 tris LOD0. Variants: mustard / indigo / brick / sage on real upholstery palette; natural beige base. LOD1 drops caps and uses box legs; LOD2 keeps silhouette (5 boxes)."
+}
