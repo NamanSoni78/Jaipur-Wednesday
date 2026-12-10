@@ -1,0 +1,935 @@
+{
+  "id": "vehicles.auto.cargo.open.a",
+  "label": "Piaggio Ape Three-Wheeler Cargo (Open Bed)",
+  "category": "vehicles",
+  "tags": [
+    "vehicles",
+    "threewheeler",
+    "cargo",
+    "tempo",
+    "commercial",
+    "class:detail"
+  ],
+  "bbox": [
+    1.51,
+    1.725,
+    2.96
+  ],
+  "materials": [
+    {
+      "tex": "vehicles/car_paint_dusty_a",
+      "color": "#2e6b8a",
+      "roughness": 0.58,
+      "metalness": 0.18
+    },
+    {
+      "tex": "vehicles/car_paint_rust_a",
+      "color": "#4a5258",
+      "roughness": 0.78,
+      "metalness": 0.25
+    },
+    {
+      "tex": "vehicles/chrome_worn_a",
+      "color": "#d8dce0",
+      "roughness": 0.26,
+      "metalness": 0.88
+    },
+    {
+      "tex": "vehicles/tire_tread_a",
+      "color": "#c8c4bc",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#9ab2c0",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.45,
+      "side": "double"
+    },
+    {
+      "tex": "vehicles/headlight_lens_a",
+      "color": "#fff4d6",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#ffe4a0",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "vehicles/taillight_lens_a",
+      "color": "#ffdfdf",
+      "roughness": 0.22,
+      "metalness": 0.0,
+      "emissive": "#c81e1e",
+      "emissiveIntensity": 1.3
+    },
+    {
+      "tex": "vehicles/engine_grime_a",
+      "color": "#787c82",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "vehicles/plate_yellow_a",
+      "color": "#f5f5f2",
+      "roughness": 0.5,
+      "metalness": 0.1
+    },
+    {
+      "tex": "vehicles/rust_wheelarch_a",
+      "color": "#d4c8be",
+      "roughness": 0.86,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#dfd6c8",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/car_paint_dusty_a",
+      "color": "#d98b24",
+      "roughness": 0.58,
+      "metalness": 0.18
+    }
+  ],
+  "variants": [
+    {
+      "name": "commercial_blue",
+      "partColors": [
+        "#2e6b8a",
+        "#4a5258",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_yellow",
+      "partColors": [
+        "#c99528",
+        "#4c463c",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "forest_green",
+      "partColors": [
+        "#245c3c",
+        "#3c443e",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_red",
+      "partColors": [
+        "#8f342c",
+        "#4a3e3a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_white",
+      "partColors": [
+        "#dcd8ce",
+        "#585652",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.12,
+        2.78
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        -0.045
+      ],
+      "mat": 7
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.45,
+          1.72
+        ],
+        [
+          -1.12,
+          1.68
+        ],
+        [
+          -1.3,
+          1.15
+        ],
+        [
+          -1.42,
+          0.88
+        ],
+        [
+          -1.36,
+          0.5
+        ],
+        [
+          -0.45,
+          0.48
+        ]
+      ],
+      "depth": 1.32,
+      "pos": [
+        -0.66,
+        0.0,
+        0.005
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0,
+      "bevel": true
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        1.245
+      ],
+      "mat": 4,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        0.46
+      ],
+      "pos": [
+        -0.665,
+        1.38,
+        0.825
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.34,
+        0.12,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        1.435
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.08,
+        0.05
+      ],
+      "pos": [
+        -0.42,
+        0.84,
+        1.415
+      ],
+      "seg": 10,
+      "mat": 5,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        1.445
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.08,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        -0.515
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.36,
+        1.84
+      ],
+      "pos": [
+        -0.69,
+        0.74,
+        -0.515
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.36,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        -1.415
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.36,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        0.385
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        -0.5,
+        0.5,
+        -1.455
+      ],
+      "mat": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        -1.455
+      ],
+      "mat": 8,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.06,
+        0.56
+      ],
+      "pos": [
+        -0.64,
+        0.46,
+        -0.875
+      ],
+      "mat": 9,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.22,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        1.055
+      ],
+      "seg": 12,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1232,
+        0.1232,
+        0.142
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        1.055
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.22,
+        0.15
+      ],
+      "pos": [
+        -0.62,
+        0.22,
+        -0.875
+      ],
+      "seg": 12,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1232,
+        0.1232,
+        0.164
+      ],
+      "pos": [
+        -0.62,
+        0.22,
+        -0.875
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.12,
+        2.78
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        -0.045
+      ],
+      "mat": 7
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.45,
+          1.72
+        ],
+        [
+          -1.12,
+          1.68
+        ],
+        [
+          -1.3,
+          1.15
+        ],
+        [
+          -1.42,
+          0.88
+        ],
+        [
+          -1.36,
+          0.5
+        ],
+        [
+          -0.45,
+          0.48
+        ]
+      ],
+      "depth": 1.32,
+      "pos": [
+        -0.66,
+        0.0,
+        0.005
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0,
+      "bevel": true
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        1.245
+      ],
+      "mat": 4,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        0.46
+      ],
+      "pos": [
+        -0.665,
+        1.38,
+        0.825
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.34,
+        0.12,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        1.435
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        1.445
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.08,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        -0.515
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.36,
+        1.84
+      ],
+      "pos": [
+        -0.69,
+        0.74,
+        -0.515
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.36,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        -1.415
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.36,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        0.385
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        -1.455
+      ],
+      "mat": 8,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.06,
+        0.56
+      ],
+      "pos": [
+        -0.64,
+        0.46,
+        -0.875
+      ],
+      "mat": 9,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.22,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        1.055
+      ],
+      "seg": 7,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1232,
+        0.1232,
+        0.142
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        1.055
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.22,
+        0.15
+      ],
+      "pos": [
+        -0.62,
+        0.22,
+        -0.875
+      ],
+      "seg": 7,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1232,
+        0.1232,
+        0.164
+      ],
+      "pos": [
+        -0.62,
+        0.22,
+        -0.875
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.12,
+        2.78
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        -0.045
+      ],
+      "mat": 7
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.45,
+          1.72
+        ],
+        [
+          -1.12,
+          1.68
+        ],
+        [
+          -1.3,
+          1.15
+        ],
+        [
+          -1.42,
+          0.88
+        ],
+        [
+          -1.36,
+          0.5
+        ],
+        [
+          -0.45,
+          0.48
+        ]
+      ],
+      "depth": 1.32,
+      "pos": [
+        -0.66,
+        0.0,
+        0.005
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0,
+      "bevel": true
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.08,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        -0.515
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.22,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        1.055
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.22,
+        0.15
+      ],
+      "pos": [
+        -0.62,
+        0.22,
+        -0.875
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.84,
+      1.455
+    ],
+    "cargoBed": [
+      0.0,
+      0.6,
+      -0.515
+    ]
+  },
+  "notes": "Reference: Piaggio Ape Xtra LDX 3-wheeler cargo tempo (Jaipur), real dims 2.96m L x 1.46m W x 1.78m H. Load configuration: open."
+}
