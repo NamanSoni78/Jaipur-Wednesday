@@ -48,11 +48,13 @@ findings that drove the rules:
 - **Suppression**: 45 m radius at the temple core + 22 m at the kund +
   18 m at the Sun Temple ridge — 22 generic buildings deleted, all three
   sites verified empty (0 buildings inside radii).
-- **Approach path**: the pilgrim lane from Galta Road (west) got
-  `g:"shopfront"` market stalls (10 buildings at 49-183 m from the temple,
-  pink_plain_v2 + shopfront ground floors, pink-plaster roofs) — the
-  pilgrim-market read. Buildings immediately around the complex get
-  temple-town pink plaster + single chhatri accents.
+- **Approach path**: the pilgrim lane from Galta Road (west) got two
+  market bands — lane-front stalls (`g:"shopfront"`, nearRoad ≤ 14 m) and
+  deeper tea-stall rows (nearRoad ≤ 20 m), 18 market buildings total at
+  49-183 m from the temple (pink_plain_v2 + shopfront ground floors,
+  pink-plaster roofs, commercial role) — the pilgrim-market read.
+  Buildings immediately around the complex get temple-town pink plaster +
+  single chhatri accents.
 - **Vegetation** (a9_props.py): 10 palm clusters around the kund terrace,
   8 neem-style broadleaf on the gorge rim north of the temple, 4 forecourt
   shade trees, 6 scrub + 2 neems at the Sun Temple ridge — the monkey-trope
@@ -130,22 +132,33 @@ Gates (run on the final state):
 | `npx tsc --noEmit` | PASS (exit 0, no output) |
 | `node --check public/workers/chunkWorker.js` | PASS |
 | `node scripts/qa/test_worker_uvs.js` (c13_13 default) | UV QA: PASS |
-| All-400 UV run (`scripts/qa/w9_uv_all.js all`) | 395/400 PASS at ring 1; **all UV legality checks pass on every chunk**; the 5 failures are the BUG-0028 merlon index false-positive (see below); all 400 PASS at ring 3 (merlons skipped) |
-| Idempotency | rules re-run: 0 changes; props: strip+re-add 226; schools: strip-own+re-add; fade: second run deletes 0 |
+| All-400 UV run (`scripts/qa/w9_uv_all.js all`) | 395/400 at ring 1; **every UV legality check (tile containment / floor band / v-span) passes on every chunk**; the 14 index-pattern failures (5 mine + 9 pre-existing on pristine main) are the BUG-0028 merlon false-positive; all 14 pass at ring 3 (merlons are ring<=2) |
+| a9-only UV run (`w9_uv_all.js a9`) | 40/45 PASS at ring 1; the 5 failures (c17_13 c17_17 c18_13 c18_16 c18_19) are exactly the chunks with `cr:1` records, all pass at ring 3 — BUG-0028 |
+| Idempotency | rules re-run: 0 changes; props: strip+re-add 226; schools: strip-own+re-add (per-school slug); fade: second run deletes 0 |
+
+**Hero render proof** (headless SWGL): the daytime battery shots read washed-out on software GL (BUG-0018/0021 white-out — sandbox limitation, daytime shots use `ao=0&bloom=0` per the documented workaround), so hero visibility was verified with a night-silhouette test. At `?t=22&pos=3780,1380&alt=100&heading=90` the main pavilion's projected screen region (u 548-732, v 293-476) is 81% silhouette-black in the AFTER shot vs 0.0% at the same camera on pristine main (w9-before2-galta_night.png vs w9-after2-galta_night.png) — the 30x24x23.8 m pavilion mass occludes the night sky exactly where the GLB was placed. Data-level checks complement this: hero sites verified empty (0 buildings within all 3 suppress radii), GLBs round-trip through GLTFLoader (503/71/130 meshes) and trimesh (correct Y-up bounds).
 
 Before/after screenshots (identical camera, time, params; saved in
 `research/qa/areas/`):
 
 | Shot | URL params | File pair |
 | --- | --- | --- |
-| Galtaji gorge, golden hour (signature) | `?t=17.5&pos=3700,1380&alt=105&heading=90&rd=1200&fog=0.35&pr=0.5&ao=0&bloom=0` | w9-before-galta_gorge.png / w9-after-galta_gorge.png |
-| Kund courtyard | `?t=10&pos=3785,1370&alt=96&heading=95&rd=1000` | w9-before-galta_kund.png / w9-after-galta_kund.png |
-| Temple approach w/ market | `?t=16.8&pos=3690,1330&alt=97&heading=70&rd=1000` | w9-before-galta_approach.png / w9-after-galta_approach.png |
-| Village lane, midday | `?t=12&pos=3680,1690&alt=87&heading=180&rd=900` | w9-before-village_lane.png / w9-after-village_lane.png |
-| Village at night | `?t=2&pos=3680,1690&alt=90&heading=180&rd=900` | w9-before-village_night.png / w9-after-village_night.png |
-| Border fade from altitude | `?t=10&pos=3700,1500&alt=390&heading=90&rd=2000` | w9-before-border_fade.png / w9-after-border_fade.png |
-| Vinayak mandir | `?t=12&pos=2851,1350&alt=85&heading=180&rd=900` | w9-before-mandir_vinayak.png / w9-after-mandir_vinayak.png |
-| Hera school compound | `?t=12&pos=3208,1400&alt=95&heading=180&rd=900` | w9-before-school_hera.png / w9-after-school_hera.png |
+| Galtaji gorge, golden hour (signature) | `?t=17.5&pos=3700,1380&alt=105&heading=90&rd=1200&fog=0.35&pr=0.5&ao=0&bloom=0` | w9-before-galta_gorge.png / w9-after-galta_gorge.png (20.0% pixels changed, sky 98% identical) |
+| Kund courtyard | `?t=10&pos=3785,1370&alt=96&heading=95&rd=1000` | w9-before/after-galta_kund.png (31.2% changed) |
+| Temple approach w/ market | `?t=16.8&pos=3690,1330&alt=97&heading=70&rd=1000` | w9-before/after-galta_approach.png (16.4% changed, pink fraction 0.030→0.040) |
+| Galtaji at night (hero silhouette) | `?t=22&pos=3780,1380&alt=100&heading=90&rd=600&fog=0.3` | w9-before2/after2-galta_night.png (hero region 0%→81% dark) |
+| Village lane, midday (hamlet in c17_8) | `?t=12&pos=2870,1540&alt=82&heading=30&rd=900` | w9-before2/after2-village_lane.png |
+| Village at night | `?t=2&pos=2870,1540&alt=85&heading=30&rd=900` | w9-before2/after2-village_night.png |
+| Border fade from altitude | `?t=10&pos=3700,1500&alt=390&heading=90&rd=2000` | w9-before/after-border_fade.png |
+| Vinayak mandir | `?t=12&pos=2851,1350&alt=85&heading=180&rd=900` | w9-before/after-mandir_vinayak.png (5.8% changed) |
+| Hera school compound | `?t=12&pos=3208,1400&alt=95&heading=180&rd=900` | w9-before/after-school_hera.png (6.7% changed) |
+
+Data-level verification of the final chunk state (stronger than pixels under
+SWGL): c17_8 = 156/156 farmsteads with h exactly 380/660 cm for f 1/2, 35%
+gabled, roofs 64/25/11 gravel/tin/sandstone, **156 distinct wall colors**
+(zero repetition); c19_13 hero sites empty; 12,850 buildings total =
+13,189 − 22 suppress − 364 fade + 47 school walls; tree caps respected on
+all 45 chunks.
 
 **Camera notes** (deviations from the work order's literal URLs, with
 reasons):
@@ -159,6 +172,11 @@ reasons):
   temple is approached from the west, so the pavilions' west facade is
   front-lit at golden hour with heading=90 (camera west of temple looking
   east, sun behind camera). Shot taken at heading=90.
+- The work order's village-lane camera `pos=3700,1500` / `pos=3680,1690`
+  sits inside c19_16 — a DENSE suburb chunk (466 buildings), not a
+  village. The real rural hamlet in my area is the lane web in c17_8
+  (156 farmsteads), so the village day/night shots use pos=2870,1540
+  (same framing discipline: camera on the lane, terrain+AGL alt).
 - Day shots use `ao=0&bloom=0` per the BUG-0018/0021 sandbox white-out
   workaround; the night shot keeps the full postfx stack.
 
@@ -237,6 +255,7 @@ confusing when reading reports).
 4. Night shot: villages rely on sparse window emissive (no streetlights
    in rural chunks — intentional; lanes there are unlit in reality, but if
    W12's night pass adds ground bounce the village read will improve).
-5. The galta-market rule matched only buildings within 14 m of the lane;
-   aerial shots show the stalls as a thin line — acceptable at street
-   level, could be densified with a worldRect band along the lane path.
+5. The galta-market rule's two bands cover nearRoad <= 14/20 m of the
+   approach lanes; the rect is a box, so stalls hug the lane web rather
+   than forming a continuous bazaar street. A path-following band (sample
+   the lane polyline) would read better from the air.
