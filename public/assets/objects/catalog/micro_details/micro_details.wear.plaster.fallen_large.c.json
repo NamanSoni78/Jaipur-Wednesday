@@ -1,0 +1,209 @@
+{
+  "id": "micro_details.wear.plaster.fallen_large.c",
+  "label": "Large Spalled Plaster & Exposed Brick Wall Section (1.6m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "brick",
+    "weathered",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.59,
+    1.055,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_paint_peel_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "micro_details/exposed_brick_a",
+      "color": "#b85c44",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9e9b93",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta_brick",
+      "partColors": [
+        null,
+        "#b85c44",
+        null
+      ]
+    },
+    {
+      "name": "weathered_brown_brick",
+      "partColors": [
+        null,
+        "#8e4e3a",
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre_brick",
+      "partColors": [
+        null,
+        "#be8258",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.82,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.009
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.42,
+        0.022
+      ],
+      "pos": [
+        -0.28,
+        0.25,
+        0.011
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.58,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.82,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.009
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.42,
+        0.022
+      ],
+      "pos": [
+        -0.28,
+        0.25,
+        0.011
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.58,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.82,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.009
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.42,
+        0.022
+      ],
+      "pos": [
+        -0.28,
+        0.25,
+        0.011
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.525,
+      0.0
+    ]
+  },
+  "notes": "Large 1.6x1.05m collapsed lime-plaster wall zone exposing weathered Indian brickwork and partial grey cement repair mortar, framed by curling paint-peel decal."
+}

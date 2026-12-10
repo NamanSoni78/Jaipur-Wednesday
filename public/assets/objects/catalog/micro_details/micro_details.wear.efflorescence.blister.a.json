@@ -1,0 +1,101 @@
+{
+  "id": "micro_details.wear.efflorescence.blister.a",
+  "label": "Salt Efflorescence Blister Patch (90cm)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.91,
+    0.725,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_efflorescence_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "pure_salt_white",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_cream",
+      "partColors": [
+        "#e8e0cc"
+      ]
+    },
+    {
+      "name": "pink_tinted",
+      "partColors": [
+        "#f0d4da"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.36,
+      0.0
+    ]
+  },
+  "notes": "Powdery white mineral salt bloom erupting through Jaipur lime plaster after monsoon moisture. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

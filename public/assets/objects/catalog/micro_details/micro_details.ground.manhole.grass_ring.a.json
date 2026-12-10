@@ -1,0 +1,322 @@
+{
+  "id": "micro_details.ground.manhole.grass_ring.a",
+  "label": "Circular Municipal Manhole Cover with Grass Ring (96cm)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ground_details",
+    "drainage",
+    "metal",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.0004,
+    0.155,
+    1.0404
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/cast_iron_pipe_a",
+      "color": "#464340",
+      "roughness": 0.8,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#a29e96",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#4d7430",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_iron",
+      "partColors": [
+        "#444240",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#744834",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_cement_lid",
+      "partColors": [
+        "#8c8880",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.46,
+        0.48,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.35,
+        0.36,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.24,
+        0.046,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.13
+      ],
+      "pos": [
+        -0.42,
+        0.085,
+        0.16
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.13
+      ],
+      "pos": [
+        -0.42,
+        0.085,
+        0.16
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.13
+      ],
+      "pos": [
+        0.4,
+        0.085,
+        -0.22
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.13
+      ],
+      "pos": [
+        0.4,
+        0.085,
+        -0.22
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.13
+      ],
+      "pos": [
+        0.12,
+        0.085,
+        0.44
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.13
+      ],
+      "pos": [
+        0.12,
+        0.085,
+        0.44
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.13
+      ],
+      "pos": [
+        -0.18,
+        0.085,
+        -0.42
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.13
+      ],
+      "pos": [
+        -0.18,
+        0.085,
+        -0.42
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.46,
+        0.48,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.35,
+        0.36,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.46,
+        0.48,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.35,
+        0.36,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur Nagar Nigam 70cm circular cast-iron sewer manhole lid set in a 96cm cracked concrete collar ringed by tufts of wild grass. Ref: Jaipur lanes."
+}

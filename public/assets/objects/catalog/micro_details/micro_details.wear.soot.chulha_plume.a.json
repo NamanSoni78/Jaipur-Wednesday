@@ -1,0 +1,102 @@
+{
+  "id": "micro_details.wear.soot.chulha_plume.a",
+  "label": "Rising Charcoal Soot Plume Above Chulha Window (1.1m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "weathered",
+    "kitchen",
+    "class:default"
+  ],
+  "bbox": [
+    0.89,
+    1.155,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_soot_plume_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_carbon",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "brownish_grease",
+      "partColors": [
+        "#b89c88"
+      ]
+    },
+    {
+      "name": "faded_grey_soot",
+      "partColors": [
+        "#c4c0b8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.575,
+      0.0
+    ]
+  },
+  "notes": "Heavy rising triangular black charcoal smoke soot stain fanning upward above a traditional Indian chulha or kitchen exhaust window. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

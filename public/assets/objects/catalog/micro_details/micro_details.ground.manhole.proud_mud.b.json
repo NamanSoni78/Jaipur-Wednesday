@@ -1,0 +1,288 @@
+{
+  "id": "micro_details.ground.manhole.proud_mud.b",
+  "label": "Raised Crooked Manhole Cover with Mud & Grass Ring",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ground_details",
+    "drainage",
+    "weathered",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.19,
+    0.185,
+    1.01
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#724632",
+      "roughness": 0.82,
+      "metalness": 0.52
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9a968c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#527a34",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "micro_details/mud_splash_base_a",
+      "color": "#7c6044",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#724632",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_iron",
+      "partColors": [
+        "#42403e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "concrete_lid",
+      "partColors": [
+        "#928e86",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.46,
+        0.5,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.35,
+        0.36,
+        0.045
+      ],
+      "pos": [
+        0.02,
+        0.072,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0,
+      "rot": [
+        3.0,
+        0.0,
+        -2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.03,
+        0.32
+      ],
+      "pos": [
+        -0.34,
+        0.018,
+        0.22
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.16
+      ],
+      "pos": [
+        -0.44,
+        0.1,
+        0.24
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.16
+      ],
+      "pos": [
+        -0.44,
+        0.1,
+        0.24
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.14
+      ],
+      "pos": [
+        0.42,
+        0.09,
+        -0.18
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.14
+      ],
+      "pos": [
+        0.42,
+        0.09,
+        -0.18
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.46,
+        0.5,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.35,
+        0.36,
+        0.045
+      ],
+      "pos": [
+        0.02,
+        0.072,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        3.0,
+        0.0,
+        -2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.03,
+        0.32
+      ],
+      "pos": [
+        -0.34,
+        0.018,
+        0.22
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.46,
+        0.5,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.35,
+        0.36,
+        0.045
+      ],
+      "pos": [
+        0.02,
+        0.072,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        3.0,
+        0.0,
+        -2.0
+      ],
+      "capped": false
+    }
+  ],
+  "notes": "Raised, slightly tilted 70cm municipal manhole chamber standing 8cm proud of eroded street paving with mud buildup and grass tufts."
+}

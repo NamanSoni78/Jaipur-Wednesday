@@ -1,0 +1,101 @@
+{
+  "id": "micro_details.wear.plaster.crack_branch.a",
+  "label": "Branching Structural Plaster Crack Decal (1.3m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.11,
+    1.355,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_plaster_crack_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "deep_crack",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_crack",
+      "partColors": [
+        "#cfc6b8"
+      ]
+    },
+    {
+      "name": "terracotta_core",
+      "partColors": [
+        "#e8c4b8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.35
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.35
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.35
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.675,
+      0.0
+    ]
+  },
+  "notes": "Jagged diagonal settlement crack with small chipped mortar voids in old lime plaster. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

@@ -1,0 +1,152 @@
+{
+  "id": "micro_details.ground.cable_trench.settled",
+  "label": "Sunken Settled Utility Cable Trench Patch (2.4m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ground_details",
+    "road",
+    "utility",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.45,
+    0.025,
+    0.47
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/asphalt_patch_a",
+      "color": "#4a4846",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/mud_splash_base_a",
+      "color": "#8a7458",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_bitumen",
+      "partColors": [
+        "#2b2c2f",
+        null
+      ]
+    },
+    {
+      "name": "dusty_asphalt",
+      "partColors": [
+        "#52504e",
+        null
+      ]
+    },
+    {
+      "name": "cement_backfill",
+      "partColors": [
+        "#9c9890",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.016,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        0.012,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        -0.2
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.016,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        0.012,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        -0.2
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.016,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "2.4m narrow JVVNL/fiber-optic road-cut trench patch (settled) cutting across pavement. Ref: Jaipur roads & footpaths."
+}

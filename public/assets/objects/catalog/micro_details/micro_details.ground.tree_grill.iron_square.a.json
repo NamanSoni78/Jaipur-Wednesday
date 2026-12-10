@@ -1,0 +1,228 @@
+{
+  "id": "micro_details.ground.tree_grill.iron_square.a",
+  "label": "Cast-Iron Sidewalk Tree-Base Grate (1.44m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ground_details",
+    "urban",
+    "metal",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.45,
+    0.0405,
+    1.45
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/cast_iron_pipe_a",
+      "color": "#464340",
+      "roughness": 0.8,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/grate_drain_cutout",
+      "color": "#ffffff",
+      "roughness": 0.78,
+      "metalness": 0.55,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "micro_details/mud_splash_base_a",
+      "color": "#68523c",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_iron",
+      "partColors": [
+        "#42403e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2f563e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#744430",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.035,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        -0.68
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.035,
+        1.28
+      ],
+      "pos": [
+        -0.68,
+        0.018,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        1.28
+      ],
+      "pos": [
+        -0.45,
+        0.034,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.48,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.034,
+        -0.45
+      ],
+      "mat": 1,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.015,
+        1.36
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.035,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        -0.68
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.035,
+        1.28
+      ],
+      "pos": [
+        -0.68,
+        0.018,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.015,
+        1.36
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.035,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        -0.68
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.015,
+        1.36
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "1.44x1.44m municipal cast-iron sidewalk tree surround grate with 54cm central trunk opening. Ref: MI Road, JLN Marg & smart-city Jaipur avenues."
+}

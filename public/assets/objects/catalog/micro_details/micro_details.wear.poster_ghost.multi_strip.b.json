@@ -1,0 +1,138 @@
+{
+  "id": "micro_details.wear.poster_ghost.multi_strip.b",
+  "label": "Multi-Poster Torn Paper & Glue Wall Strip (1.8m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "story",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.79,
+    0.825,
+    0.052
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_poster_ghost_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_paper",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_tan",
+      "partColors": [
+        "#d4c8b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.78
+      ],
+      "pos": [
+        -0.52,
+        0.42,
+        0.021
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.78
+      ],
+      "pos": [
+        -0.52,
+        0.42,
+        0.021
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.78
+      ],
+      "pos": [
+        -0.52,
+        0.42,
+        0.021
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.41,
+      0.0
+    ]
+  },
+  "notes": "1.8m wide stretch of overlapping ripped-off movie/coaching poster ghosts and dried glue residue along a Jaipur boundary wall. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

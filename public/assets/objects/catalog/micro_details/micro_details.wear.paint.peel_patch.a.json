@@ -1,0 +1,107 @@
+{
+  "id": "micro_details.wear.paint.peel_patch.a",
+  "label": "Peeling Exterior Paint Flake Patch (1.0m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.06,
+    0.885,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_paint_peel_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink_peel",
+      "partColors": [
+        "#e8a0ac"
+      ]
+    },
+    {
+      "name": "chuna_white_peel",
+      "partColors": [
+        "#f2ece0"
+      ]
+    },
+    {
+      "name": "marigold_peel",
+      "partColors": [
+        "#e8b454"
+      ]
+    },
+    {
+      "name": "teal_peel",
+      "partColors": [
+        "#6ea4a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.44,
+      0.0
+    ]
+  },
+  "notes": "Sun-blistered, curling exterior distemper paint flakes exposing older lime base coat underneath. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

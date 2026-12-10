@@ -1,0 +1,346 @@
+{
+  "id": "micro_details.ground.drain_cover.grate_grass.b",
+  "label": "Weathered Street Drain Grate with Sprouting Grass Weeds",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ground_details",
+    "drainage",
+    "weathered",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.59,
+    0.195,
+    0.45
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#7a4a34",
+      "roughness": 0.82,
+      "metalness": 0.52
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#a29e96",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/grate_drain_cutout",
+      "color": "#b89c88",
+      "roughness": 0.78,
+      "metalness": 0.55,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#4d7530",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "micro_details/mud_splash_base_a",
+      "color": "#7c6044",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_green",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#4d7530",
+        null
+      ]
+    },
+    {
+      "name": "dry_summer_olive",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#7a8244",
+        null
+      ]
+    },
+    {
+      "name": "dusty_sage",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#667852",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.045,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.032,
+        0.34
+      ],
+      "pos": [
+        0.015,
+        0.038,
+        0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        2.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.3
+      ],
+      "pos": [
+        0.015,
+        0.056,
+        0.01
+      ],
+      "mat": 2,
+      "rot": [
+        -90.0,
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.02,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.15
+      ],
+      "pos": [
+        -0.16,
+        0.115,
+        0.09
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.15
+      ],
+      "pos": [
+        -0.16,
+        0.115,
+        0.09
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.14,
+        0.12
+      ],
+      "pos": [
+        0.14,
+        0.1,
+        -0.08
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.14,
+        0.12
+      ],
+      "pos": [
+        0.14,
+        0.1,
+        -0.08
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        0.1
+      ],
+      "pos": [
+        0.02,
+        0.09,
+        0.12
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        0.1
+      ],
+      "pos": [
+        0.02,
+        0.09,
+        0.12
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.045,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.032,
+        0.34
+      ],
+      "pos": [
+        0.015,
+        0.038,
+        0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        2.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.02,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.045,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.032,
+        0.34
+      ],
+      "pos": [
+        0.015,
+        0.038,
+        0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        2.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Silt-clogged Jaipur curbside iron drain cover sitting slightly askew in its frame with monsoon grass tufts sprouting through the grate slots."
+}
