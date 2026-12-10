@@ -1,0 +1,172 @@
+{
+  "id": "walls_gates.wall.faded.endcap",
+  "label": "Wall End Cap — faded (0.5m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "wall",
+    "endcap",
+    "class:default"
+  ],
+  "bbox": [
+    0.56,
+    2.2,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.18,
+        0.24000000000000002
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        1.9300000000000002,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.145,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.09,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.1550000000000002,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        2.2,
+        0.26
+      ],
+      "pos": [
+        0.19,
+        1.1,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        2.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        2.2,
+        0.26
+      ],
+      "pos": [
+        0.19,
+        1.1,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        2.2,
+        0.26
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "0.5m wall end cap with closing pier — terminates a run cleanly at gates/corners."
+}

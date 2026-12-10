@@ -1,0 +1,244 @@
+{
+  "id": "walls_gates.site.bollard.pair.chain",
+  "label": "Bollard Pair with Chain",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "street",
+    "bollard",
+    "security",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.9,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/steel_sheet_a",
+      "color": "#5a6a72",
+      "roughness": 0.45,
+      "metalness": 0.7
+    },
+    {
+      "color": "#2e3033",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.85
+      ],
+      "pos": [
+        -0.85,
+        0.425,
+        0
+      ],
+      "seg": 7,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        -0.85,
+        0.85,
+        0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.3
+      ],
+      "pos": [
+        -0.55,
+        0.62,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        14
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.3
+      ],
+      "pos": [
+        -0.25,
+        0.53,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -14
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.3
+      ],
+      "pos": [
+        0.05,
+        0.62,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        14
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.3
+      ],
+      "pos": [
+        0.35,
+        0.53,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -14
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.85
+      ],
+      "pos": [
+        -0.85,
+        0.425,
+        0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.06,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.85
+      ],
+      "pos": [
+        -0.85,
+        0.425,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.06,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Two bollards with a sagging chain — blocks vehicle entry at lane mouths, pedestrians step over."
+}

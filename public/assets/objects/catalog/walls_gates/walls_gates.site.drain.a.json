@@ -1,0 +1,135 @@
+{
+  "id": "walls_gates.site.drain.a",
+  "label": "Gate Threshold with Drain Grate",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "drain",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [
+    2.2,
+    0.08,
+    0.5
+  ],
+  "materials": [
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#3c4044",
+      "roughness": 0.55,
+      "metalness": 0.75
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.05,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.06,
+        -0.12
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.05,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.08,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Gate threshold with a cast-iron drain grate — every Jaipur compound drains the yard at the gate; monsoon critical."
+}

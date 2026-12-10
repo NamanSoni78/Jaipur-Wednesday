@@ -1,0 +1,131 @@
+{
+  "id": "walls_gates.sign.plate.beware_dog",
+  "label": "Beware of Dog Sign Plate",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "signage",
+    "gate",
+    "class:default"
+  ],
+  "bbox": [
+    0.3,
+    0.2,
+    0.02
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/warning_sign_a",
+      "color": "#c9b03a",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f5f0e0",
+      "roughness": 0.4,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2e3033",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.2,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.1,
+        0.007
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.016
+      ],
+      "pos": [
+        -0.11,
+        0.16,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.2,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.1,
+        0.007
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.2,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Beware of Dog wall plate at gates — the generic warning-plate geometry tinted per message."
+}

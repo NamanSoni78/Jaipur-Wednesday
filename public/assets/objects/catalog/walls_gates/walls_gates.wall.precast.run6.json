@@ -1,0 +1,164 @@
+{
+  "id": "walls_gates.wall.precast.run6",
+  "label": "Boundary Wall Run — precast (6m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "wall",
+    "run",
+    "class:default"
+  ],
+  "bbox": [
+    6.06,
+    2.2,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/precast_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        6.0,
+        0.18,
+        0.24000000000000002
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        6.0,
+        1.9300000000000002,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.145,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        6.06,
+        0.09,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.1550000000000002,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        6.0,
+        2.1100000000000003,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.0550000000000002,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        6.06,
+        0.09,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.1550000000000002,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        6.0,
+        2.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "6m double-module wall run, precast — fewer joints for long street frontages."
+}

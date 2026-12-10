@@ -1,0 +1,134 @@
+{
+  "id": "walls_gates.hardware.gatewheel.a",
+  "label": "Gate Ground Wheel (hanging leaf)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "hardware",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    0.26,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/rust_heavy_a",
+      "color": "#ffffff",
+      "roughness": 0.7,
+      "metalness": 0.5
+    },
+    {
+      "color": "#2a2a2a",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.03
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.03
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.16,
+          0.02
+        ],
+        [
+          0,
+          0.2,
+          0.02
+        ],
+        [
+          0.07,
+          0.24,
+          0.02
+        ]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.03
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.2,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.1,
+        0.03
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ground wheel bolted to big swing gates — carries leaf weight on a rail."
+}

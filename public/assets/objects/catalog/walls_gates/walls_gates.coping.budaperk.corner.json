@@ -1,0 +1,127 @@
+{
+  "id": "walls_gates.coping.budaperk.corner",
+  "label": "Terracotta Coping Corner (L)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "coping",
+    "corner",
+    "class:default"
+  ],
+  "bbox": [
+    0.6,
+    0.16,
+    0.6
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/terracotta_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.085,
+        0.15
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        0.44
+      ],
+      "pos": [
+        -0.15,
+        0.085,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.085,
+        0.15
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        0.44
+      ],
+      "pos": [
+        -0.15,
+        0.085,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.16,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "L-shaped coping corner — turns the cap when the wall turns 90°."
+}
