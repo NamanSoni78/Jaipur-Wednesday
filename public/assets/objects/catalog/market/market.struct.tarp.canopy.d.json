@@ -1,0 +1,200 @@
+{
+  "id": "market.struct.tarp.canopy.d",
+  "label": "Low Temporary Sidewalk Vendor Tarpaulin Shelter",
+  "category": "market",
+  "tags": [
+    "market",
+    "struct",
+    "canopy",
+    "tarpaulin",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    2.204,
+    1.906,
+    1.702
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.68,
+      "metalness": 0.0,
+      "tex": "market/tarp_blue_a",
+      "side": "double"
+    },
+    {
+      "color": "#d6ba78",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "market/bamboo_weave_a",
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "royal_blue",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#e69d2c",
+        null
+      ]
+    },
+    {
+      "name": "forest_green",
+      "partColors": [
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "crimson",
+      "partColors": [
+        "#b52a2a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        1.88
+      ],
+      "pos": [
+        -1.04,
+        0.94,
+        0.78
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        1.56
+      ],
+      "pos": [
+        -1.04,
+        0.78,
+        -0.78
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.025,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        1.74,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -10.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        1.88
+      ],
+      "pos": [
+        -1.04,
+        0.94,
+        0.78
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.025,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        1.74,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -10.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        1.88
+      ],
+      "pos": [
+        -1.04,
+        0.94,
+        0.78
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.025,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        1.74,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -10.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Compact 2.2x1.7m low sloped bamboo-and-tarpaulin shade shelter for seated sidewalk vegetable & pottery vendors."
+}

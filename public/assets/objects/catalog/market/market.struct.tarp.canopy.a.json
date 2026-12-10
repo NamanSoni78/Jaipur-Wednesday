@@ -1,0 +1,339 @@
+{
+  "id": "market.struct.tarp.canopy.a",
+  "label": "Bamboo-Pole Tarpaulin Market Canopy with Ropes",
+  "category": "market",
+  "tags": [
+    "market",
+    "struct",
+    "canopy",
+    "tarpaulin",
+    "bazaar",
+    "class:detail"
+  ],
+  "bbox": [
+    3.944,
+    2.472,
+    2.756
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.68,
+      "metalness": 0.0,
+      "tex": "market/tarp_blue_a",
+      "side": "double"
+    },
+    {
+      "color": "#d6ba78",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "market/bamboo_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#b89c6c",
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "tex": "market/jute_sack_a"
+    },
+    {
+      "color": "#9e4832",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "royal_blue",
+      "partColors": [
+        "#ffffff",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#e69d2c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "forest_green",
+      "partColors": [
+        "#2e5e3a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "crimson",
+      "partColors": [
+        "#b52a2a",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        2.46
+      ],
+      "pos": [
+        -1.42,
+        1.23,
+        0.9962
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        2.18
+      ],
+      "pos": [
+        -1.42,
+        1.09,
+        -1.2438
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.94
+      ],
+      "pos": [
+        0.0,
+        2.42,
+        0.9962
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.94
+      ],
+      "pos": [
+        0.0,
+        2.14,
+        -1.2438
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.03,
+        2.52
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        -0.1238
+      ],
+      "mat": 0,
+      "rot": [
+        -7.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.24,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        1.1262
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.42,
+          2.38,
+          0.9962
+        ],
+        [
+          -1.84,
+          0.06,
+          1.2962
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.09,
+        0.12
+      ],
+      "pos": [
+        -1.86,
+        0.045,
+        1.3162
+      ],
+      "mat": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          1.42,
+          2.38,
+          0.9962
+        ],
+        [
+          1.84,
+          0.06,
+          1.2962
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.09,
+        0.12
+      ],
+      "pos": [
+        1.86,
+        0.045,
+        1.3162
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        2.46
+      ],
+      "pos": [
+        -1.42,
+        1.23,
+        0.9962
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.03,
+        2.52
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        -0.1238
+      ],
+      "mat": 0,
+      "rot": [
+        -7.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        2.46
+      ],
+      "pos": [
+        -1.42,
+        1.23,
+        0.9962
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.03,
+        2.52
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        -0.1238
+      ],
+      "mat": 0,
+      "rot": [
+        -7.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "3.0x2.5m Jaipur bazaar blue HDPE tarpaulin shade canopy lashed to 4 bamboo poles with diagonal guy ropes tied to red brick weights."
+}

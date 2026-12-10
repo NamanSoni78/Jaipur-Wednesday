@@ -1,0 +1,134 @@
+{
+  "id": "market.struct.price.board.hang.a",
+  "label": "Hanging Double-Sided Chalk Rate Board",
+  "category": "market",
+  "tags": [
+    "market",
+    "struct",
+    "sign",
+    "priceboard",
+    "bazaar",
+    "class:default"
+  ],
+  "bbox": [
+    0.764,
+    0.804,
+    0.042
+  ],
+  "materials": [
+    {
+      "color": "#6e4422",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "tex": "market/rate_board_veg_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.52,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.019
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.019
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.28
+      ],
+      "pos": [
+        -0.3,
+        0.66,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.52,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.52,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Double-sided hanging wooden chalkboard rate sign suspended by twin iron chains from bazaar canopies."
+}

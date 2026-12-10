@@ -1,0 +1,188 @@
+{
+  "id": "market.struct.divider.rope.a",
+  "label": "Bamboo Post & Jute Rope Bazaar Barrier (2.0m)",
+  "category": "market",
+  "tags": [
+    "market",
+    "struct",
+    "divider",
+    "bamboo",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    2.244,
+    1.124,
+    0.324
+  ],
+  "materials": [
+    {
+      "color": "#d6ba78",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "market/bamboo_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#c8b490",
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "tex": "market/jute_sack_a"
+    },
+    {
+      "color": "#8a8884",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        0.12
+      ],
+      "pos": [
+        -0.96,
+        0.06,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.028,
+        1.06
+      ],
+      "pos": [
+        -0.96,
+        0.59,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.96,
+          0.96,
+          0.0
+        ],
+        [
+          0.0,
+          0.78,
+          0.0
+        ],
+        [
+          0.96,
+          0.96,
+          0.0
+        ]
+      ],
+      "r": 0.016,
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        0.12
+      ],
+      "pos": [
+        -0.96,
+        0.06,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.028,
+        1.06
+      ],
+      "pos": [
+        -0.96,
+        0.59,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.96,
+          0.96,
+          0.0
+        ],
+        [
+          0.0,
+          0.78,
+          0.0
+        ],
+        [
+          0.96,
+          0.96,
+          0.0
+        ]
+      ],
+      "r": 0.016,
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        0.12
+      ],
+      "pos": [
+        -0.96,
+        0.06,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.028,
+        1.06
+      ],
+      "pos": [
+        -0.96,
+        0.59,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x",
+      "capped": false
+    }
+  ],
+  "notes": "2.0m portable bamboo-and-jute-rope boundary barrier anchored in concrete blocks for temple/bazaar queues."
+}

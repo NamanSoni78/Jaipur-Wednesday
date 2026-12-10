@@ -1,0 +1,247 @@
+{
+  "id": "market.struct.umbrella.black.a",
+  "label": "Huge Black Market Vendor Umbrella (2.2m)",
+  "category": "market",
+  "tags": [
+    "market",
+    "struct",
+    "umbrella",
+    "bazaar",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    2.266,
+    2.562,
+    2.266
+  ],
+  "materials": [
+    {
+      "color": "#202226",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#d6ba78",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "market/bamboo_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#8a8884",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_classic",
+      "partColors": [
+        "#202226",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal_faded",
+      "partColors": [
+        "#383c42",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "navy_black",
+      "partColors": [
+        "#1c2438",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.26,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        2.24
+      ],
+      "pos": [
+        0.0,
+        1.28,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        1.12,
+        0.3808
+      ],
+      "pos": [
+        0.0,
+        2.3104,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.12,
+        1.1312,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.035
+      ],
+      "pos": [
+        0.0,
+        2.5232,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.26,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        1.12,
+        0.3808
+      ],
+      "pos": [
+        0.0,
+        2.3104,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.12,
+        1.1312,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.26,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        1.12,
+        0.3808
+      ],
+      "pos": [
+        0.0,
+        2.3104,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.12,
+        1.1312,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "capped": false
+    }
+  ],
+  "notes": "Classic giant 2.24m diameter black cloth Indian vendor umbrella on bamboo pole seated in a heavy concrete block."
+}
