@@ -29,6 +29,36 @@ MATERIAL_SLOTS = ["plaster", "concrete", "brick", "rock", "metal", "asphalt",
                   "gravel", "dirt", "grass", "leaves", "paving", "sand",
                   "rusted_metal", "shutter"]
 
+FACADE_GRID_PX = 4096
+ROOF_GRID_PX = 2048
+ROAD_GRID_PX = 1024
+GROUND_GRID_PX = 2048
+
+ROOF_TILES = [
+    ("gravel_flat", 0, 0, "tile_gravel_flat", "gravel"),
+    ("pink_plaster", 1, 0, "tile_pink_plaster_roof", "plaster"),
+    ("sandstone_slab", 0, 1, "tile_sandstone_slab", "rock"),
+    ("tin_rusted", 1, 1, "tile_tin_rusted", "rusted_metal"),
+    ("terracotta_tile", 2, 0, "tile_terracotta_tile", "plaster"),
+    ("concrete_stained", 3, 0, "tile_concrete_stained", "concrete"),
+]
+
+ROAD_TILES = [
+    ("asphalt_plain", 0, 0, "tile_asphalt_plain", "asphalt"),
+    ("asphalt_marked", 1, 0, "tile_asphalt_marked", "asphalt"),
+    ("concrete_road", 0, 1, "tile_concrete_road", "paving"),
+    ("dirt_track", 1, 1, "tile_dirt_track", "dirt"),
+]
+
+GROUND_TILES = [
+    ("dry_grass", 0, 0, "tile_dry_grass", "grass"),
+    ("sand_dirt", 1, 0, "tile_sand_dirt", "sand"),
+    ("rock_gravel", 0, 1, "tile_rock_gravel", "gravel"),
+    ("forest_floor", 1, 1, "tile_forest_floor", "leaves"),
+    ("urban_hardpack", 2, 0, "tile_urban_hardpack", "dirt"),
+    ("grass_dry_mix", 3, 0, "tile_grass_dry_mix", "grass"),
+]
+
 
 def load_materials() -> dict:
     mats = {}
@@ -51,68 +81,56 @@ def build_facades(mats) -> dict[str, dict]:
     return out
 
 
-def compose_grid(tiles: dict, coords: list[tuple[str, int, int]], size: int,
-                 keys: list[str]) -> dict[str, np.ndarray]:
-    """tiles: id -> {map: uint8 array}; coords: id -> (col,row) via FACADE_IDS-like list."""
-    atl = {k: np.zeros((size, size, 3), np.uint8) for k in keys}
-    for tid, x, y in coords:
-        t = tiles[tid]
-        h = t["albedo"].shape[0]
-        for k in keys:
-            arr = t[k]
-            if k == "rough":
-                arr = t["rough"]
-            atl[k][y * h:(y + 1) * h, x * h:(x + 1) * h] = arr
-    return atl
+def _surface_defs(spec_list, mats):
+    defs = []
+    for tid, x, y, fn_name, mat_key in spec_list:
+        fn = getattr(surfaces, fn_name)
+        mat = mats.get(mat_key)
+        if mat is None and mat_key == "rusted_metal":
+            mat = mats.get("metal")
+        defs.append((tid, x, y, fn, mat, mat_key))
+    return defs
 
 
 def main(fast=False):
-    print("== Jaipur Wednesday atlas build ==")
+    print("== Jaipur Wednesday atlas build (V2) ==")
     os.makedirs(ATLAS_DIR, exist_ok=True)
     print("[1/5] loading CC0 materials ...")
     mats = load_materials()
 
-    print("[2/5] building 16 facade tiles ...")
     fcoords = facades.FACADE_IDS
+    print(f"[2/5] building {len(fcoords)} facade tiles ...")
     ftiles = build_facades(mats)
 
-    # facade atlases 2048 (4x4 of 512)
-    print("[3/5] composing facade atlas ...")
-    alb = np.zeros((2048, 2048, 3), np.uint8)
-    nrm = np.zeros((2048, 2048, 3), np.uint8)
-    rgh = np.zeros((2048, 2048, 3), np.uint8)
-    emi = np.zeros((2048, 2048, 3), np.uint8)
+    # facade atlases 4096 (8x8 of 512; unused slots stay uniform for compact PNGs)
+    print(f"[3/5] composing {FACADE_GRID_PX}px facade atlas ...")
+    alb = np.zeros((FACADE_GRID_PX, FACADE_GRID_PX, 3), np.uint8)
+    nrm = np.empty((FACADE_GRID_PX, FACADE_GRID_PX, 3), np.uint8)
+    nrm[:, :, 0] = 128
+    nrm[:, :, 1] = 128
+    nrm[:, :, 2] = 255
+    rgh = np.zeros((FACADE_GRID_PX, FACADE_GRID_PX, 3), np.uint8)
+    rgh[:, :, 0] = 255
+    rgh[:, :, 1] = 204
+    emi = np.zeros((FACADE_GRID_PX, FACADE_GRID_PX, 3), np.uint8)
+    f_rows = FACADE_GRID_PX // 512
     for tid, x, y in fcoords:
         t = ftiles[tid]
-        alb[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512] = t["albedo"]
-        nrm[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512] = t["normal"]
-        rgh[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512, 0] = 255
-        rgh[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512, 1] = t["rough"]
-        emi[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512] = t["emissive"]
+        py = f_rows - 1 - y  # WebGL flipY=true maps v=0 (tile.y=0) to bottom PNG row
+        alb[py * 512:(py + 1) * 512, x * 512:(x + 1) * 512] = t["albedo"]
+        nrm[py * 512:(py + 1) * 512, x * 512:(x + 1) * 512] = t["normal"]
+        rgh[py * 512:(py + 1) * 512, x * 512:(x + 1) * 512, 0] = 255
+        rgh[py * 512:(py + 1) * 512, x * 512:(x + 1) * 512, 1] = (t["rough"] // 8) * 8
+        emi[py * 512:(py + 1) * 512, x * 512:(x + 1) * 512] = t["emissive"]
     save_png_u8(os.path.join(ATLAS_DIR, "facade_albedo.png"), alb)
     save_png_u8(os.path.join(ATLAS_DIR, "facade_normal.png"), nrm)
     save_png_u8(os.path.join(ATLAS_DIR, "facade_rough.png"), rgh)
     save_png_u8(os.path.join(ATLAS_DIR, "facade_emissive.png"), emi)
 
     print("[4/5] roofs / roads / ground / water / noise ...")
-    # roofs
-    roof_defs = [("gravel_flat", 0, 0, surfaces.tile_gravel_flat, mats.get("gravel")),
-                 ("pink_plaster", 1, 0, surfaces.tile_pink_plaster_roof, mats.get("plaster")),
-                 ("sandstone_slab", 0, 1, surfaces.tile_sandstone_slab, mats.get("rock")),
-                 ("tin_rusted", 1, 1, surfaces.tile_tin_rusted, mats.get("rusted_metal") or mats.get("metal"))]
-    _save_pair("roof_atlas.png", "roof_normal.png", roof_defs)
-    # roads
-    road_defs = [("asphalt_plain", 0, 0, surfaces.tile_asphalt_plain, mats.get("asphalt")),
-                 ("asphalt_marked", 1, 0, surfaces.tile_asphalt_marked, mats.get("asphalt")),
-                 ("concrete_road", 0, 1, surfaces.tile_concrete_road, mats.get("paving")),
-                 ("dirt_track", 1, 1, surfaces.tile_dirt_track, mats.get("dirt"))]
-    _save_pair("road_atlas.png", "road_normal.png", road_defs)
-    # ground
-    ground_defs = [("dry_grass", 0, 0, surfaces.tile_dry_grass, mats.get("grass")),
-                   ("sand_dirt", 1, 0, surfaces.tile_sand_dirt, mats.get("sand")),
-                   ("rock_gravel", 0, 1, surfaces.tile_rock_gravel, mats.get("gravel")),
-                   ("forest_floor", 1, 1, surfaces.tile_forest_floor, mats.get("leaves"))]
-    _save_pair("ground_atlas.png", "ground_normal.png", ground_defs)
+    _save_pair("roof_atlas.png", "roof_normal.png", _surface_defs(ROOF_TILES, mats), grid_px=ROOF_GRID_PX)
+    _save_pair("road_atlas.png", "road_normal.png", _surface_defs(ROAD_TILES, mats), grid_px=ROAD_GRID_PX)
+    _save_pair("ground_atlas.png", "ground_normal.png", _surface_defs(GROUND_TILES, mats), grid_px=GROUND_GRID_PX)
     # water + noise
     save_png_u8(os.path.join(ATLAS_DIR, "water_normal.png"), surfaces.water_normal(512))
     Image.fromarray(surfaces.noise_detail(512), "L").save(
@@ -127,66 +145,56 @@ def main(fast=False):
     print("BUILD DONE")
 
 
-def _save_pair(albedo_name, normal_name, defs):
-    alb = np.zeros((1024, 1024, 3), np.uint8)
-    nrm = np.zeros((1024, 1024, 3), np.uint8)
-    rough_store = np.zeros((1024, 1024), np.uint8)
-    for tid, x, y, fn, mat in defs:
+def _save_pair(albedo_name, normal_name, defs, grid_px=1024):
+    alb = np.zeros((grid_px, grid_px, 3), np.uint8)
+    nrm = np.empty((grid_px, grid_px, 3), np.uint8)
+    nrm[:, :, 0] = 128
+    nrm[:, :, 1] = 128
+    nrm[:, :, 2] = 255
+    for tid, x, y, fn, mat, mat_key in defs:
         print(f"  {albedo_name[:-4]} :: {tid} ...", flush=True)
         if mat is None:
             from common import rng_for
             from materials import procedural_fallback
-            kind = {"tile_gravel_flat": "gravel", "tile_pink_plaster_roof": "plaster",
-                    "tile_sandstone_slab": "rock", "tile_tin_rusted": "metal",
-                    "tile_asphalt_plain": "asphalt", "tile_asphalt_marked": "asphalt",
-                    "tile_concrete_road": "paving", "tile_dirt_track": "dirt",
-                    "tile_dry_grass": "grass", "tile_sand_dirt": "sand",
-                    "tile_rock_gravel": "gravel", "tile_forest_floor": "leaves"}[fn.__name__]
-            mat = procedural_fallback(kind, 512, rng_for("fb|" + tid))
+            fb_key = "metal" if mat_key == "rusted_metal" else mat_key
+            mat = procedural_fallback(fb_key, 512, rng_for("fb|" + tid))
             if mat is None:
                 raise RuntimeError(f"no material for {tid}")
         t = fn(mat)
         out = t.outputs() if hasattr(t, "outputs") else t
-        alb[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512] = out["albedo"]
-        nrm[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512] = out["normal"]
-        rough_store[y * 512:(y + 1) * 512, x * 512:(x + 1) * 512] = out["rough"]
+        py = (grid_px // 512) - 1 - y  # WebGL flipY=true maps tile.y=0 to bottom PNG row
+        alb[py * 512:(py + 1) * 512, x * 512:(x + 1) * 512] = out["albedo"]
+        nrm[py * 512:(py + 1) * 512, x * 512:(x + 1) * 512] = out["normal"]
     save_png_u8(os.path.join(ATLAS_DIR, albedo_name), alb)
     save_png_u8(os.path.join(ATLAS_DIR, normal_name), nrm)
-    # stash rough for the report only (roads/ground atlases have no rough file per spec)
-    np.save(os.path.join(os.path.dirname(__file__), "..", "..",
-                         "research", "qa", "atlas",
-                         albedo_name.replace("_atlas.png", "_rough.npy")), rough_store) \
-        if False else None
 
 
 def write_atlas_json():
     srcs = M.used_sources()
     data = {
-        "v": 1,
-        "gridPx": 2048,
+        "v": 2,
+        "gridPx": FACADE_GRID_PX,
         "tilePx": 512,
         "facades": {
             "images": {"albedo": "facade_albedo.png", "normal": "facade_normal.png",
                        "rough": "facade_rough.png", "emissive": "facade_emissive.png"},
+            "gridPx": FACADE_GRID_PX,
             "tiles": {tid: {"x": x, "y": y} for tid, x, y in facades.FACADE_IDS},
         },
         "roofs": {
             "images": {"albedo": "roof_atlas.png", "normal": "roof_normal.png"},
-            "gridPx": 1024,
-            "tiles": {"gravel_flat": {"x": 0, "y": 0}, "pink_plaster": {"x": 1, "y": 0},
-                      "sandstone_slab": {"x": 0, "y": 1}, "tin_rusted": {"x": 1, "y": 1}},
+            "gridPx": ROOF_GRID_PX,
+            "tiles": {tid: {"x": x, "y": y} for tid, x, y, _, _ in ROOF_TILES},
         },
         "roads": {
             "images": {"albedo": "road_atlas.png", "normal": "road_normal.png"},
-            "gridPx": 1024,
-            "tiles": {"asphalt_plain": {"x": 0, "y": 0}, "asphalt_marked": {"x": 1, "y": 0},
-                      "concrete_road": {"x": 0, "y": 1}, "dirt_track": {"x": 1, "y": 1}},
+            "gridPx": ROAD_GRID_PX,
+            "tiles": {tid: {"x": x, "y": y} for tid, x, y, _, _ in ROAD_TILES},
         },
         "ground": {
             "images": {"albedo": "ground_atlas.png", "normal": "ground_normal.png"},
-            "gridPx": 1024,
-            "tiles": {"dry_grass": {"x": 0, "y": 0}, "sand_dirt": {"x": 1, "y": 0},
-                      "rock_gravel": {"x": 0, "y": 1}, "forest_floor": {"x": 1, "y": 1}},
+            "gridPx": GROUND_GRID_PX,
+            "tiles": {tid: {"x": x, "y": y} for tid, x, y, _, _ in GROUND_TILES},
         },
         "water": {"normal": "water_normal.png"},
         "noise": {"file": "noise_detail.png"},
