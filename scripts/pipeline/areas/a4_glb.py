@@ -32,12 +32,13 @@ class Part:
         return len(self.idx) // 3
 
     def quad(self, ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz, nx, ny, nz):
-        """Two triangles A-B-C, A-C-D with a shared flat normal."""
+        """Two triangles A-C-B, A-D-C (CCW when the flat normal faces the
+        viewer) — winding matches the provided normal."""
         i = self.vcount()
         self.pos += [ax, ay, az, bx, by, bz, cx, cy, cz, dx, dy, dz]
         for _ in range(4):
             self.nor += [nx, ny, nz]
-        self.idx += [i, i + 1, i + 2, i, i + 2, i + 3]
+        self.idx += [i, i + 2, i + 1, i, i + 3, i + 2]
 
 
 def _push_lathe_ring(part: Part, profile, ring_idx, seg, smooth_normals):
@@ -79,7 +80,8 @@ def lathe(part: Part, profile, seg, cap_bottom=False, cap_top=False):
             b = base + i * seg + s1
             c = base + (i + 1) * seg + s1
             d = base + (i + 1) * seg + s
-            part.idx += [a, b, c, a, c, d]
+            # CCW seen from outside (matches the outward smooth normals)
+            part.idx += [a, c, b, a, d, c]
     # caps (flat, fan) — normals straight down/up
     if cap_bottom and profile[0][0] > 1e-6:
         ci = part.vcount()
@@ -93,7 +95,7 @@ def lathe(part: Part, profile, seg, cap_bottom=False, cap_top=False):
             part.nor += [0.0, -1.0, 0.0]
         for s in range(seg):
             s1 = (s + 1) % seg
-            part.idx += [ci, ci + 1 + s1, ci + 1 + s]
+            part.idx += [ci, ci + 1 + s, ci + 1 + s1]
     if cap_top and profile[-1][0] > 1e-6:
         ci = part.vcount()
         part.pos += [0.0, profile[-1][1], 0.0]
@@ -106,7 +108,7 @@ def lathe(part: Part, profile, seg, cap_bottom=False, cap_top=False):
             part.nor += [0.0, 1.0, 0.0]
         for s in range(seg):
             s1 = (s + 1) % seg
-            part.idx += [ci, ci + 1 + s, ci + 1 + s1]
+            part.idx += [ci, ci + 1 + s1, ci + 1 + s]
 
 
 def prism(part: Part, poly, y0, y1, n_up=None, cap_bottom=False, cap_top=True):
@@ -133,7 +135,7 @@ def prism(part: Part, poly, y0, y1, n_up=None, cap_bottom=False, cap_top=True):
             part.nor += [0.0, 1.0, 0.0]
         for i in range(n):
             j = (i + 1) % n
-            part.idx += [ci, ci + 1 + i, ci + 1 + j]
+            part.idx += [ci, ci + 1 + j, ci + 1 + i]
     if cap_bottom:
         ci = part.vcount()
         cx = sum(p[0] for p in poly) / n
@@ -145,7 +147,7 @@ def prism(part: Part, poly, y0, y1, n_up=None, cap_bottom=False, cap_top=True):
             part.nor += [0.0, -1.0, 0.0]
         for i in range(n):
             j = (i + 1) % n
-            part.idx += [ci, ci + 1 + j, ci + 1 + i]
+            part.idx += [ci, ci + 1 + i, ci + 1 + j]
 
 
 def regular_poly(r, sides, rot=0.0):

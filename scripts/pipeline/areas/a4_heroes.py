@@ -162,11 +162,11 @@ def build_shikhara():
     # neck
     prof += [(0.5, y0 + H_body + 0.35), (0.48, y0 + H_body + 0.75)]
     lathe(marble, prof, seg)
-    # amalaka (ridged orbicular disc)
+    # amalaka (ridged orbicular disc — shallow ridges so smooth normals stay outward)
     ya = y0 + H_body + 0.75
     prof_am = [
-        (0.48, ya), (1.02, ya + 0.10), (0.86, ya + 0.20), (1.02, ya + 0.30),
-        (0.82, ya + 0.40), (0.46, ya + 0.50), (0.30, ya + 0.62),
+        (0.48, ya), (1.02, ya + 0.10), (0.96, ya + 0.20), (1.02, ya + 0.30),
+        (0.95, ya + 0.40), (0.46, ya + 0.50), (0.30, ya + 0.62),
     ]
     lathe(marble, prof_am, 24)
     # kalash (gold pot + spike)
