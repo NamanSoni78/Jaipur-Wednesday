@@ -1,0 +1,239 @@
+{
+  "id": "heritage.temple.shikhara.tier.mid.a",
+  "label": "Shikhara Modular Mid Tier",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "temple",
+    "shikhara",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.1,
+    1.8,
+    3.1
+  ],
+  "materials": [
+    {
+      "tex": "heritage/shikhara_stone_a",
+      "color": "#e6c896",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/carved_kirtimukha_band_a",
+      "color": "#e0c69a",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/sandstone_buff_a",
+      "color": "#e4cfa8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#f0e6d6",
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#ebe0cc",
+        "#d4b483"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#d8b498",
+        "#b55d47"
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#d6cfc0",
+        "#ebe6dc"
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#e0cfa8",
+        "#c99a52"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          1.55,
+          0.0
+        ],
+        [
+          1.48,
+          0.45
+        ],
+        [
+          1.52,
+          0.55
+        ],
+        [
+          1.38,
+          1.1
+        ],
+        [
+          1.42,
+          1.2
+        ],
+        [
+          1.22,
+          1.8
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        1.72,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        1.32
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.72,
+        0.72
+      ],
+      "pos": [
+        -1.32,
+        0.88,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        0.14,
+        2.55
+      ],
+      "pos": [
+        0.0,
+        1.73,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          1.55,
+          0.0
+        ],
+        [
+          1.48,
+          0.45
+        ],
+        [
+          1.52,
+          0.55
+        ],
+        [
+          1.38,
+          1.1
+        ],
+        [
+          1.42,
+          1.2
+        ],
+        [
+          1.22,
+          1.8
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          1.55,
+          0.0
+        ],
+        [
+          1.48,
+          0.45
+        ],
+        [
+          1.52,
+          0.55
+        ],
+        [
+          1.38,
+          1.1
+        ],
+        [
+          1.42,
+          1.2
+        ],
+        [
+          1.22,
+          1.8
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "notes": "Ref: Nagara shikhara bhumi-amla mid-section (3.1m -> 2.4m taper, 1.8m tall) for Part-2 custom spire assembly."
+}

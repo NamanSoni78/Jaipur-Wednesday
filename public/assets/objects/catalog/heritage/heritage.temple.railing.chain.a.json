@@ -1,0 +1,286 @@
+{
+  "id": "heritage.temple.railing.chain.a",
+  "label": "Temple Brass-Chain & Stone Post Railing",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "temple",
+    "railing",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.38,
+    0.995,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_buff_a",
+      "color": "#e4cfa8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/railing_chain_cutout",
+      "color": "#e2b84a",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.18,
+        0.26
+      ],
+      "pos": [
+        -1.06,
+        0.09,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.1,
+        0.68
+      ],
+      "pos": [
+        -1.06,
+        0.52,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.075
+      ],
+      "pos": [
+        -1.06,
+        0.92,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.16,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.06,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.18,
+        0.26
+      ],
+      "pos": [
+        -1.06,
+        0.09,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.1,
+        0.68
+      ],
+      "pos": [
+        -1.06,
+        0.52,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.16,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.1,
+        0.68
+      ],
+      "pos": [
+        -1.06,
+        0.52,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "notes": "Ref: temple sanctum queue & courtyard brass-chain railing between turned stone bollards (2.38m W x 0.99m H)."
+}

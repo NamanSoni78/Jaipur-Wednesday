@@ -1,0 +1,337 @@
+{
+  "id": "heritage.temple.bell.frame.a",
+  "label": "Freestanding 3-Bell Temple Gantry",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "temple",
+    "bell",
+    "courtyard",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.4,
+    2.3,
+    0.62
+  ],
+  "materials": [
+    {
+      "tex": "heritage/wood_carved_haveli_a",
+      "color": "#8c5a38",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/sandstone_buff_a",
+      "color": "#e4cfa8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/bronze_patina_a",
+      "color": "#9c7e50",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_teak",
+      "partColors": [
+        "#7a4a2a",
+        "#d8c4a0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#4e2d1a",
+        "#c8b28e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo_wash",
+      "partColors": [
+        "#365076",
+        "#e4dac8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#7c2e2e",
+        "#e2b850",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.24,
+        0.62
+      ],
+      "pos": [
+        -0.54,
+        0.12,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.92,
+        0.14
+      ],
+      "pos": [
+        -0.54,
+        1.2,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.16,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        1.92,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.14,
+          0.0
+        ],
+        [
+          0.11,
+          0.12
+        ],
+        [
+          0.07,
+          0.24
+        ],
+        [
+          0.02,
+          0.3
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.42,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.52
+      ],
+      "pos": [
+        -0.32,
+        1.88,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1,
+          0.0
+        ],
+        [
+          0.08,
+          0.09
+        ],
+        [
+          0.05,
+          0.18
+        ],
+        [
+          0.02,
+          0.22
+        ]
+      ],
+      "pos": [
+        -0.32,
+        1.42,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.24,
+        0.62
+      ],
+      "pos": [
+        -0.54,
+        0.12,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.92,
+        0.14
+      ],
+      "pos": [
+        -0.54,
+        1.2,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.16,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.14,
+          0.0
+        ],
+        [
+          0.11,
+          0.12
+        ],
+        [
+          0.07,
+          0.24
+        ],
+        [
+          0.02,
+          0.3
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.42,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.24,
+        0.62
+      ],
+      "pos": [
+        -0.54,
+        0.12,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.92,
+        0.14
+      ],
+      "pos": [
+        -0.54,
+        1.2,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.16,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: carved teak & stone freestanding temple courtyard bell frame with 3 graduated bronze ghantas (1.36m W x 2.3m H)."
+}

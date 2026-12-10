@@ -1,0 +1,347 @@
+{
+  "id": "heritage.temple.parapet.shikhara.a",
+  "label": "Temple Roofline 3-Turret Parapet Run",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "temple",
+    "parapet",
+    "rooftop",
+    "modular",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.24,
+    1.34,
+    0.52
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_buff_a",
+      "color": "#e4cfa8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/carved_kirtimukha_band_a",
+      "color": "#e0c69a",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#f0e6d6",
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#ebe0cc",
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#d8b498",
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#d6cfc0",
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#e0cfa8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.48,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.24,
+        0.14,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.26,
+          0.0
+        ],
+        [
+          0.2412,
+          0.14
+        ],
+        [
+          0.2131,
+          0.2688
+        ],
+        [
+          0.2049,
+          0.28
+        ],
+        [
+          0.1568,
+          0.42
+        ],
+        [
+          0.0988,
+          0.56
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.06,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.26,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.24,
+          0.0
+        ],
+        [
+          0.2226,
+          0.125
+        ],
+        [
+          0.1968,
+          0.24
+        ],
+        [
+          0.1892,
+          0.25
+        ],
+        [
+          0.1447,
+          0.375
+        ],
+        [
+          0.0912,
+          0.5
+        ]
+      ],
+      "pos": [
+        -1.06,
+        0.62,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.05,
+        0.14
+      ],
+      "pos": [
+        -1.06,
+        1.19,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.48,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.24,
+        0.14,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.26,
+          0.0
+        ],
+        [
+          0.2412,
+          0.14
+        ],
+        [
+          0.2131,
+          0.2688
+        ],
+        [
+          0.2049,
+          0.28
+        ],
+        [
+          0.1568,
+          0.42
+        ],
+        [
+          0.0988,
+          0.56
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.24,
+          0.0
+        ],
+        [
+          0.2226,
+          0.125
+        ],
+        [
+          0.1968,
+          0.24
+        ],
+        [
+          0.1892,
+          0.25
+        ],
+        [
+          0.1447,
+          0.375
+        ],
+        [
+          0.0912,
+          0.5
+        ]
+      ],
+      "pos": [
+        -1.06,
+        0.62,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.48,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.24,
+        0.14,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Ref: Jaipur mandir roofline parapet trim (3.24m W x 1.34m H) featuring 3 rhythmic mini-shikhara turrets with brass finials."
+}

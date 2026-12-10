@@ -1,0 +1,212 @@
+{
+  "id": "heritage.temple.dhwaja.bracket.a",
+  "label": "Shikhara Dhwaja Flag Bracket",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "temple",
+    "flagpole",
+    "rooftop",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    1.365,
+    1.37
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_buff_a",
+      "color": "#e4cfa8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "heritage/fabric_saffron_a",
+      "color": "#ff8a2a",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.38,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.555
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        1.35
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.215
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.085
+      ],
+      "mat": 1,
+      "seg": 5
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.68,
+          0.16
+        ],
+        [
+          0.0,
+          0.34
+        ]
+      ],
+      "depth": 0.015,
+      "pos": [
+        0.02,
+        0.92,
+        0.005
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.38,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.555
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        1.35
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.215
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.38,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.555
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: diagonal temple spire dhwaja holder bracket with brass pole and saffron pennant for mounting on shikhara shoulders."
+}

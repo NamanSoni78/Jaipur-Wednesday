@@ -1,0 +1,528 @@
+{
+  "id": "heritage.temple.shrine.small.a",
+  "label": "Complete Small Nagara Street Shrine",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "temple",
+    "shrine",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.04,
+    4.28,
+    2.31
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_buff_a",
+      "color": "#e4cfa8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/shikhara_stone_a",
+      "color": "#e6c896",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "color": "#1a1512",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ffdf9e",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9c38",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d97b8f",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#d4b483",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#b55d47",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#ebe6dc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#c99a52",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.38,
+        1.96
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.135
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.2,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.985
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        1.48,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        -0.875
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        1.48,
+        1.48
+      ],
+      "pos": [
+        -0.74,
+        1.12,
+        -0.135
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.11,
+        1.48
+      ],
+      "pos": [
+        -0.68,
+        1.12,
+        0.605
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        1.36,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.08,
+        -0.735
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.32,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        -0.355
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -0.235
+      ],
+      "mat": 4,
+      "seg": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.16,
+        2.04
+      ],
+      "pos": [
+        0.0,
+        1.94,
+        -0.135
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.84,
+          0.0
+        ],
+        [
+          0.8076,
+          0.275
+        ],
+        [
+          0.7749,
+          0.517
+        ],
+        [
+          0.7451,
+          0.55
+        ],
+        [
+          0.6621,
+          0.825
+        ],
+        [
+          0.5847,
+          1.067
+        ],
+        [
+          0.5622,
+          1.1
+        ],
+        [
+          0.4474,
+          1.375
+        ],
+        [
+          0.3192,
+          1.65
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        -0.135
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.238,
+          0.0
+        ],
+        [
+          0.2016,
+          0.0744
+        ],
+        [
+          0.35,
+          0.1488
+        ],
+        [
+          0.3696,
+          0.2108
+        ],
+        [
+          0.3136,
+          0.2728
+        ],
+        [
+          0.154,
+          0.3224
+        ],
+        [
+          0.2016,
+          0.3844
+        ],
+        [
+          0.1176,
+          0.4464
+        ],
+        [
+          0.0616,
+          0.5084
+        ],
+        [
+          0.0168,
+          0.5828
+        ],
+        [
+          0.0,
+          0.62
+        ]
+      ],
+      "pos": [
+        0.0,
+        3.66,
+        -0.135
+      ],
+      "mat": 2,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.38,
+        1.96
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.135
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        1.48,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        -0.875
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        1.48,
+        1.48
+      ],
+      "pos": [
+        -0.74,
+        1.12,
+        -0.135
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.16,
+        2.04
+      ],
+      "pos": [
+        0.0,
+        1.94,
+        -0.135
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.84,
+          0.0
+        ],
+        [
+          0.8076,
+          0.275
+        ],
+        [
+          0.7749,
+          0.517
+        ],
+        [
+          0.7451,
+          0.55
+        ],
+        [
+          0.6621,
+          0.825
+        ],
+        [
+          0.5847,
+          1.067
+        ],
+        [
+          0.5622,
+          1.1
+        ],
+        [
+          0.4474,
+          1.375
+        ],
+        [
+          0.3192,
+          1.65
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        -0.135
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.38,
+        1.96
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.135
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.16,
+        2.04
+      ],
+      "pos": [
+        0.0,
+        1.94,
+        -0.135
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.84,
+          0.0
+        ],
+        [
+          0.8076,
+          0.275
+        ],
+        [
+          0.7749,
+          0.517
+        ],
+        [
+          0.7451,
+          0.55
+        ],
+        [
+          0.6621,
+          0.825
+        ],
+        [
+          0.5847,
+          1.067
+        ],
+        [
+          0.5622,
+          1.1
+        ],
+        [
+          0.4474,
+          1.375
+        ],
+        [
+          0.3192,
+          1.65
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        -0.135
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "anchors": {
+    "diyaGlow": [
+      0.0,
+      0.76,
+      -0.235
+    ]
+  },
+  "notes": "Ref: ubiquitous Jaipur street-corner / courtyard Nagara stone mandir shrine (2.04m x 4.28m) with plinth, 3-wall garbhagriha, glowing inner diya, curvilinear shikhara, and gilded kalash."
+}
