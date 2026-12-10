@@ -284,6 +284,7 @@ export default function GameShell() {
   const [showTravel, setShowTravel] = useState(false);
   const [showHelp, setShowHelp] = useState(true);
   const [benchReport, setBenchReport] = useState<BenchReport | null>(null);
+  const [gradeOn, setGradeOn] = useState(true);
 
   /* ------------------------ engine lifecycle ------------------------ */
   useEffect(() => {
@@ -308,6 +309,13 @@ export default function GameShell() {
         settingsRef.current = initial;
         setSettingsState(initial);
         setLandmarks(eng.getLandmarks());
+        const qGrade = new URLSearchParams(window.location.search).get("grade");
+        if (qGrade === "0" || qGrade === "false") {
+          eng.setColorGradeEnabled(false);
+          setGradeOn(false);
+        } else {
+          setGradeOn(eng.getColorGradeEnabled());
+        }
 
         eng.on("progress", (p) => setProgress(p));
         // QA Lab: ?auto=1 or ?bench=1 bypasses the title-screen click-through
@@ -861,6 +869,17 @@ export default function GameShell() {
                   onClick={() => applySetting("bloom", !settings.bloom)}
                 >
                   BLOOM {settings.bloom ? "ON" : "OFF"}
+                </button>
+                <button
+                  type="button"
+                  className={`jw-mini${gradeOn ? " jw-mini-on" : ""}`}
+                  onClick={() => {
+                    const next = !gradeOn;
+                    setGradeOn(next);
+                    engineRef.current?.setColorGradeEnabled(next);
+                  }}
+                >
+                  GRADE {gradeOn ? "ON" : "OFF"}
                 </button>
               </div>
 
