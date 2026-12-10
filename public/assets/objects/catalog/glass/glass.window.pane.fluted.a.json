@@ -1,0 +1,246 @@
+{
+  "id": "glass.window.pane.fluted.a",
+  "label": "Fluted Reeded Window Glass Pane (90x120cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "fluted",
+    "retro",
+    "class:default"
+  ],
+  "bbox": [
+    0.9,
+    1.2,
+    0.04
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_fluted_a",
+      "color": "#dcecf4",
+      "roughness": 0.14,
+      "metalness": 0.06,
+      "transparent": true,
+      "opacity": 0.52,
+      "side": "front"
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#9c6b43",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#282b2e",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_natural",
+      "partColors": [
+        null,
+        "#9c6b43",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "indigo_heritage",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        null,
+        "#e5dfd0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.04
+      ],
+      "pos": [
+        -0.439,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.856,
+        0.022,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.189,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.856,
+        0.022,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        1.156,
+        0.0288
+      ],
+      "pos": [
+        -0.424,
+        0.6,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.008,
+        0.0288
+      ],
+      "pos": [
+        0,
+        1.174,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.008,
+        0.0288
+      ],
+      "pos": [
+        0,
+        0.026,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.04
+      ],
+      "pos": [
+        -0.439,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.04
+      ],
+      "pos": [
+        -0.439,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.6,
+      0
+    ]
+  },
+  "notes": "Vertical reeded/fluted glass window pane (90x120cm) common in 1960s-80s Jaipur Bapu Nagar and Adarsh Nagar bungalows."
+}

@@ -1,0 +1,286 @@
+{
+  "id": "glass.window.pane.broken.a",
+  "label": "Broken-Out Jagged Window Glass Pane (120x120cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "broken",
+    "damaged",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    1.2,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_broken_cutout",
+      "color": "#ffffff",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.95,
+      "side": "front"
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#7a543a",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#3d352e",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_natural",
+      "partColors": [
+        null,
+        "#9c6b43",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "indigo_heritage",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        null,
+        "#e5dfd0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.5875,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.025,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.1875,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.025,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.0125,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        1.15,
+        0.032
+      ],
+      "pos": [
+        -0.571,
+        0.6,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.14,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.004
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.5875,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.025,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.1875,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.025,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.0125,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        1.15,
+        0.032
+      ],
+      "pos": [
+        -0.571,
+        0.6,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.14,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.004
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.5875,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.025,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.1875,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.025,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.0125,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.14,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.004
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.6,
+      0
+    ]
+  },
+  "notes": "Broken-out abandoned/derelict window pane (120x120cm) with jagged glass shards clinging to the perimeter and a completely transparent center hole (SVG RGBA cutout)."
+}

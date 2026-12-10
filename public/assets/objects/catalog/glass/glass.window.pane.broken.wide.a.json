@@ -1,0 +1,316 @@
+{
+  "id": "glass.window.pane.broken.wide.a",
+  "label": "Half-Broken Twin Window Glass Set (150x120cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "broken",
+    "dirty",
+    "damaged",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    1.2,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_broken_cutout",
+      "color": "#ffffff",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.95,
+      "side": "front"
+    },
+    {
+      "tex": "glass/pane_dirty_cutout",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.92,
+      "side": "front"
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#7a543a",
+      "roughness": 0.72,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_old",
+      "partColors": [
+        null,
+        null,
+        "#7a543a"
+      ]
+    },
+    {
+      "name": "peeling_teal",
+      "partColors": [
+        null,
+        null,
+        "#46767a"
+      ]
+    },
+    {
+      "name": "faded_pink",
+      "partColors": [
+        null,
+        null,
+        "#c47d8c"
+      ]
+    },
+    {
+      "name": "weathered_blue",
+      "partColors": [
+        null,
+        null,
+        "#3c5472"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.735,
+        0.6,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.14,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.03,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.185,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.03,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        1.14
+      ],
+      "pos": [
+        -0.365,
+        0.6,
+        0.004
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        1.14
+      ],
+      "pos": [
+        0.365,
+        0.6,
+        0.004
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.735,
+        0.6,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.14,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.03,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.185,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.03,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        1.14
+      ],
+      "pos": [
+        -0.365,
+        0.6,
+        0.004
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        1.14
+      ],
+      "pos": [
+        0.365,
+        0.6,
+        0.004
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.735,
+        0.6,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.14,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.03,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.185,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.03,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.6,
+      0
+    ]
+  },
+  "notes": "Realistic twin-bay derelict/godown window (150x120cm): left bay intact dusty glass, right bay smashed out with jagged perimeter shards."
+}
