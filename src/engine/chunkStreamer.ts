@@ -13,9 +13,12 @@
  *   done  { type:'done', i, j, ring, ground, buildings, roofs, roads,
  *           water|null, props:{trees,lights,tanks,chhatris} } (transferred)
  *
- * Budgets: 2 workers, <= 6 requests in flight, <= 1 chunk mesh-upload per
- * frame (done messages queue up and are drained by the engine loop).
- * Priority: distance to camera, look-direction cone (dot > 0.5 -> /1.5).
+ * Budgets: worker pool min(4, cores-1) (W16), <= max(6, workers*2) requests
+ * in flight, geometry upload per frame bounded by a hard ~5 ms wall-clock
+ * budget + 3-chunk cap (W13 adaptive policy, W16/PERF-A hardening; done
+ * messages queue up and are drained by the engine loop).
+ * Priority: distance to camera, look-direction cone (dot > 0.5 -> /1.5);
+ * movement prefetch entries sort behind every near-field request (W16).
  */
 
 import * as THREE from "three";
@@ -39,7 +42,9 @@ import { resolveUrl } from "./manifest";
 const R1_MAX_M = 580;
 const R2_MAX_M = 1250;
 const R1_MIN_M = 290; // guarantees camera's own chunk (center <= 283 m) is always R1
-/** adaptive upload thresholds (W13): 2 on fast frames w/ backlog, 0 on heavy frames */
+/** adaptive upload thresholds (W13): 0 uploads on heavy frames with a small
+ * backlog; W16/PERF-A: fast-frame backlog drains are additionally bounded by
+ * the hard wall-clock budget below, not by a fixed chunk count */
 const UPLOAD_BACKLOG_THRESHOLD = 6;
 const FAST_FRAME_MS = 12;
 const SLOW_FRAME_MS = 24;
@@ -49,6 +54,27 @@ const DISPOSE_MARGIN_M = 150;
 /** recompute the desired set when the camera moves this far or this long */
 const RECOMPUTE_MOVE_M = 50;
 const RECOMPUTE_INTERVAL_S = 0.4;
+
+/* W16 (PERF-A) — forward-movement hitch fixes:
+ * - uploads are bounded by a hard wall-clock budget, not a chunk count, so
+ *   a burst of worker completions can never stack into a 1-fps frame;
+ * - sustained movement prefetches chunks ahead at their ARRIVAL ring, so
+ *   ring-border rebuilds happen before the player gets there instead of
+ *   arriving late and flooding the upload queue. */
+/** main-thread geometry upload budget per frame (ms) */
+const UPLOAD_TIME_BUDGET_MS = 5;
+/** absolute stagger cap — never activate more than a few chunks per frame */
+const MAX_UPLOADS_PER_FRAME = 3;
+/** below this camera speed (m/s) there is nothing worth prefetching */
+const PREFETCH_MIN_SPEED_MPS = 6;
+/** how far ahead of the ring flip to prefetch */
+const PREFETCH_LOOKAHEAD_S = 3;
+/** clamp the look-ahead distance so sprints/teleports cannot overshoot */
+const PREFETCH_LOOKAHEAD_MAX_M = 450;
+/** prefetch entries sort behind every near-field request by this margin */
+const PREFETCH_PRIORITY_PENALTY_M = 900;
+/** keep a queued prefetch pinned this long before allowing a downgrade */
+const PREFETCH_HOLD_S = 2;
 /** world span shown by the minimap is owned by minimap.ts, not here */
 
 type ChunkStatus = "wanted" | "queued" | "loading" | "building" | "ready" | "disposed";
@@ -68,6 +94,10 @@ interface ChunkRec {
   builtRing: 0 | ChunkRing;
   group: THREE.Group | null;
   dist: number;
+  /** W16 (PERF-A): streamer seconds until which a prefetch wantedRing stays
+   *  pinned (stops the next recompute from downgrading queued prefetch work
+   *  back to the current-position ring before a busy pool dispatches it) */
+  prefetchUntilS: number;
 }
 
 export interface StreamerStats {
@@ -178,6 +208,13 @@ export class ChunkStreamer {
   private lastRecomputeT = -1e9;
   private disposed = false;
 
+  // W16 (PERF-A): smoothed camera velocity (m/s) for movement-aware prefetch
+  private readonly prevCamPos = new THREE.Vector3(NaN, NaN, NaN);
+  private lastUpdateS = NaN;
+  private velX = 0;
+  private velZ = 0;
+  private speedMps = 0;
+
   // scratch (no per-frame allocations)
   private readonly _m = new THREE.Matrix4();
   private readonly _p = new THREE.Vector3();
@@ -206,12 +243,16 @@ export class ChunkStreamer {
     this.halfSizeM = manifest.sizeM / 2;
     this.setRingRadii(renderDistanceM);
 
-    // W13: scale worker pool with CPU threads: min(4, max(2, cores - 2))
+    // W13: scale worker pool with CPU threads: min(4, max(2, cores - 2)).
+    // W16 (PERF-A): floor raised to cores-1 (cap 4 unchanged). Two workers
+    // could not drain the R1/R2/R3 rebuild burst of a chunk-border crossing
+    // fast enough, so completions arrived late and bunched, then flooded the
+    // upload queue in single frames (user-reported 60 -> 1 fps forward hitch).
     const hw =
       typeof navigator !== "undefined" && navigator.hardwareConcurrency
         ? navigator.hardwareConcurrency
         : 4;
-    const workerCount = Math.min(4, Math.max(2, hw - 2));
+    const workerCount = Math.min(4, Math.max(2, hw - 1));
     this.maxInFlight = Math.max(6, workerCount * 2);
 
     const url = resolveUrl("workers/chunkWorker.js");
@@ -243,34 +284,63 @@ export class ChunkStreamer {
 
   update(camPos: THREE.Vector3, camDir: THREE.Vector3, nowS: number): void {
     if (this.disposed) return;
+    // W16 (PERF-A): track a smoothed camera velocity so recompute() can
+    // prefetch chunks in the movement direction BEFORE the ring flip.
+    if (Number.isFinite(this.lastUpdateS) && nowS > this.lastUpdateS) {
+      const dt = Math.min(0.25, Math.max(0.001, nowS - this.lastUpdateS));
+      const k = Math.min(1, dt * 2.5); // ~0.4 s smoothing time constant
+      let ivx = (camPos.x - this.prevCamPos.x) / dt;
+      let ivz = (camPos.z - this.prevCamPos.z) / dt;
+      const isp = Math.hypot(ivx, ivz);
+      if (isp > 500) {
+        // one-frame jump (teleport snap): don't let it inflate direction
+        const s = 500 / isp;
+        ivx *= s;
+        ivz *= s;
+      }
+      this.velX += (ivx - this.velX) * k;
+      this.velZ += (ivz - this.velZ) * k;
+      this.speedMps = Math.hypot(this.velX, this.velZ);
+    }
+    this.prevCamPos.copy(camPos);
+    this.lastUpdateS = nowS;
     const moved =
       camPos.distanceToSquared(this.lastRecomputePos) > RECOMPUTE_MOVE_M * RECOMPUTE_MOVE_M;
     if (moved || nowS - this.lastRecomputeT > RECOMPUTE_INTERVAL_S) {
       this.lastRecomputePos.copy(camPos);
       this.lastRecomputeT = nowS;
-      this.recompute(camPos, camDir);
+      this.recompute(camPos, camDir, nowS);
     }
     this.dispatch();
   }
 
   /**
-   * Adaptive frame-time-aware geometry upload drain (W13):
+   * Adaptive frame-time-aware geometry upload drain (W13, hardened W16/PERF-A):
    * - lastFrameMs > 24 ms and queue <= 6 -> 0 uploads (avoid stacking a hitch)
-   * - lastFrameMs < 12 ms and queue > 6  -> 2 uploads (drain backlog quickly)
-   * - otherwise                          -> 1 upload (safety valve prevents starvation)
+   * - otherwise at least 1 upload per frame (safety valve prevents starvation)
+   * - W16: beyond the first upload, the drain is bounded by a hard wall-clock
+   *   budget (UPLOAD_TIME_BUDGET_MS) plus a per-frame cap instead of a fixed
+   *   chunk count, so a burst of worker completions can never stack enough
+   *   main-thread geometry work (buildGroup + GPU upload + scene add) to
+   *   drop a frame to 1 fps. Activation is staggered by the same loop.
    * Stale/disposed queue entries are skipped without consuming upload budget.
    */
   processUploads(lastFrameMs = 16.6): number {
     const depth = this.uploadQueue.length;
     if (depth === 0) return 0;
-    let budget = 1;
+    let allowed = 1; // W13 safety valve: exactly one upload
     if (lastFrameMs > SLOW_FRAME_MS && depth <= UPLOAD_BACKLOG_THRESHOLD) {
-      budget = 0;
+      allowed = 0; // heavy frame + small backlog: add no upload cost at all
     } else if (lastFrameMs < FAST_FRAME_MS && depth > UPLOAD_BACKLOG_THRESHOLD) {
-      budget = 2;
+      allowed = MAX_UPLOADS_PER_FRAME; // fast frame + backlog: drain within budget
     }
+    if (allowed === 0) return 0;
+    const start = performance.now();
     let uploaded = 0;
-    while (uploaded < budget && this.uploadQueue.length > 0) {
+    while (uploaded < allowed && this.uploadQueue.length > 0) {
+      // hard budget: the first upload is always allowed on non-heavy frames;
+      // every further upload must still fit inside the remaining budget
+      if (uploaded > 0 && performance.now() - start > UPLOAD_TIME_BUDGET_MS) break;
       const data = this.uploadQueue.shift();
       if (!data) break;
       const rec = this.chunks.get(this.key(data.i, data.j));
@@ -293,6 +363,17 @@ export class ChunkStreamer {
     if (!this.ring1Dirty) return false;
     this.ring1Dirty = false;
     return true;
+  }
+
+  /** cheap Ring-1 live count — no buildMs sort, no allocation. W16 (PERF-A):
+   *  the streetlight pool probes this EVERY frame; getStats() slices + sorts
+   *  the buildMs sample window and must stay at the 4 Hz stats cadence. */
+  countRing1(): number {
+    let n = 0;
+    for (const rec of this.chunks.values()) {
+      if (rec.status === "ready" && rec.builtRing === 1) n++;
+    }
+    return n;
   }
 
   /**
@@ -433,10 +514,31 @@ export class ChunkStreamer {
     return i * this.gridN + j;
   }
 
-  private recompute(camPos: THREE.Vector3, camDir: THREE.Vector3): void {
+  private recompute(camPos: THREE.Vector3, camDir: THREE.Vector3, nowS: number): void {
     const pending: ChunkRec[] = [];
     const chunk = this.chunkSizeM;
     const half = this.halfSizeM;
+
+    // W16 (PERF-A): predicted position PREFETCH_LOOKAHEAD_S ahead (clamped
+    // into the world). Chunks near it get requested at their ARRIVAL ring so
+    // the ring-border rebuild happens before the player gets there, instead
+    // of a late burst flooding the upload queue when the border is crossed.
+    const sustain = this.speedMps >= PREFETCH_MIN_SPEED_MPS;
+    let predX = 0;
+    let predZ = 0;
+    if (sustain) {
+      const lead = Math.min(PREFETCH_LOOKAHEAD_MAX_M, this.speedMps * PREFETCH_LOOKAHEAD_S);
+      predX = THREE.MathUtils.clamp(
+        camPos.x + (this.velX / this.speedMps) * lead,
+        -half + chunk * 0.5,
+        half - chunk * 0.5,
+      );
+      predZ = THREE.MathUtils.clamp(
+        camPos.z + (this.velZ / this.speedMps) * lead,
+        -half + chunk * 0.5,
+        half - chunk * 0.5,
+      );
+    }
 
     for (let i = 0; i < this.gridN; i++) {
       for (let j = 0; j < this.gridN; j++) {
@@ -472,7 +574,22 @@ export class ChunkStreamer {
 
         const desired: 0 | ChunkRing =
           dist <= this.r1M ? 1 : dist <= this.r2M ? 2 : dist <= this.r3M ? 3 : 0;
-        if (desired === 0) {
+        // W16 (PERF-A): ring this chunk will be wanted at when the camera
+        // reaches the predicted position (0 = never). wantFinal is the more
+        // detailed of "now" vs. "arrival", so border crossings pre-build.
+        let wantFinal: 0 | ChunkRing = desired;
+        if (sustain && desired !== 1) {
+          const pdx = cx - predX;
+          const pdz = cz - predZ;
+          const pdist = Math.sqrt(pdx * pdx + pdz * pdz);
+          const pdesired: 0 | ChunkRing =
+            pdist <= this.r1M ? 1 : pdist <= this.r2M ? 2 : pdist <= this.r3M ? 3 : 0;
+          if (pdesired !== 0 && (wantFinal === 0 || pdesired < wantFinal)) wantFinal = pdesired;
+        }
+        // true when wantFinal is more detailed than the current position
+        // justifies -> this entry is speculative prefetch work
+        const prefetched = wantFinal < desired || (desired === 0 && wantFinal > 0);
+        if (wantFinal === 0) {
           // between R3 and dispose radius: keep what we have, request nothing
           if (rec && rec.status !== "ready" && rec.status !== "disposed") {
             // leave loading chunks alone; they will finish and land
@@ -488,11 +605,12 @@ export class ChunkStreamer {
             cx,
             cz,
             status: "wanted",
-            wantedRing: desired,
+            wantedRing: wantFinal,
             pendingRing: 0,
             builtRing: 0,
             group: null,
             dist,
+            prefetchUntilS: prefetched ? nowS + PREFETCH_HOLD_S : 0,
           };
           this.chunks.set(key, rec);
           pending.push(rec);
@@ -504,33 +622,51 @@ export class ChunkStreamer {
           if (rec.status === "disposed") {
             // respawn a previously disposed chunk
             rec.status = "wanted";
-            rec.wantedRing = desired;
+            rec.wantedRing = wantFinal;
             rec.builtRing = 0;
             rec.group = null;
+            rec.prefetchUntilS = prefetched ? nowS + PREFETCH_HOLD_S : 0;
             pending.push(rec);
-          } else if (desired < rec.builtRing) {
-            // camera came closer: rebuild at higher detail, keep old group
-            // visible until the new one lands (no holes)
+          } else if (wantFinal < rec.builtRing) {
+            // camera (or its predicted position) came closer: rebuild at
+            // higher detail, keep old group visible until the new one lands
+            // (no holes)
             rec.status = "wanted";
-            rec.wantedRing = desired;
+            rec.wantedRing = wantFinal;
+            rec.prefetchUntilS = prefetched ? nowS + PREFETCH_HOLD_S : 0;
             pending.push(rec);
           }
-          // desired >= builtRing: current detail is good enough, never
+          // wantFinal >= builtRing: current detail is good enough, never
           // downgrade a live chunk (avoids rebuild thrash at ring borders)
         } else if (rec.status === "wanted" || rec.status === "queued") {
-          if (desired < rec.wantedRing) rec.wantedRing = desired;
-          else if (desired > rec.wantedRing && rec.builtRing === 0) rec.wantedRing = desired;
+          if (prefetched && wantFinal < rec.wantedRing) {
+            // stronger prefetch: pin the arrival ring immediately
+            rec.wantedRing = wantFinal;
+            rec.prefetchUntilS = nowS + PREFETCH_HOLD_S;
+          } else if (wantFinal < rec.wantedRing) {
+            // W16: hold expires before a queued prefetch is downgraded back
+            // to the current-position ring (a busy pool may not have
+            // dispatched it yet)
+            if (nowS >= rec.prefetchUntilS) rec.wantedRing = wantFinal;
+          } else if (wantFinal > rec.wantedRing && rec.builtRing === 0) {
+            rec.wantedRing = wantFinal;
+          }
           pending.push(rec);
         }
         // loading/building chunks keep their in-flight ring
       }
     }
 
-    // priority: distance, with look-direction cone boost (dot > 0.5 -> /1.5)
+    // priority: distance, with look-direction cone boost (dot > 0.5 -> /1.5).
+    // W16 (PERF-A): prefetch entries (wanted ring more detailed than the
+    // current position justifies) sort behind every near-field request, so
+    // speculative geometry only ever consumes spare worker capacity.
+    const ringForDist = (d: number): number => (d <= this.r1M ? 1 : d <= this.r2M ? 2 : 3);
     const lookBoost = (rec: ChunkRec): number => {
       const len = Math.max(1, rec.dist);
       const dot = ((rec.cx - camPos.x) / len) * camDir.x + ((rec.cz - camPos.z) / len) * camDir.z;
-      return dot > 0.5 ? rec.dist / 1.5 : rec.dist;
+      const base = dot > 0.5 ? rec.dist / 1.5 : rec.dist;
+      return rec.wantedRing < ringForDist(rec.dist) ? base + PREFETCH_PRIORITY_PENALTY_M : base;
     };
     pending.sort((a, b) => lookBoost(a) - lookBoost(b));
     for (const rec of pending) rec.status = "queued";

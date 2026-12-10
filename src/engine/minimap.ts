@@ -67,6 +67,11 @@ export function createMinimap(
   let playerZ = 0;
   let heading = 0;
   let lastDraw = 0;
+  // W16 (PERF-A): last values actually drawn — skips the canvas redraw when
+  // the player has not moved/turned beyond a small epsilon
+  let lastDrawX = NaN;
+  let lastDrawZ = NaN;
+  let lastDrawHeading = NaN;
   let disposed = false;
 
   /* ------------------------------ image ------------------------------ */
@@ -75,6 +80,7 @@ export function createMinimap(
   img.onload = () => {
     imgReady = true;
     lastDraw = 0; // force redraw
+    lastDrawX = NaN; // epsilon gate must not swallow the first map draw
   };
   img.src = minimapUrl;
 
@@ -327,6 +333,17 @@ export function createMinimap(
       heading = ((headingDeg % 360) + 360) % 360;
       const now = performance.now();
       if (now - lastDraw > 100) {
+        // W16 (PERF-A): 10 Hz cap + skip entirely when nothing changed by
+        // more than ~0.5 m / 0.75 deg since the last actual draw
+        const changed =
+          !Number.isFinite(lastDrawX) ||
+          Math.abs(x - lastDrawX) > 0.5 ||
+          Math.abs(z - lastDrawZ) > 0.5 ||
+          Math.abs(heading - lastDrawHeading) > 0.75;
+        if (!changed) return;
+        lastDrawX = x;
+        lastDrawZ = z;
+        lastDrawHeading = heading;
         lastDraw = now;
         drawMini();
         if (bigOpen) drawBig();

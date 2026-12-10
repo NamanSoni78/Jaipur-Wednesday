@@ -276,6 +276,15 @@ body {
   white-space: nowrap;
 }
 
+/* W16 (PERF-A): GPU adapter row — unmasked renderer strings are long
+   ("ANGLE (Intel, Intel(R) UHD Graphics 620 ...)"), so it ellipsizes */
+.jw-stats-gpu {
+  max-width: 216px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* ------------------------------ compass ------------------------------ */
 
 .jw-compass {
@@ -661,6 +670,23 @@ body {
   width: 100%;
   accent-color: var(--jw-accent);
   cursor: pointer;
+}
+
+/* W16 (PERF-A): GPU adapter line in the settings drawer */
+.jw-set-gpu {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--jw-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jw-set-note {
+  margin-top: 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--jw-accent);
 }
 
 .jw-btnrow {

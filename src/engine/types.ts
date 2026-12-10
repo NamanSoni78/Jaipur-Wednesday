@@ -295,6 +295,9 @@ export interface HudStats {
   maxUploadQueueDepth?: number;
   streamHitches?: number;
   jsHeapMb?: number | null;
+  /** W16 (PERF-A): unmasked WebGL adapter string (WEBGL_debug_renderer_info),
+   *  so dual-GPU users can verify which adapter the browser actually picked */
+  gpu?: string;
 }
 
 export interface BenchSample {

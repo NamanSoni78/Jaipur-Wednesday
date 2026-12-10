@@ -151,6 +151,11 @@ function fmtNum(n: number): string {
   return String(Math.round(n));
 }
 
+/** W16 (PERF-A): integrated Intel graphics detection for the GPU hint —
+ *  if this matches, the browser picked the integrated adapter and a
+ *  dedicated GPU (if present) is going unused. */
+const INTEL_IGPU_RE = /intel.*(uhd|iris|hd graphics)/i;
+
 /* --------------------------- QA Lab params --------------------------- */
 
 /**
@@ -599,6 +604,10 @@ export default function GameShell() {
                     }`
                   : "--"}
               </b>
+              <span>GPU</span>
+              <b className="jw-stats-gpu" title={stats?.gpu ?? "adapter"}>
+                {stats?.gpu ?? "--"}
+              </b>
             </div>
             {benchReport ? (
               <div style={{ marginTop: 8 }}>
@@ -756,6 +765,18 @@ export default function GameShell() {
                   </button>
                 ))}
               </div>
+
+              <div className="jw-set-title">GPU</div>
+              <div className="jw-set-gpu" title={stats?.gpu ?? undefined}>
+                {stats?.gpu ?? "--"}
+              </div>
+              {stats?.gpu && INTEL_IGPU_RE.test(stats.gpu) ? (
+                <div className="jw-set-note">
+                  Integrated GPU detected — if you have a dedicated GPU, set your
+                  browser to High Performance in Windows Settings &gt; System &gt;
+                  Display &gt; Graphics.
+                </div>
+              ) : null}
 
               <div className="jw-set-title">TIME OF DAY — {fmtClock(settings.timeOfDay)}</div>
               <input

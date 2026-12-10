@@ -248,6 +248,10 @@ const STREETLIGHT_PEAK_INTENSITY = 30; // V0.15: 42 blew ground pools to
 // snow-white at night exposure 1.78; 30 keeps warm pools readable
 const STREETLIGHT_MAX_RANGE_SQ = 110 * 110;
 const STREETLIGHT_BULB_Y_OFFSET = 6.0;
+/** W16 (PERF-A): non-forced bulb rescans wait at least this long — R1 chunk
+ *  arrivals change the R1 count on every staggered-upload frame and used to
+ *  trigger a full candidate re-scan + sort on each of those frames (night) */
+const LIGHT_POOL_MIN_INTERVAL_MS = 400;
 
 /** W14 shadow calibration (Mission #3 — eliminates fort-wall acne stripes) */
 const SHADOW_NEAR_M = 40;
@@ -333,7 +337,15 @@ export async function createEngine(
   lab?: LabParams,
 ): Promise<Engine> {
   /* ---------------- WebGL2 guard (SPEC-ENGINE §9) ---------------- */
-  const probe = canvas.getContext("webgl2", { alpha: false });
+  // W16 (PERF-A): the probe creates the canvas's REAL WebGL2 context
+  // (getContext returns the same object for the canvas's lifetime), so the
+  // powerPreference hint MUST be set here — the WebGLRenderer constructor
+  // below would silently get this same context and its own
+  // powerPreference:"high-performance" attribute would be ignored.
+  const probe = canvas.getContext("webgl2", {
+    alpha: false,
+    powerPreference: "high-performance",
+  });
   if (!probe) {
     throw new Error("WebGL2 not available on this device or browser.");
   }
@@ -352,6 +364,29 @@ export async function createEngine(
   renderer.shadowMap.autoUpdate = false; // W13: throttle shadow redraws to camera/sun/R1 changes
   renderer.shadowMap.needsUpdate = true;
   renderer.info.autoReset = false;
+
+  /* ---------------- GPU adapter string (W16/PERF-A, T2) ----------------
+     Surface which adapter the browser actually picked for this context.
+     powerPreference:"high-performance" is only a HINT — on dual-GPU laptops
+     the OS/browser policy (or Chrome reusing the first context's process)
+     can still hand us the integrated adapter. Showing the unmasked renderer
+     in the HUD lets the owner verify and fix it in OS settings. */
+  const gpuAdapter: string = (() => {
+    try {
+      const gl = renderer.getContext();
+      const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+      if (dbg) {
+        const r = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+        if (typeof r === "string" && r.trim() !== "") return r.trim();
+        const v = gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL);
+        if (typeof v === "string" && v.trim() !== "") return v.trim();
+      }
+      const plain = gl.getParameter(gl.RENDERER);
+      return typeof plain === "string" && plain.trim() !== "" ? plain.trim() : "unknown";
+    } catch {
+      return "unknown";
+    }
+  })();
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(55, 1, 0.4, 5200);
@@ -444,6 +479,7 @@ export async function createEngine(
   let lastLightPoolR1 = -1;
   let lastLightPoolActive = false;
   let streetLightDirty = true;
+  let lastLightPoolRescanT = 0;
 
   interface BulbCandidate {
     x: number;
@@ -451,6 +487,11 @@ export async function createEngine(
     z: number;
     d2: number;
   }
+
+  // W16 (PERF-A): pooled candidate objects — the rescan used to allocate a
+  // fresh array + one object per visible bulb on every call (which could run
+  // on every frame of an R1 upload burst at night)
+  const bulbCandidates: BulbCandidate[] = [];
 
   function updateStreetLightPool(force = false): void {
     const nf = sky.state.nightFactor;
@@ -466,7 +507,7 @@ export async function createEngine(
       return;
     }
 
-    const r1Count = streamer.getStats().r1;
+    const r1Count = streamer.countRing1();
     const moved = camera.position.distanceToSquared(lastLightPoolPos) > 144; // 12 m
     if (!force && !streetLightDirty && lastLightPoolActive && !moved && r1Count === lastLightPoolR1) {
       // Smoothly update intensity if nightFactor changed during dusk/dawn
@@ -477,6 +518,19 @@ export async function createEngine(
       return;
     }
 
+    // W16 (PERF-A): burst guard — staggered R1 uploads change r1Count on
+    // several consecutive frames; without a floor, each of those frames ran
+    // the full scan + sort below. Keep intensities fresh instead.
+    const nowMs = performance.now();
+    if (!force && nowMs - lastLightPoolRescanT < LIGHT_POOL_MIN_INTERVAL_MS) {
+      const inten = nf * STREETLIGHT_PEAK_INTENSITY;
+      for (let i = 0; i < STREETLIGHT_POOL_SIZE; i++) {
+        if (streetLightPool[i].visible) streetLightPool[i].intensity = inten;
+      }
+      return;
+    }
+    lastLightPoolRescanT = nowMs;
+
     streetLightDirty = false;
     lastLightPoolActive = true;
     lastLightPoolPos.copy(camera.position);
@@ -485,7 +539,7 @@ export async function createEngine(
     const cx = camera.position.x;
     const cy = camera.position.y;
     const cz = camera.position.z;
-    const candidates: BulbCandidate[] = [];
+    let candCount = 0;
 
     for (let ci = 0; ci < scene.children.length; ci++) {
       const grp = scene.children[ci];
@@ -511,17 +565,27 @@ export async function createEngine(
           const dz = bz - cz;
           const d2 = dx * dx + dy * dy + dz * dz;
           if (d2 <= STREETLIGHT_MAX_RANGE_SQ) {
-            candidates.push({ x: bx, y: by, z: bz, d2 });
+            let cand = bulbCandidates[candCount];
+            if (!cand) {
+              cand = { x: 0, y: 0, z: 0, d2: 0 };
+              bulbCandidates[candCount] = cand;
+            }
+            cand.x = bx;
+            cand.y = by;
+            cand.z = bz;
+            cand.d2 = d2;
+            candCount++;
           }
         }
       }
     }
 
-    candidates.sort((a, b) => a.d2 - b.d2);
+    bulbCandidates.length = candCount;
+    bulbCandidates.sort((a, b) => a.d2 - b.d2);
     const inten = nf * STREETLIGHT_PEAK_INTENSITY;
-    const used = Math.min(STREETLIGHT_POOL_SIZE, candidates.length);
+    const used = Math.min(STREETLIGHT_POOL_SIZE, candCount);
     for (let i = 0; i < used; i++) {
-      const c = candidates[i];
+      const c = bulbCandidates[i];
       const pl = streetLightPool[i];
       pl.position.set(c.x, c.y, c.z);
       pl.intensity = inten;
@@ -692,11 +756,19 @@ export async function createEngine(
   // W13: shadow-map update throttling state
   let shadowDirty = true;
   let shadowSkipCounter = 0;
+  // W16 (PERF-A): R1 arrivals no longer force an immediate shadow redraw;
+  // the pending flag keeps them queued until the N-frame throttle flushes
+  let shadowR1Pending = false;
   const SHADOW_MOVE_SQ_M = 16; // > 4 m camera move triggers shadow update
   const SHADOW_SUN_EPS_RAD = 0.002; // ~0.11 deg sun movement threshold
   const SHADOW_THROTTLE_FRAMES = 4;
   const lastShadowPos = new THREE.Vector3(1e9, 1e9, 1e9);
   const lastShadowSunDir = new THREE.Vector3(0, 1, 0);
+
+  // W16 (PERF-A): day-cycle relight quantum — applyTime() is a full relight
+  // (look-table sampling with fresh allocations, material + postfx writes,
+  // forced streetlight rescan) and used to run on EVERY frame of the cycle
+  let lastAppliedCycleT = timeOfDay;
 
   // W13: frustum scratch for per-layer draw-call breakdown (zero GC)
   const _projScreenMat = new THREE.Matrix4();
@@ -871,6 +943,7 @@ export async function createEngine(
       maxUploadQueueDepth: st.maxUploadQueueDepth,
       streamHitches: st.streamHitches,
       jsHeapMb: readJsHeapMb(),
+      gpu: gpuAdapter,
     };
     bus.emit("stats", stats);
   }
@@ -953,10 +1026,16 @@ export async function createEngine(
       freeCam.update(dt, heightAt);
     }
 
-    // day cycle: 1 game hour per real minute
+    // day cycle: 1 game hour per real minute. W16 (PERF-A): applyTime() is a
+    // full relight pass and used to run EVERY cycle frame — far more work than
+    // the sub-0.001 h of clock a frame advances. 0.02 h (~1.2 s of game time,
+    // imperceptible sun motion) is now the relight quantum.
     if (settings.dayCycle) {
       timeOfDay = (timeOfDay + dt / 60) % 24;
-      applyTime();
+      if (Math.abs(timeOfDay - lastAppliedCycleT) >= 0.02) {
+        lastAppliedCycleT = timeOfDay;
+        applyTime();
+      }
     }
 
     // streaming + adaptive frame-time-aware geometry upload
@@ -970,26 +1049,33 @@ export async function createEngine(
 
     // sky + throttled shadow map redraw (W13):
     // Ring-1 chunks are the only shadow casters. Skip redundant shadow-pass
-    // redraws when camera & sun are stationary; update immediately on R1
-    // chunk changes or settings changes, or every N frames during motion.
+    // redraws when camera & sun are stationary; update immediately on settings
+    // changes, or every N frames during motion.
+    // W16 (PERF-A): R1 chunk arrivals used to force an IMMEDIATE full shadow
+    // redraw — during a staggered upload burst that re-rendered every shadow
+    // caster on every single frame. They now flow through the same N-frame
+    // throttle; the pending flag guarantees the last arrival still flushes.
     const r1Changed = streamer.consumeRing1Dirty();
+    if (r1Changed) shadowR1Pending = true;
     if (settings.shadows) {
       const camMoved = camera.position.distanceToSquared(lastShadowPos) > SHADOW_MOVE_SQ_M;
       const sunMoved = sky.state.sunDir.angleTo(lastShadowSunDir) > SHADOW_SUN_EPS_RAD;
-      if (shadowDirty || r1Changed) {
+      if (shadowDirty) {
         sky.updateShadow(camera);
         renderer.shadowMap.needsUpdate = true;
         lastShadowPos.copy(camera.position);
         lastShadowSunDir.copy(sky.state.sunDir);
         shadowDirty = false;
+        shadowR1Pending = false;
         shadowSkipCounter = 0;
-      } else if (camMoved || sunMoved) {
+      } else if (camMoved || sunMoved || shadowR1Pending) {
         shadowSkipCounter++;
         if (shadowSkipCounter >= SHADOW_THROTTLE_FRAMES) {
           sky.updateShadow(camera);
           renderer.shadowMap.needsUpdate = true;
           lastShadowPos.copy(camera.position);
           lastShadowSunDir.copy(sky.state.sunDir);
+          shadowR1Pending = false;
           shadowSkipCounter = 0;
         }
       }
