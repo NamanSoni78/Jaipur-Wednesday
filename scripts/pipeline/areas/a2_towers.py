@@ -145,8 +145,12 @@ def make_record(cid, pts, h_cm, extra):
     loc = []
     for x, z in pts:
         loc += [round((x - x0) * 100), round((z - z0) * 100)]
+    # NOTE: no hx here — 06_heroes.py strips ALL hx records on re-run and
+    # only re-injects its own; our MARK alone both protects (07_area_overrides
+    # only matches ov-marked/un-marked via matchers, never deletes marked)
+    # and enables idempotent strip-and-reinject. The worker never reads hx.
     rec = {"p": loc, "h": h_cm, "f": 2, "r": 6, "t": "red_sandstone",
-           "cr": 1, "hx": 1, MARK: 1}
+           "cr": 1, MARK: 1}
     rec.update(extra)
     return rec
 

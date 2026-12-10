@@ -90,7 +90,8 @@ def add_rec(pts, h_cm, extra):
     loc = []
     for x, z in pts:
         loc += [round((x - x0) * 100), round((z - z0) * 100)]
-    rec = {"p": loc, "h": h_cm, "f": 1, "r": 6, "cr": 1, "hx": 1, MARK: 1}
+    # no hx (06_heroes.py would strip it on re-run) — own MARK only
+    rec = {"p": loc, "h": h_cm, "f": 1, "r": 6, "cr": 1, MARK: 1}
     rec.update(extra)
     ch = C.load_chunk(cid)
     ch.setdefault("b", []).append(rec)
