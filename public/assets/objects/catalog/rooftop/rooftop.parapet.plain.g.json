@@ -1,0 +1,164 @@
+{
+  "id": "rooftop.parapet.plain.g",
+  "label": "Exposed Brick Parapet with String Course",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "exterior",
+    "residential",
+    "brick",
+    "class:default"
+  ],
+  "bbox": [
+    2.02,
+    1.05,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/brick_exposed_a",
+      "color": "#b98868",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brick_red",
+      "partColors": [
+        "#b98868",
+        null
+      ]
+    },
+    {
+      "name": "brick_dark",
+      "partColors": [
+        "#9a6a4a",
+        null
+      ]
+    },
+    {
+      "name": "brick_grey",
+      "partColors": [
+        "#a89a8a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.0,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.03,
+        0.25
+      ],
+      "pos": [
+        0,
+        1.02,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.0,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.04,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.52,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Unplastered 230mm brick parapet with concrete string course — the 'unfinished' upper storeys common all over Jaipur."
+}

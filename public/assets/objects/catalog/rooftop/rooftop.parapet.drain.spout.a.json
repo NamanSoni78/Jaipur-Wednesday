@@ -1,0 +1,254 @@
+{
+  "id": "rooftop.parapet.drain.spout.a",
+  "label": "Parapet Drain Spouts",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "drain",
+    "plumbing",
+    "exterior",
+    "micro",
+    "class:default"
+  ],
+  "bbox": [
+    1.96,
+    0.4,
+    0.3
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e9e4d6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d8dcd8",
+      "roughness": 0.4,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/steel_galv_a",
+      "color": "#c8ccd0",
+      "roughness": 0.45,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna",
+      "partColors": [
+        null,
+        "#d8dcd8",
+        null
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        null,
+        "#8a9094",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.36,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        -0.060000000000000005
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.2
+      ],
+      "pos": [
+        -0.5,
+        0.24,
+        0.019999999999999997
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.12
+      ],
+      "pos": [
+        -0.5,
+        0.17,
+        0.11000000000000001
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        0.02
+      ],
+      "pos": [
+        -0.5,
+        0.24,
+        -0.060000000000000005
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.2
+      ],
+      "pos": [
+        0.5,
+        0.24,
+        0.019999999999999997
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.12
+      ],
+      "pos": [
+        0.5,
+        0.17,
+        0.11000000000000001
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        0.02
+      ],
+      "pos": [
+        0.5,
+        0.24,
+        -0.060000000000000005
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.36,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        -0.060000000000000005
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.2
+      ],
+      "pos": [
+        -0.5,
+        0.24,
+        0.019999999999999997
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.36,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        -0.060000000000000005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        -6.938893903907228e-18
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Two 50mm PVC rain spouts through the parapet with drip elbows + lead flashing collar. Ref: terrace rainwater outlets to chajja drains, Jaipur monsoon design."
+}

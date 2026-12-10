@@ -1,0 +1,178 @@
+{
+  "id": "rooftop.parapet.plain.e",
+  "label": "Parapet with Groove Line",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "exterior",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    2.02,
+    1.05,
+    0.17
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d9a441",
+      "roughness": 0.93,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#8a7a54",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a9a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.0,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.02,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.8,
+        0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.05,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.0,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.05,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.05,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Grooved plaster parapet (10mm shadow groove at 0.8m) — the standard 'fancy' plaster finish of 1980s-90s construction."
+}

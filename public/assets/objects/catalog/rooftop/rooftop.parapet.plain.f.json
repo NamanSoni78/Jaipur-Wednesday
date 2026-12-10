@@ -1,0 +1,304 @@
+{
+  "id": "rooftop.parapet.plain.f",
+  "label": "Parapet with Terracotta Tile Coping",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "heritage",
+    "exterior",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    2.06,
+    1.12,
+    0.19
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#f2c4cd",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/clay_pot_a",
+      "color": "#c25a38",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a9a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.0,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        -0.87,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        -0.5800000000000001,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        -0.29000000000000004,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        -1.1102230246251565e-16,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        0.2899999999999999,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        0.58,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        0.8699999999999998,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.0,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        2.0
+      ],
+      "pos": [
+        0,
+        1.05,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.1,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Terracotta half-round coping tiles over plastered parapet — the old city look (Johari Bazaar havelis on upper terraces). Ref: 60mm half-round tiles, hand-made Bikaner/Jaipur."
+}

@@ -1,0 +1,268 @@
+{
+  "id": "rooftop.parapet.jaali.b",
+  "label": "Sandstone Jaali Screen Parapet",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "jaali",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.02,
+    1.1,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#c99a78",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/jaali_lattice_cutout",
+      "color": "#d8c8a8",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#161210",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sandstone",
+      "partColors": [
+        "#c99a78",
+        "#d8c8a8",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        "#e8a8b5",
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#e9e4d6",
+        "#efe9dc",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.15,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.01
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      },
+      "_keep1": true,
+      "_keep2": true
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.06
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        1.05,
+        0.1
+      ],
+      "pos": [
+        -0.95,
+        0.525,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        1.05,
+        0.1
+      ],
+      "pos": [
+        0.95,
+        0.525,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.15,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.01
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.95,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.61,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Full-height jaali screen on a 0.15m plinth — haveli terrace edge. Reuses the gold-standard samples/jaali_lattice_cutout (star-and-cross pattern) at parapet scale."
+}

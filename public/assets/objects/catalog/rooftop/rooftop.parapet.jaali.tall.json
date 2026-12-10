@@ -1,0 +1,243 @@
+{
+  "id": "rooftop.parapet.jaali.tall",
+  "label": "Tall Jaali Privacy Screen",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "jaali",
+    "exterior",
+    "privacy",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    1.52,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#7a8288",
+      "roughness": 0.5,
+      "metalness": 0.5
+    },
+    {
+      "tex": "rooftop/jaali_diamond_cutout",
+      "color": "#e8a0ac",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#e8a0ac"
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        null,
+        "#e9e4d6"
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        null,
+        "#4e8a8b"
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        null,
+        "#4a5f82"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.5,
+        0.06
+      ],
+      "pos": [
+        -0.97,
+        0.75,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.5,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.5,
+        0.06
+      ],
+      "pos": [
+        0.97,
+        0.75,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.88,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.76,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      },
+      "_keep1": true,
+      "_keep2": true
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.07
+      ],
+      "pos": [
+        0,
+        1.49,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.88,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.76,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.5,
+        0.06
+      ],
+      "pos": [
+        -0.97,
+        0.75,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.5,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.07
+      ],
+      "pos": [
+        0,
+        1.49,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.77,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.07
+      ],
+      "pos": [
+        0,
+        1.49,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.5m tall jaali partition (privacy between neighbouring terraces of the same building) on steel posts. New-build look."
+}

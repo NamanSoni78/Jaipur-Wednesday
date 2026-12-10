@@ -1,0 +1,178 @@
+{
+  "id": "rooftop.parapet.plain.a",
+  "label": "Plastered Parapet with Concrete Coping",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "exterior",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    2.04,
+    1.08,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d98a9a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#b8b2a6",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a9a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.02,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.51,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.07,
+        0.24
+      ],
+      "pos": [
+        0,
+        1.045,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.1,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.005
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.02,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.51,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.07,
+        0.24
+      ],
+      "pos": [
+        0,
+        1.045,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.09,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.545,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Standard 115mm brick parapet, cement plaster + 100mm concrete drip coping, painted. Ref: Jaipur flat-roof edges everywhere, NBC-2016 guard height 1.05m. 2m repeat module for Part-2."
+}

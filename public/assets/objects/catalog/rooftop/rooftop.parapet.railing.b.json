@@ -1,0 +1,301 @@
+{
+  "id": "rooftop.parapet.railing.b",
+  "label": "Rusty Pipe Railing with Braces",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "railing",
+    "parapet",
+    "worn",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.9,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "rust",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "faded_blue",
+      "partColors": [
+        "#3a5f7d"
+      ]
+    },
+    {
+      "name": "grey_prime",
+      "partColors": [
+        "#8a8f94"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.85,
+        0.05
+      ],
+      "pos": [
+        -0.9,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.85,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.85,
+        0.05
+      ],
+      "pos": [
+        0.9,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.021,
+        0.021,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.83,
+        0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.4
+      ],
+      "pos": [
+        -0.45,
+        0.21,
+        0
+      ],
+      "mat": 0,
+      "seg": 4,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        32
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.4
+      ],
+      "pos": [
+        0.45,
+        0.21,
+        0
+      ],
+      "mat": 0,
+      "seg": 4,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        32
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.85,
+        0.05
+      ],
+      "pos": [
+        -0.9,
+        0.425,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.85,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.021,
+        0.021,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.83,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.84,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.85,
+        0.08
+      ],
+      "pos": [
+        -0.9,
+        0.425,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.85,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Neglected GI railing: rust bleed at the post feet, knee braces, flaked paint. Ref: water-tank terraces nobody visits but the pump man."
+}

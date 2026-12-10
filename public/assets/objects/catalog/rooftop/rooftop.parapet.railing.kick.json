@@ -1,0 +1,269 @@
+{
+  "id": "rooftop.parapet.railing.kick",
+  "label": "Parapet Kicker Wall with Pipe Rail",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "railing",
+    "parapet",
+    "exterior",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    1.02,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e9e4d6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f4348",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a9a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    },
+    {
+      "name": "graphite_kick",
+      "partColors": [
+        null,
+        "#3f4348"
+      ]
+    },
+    {
+      "name": "green_kick",
+      "partColors": [
+        null,
+        "#2e4a34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.45,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.225,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.05,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.47,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        -0.7,
+        0.73,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        0.7,
+        0.73,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.97,
+        0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "mat": 1,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.45,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.225,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.05,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.47,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.97,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.02,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.51,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "0.45m masonry kicker + pipe rail to 1.0m — the composite guard: solid at laundry height, see-through above."
+}

@@ -1,0 +1,177 @@
+{
+  "id": "rooftop.parapet.plain.d",
+  "label": "Tall Painted Parapet with Colour Band",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "exterior",
+    "residential",
+    "painted",
+    "class:default"
+  ],
+  "bbox": [
+    2.02,
+    1.22,
+    0.17
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#4e8a8b",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e9e4d6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a9a",
+        "#e9e4d6"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        "#e9e4d6"
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        "#e9e4d6"
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        "#e9e4d6"
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        "#e9e4d6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.95,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.475,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.27,
+        0.15
+      ],
+      "pos": [
+        0,
+        1.085,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.95,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.475,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.27,
+        0.15
+      ],
+      "pos": [
+        0,
+        1.085,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.22,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.61,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.2m privacy parapet, body colour + white top band (the classic Indian two-tone paint job, repainted every 2-3 years)."
+}

@@ -1,0 +1,221 @@
+{
+  "id": "rooftop.parapet.jaali.c",
+  "label": "Steel Lattice Screen Parapet",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "jaali",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.92,
+    0.07
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f4348",
+      "roughness": 0.55,
+      "metalness": 0.6
+    },
+    {
+      "tex": "rooftop/parapet_lattice_cutout",
+      "color": "#9aa0a4",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        "#9aa0a4"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#b5657a",
+        "#c9a09a"
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#3f7f86",
+        "#a8c0c0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        -0.98,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        0.98,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.47,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      },
+      "_keep1": true,
+      "_keep2": true
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.47,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        -0.98,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.83
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Mild-steel square lattice panels in a box frame — the security/laundry-screen parapet of utility terraces (0.9m)."
+}

@@ -1,0 +1,171 @@
+{
+  "id": "rooftop.parapet.plain.c",
+  "label": "Parapet with Half-Round Cement Coping",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "exterior",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    2.04,
+    1.14,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e9e4d6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#c8c2b6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a9a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.02,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.51,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        2.04
+      ],
+      "pos": [
+        0,
+        1.07,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.02,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.51,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.09,
+        0.19
+      ],
+      "pos": [
+        0,
+        1.07,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.11,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.555,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Parapet with cast half-round coping bar (common upgrade over flat drip edge). Ref: RCC moulded copings on 1990s Jaipur houses."
+}
