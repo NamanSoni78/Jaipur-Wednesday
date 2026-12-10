@@ -1,0 +1,85 @@
+{
+  "id": "windows.lintel.rcc.m",
+  "label": "RCC Window Lintel (m)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "lintel",
+    "dressing",
+    "exterior",
+    "structural"
+  ],
+  "bbox": [
+    1.8,
+    0.13,
+    0.184
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_worn_a",
+      "color": "#b6b2a8",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "color": "#8a8a8e",
+      "roughness": 0.4,
+      "metalness": 0.7
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.06,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.1,
+        0.04
+      ],
+      "pos": [
+        -0.82,
+        0.05,
+        0.07
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#b6b2a8",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        null
+      ]
+    }
+  ],
+  "notes": "RCC lintel beam over a window: 1.8m span, 120mm depth, 150mm end bearings. RCC lintels get a weathered cement face; stone lintels are chiselled blocks. Ref: every Indian load-bearing brick house; exposed RCC is the 70s-90s look."
+}

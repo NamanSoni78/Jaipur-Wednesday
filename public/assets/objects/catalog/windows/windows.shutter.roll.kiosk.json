@@ -1,0 +1,168 @@
+{
+  "id": "windows.shutter.roll.kiosk",
+  "label": "Rolling Shop Shutter (kiosk)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "shutter",
+    "rolling",
+    "shop",
+    "market",
+    "exterior"
+  ],
+  "bbox": [
+    1.26,
+    1.82,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "windows/shutter_slats_flat",
+      "color": "#7a828c",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "windows/roll_shutter_metal_a",
+      "color": "#9aa2ac",
+      "roughness": 0.55,
+      "metalness": 0.7
+    },
+    {
+      "color": "#5a5e66",
+      "roughness": 0.5,
+      "metalness": 0.8
+    },
+    {
+      "color": "#14161a",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.22,
+        0.22
+      ],
+      "pos": [
+        0,
+        1.69,
+        -0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.8,
+        0.08
+      ],
+      "pos": [
+        -0.565,
+        0.9,
+        -0.02
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.54
+      ],
+      "pos": [
+        0,
+        0.79,
+        -0.02
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          20
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.09,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.045,
+        -0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.08,
+        -0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#7a828c",
+        "#9aa2ac",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#5a7a6a",
+        "#4a6a58",
+        "#3a4a42",
+        null
+      ]
+    },
+    {
+      "name": "painted_maroon",
+      "partColors": [
+        "#7a4a3a",
+        "#6a3a2e",
+        "#4a2e26",
+        null
+      ]
+    },
+    {
+      "name": "rusty",
+      "partColors": [
+        "#9a6a4a",
+        "#8a5a3e",
+        "#5a4436",
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#4a5f82",
+        "#3a4f72",
+        "#2c3c56",
+        null
+      ]
+    }
+  ],
+  "notes": "Rolling steel shutter — the Indian shopfront standard: coil box on top, C-channel guides, corrugated slat curtain (shutter_slats_flat tiled 20x), bottom rail with central lock plate. Ref: every bazaar shopfront closes with one; bent/rusted slats and hand-painted panels are common. 1.1x1.8m closing a shop opening."
+}

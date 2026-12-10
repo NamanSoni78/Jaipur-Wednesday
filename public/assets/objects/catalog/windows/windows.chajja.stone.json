@@ -1,0 +1,156 @@
+{
+  "id": "windows.chajja.stone",
+  "label": "Stone Chajja",
+  "category": "windows",
+  "tags": [
+    "window",
+    "chajja",
+    "awning",
+    "dressing",
+    "exterior",
+    "heritage"
+  ],
+  "bbox": [
+    1.5,
+    0.44,
+    0.49
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#c8a888",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.04,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.025,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.31,
+        0.185
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.3,
+        0.06
+      ],
+      "pos": [
+        -0.63,
+        0.15,
+        -0.185
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.3,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.15,
+        -0.185
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.34,
+        0.05
+      ],
+      "pos": [
+        -0.63,
+        0.15,
+        -0.04
+      ],
+      "mat": 0,
+      "rot": [
+        -32,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.34,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.15,
+        -0.04
+      ],
+      "mat": 0,
+      "rot": [
+        -32,
+        0,
+        0
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#c8a888"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac"
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#4a6b52"
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a"
+      ]
+    }
+  ],
+  "notes": "Small chajja (window awning): sloped slab at 10deg, 0.45m projection, drip edge + 3 wall brackets. The defining element of Indian facades — deep eaves in the walled city, thin RCC chajjas in the colonies. Ref: walled-city homes, Civil Lines."
+}

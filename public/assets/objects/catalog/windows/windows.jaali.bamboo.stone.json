@@ -1,0 +1,243 @@
+{
+  "id": "windows.jaali.bamboo.stone",
+  "label": "Sandstone Jaali Window — Fluted Bamboo Reed Lattice",
+  "category": "windows",
+  "tags": [
+    "window",
+    "jaali",
+    "heritage",
+    "stone",
+    "exterior",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    1.46,
+    1.6,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#c8b088",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_bamboo_a_cutout",
+      "color": "#e8e0cc",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#161210",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#a8906c",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.5,
+        0.16
+      ],
+      "pos": [
+        -0.66,
+        0.75,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.44,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.14,
+        0.18
+      ],
+      "pos": [
+        -0.62,
+        0.07,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.35,
+        -0.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.15,
+        -0.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.2,
+        0.06
+      ],
+      "pos": [
+        -0.57,
+        0.75,
+        -0.05
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.75,
+        -0.01
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.75,
+        -0.075
+      ],
+      "mat": 2
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#c8b088",
+        "#e8e0cc",
+        null,
+        "#a8906c"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d98a9a",
+        "#e8a8b5",
+        null,
+        "#c27a88"
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e6e0d0",
+        "#efe9dc",
+        null,
+        "#cdc5b2"
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#c99a56",
+        "#dcb078",
+        null,
+        "#b08548"
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#33527a",
+        "#4a6b94",
+        null,
+        "#2a4260"
+      ]
+    }
+  ],
+  "notes": "Rajasthani jaali screen, fluted bamboo reed lattice SVG cutout pattern in a sandstone frame. Ref: haveli windows of the Walled City (Johari Bazaar / City Palace screens). 1.2x1.5m opening, 120mm frame, lattice recessed 75mm with a dark chamber behind (real depth). UV tiles 2x3 so the 256px pattern reads at 3.6m viewing distance. 5 variants tint frame+lattice together."
+}

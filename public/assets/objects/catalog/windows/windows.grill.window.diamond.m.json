@@ -1,0 +1,187 @@
+{
+  "id": "windows.grill.window.diamond.m",
+  "label": "Diamond Grill Window (m)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "grill",
+    "security",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    1.2,
+    1.25,
+    0.154
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#8a8a90",
+      "roughness": 0.6,
+      "metalness": 0.3
+    },
+    {
+      "tex": "windows/grill_diamond_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#9fb4c4",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.25,
+        0.1
+      ],
+      "pos": [
+        -0.575,
+        0.625,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.25,
+        0.1
+      ],
+      "pos": [
+        0.575,
+        0.625,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.05,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.225,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.05,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.15
+      ],
+      "pos": [
+        0,
+        0.625,
+        -0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.06,
+        1.11
+      ],
+      "pos": [
+        0,
+        0.625,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.15
+      ],
+      "pos": [
+        0,
+        0.625,
+        0.03
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_frame",
+      "partColors": [
+        "#8a8a90",
+        "#2e2e34",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green_frame",
+      "partColors": [
+        "#4a6b52",
+        "#26262c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon_frame",
+      "partColors": [
+        "#7a2e2e",
+        "#2e2e34",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rust_frame",
+      "partColors": [
+        "#b3592e",
+        "#5a4436",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Ready-to-place grilled window: painted frame + glass + diamond security grill outside. Ref: standard Jaipur residential window with factory grill. One object instead of window+grill pair — Part-2 convenience."
+}

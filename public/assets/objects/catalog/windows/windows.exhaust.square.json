@@ -1,0 +1,181 @@
+{
+  "id": "windows.exhaust.square",
+  "label": "Window Exhaust Fan (square)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "exhaust",
+    "fan",
+    "dressing",
+    "kitchen",
+    "bathroom",
+    "exterior"
+  ],
+  "bbox": [
+    0.34,
+    0.32,
+    0.284
+  ],
+  "materials": [
+    {
+      "color": "#9aa0a4",
+      "roughness": 0.6,
+      "metalness": 0.4
+    },
+    {
+      "tex": "windows/grill_mesh_cutout",
+      "color": "#6a6e72",
+      "roughness": 0.6,
+      "metalness": 0.6,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#3a3e42",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d8d4c8",
+      "roughness": 0.5,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.3,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.15,
+        -0.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.055
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.09,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        60
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.09,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        180
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.09,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        300
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey",
+      "partColors": [
+        "#9aa0a4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#d8d4c8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusty",
+      "partColors": [
+        "#a8785a",
+        "#8a6848",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Kitchen/bathroom exhaust fan: 250mm housing ring, 3-blade rotor, galvanized mesh guard. Ref: every Indian kitchen window has a grease-dusted exhaust; round wall mounts and square window inserts both common. Blades suggested by 3 rotated plates under the mesh — silhouette reads from street distance."
+}

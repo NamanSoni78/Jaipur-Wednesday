@@ -1,0 +1,155 @@
+{
+  "id": "windows.planter.clay.marigold",
+  "label": "Sill Planter Box — Marigold (clay)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "planter",
+    "dressing",
+    "vegetation",
+    "class:vegetation",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    0.62,
+    0.62,
+    0.504
+  ],
+  "materials": [
+    {
+      "tex": "windows/terracotta_pot_a",
+      "color": "#a8623a",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "color": "#3a2e1e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#c98a2a",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.22,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.02,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.205,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.38,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.38,
+        0
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.06,
+        0.16
+      ],
+      "pos": [
+        -0.26,
+        0.03,
+        0.02
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "variants": [
+    {
+      "name": "marigold_fresh",
+      "partColors": [
+        null,
+        null,
+        "#c98a2a"
+      ]
+    },
+    {
+      "name": "dry_olive",
+      "partColors": [
+        null,
+        null,
+        "#8a9a6a"
+      ]
+    },
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        null,
+        null,
+        "#a8b088"
+      ]
+    }
+  ],
+  "notes": "Sill planter box with marigold: the classic Indian window garden — MS grill-mounted or terracotta pots on the sill. Foliage = crossed alphaTest cards (tinted cutout). Ref: every lived-in Jaipur street has money plant spilling from window grills; tulsi for the religious homes. 600x220x200mm box, brackets grip the sill."
+}

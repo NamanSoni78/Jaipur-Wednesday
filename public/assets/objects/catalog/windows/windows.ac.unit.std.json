@@ -1,0 +1,256 @@
+{
+  "id": "windows.ac.unit.std",
+  "label": "Window AC Unit (standard) with Cage",
+  "category": "windows",
+  "tags": [
+    "window",
+    "ac",
+    "appliances",
+    "dressing",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    0.68,
+    0.88,
+    0.501
+  ],
+  "materials": [
+    {
+      "tex": "windows/ac_body_worn_a",
+      "color": "#e8e8e4",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/ac_grill_flat",
+      "color": "#d8dcde",
+      "roughness": 0.7,
+      "metalness": 0.0
+    },
+    {
+      "color": "#5a5e66",
+      "roughness": 0.5,
+      "metalness": 0.8
+    },
+    {
+      "color": "#c8ccc8",
+      "roughness": 0.4,
+      "metalness": 0.6
+    },
+    {
+      "color": "#2a2e32",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#88c8e8",
+      "roughness": 0.2,
+      "metalness": 0.1,
+      "transparent": true,
+      "opacity": 0.5
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.4,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.62,
+        -0.0387
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.62,
+        0.1723
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.14,
+        0.2
+      ],
+      "pos": [
+        -0.286,
+        0.66,
+        -0.0187
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.05,
+        0.01
+      ],
+      "pos": [
+        0.16,
+        0.69,
+        0.1732
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.3
+      ],
+      "pos": [
+        -0.18,
+        0.28,
+        0.1013
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        12,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.4
+      ],
+      "pos": [
+        -0.2,
+        0.62,
+        0.2412
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.4
+      ],
+      "pos": [
+        -0.0933,
+        0.62,
+        0.2412
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.4
+      ],
+      "pos": [
+        0.0933,
+        0.62,
+        0.2412
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.4
+      ],
+      "pos": [
+        0.2,
+        0.62,
+        0.2412
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.825,
+        0.2412
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.48,
+        0.2412
+      ],
+      "mat": 2
+    }
+  ],
+  "variants": [
+    {
+      "name": "worn_white",
+      "partColors": [
+        "#e8e8e4",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_beige",
+      "partColors": [
+        "#d8c8a8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusty_louvers",
+      "partColors": [
+        "#c8bca8",
+        "#b0987a",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Window air-conditioner unit: 560x400mm body through the opening, louvered front, side vents, control panel, drip pipe running down the wall (the classic Jaipur stain stripe!), optional MS cage. Ref: dominates Indian apartment facades since the 90s. Stains + yellowing separate 'old'."
+}

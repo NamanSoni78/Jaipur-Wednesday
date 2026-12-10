@@ -1,0 +1,203 @@
+{
+  "id": "windows.shutter.wood.painted.open",
+  "label": "Wooden Batten Shutter (painted, open)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "shutter",
+    "wood",
+    "batten",
+    "exterior",
+    "shop",
+    "heritage"
+  ],
+  "bbox": [
+    2.0,
+    1.36,
+    0.503
+  ],
+  "materials": [
+    {
+      "tex": "windows/shutter_wood_ochre_a",
+      "color": "#7a9a8a",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/batten_wood_flat",
+      "color": "#7a9a8a",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "color": "#8a8a8e",
+      "roughness": 0.4,
+      "metalness": 0.85
+    },
+    {
+      "color": "#1a1612",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.36,
+        0.1
+      ],
+      "pos": [
+        -0.58,
+        0.68,
+        -0.1236
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.36,
+        0.1
+      ],
+      "pos": [
+        0.58,
+        0.68,
+        -0.1236
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.33,
+        -0.1236
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.06,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.03,
+        -0.1236
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        1.24,
+        0.477
+      ],
+      "pos": [
+        -0.593,
+        0.65,
+        0.1349
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        100,
+        0
+      ],
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        1.24,
+        0.477
+      ],
+      "pos": [
+        0.593,
+        0.65,
+        0.1349
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        -100,
+        0
+      ],
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.98,
+        1.18
+      ],
+      "pos": [
+        0,
+        0.65,
+        -0.1436
+      ],
+      "mat": 3
+    }
+  ],
+  "variants": [
+    {
+      "name": "painted_natural",
+      "partColors": [
+        "#7a9a8a",
+        "#7a9a8a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d98a9a",
+        "#c87a8a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        "#2c4668",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#4a6b52",
+        "#3e5c46",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Two-leaf wooden batten shutter (board-and-batten): the old-city shop/haveli night shutter. Closed: two leaves with horizontal braces + central hasp. Open: leaves swung ~100deg flush to the wall showing inner straps, glass window behind. Ref: Johari Bazaar shopfronts before rolling shutters took over. 1.1x1.3m."
+}

@@ -1,0 +1,113 @@
+{
+  "id": "windows.grill.panel.diamond",
+  "label": "Diamond Mesh Grill Panel",
+  "category": "windows",
+  "tags": [
+    "window",
+    "grill",
+    "security",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    1.04,
+    1.3,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "windows/grill_diamond_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "windows/grill_rust_a",
+      "color": "#3a3a40",
+      "roughness": 0.75,
+      "metalness": 0.55
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.05,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.05,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_enamel",
+      "partColors": [
+        "#2e2e34",
+        "#26262c"
+      ]
+    },
+    {
+      "name": "rusted",
+      "partColors": [
+        "#6b4a2e",
+        "#7a5236"
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#3a5a48",
+        "#32503f"
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        "#2c4668"
+      ]
+    }
+  ],
+  "notes": "Diamond Mesh security grill as a mount-over panel: MS bars/mesh cutout texture on double-sided alphaTest plane with bolt-on top/bottom rails. Ref: default Indian window grill, 12mm bars at 100-125mm pitch, wall-anchored. Part-2 layers this over any window; UV tiles 2x3 (mesh 4x6) for bar pitch ~100mm."
+}
