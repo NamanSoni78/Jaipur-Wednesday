@@ -43,6 +43,7 @@
 | --- | --- | --- | --- |
 | **V0.1** | Phase 1 — THE WORLD | Real Jaipur: data pipeline, chunk streaming, DEM terrain, buildings/roads/water/zones/trees/props/lights, golden-hour rendering tier R2→R3, free-fly cam, HUD, minimap, teleport, day-night | **COMPLETE** (V0.1.0 + V0.1.1 bug pass; see worklog) |
 | V0.11 | World polish | Hero landmark upgrades (Nahargarh/Jaigarh walls, Hawa Mahal, Jal Mahal, Albert Hall) via Mech3D/Blender; chhatris; hero GLB hooks | **COMPLETE** (chunk-data heroes + DEM-traced fort walls + hero GLB hook `src/engine/heroGLB.ts`; see worklog) |
+| V0.11.1 | Fleet dispatch | 14 parallel agent PRs (10 GLM geographic areas + 4 Gemini quality tracks: ground/placement/water, sky/materials, performance, lighting/grade) — fleet/ work orders + area/rule engine infrastructure; real-GPU bug triage BUG-0019..0027 | **DISPATCHED** (2026-12-10; merge protocol in fleet/README.md) |
 | V0.2 | Phase 1.5 — Free-Cam + Capsule Walker | Rapier heightfield+mesh colliders from the SAME chunk data, capsule controller, Kelvin prototype | planned |
 | V0.3 | Phase 2 — Environment/physics | Buoyancy (water sensor volumes), road surface friction, wind, weather hooks | planned |
 | V0.4 | Phase 3 — NPCs & characters | 1:1 Kelvin (Avaturn/MakeHuman GLB), archetypes (male/female/child, adults incl. girls), pooling, render-distance LOD, idle/walk anims | planned |
