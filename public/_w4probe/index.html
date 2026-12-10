@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>w4 probe</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #202830; }
+  #log { position: fixed; left: 4px; top: 4px; z-index: 10; color: #9f9;
+         font: 11px/1.35 monospace; white-space: pre; text-shadow: 0 0 2px #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<div id="log">loading…</div>
+<script type="module">
+import * as THREE from './three.module.js';
+import { GLTFLoader } from './GLTFLoader.js';
+window.__probeStarted = true;
+addEventListener('error', (e) => document.title = 'ERR: ' + e.message);
+addEventListener('unhandledrejection', (e) => document.title = 'REJ: ' + e.reason);
+
+const log = (s) => {
+  try { document.title = 'LOGGED ' + (document.querySelectorAll('#log').length); } catch {};
+  document.getElementById('log').textContent += '\n' + s;
+  console.log('[probe]', s);
+};
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8090a0);
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 500);
+camera.position.set(0, 10, 38);
+camera.lookAt(0, 6, 0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+sun.position.set(20, 30, 10);
+scene.add(sun);
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'low-power' });
+renderer.setPixelRatio(0.5);
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const files = [
+  { name: 'MINE',     url: '/world/heroes/a4_test_red.glb',      x: -9 },
+  { name: 'EXPORTER', url: '/world/heroes/a4_test_exporter.glb', x:  9 },
+];
+const loader = new GLTFLoader();
+for (const f of files) {
+  try {
+    const gltf = await loader.loadAsync(f.url);
+    gltf.scene.position.x = f.x;
+    scene.add(gltf.scene);
+    gltf.scene.traverse((o) => {
+      if (o.isMesh) {
+        const g = o.geometry;
+        const pos = g.attributes.position, nor = g.attributes.normal, uv = g.attributes.uv;
+        const mat = o.material;
+        log(`${f.name}: mesh verts=${pos.count} idx=${g.index ? g.index.count : 'none'} `
+          + `attrs=${Object.keys(g.attributes).join(',')} `
+          + `bsphere=${g.boundingSphere ? g.boundingSphere.radius.toFixed(1) : 'null'} `
+          + `mat=${mat.type} color=#${mat.color.getHexString()} side=${mat.side}`);
+        log(`${f.name}: drawRange=${JSON.stringify(g.drawRange)} frustumCulled=${o.frustumCulled} visible=${o.visible} scale=${o.scale.x}`);
+        log(`${f.name}: bbox=${JSON.stringify(new THREE.Box3().setFromObject(o).min)},${JSON.stringify(new THREE.Box3().setFromObject(o).max)}`);
+      }
+    });
+    log(`${f.name}: loaded OK`);
+  } catch (e) {
+    log(`${f.name}: LOAD FAILED — ${e.message}`);
+  }
+}
+
+let frame = 0;
+const render = () => {
+  renderer.render(scene, camera);
+  frame++;
+  const err = renderer.getContext().getError();
+  if (err !== 0) log(`GL error after frame ${frame}: 0x${err.toString(16)}`);
+  requestAnimationFrame(render);
+};
+render();
+log('rendering started');
+</script>
+</body>
+</html>
