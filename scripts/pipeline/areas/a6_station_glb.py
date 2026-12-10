@@ -262,28 +262,24 @@ def main():
     zc = D + 0.001
     for k in range(n_bays):
         cx = -L + (k + 0.5) * bay
-        # recessed dark panel
-        pw, ph = 3.6, 6.2
-        m.box(cx - pw/2, 2.2, zc - 0.18, cx + pw/2, 2.2 + ph, zc, DARK,
+        # recessed dark panel (lower opening)
+        pw, ph = 3.6, 4.2
+        m.box(cx - pw/2, 2.3, zc - 0.18, cx + pw/2, 2.3 + ph, zc, DARK,
               skip=("bottom",))
         # arch head (multi-segment) in cream, slightly proud
-        arc_strip(m, cx, 2.2 + ph, zc + 0.12, 0.0, pw / 2 + 0.55,
+        arc_strip(m, cx, 2.3 + ph, zc + 0.12, 0.0, pw / 2 + 0.55,
                   0.0, math.pi, 10, CREAM)
         # archivolt outline (thin darker ring)
-        arc_strip(m, cx, 2.2 + ph, zc + 0.24, pw / 2 + 0.35, pw / 2 + 0.62,
+        arc_strip(m, cx, 2.3 + ph, zc + 0.24, pw / 2 + 0.35, pw / 2 + 0.62,
                   0.15, math.pi - 0.15, 8, PINK_D)
-        # spandrel above arch
-        m.box(cx - pw/2 - 0.55, 2.2 + ph + pw/2 + 0.15, zc,
-              cx + pw/2 + 0.55, H - 1.4, zc + 0.16, PINK)
         # pilaster strips between bays
         if k:
             px = -L + k * bay
             m.box(px - 0.55, 1.1, zc, px + 0.55, H - 1.2, zc + 0.42, CREAM)
-    # string courses
-    m.box(-L - 0.3, 8.1, D - 0.1, L + 0.3, 8.6, D + 0.5, CREAM)
+    # string courses + accent band (above the arcade, below the parapet)
+    m.box(-L - 0.3, 8.95, D - 0.1, L + 0.3, 9.45, D + 0.5, CREAM)
     m.box(-L - 0.3, 1.9, D - 0.1, L + 0.3, 2.3, D + 0.5, CREAM)
-    # red accent band under parapet
-    m.box(-L - 0.25, H - 1.35, D - 0.05, L + 0.25, H - 0.95, D + 0.4, RED)
+    m.box(-L - 0.25, 9.5, D - 0.05, L + 0.25, 9.9, D + 0.4, RED)
 
     # ---------------- parapet + kangura crenellations ---------------------
     pw, ph = 0.45, 1.15
@@ -308,14 +304,13 @@ def main():
     # 3 tall arched openings on the porch front
     for ax in (pcx - 15.0, pcx, pcx + 15.0):
         aw = 5.2
-        # opening: recessed dark box (sits inside porch front wall)
+        # opening: recessed dark arch face (just behind the front plane)
         m.box(ax - aw/2, 2.0, pz1 - 0.65, ax + aw/2, 9.2, pz1 - 0.02, DARK,
               skip=("bottom", "top"))
         arc_strip(m, ax, 9.2, pz1 - 0.02, 0.0, aw/2 + 0.75, 0.0, math.pi, 10, DARK)
-        # cream archivolt around it
+        # cream archivolt around it (proud of the face)
         arc_strip(m, ax, 9.2, pz1 + 0.14, aw/2 + 0.5, aw/2 + 0.95,
                   0.1, math.pi - 0.1, 10, CREAM)
-        m.box(ax - aw/2 - 0.95, 9.2, pz1, ax + aw/2 + 0.95, 11.4, pz1 + 0.3, PINK)
         m.box(ax - aw/2 - 0.5, 1.3, pz1 - 0.2, ax + aw/2 + 0.5, 2.0, pz1 + 0.2, CREAM)
     # porch string course + parapet
     m.box(pcx - pwd/2 - 0.3, 11.6, pz0 - 0.1, pcx + pwd/2 + 0.3, 12.1, pz1 + 0.5, CREAM)
