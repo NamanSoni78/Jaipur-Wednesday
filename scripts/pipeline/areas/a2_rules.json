@@ -1,0 +1,101 @@
+{
+  "v": 1,
+  "area": "a2",
+  "_comment": "W2 area rules (07_area_overrides.py). Scope: the CITY-side fabric of a2 (north-city + garden village + Amer-road corridor) and surgical temple/hotel upgrades. The NE VILLAGES (c15_4, c16_4, c17_3, c17_4, c18_*, c19_*) are handled by a2_villages.py instead (needs coherent per-house floors/height/roof/wall seeding + tk/tr edits). Fort chunks (c11_*, c12_0/1) get NO rules (only hx records live there). RULE ORDER MATTERS: first-match-wins via ovAbsent chaining (heights -> shopfronts -> pink wash -> hamlets), which keeps re-runs idempotent. Run: python3 scripts/pipeline/07_area_overrides.py --rules scripts/pipeline/areas/a2_rules.json",
+  "rules": [
+    {
+      "id": "a2-corridor-heights",
+      "_comment": "30% of the Amer-road frontage grows into 3-floor commercial blocks with cool gray walls - height-profile variety on the corridor (first in chain).",
+      "match": {
+        "chunk": ["c13_1", "c13_2", "c13_3", "c13_4"],
+        "role": [0, 1, 2],
+        "nearRoad": { "maxM": 14, "classes": [1, 2, 3] },
+        "ovAbsent": true,
+        "p": 0.3
+      },
+      "ops": {
+        "hSet": 1080, "f": 3, "t": "commercial", "g": "shopfront_v2",
+        "c": { "palette": ["#c8c4bc", "#b8bcc4", "#d8d4cc"], "jitter": 0.05 },
+        "rc": { "palette": ["#8a8580", "#9aa4ac"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "a2-corridor-shopfronts",
+      "_comment": "Street-level shop floors on the Amer-road corridor (classes 1-3, ~12 m plot depth, 65% of the remaining frontage - the rest are house walls). Walled-city lesson applied: match by nearRoad distance, not role.",
+      "match": {
+        "chunk": ["c13_1", "c13_2", "c13_3", "c13_4"],
+        "role": [0, 1, 2, 3],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3] },
+        "ovAbsent": true,
+        "p": 0.65
+      },
+      "ops": {
+        "g": "shopfront_v2",
+        "c": { "palette": ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70"], "jitter": 0.06 }
+      }
+    },
+    {
+      "id": "a2-pink-jitter",
+      "_comment": "Pink City palette + brightness jitter for the remaining city-side residential fabric (Brahmapuri/Ghat Ghati/garden village + tail hamlets). Kills the flat-slab look of BUG-0023.",
+      "match": {
+        "chunk": ["c12_2", "c12_3", "c12_4", "c13_0", "c13_1", "c13_2", "c13_3", "c13_4", "c14_1", "c10_6", "c10_7", "c11_7"],
+        "role": [0, 1, 2, 3],
+        "ovAbsent": true
+      },
+      "ops": {
+        "c": {
+          "palette": ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70", "#d4a373", "#e8dcc4"],
+          "jitter": 0.06
+        },
+        "rc": {
+          "palette": ["#cfa090", "#b8836a", "#8a8580", "#9aa4ac"],
+          "jitter": 0.05
+        }
+      }
+    },
+    {
+      "id": "a2-lakeside-hamlets",
+      "_comment": "Tiny shore hamlets on the lake's south arm (c14_4 generic houses): soft cream walls so the Jal Mahal shore reads rural, not pink-city.",
+      "match": {
+        "chunk": ["c14_4"],
+        "role": [0, 2],
+        "ovAbsent": true,
+        "p": 0.8
+      },
+      "ops": {
+        "t": "weathered_white",
+        "c": { "palette": ["#e8e0d0", "#ddd2b8", "#d9c9a8"], "jitter": 0.07 },
+        "rt": "gravel_flat",
+        "rc": { "palette": ["#8a8580", "#a8845c"], "jitter": 0.06 }
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "chunk": "c14_1",
+      "xy": [1651, -3423],
+      "radius": 10,
+      "ops": { "t": "red_sandstone", "rt": "sandstone_slab", "ch": 2, "r": 4 }
+    },
+    {
+      "chunk": "c14_1",
+      "xy": [1762, -3537],
+      "radius": 10,
+      "ops": { "t": "red_sandstone", "rt": "sandstone_slab", "ch": 1, "hSet": 560, "f": 2, "r": 6 }
+    },
+    {
+      "chunk": "c14_2",
+      "xy": [1844, -3197],
+      "radius": 12,
+      "ops": { "t": "red_sandstone", "rt": "sandstone_slab", "ch": 2, "hSet": 880, "f": 2, "r": 6, "mark": { "nm": "Kanak Shore Pavilion" } }
+    },
+    {
+      "chunk": "c13_3",
+      "xy": [1486, -2709],
+      "radius": 10,
+      "_comment": "hSet not hAdd: hAdd is METERS in 07_area_overrides.py (hAdd:100 would add 100 m!)",
+      "ops": { "t": "commercial", "g": "shopfront_v2", "hSet": 832, "f": 3, "r": 1 }
+    }
+  ],
+  "suppress": []
+}
