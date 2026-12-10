@@ -1,0 +1,43 @@
+{
+ "v": 1,
+ "area": "a9",
+ "_comment": "V0.15: Galtaji east \u2014 marble temple dressing, village decay.",
+ "rules": [
+  {
+   "id": "v15-a9-galta-marble",
+   "_c": "marble dressing on Galtaji temple outbuildings (hero GLB owns the main shrine)",
+   "match": {
+    "worldRect": [
+     3720,
+     1300,
+     3890,
+     1460
+    ],
+    "p": 0.4,
+    "minAreaM2": 40
+   },
+   "ops": {
+    "t": "marble_inlay"
+   }
+  },
+  {
+   "id": "v15-a9-village-decay",
+   "match": {
+    "p": 0.06,
+    "maxH": 8
+   },
+   "ops": {
+    "t": "plaster_decay"
+   }
+  },
+  {
+   "id": "v15-a9-terracotta",
+   "match": {
+    "p": 0.08
+   },
+   "ops": {
+    "rt": "terracotta_tile"
+   }
+  }
+ ]
+}

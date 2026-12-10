@@ -58,9 +58,9 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
       uSunDir: { value: new THREE.Vector3(0.5, 0.6, 0.5).normalize() },
       uSunColor: { value: new THREE.Color(0xffcb96) },
       uSkyColor: { value: new THREE.Color(0xdca078) },
-      uShallowColor: { value: new THREE.Color(0x3f7f86) },
-      uDeepColor: { value: new THREE.Color(0x16333a) },
-      uShoreColor: { value: new THREE.Color(0x9a886c) },
+      uShallowColor: { value: new THREE.Color(0x5e7562) },
+      uDeepColor: { value: new THREE.Color(0x27342c) },
+      uShoreColor: { value: new THREE.Color(0x8f8264) },
       uNightFactor: { value: 0 },
       fogColor: { value: new THREE.Color(0xdca078) },
       fogDensity: { value: 0.00016 },
@@ -185,11 +185,11 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
       const nightFactor = THREE.MathUtils.clamp(1.0 - (l - 0.12) / 0.30, 0.0, 1.0);
       material.uniforms.uNightFactor.value = nightFactor;
       (material.uniforms.uShallowColor.value as THREE.Color)
-        .setHex(0x3f7f86).multiplyScalar(k);
+        .setHex(0x5e7562).multiplyScalar(k);   // V0.15: turbid olive-green (real Man Sagar is a sediment-rich urban lake)
       (material.uniforms.uDeepColor.value as THREE.Color)
-        .setHex(0x16333a).multiplyScalar(Math.max(0.18, k));
+        .setHex(0x27342c).multiplyScalar(Math.max(0.18, k));
       (material.uniforms.uShoreColor.value as THREE.Color)
-        .setHex(0x9a886c).multiplyScalar(k);
+        .setHex(0x8f8264).multiplyScalar(k);
     },
     setFog(color: THREE.Color, density: number) {
       (material.uniforms.fogColor.value as THREE.Color).copy(color);

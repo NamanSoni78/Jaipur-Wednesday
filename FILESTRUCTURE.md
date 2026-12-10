@@ -117,3 +117,18 @@ jaipur-wednesday/
 - **Agent B**: `scripts/atlas/**`, `public/world/atlas/**`, `research/qa/atlas/**`
 - **Agent C**: `src/**`, `public/workers/**`, `public/art/**`, `next.config.ts`, `package.json`
 - **Orchestrator (me)**: docs, specs, repo-level files, git
+
+## Added in V0.12-V0.15 (fleet merge + orchestrator rounds)
+- `fleet/reports/w1..w14-report.md` — all 14 agent reports (root-cause analyses, QA evidence)
+- `fleet/reports/w13-*.png` — W13 pixel-parity evidence
+- `scripts/qa/test_placement.js` — BUG-0025 harness (groundMeshY parity)
+- `scripts/qa/test_overlaps.py` — BUG-0024 harness (global 400-chunk audit)
+- `scripts/qa/w9_uv_all.js` — 400-chunk UV sweep wrapper
+- `scripts/qa/v015_uv_trace.js` — single-building UV chain tracer (worker -> atlas texel mapping)
+- `scripts/pipeline/areas/v015_apply_atlas2.py` + `v015_a*_atlas2.json` — orchestrator atlas-2 injection pass (13k buildings)
+- `scripts/pipeline/areas/a1..a10_*` — per-area fleet scripts (analysis, rules, heroes, props)
+- `scripts/pipeline/areas/w13_*.js` — W13 bench harnesses
+- `public/world/heroes/a{2,3,4,6,9}.json` + `a{2,3,4,6,9}_*.glb` — per-area hero GLBs + manifests (multi-manifest loader auto-discovers)
+- `research/qa/v15/*.png` — V0.15 acceptance battery (5 canonical shots + facade glass evidence)
+- `src/engine/postfx.ts` — W14 soft-knee high-pass + ColorGradePass
+- `src/engine/heightfield.ts` — `groundMeshHeightAt()` (W11 placement parity)

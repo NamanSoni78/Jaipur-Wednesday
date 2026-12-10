@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "area": "a6",
+ "_comment": "V0.15: railway/Civil Lines \u2014 colonial decay, civic modernism, RCC.",
+ "rules": [
+  {
+   "id": "v15-a6-colonial-decay",
+   "match": {
+    "p": 0.08,
+    "minH": 4
+   },
+   "ops": {
+    "t": "plaster_decay"
+   }
+  },
+  {
+   "id": "v15-a6-civic-modern",
+   "match": {
+    "p": 0.06,
+    "minH": 8
+   },
+   "ops": {
+    "t": "tile_modern"
+   }
+  },
+  {
+   "id": "v15-a6-concrete",
+   "match": {
+    "p": 0.08
+   },
+   "ops": {
+    "rt": "concrete_stained"
+   }
+  }
+ ]
+}

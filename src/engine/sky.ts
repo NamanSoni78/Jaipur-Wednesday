@@ -371,6 +371,11 @@ function sampleHorizonFogColor(
   if (nightBlend > 0.001) {
     const nightCol = new THREE.Color(nightFogHex);
     out.lerp(nightCol, nightBlend);
+    // V0.15: faint warm city light-pollution glow along the horizon at night
+    // (Jaipur's sodium-vapor streetlight dome reads as an amber-orange haze;
+    // a city this size never has a pitch-black horizon)
+    const cityGlow = new THREE.Color(0x8a5a2e);
+    out.lerp(cityGlow, nightBlend * 0.16);
   }
   return out;
 }

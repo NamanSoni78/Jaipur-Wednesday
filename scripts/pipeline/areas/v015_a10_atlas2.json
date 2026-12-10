@@ -1,0 +1,55 @@
+{
+ "v": 1,
+ "area": "a10",
+ "_comment": "V0.15: SE dense core \u2014 brick housing stock, modern commercial, indigo shutters, clay roofs.",
+ "rules": [
+  {
+   "id": "v15-a10-brick",
+   "match": {
+    "p": 0.08,
+    "maxH": 12
+   },
+   "ops": {
+    "t": "painted_brick"
+   }
+  },
+  {
+   "id": "v15-a10-modern",
+   "match": {
+    "p": 0.06,
+    "minH": 9
+   },
+   "ops": {
+    "t": "tile_modern"
+   }
+  },
+  {
+   "id": "v15-a10-indigo",
+   "_c": "indigo shutter accent on W10's artery fronts (16m = W10 artery distance)",
+   "match": {
+    "nearRoad": {
+     "maxM": 16,
+     "classes": [
+      1,
+      2
+     ]
+    },
+    "p": 0.15,
+    "minH": 6
+   },
+   "ops": {
+    "g": "indigo_shop"
+   }
+  },
+  {
+   "id": "v15-a10-terracotta",
+   "match": {
+    "p": 0.1,
+    "maxH": 10
+   },
+   "ops": {
+    "rt": "terracotta_tile"
+   }
+  }
+ ]
+}

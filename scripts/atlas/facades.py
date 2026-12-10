@@ -139,7 +139,9 @@ def indian_window(canvas: TileCanvas, cx: int, floor_base_row: int, rng,
     if frame_col is None:
         frame_col = hexc("#e8e2d2")
     if glass_col is None:
-        glass_col = np.array(hexc("#232b34"), np.float32)
+        # V0.15: windows must read as GLASS at 30 m, not black holes — slate-blue
+        # sky reflection base (brighter top via the gy gradient below)
+        glass_col = np.array(hexc("#3d4c60"), np.float32)
 
     # --- recess / reveal (deeper jamb + soffit shadow for crisp 4 m read)
     rev = Mask(N)
@@ -176,7 +178,8 @@ def indian_window(canvas: TileCanvas, cx: int, floor_base_row: int, rng,
     # --- glass with vertical reflection gradient
     gx = np.linspace(0, 1, W)[None, :, None]  # (1,W,1)
     gy = np.linspace(0, 1, H)[:, None, None]  # (H,1,1)
-    glass = glass_col[None, None, :] * (1.25 - 0.55 * gy) * (1 + 0.10 * gx)  # (H,W,3) local patch
+    glass = glass_col[None, None, :] * (1.55 - 0.85 * gy) * (1 + 0.12 * gx)  # (H,W,3) local patch
+    # V0.15: top 18% of the pane catches sky light (soft horizon reflection band)
     glass = glass * (0.9 + 0.2 * rng.uniform(0, 1))
     # expand patch to full canvas coords so it blends against the (N,N) mask
     glass_full = np.zeros((N, N, 3), np.float32)
@@ -281,9 +284,10 @@ def jharokha(canvas: TileCanvas, cx: int, floor_base_row: int, rng,
     recess.polygon(poly)
     recm = recess.array()
     canvas.paint(recm, height=-0.10, detail=1.0)
-    # dark interior
-    canvas.albedo *= (1 - recm[:, :, None] * 0.8)
-    inner_dark = np.array(hexc("#241c16"), np.float32)
+    # dark interior (V0.15: lifted from #241c16 so the recess reads as a shaded
+    # balcony in daylight instead of a black void at 30 m)
+    canvas.albedo *= (1 - recm[:, :, None] * 0.55)
+    inner_dark = np.array(hexc("#43392e"), np.float32)
     canvas.albedo = canvas.albedo * (1 - recm[:, :, None]) + inner_dark[None, None, :] * recm[:, :, None]
     canvas.rough = canvas.rough * (1 - recm) + 0.85 * recm
 
@@ -297,7 +301,10 @@ def jharokha(canvas: TileCanvas, cx: int, floor_base_row: int, rng,
             pane.rect([px0, py, px0 + 32, py + 26], fill=150)
     pm = pane.array() * recm
     canvas.rough = canvas.rough * (1 - pm) + 0.12 * pm
-    canvas.albedo = np.clip(canvas.albedo * (1 + 0.6 * pm[:, :, None]), 0, 1)
+    # V0.15: paint panes as sky-reflecting slate glass (readable at 30 m)
+    glass_pane = np.array(hexc("#42536b"), np.float32)
+    canvas.albedo = np.clip(
+        canvas.albedo * (1 - pm[:, :, None]) + glass_pane[None, None, :] * pm[:, :, None] * 1.35, 0, 1)
     if rng.random() < lit_frac:
         e = emis_warm(rng) * (0.75 + 0.4 * rng.uniform(0, 1))
         canvas.emissive = canvas.emissive * (1 - pm[:, :, None]) + e[None, None, :] * pm[:, :, None]

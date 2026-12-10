@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "area": "a5",
+ "_comment": "V0.15: industrial belt \u2014 peeling-brick godowns, decayed worker housing, stained RCC slabs.",
+ "rules": [
+  {
+   "id": "v15-a5-godown-brick",
+   "match": {
+    "p": 0.12,
+    "maxH": 8
+   },
+   "ops": {
+    "t": "painted_brick"
+   }
+  },
+  {
+   "id": "v15-a5-housing-decay",
+   "match": {
+    "p": 0.1,
+    "maxH": 8
+   },
+   "ops": {
+    "t": "plaster_decay"
+   }
+  },
+  {
+   "id": "v15-a5-concrete",
+   "match": {
+    "p": 0.1
+   },
+   "ops": {
+    "rt": "concrete_stained"
+   }
+  }
+ ]
+}

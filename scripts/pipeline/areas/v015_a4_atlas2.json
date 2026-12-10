@@ -1,0 +1,27 @@
+{
+ "v": 1,
+ "area": "a4",
+ "_comment": "V0.15: Brahmapuri mohallas \u2014 peeling lime-wash brick, weathered plaster.",
+ "rules": [
+  {
+   "id": "v15-a4-painted",
+   "match": {
+    "p": 0.07,
+    "maxH": 12
+   },
+   "ops": {
+    "t": "painted_brick"
+   }
+  },
+  {
+   "id": "v15-a4-decay",
+   "match": {
+    "p": 0.06,
+    "maxH": 9
+   },
+   "ops": {
+    "t": "plaster_decay"
+   }
+  }
+ ]
+}

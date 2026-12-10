@@ -1,0 +1,82 @@
+{
+ "v": 1,
+ "area": "a3",
+ "_comment": "V0.15 Atlas V2 injection: Walled City crown \u2014 deep pinks, old-city decay, marble ceremonial core, indigo bazaar shutters, terracotta temple roofs.",
+ "rules": [
+  {
+   "id": "v15-a3-pink-deep",
+   "_c": "12% of plain pink walls deepen to terracotta-pink stone courses",
+   "match": {
+    "tile": [
+     "pink_plain",
+     "pink_plain_v2"
+    ],
+    "p": 0.12
+   },
+   "ops": {
+    "t": "pink_deep"
+   }
+  },
+  {
+   "id": "v15-a3-decay",
+   "_c": "5% weathered patched plaster (old city fabric)",
+   "match": {
+    "tile": [
+     "pink_plain"
+    ],
+    "p": 0.05
+   },
+   "ops": {
+    "t": "plaster_decay"
+   }
+  },
+  {
+   "id": "v15-a3-marble-core",
+   "_c": "marble-inlay ceremonial core around City Palace",
+   "match": {
+    "worldRect": [
+     950,
+     1340,
+     1150,
+     1500
+    ],
+    "p": 0.45,
+    "minAreaM2": 25
+   },
+   "ops": {
+    "t": "marble_inlay"
+   }
+  },
+  {
+   "id": "v15-a3-indigo-shops",
+   "_c": "indigo rolling-shutter shopfronts on bazaar + arterial fronts (old-city market streets are Overture class 5-6)",
+   "match": {
+    "nearRoad": {
+     "maxM": 12,
+     "classes": [
+      1,
+      2,
+      3,
+      5,
+      6
+     ]
+    },
+    "p": 0.1,
+    "minH": 6
+   },
+   "ops": {
+    "g": "indigo_shop"
+   }
+  },
+  {
+   "id": "v15-a3-terracotta",
+   "_c": "12% curved clay barrel roofs",
+   "match": {
+    "p": 0.12
+   },
+   "ops": {
+    "rt": "terracotta_tile"
+   }
+  }
+ ]
+}

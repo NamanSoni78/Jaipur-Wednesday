@@ -7,20 +7,20 @@ This file is the INDEX + MERGE PROTOCOL. Agents: read `SHARED_RULES.md` first.
 
 | Agent | Type | Work order | Area / track | Branch | PR |
 | --- | --- | --- | --- | --- | --- |
-| W1 | GLM | work1.md | a1 — Nahargarh Ridge & NW Wilds | fleet/w1 | (fill on merge) |
-| W2 | GLM | work2.md | a2 — Jaigarh, Kanak Vrindavan & Man Sagar North | fleet/w2 | |
-| W3 | GLM | work3.md | a3 — Walled City (the Pink City Crown) | fleet/w3 | |
-| W4 | GLM | work4.md | a4 — Brahmapuri, Gaitor & North-Central | fleet/w4 | |
-| W5 | GLM | work5.md | a5 — Northwest Industrial Belt | fleet/w5 | |
-| W6 | GLM | work6.md | a6 — Railway, Civil Lines & Ajmer Road | fleet/w6 | |
-| W7 | GLM | work7.md | a7 — South Jaipur & C-Scheme | fleet/w7 | |
-| W8 | GLM | work8.md | a8 — Man Sagar South, Brahmapuri East & Jhotwara East | fleet/w8 | |
-| W9 | GLM | work9.md | a9 — Galtaji & the Eastern Edge | fleet/w9 | |
-| W10 | GLM | work10.md | a10 — Southeast Dense Core | fleet/w10 | |
-| W11 | Gemini | work11.md | Ground, building placement & water | fleet/w11 | |
-| W12 | Gemini | work12.md | Sky, atmosphere & world materials (atlas v2) | fleet/w12 | |
-| W13 | Gemini | work13.md | Performance & rendering budgets | fleet/w13 | |
-| W14 | Gemini | work14.md | Day/night lighting, bloom, shadows & grade | fleet/w14 | |
+| W1 | GLM | work1.md | a1 — Nahargarh Ridge & NW Wilds | fleet/w1 | #8 MERGED V0.15 |
+| W2 | GLM | work2.md | a2 — Jaigarh, Kanak Vrindavan & Man Sagar North | fleet/w2 | #14 MERGED V0.15 |
+| W3 | GLM | work3.md | a3 — Walled City (the Pink City Crown) | fleet/w3 | #9 MERGED V0.15 |
+| W4 | GLM | work4.md | a4 — Brahmapuri, Gaitor & North-Central | fleet/w4 | #12 MERGED V0.15 |
+| W5 | GLM | work5.md | a5 — Northwest Industrial Belt | fleet/w5 | #1 MERGED V0.15 |
+| W6 | GLM | work6.md | a6 — Railway, Civil Lines & Ajmer Road | fleet/w6 | #13 MERGED V0.15 |
+| W7 | GLM | work7.md | a7 — South Jaipur & C-Scheme | fleet/w7 | #4 MERGED V0.15 |
+| W8 | GLM | work8.md | a8 — Man Sagar South, Brahmapuri East & Jhotwara East | fleet/w8 | #10 MERGED V0.15 |
+| W9 | GLM | work9.md | a9 — Galtaji & the Eastern Edge | fleet/w9 | #7 MERGED V0.15 |
+| W10 | GLM | work10.md | a10 — Southeast Dense Core | fleet/w10 | #11 MERGED V0.15 |
+| W11 | Gemini | work11.md | Ground, building placement & water | fleet/w11 | #3 MERGED V0.15 |
+| W12 | Gemini | work12.md | Sky, atmosphere & world materials (atlas v2) | fleet/w12 | #6 MERGED V0.15 |
+| W13 | Gemini | work13.md | Performance & rendering budgets | fleet/w13 | #5 MERGED V0.15 |
+| W14 | Gemini | work14.md | Day/night lighting, bloom, shadows & grade | fleet/w14 | #2 MERGED V0.15 |
 
 ## Area map (10 areas tile the 20×20 grid exactly — see public/world/areas.json)
 
@@ -78,3 +78,13 @@ This file is the INDEX + MERGE PROTOCOL. Agents: read `SHARED_RULES.md` first.
    from causeway, fort from lake shore, industrial from Hawa Sadak, SE from
    Malviya side). Target on the user's iGPU: 45+ FPS at rd=600, playable at
    rd=1000.
+
+---
+
+## MERGE RECORD (V0.12, 2026-12-10)
+
+All 14 PRs MERGED into main by the orchestrator in protocol order
+(W13 -> W12 -> W11 -> W14 -> W1..W10), then improved through V0.13-V0.15
+orchestrator rounds (global dedup, atlas-2 injection, night/water/glass
+tuning). See worklog [V0.15] and Bugfix.md BUG-0028..0054 for the
+consolidated accounting. GitHub PRs closed as merged on the remote.

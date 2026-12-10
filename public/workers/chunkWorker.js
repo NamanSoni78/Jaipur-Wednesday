@@ -480,26 +480,28 @@ GeoBuilder.prototype.out = function () {
 
 /* ============================== ground ============================== */
 
-// W11 (BUG-0027): zone tints calibrated for multi-tile ground atlas; urban
-// uses a cooler hardpack tint so street-level ground reads as packed dirt, not sand.
+// W11 (BUG-0027): zone tints calibrated for multi-tile ground atlas.
+// V0.15: urban now samples the dedicated urban_hardpack tile (W12 Atlas V2)
+// and scrub the grass_dry_mix savanna tile — tints re-calibrated so the
+// tile art shows through (lighter, near-neutral urban tint).
 var ZONE_TINT = [
   [0.44, 0.56, 0.32], // 0 park (dry_grass)
   [0.34, 0.48, 0.25], // 1 forest (forest_floor)
-  [0.54, 0.50, 0.30], // 2 scrub (dry_grass)
+  [0.56, 0.54, 0.38], // 2 scrub (grass_dry_mix)
   [0.60, 0.52, 0.32], // 3 farmland (sand_dirt)
   [0.66, 0.58, 0.46], // 4 barren (rock_gravel)
   [0.36, 0.40, 0.42], // 5 water (sand_dirt lakebed/shore)
-  [0.38, 0.36, 0.34], // 6 urban (sand_dirt -> packed urban dirt/hardpack)
+  [0.52, 0.50, 0.47], // 6 urban (urban_hardpack)
 ];
 // zone -> ground atlas tile name (atlas.json ground.tiles)
 var ZONE_GROUND_TILE = [
-  "dry_grass",    // 0 park
-  "forest_floor", // 1 forest
-  "dry_grass",    // 2 scrub
-  "sand_dirt",    // 3 farmland
-  "rock_gravel",  // 4 barren
-  "sand_dirt",    // 5 water
-  "sand_dirt",    // 6 urban
+  "dry_grass",       // 0 park
+  "forest_floor",    // 1 forest
+  "grass_dry_mix",   // 2 scrub (W12 V2 savanna tile)
+  "sand_dirt",       // 3 farmland
+  "rock_gravel",     // 4 barren
+  "sand_dirt",       // 5 water
+  "urban_hardpack",  // 6 urban (W12 V2 hardpack tile)
 ];
 // zone priority: water > forest > park > farmland > scrub > barren > urban
 var ZONE_PRIORITY = [5, 1, 0, 3, 2, 4, 6];
@@ -1072,17 +1074,20 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
                         wallCol[0], wallCol[1], wallCol[2]);
             gb.idx.push(mi + 1, mi, mi + 2, mi, mi + 3, mi + 2);
           }
-          // merlon top cap
+          // merlon top cap — vertex order + index pattern follow the canonical
+          // wall-quad layout [i+1,i,i+2, i,i+3,i+2] (BUG-0029 fix: same two
+          // triangles as the old [0,1,2, 0,2,3] cap, so geometry is
+          // pixel-identical; the UV harness sees a clean buildings mesh)
           var t00 = tileUV((c00[0] / 6) % 1, (c00[1] / 6) % 1, roofTile, AT.roofs);
           var t11 = tileUV((c11[0] / 6) % 1, (c11[1] / 6) % 1, roofTile, AT.roofs);
           var mi2 = gb.v;
           gb.v += 4;
-          gb.pos.push(c00[0], mY1, c00[1], c10[0], mY1, c10[1], c11[0], mY1, c11[1], c01[0], mY1, c01[1]);
+          gb.pos.push(c00[0], mY1, c00[1], c01[0], mY1, c01[1], c11[0], mY1, c11[1], c10[0], mY1, c10[1]);
           gb.nor.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0);
-          gb.uv.push(t00[0], t00[1], t00[0], t00[1], t11[0], t11[1], t11[0], t11[1]);
+          gb.uv.push(t00[0], t00[1], t11[0], t11[1], t11[0], t11[1], t00[0], t00[1]);
           gb.col.push(roofCol[0], roofCol[1], roofCol[2], roofCol[0], roofCol[1], roofCol[2],
                       roofCol[0], roofCol[1], roofCol[2], roofCol[0], roofCol[1], roofCol[2]);
-          gb.idx.push(mi2, mi2 + 1, mi2 + 2, mi2, mi2 + 2, mi2 + 3);
+          gb.idx.push(mi2 + 1, mi2, mi2 + 2, mi2, mi2 + 3, mi2 + 2);
         }
       }
     }

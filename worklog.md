@@ -4,6 +4,47 @@
 
 ---
 
+## [V0.15] 2026-12-10 — Session 6: FLEET MERGE + ORCHESTRATOR IMPROVEMENT ROUNDS (14 PRs -> one world)
+
+**Goal:** merge all 14 fleet PRs, integrate the seams, close the user's real-GPU complaint list (BUG-0021..0027), and ship a coherent V0.15.
+
+### V0.12 — the merge (14/14 PRs, zero area conflicts)
+- Reviewed all 14 reports (`fleet/reports/`): W13 perf (-55..-67% tris, Ring-1 pixel-parity 0.0000/255), W12 sky/atlas-V2 (root-caused BUG-0021: Sky.js radiance calibration + sunPosition scale + cloud defaults), W11 ground/placement/water (root-caused the 8.0 m integer UV collapse + dead uCamPos), W14 soft-knee bloom + night pass + per-hour grade, W1-W10 area fabrics (all 10 verified chunk-ownership-clean, no engine red-line violations).
+- Merge order per `fleet/README.md`: W13 -> W12 -> W11 -> W14 -> W1..W10. Only conflicts: W13-vs-W14 in `engine.ts` (3 hunks: boot postfx lab-params kept W13; shadow loop = W13 throttle + W14 `updateStreetLightPool()`; shadowMapSize change = W14 calibration + W13 dirty flag) and `GameShell.tsx` (1 hunk: both states kept). Area PRs merged clean — the 10-way chunk ownership partition + per-area hero manifests + `aN_*` script namespaces all held.
+- Global overlap dedup (W11 tooling): 285 dropped / 7,637 trimmed -> 8,167 -> 50 overlapping pairs (99.4%); all 50 remaining are protected `hx`/`up` hero junctions (fort wall meets watchtower, City Palace, Jaigarh towers) — by design.
+- Post-merge gates: tsc 0 errors, worker syntax OK, UV harness 400/400 (after BUG-0029 fix, see below), placement PASS (max hill sink 1.2 cm), `npm run build` OK.
+
+### V0.15 — orchestrator improvement rounds
+1. **BUG-0029 (merlon top-cap winding) fixed at the root:** re-packed cap vertices to the canonical wall-quad index pattern — same two triangles, pixel-identical geometry. UV harness went 347/400 -> **400/400 PASS** (also killed the 9 pre-existing fort-wall failures from V0.11).
+2. **Ground V2 + Atlas V2 wired together:** urban -> `urban_hardpack`, scrub -> `grass_dry_mix` (W11's zone table was written before W12's tiles existed).
+3. **Atlas-2 anti-repetition injection** (`scripts/pipeline/areas/v015_apply_atlas2.py`): ~13,000 buildings re-charactered across 9 areas with the 6 new facade families + 2 new roofs, calibrated per-district (pink_deep/plaster_decay/marble-inlay City Palace core/indigo bazaar shutters for a3; painted_brick godowns + RCC stains for a5; tile_modern for Civil Lines/C-Scheme civic; terracotta roofs for a9/a10...). Deterministic, dry-runnable, area-ownership enforced.
+4. **Night pass lift (VLM-driven):** hemi 0.85->1.12, envI 0.32->0.38, horizon city light-pollution glow (sodium amber, 16% lerp), bloom 0.52->0.62 + radius 0.55, streetlight pool 42->30 (was blowing ground pools to snow-white). Night Johari: dark% 90.4->88.7, colors 78->85.
+5. **Water turbid retune:** turquoise (#3f7f86) -> sediment olive (#5e7562/#27342c) — Man Sagar is a real urban lake, not Caribbean.
+6. **Window glass pass (atlas):** punched-window glass #232b34->#3d4c60 with a stronger top sky-reflection gradient; jharokha interior #241c16->#43392e; jharokha pane grid painted as slate glass #42536b. Measured on-screen glass pixels: RGB(31,41,54) slate-blue, pure-black down to 0.23% of frame. Rebuilt atlas (29.55 MB, budget OK), 103 tile seam-QA checks PASS.
+
+### Acceptance battery (5 canonical shots, `research/qa/v15/`)
+- white%=0.0 on ALL five (BUG-0021/0018 dead — day golden/day aerial/night/lake day/lake night)
+- final-golden-johari 70 quantized colors, final-day-hawa-aerial 74, final-night-johari 85, final-lake-day 61, final-lake-night 47 (dark% 100->78.2 after re-shoot with full stream)
+- VLM: night lamp pools + lit windows + stars confirmed; pink palette confirmed; remaining VLM criticism tracks SWGL/pr limits (facade micro-detail + 3D jharokha relief) -> BUG-0037/BUG-0038, real-GPU verify first
+- QA timing pitfall logged as BUG-0054: poll TRIS, not just the upload queue (SWGL at ~1 fps drains 1 chunk/frame)
+
+### Bug accounting (see Bugfix.md)
+- Closed: BUG-0018, BUG-0021, BUG-0022, BUG-0023, BUG-0024, BUG-0025, BUG-0026, BUG-0027 (all user complaints), BUG-0028..0033/0035/0042..0046/0049/0050/0052/0053.
+- Open (tracked): BUG-0034 (fog slider bypass), BUG-0036 (alt=world-Y QA), BUG-0037 (solar HDR cap, mitigated), BUG-0038 (sub-1.5 m cr:1 SWGL), BUG-0039 (pickFacade pink heuristic), BUG-0040 (tk absolute cm), BUG-0041 (ov freezes hM), BUG-0047 (Sanganeri offset), BUG-0051 (05_validate schema), BUG-0054 (QA capture timing).
+
+### Decisions (locked)
+1. Fleet PR merge keeps the W13->W12->W11->W14 ordering as the canonical recipe for any future fleet (engine tracks first in dependency order, data last).
+2. Merlon caps stay in the buildings builder with canonical winding (chosen over W13's move-to-rg suggestion: keeps facade UV art on cap sides, pixel-identical, harness-clean).
+3. V2 atlas tiles are now first-class: any new area rule may use them; `07_area_overrides.py` validates names against atlas.json.
+4. QA screenshots must poll TRIS >= 40K, not queue-empty (BUG-0054).
+
+### Handoff (next session start here)
+- Real-GPU verification list for the user (from W13's bench procedure): `?bench=1&rd=600&pr=1` (POTATO target 45+ FPS), `rd=1000` BALANCED, `rd=2000&pr=1.5` CINEMA; golden-hour spot list: old city from Hawa Mahal, lake from causeway, fort from lake shore, industrial from Hawa Sadak, SE from Malviya.
+- V0.2 candidates: jharokha/chhajja 3D relief geometry (the last VLM gap), BUG-0039/0040 root fixes, Rapier capsule walker per PLANV1.
+- Fleet ZIP work orders live in `fleet/work*.md`; reports in `fleet/reports/`.
+
+---
+
 ## [V0.11.1] 2026-12-10 — Session 4: FLEET DISPATCH (14-agent parallel upgrade prep)
 
 **Goal:** fix the critical real-GPU regressions the user reported (20 FPS at min RD, day/night look, heroGLB corruption) and build the shared infrastructure + work orders for the 14-agent fleet (10 GLM area agents + 4 Gemini quality tracks).

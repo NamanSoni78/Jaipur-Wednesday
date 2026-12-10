@@ -67,12 +67,12 @@ export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
     t: 0.0,
     exposure: 1.78,
     sunI: 0.72,
-    hemiI: 0.85,
-    envI: 0.32,
+    hemiI: 1.12,
+    envI: 0.38,
     aoI: 0.32,
     windowsI: 1.35,
     lightsI: 3.2,
-    bloom: { strength: 0.52, threshold: 1.05, radius: 0.52, knee: 0.4, maxInput: 7.5 },
+    bloom: { strength: 0.62, threshold: 1.05, radius: 0.55, knee: 0.4, maxInput: 7.5 },
     grade: { contrast: 1.06, saturation: 1.12, lift: [0.006, 0.012, 0.024], gain: [1.06, 1.0, 0.95], vignette: 0.2 },
   },
   {
@@ -163,12 +163,12 @@ export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
     t: 21.0,
     exposure: 1.78,
     sunI: 0.72,
-    hemiI: 0.85,
-    envI: 0.32,
+    hemiI: 1.12,
+    envI: 0.38,
     aoI: 0.32,
     windowsI: 1.35,
     lightsI: 3.2,
-    bloom: { strength: 0.52, threshold: 1.05, radius: 0.52, knee: 0.4, maxInput: 7.5 },
+    bloom: { strength: 0.62, threshold: 1.05, radius: 0.55, knee: 0.4, maxInput: 7.5 },
     grade: { contrast: 1.06, saturation: 1.12, lift: [0.006, 0.012, 0.024], gain: [1.06, 1.0, 0.95], vignette: 0.2 },
   },
 ];
@@ -233,16 +233,19 @@ function sampleLook(hours: number): LookAnchor {
   };
 }
 
-/** W14 night ambient floor + pooled streetlight constants (BUG-0022) */
-const NIGHT_HEMI_SKY = new THREE.Color(0x2a3552);
-const NIGHT_HEMI_GROUND = new THREE.Color(0x1a1512);
+/** W14 night ambient floor + pooled streetlight constants (BUG-0022).
+ *  V0.15: ambient floor lifted after VLM night review ("too much pure black") —
+ *  sky/ground bounce raised so unlit facades stay readable as silhouettes. */
+const NIGHT_HEMI_SKY = new THREE.Color(0x34446a);
+const NIGHT_HEMI_GROUND = new THREE.Color(0x241b14);
 const NIGHT_MOON_COLOR = new THREE.Color(0x7392d6);
 
 const STREETLIGHT_POOL_SIZE = 32;
 const STREETLIGHT_COLOR = 0xffb85c;
 const STREETLIGHT_DISTANCE = 28;
 const STREETLIGHT_DECAY = 1.6;
-const STREETLIGHT_PEAK_INTENSITY = 42;
+const STREETLIGHT_PEAK_INTENSITY = 30; // V0.15: 42 blew ground pools to
+// snow-white at night exposure 1.78; 30 keeps warm pools readable
 const STREETLIGHT_MAX_RANGE_SQ = 110 * 110;
 const STREETLIGHT_BULB_Y_OFFSET = 6.0;
 

@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "area": "a8",
+ "_comment": "V0.15: lakefront/dense-east mix.",
+ "rules": [
+  {
+   "id": "v15-a8-brick",
+   "match": {
+    "p": 0.06
+   },
+   "ops": {
+    "t": "painted_brick"
+   }
+  },
+  {
+   "id": "v15-a8-decay",
+   "match": {
+    "p": 0.05,
+    "maxH": 9
+   },
+   "ops": {
+    "t": "plaster_decay"
+   }
+  }
+ ]
+}
