@@ -1,0 +1,207 @@
+{
+  "id": "roads.junc.rbt_med_entry",
+  "label": "Roundabout Entry Arm with Splitter Island — Medium",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "junction",
+    "roundabout",
+    "exterior",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [9.3, 0.16, 6.0],
+  "materials": [
+    {
+      "tex": "roads/asphalt_jaipur_a",
+      "color": "#b8b3aa",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#ded9ce",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e4dfd2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/giveway_tri_cutout",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_kerb",
+      "partColors": [
+        "#b2ada3",
+        "#d98c96",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [9.0, 0.04, 6.0],
+      "pos": [0.0, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 3]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 6.0],
+      "pos": [-4.575, 0.075, 0.0],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [-0.7, -2.6],
+        [0.7, -2.6],
+        [0.0, 1.8]
+      ],
+      "depth": 0.16,
+      "pos": [0.0, 0.16, 0.0],
+      "rot": [90, 0, 0],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [3.78, 0.28],
+      "pos": [-2.25, 0.044, -2.5],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [1.2, 1.4],
+      "pos": [-2.25, 0.044, -1.2],
+      "rot": [-90, 0, 0],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [9.0, 0.04, 6.0],
+      "pos": [0.0, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 3]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 6.0],
+      "pos": [-4.575, 0.075, 0.0],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [-0.7, -2.6],
+        [0.7, -2.6],
+        [0.0, 1.8]
+      ],
+      "depth": 0.16,
+      "pos": [0.0, 0.16, 0.0],
+      "rot": [90, 0, 0],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [3.78, 0.28],
+      "pos": [-2.25, 0.044, -2.5],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [1.2, 1.4],
+      "pos": [-2.25, 0.044, -1.2],
+      "rot": [-90, 0, 0],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [9.0, 0.04, 6.0],
+      "pos": [0.0, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 3]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 6.0],
+      "pos": [-4.575, 0.075, 0.0],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [-0.7, -2.6],
+        [0.7, -2.6],
+        [0.0, 1.8]
+      ],
+      "depth": 0.16,
+      "pos": [0.0, 0.16, 0.0],
+      "rot": [90, 0, 0],
+      "mat": 1
+    }
+  ],
+  "notes": "Flared roundabout approach arm (9.0m) with triangular black-white concrete splitter island and give-way markings."
+}

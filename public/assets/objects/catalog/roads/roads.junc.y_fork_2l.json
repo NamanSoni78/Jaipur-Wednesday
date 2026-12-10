@@ -1,0 +1,258 @@
+{
+  "id": "roads.junc.y_fork_2l",
+  "label": "Y-Fork Junction — Two-Lane 7m (60° Split)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "junction",
+    "y-fork",
+    "exterior",
+    "infrastructure",
+    "class:detail"
+  ],
+  "bbox": [14.1217, 0.16, 15.5976],
+  "materials": [
+    {
+      "tex": "roads/asphalt_jaipur_a",
+      "color": "#b8b3aa",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c4beb3",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e4dfd2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_kerb",
+      "partColors": [
+        "#b2ada3",
+        "#d98c96",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [7.0, 0.04, 7.0],
+      "pos": [0.0, 0.02, -4.2988],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 3]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [4.76, 4.76, 0.04],
+      "pos": [0.0, 0.02, -0.5988],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [7.0, 0.04, 7.5],
+      "pos": [-2.1, 0.02, 2.8012],
+      "rot": [0, -30, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [2, 3]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 6.8],
+      "pos": [-3.575, 0.075, -4.3988],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 7.2],
+      "pos": [-5.1959, 0.075, 1.0137],
+      "rot": [0, -30, 0],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [-0.55, 2.8],
+        [0.55, 2.8],
+        [0.0, 0.9]
+      ],
+      "depth": 0.16,
+      "pos": [0.0, 0.16, 1.4012],
+      "rot": [90, 0, 0],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 4.5],
+      "pos": [0.0, 0.044, -4.7988],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [7.0, 0.04, 7.0],
+      "pos": [0.0, 0.02, -4.2988],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 3]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [4.76, 4.76, 0.04],
+      "pos": [0.0, 0.02, -0.5988],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [7.0, 0.04, 7.5],
+      "pos": [-2.1, 0.02, 2.8012],
+      "rot": [0, -30, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [2, 3]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 6.8],
+      "pos": [-3.575, 0.075, -4.3988],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 7.2],
+      "pos": [-5.1959, 0.075, 1.0137],
+      "rot": [0, -30, 0],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [-0.55, 2.8],
+        [0.55, 2.8],
+        [0.0, 0.9]
+      ],
+      "depth": 0.16,
+      "pos": [0.0, 0.16, 1.4012],
+      "rot": [90, 0, 0],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 4.5],
+      "pos": [0.0, 0.044, -4.7988],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [7.0, 0.04, 7.0],
+      "pos": [0.0, 0.02, -4.2988],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 3]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [4.76, 4.76, 0.04],
+      "pos": [0.0, 0.02, -0.5988],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [7.0, 0.04, 7.5],
+      "pos": [-2.1, 0.02, 2.8012],
+      "rot": [0, -30, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [2, 3]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 6.8],
+      "pos": [-3.575, 0.075, -4.3988],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 7.2],
+      "pos": [-5.1959, 0.075, 1.0137],
+      "rot": [0, -30, 0],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [-0.55, 2.8],
+        [0.55, 2.8],
+        [0.0, 0.9]
+      ],
+      "depth": 0.16,
+      "pos": [0.0, 0.16, 1.4012],
+      "rot": [90, 0, 0],
+      "mat": 1
+    }
+  ],
+  "notes": "Symmetric 60-degree Y-fork junction (Two-Lane 7m) with central raised concrete gore island and continuous outer kerbs."
+}

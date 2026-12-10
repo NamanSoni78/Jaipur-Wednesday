@@ -1,0 +1,328 @@
+{
+  "id": "roads.junc.t_2l_2l_zebra",
+  "label": "T-Junction: Two-Lane 7m × 7m (Zebra Crossings)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "junction",
+    "t-junction",
+    "exterior",
+    "infrastructure",
+    "class:detail",
+    "two-lane",
+    "crossing"
+  ],
+  "bbox": [11.65, 0.15, 13.0],
+  "materials": [
+    {
+      "tex": "roads/asphalt_jaipur_a",
+      "color": "#b8b3aa",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#c8c2b6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e4dfd2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#dca424",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/zebra_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_kerb",
+      "partColors": [
+        "#b2ada3",
+        "#d98c96",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [7.0, 0.04, 13.0],
+      "pos": [-2.175, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 5]
+      }
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.04, 7.0],
+      "pos": [3.575, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 3]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 13.0],
+      "pos": [-5.75, 0.075, 0.0],
+      "mat": 1,
+      "uv": {
+        "scale": [1, 6]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.0],
+      "pos": [1.4, 0.075, -5.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.15, 0.15],
+      "pos": [3.575, 0.075, -3.575],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.0],
+      "pos": [1.4, 0.075, 5.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.15, 0.15],
+      "pos": [3.575, 0.075, 3.575],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [0.32, 6.44],
+      "pos": [1.975, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.8],
+      "pos": [-2.175, 0.044, -5.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.8],
+      "pos": [-2.175, 0.044, 5.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [3.3, 0.12],
+      "pos": [3.975, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [6.58, 2.4],
+      "pos": [3.425, 0.045, 0.0],
+      "rot": [-90, 0, 90],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [6.58, 2.4],
+      "pos": [-2.175, 0.045, -5.0],
+      "rot": [-90, 0, 0],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [6.58, 2.4],
+      "pos": [-2.175, 0.045, 5.0],
+      "rot": [-90, 0, 0],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [7.0, 0.04, 13.0],
+      "pos": [-2.175, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 5]
+      }
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.04, 7.0],
+      "pos": [3.575, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 3]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 13.0],
+      "pos": [-5.75, 0.075, 0.0],
+      "mat": 1,
+      "uv": {
+        "scale": [1, 6]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.0],
+      "pos": [1.4, 0.075, -5.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.15, 0.15],
+      "pos": [3.575, 0.075, -3.575],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.0],
+      "pos": [1.4, 0.075, 5.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.15, 0.15],
+      "pos": [3.575, 0.075, 3.575],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [0.32, 6.44],
+      "pos": [1.975, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.8],
+      "pos": [-2.175, 0.044, -5.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.8],
+      "pos": [-2.175, 0.044, 5.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [3.3, 0.12],
+      "pos": [3.975, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [6.58, 2.4],
+      "pos": [3.425, 0.045, 0.0],
+      "rot": [-90, 0, 90],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [6.58, 2.4],
+      "pos": [-2.175, 0.045, -5.0],
+      "rot": [-90, 0, 0],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [6.58, 2.4],
+      "pos": [-2.175, 0.045, 5.0],
+      "rot": [-90, 0, 0],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [7.0, 0.04, 13.0],
+      "pos": [-2.175, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 5]
+      }
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.04, 7.0],
+      "pos": [3.575, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 3]
+      }
+    }
+  ],
+  "anchors": {
+    "main_north": [-2.175, 0.04, -6.5],
+    "main_south": [-2.175, 0.04, 6.5],
+    "side_east": [5.825, 0.04, 0.0]
+  },
+  "notes": "Flush Jaipur T-junction (7.0m main + 7.0m side arm) with 150mm kerbs, stop line, and snapping anchors."
+}

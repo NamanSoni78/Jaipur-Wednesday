@@ -1,0 +1,327 @@
+{
+  "id": "roads.junc.rbt_med_island_chowk",
+  "label": "Jaipur Heritage Chowk Roundabout Island (Hero, R=6.85m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "junction",
+    "roundabout",
+    "heritage",
+    "landmark",
+    "exterior",
+    "class:hero"
+  ],
+  "bbox": [13.7, 4.02, 13.7],
+  "materials": [
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#dc8c92",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/kota_slab_a",
+      "color": "#9aa396",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/soil_planter_a",
+      "color": "#828f5e",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#e0dbd0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e9e2d2",
+      "roughness": 0.65,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e28e96",
+        null,
+        "#6b8550",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b85c4e",
+        null,
+        "#8f855c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_heritage",
+      "partColors": [
+        "#e6dfd0",
+        null,
+        "#5e7d47",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_royal",
+      "partColors": [
+        "#d6a248",
+        null,
+        "#7d8858",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [6.85, 6.85, 0.2],
+      "pos": [0, 0.1, 0],
+      "seg": 32,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [6.45, 6.5, 0.34],
+      "pos": [0, 0.17, 0],
+      "seg": 32,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [5.7, 5.75, 0.42],
+      "pos": [0, 0.21, 0],
+      "seg": 28,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [3.6, 3.8, 0.45],
+      "pos": [0, 0.62, 0],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [2.75, 2.95, 0.42],
+      "pos": [0, 1.05, 0],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [1.85, 2.0, 0.95],
+      "pos": [0, 1.72, 0],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [1.98, 1.9, 0.16],
+      "pos": [0, 2.26, 0],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [0.55, 0.0],
+        [0.62, 0.18],
+        [0.32, 0.42],
+        [0.58, 0.78],
+        [0.46, 1.15],
+        [0.18, 1.45],
+        [0.0, 1.68]
+      ],
+      "pos": [0, 2.34, 0],
+      "seg": 16,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.16, 0.22, 0.72],
+      "pos": [5.95, 0.7, 0.0],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [0.16],
+      "pos": [5.95, 1.14, 0.0],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.16, 0.22, 0.72],
+      "pos": [4.2073, 0.7, 4.2073],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [0.16],
+      "pos": [4.2073, 1.14, 4.2073],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.16, 0.22, 0.72],
+      "pos": [0.0, 0.7, 5.95],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [0.16],
+      "pos": [0.0, 1.14, 5.95],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.16, 0.22, 0.72],
+      "pos": [-4.2073, 0.7, 4.2073],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [0.16],
+      "pos": [-4.2073, 1.14, 4.2073],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.16, 0.22, 0.72],
+      "pos": [-5.95, 0.7, 0.0],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [0.16],
+      "pos": [-5.95, 1.14, 0.0],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.16, 0.22, 0.72],
+      "pos": [-4.2073, 0.7, -4.2073],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [0.16],
+      "pos": [-4.2073, 1.14, -4.2073],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.16, 0.22, 0.72],
+      "pos": [-0.0, 0.7, -5.95],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [0.16],
+      "pos": [-0.0, 1.14, -5.95],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.16, 0.22, 0.72],
+      "pos": [4.2073, 0.7, -4.2073],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [0.16],
+      "pos": [4.2073, 1.14, -4.2073],
+      "seg": 8,
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [6.85, 6.85, 0.2],
+      "pos": [0, 0.1, 0],
+      "seg": 16,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [5.75, 5.75, 0.42],
+      "pos": [0, 0.21, 0],
+      "seg": 16,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [3.6, 3.8, 0.45],
+      "pos": [0, 0.62, 0],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [1.95, 2.1, 1.35],
+      "pos": [0, 1.52, 0],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [0.65, 1.6],
+      "pos": [0, 3.0, 0],
+      "seg": 8,
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [6.85, 6.85, 0.4],
+      "pos": [0, 0.2, 0],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [2.8, 3.4, 1.8],
+      "pos": [0, 1.25, 0],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [0.65, 1.5],
+      "pos": [0, 2.9, 0],
+      "seg": 6,
+      "mat": 4
+    }
+  ],
+  "notes": "HERO justified: Iconic Jaipur circular chowk island (Chhoti Chaupar / Badi Chaupar / Statue Circle scale, R=6.85m fitting rbt_med_quad). Features Kota stone apron, 8 sandstone bollards with marble finials, 3-tier octagonal Jaipur pink plinth, and turned Makrana marble kalash urn."
+}

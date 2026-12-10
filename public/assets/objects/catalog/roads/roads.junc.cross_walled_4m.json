@@ -1,0 +1,333 @@
+{
+  "id": "roads.junc.cross_walled_4m",
+  "label": "Crossroads: Walled-City 4m × 4m (Pink Kerbs)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "junction",
+    "crossroads",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "walled-city",
+    "heritage"
+  ],
+  "bbox": [10.4, 0.15, 10.4],
+  "materials": [
+    {
+      "tex": "roads/asphalt_jaipur_a",
+      "color": "#b8b3aa",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d8908e",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e4dfd2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#dca424",
+      "roughness": 0.76,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_kerb",
+      "partColors": [
+        "#b2ada3",
+        "#d98c96",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [4.0, 0.04, 10.4],
+      "pos": [0.0, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 4]
+      }
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.04, 4.0],
+      "pos": [-3.6, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.04, 4.0],
+      "pos": [3.6, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.2],
+      "pos": [-2.075, 0.075, -3.6],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.15, 0.15],
+      "pos": [-3.6, 0.075, -2.075],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.2],
+      "pos": [-2.075, 0.075, 3.6],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.15, 0.15],
+      "pos": [-3.6, 0.075, 2.075],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.2],
+      "pos": [2.075, 0.075, -3.6],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.15, 0.15],
+      "pos": [3.6, 0.075, -2.075],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.2],
+      "pos": [2.075, 0.075, 3.6],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.15, 0.15],
+      "pos": [3.6, 0.075, 2.075],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [3.76, 0.3],
+      "pos": [0.0, 0.044, -2.5],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [3.76, 0.3],
+      "pos": [0.0, 0.044, 2.5],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.3, 3.76],
+      "pos": [-2.5, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.3, 3.76],
+      "pos": [2.5, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [4.0, 0.04, 10.4],
+      "pos": [0.0, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 4]
+      }
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.04, 4.0],
+      "pos": [-3.6, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.04, 4.0],
+      "pos": [3.6, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.2],
+      "pos": [-2.075, 0.075, -3.6],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.15, 0.15],
+      "pos": [-3.6, 0.075, -2.075],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.2],
+      "pos": [-2.075, 0.075, 3.6],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.15, 0.15],
+      "pos": [-3.6, 0.075, 2.075],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.2],
+      "pos": [2.075, 0.075, -3.6],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.15, 0.15],
+      "pos": [3.6, 0.075, -2.075],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.2],
+      "pos": [2.075, 0.075, 3.6],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.15, 0.15],
+      "pos": [3.6, 0.075, 2.075],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [3.76, 0.3],
+      "pos": [0.0, 0.044, -2.5],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [3.76, 0.3],
+      "pos": [0.0, 0.044, 2.5],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.3, 3.76],
+      "pos": [-2.5, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.3, 3.76],
+      "pos": [2.5, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [4.0, 0.04, 10.4],
+      "pos": [0.0, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 4]
+      }
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.04, 4.0],
+      "pos": [-3.6, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.04, 4.0],
+      "pos": [3.6, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    }
+  ],
+  "anchors": {
+    "north": [0.0, 0.04, -5.2],
+    "south": [0.0, 0.04, 5.2],
+    "west": [-5.2, 0.04, 0.0],
+    "east": [5.2, 0.04, 0.0]
+  },
+  "notes": "4-arm Jaipur crossroads (4.0m NS × 4.0m EW) with flush arm stubs, corner kerbs, stop lines, and snapping anchors."
+}

@@ -1,0 +1,124 @@
+{
+  "id": "roads.junc.rbt_small_island_plain",
+  "label": "Roundabout Center Island — Small Concrete & Turf (R=3.85m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "junction",
+    "roundabout",
+    "exterior",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [7.7, 0.625, 7.7],
+  "materials": [
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#ded9ce",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/soil_planter_a",
+      "color": "#8b9468",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b8b2a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_grass",
+      "partColors": [
+        null,
+        "#a69c6d",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_green",
+      "partColors": [
+        null,
+        "#5e7d47",
+        null
+      ]
+    },
+    {
+      "name": "sandy_earth",
+      "partColors": [
+        null,
+        "#c7ab7c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_rim",
+      "partColors": [
+        "#d88c92",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [3.85, 3.85, 0.22],
+      "pos": [0, 0.11, 0],
+      "seg": 24,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [3.55, 3.55, 0.28],
+      "pos": [0, 0.14, 0],
+      "seg": 24,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [1.1, 1.25, 0.45],
+      "pos": [0, 0.4, 0],
+      "seg": 16,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [3.85, 3.85, 0.22],
+      "pos": [0, 0.11, 0],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [3.55, 3.55, 0.28],
+      "pos": [0, 0.14, 0],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [1.1, 1.25, 0.45],
+      "pos": [0, 0.4, 0],
+      "seg": 8,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [3.85, 3.85, 0.26],
+      "pos": [0, 0.13, 0],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "notes": "Small Jaipur neighborhood roundabout center island (R=3.85m, fits inside rbt_small_quad R_in=4.0m) with BW kerb ring and central plinth."
+}
