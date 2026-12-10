@@ -1,0 +1,339 @@
+{
+  "v": 1,
+  "area": "a4",
+  "_comment": "W4 area rules — Brahmapuri, Gaitor & North-Central. Fixes the 99.9% accidental-pink read (BUG-0028 proposed), builds 4 fabric districts (mohalla cream west / pastel infill east / Amer Rd corridor / temple town), temple + monument upgrades, Gaitor site prep. All rules ovAbsent => re-runnable; overrides use absolute hSet (idempotent). Run order: 07_area_overrides.py --area a4, THEN areas/a4_heroes.py, a4_circle.py, a4_props.py.",
+  "rules": [
+    {
+      "id": "temple-nm-mandir",
+      "match": { "nm": "mandir", "ovAbsent": true },
+      "ops": { "t": "red_sandstone", "ch": 2, "r": 4, "rc": "#b8836a", "rt": "sandstone_slab" }
+    },
+    {
+      "id": "temple-nm-temple",
+      "match": { "nm": "temple", "ovAbsent": true },
+      "ops": { "t": "red_sandstone", "ch": 2, "r": 4, "rc": "#b8836a", "rt": "sandstone_slab" }
+    },
+    {
+      "id": "temple-nm-mahadev",
+      "match": { "nm": "mahadev", "ovAbsent": true },
+      "ops": { "t": "red_sandstone", "ch": 2, "r": 4, "rc": "#b8836a", "rt": "sandstone_slab" }
+    },
+    {
+      "id": "temple-nm-ganesh",
+      "match": { "nm": "ganesh", "ovAbsent": true },
+      "ops": { "t": "red_sandstone", "ch": 2, "r": 4, "rc": "#b8836a", "rt": "sandstone_slab" }
+    },
+    {
+      "id": "temple-nm-devji",
+      "match": { "nm": "dev ji", "ovAbsent": true },
+      "ops": { "t": "red_sandstone", "ch": 2, "r": 4, "rc": "#b8836a", "rt": "sandstone_slab" }
+    },
+    {
+      "id": "masjid-r4",
+      "_comment": "religious but NOT chhatri-domed: mosque gets red sandstone + crenellated parapet only (documented deviation from the work order's blanket ch:1-2)",
+      "match": { "role": [4], "ovAbsent": true },
+      "ops": { "t": "red_sandstone", "ch": 0, "cr": 1, "rc": "#b8836a", "rt": "sandstone_slab" }
+    },
+    {
+      "id": "corridor-office-glass",
+      "_comment": "Amer Road / New Rambah corridor: occasional glass office right on the road line",
+      "match": { "nearRoad": { "maxM": 12, "classes": [3, 4] }, "ovAbsent": true, "p": 0.06 },
+      "ops": { "t": "office_glass", "f": 5, "hSet": 1680, "rt": "gravel_flat", "c": "#aeb8c0", "rc": "#8a9098" }
+    },
+    {
+      "id": "corridor-shop-tall",
+      "_comment": "taller corner/mid-block commercial on the corridor (f5)",
+      "match": { "nearRoad": { "maxM": 15, "classes": [3, 4] }, "ovAbsent": true, "p": 0.22 },
+      "ops": {
+        "t": "commercial", "g": "shopfront_v2", "f": 5, "hSet": 1620, "rt": "gravel_flat",
+        "c": { "palette": ["#cfc4b0", "#c2b8a4", "#d6cabb"], "jitter": 0.06 },
+        "rc": { "palette": ["#8a8278", "#7e766e", "#948a80"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "corridor-shop-mid",
+      "match": { "nearRoad": { "maxM": 15, "classes": [3, 4] }, "ovAbsent": true, "p": 0.42 },
+      "ops": {
+        "t": "commercial", "g": "shopfront_v2", "f": 4, "hSet": 1290, "rt": "gravel_flat",
+        "c": { "palette": ["#cfc4b0", "#c2b8a4", "#d6cabb"], "jitter": 0.06 },
+        "rc": { "palette": ["#8a8278", "#7e766e", "#948a80"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "corridor-shop-base-b",
+      "match": { "nearRoad": { "maxM": 15, "classes": [3, 4] }, "ovAbsent": true, "p": 0.55 },
+      "ops": {
+        "t": "commercial", "g": "shopfront_v2", "f": 3, "hSet": 970, "rt": "gravel_flat",
+        "c": { "palette": ["#cfc4b0", "#c2b8a4", "#d6cabb"], "jitter": 0.06 },
+        "rc": { "palette": ["#8a8278", "#7e766e"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "corridor-shop-base-a",
+      "match": { "nearRoad": { "maxM": 15, "classes": [3, 4] }, "ovAbsent": true, "p": 0.95 },
+      "ops": {
+        "t": "plaster_pastel", "g": "shopfront_v2", "f": 3, "hSet": 1010, "rt": "gravel_flat",
+        "c": { "palette": ["#e8e0cc", "#e0ccc0", "#d8d0c8"], "jitter": 0.05 },
+        "rc": { "palette": ["#908a84", "#8a8580"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "chowk-ring-tall",
+      "_comment": "Subhash Chowk ring: commercial edge around the circular garden",
+      "match": { "worldRect": [1555, 695, 1690, 805], "nearRoad": { "maxM": 25, "classes": [3, 4, 5, 6] }, "ovAbsent": true, "p": 0.3 },
+      "ops": {
+        "t": "commercial", "g": "shopfront_v2", "f": 4, "hSet": 1300, "rt": "gravel_flat",
+        "c": { "palette": ["#cfc4b0", "#d6cabb", "#c8bca8"], "jitter": 0.06 },
+        "rc": "#8a8278"
+      }
+    },
+    {
+      "id": "chowk-ring-base",
+      "match": { "worldRect": [1555, 695, 1690, 805], "nearRoad": { "maxM": 25, "classes": [3, 4, 5, 6] }, "ovAbsent": true, "p": 0.95 },
+      "ops": {
+        "t": "plaster_pastel", "g": "shopfront_v2", "f": 3, "hSet": 1000, "rt": "gravel_flat",
+        "c": { "palette": ["#e8e0cc", "#e0ccc0", "#bcd0d8"], "jitter": 0.05 },
+        "rc": "#908a84"
+      }
+    },
+    {
+      "id": "temple-town-ochre",
+      "_comment": "Govind Dev Ji temple town pocket: warm ochre wash",
+      "match": { "worldRect": [800, 940, 1020, 1190], "ovAbsent": true, "p": 0.45 },
+      "ops": {
+        "t": "ochre_residential",
+        "c": { "palette": ["#d9b98a", "#cfab78", "#c9a06e", "#e0c390"], "jitter": 0.06 },
+        "rc": { "palette": ["#8a8580", "#908a84"], "jitter": 0.04 }, "rt": "gravel_flat"
+      }
+    },
+    {
+      "id": "wall-edge-jharokha",
+      "_comment": "near-wall band: the pink FADES north — 12% jharokha survivors at the south edge",
+      "match": { "worldRect": [0, 950, 1050, 1200], "ovAbsent": true, "p": 0.12 },
+      "ops": {
+        "t": "pink_jharokha",
+        "c": { "palette": ["#d9a588", "#cf9b7e", "#e2b49a"], "jitter": 0.06 }, "rt": "pink_plaster"
+      }
+    },
+    {
+      "id": "wall-edge-pink",
+      "match": { "worldRect": [0, 950, 1050, 1200], "ovAbsent": true, "p": 0.3 },
+      "ops": {
+        "t": "pink_plain_v2",
+        "c": { "palette": ["#d9a588", "#cf9b7e", "#e2b49a"], "jitter": 0.06 }, "rt": "pink_plaster"
+      }
+    },
+    {
+      "id": "mohalla-rooftop-shrine",
+      "_comment": "rooftop temple corners: ~3.5% of mohalla houses get a chhatri dome on the roof",
+      "match": { "worldRect": [0, -800, 1000, 950], "ovAbsent": true, "p": 0.035 },
+      "ops": {
+        "t": "plaster_cream", "ch": 1,
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8"], "jitter": 0.06 },
+        "rc": { "palette": ["#8a8580", "#908a84"], "jitter": 0.04 }, "rt": "gravel_flat"
+      }
+    },
+    {
+      "id": "mohalla-gabled-cream",
+      "_comment": "Brahmapuri core: 25% gabled cream houses with terracotta roofs (mission spec)",
+      "match": { "worldRect": [0, -800, 1000, 950], "ovAbsent": true, "p": 0.25 },
+      "ops": {
+        "t": "plaster_cream", "rf": 2, "rt": "sandstone_slab",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8"], "jitter": 0.06 },
+        "rc": { "palette": ["#a8623f", "#9c5838", "#b06a48"], "jitter": 0.08 }
+      }
+    },
+    {
+      "id": "mohalla-ochre",
+      "match": { "worldRect": [0, -800, 1000, 950], "ovAbsent": true, "p": 0.35 },
+      "ops": {
+        "t": "ochre_residential",
+        "c": { "palette": ["#d9b98a", "#cfab78", "#c9a06e", "#e0c390"], "jitter": 0.06 },
+        "rc": { "palette": ["#8a8580", "#908a84", "#7e7973"], "jitter": 0.04 }, "rt": "gravel_flat"
+      }
+    },
+    {
+      "id": "mohalla-cream-flat",
+      "_comment": "catch-all west fabric: cream flat-roof mohalla houses (breaks the accidental pink)",
+      "match": { "worldRect": [0, -800, 1000, 950], "ovAbsent": true, "p": 1.0 },
+      "ops": {
+        "t": "plaster_cream",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8"], "jitter": 0.05 },
+        "rc": { "palette": ["#8a8580", "#908a84", "#7e7973"], "jitter": 0.04 }, "rt": "gravel_flat"
+      }
+    },
+    {
+      "id": "infill-glass-tower",
+      "_comment": "east concrete infill: occasional glass block",
+      "match": { "worldRect": [1000, -800, 2000, 1200], "ovAbsent": true, "p": 0.03 },
+      "ops": { "t": "office_glass", "f": 5, "hSet": 1680, "rt": "gravel_flat", "c": "#aeb8c0", "rc": "#8a9098" }
+    },
+    {
+      "id": "infill-pastel-tall",
+      "match": { "worldRect": [1000, -800, 2000, 1200], "ovAbsent": true, "p": 0.14 },
+      "ops": {
+        "t": "plaster_pastel", "f": 5, "hSet": 1620, "rt": "gravel_flat",
+        "c": { "palette": ["#bcd0d8", "#c8d8c0", "#e8e0cc", "#e0ccc0", "#e6dcb0"], "jitter": 0.06 },
+        "rc": { "palette": ["#908a84", "#8a8580", "#9a948c"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "infill-pastel-mid",
+      "match": { "worldRect": [1000, -800, 2000, 1200], "ovAbsent": true, "p": 0.3 },
+      "ops": {
+        "t": "plaster_pastel", "f": 4, "hSet": 1290, "rt": "gravel_flat",
+        "c": { "palette": ["#bcd0d8", "#c8d8c0", "#e8e0cc", "#e0ccc0", "#e6dcb0"], "jitter": 0.06 },
+        "rc": { "palette": ["#908a84", "#8a8580", "#9a948c"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "infill-commercial-strip",
+      "match": { "worldRect": [1000, -800, 2000, 1200], "ovAbsent": true, "p": 0.12 },
+      "ops": {
+        "t": "commercial", "f": 3, "hSet": 980, "rt": "gravel_flat",
+        "c": { "palette": ["#cfc4b0", "#c2b8a4", "#d6cabb"], "jitter": 0.06 },
+        "rc": "#8a8278"
+      }
+    },
+    {
+      "id": "infill-rooftop-shrine",
+      "match": { "worldRect": [1000, -800, 2000, 1200], "ovAbsent": true, "p": 0.03 },
+      "ops": {
+        "t": "plaster_pastel", "ch": 1, "f": 3, "hSet": 970, "rt": "gravel_flat",
+        "c": { "palette": ["#e8e0cc", "#e0ccc0", "#d8d0c8"], "jitter": 0.06 },
+        "rc": "#908a84"
+      }
+    },
+    {
+      "id": "infill-pastel-base",
+      "match": { "worldRect": [1000, -800, 2000, 1200], "ovAbsent": true, "p": 1.0 },
+      "ops": {
+        "t": "plaster_pastel", "f": 3, "hSet": 970, "rt": "gravel_flat",
+        "c": { "palette": ["#bcd0d8", "#c8d8c0", "#e8e0cc", "#e0ccc0", "#e6dcb0"], "jitter": 0.06 },
+        "rc": { "palette": ["#908a84", "#8a8580", "#9a948c"], "jitter": 0.04 }
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "chunk": "c10_8",
+      "xy": [372.1, -518.1],
+      "radius": 8,
+      "ops": { "t": "weathered_white", "ch": 1, "cr": 1, "r": 6, "hSet": 870, "rc": "#ded8cc", "rt": "sandstone_slab", "mark": { "up": 1, "w4": 1 } }
+    },
+    {
+      "chunk": "c10_8",
+      "xy": [380.6, -505.3],
+      "radius": 8,
+      "ops": { "t": "weathered_white", "ch": 2, "cr": 1, "r": 6, "hSet": 1360, "rc": "#ded8cc", "rt": "sandstone_slab", "mark": { "up": 1, "w4": 1 } }
+    },
+    {
+      "chunk": "c10_8",
+      "xy": [352.1, -489.2],
+      "radius": 8,
+      "ops": { "t": "weathered_white", "ch": 1, "cr": 1, "r": 6, "hSet": 1040, "rc": "#ded8cc", "rt": "sandstone_slab", "mark": { "up": 1, "w4": 1 } }
+    },
+    {
+      "chunk": "c11_8",
+      "xy": [432.9, -405.4],
+      "radius": 8,
+      "ops": { "t": "weathered_white", "ch": 2, "cr": 1, "r": 6, "hSet": 1450, "rc": "#ded8cc", "rt": "sandstone_slab", "mark": { "up": 1, "w4": 1 } }
+    },
+    {
+      "chunk": "c11_9",
+      "xy": [402.4, -388.1],
+      "radius": 8,
+      "ops": { "t": "weathered_white", "ch": 1, "cr": 1, "r": 6, "hSet": 1280, "rc": "#ded8cc", "rt": "sandstone_slab", "mark": { "up": 1, "w4": 1 } }
+    },
+    {
+      "chunk": "c12_12",
+      "xy": [904.8, 1060.5],
+      "radius": 12,
+      "_comment": "Govind Dev Ji main hall: red sandstone + ch 4 + hSet 1400 (mission spec)",
+      "ops": { "t": "red_sandstone", "ch": 4, "cr": 1, "r": 6, "hSet": 1400, "f": 4, "c": "#c8846a", "rc": "#b8836a", "rt": "sandstone_slab", "mark": { "up": 1, "w4": 1 } }
+    },
+    {
+      "chunk": "c12_12",
+      "xy": [947.0, 1062.0],
+      "radius": 28,
+      "ops": { "t": "red_sandstone", "r": 4, "rc": "#b8836a", "rt": "sandstone_slab", "hSet": 990, "c": "#cf9078", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c12_12",
+      "xy": [966.0, 1082.8],
+      "radius": 6,
+      "ops": { "t": "red_sandstone", "r": 4, "rc": "#b8836a", "rt": "sandstone_slab", "hSet": 1070, "c": "#cf9078", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c12_12",
+      "xy": [961.0, 1029.8],
+      "radius": 6,
+      "ops": { "t": "red_sandstone", "r": 4, "rc": "#b8836a", "rt": "sandstone_slab", "hSet": 990, "c": "#cf9078", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c11_11",
+      "xy": [701.0, 461.3],
+      "radius": 10,
+      "_comment": "Shiva Temple: red sandstone upgrade",
+      "ops": { "t": "red_sandstone", "ch": 2, "r": 6, "hSet": 1810, "rc": "#b8836a", "rt": "sandstone_slab", "mark": { "up": 1, "w4": 1 } }
+    },
+    {
+      "chunk": "c11_12",
+      "xy": [724.2, 1141.3],
+      "radius": 8,
+      "_comment": "Ishwar Singh Ji Chatri pavilions: white marble",
+      "ops": { "t": "weathered_white", "ch": 1, "r": 4, "hSet": 980, "rc": "#ded8cc", "rt": "sandstone_slab", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c11_12",
+      "xy": [734.8, 1194.4],
+      "radius": 8,
+      "ops": { "t": "weathered_white", "ch": 1, "r": 4, "hSet": 1200, "rc": "#ded8cc", "rt": "sandstone_slab", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c13_12",
+      "xy": [1354.2, 935.4],
+      "radius": 10,
+      "_comment": "Gemstone Ganesh Museum",
+      "ops": { "t": "commercial", "g": "shopfront_v2", "cr": 1, "r": 3, "hSet": 1050, "f": 3, "c": "#d9c8a4", "rc": "#8a8278", "rt": "gravel_flat", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c14_8",
+      "xy": [1690.0, -706.0],
+      "radius": 10,
+      "_comment": "Pratap Celebrity Wax Museum",
+      "ops": { "t": "commercial", "g": "shopfront_v2", "r": 3, "hSet": 1080, "f": 3, "c": "#bcc6cc", "rc": "#8a9098", "rt": "gravel_flat", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c14_9",
+      "xy": [1711.0, -125.0],
+      "radius": 14,
+      "_comment": "Vashisht Public School courtyard",
+      "ops": { "t": "ochre_residential", "r": 3, "c": "#e0c488", "rc": "#8a8580", "rt": "gravel_flat", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c12_10",
+      "xy": [1098.2, 300.0],
+      "radius": 10,
+      "_comment": "Government Girls Senior Secondary School",
+      "ops": { "t": "ochre_residential", "r": 3, "c": "#e0c488", "rc": "#8a8580", "rt": "gravel_flat", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c11_10",
+      "xy": [693.7, 94.1],
+      "radius": 8,
+      "_comment": "silk shop: fix Overture mis-role (was r=6 monument)",
+      "ops": { "t": "shopfront", "g": "shopfront_v2", "r": 2, "c": "#d6cabb", "rc": "#8a8278", "rt": "gravel_flat", "mark": { "w4": 1 } }
+    },
+    {
+      "chunk": "c12_11",
+      "xy": [818.4, 454.4],
+      "radius": 8,
+      "_comment": "Nice Cafe on the Brahmpuri lane",
+      "ops": { "t": "commercial", "g": "shopfront_v2", "r": 2, "c": "#cfc4b0", "rc": "#8a8278", "rt": "gravel_flat", "mark": { "w4": 1 } }
+    }
+  ],
+  "suppress": [
+    { "xy": [398.7, -431.2], "radius": 35, "_comment": "Gaitor main platform site: clear generic boxes before hero GLB chhatris (named outer tombs outside this radius are kept and upgraded)" }
+  ]
+}
