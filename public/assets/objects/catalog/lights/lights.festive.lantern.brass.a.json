@@ -1,0 +1,331 @@
+{
+  "id": "lights.festive.lantern.brass.a",
+  "label": "Rajasthani Pierced-Brass Hanging Filigree Lantern",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "lantern",
+    "brass",
+    "jaali",
+    "heritage",
+    "jaipur",
+    "exterior",
+    "interior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.26,
+    0.77,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#d4ae58",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "tex": "lights/lantern_jaali_cutout",
+      "color": "#c29644",
+      "roughness": 0.42,
+      "metalness": 0.75,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.9,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#cca454",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#8c2824",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.12,
+          0.46
+        ],
+        [
+          0.13,
+          0.51
+        ],
+        [
+          0.07,
+          0.57
+        ],
+        [
+          0.025,
+          0.61
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.06,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.095,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.11,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "capped": false,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.12,
+          0.46
+        ],
+        [
+          0.13,
+          0.51
+        ],
+        [
+          0.07,
+          0.57
+        ],
+        [
+          0.025,
+          0.61
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.06,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.095,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.11,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.12,
+          0.46
+        ],
+        [
+          0.13,
+          0.51
+        ],
+        [
+          0.07,
+          0.57
+        ],
+        [
+          0.025,
+          0.61
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.06,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.095,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.11,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false,
+      "smooth": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.27,
+      0.0
+    ]
+  },
+  "notes": "Reference: 84cm pierced-brass Rajasthani hanging haveli lantern with onion dome and cutout jaali panels."
+}

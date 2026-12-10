@@ -1,0 +1,247 @@
+{
+  "id": "lights.festive.lantern.table.a",
+  "label": "Brass Glass-Chimney Table Oil Lamp (Chimni)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "lantern",
+    "chimni",
+    "brass",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.145,
+    0.285,
+    0.145
+  ],
+  "materials": [
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#d4ae58",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#ffba52",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff8a24",
+      "emissiveIntensity": 3.2,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#cca454",
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null
+      ]
+    },
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#8c2824",
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.065,
+          0.0
+        ],
+        [
+          0.072,
+          0.04
+        ],
+        [
+          0.058,
+          0.085
+        ],
+        [
+          0.038,
+          0.105
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.032,
+          0.105
+        ],
+        [
+          0.048,
+          0.16
+        ],
+        [
+          0.034,
+          0.24
+        ],
+        [
+          0.03,
+          0.28
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.065,
+          0.0
+        ],
+        [
+          0.072,
+          0.04
+        ],
+        [
+          0.058,
+          0.085
+        ],
+        [
+          0.038,
+          0.105
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.032,
+          0.105
+        ],
+        [
+          0.048,
+          0.16
+        ],
+        [
+          0.034,
+          0.24
+        ],
+        [
+          0.03,
+          0.28
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.065,
+          0.0
+        ],
+        [
+          0.072,
+          0.04
+        ],
+        [
+          0.058,
+          0.085
+        ],
+        [
+          0.038,
+          0.105
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.032,
+          0.105
+        ],
+        [
+          0.048,
+          0.16
+        ],
+        [
+          0.034,
+          0.24
+        ],
+        [
+          0.03,
+          0.28
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.17,
+      0.0
+    ]
+  },
+  "notes": "Reference: 28cm traditional Indian brass-base glass-chimney kerosene table lamp ('chimni')."
+}

@@ -1,0 +1,387 @@
+{
+  "id": "lights.festive.kalash.gate.a",
+  "label": "Shaadi Entrance Illuminated Kalash on Pedestal (1.35m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "kalash",
+    "wedding",
+    "shaadi",
+    "jaipur",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.5,
+    1.345,
+    0.5
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#b82830",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#deb858",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3a6e32",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "color": "#ffe8a6",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffc966",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "royal_crimson",
+      "partColors": [
+        "#b82830",
+        "#deb858",
+        "#3a6e32",
+        "#ffc966"
+      ]
+    },
+    {
+      "name": "marigold_saffron",
+      "partColors": [
+        "#d9841e",
+        "#deb858",
+        "#3a6e32",
+        "#ffd988"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#deb858",
+        "#3a6e32",
+        "#ffc966"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.72,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.05,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.745,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1,
+          0.77
+        ],
+        [
+          0.19,
+          0.92
+        ],
+        [
+          0.17,
+          1.06
+        ],
+        [
+          0.09,
+          1.14
+        ],
+        [
+          0.12,
+          1.18
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.095
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.68
+      ],
+      "pos": [
+        -0.23,
+        0.36,
+        0.23
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.68
+      ],
+      "pos": [
+        -0.23,
+        0.36,
+        -0.23
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.15,
+        0.015
+      ],
+      "pos": [
+        -0.12,
+        1.2,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        32.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.72,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.05,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.745,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1,
+          0.77
+        ],
+        [
+          0.19,
+          0.92
+        ],
+        [
+          0.17,
+          1.06
+        ],
+        [
+          0.09,
+          1.14
+        ],
+        [
+          0.12,
+          1.18
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.68
+      ],
+      "pos": [
+        -0.23,
+        0.36,
+        0.23
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.68
+      ],
+      "pos": [
+        -0.23,
+        0.36,
+        -0.23
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.72,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1,
+          0.77
+        ],
+        [
+          0.19,
+          0.92
+        ],
+        [
+          0.17,
+          1.06
+        ],
+        [
+          0.09,
+          1.14
+        ],
+        [
+          0.12,
+          1.18
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.68
+      ],
+      "pos": [
+        -0.23,
+        0.36,
+        0.23
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.68
+      ],
+      "pos": [
+        -0.23,
+        0.36,
+        -0.23
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x",
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.95,
+      0.24
+    ]
+  },
+  "notes": "Reference: 1.35m Jaipur marriage-garden ('vivah sthal') entrance LED-lit brass Kalash on crimson draped pedestal."
+}

@@ -1,0 +1,263 @@
+{
+  "id": "lights.festive.diya.painted.a",
+  "label": "Jaipur Hand-Painted Festive Diya (Lit)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "diya",
+    "painted",
+    "diwali",
+    "jaipur",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.13,
+    0.08,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#c82e32",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#e0b84c",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#ffba52",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff8a24",
+      "emissiveIntensity": 3.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "vermilion_gold",
+      "partColors": [
+        "#c82e32",
+        "#e0b84c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#e0b84c",
+        null
+      ]
+    },
+    {
+      "name": "peacock_teal",
+      "partColors": [
+        "#247880",
+        "#e0b84c",
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        "#e08a20",
+        "#c82e32",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.038,
+          0.0
+        ],
+        [
+          0.064,
+          0.024
+        ],
+        [
+          0.05,
+          0.038
+        ],
+        [
+          0.06,
+          0.04
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.015,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.036
+      ],
+      "seg": 6,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.038,
+          0.0
+        ],
+        [
+          0.064,
+          0.024
+        ],
+        [
+          0.05,
+          0.038
+        ],
+        [
+          0.06,
+          0.04
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.015,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.036
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.038,
+          0.0
+        ],
+        [
+          0.064,
+          0.024
+        ],
+        [
+          0.05,
+          0.038
+        ],
+        [
+          0.06,
+          0.04
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.015,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.036
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.065,
+      0.036
+    ]
+  },
+  "notes": "Reference: 13cm brightly painted Rajasthani Diwali terracotta diya with gold rim and glowing flame."
+}
