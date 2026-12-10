@@ -145,6 +145,180 @@ def offset_point(line, d, side, off):
     return p.x - dy * off * side, p.y + dx * off * side
 
 
+
+def _largest_poly(g):
+    if g is None or g.is_empty:
+        return None
+    tid = shapely.get_type_id(g)
+    if tid == 3:
+        return g
+    if tid in (4, 7):
+        polys = [p for p in g.geoms if shapely.get_type_id(p) == 3]
+        if polys:
+            return max(polys, key=lambda p: p.area)
+    return None
+
+
+def dedup_chunk_buildings(b_list, min_overlap_m2=1.0, min_area_m2=4.0):
+    """W11 (BUG-0024): deterministic, idempotent shapely pairwise overlap
+    resolution per chunk (chunk-local cm footprints).
+
+    - Ignores intersections < min_overlap_m2 (default 1.0 m^2).
+    - Never drops or modifies upper-story building_parts (mh > 0) or hero
+      records (hx / up).
+    - Priority: protected (hx/up) first, then larger area, then centroid (x,z).
+    - If smaller's centroid is inside larger and overlap >= 50% of smaller -> drop.
+    - Otherwise clips smaller against larger (+2 cm guard against cm quantization
+      re-overlap), keeping largest polygon part, or dropping if < min_area_m2.
+    Returns (deduped_list, dropped_count, trimmed_count).
+    """
+    n = len(b_list)
+    if n < 2:
+        return b_list, 0, 0
+
+    geoms = [None] * n
+    areas = [0.0] * n
+    protected = [False] * n
+    for idx, b in enumerate(b_list):
+        if b.get("mh", 0) > 0:
+            protected[idx] = True
+            continue
+        p = b.get("p", [])
+        if len(p) < 6:
+            continue
+        coords = [(p[k] / 100.0, p[k + 1] / 100.0) for k in range(0, len(p), 2)]
+        g = shapely.Polygon(coords)
+        if not g.is_valid:
+            g = _largest_poly(shapely.make_valid(g))
+        if g is None or g.area < min_area_m2:
+            continue
+        geoms[idx] = g
+        areas[idx] = g.area
+        if b.get("hx") or b.get("up"):
+            protected[idx] = True
+
+    active = [idx for idx in range(n) if geoms[idx] is not None]
+    if len(active) < 2:
+        return b_list, 0, 0
+
+    order = sorted(
+        active,
+        key=lambda idx: (
+            0 if protected[idx] else 1,
+            -areas[idx],
+            round(geoms[idx].centroid.x, 3),
+            round(geoms[idx].centroid.y, 3),
+        ),
+    )
+
+    active_geoms = [geoms[idx] for idx in order]
+    tree = shapely.STRtree(active_geoms)
+    left, right = tree.query(active_geoms, predicate="intersects")
+
+    blockers = defaultdict(list)
+    for a, b_pos in zip(left, right):
+        if a < b_pos:
+            blockers[b_pos].append(a)
+
+    dropped = set()
+    trimmed = set()
+    for pos_lo in sorted(blockers.keys()):
+        idx_lo = order[pos_lo]
+        if protected[idx_lo]:
+            continue
+        g_lo = geoms[idx_lo]
+        if g_lo is None:
+            continue
+        changed = False
+        for pos_hi in blockers[pos_lo]:
+            idx_hi = order[pos_hi]
+            if idx_hi in dropped:
+                continue
+            g_hi = geoms[idx_hi]
+            if g_hi is None or not g_lo.intersects(g_hi):
+                continue
+            inter = g_lo.intersection(g_hi)
+            if inter.area < min_overlap_m2:
+                continue
+            if g_hi.contains(g_lo.centroid) and inter.area >= 0.5 * g_lo.area:
+                g_lo = None
+                dropped.add(idx_lo)
+                break
+            diff = _largest_poly(g_lo.difference(g_hi.buffer(0.02)))
+            if diff is None or diff.area < min_area_m2:
+                g_lo = None
+                dropped.add(idx_lo)
+                break
+            g_lo = diff
+            changed = True
+        if g_lo is not None and changed:
+            geoms[idx_lo] = g_lo
+            trimmed.add(idx_lo)
+
+    out = []
+    for idx, b in enumerate(b_list):
+        if idx in dropped:
+            continue
+        if idx in trimmed:
+            g = _largest_poly(shapely.simplify(geoms[idx], 0.1))
+            if g is None or g.area < min_area_m2:
+                dropped.add(idx)
+                continue
+            coords = list(g.exterior.coords)[:-1]
+            lx = [min(40000, max(0, int(round(x * 100)))) for x, _ in coords]
+            lz = [min(40000, max(0, int(round(z * 100)))) for _, z in coords]
+            flat = dedupe_flat(lx, lz)
+            if len(flat) >= 6 and flat[0] == flat[-2] and flat[1] == flat[-1]:
+                flat = flat[:-2]
+            if len(flat) < 6:
+                dropped.add(idx)
+                continue
+            b2 = dict(b)
+            b2["p"] = flat
+            out.append(b2)
+        else:
+            out.append(b)
+    return out, len(dropped), len(trimmed)
+
+
+def dedup_existing_chunks(dry_run=False, report_path=None):
+    """Standalone idempotent pass over public/world/chunks/c*_*.json.gz."""
+    per_chunk = {}
+    tot_dropped = tot_trimmed = 0
+    for j in range(common.GRID_N):
+        for i in range(common.GRID_N):
+            fp = os.path.join(common.CHUNKS, f"c{i}_{j}.json.gz")
+            if not os.path.exists(fp):
+                continue
+            with gzip.open(fp, "rt", encoding="utf-8") as f:
+                obj = json.load(f)
+            bs = obj.get("b", [])
+            new_bs, d, t = dedup_chunk_buildings(bs)
+            if d or t:
+                per_chunk[f"c{i}_{j}"] = {"dropped": d, "trimmed": t, "before": len(bs), "after": len(new_bs)}
+                tot_dropped += d
+                tot_trimmed += t
+                if not dry_run:
+                    obj["b"] = new_bs
+                    data = json.dumps(obj, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+                    blob = gzip.compress(data, compresslevel=9, mtime=0)
+                    with open(fp, "wb") as f:
+                        f.write(blob)
+    summary = {
+        "dry_run": dry_run,
+        "chunks_modified": len(per_chunk),
+        "total_dropped": tot_dropped,
+        "total_trimmed": tot_trimmed,
+        "per_chunk": per_chunk,
+    }
+    if report_path:
+        os.makedirs(os.path.dirname(os.path.abspath(report_path)), exist_ok=True)
+        with open(report_path, "w", encoding="utf-8") as f:
+            json.dump(summary, f, indent=2)
+    print(f"[02-dedup] dry_run={dry_run} chunks={len(per_chunk)} dropped={tot_dropped} trimmed={tot_trimmed}")
+    return summary
+
+
 # ================================================================ main =======
 def main():
     meta = common.read_meta()
@@ -225,6 +399,7 @@ def main():
                 if isinstance(nm, str) and nm:
                     e["nm"] = nm[:48]
                 b_list.append(e)
+            b_list, _dd, _dt = dedup_chunk_buildings(b_list)
             stats["buildings"] += len(b_list)
 
             # ---------------- roads (clipped; shared edges in both chunks) ------
@@ -464,4 +639,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--dedup-existing" in sys.argv:
+        dry = "--dry-run" in sys.argv
+        rep = None
+        if "--report" in sys.argv:
+            ridx = sys.argv.index("--report")
+            if ridx + 1 < len(sys.argv):
+                rep = sys.argv[ridx + 1]
+        dedup_existing_chunks(dry_run=dry, report_path=rep)
+    else:
+        main()
