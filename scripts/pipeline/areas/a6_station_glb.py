@@ -174,11 +174,12 @@ def write_glb(path, m: Mesh):
     def pad(b):
         return b + b"\x00" * ((4 - len(b) % 4) % 4)
 
-    blob = b""
+    blob = bytearray()
     views = []
 
     def add_view(data):
         off = len(blob)
+        blob.extend(data)
         views.append((off, len(data)))
         return len(views) - 1
 
@@ -186,7 +187,6 @@ def write_glb(path, m: Mesh):
     v_nor = add_view(nor)
     v_col = add_view(col)
     v_idx = add_view(idx)
-    blob = pos + nor + col + idx
     # glTF requires buffer lengths aligned? Views may be tightly packed; pad tail
     bin_len = len(blob)
 
