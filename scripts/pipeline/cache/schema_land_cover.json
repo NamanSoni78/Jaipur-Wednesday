@@ -1,0 +1,9 @@
+[
+ "id:string",
+ "subtype:string",
+ "cartography:struct<prominence: int32, min_zoom: int32, max_zoom: int32, sort_key: int32>",
+ "geometry:binary",
+ "sources:list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>, provider: string, resource: string, version: string>>",
+ "version:int32",
+ "bbox:struct<xmin: double, xmax: double, ymin: double, ymax: double>"
+]

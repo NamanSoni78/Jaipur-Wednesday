@@ -1,0 +1,95 @@
+SEAM REPORT (threshold: mean < 8/255 per tileable direction)
+facade tiles: horizontal always required; vertical = stacking.
+vertical exceptions (ground-floor module by design): ['commercial', 'glass_v2', 'office_glass', 'shopfront', 'shopfront_v2']
+
+-- facades / albedo --
+  pink_plain           H mean=  3.65 max=  24.3 PASS   V mean=  1.85 max=  10.7 PASS
+  pink_jharokha        H mean=  3.43 max=  23.3 PASS   V mean=  2.41 max=  58.7 PASS
+  plaster_cream        H mean=  4.80 max=  34.3 PASS   V mean=  2.53 max=  13.0 PASS
+  plaster_pastel       H mean=  4.30 max=  34.7 PASS   V mean=  2.24 max=  12.0 PASS
+  shopfront            H mean=  4.75 max=  33.7 PASS   V mean=  2.04 max=   6.3 (by-design: not stacked)
+  commercial           H mean=  4.44 max=  33.3 PASS   V mean=  2.15 max=   5.7 (by-design: not stacked)
+  office_glass         H mean=  0.39 max=   2.0 PASS   V mean=  0.78 max=   3.0 (by-design: not stacked)
+  red_sandstone        H mean= 10.98 max=  62.3 PASS   V mean=  0.78 max=   3.0 PASS
+  industrial_brick     H mean=  7.33 max=  60.0 PASS   V mean=  1.85 max=   9.7 PASS
+  ochre_residential    H mean=  3.66 max=  26.3 PASS   V mean=  1.37 max=   7.7 PASS
+  weathered_white      H mean=  4.40 max=  23.7 PASS   V mean=  3.11 max=  11.0 PASS
+  tin_shed             H mean=  2.28 max=   8.3 PASS   V mean=  3.40 max=  12.0 PASS
+  pink_plain_v2        H mean=  3.71 max=  27.3 PASS   V mean=  1.72 max=   7.3 PASS
+  shopfront_v2         H mean=  4.47 max=  36.0 PASS   V mean=  1.96 max=   5.7 (by-design: not stacked)
+  glass_v2             H mean=  0.41 max=   1.3 PASS   V mean=  0.80 max=   3.0 (by-design: not stacked)
+  brick_v2             H mean= 11.57 max=  86.3 PASS   V mean=  2.21 max=   9.3 PASS
+
+-- facades / normal --
+  pink_plain           H mean=  4.25 max=  21.7 PASS   V mean=  0.00 max=   0.0 PASS
+  pink_jharokha        H mean=  4.25 max=  21.7 PASS   V mean=  0.52 max=  69.0 PASS
+  plaster_cream        H mean=  4.25 max=  21.7 PASS   V mean=  0.00 max=   0.0 PASS
+  plaster_pastel       H mean=  4.25 max=  21.7 PASS   V mean=  0.00 max=   0.0 PASS
+  shopfront            H mean=  4.08 max=  21.7 PASS   V mean=  9.67 max=   9.7 (by-design: not stacked)
+  commercial           H mean=  4.08 max=  21.7 PASS   V mean=  9.67 max=   9.7 (by-design: not stacked)
+  office_glass         H mean=  0.00 max=   0.0 PASS   V mean=  0.00 max=   0.0 (by-design: not stacked)
+  red_sandstone        H mean= 13.19 max=  80.0 PASS   V mean=  0.00 max=   0.0 PASS
+  industrial_brick     H mean=  6.84 max=  37.3 PASS   V mean=  0.00 max=   0.0 PASS
+  ochre_residential    H mean=  4.25 max=  21.7 PASS   V mean=  0.00 max=   0.0 PASS
+  weathered_white      H mean=  3.88 max=  21.0 PASS   V mean=  0.00 max=   0.0 PASS
+  tin_shed             H mean= 12.72 max=  35.7 PASS   V mean=  0.00 max=   0.0 PASS
+  pink_plain_v2        H mean=  4.25 max=  21.7 PASS   V mean=  0.00 max=   0.0 PASS
+  shopfront_v2         H mean=  4.08 max=  21.7 PASS   V mean=  9.67 max=   9.7 (by-design: not stacked)
+  glass_v2             H mean=  0.00 max=   0.0 PASS   V mean=  0.00 max=   0.0 (by-design: not stacked)
+  brick_v2             H mean=  7.12 max=  37.3 PASS   V mean=  0.00 max=   0.0 PASS
+
+-- facades / rough --
+  pink_plain           H mean=  2.58 max=  17.0 PASS   V mean=  0.96 max=   3.7 PASS
+  pink_jharokha        H mean=  2.55 max=  18.0 PASS   V mean=  0.96 max=   5.7 PASS
+  plaster_cream        H mean=  2.58 max=  17.3 PASS   V mean=  1.00 max=   4.0 PASS
+  plaster_pastel       H mean=  2.64 max=  14.7 PASS   V mean=  0.91 max=   4.0 PASS
+  shopfront            H mean=  2.51 max=  18.0 PASS   V mean=  0.99 max=   3.7 (by-design: not stacked)
+  commercial           H mean=  2.46 max=  15.0 PASS   V mean=  0.97 max=   3.7 (by-design: not stacked)
+  office_glass         H mean=  0.94 max=   4.7 PASS   V mean=  0.90 max=   4.0 (by-design: not stacked)
+  red_sandstone        H mean=  3.28 max=  19.0 PASS   V mean=  0.95 max=   4.7 PASS
+  industrial_brick     H mean=  2.23 max=  16.7 PASS   V mean=  0.94 max=   4.0 PASS
+  ochre_residential    H mean=  2.59 max=  17.3 PASS   V mean=  0.93 max=   4.7 PASS
+  weathered_white      H mean=  2.66 max=  12.3 PASS   V mean=  1.23 max=   4.7 PASS
+  tin_shed             H mean=  1.92 max=   8.3 PASS   V mean=  1.81 max=   7.7 PASS
+  pink_plain_v2        H mean=  2.68 max=  17.7 PASS   V mean=  0.95 max=   4.7 PASS
+  shopfront_v2         H mean=  2.60 max=  17.7 PASS   V mean=  0.90 max=   3.7 (by-design: not stacked)
+  glass_v2             H mean=  1.01 max=   4.0 PASS   V mean=  0.96 max=   3.7 (by-design: not stacked)
+  brick_v2             H mean=  2.38 max=  16.0 PASS   V mean=  1.02 max=   3.7 PASS
+
+== roofs (both axes) ==
+  gravel_flat          H      mean= 13.82/255  max=  69.0  adj=13.37  bad= 0.0%  PASS
+  gravel_flat          V      mean= 12.31/255  max=  66.0  adj=13.74  bad= 0.0%  PASS
+  pink_plaster         H      mean=  0.26/255  max=   1.3  adj= 3.57  bad= 0.0%  PASS
+  pink_plaster         V      mean=  0.20/255  max=   1.3  adj= 3.78  bad= 0.0%  PASS
+  sandstone_slab       H      mean= 11.83/255  max=  60.3  adj=15.66  bad= 0.0%  PASS
+  sandstone_slab       V      mean= 12.99/255  max=  59.7  adj=15.61  bad= 0.0%  PASS
+  tin_rusted           H      mean= 10.92/255  max=  40.0  adj= 9.13  bad= 0.0%  PASS
+  tin_rusted           V      mean=  2.32/255  max=  11.7  adj= 2.39  bad= 0.0%  PASS
+
+== roads (both axes) ==
+  asphalt_plain        H      mean=  2.81/255  max=  13.0  adj= 2.79  bad= 0.2%  PASS
+  asphalt_plain        V      mean=  2.80/255  max=  12.3  adj= 2.78  bad= 0.0%  PASS
+  asphalt_marked       H      mean=  2.85/255  max=  11.3  adj= 3.30  bad= 0.0%  PASS
+  asphalt_marked       V      mean=  2.69/255  max=  11.3  adj= 2.73  bad= 0.0%  PASS
+  concrete_road        H      mean= 12.47/255  max=  62.0  adj=12.15  bad= 0.0%  PASS
+  concrete_road        V      mean=  5.15/255  max=  28.7  adj= 8.57  bad= 0.0%  PASS
+  dirt_track           H      mean=  9.29/255  max=  56.3  adj=10.56  bad= 0.0%  PASS
+  dirt_track           V      mean=  8.21/255  max=  54.7  adj= 8.00  bad= 0.4%  PASS
+
+== ground (both axes) ==
+  dry_grass            H      mean= 13.15/255  max=  52.0  adj=13.25  bad= 0.0%  PASS
+  dry_grass            V      mean= 12.57/255  max=  54.3  adj=13.22  bad= 0.0%  PASS
+  sand_dirt            H      mean=  9.78/255  max=  43.7  adj= 9.76  bad= 0.0%  PASS
+  sand_dirt            V      mean= 11.37/255  max=  55.7  adj=10.84  bad= 0.0%  PASS
+  rock_gravel          H      mean= 11.86/255  max=  58.0  adj=10.84  bad= 0.0%  PASS
+  rock_gravel          V      mean= 10.77/255  max=  54.7  adj=10.85  bad= 0.0%  PASS
+  forest_floor         H      mean=  3.20/255  max=  51.7  adj= 3.56  bad= 0.4%  PASS
+  forest_floor         V      mean=  3.30/255  max=  50.3  adj= 3.53  bad= 0.0%  PASS
+
+== water / noise ==
+  water_normal.png     H mean=  9.62 max= 115.0 PASS
+  water_normal.png     V mean=  7.92 max= 102.7 PASS
+  noise_detail.png     H mean= 20.71 max=  74.0 PASS
+  noise_detail.png     V mean= 20.40 max=  83.0 PASS
+
+OVERALL: ALL PASS

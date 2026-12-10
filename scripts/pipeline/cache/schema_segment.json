@@ -1,0 +1,23 @@
+[
+ "id:string",
+ "names:struct<primary: string, common: map<string, string ('common')>, rules: list<element: struct<variant: string, language: string, perspectives: struct<mode: string, countries: list<element: string>>, value: string, between: list<element: double>, side: string>>>",
+ "subtype:string",
+ "class:string",
+ "subclass:string",
+ "subclass_rules:list<element: struct<value: string, between: list<element: double>>>",
+ "connectors:list<element: struct<connector_id: string, at: double>>",
+ "road_surface:list<element: struct<value: string, between: list<element: double>>>",
+ "road_flags:list<element: struct<values: list<element: string>, between: list<element: double>>>",
+ "rail_flags:list<element: struct<values: list<element: string>, between: list<element: double>>>",
+ "width_rules:list<element: struct<value: double, between: list<element: double>>>",
+ "level_rules:list<element: struct<value: int32, between: list<element: double>>>",
+ "access_restrictions:list<element: struct<access_type: string, when: struct<during: string, heading: string, using: list<element: string>, recognized: list<element: string>, mode: list<element: string>, vehicle: list<element: struct<dimension: string, comparison: string, value: double, unit: string>>>, between: list<element: double>>>",
+ "speed_limits:list<element: struct<min_speed: struct<value: int32, unit: string>, max_speed: struct<value: int32, unit: string>, is_max_speed_variable: bool, when: struct<during: string, heading: string, using: list<element: string>, recognized: list<element: string>, mode: list<element: string>, vehicle: list<element: struct<dimension: string, comparison: string, value: double, unit: string>>>, between: list<element: double>>>",
+ "prohibited_transitions:list<element: struct<sequence: list<element: struct<connector_id: string, segment_id: string>>, final_heading: string, when: struct<heading: string, during: string, using: list<element: string>, recognized: list<element: string>, mode: list<element: string>, vehicle: list<element: struct<dimension: string, comparison: string, value: double, unit: string>>>, between: list<element: double>>>",
+ "routes:list<element: struct<name: string, network: string, ref: string, symbol: string, wikidata: string, between: list<element: double>>>",
+ "destinations:list<element: struct<labels: list<element: struct<value: string, type: string>>, symbols: list<element: string>, from_connector_id: string, to_segment_id: string, to_connector_id: string, when: struct<heading: string>, final_heading: string>>",
+ "sources:list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>, provider: string, resource: string, version: string>>",
+ "geometry:binary",
+ "version:int32",
+ "bbox:struct<xmin: double, xmax: double, ymin: double, ymax: double>"
+]

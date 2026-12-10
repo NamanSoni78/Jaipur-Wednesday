@@ -1,0 +1,18 @@
+[
+ "id:string",
+ "geometry:binary",
+ "confidence:double",
+ "websites:list<element: string>",
+ "emails:list<element: string>",
+ "socials:list<element: string>",
+ "phones:list<element: string>",
+ "brand:struct<wikidata: string, names: struct<primary: string, common: map<string, string ('common')>, rules: list<element: struct<variant: string, language: string, perspectives: struct<mode: string, countries: list<element: string>>, value: string, between: list<element: double>, side: string>>>>",
+ "addresses:list<element: struct<freeform: string, locality: string, postcode: string, region: string, country: string>>",
+ "names:struct<primary: string, common: map<string, string ('common')>, rules: list<element: struct<variant: string, language: string, perspectives: struct<mode: string, countries: list<element: string>>, value: string, between: list<element: double>, side: string>>>",
+ "sources:list<element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, confidence: double, between: list<element: double>, provider: string, resource: string, version: string>>",
+ "operating_status:string",
+ "basic_category:string",
+ "taxonomy:struct<primary: string, hierarchy: list<element: string>, alternates: list<element: string>>",
+ "version:int32",
+ "bbox:struct<xmin: double, xmax: double, ymin: double, ymax: double>"
+]
