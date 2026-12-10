@@ -1,0 +1,205 @@
+{
+  "id": "walls_gates.wall.stepped.a",
+  "label": "Stepped-Top Boundary Wall (site slope)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "wall",
+    "slope",
+    "class:default"
+  ],
+  "bbox": [
+    3.06,
+    2.5,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.18,
+        0.24000000000000002
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.62,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.99,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.09,
+        0.26
+      ],
+      "pos": [
+        0,
+        1.7550000000000001,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.62,
+        0.2
+      ],
+      "pos": [
+        0,
+        2.1999999999999997,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.09,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.455,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.8,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.7,
+        0.2
+      ],
+      "pos": [
+        0,
+        2.15,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.5,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.25,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Stepped top for sloped sites: 1.8m then 2.5m with a shelf — how compound walls follow Jaipur's sloping lanes (e.g. Ghat ki Guni). Steps keep courses level instead of raking."
+}
