@@ -1,0 +1,332 @@
+{
+  "id": "signage.hoarding.unipole.mini.a",
+  "label": "Road-Median Mini Unipole Kiosk Ad Board",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "hoarding",
+    "unipole",
+    "billboard",
+    "highway",
+    "exterior",
+    "class:default",
+    "lit",
+    "emissive",
+    "night"
+  ],
+  "bbox": [
+    1.8,
+    3.665,
+    1.88
+  ],
+  "materials": [
+    {
+      "tex": "signage/hoard_saree_a",
+      "color": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.0,
+      "emissive": "#ffeedd",
+      "emissiveIntensity": 1.4
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#4d535c",
+      "roughness": 0.68,
+      "metalness": 0.58
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#fff5dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffda99",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite_steel",
+      "partColors": [
+        null,
+        "#43484f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_galv",
+      "partColors": [
+        null,
+        "#7f8790",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        null,
+        "#6e2a34",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.55,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.3,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.75,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.404,
+        0.26,
+        0.48
+      ],
+      "pos": [
+        0,
+        2.38,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.692,
+        0.08,
+        0.65
+      ],
+      "pos": [
+        0,
+        2.14,
+        0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        1.2,
+        0.22
+      ],
+      "pos": [
+        0,
+        3.02,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.66,
+        1.06
+      ],
+      "pos": [
+        0,
+        3.02,
+        0.24
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.75
+      ],
+      "pos": [
+        -0.54,
+        3.64,
+        0.5
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        -0.54,
+        3.6,
+        0.86
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.75
+      ],
+      "pos": [
+        0.54,
+        3.64,
+        0.5
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        0.54,
+        3.6,
+        0.86
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.55,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.3,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.75,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        1.2,
+        0.22
+      ],
+      "pos": [
+        0,
+        3.02,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.66,
+        1.06
+      ],
+      "pos": [
+        0,
+        3.02,
+        0.28
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.3,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.75,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        1.2,
+        0.26
+      ],
+      "pos": [
+        0,
+        3.02,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.66,
+        1.06
+      ],
+      "pos": [
+        0,
+        3.02,
+        0.27
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      3.55,
+      0.9
+    ]
+  },
+  "notes": "Reference: Indian arterial single-column unipole billboard (1.8x1.2m board on 2.2m steel mast with concrete pedestal & maintenance deck). Artwork: signage/hoard_saree_a at 128px (justified for text legibility). "
+}
