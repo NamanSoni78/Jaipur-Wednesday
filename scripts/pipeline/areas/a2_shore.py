@@ -210,6 +210,47 @@ def split_at_stairs(segs, stair_pts, gap=2.5):
     return out
 
 
+def split_at_buildings(segs, clear=CLEAR_B, pad=1.5, min_len=6.0):
+    """Cut segments around any building footprint within `clear` of the
+    line (sampled every 0.5 m; blocked runs widened by `pad`). Pieces
+    shorter than min_len drop. Ghat lines thus part around shore houses
+    instead of slicing through them (the corner-only collision bug was
+    caught by research/qa/areas/verify_ghats.js)."""
+    out = []
+    for A, B in segs:
+        ax, az = A
+        dx, dz = B[0] - ax, B[1] - az
+        ln = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / ln, dz / ln
+        nsamp = int(ln * 2) + 1
+        blocked = [point_blocked(ax + ux * (i * 0.5), az + uz * (i * 0.5),
+                                 clear) for i in range(nsamp)]
+        if not any(blocked):
+            out.append((A, B))
+            continue
+        pieces = []
+        start = 0.0
+        i = 0
+        while i < nsamp:
+            if blocked[i]:
+                j = i
+                while j + 1 < nsamp and blocked[j + 1]:
+                    j += 1
+                t0 = max(0.0, i * 0.5 - pad)
+                t1 = min(ln, j * 0.5 + pad)
+                pieces.append((start, t0))
+                start = t1
+                i = j + 1
+            else:
+                i += 1
+        pieces.append((start, ln))
+        for s, e in pieces:
+            if e - s >= min_len:
+                out.append(((ax + ux * s, az + uz * s),
+                            (ax + ux * e, az + uz * e)))
+    return out
+
+
 def inward_normal(polys, A, B):
     """unit normal of AB pointing to LAND (away from the lake union)."""
     dx, dz = B[0] - A[0], B[1] - A[1]
@@ -252,7 +293,21 @@ def footprints():
 
 
 def quad_blocked(qp):
-    """True if any footprint edge comes within CLEAR_B of the quad."""
+    """True if any footprint edge comes within CLEAR_B of the quad.
+    Samples every quad EDGE at <=1 m intervals (corner-only testing misses
+    mid-span obstacles on 40 m walls — caught by verify_ghats.js)."""
+    # sample points along the quad perimeter
+    samples = []
+    n = len(qp)
+    for k in range(n):
+        a = qp[k]
+        b = qp[(k + 1) % n]
+        ln = math.hypot(b[0] - a[0], b[1] - a[1])
+        steps = max(1, int(math.ceil(ln)))
+        for s in range(steps + 1):
+            t = s / steps
+            samples.append((a[0] + (b[0] - a[0]) * t,
+                            a[1] + (b[1] - a[1]) * t))
     for fp in footprints():
         fmin_x = min(p[0] for p in fp) - CLEAR_B
         fmax_x = max(p[0] for p in fp) + CLEAR_B
@@ -262,12 +317,12 @@ def quad_blocked(qp):
                 or max(p[1] for p in qp) < fmin_z
                 or min(p[1] for p in qp) > fmax_z):
             continue              # bbox reject
-        n = len(fp)
-        for k in range(n):
+        m = len(fp)
+        for k in range(m):
             a = fp[k]
-            bb = fp[(k + 1) % n]
-            for p in qp:
-                if C.seg_dist(p[0], p[1], a[0], a[1], bb[0], bb[1]) < CLEAR_B:
+            bb = fp[(k + 1) % m]
+            for px, pz in samples:
+                if C.seg_dist(px, pz, a[0], a[1], bb[0], bb[1]) < CLEAR_B:
                     return True
     return False
 
@@ -390,9 +445,11 @@ def main():
     print(f"stair anchors: {len(stair_pts)}")
 
     # cut a 5 m gap in every run's segments at each stair anchor lying on
-    # them (the stair block pierces all three lines, as at real ghats)
+    # them (the stair block pierces all three lines, as at real ghats),
+    # then split around buildings (ghats part around shore structures)
     for r in runs:
         r["segs"] = split_at_stairs(r["segs"], stair_pts)
+        r["segs"] = split_at_buildings(r["segs"])
 
     # ---- 3. ghat lines + stairs ----
     stats = {"lines": 0, "stairs": 0, "skipped": 0}
