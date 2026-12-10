@@ -1,0 +1,326 @@
+{
+  "id": "roads.seg.4l_14m_5m_undivided",
+  "label": "Four-Lane Undivided Boulevard 14m × 5m",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "segment",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "four-lane",
+    "walled-city"
+  ],
+  "bbox": [
+    14.3,
+    0.15,
+    5.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/asphalt_jaipur_a",
+      "color": "#b8b3aa",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d8908e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e4dfd2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#dca424",
+      "roughness": 0.76,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_kerb",
+      "partColors": [
+        "#b2ada3",
+        "#d98c96",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        14.0,
+        0.04,
+        5.0
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        5.0
+      ],
+      "pos": [
+        -7.075,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1,
+        5.0
+      ],
+      "pos": [
+        -0.11,
+        0.044,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        5.0
+      ],
+      "pos": [
+        -6.78,
+        0.044,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        14.0,
+        0.04,
+        5.0
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        5.0
+      ],
+      "pos": [
+        -7.075,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1,
+        5.0
+      ],
+      "pos": [
+        -0.11,
+        0.044,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        5.0
+      ],
+      "pos": [
+        -6.78,
+        0.044,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        14.0,
+        0.04,
+        5.0
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        5.0
+      ],
+      "pos": [
+        -7.075,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        5.0
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "start": [
+      0.0,
+      0.04,
+      -2.5
+    ],
+    "end": [
+      0.0,
+      0.04,
+      2.5
+    ]
+  },
+  "notes": "Wide 14m undivided Walled City bazaar boulevard (Johari Bazaar / Chaura Rasta) with double yellow centerline and pink sandstone kerbs; 5m module."
+}

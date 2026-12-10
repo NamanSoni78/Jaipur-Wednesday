@@ -1,0 +1,270 @@
+{
+  "id": "roads.seg.1l_10m_tire_worn",
+  "label": "Single-Lane Road 3.5m × 10m (Tire-Worn)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "segment",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "single-lane",
+    "weathered"
+  ],
+  "bbox": [
+    3.8,
+    0.15,
+    10.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/asphalt_tire_polish_a",
+      "color": "#b8b3aa",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c4beb3",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e4dfd2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#dca424",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/tire_polish_cutout",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.0,
+      "side": "double",
+      "transparent": true,
+      "opacity": 0.42
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_kerb",
+      "partColors": [
+        "#b2ada3",
+        "#d98c96",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.5,
+        0.04,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        10.0
+      ],
+      "pos": [
+        -1.825,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.042,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.5,
+        0.04,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        10.0
+      ],
+      "pos": [
+        -1.825,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.5,
+        0.04,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        10.0
+      ],
+      "pos": [
+        -1.825,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "start": [
+      0.0,
+      0.04,
+      -5.0
+    ],
+    "end": [
+      0.0,
+      0.04,
+      5.0
+    ]
+  },
+  "notes": "Single-lane 3.5m road with twin center-of-lane tire-polish oil sheen decals; 10m flush module."
+}
