@@ -1,0 +1,254 @@
+{
+  "id": "windows.jaali.glass.wine.panel",
+  "label": "Square Glass-Inlay Jali (wine)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "jaali",
+    "glass",
+    "inlay",
+    "heritage",
+    "interior"
+  ],
+  "bbox": [
+    1.12,
+    0.92,
+    0.144
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#c8b088",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/glass_inlay_flat",
+      "color": "#ffffff",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.65
+    },
+    {
+      "tex": "windows/jaali_starcross_b_cutout",
+      "color": "#d8c8a8",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#161210",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.9,
+        0.14
+      ],
+      "pos": [
+        -0.5,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.74
+      ],
+      "pos": [
+        0,
+        0.45,
+        -0.004
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.76
+      ],
+      "pos": [
+        0,
+        0.45,
+        0.008
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.76
+      ],
+      "pos": [
+        0,
+        0.45,
+        -0.05
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.9,
+        0.14
+      ],
+      "pos": [
+        -0.5,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.9,
+        0.14
+      ],
+      "pos": [
+        -0.5,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "wine_std",
+      "partColors": [
+        null,
+        "#ffffff",
+        "#d8c8a8",
+        null
+      ]
+    },
+    {
+      "name": "ruby",
+      "partColors": [
+        null,
+        "#ffffff",
+        "#d8c8a8",
+        null
+      ]
+    }
+  ],
+  "notes": "Square glass-inlay jali panel: colored glass texture (glass_inlay_flat SVG: quatrefoil + diamond lead came) behind a star-cross lattice — a smaller interior/screen version of the heritage glass jaali. 0.9x0.9m."
+}

@@ -1,0 +1,328 @@
+{
+  "id": "windows.safety.wired.s",
+  "label": "Wired Safety Glass Window (s)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "safety",
+    "wired",
+    "industrial",
+    "factory",
+    "exterior"
+  ],
+  "bbox": [
+    0.9,
+    1.1,
+    0.094
+  ],
+  "materials": [
+    {
+      "color": "#7a8088",
+      "roughness": 0.55,
+      "metalness": 0.5
+    },
+    {
+      "color": "#c8d4dc",
+      "roughness": 0.35,
+      "metalness": 0.1,
+      "transparent": true,
+      "opacity": 0.55
+    },
+    {
+      "color": "#22262a",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "color": "#a8b4bc",
+      "roughness": 0.4,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.1,
+        0.06
+      ],
+      "pos": [
+        -0.425,
+        0.55,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        0.98
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.96
+      ],
+      "pos": [
+        0,
+        0.55,
+        0.004
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.96
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.004
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          5
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.1,
+        0.06
+      ],
+      "pos": [
+        -0.425,
+        0.55,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        0.98
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.96
+      ],
+      "pos": [
+        0,
+        0.55,
+        0.004
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.96
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.004
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          5
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.1,
+        0.06
+      ],
+      "pos": [
+        -0.425,
+        0.55,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_steel",
+      "partColors": [
+        "#7a8088",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_blue",
+      "partColors": [
+        "#3a5f7d",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Factory/warehouse window with wired safety glass: steel frame + faint diamond wire mesh between two glass layers, semi-translucent. Ref: Sanganer industrial units, godown windows. The mesh reads under golden-hour raking light. 0.9x1.1m."
+}

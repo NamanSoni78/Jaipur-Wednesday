@@ -1,0 +1,189 @@
+{
+  "id": "windows.jaali.band.hexagon",
+  "label": "Stone Jaali Frieze Band — Hexagon",
+  "category": "windows",
+  "tags": [
+    "window",
+    "jaali",
+    "band",
+    "frieze",
+    "facade",
+    "heritage",
+    "exterior"
+  ],
+  "bbox": [
+    2.0,
+    0.4,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#d0c0a0",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_hexagon_a_cutout",
+      "color": "#dccfae",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#1a140e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.01
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.2,
+        -0.04
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream",
+      "partColors": [
+        "#d0c0a0",
+        "#dccfae",
+        null
+      ]
+    },
+    {
+      "name": "pink_paint",
+      "partColors": [
+        "#e8a0ac",
+        "#eab8c0",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#c99a56",
+        "#dcb078",
+        null
+      ]
+    }
+  ],
+  "notes": "Long jaali frieze band, hexagon pattern: runs under the eaves of haveli + temple facades as a ventilating ornament. UV tiles 6x1. Ref: Chandpol havelis, temple shikharas. 2.0x0.4m module, Part-2 butts them end to end."
+}

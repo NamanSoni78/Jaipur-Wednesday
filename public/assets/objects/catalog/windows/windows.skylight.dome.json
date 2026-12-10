@@ -1,0 +1,271 @@
+{
+  "id": "windows.skylight.dome",
+  "label": "RCC Skylight Bubble Dome",
+  "category": "windows",
+  "tags": [
+    "window",
+    "skylight",
+    "dome",
+    "roof",
+    "stairwell",
+    "class:detail"
+  ],
+  "bbox": [
+    0.9,
+    0.36,
+    0.924
+  ],
+  "materials": [
+    {
+      "color": "#c8d8e0",
+      "roughness": 0.12,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.45
+    },
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#8a8a90",
+      "roughness": 0.6,
+      "metalness": 0.4
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.28,
+          0.04
+        ],
+        [
+          0.36,
+          0.13
+        ],
+        [
+          0.32,
+          0.2
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "seg": 10,
+      "mat": 0,
+      "pos": [
+        0,
+        0.12,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.05,
+        0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.05,
+        -0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.1,
+        0.84
+      ],
+      "pos": [
+        0.41,
+        0.05,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.1,
+        0.84
+      ],
+      "pos": [
+        -0.41,
+        0.05,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.28,
+          0.04
+        ],
+        [
+          0.36,
+          0.13
+        ],
+        [
+          0.32,
+          0.2
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "seg": 5,
+      "mat": 0,
+      "pos": [
+        0,
+        0.12,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.05,
+        0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.05,
+        -0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.1,
+        0.84
+      ],
+      "pos": [
+        0.41,
+        0.05,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.1,
+        0.84
+      ],
+      "pos": [
+        -0.41,
+        0.05,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.28,
+          0.04
+        ],
+        [
+          0.36,
+          0.13
+        ],
+        [
+          0.32,
+          0.2
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "seg": 4,
+      "mat": 0,
+      "pos": [
+        0,
+        0.12,
+        0
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_glass",
+      "partColors": [
+        "#c8d8e0",
+        "#8a8a90"
+      ]
+    },
+    {
+      "name": "tinted",
+      "partColors": [
+        "#8aa8b8",
+        "#6a8a8a"
+      ]
+    },
+    {
+      "name": "frosted",
+      "partColors": [
+        "#d8e2e6",
+        "#8a8a90"
+      ]
+    }
+  ],
+  "notes": "Stairwell skylight: RCC curb + half-sphere acrylic bubble — on every Indian flat roof, clouded with dust. Lathe profile dome, 10 segments. Ref: terrace stair-houses across Jaipur. 0.9m curb square x 0.36m tall."
+}

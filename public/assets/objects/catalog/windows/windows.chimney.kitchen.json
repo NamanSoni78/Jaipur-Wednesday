@@ -1,0 +1,204 @@
+{
+  "id": "windows.chimney.kitchen",
+  "label": "Kitchen Chimney Vent Duct",
+  "category": "windows",
+  "tags": [
+    "window",
+    "chimney",
+    "vent",
+    "kitchen",
+    "duct",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    0.4,
+    0.5,
+    0.584
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_worn_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#8a8a90",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "windows/grill_mesh_cutout",
+      "color": "#5a5e64",
+      "roughness": 0.7,
+      "metalness": 0.5,
+      "alphaTest": 0.4,
+      "side": "double"
+    },
+    {
+      "color": "#14181c",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.05,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.42,
+        -0.11
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.1,
+        0.04
+      ],
+      "pos": [
+        -0.11,
+        0.34,
+        -0.11
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.1,
+        0.04
+      ],
+      "pos": [
+        0.11,
+        0.34,
+        -0.11
+      ],
+      "mat": 1,
+      "mirror": null
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.29
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.27
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.05,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.42,
+        -0.11
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.04
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_concrete",
+      "partColors": [
+        "#b6b2a8",
+        "#8a8a90",
+        "#5a5e64",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        "#8a8a90",
+        "#5a5e64",
+        null
+      ]
+    }
+  ],
+  "notes": "Kitchen chimney duct: concrete sleeve through the wall with a rain cap on posts and mesh at the mouth — vents the cooking smoke of every Indian kitchen. Ref: exterior walls of colony houses; grease-darkened mouths. 300mm duct."
+}

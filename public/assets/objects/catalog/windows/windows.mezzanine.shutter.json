@@ -1,0 +1,284 @@
+{
+  "id": "windows.mezzanine.shutter",
+  "label": "Shop Shutter + Mezzanine Window",
+  "category": "windows",
+  "tags": [
+    "window",
+    "shutter",
+    "mezzanine",
+    "shop",
+    "market",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.96,
+    2.14,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "windows/roll_shutter_metal_a",
+      "color": "#8a929c",
+      "roughness": 0.55,
+      "metalness": 0.7
+    },
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#8a8a90",
+      "roughness": 0.6,
+      "metalness": 0.35
+    },
+    {
+      "color": "#a8c0c8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.42
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/grill_bars_v_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.3,
+        -0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.4,
+        0.08
+      ],
+      "pos": [
+        -0.915,
+        0.7,
+        -0.02
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.8,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.02
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.09,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.0,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.7,
+        0.08
+      ],
+      "pos": [
+        -0.875,
+        1.75,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.075,
+        -0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        0.58
+      ],
+      "pos": [
+        0,
+        1.75,
+        -0.045
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.68,
+        0.54
+      ],
+      "pos": [
+        0,
+        1.75,
+        -0.043
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.74,
+        0.64
+      ],
+      "pos": [
+        0,
+        1.75,
+        0.01
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.3,
+        -0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.09,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.0,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.075,
+        -0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.3,
+        -0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#8a929c",
+        "#8a8a90",
+        null,
+        null,
+        "#2e2e34"
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#5a7a6a",
+        "#4a6a58",
+        null,
+        null,
+        "#3a4a42"
+      ]
+    },
+    {
+      "name": "rusty",
+      "partColors": [
+        "#9a6a4a",
+        "#8a5a3e",
+        null,
+        null,
+        "#6b4a2e"
+      ]
+    }
+  ],
+  "notes": "Bazaar shopfront pair: half-open rolling shutter below (1m gap with the counter hidden behind) + grilled mezzanine window above — the complete Johari Bazaar elevation unit. Ref: any old-city shop. 1.8m wide."
+}

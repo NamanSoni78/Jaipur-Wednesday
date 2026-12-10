@@ -1,0 +1,323 @@
+{
+  "id": "windows.kitchen.half.s",
+  "label": "Kitchen Half-Window (s)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "kitchen",
+    "half",
+    "sill_height",
+    "residential",
+    "exterior"
+  ],
+  "bbox": [
+    0.9,
+    0.75,
+    0.139
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#8a8a90",
+      "roughness": 0.6,
+      "metalness": 0.35
+    },
+    {
+      "color": "#a8c0c8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.42
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/grill_bars_v_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "windows/curtain_cotton_a",
+      "color": "#c9b8a0",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.75,
+        0.09
+      ],
+      "pos": [
+        -0.425,
+        0.375,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.725,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.135
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.375,
+        -0.035
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.335,
+        -0.015
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.375,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.69
+      ],
+      "pos": [
+        0,
+        0.375,
+        0.041
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.75,
+        0.09
+      ],
+      "pos": [
+        -0.425,
+        0.375,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.725,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.135
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.375,
+        -0.035
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.375,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.69
+      ],
+      "pos": [
+        0,
+        0.375,
+        0.041
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.75,
+        0.09
+      ],
+      "pos": [
+        -0.425,
+        0.375,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.725,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.135
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_std",
+      "partColors": [
+        "#8a8a90",
+        null,
+        null,
+        "#2e2e34",
+        "#c9b8a0"
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#4a6b52",
+        null,
+        null,
+        "#3a4a42",
+        "#c9b8a0"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        "#3a2a2e",
+        "#e0c8a0"
+      ]
+    }
+  ],
+  "notes": "Sill-height kitchen window (0.75m tall): steel frame, curtain glimpse, bar grill. Sits above the counter on the facade — always half-height in Indian homes. Ref: Jaipur colony houses. 0.9x0.75m."
+}

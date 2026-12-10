@@ -1,0 +1,221 @@
+{
+  "id": "windows.punched.wood",
+  "label": "Old-City Punched Window (wood)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "punched",
+    "old_city",
+    "exterior",
+    "heritage",
+    "residential"
+  ],
+  "bbox": [
+    0.92,
+    1.12,
+    0.304
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e0b8b8",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#8a5a32",
+      "roughness": 0.7,
+      "metalness": 0.0
+    },
+    {
+      "color": "#8fa8b8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.45
+    },
+    {
+      "color": "#1a1612",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/grill_bars_v_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.12,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.0,
+        0.06
+      ],
+      "pos": [
+        -0.37,
+        0.5,
+        -0.1
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.97,
+        -0.1
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        -0.1
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.64,
+        0.84
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.09
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.065
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        1.06
+      ],
+      "pos": [
+        0,
+        0.56,
+        0.14
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.12,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.12,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_reveal",
+      "partColors": [
+        "#e0b8b8",
+        "#8a5a32",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_reveal",
+      "partColors": [
+        "#e8e2d0",
+        "#8a5a32",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_reveal",
+      "partColors": [
+        "#d9a441",
+        "#8a5a32",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Deep-set punched window of the walled city: small opening in a 300mm load-bearing brick wall with a plastered reveal tunnel, frame set deep inside, vertical-bar grill at the outer face. THE texture of old Jaipur facades (Chandpol / Ghat Gate residential streets). Ref: haveli punched openings. 0.8x1.0m opening, 0.3m reveal depth."
+}

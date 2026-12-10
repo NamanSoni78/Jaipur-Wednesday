@@ -1,0 +1,312 @@
+{
+  "id": "windows.jaali.doublescreen",
+  "label": "Double-Layer Teak Jali Screen",
+  "category": "windows",
+  "tags": [
+    "window",
+    "jaali",
+    "double",
+    "layered",
+    "heritage",
+    "interior",
+    "partition"
+  ],
+  "bbox": [
+    1.18,
+    1.9,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#9a7448",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_diamond_a_cutout",
+      "color": "#a8824e",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#1c140c",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.86,
+        0.1
+      ],
+      "pos": [
+        -0.54,
+        0.93,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.82,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.7
+      ],
+      "pos": [
+        0,
+        0.93,
+        0.03
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.7
+      ],
+      "pos": [
+        0,
+        0.93,
+        -0.03
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ],
+        "offset": [
+          0.25,
+          0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.7
+      ],
+      "pos": [
+        0,
+        0.93,
+        -0.05
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.86,
+        0.1
+      ],
+      "pos": [
+        -0.54,
+        0.93,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.82,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.7
+      ],
+      "pos": [
+        0,
+        0.93,
+        0.03
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.7
+      ],
+      "pos": [
+        0,
+        0.93,
+        -0.03
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ],
+        "offset": [
+          0.25,
+          0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.7
+      ],
+      "pos": [
+        0,
+        0.93,
+        -0.05
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.86,
+        0.1
+      ],
+      "pos": [
+        -0.54,
+        0.93,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.82,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_natural",
+      "partColors": [
+        "#9a7448",
+        "#a8824e",
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        "#4a6b94",
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86",
+        "#4a8a8b",
+        null
+      ]
+    }
+  ],
+  "notes": "Double-layer jali screen: two lattice planes 60mm apart with a quarter-tile UV offset — the parallax and moiré of real two-layer Mughal screens, richer than a single plane at no extra geometry cost (2 planes). Ref: Fatehpur Sikri screens, heritage room dividers. 1.0x1.7m."
+}

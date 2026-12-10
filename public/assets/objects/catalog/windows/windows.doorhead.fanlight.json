@@ -1,0 +1,312 @@
+{
+  "id": "windows.doorhead.fanlight",
+  "label": "Door-Head Fanlight Panel",
+  "category": "windows",
+  "tags": [
+    "window",
+    "fanlight",
+    "door",
+    "colonial",
+    "heritage",
+    "exterior"
+  ],
+  "bbox": [
+    1.4,
+    0.7,
+    0.1
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#8a6a44",
+      "roughness": 0.75,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c8d8e0",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    {
+      "color": "#1a140e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.67,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.7,
+        0.09
+      ],
+      "pos": [
+        -0.67,
+        0.35,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.56
+      ],
+      "pos": [
+        0,
+        0.35,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.56
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.06
+      ],
+      "pos": [
+        0.4698,
+        0.4458,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.06
+      ],
+      "pos": [
+        0.2034,
+        0.6058,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.06
+      ],
+      "pos": [
+        -0.1873,
+        0.6096,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.06
+      ],
+      "pos": [
+        -0.4636,
+        0.4549,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.67,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.7,
+        0.09
+      ],
+      "pos": [
+        -0.67,
+        0.35,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.56
+      ],
+      "pos": [
+        0,
+        0.35,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.56
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.67,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.7,
+        0.09
+      ],
+      "pos": [
+        -0.67,
+        0.35,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_natural",
+      "partColors": [
+        "#8a6a44",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e8e2d0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Rectangular fanlight over an entrance: radiating glazing bars fanning up from the door head — colonial bungalow grammar. Mounts above doors (Part-2). Ref: Civil Lines bungalows, Albert Hall side wings. 1.4x0.7m."
+}

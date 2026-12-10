@@ -1,0 +1,329 @@
+{
+  "id": "windows.mandir.niche",
+  "label": "Mandir Niche Window (Diya-Lit)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "mandir",
+    "niche",
+    "heritage",
+    "domed",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.7,
+    1.14,
+    0.364
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#d8c8a8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d98a2b",
+      "roughness": 0.3,
+      "metalness": 0.2,
+      "emissive": "#ffb84d",
+      "emissiveIntensity": 0.8
+    },
+    {
+      "color": "#1a140e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/miniature_painting_a",
+      "color": "#ffd9a0",
+      "roughness": 0.6,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.8,
+        0.12
+      ],
+      "pos": [
+        -0.28,
+        0.4,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.06,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.77,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.06,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.14,
+          0.06
+        ],
+        [
+          0.18,
+          0.12
+        ],
+        [
+          0.17,
+          0.2
+        ],
+        [
+          0.1,
+          0.26
+        ],
+        [
+          0.0,
+          0.28
+        ]
+      ],
+      "seg": 8,
+      "mat": 0,
+      "pos": [
+        0,
+        0.78,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.56
+      ],
+      "pos": [
+        0,
+        0.35,
+        -0.03
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.32,
+        -0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.09,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.8,
+        0.12
+      ],
+      "pos": [
+        -0.28,
+        0.4,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.06,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.77,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.06,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.14,
+          0.06
+        ],
+        [
+          0.18,
+          0.12
+        ],
+        [
+          0.17,
+          0.2
+        ],
+        [
+          0.1,
+          0.26
+        ],
+        [
+          0.0,
+          0.28
+        ]
+      ],
+      "seg": 4,
+      "mat": 0,
+      "pos": [
+        0,
+        0.78,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.09,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.14,
+          0.06
+        ],
+        [
+          0.18,
+          0.12
+        ],
+        [
+          0.17,
+          0.2
+        ],
+        [
+          0.1,
+          0.26
+        ],
+        [
+          0.0,
+          0.28
+        ]
+      ],
+      "seg": 4,
+      "mat": 0,
+      "pos": [
+        0,
+        0.78,
+        0
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "sandstone",
+      "partColors": [
+        "#d8c8a8",
+        "#d98a2b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        "#d98a2b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e8e2d0",
+        "#d98a2b",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Home mandir niche window: small domed stone niche with a warm emissive diya-glow interior and a miniature painting backdrop — the glowing niche seen in haveli facades and private shrines at dusk. Lathe dome profile; chhajja cap. Ref: household shrines, old-city chhatris. 0.5x0.8m."
+}

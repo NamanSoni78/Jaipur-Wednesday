@@ -1,0 +1,208 @@
+{
+  "id": "windows.porthole.round",
+  "label": "Round Porthole Window",
+  "category": "windows",
+  "tags": [
+    "window",
+    "porthole",
+    "round",
+    "stairwell",
+    "modern",
+    "exterior"
+  ],
+  "bbox": [
+    0.52,
+    0.52,
+    0.504
+  ],
+  "materials": [
+    {
+      "color": "#8a8a90",
+      "roughness": 0.5,
+      "metalness": 0.6
+    },
+    {
+      "color": "#b8ccd8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.24,
+          0.02
+        ],
+        [
+          0.25,
+          0.05
+        ],
+        [
+          0.24,
+          0.08
+        ],
+        [
+          0.205,
+          0.098
+        ],
+        [
+          0.2,
+          0.099
+        ]
+      ],
+      "seg": 12,
+      "mat": 0,
+      "pos": [
+        0,
+        0.2,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.19,
+        0.005
+      ],
+      "pos": [
+        0,
+        0.25,
+        -0.02
+      ],
+      "seg": 10,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.24,
+          0.02
+        ],
+        [
+          0.25,
+          0.05
+        ],
+        [
+          0.24,
+          0.08
+        ],
+        [
+          0.205,
+          0.098
+        ],
+        [
+          0.2,
+          0.099
+        ]
+      ],
+      "seg": 6,
+      "mat": 0,
+      "pos": [
+        0,
+        0.2,
+        0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.24,
+          0.02
+        ],
+        [
+          0.25,
+          0.05
+        ],
+        [
+          0.24,
+          0.08
+        ],
+        [
+          0.205,
+          0.098
+        ],
+        [
+          0.2,
+          0.099
+        ]
+      ],
+      "seg": 4,
+      "mat": 0,
+      "pos": [
+        0,
+        0.2,
+        0
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey",
+      "partColors": [
+        "#8a8a90",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "brass",
+      "partColors": [
+        "#c9a227",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "black",
+      "partColors": [
+        "#26262c",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Round porthole: steel ring + glass disc — the stairwell circle window of 70s construction and modern cafe renos. Lathe ring profile. 500mm diameter."
+}

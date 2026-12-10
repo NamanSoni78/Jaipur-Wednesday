@@ -1,0 +1,203 @@
+{
+  "id": "windows.ac.split.bracket",
+  "label": "Split AC Unit on Wall Bracket",
+  "category": "windows",
+  "tags": [
+    "window",
+    "ac",
+    "split",
+    "appliance",
+    "dressing",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    0.9,
+    2.32,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "windows/ac_body_worn_a",
+      "color": "#e8e8e4",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c8ccd4",
+      "roughness": 0.35,
+      "metalness": 0.8
+    },
+    {
+      "color": "#9aa4ac",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "color": "#bcd8e8",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.3,
+        0.22
+      ],
+      "pos": [
+        0,
+        2.05,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.97,
+        0.105
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.04,
+        0.3
+      ],
+      "pos": [
+        -0.28,
+        1.88,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.5
+      ],
+      "pos": [
+        0.32,
+        1.63,
+        0.04
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.12
+      ],
+      "pos": [
+        0.32,
+        1.4,
+        0.08
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        0.25
+      ],
+      "pos": [
+        0,
+        1.7,
+        0.06
+      ],
+      "mat": 3,
+      "rot": [
+        22,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.3,
+        0.22
+      ],
+      "pos": [
+        0,
+        2.05,
+        -0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.3,
+        0.22
+      ],
+      "pos": [
+        0,
+        2.05,
+        -0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "worn_white",
+      "partColors": [
+        "#e8e8e4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellowed",
+      "partColors": [
+        "#d8d8c8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_beige",
+      "partColors": [
+        "#d8c8a8",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Split AC indoor unit wall-mounted above a window at 1.9m: brackets, drain pipe drooping down the wall (drip stains!), cooling-air hint under the louver outlet. Ref: the dominant facade appliance of modern Jaipur. 0.8m unit."
+}

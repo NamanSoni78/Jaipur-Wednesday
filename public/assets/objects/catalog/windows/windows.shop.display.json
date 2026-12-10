@@ -1,0 +1,254 @@
+{
+  "id": "windows.shop.display",
+  "label": "Shop Display Window",
+  "category": "windows",
+  "tags": [
+    "window",
+    "shop",
+    "display",
+    "retail",
+    "market",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.0,
+    1.4,
+    0.132
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#26262c",
+      "roughness": 0.5,
+      "metalness": 0.6
+    },
+    {
+      "color": "#b8ccd8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.3
+    },
+    {
+      "color": "#12161a",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/shop_sign_a",
+      "color": "#ffd9a0",
+      "roughness": 0.7,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.0142
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0,
+        0.07
+      ],
+      "pos": [
+        -0.975,
+        0.9,
+        0.0142
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.05,
+        0.07
+      ],
+      "pos": [
+        0,
+        1.375,
+        0.0142
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.875,
+        0.0142
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.88,
+        0.85
+      ],
+      "pos": [
+        0,
+        0.87,
+        -0.0308
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        0.45
+      ],
+      "pos": [
+        -0.4,
+        0.62,
+        -0.0208
+      ],
+      "mat": 3,
+      "rot": [
+        0,
+        8,
+        3
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.02,
+        0.06
+      ],
+      "pos": [
+        0.5,
+        0.55,
+        -0.0058
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0.42,
+        0.6,
+        -0.0058
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0.58,
+        0.6,
+        -0.0058
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.0142
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.05,
+        0.07
+      ],
+      "pos": [
+        0,
+        1.375,
+        0.0142
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.0142
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_frame",
+      "partColors": [
+        "#26262c",
+        null,
+        null,
+        "#ffd9a0"
+      ]
+    },
+    {
+      "name": "maroon_frame",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null,
+        "#ffd9a0"
+      ]
+    },
+    {
+      "name": "green_frame",
+      "partColors": [
+        "#2e5e3a",
+        null,
+        null,
+        "#ffd9a0"
+      ]
+    }
+  ],
+  "notes": "Shopfront display window: 400mm kick-out wall + big glass with a leaning poster and shelf merchandise silhouettes behind — reads as a REAL shop, not empty glass. Ref: Johari/Bapu Bazaar storefronts. 2.0x1.4m."
+}

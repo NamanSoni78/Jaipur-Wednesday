@@ -1,0 +1,288 @@
+{
+  "id": "windows.vent.parapet",
+  "label": "Terrace Parapet Vent Block Row",
+  "category": "windows",
+  "tags": [
+    "window",
+    "vent",
+    "parapet",
+    "terrace",
+    "concrete",
+    "exterior",
+    "rooftop"
+  ],
+  "bbox": [
+    1.8,
+    0.6,
+    0.164
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_worn_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_grid_a_cutout",
+      "color": "#b0aca0",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#1a1a1e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.06,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.53,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.32
+      ],
+      "pos": [
+        -0.63,
+        0.32,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.32
+      ],
+      "pos": [
+        -0.21,
+        0.32,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.32
+      ],
+      "pos": [
+        0.21,
+        0.32,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.32
+      ],
+      "pos": [
+        0.63,
+        0.32,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        -0.84,
+        0.32,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        0.84,
+        0.32,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.53,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.6,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.32,
+        -0.045
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.06,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.53,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.53,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.06,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.53,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey",
+      "partColors": [
+        "#b6b2a8",
+        "#b0aca0",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        "#dc98a8",
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e2ded2",
+        "#dcD8cc",
+        null
+      ]
+    }
+  ],
+  "notes": "Row of 4 concrete vent blocks set into a terrace parapet — the rooftop cousin of the boundary jali (stair-houses, water-tank rooms above terraces). Blocks float in mortar bands; dark backing shows through. 1.8m module."
+}

@@ -1,0 +1,359 @@
+{
+  "id": "windows.dormer.attic",
+  "label": "Attic Dormer Window",
+  "category": "windows",
+  "tags": [
+    "window",
+    "dormer",
+    "attic",
+    "sloped_roof",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    1.5,
+    1.22,
+    0.909
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#8a8a90",
+      "roughness": 0.6,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#7a5a38",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b0c8d8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.38
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8a785a",
+      "roughness": 0.6,
+      "metalness": 0.5
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.9,
+        0.6
+      ],
+      "pos": [
+        -0.54,
+        0.45,
+        -0.1425
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.86,
+        -0.1425
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.8,
+        0.07
+      ],
+      "pos": [
+        -0.47,
+        0.44,
+        0.4175
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.06,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.82,
+        0.4175
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.06,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.07,
+        0.4175
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.43,
+        0.4275
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.42,
+        0.4295
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.03,
+        0.66
+      ],
+      "pos": [
+        -0.36,
+        1.02,
+        -0.1225
+      ],
+      "mat": 4,
+      "rot": [
+        0,
+        0,
+        26
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.03,
+        0.66
+      ],
+      "pos": [
+        0.36,
+        1.02,
+        -0.1225
+      ],
+      "mat": 4,
+      "rot": [
+        0,
+        0,
+        -26
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.9,
+        0.6
+      ],
+      "pos": [
+        -0.54,
+        0.45,
+        -0.1425
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.86,
+        -0.1425
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.03,
+        0.66
+      ],
+      "pos": [
+        -0.36,
+        1.02,
+        -0.1225
+      ],
+      "mat": 4,
+      "rot": [
+        0,
+        0,
+        26
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.03,
+        0.66
+      ],
+      "pos": [
+        0.36,
+        1.02,
+        -0.1225
+      ],
+      "mat": 4,
+      "rot": [
+        0,
+        0,
+        -26
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.9,
+        0.6
+      ],
+      "pos": [
+        -0.54,
+        0.45,
+        -0.1425
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.86,
+        -0.1425
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.03,
+        0.66
+      ],
+      "pos": [
+        -0.36,
+        1.02,
+        -0.1225
+      ],
+      "mat": 4,
+      "rot": [
+        0,
+        0,
+        26
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.03,
+        0.66
+      ],
+      "pos": [
+        0.36,
+        1.02,
+        -0.1225
+      ],
+      "mat": 4,
+      "rot": [
+        0,
+        0,
+        -26
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_std",
+      "partColors": [
+        "#8a8a90",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "wood_cheeks",
+      "partColors": [
+        "#8a8a90",
+        "#6a4a2a",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Roof dormer: timber cheeks, gabled tin roof slab pair, front-glazed frame set into the slope — attic rooms under old pitched roofs. Ref: Civil Lines bungalows, terrace rooms. 1.0m wide, 0.6m deep projection."
+}

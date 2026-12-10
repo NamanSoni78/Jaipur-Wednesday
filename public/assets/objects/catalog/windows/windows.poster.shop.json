@@ -1,0 +1,297 @@
+{
+  "id": "windows.poster.shop",
+  "label": "Poster Window (Bill-Behind-Glass)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "shop",
+    "poster",
+    "display",
+    "market",
+    "exterior"
+  ],
+  "bbox": [
+    1.0,
+    1.2,
+    0.134
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#6a6a70",
+      "roughness": 0.6,
+      "metalness": 0.4
+    },
+    {
+      "color": "#b8c8d4",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/miniature_painting_a",
+      "color": "#e8c890",
+      "roughness": 0.8,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.08
+      ],
+      "pos": [
+        -0.475,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.13
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.03
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.72,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.65,
+        -0.026
+      ],
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        -2
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.08
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.08
+      ],
+      "pos": [
+        -0.475,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.13
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.03
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.72,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.65,
+        -0.026
+      ],
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        -2
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.08
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.08
+      ],
+      "pos": [
+        -0.475,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.13
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "std",
+      "partColors": [
+        "#6a6a70",
+        null,
+        null,
+        "#e8c890"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        "#e8c890"
+      ]
+    },
+    {
+      "name": "painted_ochre",
+      "partColors": [
+        "#c99a56",
+        null,
+        null,
+        "#e8c890"
+      ]
+    }
+  ],
+  "notes": "Shop poster window: handbill taped behind the glass (tilted card) — chai stalls, cinema ticket booths, Xerox shops. The poster card reuses the miniature-painting artwork texture as a stand-in film bill. Ref: cinema-galli windows, MI Road. 1.0x1.2m."
+}

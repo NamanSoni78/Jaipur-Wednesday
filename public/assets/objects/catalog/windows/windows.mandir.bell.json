@@ -1,0 +1,327 @@
+{
+  "id": "windows.mandir.bell",
+  "label": "Mandir Bell Niche Window",
+  "category": "windows",
+  "tags": [
+    "window",
+    "mandir",
+    "bell",
+    "niche",
+    "heritage",
+    "exterior"
+  ],
+  "bbox": [
+    0.63,
+    0.81,
+    0.179
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#d8c8a8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b08a3a",
+      "roughness": 0.3,
+      "metalness": 0.9
+    },
+    {
+      "color": "#1a140e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.75,
+        0.12
+      ],
+      "pos": [
+        -0.25,
+        0.375,
+        -0.0125
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.725,
+        -0.0125
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.0125
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.02,
+          0.01
+        ],
+        [
+          0.02,
+          0.03
+        ],
+        [
+          0.05,
+          0.06
+        ],
+        [
+          0.075,
+          0.13
+        ],
+        [
+          0.07,
+          0.21
+        ],
+        [
+          0.05,
+          0.27
+        ],
+        [
+          0.03,
+          0.3
+        ],
+        [
+          0.0,
+          0.31
+        ]
+      ],
+      "seg": 10,
+      "mat": 1,
+      "pos": [
+        0,
+        0.32,
+        -0.0125
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.39,
+        0.61
+      ],
+      "pos": [
+        0,
+        0.355,
+        -0.0525
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.61,
+        0.025,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.765,
+        0.0175
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.75,
+        0.12
+      ],
+      "pos": [
+        -0.25,
+        0.375,
+        -0.0125
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.725,
+        -0.0125
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.0125
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.02,
+          0.01
+        ],
+        [
+          0.02,
+          0.03
+        ],
+        [
+          0.05,
+          0.06
+        ],
+        [
+          0.075,
+          0.13
+        ],
+        [
+          0.07,
+          0.21
+        ],
+        [
+          0.05,
+          0.27
+        ],
+        [
+          0.03,
+          0.3
+        ],
+        [
+          0.0,
+          0.31
+        ]
+      ],
+      "seg": 5,
+      "mat": 1,
+      "pos": [
+        0,
+        0.32,
+        -0.0125
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.61,
+        0.025,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.765,
+        0.0175
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.75,
+        0.12
+      ],
+      "pos": [
+        -0.25,
+        0.375,
+        -0.0125
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.725,
+        -0.0125
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.0125
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sandstone",
+      "partColors": [
+        "#d8c8a8",
+        "#b08a3a",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        "#b08a3a",
+        null
+      ]
+    }
+  ],
+  "notes": "Temple bell niche: brass bell (lathe profile) hanging in a small stone niche on facade walls — the devotional detail of old-city homes and wayside shrines. Ref: haveli entrance niches, stepwell pavilions. 0.45x0.75m."
+}

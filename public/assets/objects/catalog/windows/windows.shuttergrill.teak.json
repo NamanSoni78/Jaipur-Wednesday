@@ -1,0 +1,381 @@
+{
+  "id": "windows.shuttergrill.teak",
+  "label": "Teak Shutter + Grill Window",
+  "category": "windows",
+  "tags": [
+    "window",
+    "shutter",
+    "grill",
+    "combo",
+    "lived_in",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    1.4,
+    1.3,
+    0.519
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#8a8a90",
+      "roughness": 0.6,
+      "metalness": 0.35
+    },
+    {
+      "tex": "windows/shutter_wood_ochre_a",
+      "color": "#8a5a32",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/grill_diamond_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#9fb4c4",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.42
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.3,
+        0.16
+      ],
+      "pos": [
+        -0.525,
+        0.65,
+        -0.1373
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.275,
+        -0.1373
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.1373
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.65,
+        -0.2073
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.18
+      ],
+      "pos": [
+        0,
+        0.65,
+        -0.1773
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        1.2,
+        0.02
+      ],
+      "pos": [
+        -0.5,
+        0.65,
+        -0.0973
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.05,
+        0.02
+      ],
+      "pos": [
+        -0.2607,
+        1.22,
+        0.0402
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        -60,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.05,
+        0.02
+      ],
+      "pos": [
+        -0.2607,
+        0.08,
+        0.0402
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        -60,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.47,
+        1.16
+      ],
+      "pos": [
+        -0.2607,
+        0.65,
+        0.0402
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        -60,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        1.22
+      ],
+      "pos": [
+        0,
+        0.65,
+        -0.0613
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.3,
+        0.16
+      ],
+      "pos": [
+        -0.525,
+        0.65,
+        -0.1373
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.275,
+        -0.1373
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.1373
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.65,
+        -0.2073
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.18
+      ],
+      "pos": [
+        0,
+        0.65,
+        -0.1773
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        1.22
+      ],
+      "pos": [
+        0,
+        0.65,
+        -0.0613
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.3,
+        0.16
+      ],
+      "pos": [
+        -0.525,
+        0.65,
+        -0.1373
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.275,
+        -0.1373
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.1373
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_std",
+      "partColors": [
+        "#8a8a90",
+        "#8a5a32",
+        "#2e2e34",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d97b8f",
+        "#c87a8a",
+        "#3a2a2e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        "#2c4668",
+        "#262e3e",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Half-open wooden shutter behind a diamond grill over glass — the layered lived-in window: shutter + grill + curtain glass. Ref: old-city residences with everything at once. 1.1x1.3m, shutter swung 60deg."
+}

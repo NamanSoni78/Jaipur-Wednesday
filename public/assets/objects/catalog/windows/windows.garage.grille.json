@@ -1,0 +1,416 @@
+{
+  "id": "windows.garage.grille",
+  "label": "Garage Grille Window",
+  "category": "windows",
+  "tags": [
+    "window",
+    "garage",
+    "grille",
+    "security",
+    "industrial",
+    "exterior"
+  ],
+  "bbox": [
+    1.6,
+    0.9,
+    0.116
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#5a5e66",
+      "roughness": 0.65,
+      "metalness": 0.5
+    },
+    {
+      "color": "#98a8b4",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.45
+    },
+    {
+      "color": "#1a1e22",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.75
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.08
+      ],
+      "pos": [
+        -0.775,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.875,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.112
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.45,
+        -0.032
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        0.76
+      ],
+      "pos": [
+        0,
+        0.45,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.46
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.025
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.46
+      ],
+      "pos": [
+        0,
+        0.45,
+        0.025
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.46
+      ],
+      "pos": [
+        0,
+        0.7,
+        0.025
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.7
+      ],
+      "pos": [
+        -0.5,
+        0.45,
+        0.025
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.45,
+        0.025
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.7
+      ],
+      "pos": [
+        0.5,
+        0.45,
+        0.025
+      ],
+      "seg": 5,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.08
+      ],
+      "pos": [
+        -0.775,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.875,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.112
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.45,
+        -0.032
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        0.76
+      ],
+      "pos": [
+        0,
+        0.45,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.46
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.025
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.46
+      ],
+      "pos": [
+        0,
+        0.45,
+        0.025
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.46
+      ],
+      "pos": [
+        0,
+        0.7,
+        0.025
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.08
+      ],
+      "pos": [
+        -0.775,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.875,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.112
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_std",
+      "partColors": [
+        "#5a5e66",
+        null,
+        null,
+        "#2e2e34"
+      ]
+    },
+    {
+      "name": "rusty",
+      "partColors": [
+        "#8a5a3e",
+        null,
+        null,
+        "#6b4a2e"
+      ]
+    }
+  ],
+  "notes": "Garage/workshop grille window: wired glass behind a heavy tube grille (16mm bars + ties) — secure light for parking and godowns. Ref: colony garages, Sanganer workshops. 1.6x0.9m."
+}

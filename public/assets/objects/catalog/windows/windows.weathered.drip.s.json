@@ -1,0 +1,343 @@
+{
+  "id": "windows.weathered.drip.s",
+  "label": "Weathered Drip-Stained Window (s)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "weathered",
+    "lived_in",
+    "worn",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    0.9,
+    1.1,
+    0.145
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#7a8a94",
+      "roughness": 0.75,
+      "metalness": 0.3
+    },
+    {
+      "tex": "windows/glass_dusty_a",
+      "color": "#c8d4d8",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.55
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/grill_bars_v_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.7,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d0a8a0",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.1,
+        0.09
+      ],
+      "pos": [
+        -0.425,
+        0.55,
+        -0.0005
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.09
+      ],
+      "pos": [
+        0,
+        1.075,
+        -0.0005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.0005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.0305
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.98
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.0005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.04
+      ],
+      "pos": [
+        0,
+        0.55,
+        0.0415
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.5
+      ],
+      "pos": [
+        -0.225,
+        0.28,
+        0.0705
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.4
+      ],
+      "pos": [
+        0.225,
+        0.22,
+        0.0705
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.1,
+        0.09
+      ],
+      "pos": [
+        -0.425,
+        0.55,
+        -0.0005
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.09
+      ],
+      "pos": [
+        0,
+        1.075,
+        -0.0005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.0005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.0305
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.98
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.0005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.04
+      ],
+      "pos": [
+        0,
+        0.55,
+        0.0415
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.1,
+        0.09
+      ],
+      "pos": [
+        -0.425,
+        0.55,
+        -0.0005
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.09
+      ],
+      "pos": [
+        0,
+        1.075,
+        -0.0005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.0005
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_std",
+      "partColors": [
+        "#7a8a94",
+        null,
+        null,
+        "#2e2e34",
+        "#d0a8a0"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        "#3a2a2e",
+        "#e8b8b8"
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null,
+        "#2a4a50",
+        "#b8c8b0"
+      ]
+    }
+  ],
+  "notes": "Aging window with dusty glass (AI glass_dusty_a texture, water-drop streaks baked in) + plaster drip stains under the sill — the AC/monsoon runoff look that makes facades read lived-in. Ref: any 20-year-old Jaipur building. 0.9x1.1m."
+}

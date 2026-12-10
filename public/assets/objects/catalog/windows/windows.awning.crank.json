@@ -1,0 +1,301 @@
+{
+  "id": "windows.awning.crank",
+  "label": "Top-Hinged Awning Window (Open)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "awning",
+    "crank",
+    "hopper",
+    "modern",
+    "exterior"
+  ],
+  "bbox": [
+    0.9,
+    0.6,
+    0.253
+  ],
+  "materials": [
+    {
+      "tex": "windows/alu_silver_worn_a",
+      "color": "#b8bcc0",
+      "roughness": 0.45,
+      "metalness": 0.75
+    },
+    {
+      "color": "#b0c8d8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "color": "#22262a",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.6,
+        0.08
+      ],
+      "pos": [
+        -0.4275,
+        0.3,
+        -0.0644
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.81,
+        0.045,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.5775,
+        -0.0644
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.045,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.0225,
+        -0.0644
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.81,
+        0.51
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.0964
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.545,
+        0.0256
+      ],
+      "mat": 0,
+      "rot": [
+        -25,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.25,
+        0.0356
+      ],
+      "mat": 1,
+      "rot": [
+        -25,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.09,
+        0.01
+      ],
+      "pos": [
+        0.35,
+        0.22,
+        -0.0444
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        40
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.6,
+        0.08
+      ],
+      "pos": [
+        -0.4275,
+        0.3,
+        -0.0644
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.81,
+        0.045,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.5775,
+        -0.0644
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.045,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.0225,
+        -0.0644
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.81,
+        0.51
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.0964
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.545,
+        0.0256
+      ],
+      "mat": 0,
+      "rot": [
+        -25,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.6,
+        0.08
+      ],
+      "pos": [
+        -0.4275,
+        0.3,
+        -0.0644
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.81,
+        0.045,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.5775,
+        -0.0644
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.045,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.0225,
+        -0.0644
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver",
+      "partColors": [
+        "#b8bcc0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e8e8e4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_bronze",
+      "partColors": [
+        "#6b4a2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Top-hinged awning window, propped open 25deg for the monsoon (rain bounces off the glass roof). Crank arm visible. Ref: kitchen + bathroom slots of modern flats. 0.9x0.6m."
+}

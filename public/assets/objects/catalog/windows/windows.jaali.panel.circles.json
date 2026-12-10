@@ -1,0 +1,281 @@
+{
+  "id": "windows.jaali.panel.circles",
+  "label": "Freestanding Jali Screen — Circles",
+  "category": "windows",
+  "tags": [
+    "window",
+    "jali",
+    "panel",
+    "freestanding",
+    "courtyard",
+    "heritage",
+    "exterior"
+  ],
+  "bbox": [
+    1.42,
+    1.66,
+    0.204
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#d0c0a0",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_circles_a_cutout",
+      "color": "#e0d4b8",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#1a140e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        1.6,
+        0.12
+      ],
+      "pos": [
+        -0.65,
+        0.8,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.1,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.55,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        1.42
+      ],
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.18,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.82,
+        -0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.06,
+        0.2
+      ],
+      "pos": [
+        -0.65,
+        0.03,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        1.6,
+        0.12
+      ],
+      "pos": [
+        -0.65,
+        0.8,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.1,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.55,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        1.42
+      ],
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.18,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.82,
+        -0.05
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        1.6,
+        0.12
+      ],
+      "pos": [
+        -0.65,
+        0.8,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.1,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.55,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_natural",
+      "partColors": [
+        "#d0c0a0",
+        "#e0d4b8",
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b57a54",
+        "#c99a78",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        "#eab8c0",
+        null
+      ]
+    }
+  ],
+  "notes": "Freestanding stone jali screen (circles): courtyard divider / entrance screen standing on plinth feet — used in haveli aangans and heritage hotels. Lattice see-through both sides. 1.2x1.6m."
+}
