@@ -1,0 +1,164 @@
+{
+  "id": "glass.showcase.shelf.wall.a",
+  "label": "Floating Tempered Glass Wall Shelf (80x24cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "showcase",
+    "shelf",
+    "wall",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.8,
+    0.14,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#ccece4",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.44,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dce2e6",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_green_edge",
+      "partColors": [
+        "#ccece4",
+        "#dce2e6"
+      ]
+    },
+    {
+      "name": "smoked_grey_glass",
+      "partColors": [
+        "#8a98a4",
+        "#32363c"
+      ]
+    },
+    {
+      "name": "brass_brackets",
+      "partColors": [
+        "#ccece4",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.014,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.075,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.095,
+        0.025
+      ],
+      "pos": [
+        -0.26,
+        0.065,
+        -0.105
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.024,
+        0.085
+      ],
+      "pos": [
+        -0.26,
+        0.092,
+        -0.065
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.024,
+        0.085
+      ],
+      "pos": [
+        -0.26,
+        0.056,
+        -0.065
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.014,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.075,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.014,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.075,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.075,
+      -0.118
+    ],
+    "shelfTop": [
+      0,
+      0.082,
+      0.01
+    ]
+  },
+  "notes": "Wall-mounted 80x24cm 12mm tempered glass showcase shelf with twin chrome pelican jaw brackets."
+}

@@ -1,0 +1,280 @@
+{
+  "id": "glass.showcase.shop.counter.corner.a",
+  "label": "Corner Shop Glass Display Counter (75x100cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "showcase",
+    "counter",
+    "corner",
+    "shop",
+    "class:default"
+  ],
+  "bbox": [
+    0.75,
+    1.0,
+    0.75
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e4f4fa",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.3,
+      "side": "front"
+    },
+    {
+      "tex": "glass/bakery_wood_a",
+      "color": "#c89b64",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8c2c8",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "oak_silver",
+      "partColors": [
+        null,
+        "#c89b64",
+        "#b8c2c8"
+      ]
+    },
+    {
+      "name": "ivory_shop",
+      "partColors": [
+        null,
+        "#e8e2d4",
+        "#b8c2c8"
+      ]
+    },
+    {
+      "name": "walnut_charcoal",
+      "partColors": [
+        null,
+        "#6c4830",
+        "#343a40"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.36,
+        0.75
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.56,
+        0.026
+      ],
+      "pos": [
+        -0.36,
+        0.72,
+        0.36
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.56,
+        0.026
+      ],
+      "pos": [
+        -0.36,
+        0.72,
+        -0.36
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.008,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.65,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.008,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.83,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.55,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.7150000000000001,
+        0.365
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        0.55,
+        0.72
+      ],
+      "pos": [
+        -0.365,
+        0.7150000000000001,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.01,
+        0.74
+      ],
+      "pos": [
+        0,
+        0.985,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.55,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.7150000000000001,
+        -0.365
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.36,
+        0.75
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.36,
+        0.75
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "counterTop": [
+      0,
+      1.0,
+      0
+    ]
+  },
+  "notes": "Matching 75x75x100cm L-corner return showcase counter module to pair with glass.showcase.shop.counter.a."
+}

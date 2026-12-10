@@ -1,0 +1,346 @@
+{
+  "id": "glass.showcase.aquarium.stand.a",
+  "label": "Floor-Standing Glass Aquarium on Cabinet (100x132cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "showcase",
+    "aquarium",
+    "furniture",
+    "emissive",
+    "class:detail"
+  ],
+  "bbox": [
+    1.0,
+    1.32,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#d8f2f8",
+      "roughness": 0.04,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.28,
+      "side": "front"
+    },
+    {
+      "tex": "glass/pane_sky_blue_a",
+      "color": "#88d8e6",
+      "roughness": 0.08,
+      "metalness": 0.04,
+      "transparent": true,
+      "opacity": 0.36,
+      "side": "front"
+    },
+    {
+      "tex": "glass/aquarium_gravel_a",
+      "color": "#d8ccb6",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "glass/frame_sheesham_a",
+      "color": "#382820",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d4f4ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#80dcff",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "espresso_cabinet",
+      "partColors": [
+        null,
+        "#88d8e6",
+        "#d8ccb6",
+        "#382820",
+        "#d4f4ff"
+      ]
+    },
+    {
+      "name": "teak_cabinet",
+      "partColors": [
+        null,
+        "#94e0d8",
+        "#d8ccb6",
+        "#8c5c38",
+        "#d4f4ff"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        null,
+        "#72cce0",
+        "#c8bca8",
+        "#24282e",
+        "#a8ecff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.74,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.64,
+        0.02
+      ],
+      "pos": [
+        -0.245,
+        0.37,
+        0.21
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.42
+      ],
+      "pos": [
+        0,
+        1.28,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.016,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.235,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.065,
+        0.37
+      ],
+      "pos": [
+        0,
+        0.772,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.065
+      ],
+      "pos": [
+        -0.22,
+        0.82,
+        -0.04
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0.18,
+        0.81,
+        0.02
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.38,
+        0.36
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.5,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.99,
+        0.195
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        0.5,
+        0.38
+      ],
+      "pos": [
+        -0.485,
+        0.99,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.01,
+        0.4
+      ],
+      "pos": [
+        0,
+        1.235,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.5,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.99,
+        -0.195
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.74,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.42
+      ],
+      "pos": [
+        0,
+        1.28,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.38,
+        0.36
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.74,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.38,
+        0.36
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0,
+      0,
+      0
+    ],
+    "lightEmit": [
+      0,
+      1.23,
+      0
+    ]
+  },
+  "notes": "Floor-standing 1m living-room / restaurant reception glass aquarium on twin-door cabinet stand with glowing aquatic canopy."
+}

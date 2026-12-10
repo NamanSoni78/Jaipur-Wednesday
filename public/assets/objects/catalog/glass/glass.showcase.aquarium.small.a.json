@@ -1,0 +1,346 @@
+{
+  "id": "glass.showcase.aquarium.small.a",
+  "label": "Tabletop Glass Aquarium with LED Hood (65x48cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "showcase",
+    "aquarium",
+    "interior",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    0.65,
+    0.48,
+    0.35
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#d8f2f8",
+      "roughness": 0.04,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.28,
+      "side": "front"
+    },
+    {
+      "tex": "glass/pane_sky_blue_a",
+      "color": "#88d8e6",
+      "roughness": 0.08,
+      "metalness": 0.04,
+      "transparent": true,
+      "opacity": 0.36,
+      "side": "front"
+    },
+    {
+      "tex": "glass/aquarium_gravel_a",
+      "color": "#d8ccb6",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#24282e",
+      "roughness": 0.36,
+      "metalness": 0.78
+    },
+    {
+      "color": "#d8f4ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#88e0ff",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_rim_daylight",
+      "partColors": [
+        null,
+        "#88d8e6",
+        "#d8ccb6",
+        "#24282e",
+        "#d8f4ff"
+      ]
+    },
+    {
+      "name": "white_rim_warm",
+      "partColors": [
+        null,
+        "#94e0d8",
+        "#e2d6c0",
+        "#eae6dc",
+        "#fff2d4"
+      ]
+    },
+    {
+      "name": "teal_ocean",
+      "partColors": [
+        null,
+        "#68c8d8",
+        "#c2b6a2",
+        "#2c343c",
+        "#a8ecff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.65,
+        0.03,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.65,
+        0.06,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.014,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.415,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.61,
+        0.055,
+        0.31
+      ],
+      "pos": [
+        0,
+        0.058,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.05
+      ],
+      "pos": [
+        -0.12,
+        0.1,
+        -0.04
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.29,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.39,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.225,
+        0.165
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        0.39,
+        0.32
+      ],
+      "pos": [
+        -0.315,
+        0.225,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.01,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.41500000000000004,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.39,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.225,
+        -0.165
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.65,
+        0.03,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.65,
+        0.06,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.61,
+        0.055,
+        0.31
+      ],
+      "pos": [
+        0,
+        0.058,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.29,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.65,
+        0.03,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.65,
+        0.06,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.29,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "base": [
+      0,
+      0,
+      0
+    ],
+    "lightEmit": [
+      0,
+      0.41,
+      0
+    ]
+  },
+  "notes": "Tabletop 2-foot glass aquarium (65x48x35cm) with river-gravel bed, translucent aqua water volume, rim hood, and glowing aquatic LED."
+}
