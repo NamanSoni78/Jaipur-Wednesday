@@ -1,0 +1,221 @@
+{
+  "id": "rooftop.junk.crates2",
+  "label": "Crates Stack 2x2",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "junk",
+    "storage",
+    "crates",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.19,
+    0.65,
+    0.45
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#2e5e3a",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#c8412c",
+      "roughness": 0.6,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_red",
+      "partColors": [
+        "#2e5e3a",
+        "#c8412c"
+      ]
+    },
+    {
+      "name": "all_green",
+      "partColors": [
+        "#2e5e3a",
+        "#2e5e3a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.3,
+        0.4
+      ],
+      "pos": [
+        -0.3,
+        0.15,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0.3,
+        0.15,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.3,
+        0.4
+      ],
+      "pos": [
+        -0.3,
+        0.47,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0.3,
+        0.47,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.3,
+        0.4
+      ],
+      "pos": [
+        -0.3,
+        0.15,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0.3,
+        0.15,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.3,
+        0.4
+      ],
+      "pos": [
+        -0.3,
+        0.47,
+        0
+      ],
+      "rot": [
+        0,
+        4,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0.3,
+        0.47,
+        0
+      ],
+      "rot": [
+        0,
+        4,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.64,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.32,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Four crates in a 2x2 tower — storage for the pump tools."
+}

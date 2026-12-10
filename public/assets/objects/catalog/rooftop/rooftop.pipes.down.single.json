@@ -1,0 +1,161 @@
+{
+  "id": "rooftop.pipes.down.single",
+  "label": "Single Down-Run Pipe",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "pipes",
+    "plumbing",
+    "drain",
+    "class:default"
+  ],
+  "bbox": [
+    0.07,
+    2.51,
+    0.21
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d8dcd8",
+      "roughness": 0.4,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f4348",
+      "roughness": 0.5,
+      "metalness": 0.6
+    }
+  ],
+  "variants": [],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        -0.06999999999999999
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        2.45,
+        0.010000000000000009
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        -0.024999999999999994
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.3,
+        -0.024999999999999994
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.0,
+        -0.024999999999999994
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        -0.06999999999999999
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        -0.024999999999999994
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.5,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        -0.06999999999999999
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "One 50mm PVC down-run with elbow and 3 brackets."
+}

@@ -1,0 +1,179 @@
+{
+  "id": "rooftop.parapet.plain.j",
+  "label": "Painted Parapet 0.95m with Dado Band",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "parapet",
+    "exterior",
+    "residential",
+    "painted",
+    "class:default"
+  ],
+  "bbox": [
+    2.02,
+    0.98,
+    0.17
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d9a441",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#7a2e2e",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a9a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.9,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.155
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.05,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.925,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.9,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.155
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.95,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.475,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "0.95m with a painted dado line at 0.7 — the cheap refresh job."
+}

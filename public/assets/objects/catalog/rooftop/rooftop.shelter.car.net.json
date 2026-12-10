@@ -1,0 +1,233 @@
+{
+  "id": "rooftop.shelter.car.net",
+  "label": "Car Shade Canopy (Net)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "shelter",
+    "car",
+    "net",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.91,
+    2.47,
+    1.71
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/shade_net_cutout",
+      "color": "#2e5e2a",
+      "alphaTest": 0.5,
+      "side": "double",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f4348",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_net",
+      "partColors": [
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.4,
+        0.07
+      ],
+      "pos": [
+        -1.3,
+        1.2,
+        -0.72
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.4,
+        0.07
+      ],
+      "pos": [
+        -1.3,
+        1.2,
+        0.72
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.4,
+        0.07
+      ],
+      "pos": [
+        1.3,
+        1.2,
+        -0.72
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.4,
+        0.07
+      ],
+      "pos": [
+        1.3,
+        1.2,
+        0.72
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.9,
+        1.7
+      ],
+      "pos": [
+        0,
+        2.45,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        -90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.7,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        2.4,
+        0.72
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.7,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        2.4,
+        -0.72
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        2.9,
+        1.7
+      ],
+      "pos": [
+        0,
+        2.45,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.4,
+        0.07
+      ],
+      "pos": [
+        -1.3,
+        1.2,
+        -0.72
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.4,
+        0.07
+      ],
+      "pos": [
+        -1.3,
+        1.2,
+        0.72
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        2.9,
+        1.7
+      ],
+      "pos": [
+        0,
+        2.45,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.4,
+        0.1
+      ],
+      "pos": [
+        -1.3,
+        1.2,
+        -0.72
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "2.8 x 1.6m net canopy on tall posts — the terrace car shade (car on the roof: a real Jaipur thing in congested lanes)."
+}

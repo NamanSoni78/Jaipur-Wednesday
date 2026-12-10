@@ -1,0 +1,224 @@
+{
+  "id": "rooftop.combo.flag.bulbs",
+  "label": "Flag Pole with Festival Bulbs",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "combo",
+    "flag",
+    "festival",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    0.59,
+    3.31,
+    0.61
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e8e6e0",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e07820",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#fff2d0",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.045,
+        3.2
+      ],
+      "pos": [
+        -0.06000000000000001,
+        1.6,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 7,
+      "capped": true
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.05
+      ],
+      "pos": [
+        -0.06000000000000001,
+        3.25,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        0.4
+      ],
+      "pos": [
+        0.26,
+        2.6,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.3,
+        0.45
+      ],
+      "pos": [
+        -0.06000000000000001,
+        0.15,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        0.26,
+        2.62,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        0.26,
+        2.24,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        0.26,
+        1.86,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        0.26,
+        1.48,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.045,
+        3.2
+      ],
+      "pos": [
+        -0.06000000000000001,
+        1.6,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.3,
+        0.45
+      ],
+      "pos": [
+        -0.06000000000000001,
+        0.15,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.05,
+        3.2
+      ],
+      "pos": [
+        -0.06000000000000001,
+        1.6,
+        0.0
+      ],
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.3,
+        0.45
+      ],
+      "pos": [
+        -0.06000000000000001,
+        0.15,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Flag pole + hanging bulb chain — August 15th on the terrace."
+}

@@ -1,0 +1,101 @@
+{
+  "id": "rooftop.terrace.tile.oxide.big",
+  "label": "Red Oxide Floor 2.5 x 1.5m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "terrace",
+    "floor",
+    "decal",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.51,
+    0.03,
+    1.51
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/terrace_oxide_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "oxide_red",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "aged",
+      "partColors": [
+        "#c9c2b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.018,
+        1.5
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.02,
+        1.5
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.02,
+        1.5
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Big red-oxide patch — full sitting-corner floor."
+}

@@ -1,0 +1,213 @@
+{
+  "id": "rooftop.parapet.railing.meshpipe",
+  "label": "Mesh + Pipe Composite Railing",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "railing",
+    "parapet",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.95,
+    0.07
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2e4a34",
+      "roughness": 0.5,
+      "metalness": 0.6
+    },
+    {
+      "tex": "rooftop/coop_mesh_cutout",
+      "color": "#8a9094",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "green",
+      "partColors": [
+        "#2e4a34",
+        "#8a9094"
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        "#9aa0a4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.021,
+        0.021,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          3
+        ]
+      },
+      "_keep1": true,
+      "_keep2": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        -0.98,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        0.98,
+        0.45,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          3
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.021,
+        0.021,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        -0.98,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.47,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Pipe top rail over mesh panel — the composite guard."
+}

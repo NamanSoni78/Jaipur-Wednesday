@@ -1,0 +1,272 @@
+{
+  "id": "rooftop.cooler.water.3tap",
+  "label": "3-Tap Water Cooler with Cup Shelf",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "cooler",
+    "appliance",
+    "water",
+    "utility",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.51,
+    1.36,
+    0.6
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.3,
+      "metalness": 0.9
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2b57a5",
+      "roughness": 0.5,
+      "metalness": 0.2
+    },
+    {
+      "color": "#c8ccd0",
+      "roughness": 0.25,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_front",
+      "partColors": [
+        "#d0d4d8",
+        "#2b57a5",
+        null
+      ]
+    },
+    {
+      "name": "green_front",
+      "partColors": [
+        "#d0d4d8",
+        "#2e5e3a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        1.35,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        -0.06749999999999999
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.15850000000000003
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.07
+      ],
+      "pos": [
+        -0.12,
+        0.72,
+        0.1325
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.05
+      ],
+      "pos": [
+        -0.12,
+        0.66,
+        0.1325
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.1325
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.1325
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.07
+      ],
+      "pos": [
+        0.12,
+        0.72,
+        0.1325
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.05
+      ],
+      "pos": [
+        0.12,
+        0.66,
+        0.1325
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.03,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.1925
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.03,
+        0.07
+      ],
+      "pos": [
+        0.1,
+        0.55,
+        0.1725
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        1.35,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        -0.06749999999999999
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.15850000000000003
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        1.35,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        -0.06749999999999999
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "0.5 x 0.45 x 1.35m 3-tap SS cooler + cup shelf — school/institution terrace."
+}
