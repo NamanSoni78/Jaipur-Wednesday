@@ -1,0 +1,317 @@
+{
+  "id": "soft_cloth.canopy.tarp_sloped.a",
+  "label": "Sloped Bamboo-Propped Bazaar Tarpaulin Shade",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "canopy",
+    "tarpaulin",
+    "market",
+    "street",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.724,
+    2.6179,
+    3.024
+  ],
+  "materials": [
+    {
+      "tex": "soft_cloth/canvas_tarp_a",
+      "color": "#3f6ea4",
+      "roughness": 0.86,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#7c5c38",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "soft_cloth/jute_weave_a",
+      "color": "#988464",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_tirpal",
+      "partColors": [
+        "#3f6ea4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron_tirpal",
+      "partColors": [
+        "#df6e1e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "khaki_canvas",
+      "partColors": [
+        "#c8b896",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green_tirpal",
+      "partColors": [
+        "#557242",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        2.15
+      ],
+      "pos": [
+        -1.35,
+        1.075,
+        0.85
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.8
+      ],
+      "pos": [
+        0,
+        2.12,
+        0.85
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.85,
+        1.98
+      ],
+      "pos": [
+        0,
+        2.34,
+        0.0
+      ],
+      "rot": [
+        -74,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.35,
+          2.1,
+          0.85
+        ],
+        [
+          -1.65,
+          1.0,
+          1.25
+        ],
+        [
+          -1.85,
+          0.04,
+          1.5
+        ]
+      ],
+      "r": 0.007,
+      "seg": 3,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        2.15
+      ],
+      "pos": [
+        -1.35,
+        1.075,
+        0.85
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.8
+      ],
+      "pos": [
+        0,
+        2.12,
+        0.85
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.85,
+        1.98
+      ],
+      "pos": [
+        0,
+        2.34,
+        0.0
+      ],
+      "rot": [
+        -74,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.35,
+          2.1,
+          0.85
+        ],
+        [
+          -1.65,
+          1.0,
+          1.25
+        ],
+        [
+          -1.85,
+          0.04,
+          1.5
+        ]
+      ],
+      "r": 0.007,
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        2.15
+      ],
+      "pos": [
+        -1.35,
+        1.075,
+        0.85
+      ],
+      "seg": 3,
+      "mat": 1,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.8
+      ],
+      "pos": [
+        0,
+        2.12,
+        0.85
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 3,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.85,
+        1.98
+      ],
+      "pos": [
+        0,
+        2.34,
+        0.0
+      ],
+      "rot": [
+        -74,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.35,
+          2.1,
+          0.85
+        ],
+        [
+          -1.65,
+          1.0,
+          1.25
+        ],
+        [
+          -1.85,
+          0.04,
+          1.5
+        ]
+      ],
+      "r": 0.007,
+      "seg": 3,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Ref: Ubiquitous Jaipur bazaar tirpal (2.85m W) sloped from shop wall to 2 front bamboo poles with guy ropes."
+}

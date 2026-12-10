@@ -1,0 +1,221 @@
+{
+  "id": "soft_cloth.flag.temple_double.a",
+  "label": "Twin Crossing Temple Flags on Brass-Tipped Poles",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "flag",
+    "temple",
+    "religious",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.2463,
+    2.0809,
+    0.1852
+  ],
+  "materials": [
+    {
+      "color": "#c9a032",
+      "roughness": 0.32,
+      "metalness": 0.85
+    },
+    {
+      "tex": "soft_cloth/flag_temple_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#745230",
+      "roughness": 0.8,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "saffron_pair",
+      "partColors": [
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "crimson_pair",
+      "partColors": [
+        null,
+        "#e67c7c",
+        null
+      ]
+    },
+    {
+      "name": "marigold_pair",
+      "partColors": [
+        null,
+        "#f6dc8a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        2.1
+      ],
+      "pos": [
+        -0.26,
+        1.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        16
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -0.55,
+        2.04,
+        0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.4
+      ],
+      "pos": [
+        -0.8,
+        1.82,
+        0.02
+      ],
+      "rot": [
+        0,
+        12,
+        12
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        2.1
+      ],
+      "pos": [
+        -0.26,
+        1.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        16
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -0.55,
+        2.04,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.4
+      ],
+      "pos": [
+        -0.8,
+        1.82,
+        0.02
+      ],
+      "rot": [
+        0,
+        12,
+        12
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        2.1
+      ],
+      "pos": [
+        -0.26,
+        1.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        16
+      ],
+      "seg": 3,
+      "mat": 2,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.4
+      ],
+      "pos": [
+        -0.8,
+        1.82,
+        0.02
+      ],
+      "rot": [
+        0,
+        12,
+        12
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Ref: Symmetrical crossed pair of 2.1m brass-tipped temple dhwaja flags for shrine gateways."
+}
