@@ -1,12 +1,17 @@
 /**
- * sky.ts — day-night system (SPEC-ENGINE §4).
+ * sky.ts — day-night system (SPEC-ENGINE §4, W12 atmosphere overhaul).
  *
- * PROVEN anchor values below are copied verbatim from the spec — they were
- * tuned and approved in the prototype session; do not guess replacements.
- * Everything interpolates between anchors (colors lerped in linear space).
- *
- * All look-dev tunables live in LOOK_PRESETS so the orchestrator can
- * re-grade from one place.
+ * Fixes BUG-0021 (sky/atmosphere half):
+ *  1. Calibrates Three.js Sky.js HDR radiance via uSkyExposure so the sky dome
+ *     stays saturated blue at exposure ~1.05..1.15 instead of clipping to white
+ *     and blowing out UnrealBloomPass.
+ *  2. Passes sunPosition at 450,000 m so Sky.js vSunfade transitions physically
+ *     near the horizon (previously 1,000 m pinned vSunfade = 1.0).
+ *  3. Samples scene.fog.color directly from the analytical Sky dome horizon band
+ *     per time-of-day (deep navy -> dawn peach -> morning pale-blue -> noon
+ *     azure-blue -> golden amber -> dusk), never a fixed beige at midday.
+ *  4. Applies a sun-elevation-aware fogDensity curve (honest Rajasthan low-sun
+ *     haze at dawn/golden hour; thinner mid-morning/midday so 11:00 is crisp).
  */
 
 import * as THREE from "three";
@@ -26,9 +31,14 @@ export interface SkyAnchor {
   lightsI: number;
   turbidity: number;
   rayleigh: number;
+  mieCoefficient?: number;
+  mieDirectionalG?: number;
+  skyExposure?: number;
+  cloudCoverage?: number;
+  cloudDensity?: number;
 }
 
-/** PROVEN VALUES (SPEC-ENGINE §4) + per-anchor sky params (tunable). */
+/** Tuned look-dev anchors (SPEC-ENGINE §4 + W12 Rajasthan atmosphere pass). */
 export const LOOK_PRESETS: {
   anchors: SkyAnchor[];
   sun: { maxElevDeg: number; moonElevDeg: number; sunriseH: number; sunsetH: number };
@@ -39,18 +49,133 @@ export const LOOK_PRESETS: {
   fogDensity: number;
 } = {
   anchors: [
-    { t: 6.2, sunColor: 0xffb98a, sunI: 1.6, hemiSky: 0xe8c4a8, hemiGround: 0x3a2c24, hemiI: 0.5, fogColor: 0xd0a890, exposure: 0.95, bloom: 0.3, windowsI: 0.9, lightsI: 1.6, turbidity: 6.5, rayleigh: 2.0 },
-    { t: 12.0, sunColor: 0xfff9ee, sunI: 3.3, hemiSky: 0xbad8f0, hemiGround: 0x5c4033, hemiI: 0.9, fogColor: 0xbad8f0, exposure: 1.15, bloom: 0.12, windowsI: 0, lightsI: 0, turbidity: 3.5, rayleigh: 1.1 },
-    { t: 17.5, sunColor: 0xffcb96, sunI: 3.0, hemiSky: 0xffe2be, hemiGround: 0x3b2c22, hemiI: 0.62, fogColor: 0xdca078, exposure: 1.05, bloom: 0.22, windowsI: 0.45, lightsI: 0.4, turbidity: 6, rayleigh: 1.8 },
-    { t: 19.8, sunColor: 0xff9a5c, sunI: 1.8, hemiSky: 0xf0b48c, hemiGround: 0x33241c, hemiI: 0.45, fogColor: 0xc98a6a, exposure: 0.95, bloom: 0.38, windowsI: 1.4, lightsI: 2.6, turbidity: 7.5, rayleigh: 2.2 },
-    { t: 22.0, sunColor: 0x5d79c4, sunI: 0.55, hemiSky: 0x1a2340, hemiGround: 0x0d0f18, hemiI: 0.22, fogColor: 0x0b1022, exposure: 0.7, bloom: 0.65, windowsI: 2.0, lightsI: 4.8, turbidity: 2, rayleigh: 0.08 },
+    {
+      t: 6.2,
+      sunColor: 0xffb98a,
+      sunI: 1.6,
+      hemiSky: 0xe8c4a8,
+      hemiGround: 0x3a2c24,
+      hemiI: 0.5,
+      fogColor: 0xd9a88a,
+      exposure: 0.95,
+      bloom: 0.3,
+      windowsI: 0.9,
+      lightsI: 1.6,
+      turbidity: 4.5,
+      rayleigh: 2.35,
+      mieCoefficient: 0.0034,
+      mieDirectionalG: 0.80,
+      skyExposure: 0.32,
+      cloudCoverage: 0.24,
+      cloudDensity: 0.26,
+    },
+    {
+      t: 9.0,
+      sunColor: 0xfff0dc,
+      sunI: 2.75,
+      hemiSky: 0x9ec8e8,
+      hemiGround: 0x523c30,
+      hemiI: 0.78,
+      fogColor: 0xa9cce2,
+      exposure: 1.06,
+      bloom: 0.16,
+      windowsI: 0,
+      lightsI: 0,
+      turbidity: 2.3,
+      rayleigh: 2.0,
+      mieCoefficient: 0.0018,
+      mieDirectionalG: 0.78,
+      skyExposure: 0.16,
+      cloudCoverage: 0.22,
+      cloudDensity: 0.26,
+    },
+    {
+      t: 12.0,
+      sunColor: 0xfff9ee,
+      sunI: 3.3,
+      hemiSky: 0x8ec2ea,
+      hemiGround: 0x5c4033,
+      hemiI: 0.9,
+      fogColor: 0x9ec6e4,
+      exposure: 1.12,
+      bloom: 0.12,
+      windowsI: 0,
+      lightsI: 0,
+      turbidity: 1.6,
+      rayleigh: 1.9,
+      mieCoefficient: 0.0013,
+      mieDirectionalG: 0.76,
+      skyExposure: 0.13,
+      cloudCoverage: 0.20,
+      cloudDensity: 0.24,
+    },
+    {
+      t: 17.5,
+      sunColor: 0xffcb96,
+      sunI: 3.0,
+      hemiSky: 0xffd8b0,
+      hemiGround: 0x3b2c22,
+      hemiI: 0.62,
+      fogColor: 0xdba076,
+      exposure: 1.05,
+      bloom: 0.22,
+      windowsI: 0.45,
+      lightsI: 0.4,
+      turbidity: 4.2,
+      rayleigh: 2.3,
+      mieCoefficient: 0.0030,
+      mieDirectionalG: 0.80,
+      skyExposure: 0.22,
+      cloudCoverage: 0.26,
+      cloudDensity: 0.28,
+    },
+    {
+      t: 19.8,
+      sunColor: 0xff9a5c,
+      sunI: 1.8,
+      hemiSky: 0xf0b48c,
+      hemiGround: 0x33241c,
+      hemiI: 0.45,
+      fogColor: 0x9e6a54,
+      exposure: 0.95,
+      bloom: 0.38,
+      windowsI: 1.4,
+      lightsI: 2.6,
+      turbidity: 5.0,
+      rayleigh: 2.5,
+      mieCoefficient: 0.0038,
+      mieDirectionalG: 0.82,
+      skyExposure: 0.45,
+      cloudCoverage: 0.22,
+      cloudDensity: 0.24,
+    },
+    {
+      t: 22.0,
+      sunColor: 0x5d79c4,
+      sunI: 0.55,
+      hemiSky: 0x1a2340,
+      hemiGround: 0x0d0f18,
+      hemiI: 0.22,
+      fogColor: 0x0b1022,
+      exposure: 0.7,
+      bloom: 0.65,
+      windowsI: 2.0,
+      lightsI: 4.8,
+      turbidity: 1.5,
+      rayleigh: 0.12,
+      mieCoefficient: 0.001,
+      mieDirectionalG: 0.78,
+      skyExposure: 0.9,
+      cloudCoverage: 0.10,
+      cloudDensity: 0.15,
+    },
   ],
   sun: { maxElevDeg: 58, moonElevDeg: 35, sunriseH: 6, sunsetH: 18.5 },
   shadow: { boxHalfM: 130, farM: 1200, bias: -0.00035, normalBias: 0.02 },
   bloom: { radius: 0.5, threshold: 0.9 },
   gtao: { radius: 1.8, distanceExponent: 1.6, thickness: 1.1, blendIntensity: 0.65 },
   envIntensity: 0.85,
-  fogDensity: 0.00016,
+  fogDensity: 0.00012,
 };
 
 export interface SkyState {
@@ -61,6 +186,7 @@ export interface SkyState {
   hemiGround: THREE.Color;
   hemiI: number;
   fogColor: THREE.Color;
+  fogDensity: number;
   exposure: number;
   bloom: number;
   windowsI: number;
@@ -84,8 +210,281 @@ export interface SkySystem {
   dispose: () => void;
 }
 
+export interface SkySampleParams {
+  turbidity: number;
+  rayleigh: number;
+  mieCoefficient: number;
+  mieDirectionalG: number;
+  skyExposure: number;
+}
+
+export interface SkyAtmosphereRow {
+  elevationDeg: number;
+  turbidity: number;
+  rayleigh: number;
+  mieCoefficient: number;
+  skyExposure: number;
+  fogDensityScale: number;
+  fogDensityEffective: number;
+  zenithHex: string;
+  sky25DegHex: string;
+  horizonHex: string;
+  fogHex: string;
+}
+
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = THREE.MathUtils.clamp((x - edge0) / (edge1 - edge0), 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * Sun-elevation-aware aerosol/fog density multiplier.
+ * Rajasthan has real morning/evening low-angle dust haze (~1.0x near 0-12 deg),
+ * clearing smoothly through mid-morning (~0.58x at 30 deg) to crisp midday air
+ * (~0.45x at 58-80 deg) so 11:00 never reads as white milk soup.
+ */
+export function fogDensityMultiplier(elevationDeg: number): number {
+  if (elevationDeg <= 0) {
+    return lerp(0.82, 1.0, smoothstep(-10, 0, elevationDeg));
+  }
+  if (elevationDeg <= 12) {
+    return 1.0;
+  }
+  if (elevationDeg <= 32) {
+    return lerp(1.0, 0.56, smoothstep(12, 32, elevationDeg));
+  }
+  return lerp(0.56, 0.45, smoothstep(32, 60, elevationDeg));
+}
+
+/**
+ * Analytical Preetham sky evaluator matching three/addons/objects/Sky.js
+ * (with uSkyExposure applied and sunPosition scaled to 450,000 m).
+ * Returns linear RGB in Three.js working color space.
+ */
+export function sampleSkyDomeLinear(
+  sunDir: THREE.Vector3,
+  viewDir: THREE.Vector3,
+  params: SkySampleParams,
+  out: THREE.Color,
+): THREE.Color {
+  const sunY = THREE.MathUtils.clamp(sunDir.y, -1, 1);
+  const cutoffAngle = 1.6110731556870734;
+  const steepness = 1.5;
+  const EE = 1000.0;
+  const vSunE = EE * Math.max(0, 1 - Math.exp(-((cutoffAngle - Math.acos(sunY)) / steepness)));
+  // Sky.js uses sunPosition.y / 450000.0; with |sunPosition| = 450000 that equals sunY.
+  const vSunfade = 1 - THREE.MathUtils.clamp(1 - Math.exp(sunY), 0, 1);
+  const rayleighCoeff = params.rayleigh - (1 - vSunfade);
+
+  const totalR = [5.804542996261093e-6, 1.3562911419845635e-5, 3.0265902468824876e-5];
+  const mieConst = [1.8399918514433978e14, 2.7798023919660528e14, 4.0790479543861094e14];
+  const cMie = 0.2 * params.turbidity * 10e-18;
+
+  const betaR = [totalR[0] * rayleighCoeff, totalR[1] * rayleighCoeff, totalR[2] * rayleighCoeff];
+  const betaM = [
+    0.434 * cMie * mieConst[0] * params.mieCoefficient,
+    0.434 * cMie * mieConst[1] * params.mieCoefficient,
+    0.434 * cMie * mieConst[2] * params.mieCoefficient,
+  ];
+
+  const zenithAngle = Math.acos(Math.max(0, viewDir.y));
+  const inv = 1 / (Math.cos(zenithAngle) + 0.15 * Math.pow(93.885 - (zenithAngle * 180) / Math.PI, -1.253));
+  const sR = 8.4e3 * inv;
+  const sM = 1.25e3 * inv;
+
+  const cosTheta = viewDir.dot(sunDir);
+  const rPhase = (3 / (16 * Math.PI)) * (1 + Math.pow(cosTheta * 0.5 + 0.5, 2));
+  const g = params.mieDirectionalG;
+  const g2 = g * g;
+  const mPhase = (1 / (4 * Math.PI)) * ((1 - g2) / Math.pow(Math.max(1e-4, 1 - 2 * g * cosTheta + g2), 1.5));
+  const fadeMix = THREE.MathUtils.clamp(Math.pow(1 - sunY, 5), 0, 1);
+
+  const ambientFloor = [0.0, 0.0003, 0.00075];
+  const rgb = [0, 0, 0];
+  for (let i = 0; i < 3; i++) {
+    const Fex = Math.exp(-(betaR[i] * sR + betaM[i] * sM));
+    const denom = Math.max(1e-12, betaR[i] + betaM[i]);
+    const scatter = vSunE * ((betaR[i] * rPhase + betaM[i] * mPhase) / denom);
+    const v1 = Math.pow(Math.max(0, scatter * (1 - Fex)), 1.5);
+    const v2 = Math.pow(Math.max(0, scatter * Fex), 0.5);
+    const Lin = v1 * (1 - fadeMix + fadeMix * v2);
+    const L0 = 0.1 * Fex;
+    rgb[i] = ((Lin + L0) * 0.04 + ambientFloor[i]) * params.skyExposure;
+  }
+  return out.setRGB(rgb[0], rgb[1], rgb[2], THREE.LinearSRGBColorSpace);
+}
+
+/**
+ * Sample the sky dome's HORIZON band (elevation ~4.5 deg averaged across
+ * cross-sun and sunward azimuths) and couple fog color directly to it.
+ * Adds subtle warm desert-aerosol scattering near dawn/golden hour and blends
+ * cleanly into deep night navy when the sun is below the horizon.
+ */
+function sampleHorizonFogColor(
+  sunDir: THREE.Vector3,
+  elevationDeg: number,
+  params: SkySampleParams,
+  nightFogHex: number,
+  out: THREE.Color,
+): THREE.Color {
+  const horizElev = (4.5 * Math.PI) / 180;
+  const cosE = Math.cos(horizElev);
+  const sinE = Math.sin(horizElev);
+  const sunAz = Math.atan2(sunDir.x, -sunDir.z);
+
+  // Weighted average around the horizon: cross-sun dominates so fog never
+  // turns into a blinding sun-disc glare when looking away from the sun.
+  const offsetsDeg = [0, 75, -75, 150];
+  const weights = [0.18, 0.31, 0.31, 0.20];
+  const view = new THREE.Vector3();
+  const sample = new THREE.Color();
+  let r = 0;
+  let g = 0;
+  let b = 0;
+  for (let i = 0; i < offsetsDeg.length; i++) {
+    const az = sunAz + (offsetsDeg[i] * Math.PI) / 180;
+    view.set(Math.sin(az) * cosE, sinE, -Math.cos(az) * cosE);
+    sampleSkyDomeLinear(sunDir, view, params, sample);
+    r += sample.r * weights[i];
+    g += sample.g * weights[i];
+    b += sample.b * weights[i];
+  }
+
+  // Soft-compress horizon HDR into a fog-friendly albedo range so distant
+  // terrain fades into the sky horizon without washing out into pure white.
+  const compress = (v: number) => v / (1 + v * 0.55);
+  out.setRGB(compress(r), compress(g), compress(b), THREE.LinearSRGBColorSpace);
+
+  // Subtle low-sun Rajasthan peach/amber dust tint near dawn & golden hour (0..18 deg)
+  const lowSunWeight = (1 - smoothstep(4, 22, elevationDeg)) * smoothstep(-3, 4, elevationDeg);
+  if (lowSunWeight > 0.001) {
+    const warmHorizon = new THREE.Color(0xdca078);
+    out.lerp(warmHorizon, lowSunWeight * 0.45);
+  }
+
+  // Smooth blend into deep night indigo below the horizon
+  const nightBlend = 1 - smoothstep(-6, 3, elevationDeg);
+  if (nightBlend > 0.001) {
+    const nightCol = new THREE.Color(nightFogHex);
+    out.lerp(nightCol, nightBlend);
+  }
+  return out;
+}
+
+/**
+ * Instrumentation helper (W12 Mission 1): evaluates sky-dome colors (zenith,
+ * 25 deg elevation, horizon) and coupled fog color + density at specified
+ * sun elevations (-10, 0, 5, 15, 30, 60, 80 deg).
+ */
+export function dumpSkyAtmosphereTable(
+  elevationsDeg: number[] = [-10, 0, 5, 15, 30, 60, 80],
+): SkyAtmosphereRow[] {
+  const aces = (x: number) => {
+    const a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
+    return THREE.MathUtils.clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0, 1);
+  };
+  const lin2srgb = (c: number) =>
+    c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(Math.max(0, c), 1 / 2.4) - 0.055;
+  const toDisplayHex = (col: THREE.Color, exposure: number) => {
+    const r = Math.round(lin2srgb(aces(col.r * exposure)) * 255);
+    const g = Math.round(lin2srgb(aces(col.g * exposure)) * 255);
+    const b = Math.round(lin2srgb(aces(col.b * exposure)) * 255);
+    return `#${((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1)}`;
+  };
+
+  // Map elevation -> representative atmosphere params along the day curve
+  const paramsForElev = (el: number): { params: SkySampleParams; exposure: number } => {
+    if (el <= -4) {
+      return {
+        params: { turbidity: 1.5, rayleigh: 0.12, mieCoefficient: 0.001, mieDirectionalG: 0.78, skyExposure: 0.9 },
+        exposure: 0.7,
+      };
+    }
+    if (el <= 8) {
+      const k = smoothstep(-4, 8, el);
+      return {
+        params: {
+          turbidity: lerp(5.0, 4.4, k),
+          rayleigh: lerp(2.5, 2.3, k),
+          mieCoefficient: lerp(0.0038, 0.0032, k),
+          mieDirectionalG: 0.80,
+          skyExposure: lerp(0.45, 0.28, k),
+        },
+        exposure: lerp(0.95, 1.02, k),
+      };
+    }
+    if (el <= 30) {
+      const k = smoothstep(8, 30, el);
+      return {
+        params: {
+          turbidity: lerp(4.4, 2.3, k),
+          rayleigh: lerp(2.3, 2.0, k),
+          mieCoefficient: lerp(0.0032, 0.0018, k),
+          mieDirectionalG: lerp(0.80, 0.78, k),
+          skyExposure: lerp(0.28, 0.16, k),
+        },
+        exposure: lerp(1.02, 1.08, k),
+      };
+    }
+    const k = smoothstep(30, 70, el);
+    return {
+      params: {
+        turbidity: lerp(2.3, 1.55, k),
+        rayleigh: lerp(2.0, 1.85, k),
+        mieCoefficient: lerp(0.0018, 0.00125, k),
+        mieDirectionalG: lerp(0.78, 0.76, k),
+        skyExposure: lerp(0.16, 0.125, k),
+      },
+      exposure: lerp(1.08, 1.12, k),
+    };
+  };
+
+  const rows: SkyAtmosphereRow[] = [];
+  const sun = new THREE.Vector3();
+  const view = new THREE.Vector3();
+  const col = new THREE.Color();
+  const fog = new THREE.Color();
+
+  for (const el of elevationsDeg) {
+    const rad = (el * Math.PI) / 180;
+    sun.set(Math.cos(rad), Math.sin(rad), 0).normalize();
+    const { params, exposure } = paramsForElev(el);
+
+    // Cross-sun views (90 deg from sun azimuth)
+    view.set(0, 1, 0);
+    const zenithHex = toDisplayHex(sampleSkyDomeLinear(sun, view, params, col), exposure);
+
+    const r25 = (25 * Math.PI) / 180;
+    view.set(0, Math.sin(r25), Math.cos(r25));
+    const sky25DegHex = toDisplayHex(sampleSkyDomeLinear(sun, view, params, col), exposure);
+
+    const r4 = (4.5 * Math.PI) / 180;
+    view.set(0, Math.sin(r4), Math.cos(r4));
+    const horizonHex = toDisplayHex(sampleSkyDomeLinear(sun, view, params, col), exposure);
+
+    sampleHorizonFogColor(sun, el, params, 0x0b1022, fog);
+    const fogHex = toDisplayHex(fog, exposure);
+    const fogDensityScale = fogDensityMultiplier(el);
+
+    rows.push({
+      elevationDeg: el,
+      turbidity: Number(params.turbidity.toFixed(2)),
+      rayleigh: Number(params.rayleigh.toFixed(2)),
+      mieCoefficient: Number(params.mieCoefficient.toFixed(5)),
+      skyExposure: Number(params.skyExposure.toFixed(3)),
+      fogDensityScale: Number(fogDensityScale.toFixed(3)),
+      fogDensityEffective: Number((LOOK_PRESETS.fogDensity * fogDensityScale).toFixed(6)),
+      zenithHex,
+      sky25DegHex,
+      horizonHex,
+      fogHex,
+    });
+  }
+  return rows;
 }
 
 function anchorAt(hours: number): { a: SkyAnchor; b: SkyAnchor; t: number } {
@@ -122,7 +521,10 @@ function sunDirection(hours: number, out: THREE.Vector3): { elevationDeg: number
   } else {
     // moon: opposite azimuth, fixed elevation
     isMoon = true;
-    const frac = hours >= sunsetH ? (hours - sunsetH) / (24 - sunsetH + sunriseH) : (hours + (24 - sunsetH)) / (24 - sunsetH + sunriseH);
+    const frac =
+      hours >= sunsetH
+        ? (hours - sunsetH) / (24 - sunsetH + sunriseH)
+        : (hours + (24 - sunsetH)) / (24 - sunsetH + sunriseH);
     azimuthDeg = 270 + frac * 180; // W -> E through north
     elevationDeg = moonElevDeg;
     if (azimuthDeg >= 360) azimuthDeg -= 360;
@@ -148,19 +550,36 @@ export function skySunDirection(hours: number, out: THREE.Vector3): { elevationD
   if (hours >= sunriseH && hours <= sunsetH) {
     return sunDirection(hours, out); // day: identical to the light vector
   }
-  // night: mirror the before-sunrise / after-sunset split, dip the sun
-  // under the horizon and keep sweeping the azimuth (90 -> 270 day sweep
-  // continues W -> N -> E, same convention as the moon branch above)
   const nightSpan = 24 - sunsetH + sunriseH;
-  const frac = hours >= sunsetH
-    ? (hours - sunsetH) / nightSpan
-    : (hours + (24 - sunsetH)) / nightSpan;
+  const frac =
+    hours >= sunsetH
+      ? (hours - sunsetH) / nightSpan
+      : (hours + (24 - sunsetH)) / nightSpan;
   const azimuthDeg = 270 + frac * 180;
   const elevationDeg = -Math.sin(Math.PI * frac) * maxElevDeg * 0.55;
   const az = (azimuthDeg * Math.PI) / 180;
   const el = (elevationDeg * Math.PI) / 180;
   out.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
   return { elevationDeg };
+}
+
+/**
+ * Injects a radiance scale uniform (`uSkyExposure`) into Three.js's Sky shader
+ * so the dome's physical output stays in a clean ACES/bloom range at game
+ * exposures (~1.05..1.12) without clipping the sky into white soup.
+ */
+function attachSkyExposureUniform(skyMesh: Sky, initialExposure: number): { value: number } {
+  const uniform = { value: initialExposure };
+  const mat = skyMesh.material as THREE.ShaderMaterial;
+  mat.uniforms.uSkyExposure = uniform;
+  mat.fragmentShader =
+    `uniform float uSkyExposure;\n` +
+    mat.fragmentShader.replace(
+      "gl_FragColor = vec4( texColor, 1.0 );",
+      "gl_FragColor = vec4( texColor * uSkyExposure, 1.0 );",
+    );
+  mat.needsUpdate = true;
+  return uniform;
 }
 
 export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3): SkySystem {
@@ -172,12 +591,15 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   const sky = new Sky();
   sky.scale.setScalar(450000);
   (sky.material.uniforms.showSunDisc.value as number) = 1;
+  const skyExpUniform = attachSkyExposureUniform(sky, 0.22);
   group.add(sky);
 
-  // dedicated env scene: same sky parameters, rendered into PMREM
+  // dedicated env scene: same sky parameters, slightly brighter exposure for PMREM IBL
   const envScene = new THREE.Scene();
   const envSky = new Sky();
   envSky.scale.setScalar(450000);
+  (envSky.material.uniforms.showSunDisc.value as number) = 0;
+  const envSkyExpUniform = attachSkyExposureUniform(envSky, 0.34);
   envScene.add(envSky);
 
   // --- lights ---
@@ -238,6 +660,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     hemiGround: new THREE.Color(0x3b2c22),
     hemiI: 0.62,
     fogColor: new THREE.Color(0xdca078),
+    fogDensity: LOOK_PRESETS.fogDensity,
     exposure: 1.05,
     bloom: 0.22,
     windowsI: 0.45,
@@ -252,6 +675,12 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   let envRT: THREE.WebGLRenderTarget | null = null;
   const DEFAULT_FOG_DENSITY = LOOK_PRESETS.fogDensity;
 
+  // Tracks elevation-aware fog density scaling while still honoring engine.ts
+  // / Settings fog slider overrides without modifying engine.ts.
+  let currentFogScale = 1.0;
+  let userFogBase = DEFAULT_FOG_DENSITY;
+  let lastWrittenFog = -1;
+
   const tmpColor = new THREE.Color();
   const tmpSkySun = new THREE.Vector3(); // real sun (skySunDirection) scratch
 
@@ -262,13 +691,18 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     state.hemiSky.setHex(a.hemiSky).lerp(tmpColor.setHex(b.hemiSky), t);
     state.hemiGround.setHex(a.hemiGround).lerp(tmpColor.setHex(b.hemiGround), t);
     state.hemiI = lerp(a.hemiI, b.hemiI, t);
-    state.fogColor.setHex(a.fogColor).lerp(tmpColor.setHex(b.fogColor), t);
     state.exposure = lerp(a.exposure, b.exposure, t);
     state.bloom = lerp(a.bloom, b.bloom, t);
     state.windowsI = lerp(a.windowsI, b.windowsI, t);
     state.lightsI = lerp(a.lightsI, b.lightsI, t);
+
     const turbidity = lerp(a.turbidity, b.turbidity, t);
     const rayleigh = lerp(a.rayleigh, b.rayleigh, t);
+    const mieCoefficient = lerp(a.mieCoefficient ?? 0.0022, b.mieCoefficient ?? 0.0022, t);
+    const mieDirectionalG = lerp(a.mieDirectionalG ?? 0.78, b.mieDirectionalG ?? 0.78, t);
+    const skyExposure = lerp(a.skyExposure ?? 0.18, b.skyExposure ?? 0.18, t);
+    const cloudCoverage = lerp(a.cloudCoverage ?? 0.22, b.cloudCoverage ?? 0.22, t);
+    const cloudDensity = lerp(a.cloudDensity ?? 0.25, b.cloudDensity ?? 0.25, t);
 
     // light vector keeps the moon-at-night behavior (sun + shadows);
     // the dome + env bake get the REAL sun (BUG-0004)
@@ -278,6 +712,22 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     // night factor: 0 by day, 1 deep night, smooth across dusk/dawn
     state.nightFactor = THREE.MathUtils.clamp((-realSun.elevationDeg + 4) / 10, 0, 1);
 
+    // Sample fog color directly from the sky dome's HORIZON band so fog
+    // transitions cleanly through dawn peach -> morning pale-blue -> noon
+    // azure-blue -> dusk amber -> night navy.
+    const sampleParams: SkySampleParams = {
+      turbidity,
+      rayleigh,
+      mieCoefficient,
+      mieDirectionalG,
+      skyExposure,
+    };
+    sampleHorizonFogColor(tmpSkySun, realSun.elevationDeg, sampleParams, 0x0b1022, state.fogColor);
+
+    // Sun-elevation-aware fog density
+    currentFogScale = fogDensityMultiplier(realSun.elevationDeg);
+    state.fogDensity = DEFAULT_FOG_DENSITY * currentFogScale;
+
     // apply to scene objects
     sun.color.copy(state.sunColor);
     sun.intensity = state.sunI;
@@ -286,17 +736,26 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     hemi.intensity = state.hemiI;
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.color.copy(state.fogColor);
-      scene.fog.density = DEFAULT_FOG_DENSITY;
+      lastWrittenFog = userFogBase * currentFogScale;
+      scene.fog.density = lastWrittenFog;
     }
     starMat.opacity = state.nightFactor * 0.9;
+
+    skyExpUniform.value = skyExposure;
+    // Keep PMREM environment slightly brighter than the visual dome so IBL
+    // reflections on buildings/water remain natural.
+    envSkyExpUniform.value = Math.min(1.0, skyExposure * 1.65);
 
     for (const s of [sky, envSky]) {
       const u = s.material.uniforms;
       u.turbidity.value = turbidity;
       u.rayleigh.value = rayleigh;
-      u.mieCoefficient.value = 0.005;
-      u.mieDirectionalG.value = 0.8;
-      (u.sunPosition.value as THREE.Vector3).copy(tmpSkySun).multiplyScalar(1000);
+      u.mieCoefficient.value = mieCoefficient;
+      u.mieDirectionalG.value = mieDirectionalG;
+      if (u.cloudCoverage) u.cloudCoverage.value = cloudCoverage;
+      if (u.cloudDensity) u.cloudDensity.value = cloudDensity;
+      // 450,000 matches Sky.js's internal vSunfade denominator
+      (u.sunPosition.value as THREE.Vector3).copy(tmpSkySun).multiplyScalar(450000);
     }
 
     if (Math.abs(hours - lastEnvHours) > 0.25) {
@@ -306,6 +765,16 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   }
 
   function updateShadow(camera: THREE.Camera) {
+    // Re-apply elevation-aware fog scaling if engine.ts reset fog.density to
+    // raw settings.fogDensity (e.g. after applyTime() or fog slider change).
+    if (scene.fog instanceof THREE.FogExp2) {
+      if (Math.abs(scene.fog.density - lastWrittenFog) > 1e-9) {
+        userFogBase = scene.fog.density;
+        lastWrittenFog = userFogBase * currentFogScale;
+        scene.fog.density = lastWrittenFog;
+      }
+    }
+
     // target ahead of the camera
     camera.getWorldDirection(sunAltitude);
     const targetX = camera.position.x + sunAltitude.x * 120;
@@ -318,8 +787,12 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     const up = Math.abs(dir.y) > 0.99 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
     const right = new THREE.Vector3().crossVectors(up, dir).normalize();
     const trueUp = new THREE.Vector3().crossVectors(dir, right).normalize();
-    const rx = Math.round((right.x * targetX + right.y * camera.position.y + right.z * targetZ) / worldUnitsPerTexel) * worldUnitsPerTexel;
-    const ry = Math.round((trueUp.x * targetX + trueUp.y * camera.position.y + trueUp.z * targetZ) / worldUnitsPerTexel) * worldUnitsPerTexel;
+    const rx =
+      Math.round((right.x * targetX + right.y * camera.position.y + right.z * targetZ) / worldUnitsPerTexel) *
+      worldUnitsPerTexel;
+    const ry =
+      Math.round((trueUp.x * targetX + trueUp.y * camera.position.y + trueUp.z * targetZ) / worldUnitsPerTexel) *
+      worldUnitsPerTexel;
     // snap in light plane
     const snappedX = right.x * rx + trueUp.x * ry;
     const snappedY = right.y * rx + trueUp.y * ry;
