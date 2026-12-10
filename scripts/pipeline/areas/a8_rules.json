@@ -4,6 +4,89 @@
   "_comment": "W8 rules for a8 (Man Sagar South, Brahmapuri East & Jhotwara East). Engine mechanics: rules apply in array order; ovAbsent = first-match-wins (a building gets exactly ONE rule per run) -> distributions are ordered p-chains ending in a catch-all (no p). Every rule sets the COMPLETE character (t + c + f + hSet + rt + rc) because f and h must stay consistent (worker: floor strips from f, top = base + h). All idsempotent via ovAbsent. Seeded p is worker-identical (round(cx*100+cz*100)).",
   "rules": [
     {
+      "id": "lf-haveli-cream",
+      "_comment": "Lakefront fallback 1: cream plaster havelis (the Brahmapuri-side shore rows).",
+      "match": {
+        "chunk": [
+          "c14_5",
+          "c15_5"
+        ],
+        "worldRect": [
+          1600,
+          -2000,
+          2400,
+          -1850
+        ],
+        "ovAbsent": true,
+        "p": 0.55
+      },
+      "ops": {
+        "t": "plaster_cream",
+        "c": {
+          "palette": [
+            "#e6cfa8",
+            "#ddd2b8",
+            "#d9c9a8",
+            "#e2d9c2"
+          ],
+          "jitter": 0.06
+        },
+        "f": 3,
+        "hSet": 980,
+        "rt": "pink_plaster",
+        "rc": {
+          "palette": [
+            "#c98a6a",
+            "#b8836a",
+            "#d49a7a"
+          ],
+          "jitter": 0.07
+        }
+      }
+    },
+    {
+      "id": "lf-midrise-pink",
+      "_comment": "Lakefront mid-rise rows (f 3-4 per work order): the taller pink residential facing the water. [+g shopfront: street-level tile for the road-facing mid-rise rows]",
+      "match": {
+        "chunk": [
+          "c14_5",
+          "c15_5"
+        ],
+        "worldRect": [
+          1600,
+          -2000,
+          2400,
+          -1850
+        ],
+        "ovAbsent": true,
+        "p": 0.65
+      },
+      "ops": {
+        "t": "pink_plain",
+        "c": {
+          "palette": [
+            "#d9a588",
+            "#cf9b7e",
+            "#e2b49a",
+            "#c58f70"
+          ],
+          "jitter": 0.06
+        },
+        "f": 4,
+        "hSet": 1350,
+        "rt": "pink_plaster",
+        "rc": {
+          "palette": [
+            "#c98a6a",
+            "#b07a5e",
+            "#d49a7a"
+          ],
+          "jitter": 0.07
+        },
+        "g": "shopfront"
+      }
+    },
+    {
       "id": "lf-shophouse",
       "_comment": "LAKEFRONT band (north 150 m of the j5 row: c14_5+c15_5, worldRect x[1600,2400] z[-2000,-1850]). Road-facing plots (all classes <=9; the shore has cl3 Amer Rd + the cl8 promenade track): street-level shopfronts, pink_plain above, terracotta-pink plaster roofs. No tin on the lake face. p 0.75 of road-fronts.",
       "match": {
@@ -56,88 +139,6 @@
             "#d49a7a",
             "#b07a5e",
             "#d9a884"
-          ],
-          "jitter": 0.07
-        }
-      }
-    },
-    {
-      "id": "lf-haveli-cream",
-      "_comment": "Lakefront fallback 1: cream plaster havelis (the Brahmapuri-side shore rows).",
-      "match": {
-        "chunk": [
-          "c14_5",
-          "c15_5"
-        ],
-        "worldRect": [
-          1600,
-          -2000,
-          2400,
-          -1850
-        ],
-        "ovAbsent": true,
-        "p": 0.55
-      },
-      "ops": {
-        "t": "plaster_cream",
-        "c": {
-          "palette": [
-            "#e6cfa8",
-            "#ddd2b8",
-            "#d9c9a8",
-            "#e2d9c2"
-          ],
-          "jitter": 0.06
-        },
-        "f": 3,
-        "hSet": 980,
-        "rt": "pink_plaster",
-        "rc": {
-          "palette": [
-            "#c98a6a",
-            "#b8836a",
-            "#d49a7a"
-          ],
-          "jitter": 0.07
-        }
-      }
-    },
-    {
-      "id": "lf-midrise-pink",
-      "_comment": "Lakefront mid-rise rows (f 3-4 per work order): the taller pink residential facing the water.",
-      "match": {
-        "chunk": [
-          "c14_5",
-          "c15_5"
-        ],
-        "worldRect": [
-          1600,
-          -2000,
-          2400,
-          -1850
-        ],
-        "ovAbsent": true,
-        "p": 0.65
-      },
-      "ops": {
-        "t": "pink_plain",
-        "c": {
-          "palette": [
-            "#d9a588",
-            "#cf9b7e",
-            "#e2b49a",
-            "#c58f70"
-          ],
-          "jitter": 0.06
-        },
-        "f": 4,
-        "hSet": 1350,
-        "rt": "pink_plaster",
-        "rc": {
-          "palette": [
-            "#c98a6a",
-            "#b07a5e",
-            "#d49a7a"
           ],
           "jitter": 0.07
         }
@@ -371,7 +372,9 @@
           "c16_9",
           "c16_10",
           "c16_11",
-          "c16_12"
+          "c16_12",
+          "c14_6",
+          "c14_7"
         ],
         "nearRoad": {
           "maxM": 12,
@@ -431,7 +434,9 @@
           "c16_9",
           "c16_10",
           "c16_11",
-          "c16_12"
+          "c16_12",
+          "c14_6",
+          "c14_7"
         ],
         "nearRoad": {
           "maxM": 12,
@@ -494,7 +499,9 @@
           "c16_9",
           "c16_10",
           "c16_11",
-          "c16_12"
+          "c16_12",
+          "c14_6",
+          "c14_7"
         ],
         "ovAbsent": true,
         "p": 0.2
@@ -525,7 +532,7 @@
     },
     {
       "id": "east-ochre",
-      "_comment": "Rotation #2: ochre.",
+      "_comment": "Rotation #2: ochre. [tin_rusted roof: the 15% tin share of the 70/15/15 roof mix rides on the ochre rotation (60% of this 25%-share rule); east-white-tin re-tuned to gravel]",
       "match": {
         "chunk": [
           "c12_5",
@@ -545,7 +552,9 @@
           "c16_9",
           "c16_10",
           "c16_11",
-          "c16_12"
+          "c16_12",
+          "c14_6",
+          "c14_7"
         ],
         "ovAbsent": true,
         "p": 0.25
@@ -563,7 +572,7 @@
         },
         "f": 3,
         "hSet": 1080,
-        "rt": "gravel_flat",
+        "rt": "tin_rusted",
         "rc": {
           "palette": [
             "#8a8580",
@@ -575,7 +584,7 @@
     },
     {
       "id": "east-white-tin",
-      "_comment": "Rotation #3: weathered white with TIN rusted roofs (the 15% tin of the 70/15/15 roof mix) and a 4-storey sub-profile.",
+      "_comment": "Rotation #3: weathered white with TIN rusted roofs (the 15% tin of the 70/15/15 roof mix) and a 4-storey sub-profile. [re-tuned: tin share moved to east-ochre; this rotation now gravel roofs]",
       "match": {
         "chunk": [
           "c12_5",
@@ -595,7 +604,9 @@
           "c16_9",
           "c16_10",
           "c16_11",
-          "c16_12"
+          "c16_12",
+          "c14_6",
+          "c14_7"
         ],
         "ovAbsent": true,
         "p": 0.25
@@ -612,7 +623,7 @@
         },
         "f": 4,
         "hSet": 1380,
-        "rt": "tin_rusted",
+        "rt": "gravel_flat",
         "rc": {
           "palette": [
             "#9aa4ac",
@@ -645,7 +656,9 @@
           "c16_9",
           "c16_10",
           "c16_11",
-          "c16_12"
+          "c16_12",
+          "c14_6",
+          "c14_7"
         ],
         "ovAbsent": true,
         "p": 0.5
@@ -696,7 +709,9 @@
           "c16_9",
           "c16_10",
           "c16_11",
-          "c16_12"
+          "c16_12",
+          "c14_6",
+          "c14_7"
         ],
         "ovAbsent": true
       },
@@ -875,7 +890,7 @@
         -1156.9
       ],
       "radius": 30,
-      "_comment": "Astrological Museum (its Overture footprint is missing; upgrade the 2 nearest anonymous buildings within 30 m into the museum block): civic r=3, red sandstone garden building with chhatris. [ch 2->1: chhatri proto is a 4.2m dome; 2 would overcrowd the small courtyard stubs]",
+      "_comment": "Astrological Museum (its Overture footprint is missing; upgrade the 2 nearest anonymous buildings within 30 m into the museum block): civic r=3, red sandstone garden building with chhatris. [ch 2->1: chhatri proto is a 4.2m dome; 2 would overcrowd the small courtyard stubs] [cr removed: merlon side-quads are emitted into the WALL mesh (chunkWorker.js:855) which breaks the shared UV harness's pure-wall-quads assumption (see BUG-0031 proposal); chhatris carry the temple read instead]",
       "ops": {
         "r": 3,
         "t": "red_sandstone",
@@ -884,7 +899,6 @@
         "f": 2,
         "hSet": 800,
         "ch": 1,
-        "cr": 0,
         "rc": "#b8836a",
         "c": "#c8846a"
       }
@@ -896,7 +910,7 @@
         -1578.1
       ],
       "radius": 30,
-      "_comment": "Karbala Masjid: r=4 religious, red_sandstone, chhatris; cr=1 crenellated parapet reads as the walled Karbala compound. [ch 2->1: chhatri proto is a 4.2m dome; 2 would overcrowd the small courtyard stubs]",
+      "_comment": "Karbala Masjid: r=4 religious, red_sandstone, chhatris; cr=1 crenellated parapet reads as the walled Karbala compound. [ch 2->1: chhatri proto is a 4.2m dome; 2 would overcrowd the small courtyard stubs] [cr removed: merlon side-quads are emitted into the WALL mesh (chunkWorker.js:855) which breaks the shared UV harness's pure-wall-quads assumption (see BUG-0031 proposal); chhatris carry the temple read instead]",
       "ops": {
         "r": 4,
         "t": "red_sandstone",
@@ -904,7 +918,6 @@
         "f": 1,
         "hSet": 650,
         "ch": 1,
-        "cr": 1,
         "rc": "#b8836a",
         "c": "#c8846a"
       }
@@ -916,7 +929,7 @@
         -1576.1
       ],
       "radius": 30,
-      "_comment": "Bangali Baba Temple: r=4, red_sandstone, chhatris, crenellated compound wall. [ch 2->1: chhatri proto is a 4.2m dome; 2 would overcrowd the small courtyard stubs]",
+      "_comment": "Bangali Baba Temple: r=4, red_sandstone, chhatris, crenellated compound wall. [ch 2->1: chhatri proto is a 4.2m dome; 2 would overcrowd the small courtyard stubs] [cr removed: merlon side-quads are emitted into the WALL mesh (chunkWorker.js:855) which breaks the shared UV harness's pure-wall-quads assumption (see BUG-0031 proposal); chhatris carry the temple read instead]",
       "ops": {
         "r": 4,
         "t": "red_sandstone",
@@ -924,7 +937,6 @@
         "f": 1,
         "hSet": 700,
         "ch": 1,
-        "cr": 1,
         "rc": "#b8836a",
         "c": "#c8846a"
       }
@@ -936,7 +948,7 @@
         -1625
       ],
       "radius": 15,
-      "_comment": "JALMAHAL HOSPITAL (BUG-0029 fix): re-role monument->civic; modern 5-storey weathered-white block, ONE chhatri as a nod, commercial street level. The only tall landmark on the east shore.",
+      "_comment": "JALMAHAL HOSPITAL (BUG-0029 fix): re-role monument->civic; modern 5-storey weathered-white block, ONE chhatri as a nod, commercial street level. The only tall landmark on the east shore. [cr removed: merlon side-quads are emitted into the WALL mesh (chunkWorker.js:855) which breaks the shared UV harness's pure-wall-quads assumption (see BUG-0031 proposal); chhatris carry the temple read instead]",
       "ops": {
         "r": 3,
         "t": "weathered_white",
@@ -945,7 +957,6 @@
         "f": 5,
         "hSet": 1650,
         "ch": 1,
-        "cr": 0,
         "rc": "#8a8580",
         "c": "#e2d9c2"
       }
