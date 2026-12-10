@@ -1,0 +1,116 @@
+{
+  "v": 1,
+  "area": "a1",
+  "rules": [
+    {
+      "id": "vc1-keep3f",
+      "match": { "worldRect": [-2700, -1050, -2100, -450], "role": [0], "floors": [3], "p": 0.5, "ovAbsent": true },
+      "ops": {
+        "f": 3, "hSet": 800, "t": "plaster_cream",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8"], "jitter": 0.06 },
+        "rt": "gravel_flat", "rc": { "palette": ["#8a8580", "#84807a", "#908b86"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "vc2-keep3f",
+      "match": { "worldRect": [-2100, -1050, -1500, -450], "role": [0], "floors": [3], "p": 0.5, "ovAbsent": true },
+      "ops": {
+        "f": 3, "hSet": 800, "t": "plaster_cream",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8"], "jitter": 0.06 },
+        "rt": "gravel_flat", "rc": { "palette": ["#8a8580", "#84807a", "#908b86"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "vc3-keep3f",
+      "match": { "worldRect": [-800, 230, -450, 800], "role": [0], "floors": [3], "p": 0.5, "ovAbsent": true },
+      "ops": {
+        "f": 3, "hSet": 800, "t": "plaster_cream",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8"], "jitter": 0.06 },
+        "rt": "gravel_flat", "rc": { "palette": ["#8a8580", "#84807a", "#908b86"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "gable-1f-cream",
+      "match": { "role": [0], "p": 0.10, "ovAbsent": true },
+      "ops": {
+        "f": 1, "hSet": 360, "rf": 2, "t": "plaster_cream",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8"], "jitter": 0.06 },
+        "rt": "tin_rusted", "rc": { "palette": ["#9aa4ac", "#909aa2", "#8a929a"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "gable-1f-ochre",
+      "match": { "role": [0], "p": 0.10, "ovAbsent": true },
+      "ops": {
+        "f": 1, "hSet": 420, "rf": 2, "t": "ochre_residential",
+        "c": { "palette": ["#d9c49a", "#d4b484", "#cfa878", "#c8a070"], "jitter": 0.06 },
+        "rt": "tin_rusted", "rc": { "palette": ["#9aa4ac", "#909aa2", "#8a929a"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "gable-2f-white",
+      "match": { "role": [0], "p": 0.10, "ovAbsent": true },
+      "ops": {
+        "f": 2, "hSet": 580, "rf": 2, "t": "weathered_white",
+        "c": { "palette": ["#e4e0d8", "#dcd8ce", "#d8d2c6"], "jitter": 0.06 },
+        "rt": "sandstone_slab", "rc": { "palette": ["#b8836a", "#b07862", "#a87058"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "gable-2f-cream",
+      "match": { "role": [0], "p": 0.10, "ovAbsent": true },
+      "ops": {
+        "f": 2, "hSet": 620, "rf": 2, "t": "plaster_cream",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8"], "jitter": 0.06 },
+        "rt": "sandstone_slab", "rc": { "palette": ["#b8836a", "#b07862", "#a87058"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "flat-1f-pastel",
+      "match": { "role": [0], "p": 0.22, "ovAbsent": true },
+      "ops": {
+        "f": 1, "hSet": 400, "t": "plaster_pastel",
+        "c": { "palette": ["#e6d2c2", "#e0c8b8", "#e2cfc0"], "jitter": 0.06 },
+        "rt": "gravel_flat", "rc": { "palette": ["#8a8580", "#84807a", "#908b86"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "flat-1f-cream",
+      "match": { "role": [0], "p": 0.25, "ovAbsent": true },
+      "ops": {
+        "f": 1, "hSet": 440, "t": "plaster_cream",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8"], "jitter": 0.06 },
+        "rt": "gravel_flat", "rc": { "palette": ["#8a8580", "#84807a", "#908b86"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "flat-2f-white",
+      "match": { "role": [0], "p": 0.30, "ovAbsent": true },
+      "ops": {
+        "f": 2, "hSet": 540, "t": "weathered_white",
+        "c": { "palette": ["#e4e0d8", "#dcd8ce", "#d8d2c6"], "jitter": 0.06 },
+        "rt": "gravel_flat", "rc": { "palette": ["#8a8580", "#84807a", "#908b86"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "flat-2f-ochre",
+      "match": { "role": [0], "p": 0.35, "ovAbsent": true },
+      "ops": {
+        "f": 2, "hSet": 620, "t": "ochre_residential",
+        "c": { "palette": ["#d9c49a", "#d4b484", "#cfa878", "#c8a070"], "jitter": 0.06 },
+        "rt": "sandstone_slab", "rc": { "palette": ["#b8836a", "#b07862", "#a87058"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "flat-2f-catchall",
+      "match": { "role": [0], "ovAbsent": true },
+      "ops": {
+        "f": 2, "hSet": 580, "t": "plaster_cream",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8"], "jitter": 0.06 },
+        "rt": "gravel_flat", "rc": { "palette": ["#8a8580", "#84807a", "#908b86"], "jitter": 0.05 }
+      }
+    }
+  ],
+  "overrides": [],
+  "suppress": []
+}
