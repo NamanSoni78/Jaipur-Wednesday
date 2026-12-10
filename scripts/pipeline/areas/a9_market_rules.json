@@ -1,0 +1,48 @@
+{
+  "v": 1,
+  "area": "a9",
+  "_comment": "W9 surgical pass 2: densify the Galtaji pilgrim market. Second band at nearRoad<=20m (courtyard/tea-stall rows behind the lane front), p=0.5. Protected from border fade by the a9-galta ov prefix.",
+  "rules": [
+    {
+      "id": "a9-galta-market-rows2",
+      "match": {
+        "worldRect": [
+          3600,
+          1310,
+          3805,
+          1450
+        ],
+        "nearRoad": {
+          "maxM": 20,
+          "classes": [
+            2,
+            5,
+            6,
+            7
+          ]
+        },
+        "p": 0.5
+      },
+      "ops": {
+        "g": "shopfront",
+        "t": "pink_plain_v2",
+        "c": {
+          "palette": [
+            "#d9a588",
+            "#cf9b7e",
+            "#e2b49a",
+            "#c58f70"
+          ],
+          "jitter": 0.08
+        },
+        "rc": "#cfa090",
+        "rt": "pink_plaster",
+        "r": 2,
+        "f": 2,
+        "hSet": 680
+      }
+    }
+  ],
+  "overrides": [],
+  "suppress": []
+}

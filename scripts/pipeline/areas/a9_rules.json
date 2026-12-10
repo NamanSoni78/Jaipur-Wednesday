@@ -164,6 +164,25 @@
       }
     },
     {
+      "id": "a9-galta-market-rows2",
+      "_comment": "Market densification band: courtyard/tea-stall rows behind the lane front (nearRoad<=20m), 50%. ovAbsent is NOT set because sprawl rules always mark these rows first; ops are identical-seeded so re-runs are stable. Protected from border fade by the a9-galta ov prefix.",
+      "match": {
+        "worldRect": [3600, 1310, 3805, 1450],
+        "nearRoad": { "maxM": 20, "classes": [2, 5, 6, 7] },
+        "p": 0.5
+      },
+      "ops": {
+        "g": "shopfront",
+        "t": "pink_plain_v2",
+        "c": { "palette": ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70"], "jitter": 0.08 },
+        "rc": "#cfa090",
+        "rt": "pink_plaster",
+        "r": 2,
+        "f": 2,
+        "hSet": 680
+      }
+    },
+    {
       "id": "a9-galta-core-pink",
       "_comment": "Buildings immediately around the suppressed Galtaji core (45-90m ring, outside the GLB sites but part of the complex approach): temple-town pink plaster with chhatri accents. Runs AFTER market rule; ovAbsent so it does not double-mark.",
       "match": {
