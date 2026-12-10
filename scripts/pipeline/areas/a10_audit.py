@@ -117,7 +117,9 @@ def color_dist(c1, c2):
 
 
 def main():
-    print("W10 TEN-STREET VARIETY AUDIT (post-rules)")
+    print("W10 TEN-STREET VARIETY AUDIT (post-rules + polish)")
+    print("contract (SHARED_RULES 8): adjacent buildings differ in >=1 of:")
+    print("  wall color / facade tile / roof tile / street floor g / floors")
     total_pairs = viol_pairs = 0
     worst = []
     all_tiles = Counter()
@@ -135,8 +137,18 @@ def main():
             c0, c1 = b0.get("c"), b1.get("c")
             f0 = b0.get("f") or max(1, round((b0.get("h", 200) / 100) / 3.2))
             f1 = b1.get("f") or max(1, round((b1.get("h", 200) / 100) / 3.2))
-            differ = (t0 != t1) or (color_dist(c0, c1) >= 8) or (f0 != f1)
-            same_all = (t0 == t1) and color_dist(c0, c1) < 8 and f0 == f1
+            # SHARED_RULES 8: differ in >=1 of wall color / facade tile /
+            # roof tile / street floor (g) / height profile
+            gap = math.hypot(front[k][1] - front[k - 1][1],
+                             front[k][2] - front[k - 1][2])
+            if gap > 30:
+                continue   # different street segments - not adjacent facades
+            differ = ((t0 != t1) or (color_dist(c0, c1) >= 8) or (f0 != f1)
+                      or (b0.get("g") != b1.get("g"))
+                      or (b0.get("rt") != b1.get("rt")))
+            same_all = ((t0 == t1) and color_dist(c0, c1) < 8 and (f0 == f1)
+                        and (b0.get("g") == b1.get("g"))
+                        and (b0.get("rt") == b1.get("rt")))
             cur_run = cur_run + 1 if same_all else 1
             max_run = max(max_run, cur_run)
             if not differ:

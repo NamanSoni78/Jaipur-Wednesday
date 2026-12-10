@@ -55,6 +55,8 @@ POCKET_X = 1960.0                # west band adjacent to a3/a7 (X < 1960)
 SOUTH_Z = 3640.0                # south-edge transition band (Z > 3640)
 
 RULES = []
+BUMPS = []      # pass 2: in-cell floor bumps (needs its own pass:
+                # exclusivity via p-gate is impossible after pass-1 rules set ov)
 OVERRIDES = []
 SUPPRESS = []
 
@@ -81,7 +83,7 @@ def cell_floors(zone, base, cap, ci, cj):
     h = (ci * 73856093) ^ (cj * 19349663)
     h = (h ^ (h >> 13)) * 1274126177 & 0xFFFFFFFF
     jit = ((h >> 8) % 3) - 1                 # -1 / 0 / +1
-    f = int(round(base)) + jit
+    f = int(base + 0.5) + jit              # floor(base+.5): 6.5->7 not 6
     return max(2, min(cap, f))
 
 
@@ -106,35 +108,35 @@ def hset_cm(f, ci, cj):
 PERSONAS = [
     # id, tile, roof tile, wall palette, jitter, roof color, target share
     ("p-mint",      "plaster_pastel",  "gravel_flat",
-     ["#cfd8c0", "#c8d4b8", "#dce5cc", "#b8cfa8", "#d4dcc4"], 0.07,
+     ["#cfd8c0", "#c8d4b8", "#dce5cc", "#b8cfa8", "#d4dcc4"], 0.09,
      "#8a8580", 0.16),
     ("p-sky",       "plaster_pastel",  "pink_plaster",
-     ["#c4d4dc", "#b8ccd8", "#d0dde4", "#a8c0cc", "#ccdce2"], 0.07,
+     ["#c4d4dc", "#b8ccd8", "#d0dde4", "#a8c0cc", "#ccdce2"], 0.09,
      "#cfa090", 0.09),
     ("p-cream",     "plaster_cream",   "gravel_flat",
-     ["#e8dcac", "#ded098", "#e6d8b4", "#d8ca90", "#e2d4a0"], 0.06,
+     ["#e8dcac", "#ded098", "#e6d8b4", "#d8ca90", "#e2d4a0"], 0.09,
      "#8a8580", 0.15),
     ("p-cream-pink","plaster_cream",   "pink_plaster",
-     ["#e6d3a8", "#dcc294", "#e8dab2", "#d6c088"], 0.06,
+     ["#e6d3a8", "#dcc294", "#e8dab2", "#d6c088"], 0.09,
      "#cfa090", 0.09),
     ("p-white",     "weathered_white", "gravel_flat",
-     ["#e2ded2", "#d8d4c6", "#eae6da", "#d0ccc0", "#ded8ca"], 0.06,
+     ["#e2ded2", "#d8d4c6", "#eae6da", "#d0ccc0", "#ded8ca"], 0.09,
      "#8a8580", 0.09),
     ("p-white-tin", "weathered_white", "tin_rusted",
-     ["#d8d4c4", "#ccc8b8", "#e0dccd", "#d2cebe"], 0.06,
+     ["#d8d4c4", "#ccc8b8", "#e0dccd", "#d2cebe"], 0.09,
      "#a08870", 0.08),
     ("p-ochre",     "ochre_residential", "gravel_flat",
-     ["#d8b888", "#c8a068", "#d4ac7c", "#cc9a60"], 0.06,
+     ["#d8b888", "#c8a068", "#d4ac7c", "#cc9a60"], 0.09,
      "#8a8580", 0.07),
     ("p-ochre-tin", "ochre_residential", "tin_rusted",
-     ["#d4a878", "#c09858", "#cca868"], 0.06,
+     ["#d4a878", "#c09858", "#cca868"], 0.09,
      "#a08870", 0.07),
     ("p-pink-jaipur","pink_plain_v2",  "pink_plaster",
-     ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70", "#d4a373"], 0.06,
+     ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70", "#d4a373"], 0.09,
      "#cfa090", 0.10),
     # catch-all remainder: plaster_cream family (kills residual pink jharokha)
     ("p-cream-rest","plaster_cream",   "gravel_flat",
-     ["#ddd2b0", "#d4c89e", "#e4dab8"], 0.06,
+     ["#ddd2b0", "#d4c89e", "#e4dab8"], 0.09,
      "#8a8580", 0.10),
 ]
 
@@ -178,49 +180,70 @@ for ci in range(10):
         f_small = min(f, 3)
         RULES.append({
             "id": f"hs-{zone}-{ci:02d}{cj:02d}",
-            "_c": "small footprints capped f<=3",
+            "_c": "tiny footprints (<60 m2) capped f<=3",
             "match": {"worldRect": rect, "maxAreaM2": 60},
             "ops": {"f": f_small, "hSet": hset_cm(f_small, ci + 100, cj)},
         })
+        f_mid = min(f, 4)
+        RULES.append({
+            "id": f"hm-{zone}-{ci:02d}{cj:02d}",
+            "_c": "narrow infill (45-60 m2) capped f<=4 - builder-floor slabs",
+            "match": {"worldRect": rect, "minAreaM2": 45, "maxAreaM2": 60},
+            "ops": {"f": f_mid, "hSet": hset_cm(f_mid, ci + 200, cj)},
+        })
+        f_hi = min(f + 1, cap, 8)
+        if f_hi > f:
+            BUMPS.append({
+                "id": f"hb-{zone}-{ci:02d}{cj:02d}",
+                "_c": "in-block floor bump +1 (p .45 of >=60 m2 buildings)",
+                "match": {"worldRect": rect, "minAreaM2": 60, "p": 0.45},
+                "ops": {"f": f_hi, "hSet": hset_cm(f_hi, ci + 300, cj)},
+            })
 
 # ----------------------------------------------------------------------------
-# L3 - post-height tile upgrades (read NEW heights - personas cannot)
+# PASS-2 RULES - read NEW heights (frozen-matcher limitation: 07_area_overrides
+# captures hM ONCE per building BEFORE the rule loop, so minH gates can only
+# see heights set by an EARLIER 07 invocation. These rules live in a10_rules_pass2.json
+# and run after a10_rules.json.)
 # ----------------------------------------------------------------------------
-RULES.append({
-    "id": "tall-glass",
-    "_c": "h>=17 m slabs: p .35 -> glass curtain wall (interior towers)",
-    "match": {"minH": 17.0, "p": 0.35},
-    "ops": {"t": "office_glass", "rt": "gravel_flat", "rc": "#9aa4ac",
-            "c": {"palette": ["#b8c0c8", "#a8b4bc", "#c0c8cc"], "jitter": 0.04}},
-})
-RULES.append({
-    "id": "tall-commercial",
-    "_c": "h 11-17 m mixed-use: p .30 -> commercial upper floors",
-    "match": {"minH": 11.0, "p": 0.30},
-    "ops": {"t": "commercial", "rt": "gravel_flat", "rc": "#8e8e8a",
-            "c": {"palette": ["#c8c8c4", "#bcc4c8", "#c4c8c8", "#d0ccc4"], "jitter": 0.05}},
-})
+PASS2 = [
+    {
+        "id": "tall-glass",
+        "_c": "h>=17 m slabs: p .30 -> glass curtain wall (interior towers)",
+        "match": {"minH": 17.0, "p": 0.30},
+        "ops": {"t": "office_glass", "rt": "gravel_flat", "rc": "#9aa4ac",
+                "c": {"palette": ["#b8c0c8", "#a8b4bc", "#c0c8cc"], "jitter": 0.07}},
+    },
+    {
+        "id": "tall-commercial",
+        "_c": "h 11-17 m mixed-use: p .30 -> commercial upper floors",
+        "match": {"minH": 11.0, "p": 0.30},
+        "ops": {"t": "commercial", "rt": "gravel_flat", "rc": "#8e8e8a",
+                "c": {"palette": ["#c8c8c4", "#bcc4c8", "#c4c8c8", "#d0ccc4"], "jitter": 0.07}},
+    },
+    {
+        "id": "mkt-slab-front",
+        "_c": "tall front slabs lean commercial (balconied slabs over shops)",
+        "match": {"nearRoad": {"maxM": 12, "classes": [1, 2, 3, 4, 5, 6]},
+                  "minH": 15.0, "maxAreaM2": 700},
+        "ops": {"t": "commercial", "rt": "gravel_flat", "rc": "#8e8e8a"},
+    },
+    {
+        "id": "mkt-slab-glass",
+        "_c": "street-front towers h>=18: p .55 glass curtain wall over the arcade",
+        "match": {"nearRoad": {"maxM": 12, "classes": [1, 2, 3, 4, 5, 6]},
+                  "minH": 18.0, "maxAreaM2": 700, "p": 0.55},
+        "ops": {"t": "office_glass", "rt": "gravel_flat", "rc": "#9aa4ac"},
+    },
+]
 
 # ----------------------------------------------------------------------------
-# L4 - market layer (street-level living layer)
+# L4 - market layer (street-level living layer) - pass 1 (frozen-value safe:
+# only nearRoad/area matchers, no height gates)
 # ----------------------------------------------------------------------------
 MKT_CLASSES = [1, 2, 3, 4, 5, 6]
 ARTERY_CLASSES = [1, 2, 4]
 
-RULES.append({
-    "id": "mkt-slab-front",
-    "_c": "tall front slabs lean commercial (balconied slabs over shops)",
-    "match": {"nearRoad": {"maxM": 12, "classes": MKT_CLASSES},
-              "minH": 15.0, "maxAreaM2": 700},
-    "ops": {"t": "commercial", "rt": "gravel_flat", "rc": "#8e8e8a"},
-})
-RULES.append({
-    "id": "mkt-slab-glass",
-    "_c": "street-front towers h>=18: glass curtain wall over the arcade",
-    "match": {"nearRoad": {"maxM": 12, "classes": MKT_CLASSES},
-              "minH": 18.0, "maxAreaM2": 700},
-    "ops": {"t": "office_glass", "rt": "gravel_flat", "rc": "#9aa4ac"},
-})
 RULES.append({
     "id": "mkt-shopfront",
     "_c": "street ground floors: p .62 -> plain shutter-shop band (dominant)",
@@ -265,7 +288,7 @@ RULES.append({
     "ops": {"t": "weathered_white", "f": 3, "hSet": 1040, "rt": "gravel_flat",
             "rc": "#96968e",
             "c": {"palette": ["#ded9cc", "#d8d4c8", "#e4e0d4", "#d0ccc0"],
-                  "jitter": 0.05}},
+                  "jitter": 0.07}},
 })
 RULES.append({
     "id": "inst-campus-commercial",
@@ -273,7 +296,7 @@ RULES.append({
     "match": {"minAreaM2": 900},
     "ops": {"t": "commercial", "f": 3, "hSet": 1040, "rt": "gravel_flat",
             "rc": "#9a9a94",
-            "c": {"palette": ["#ccd0d0", "#c8ccc8", "#d4d8d0"], "jitter": 0.05}},
+            "c": {"palette": ["#ccd0d0", "#c8ccc8", "#d4d8d0"], "jitter": 0.07}},
 })
 
 # ----------------------------------------------------------------------------
@@ -373,26 +396,40 @@ for r, (_pid, _t, _rt, _pal, _j, _rc, share) in zip(persona_rules, PERSONAS):
     cum_prev += share
 
 # ----------------------------------------------------------------------------
-# emit
+# emit — FOUR application passes (order matters, see header + report):
+#   pass 1  a10_rules.json        personas + height cells + market + inst + corners
+#   pass 2  a10_rules_pass2.json  in-cell floor bumps (height variety WITHIN a
+#                                 block; p-gate exclusivity needs its own pass)
+#   pass 3  a10_rules_pass3.json  new-height tile upgrades (minH gates need the
+#                                 FINAL heights; 07 freezes hM per invocation)
+#   pass 4  a10_rules_pass4.json  sacred-anchor overrides + suppress LAST so
+#                                 pass-3 tall rules cannot overwrite the anchors
 # ----------------------------------------------------------------------------
-doc = {
-    "v": 1,
-    "area": "a10",
-    "_comment": ("W10 Southeast Dense Core anti-repetition rule set. "
-                 "GENERATED by scripts/pipeline/areas/a10_gen_rules.py - "
-                 "edit the generator, not this file. Apply: python3 "
-                 "scripts/pipeline/07_area_overrides.py --rules "
-                 "scripts/pipeline/areas/a10_rules.json (revert chunks to "
-                 "main first for byte-identical re-runs)."),
-    "rules": RULES,
-    "overrides": OVERRIDES,
-    "suppress": SUPPRESS,
-}
+COMMENT = ("W10 Southeast Dense Core anti-repetition rule set. GENERATED by "
+           "scripts/pipeline/areas/a10_gen_rules.py - edit the generator, not "
+           "this file. Apply in order (revert chunks to main first for "
+           "byte-identical re-runs):\n"
+           "  python3 scripts/pipeline/07_area_overrides.py --rules scripts/pipeline/areas/a10_rules.json\n"
+           "  python3 scripts/pipeline/07_area_overrides.py --rules scripts/pipeline/areas/a10_rules_pass2.json\n"
+           "  python3 scripts/pipeline/07_area_overrides.py --rules scripts/pipeline/areas/a10_rules_pass3.json\n"
+           "  python3 scripts/pipeline/07_area_overrides.py --rules scripts/pipeline/areas/a10_rules_pass4.json\n"
+           "  python3 scripts/pipeline/areas/a10_props.py")
 
-with open(OUT, "w") as fh:
-    json.dump(doc, fh, indent=1)
-    fh.write("\n")
-print(f"wrote {OUT}")
-print(f"  rules: {len(RULES)} (personas x{len(PERSONAS)}, height cells x{2*200},"
-      f" tall upgrades x2, market x6, institutional x2, corners x{len(CORNERS)})")
-print(f"  overrides: {len(OVERRIDES)}   suppress: {len(SUPPRESS)}")
+doc1 = {"v": 1, "area": "a10", "_comment": COMMENT,
+        "rules": RULES, "overrides": [], "suppress": []}
+doc2 = {"v": 1, "area": "a10", "_comment": COMMENT,
+        "rules": BUMPS, "overrides": [], "suppress": []}
+doc3 = {"v": 1, "area": "a10", "_comment": COMMENT,
+        "rules": PASS2, "overrides": [], "suppress": []}
+doc4 = {"v": 1, "area": "a10", "_comment": COMMENT,
+        "rules": [], "overrides": OVERRIDES, "suppress": SUPPRESS}
+
+OUT2 = os.path.join(HERE, "a10_rules_pass2.json")
+OUT3 = os.path.join(HERE, "a10_rules_pass3.json")
+OUT4 = os.path.join(HERE, "a10_rules_pass4.json")
+for path, doc in ((OUT, doc1), (OUT2, doc2), (OUT3, doc3), (OUT4, doc4)):
+    with open(path, "w") as fh:
+        json.dump(doc, fh, indent=1)
+        fh.write("\n")
+    print(f"wrote {path}: rules={len(doc['rules'])} "
+          f"overrides={len(doc['overrides'])} suppress={len(doc['suppress'])}")
