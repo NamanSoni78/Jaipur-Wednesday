@@ -1,0 +1,111 @@
+{
+  "id": "walls_gates.coping.brick.a",
+  "label": "Brick-on-Edge Coping 3m",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "coping",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    0.1,
+    0.22
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/brick_red_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "red",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac"
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e9e4d6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.1,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.1,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.1,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "Brick-on-edge coping (bullnose bricks set in mortar) — old-city economy cap. UV tiles bricks at 3 courses visible."
+}

@@ -1,0 +1,158 @@
+{
+  "id": "walls_gates.coping.budaperk.a",
+  "label": "Terracotta Budaperk Coping 3m (half-round)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "coping",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    0.16,
+    0.17
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/terracotta_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#cf7a4a"
+      ]
+    },
+    {
+      "name": "faded_terra",
+      "partColors": [
+        "#b56544"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e9e4d6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        2.92
+      ],
+      "pos": [
+        0,
+        0.085,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.03,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.07
+      ],
+      "pos": [
+        -1.44,
+        0.085,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.07
+      ],
+      "pos": [
+        1.44,
+        0.085,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        3.0
+      ],
+      "pos": [
+        0,
+        0.085,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        3.0
+      ],
+      "pos": [
+        0,
+        0.085,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Budaperk half-round terracotta coping — THE classic pink-city cap on old Jaipur walls (Johari, Tripolia). Half-cylinder with mortar bed; 3m module; weathered terracotta texture with variants."
+}

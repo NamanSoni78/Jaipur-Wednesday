@@ -1,0 +1,149 @@
+{
+  "id": "walls_gates.pilaster.masonry.a",
+  "label": "Masonry Pilaster with Cap (wall stiffener)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "pilaster",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    1.34,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/brick_red_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brick",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        1.2,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.08,
+        0.42
+      ],
+      "pos": [
+        0,
+        1.24,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0,
+        1.31,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        1.28,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.64,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.08,
+        0.42
+      ],
+      "pos": [
+        0,
+        1.24,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        1.34,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.67,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Square masonry pilaster — stiffens long compound walls every 3m and gives rhythm. Reference: Jaipur bazaar compound walls. Brick with concrete cap."
+}

@@ -1,0 +1,179 @@
+{
+  "id": "walls_gates.pilaster.grooved.a",
+  "label": "Plastered Pilaster with Grooves",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "pilaster",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    2.11,
+    0.4
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c8c2b4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        2.0,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.6,
+        0.02
+      ],
+      "pos": [
+        -0.08,
+        1.0,
+        0.15
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.1,
+        0.36
+      ],
+      "pos": [
+        0,
+        2.05,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.12,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        2.0,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.1,
+        0.36
+      ],
+      "pos": [
+        0,
+        2.05,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        2.11,
+        0.34
+      ],
+      "pos": [
+        0,
+        1.055,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Plastered pilaster with incised grooves + base and cap bands — the vertical rhythm of C-Scheme/Vaishali compounds. Grooves give shadow lines on the flat Jaipur light."
+}

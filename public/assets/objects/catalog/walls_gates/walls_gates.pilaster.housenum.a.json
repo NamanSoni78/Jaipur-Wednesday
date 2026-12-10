@@ -1,0 +1,209 @@
+{
+  "id": "walls_gates.pilaster.housenum.a",
+  "label": "Pilaster with House Number Plate",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "pilaster",
+    "signage",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    1.43,
+    0.44
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/warning_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#5a5a5e",
+      "roughness": 0.45,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        1.35,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.675,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.08,
+        0.38
+      ],
+      "pos": [
+        0,
+        1.39,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.12,
+        0.02
+      ],
+      "pos": [
+        0,
+        1.05,
+        0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.03
+      ],
+      "pos": [
+        -0.08,
+        1.05,
+        0.165
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        1.35,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.675,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.12,
+        0.02
+      ],
+      "pos": [
+        0,
+        1.05,
+        0.16
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        1.43,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.715,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Pilaster with house-number plate (blue enamel style plate + rivets) — how addresses actually read on Jaipur streets."
+}

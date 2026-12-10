@@ -1,0 +1,194 @@
+{
+  "id": "walls_gates.pillar.gate.nameblock",
+  "label": "Gate Pillar with Name Block",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "pillar",
+    "gate",
+    "signage",
+    "class:default"
+  ],
+  "bbox": [
+    0.5,
+    2.2,
+    0.5
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_a",
+      "color": "#9a9078",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2a3028",
+      "roughness": 0.35,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "stone_block",
+      "partColors": [
+        null,
+        null,
+        "#9a9078",
+        "#2a3028"
+      ]
+    },
+    {
+      "name": "black_granite",
+      "partColors": [
+        null,
+        null,
+        "#3a3a3c",
+        "#c9c2b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.6,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        1.4800000000000002,
+        0.4
+      ],
+      "pos": [
+        0,
+        1.34,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.12,
+        0.5
+      ],
+      "pos": [
+        0,
+        2.1100000000000003,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.22,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.7,
+        0.2
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.18
+      ],
+      "pos": [
+        0,
+        1.7,
+        0.217
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.6,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        1.4800000000000002,
+        0.4
+      ],
+      "pos": [
+        0,
+        1.34,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.22,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.7,
+        0.2
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        2.2,
+        0.44
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Pillar with an engraved name block ('SHREE ...' marble plate) — Jaipur residence gate posts carry family names on black granite/white marble."
+}

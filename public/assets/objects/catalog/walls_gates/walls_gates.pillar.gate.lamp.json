@@ -1,0 +1,329 @@
+{
+  "id": "walls_gates.pillar.gate.lamp",
+  "label": "Gate Pillar with Lantern (lighted)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "pillar",
+    "gate",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.5,
+    2.64,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_a",
+      "color": "#c8b088",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#3c4044",
+      "roughness": 0.55,
+      "metalness": 0.75
+    },
+    {
+      "color": "#fff4d0",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffcf9a",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.6,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        1.4800000000000002,
+        0.4
+      ],
+      "pos": [
+        0,
+        1.34,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.12,
+        0.5
+      ],
+      "pos": [
+        0,
+        2.1100000000000003,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          2.1700000000000004,
+          0.14
+        ],
+        [
+          0,
+          2.4200000000000004,
+          0.14
+        ],
+        [
+          0,
+          2.5,
+          0.18
+        ]
+      ],
+      "r": 0.015,
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.09,
+        0.16
+      ],
+      "pos": [
+        0,
+        2.4800000000000004,
+        0.18
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.045
+      ],
+      "pos": [
+        0,
+        2.4800000000000004,
+        0.18
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.1,
+        0.06
+      ],
+      "pos": [
+        0,
+        2.6,
+        0.18
+      ],
+      "seg": 8,
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      2.4800000000000004,
+      0.18
+    ]
+  },
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.6,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        1.4800000000000002,
+        0.4
+      ],
+      "pos": [
+        0,
+        1.34,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.09,
+        0.16
+      ],
+      "pos": [
+        0,
+        2.4800000000000004,
+        0.18
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.045
+      ],
+      "pos": [
+        0,
+        2.4800000000000004,
+        0.18
+      ],
+      "seg": 5,
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        2.2,
+        0.44
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.3,
+        0.1
+      ],
+      "pos": [
+        0,
+        2.35,
+        0.14
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.05
+      ],
+      "pos": [
+        0,
+        2.4800000000000004,
+        0.18
+      ],
+      "seg": 4,
+      "mat": 4
+    }
+  ],
+  "notes": "Gate pillar with a wall-lantern bracket: curved tube arm + lantern + emissive bulb — lights the gate threshold at night. anchor lightEmit for Part-2 lighting."
+}

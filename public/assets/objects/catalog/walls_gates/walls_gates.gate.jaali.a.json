@@ -1,0 +1,233 @@
+{
+  "id": "walls_gates.gate.jaali.a",
+  "label": "Double-Leaf Laser-Cut Jaali Gate (3m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "steel",
+    "jaali",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.9,
+    0.12
+  ],
+  "materials": [
+    {
+      "color": "#3a3a40",
+      "roughness": 0.4,
+      "metalness": 0.75
+    },
+    {
+      "tex": "walls_gates/jaali_gate_cutout",
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.6,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3a3a40",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.9,
+        0.05
+      ],
+      "pos": [
+        -1.455,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        -0.74,
+        1.8599999999999999,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        -0.74,
+        0.04,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        1.7799999999999998
+      ],
+      "pos": [
+        -0.74,
+        0.95,
+        0.01
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      },
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        1.7799999999999998
+      ],
+      "pos": [
+        -0.74,
+        0.95,
+        -0.01
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      },
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.2,
+        0.05
+      ],
+      "pos": [
+        -0.06,
+        0.95,
+        0.04
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        1.7799999999999998
+      ],
+      "pos": [
+        -0.74,
+        0.95,
+        0.01
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      },
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.9,
+        0.05
+      ],
+      "pos": [
+        -1.455,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.9,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.95,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Laser-cut jaali double gate: double-sided alphaTest panels with the geometric lattice cutout (SVG texture walls_gates/jaali_gate_cutout). The modern premium Jaipur gate — you see the garden through the cutouts."
+}
