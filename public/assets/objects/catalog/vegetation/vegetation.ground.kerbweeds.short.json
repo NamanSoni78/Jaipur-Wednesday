@@ -1,0 +1,304 @@
+{
+  "id": "vegetation.ground.kerbweeds.short",
+  "label": "Kerb Weed Strip (short)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "weeds",
+    "kerb",
+    "road",
+    "urban",
+    "strip",
+    "class:vegetation"
+  ],
+  "bbox": [
+    2.25,
+    0.27,
+    0.78
+  ],
+  "materials": [
+    {
+      "color": "#7a6a52",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/weeds_crack_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_green",
+      "partColors": [
+        null,
+        "#c8c8a0"
+      ]
+    },
+    {
+      "name": "monsoon_lush",
+      "partColors": [
+        null,
+        "#a8c088"
+      ]
+    },
+    {
+      "name": "dry_gold",
+      "partColors": [
+        null,
+        "#e8d8a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.015,
+        0.3
+      ],
+      "pos": [
+        0.125,
+        0.007,
+        -0.155
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        -0.875,
+        0.13,
+        -0.255
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        -0.015,
+        0.13,
+        -0.17
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        0.845,
+        0.13,
+        -0.085
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        -0.295,
+        0.13,
+        0.0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        0.565,
+        0.13,
+        0.085
+      ],
+      "rot": [
+        0,
+        240,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        -0.575,
+        0.13,
+        0.17
+      ],
+      "rot": [
+        0,
+        300,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.015,
+        0.3
+      ],
+      "pos": [
+        0.125,
+        0.007,
+        -0.155
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        -0.015,
+        0.13,
+        -0.17
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        -0.295,
+        0.13,
+        0.0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        -0.575,
+        0.13,
+        0.17
+      ],
+      "rot": [
+        0,
+        300,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.015,
+        0.3
+      ],
+      "pos": [
+        0.125,
+        0.007,
+        -0.155
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        0.845,
+        0.13,
+        -0.085
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.26
+      ],
+      "pos": [
+        -0.575,
+        0.13,
+        0.17
+      ],
+      "rot": [
+        0,
+        300,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: weeds along kerb lines and road shoulders \u2014 the unkempt strip between asphalt and plot walls."
+}

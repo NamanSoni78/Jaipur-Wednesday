@@ -1,0 +1,177 @@
+{
+  "id": "vegetation.ground.wallgrass.short",
+  "label": "Wall-Top Dry Grass (short)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "grass",
+    "wall",
+    "parapet",
+    "rooftop",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.5,
+    0.33,
+    1.35
+  ],
+  "materials": [
+    {
+      "color": "#8a8074",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/grass_dry_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_gold",
+      "partColors": [
+        null,
+        "#e8d8a0"
+      ]
+    },
+    {
+      "name": "bleached",
+      "partColors": [
+        null,
+        "#f0e8c8"
+      ]
+    },
+    {
+      "name": "monsoon_green",
+      "partColors": [
+        null,
+        "#b8d0a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.06,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.35,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.35,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.06,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.35,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.06,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.35,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: papdi grass seeding in wall joints and parapet tops \u2014 the beautiful neglect of old city walls."
+}

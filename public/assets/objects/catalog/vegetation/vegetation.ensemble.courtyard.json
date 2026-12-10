@@ -1,0 +1,417 @@
+{
+  "id": "vegetation.ensemble.courtyard",
+  "label": "Courtyard Corner Garden Set",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "ensemble",
+    "courtyard",
+    "garden",
+    "class:detail"
+  ],
+  "bbox": [
+    2.0,
+    0.74,
+    1.03
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#ece8dc",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#c85a3a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/money_plant_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/grass_mixed_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "morning_watered",
+      "partColors": [
+        null,
+        null,
+        "#b8e0a0",
+        "#b8d8a0"
+      ]
+    },
+    {
+      "name": "dusty_evening",
+      "partColors": [
+        null,
+        null,
+        "#d0d0a8",
+        "#d8d0a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.1,
+        0.5
+      ],
+      "pos": [
+        -0.75,
+        0.05,
+        -0.2384
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.2,
+        0.28
+      ],
+      "pos": [
+        -0.75,
+        0.24,
+        -0.2384
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.19,
+        0.09
+      ],
+      "pos": [
+        -0.75,
+        0.43,
+        -0.2384
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.24
+      ],
+      "pos": [
+        -0.75,
+        0.62,
+        -0.2384
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.2
+      ],
+      "pos": [
+        -0.75,
+        0.6,
+        -0.2384
+      ],
+      "rot": [
+        0,
+        70,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.005,
+          0.0
+        ],
+        [
+          0.05,
+          0.002
+        ],
+        [
+          0.0575,
+          0.01
+        ],
+        [
+          0.075,
+          0.08
+        ],
+        [
+          0.08,
+          0.11
+        ],
+        [
+          0.0875,
+          0.13
+        ],
+        [
+          0.0925,
+          0.15
+        ]
+      ],
+      "seg": 8,
+      "mat": 0,
+      "pos": [
+        0.35,
+        0,
+        0.3616
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0.35,
+        0.5,
+        0.3616
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.36
+      ],
+      "pos": [
+        0.35,
+        0.44,
+        0.3616
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.35
+      ],
+      "pos": [
+        0.75,
+        0.18,
+        -0.3384
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.3
+      ],
+      "pos": [
+        0.75,
+        0.15,
+        -0.3384
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.1,
+        0.5
+      ],
+      "pos": [
+        -0.75,
+        0.05,
+        -0.2384
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.19,
+        0.09
+      ],
+      "pos": [
+        -0.75,
+        0.43,
+        -0.2384
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.2
+      ],
+      "pos": [
+        -0.75,
+        0.6,
+        -0.2384
+      ],
+      "rot": [
+        0,
+        70,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0.35,
+        0.5,
+        0.3616
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.35
+      ],
+      "pos": [
+        0.75,
+        0.18,
+        -0.3384
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.1,
+        0.5
+      ],
+      "pos": [
+        -0.75,
+        0.05,
+        -0.2384
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.24
+      ],
+      "pos": [
+        -0.75,
+        0.62,
+        -0.2384
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0.35,
+        0.5,
+        0.3616
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.3
+      ],
+      "pos": [
+        0.75,
+        0.15,
+        -0.3384
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Reference: the haveli courtyard corner \u2014 whitewashed tulsi vrindavan, money-plant pot, mixed grass. class:detail ensemble."
+}

@@ -1,0 +1,483 @@
+{
+  "id": "vegetation.rooftop.garden.corner",
+  "label": "Rooftop Grow-Bag Garden (corner)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "rooftop",
+    "terrace",
+    "growbag",
+    "kitchen_garden",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.91,
+    0.65,
+    0.76
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/growbag_a",
+      "color": "#2a2a2a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4a3a2e",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_bamboo_cutout",
+      "color": "#b8d8a0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_crops",
+      "partColors": [
+        null,
+        null,
+        "#b8e0a0"
+      ]
+    },
+    {
+      "name": "late_season",
+      "partColors": [
+        null,
+        null,
+        "#c8c890"
+      ]
+    },
+    {
+      "name": "dry_stalks",
+      "partColors": [
+        null,
+        null,
+        "#d8c890"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.1248,
+        0.24
+      ],
+      "pos": [
+        -0.025,
+        0.12,
+        0.1
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.117,
+        0.117,
+        0.02
+      ],
+      "pos": [
+        -0.025,
+        0.245,
+        0.1
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.3
+      ],
+      "pos": [
+        -0.025,
+        0.4,
+        0.1
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        -0.025,
+        0.38,
+        0.1
+      ],
+      "rot": [
+        0,
+        70,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.1248,
+        0.29
+      ],
+      "pos": [
+        0.325,
+        0.145,
+        0.25
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.117,
+        0.117,
+        0.02
+      ],
+      "pos": [
+        0.325,
+        0.295,
+        0.25
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.3
+      ],
+      "pos": [
+        0.325,
+        0.45,
+        0.25
+      ],
+      "rot": [
+        0,
+        50,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0.325,
+        0.43,
+        0.25
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.1248,
+        0.33999999999999997
+      ],
+      "pos": [
+        -0.325,
+        0.17,
+        0.2
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.117,
+        0.117,
+        0.02
+      ],
+      "pos": [
+        -0.325,
+        0.345,
+        0.2
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.3
+      ],
+      "pos": [
+        -0.325,
+        0.5,
+        0.2
+      ],
+      "rot": [
+        0,
+        100,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        -0.325,
+        0.48,
+        0.2
+      ],
+      "rot": [
+        0,
+        170,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.1248,
+        0.24
+      ],
+      "pos": [
+        0.075,
+        0.12,
+        -0.25
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.117,
+        0.117,
+        0.02
+      ],
+      "pos": [
+        0.075,
+        0.245,
+        -0.25
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.3
+      ],
+      "pos": [
+        0.075,
+        0.4,
+        -0.25
+      ],
+      "rot": [
+        0,
+        150,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0.075,
+        0.38,
+        -0.25
+      ],
+      "rot": [
+        0,
+        220,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.1248,
+        0.24
+      ],
+      "pos": [
+        -0.025,
+        0.12,
+        0.1
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        -0.025,
+        0.38,
+        0.1
+      ],
+      "rot": [
+        0,
+        70,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.3
+      ],
+      "pos": [
+        0.325,
+        0.45,
+        0.25
+      ],
+      "rot": [
+        0,
+        50,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.117,
+        0.117,
+        0.02
+      ],
+      "pos": [
+        -0.325,
+        0.345,
+        0.2
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.1248,
+        0.24
+      ],
+      "pos": [
+        0.075,
+        0.12,
+        -0.25
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0.075,
+        0.38,
+        -0.25
+      ],
+      "rot": [
+        0,
+        220,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.1248,
+        0.24
+      ],
+      "pos": [
+        -0.025,
+        0.12,
+        0.1
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.3
+      ],
+      "pos": [
+        0.325,
+        0.45,
+        0.25
+      ],
+      "rot": [
+        0,
+        50,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.1248,
+        0.24
+      ],
+      "pos": [
+        0.075,
+        0.12,
+        -0.25
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Jaipur rooftop kitchen gardens \u2014 poly grow bags with tomato/chilli, watered pots, a trellis of money plant. Terrace culture everywhere in the new city."
+}
