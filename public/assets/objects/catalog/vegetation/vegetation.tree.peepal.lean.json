@@ -1,0 +1,342 @@
+{
+  "id": "vegetation.tree.peepal.lean",
+  "label": "Leaning Peepal (Wall-Side)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "peepal",
+    "leaning",
+    "compound",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.8,
+    5.39,
+    3.67
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_peepal_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_peepal_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "temple_green",
+      "partColors": [
+        null,
+        "#b8d0a0"
+      ]
+    },
+    {
+      "name": "dusty_summer",
+      "partColors": [
+        null,
+        "#d8cfa0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.17,
+        2.4
+      ],
+      "pos": [
+        -0.3,
+        1.2103,
+        -0.1
+      ],
+      "rot": [
+        0,
+        0,
+        14
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.11,
+        1.6
+      ],
+      "pos": [
+        0.25,
+        2.6103,
+        -0.0
+      ],
+      "rot": [
+        0,
+        0,
+        26
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.6,
+          3.4103,
+          0.1
+        ],
+        [
+          -0.4,
+          1.8103,
+          -0.0
+        ],
+        [
+          -0.38,
+          0.4103,
+          -0.05
+        ]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        4.3103,
+        -0.0
+      ],
+      "rot": [
+        6,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        4.2103,
+        -0.0
+      ],
+      "rot": [
+        -8,
+        36,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        4.1103,
+        -0.0
+      ],
+      "rot": [
+        6,
+        72,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        4.0103,
+        -0.0
+      ],
+      "rot": [
+        -8,
+        108,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        3.9103,
+        -0.0
+      ],
+      "rot": [
+        6,
+        144,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.17,
+        2.4
+      ],
+      "pos": [
+        -0.3,
+        1.2103,
+        -0.1
+      ],
+      "rot": [
+        0,
+        0,
+        14
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.11,
+        1.6
+      ],
+      "pos": [
+        0.25,
+        2.6103,
+        -0.0
+      ],
+      "rot": [
+        0,
+        0,
+        26
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        4.3103,
+        -0.0
+      ],
+      "rot": [
+        6,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        4.2103,
+        -0.0
+      ],
+      "rot": [
+        -8,
+        36,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        4.1103,
+        -0.0
+      ],
+      "rot": [
+        6,
+        72,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.19,
+        2.4
+      ],
+      "pos": [
+        -0.2,
+        1.2103,
+        -0.1
+      ],
+      "rot": [
+        0,
+        0,
+        14
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.8,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        4.3103,
+        -0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the peepal that grew through the compound wall and leans over the lane \u2014 aerial root, tilted crown."
+}

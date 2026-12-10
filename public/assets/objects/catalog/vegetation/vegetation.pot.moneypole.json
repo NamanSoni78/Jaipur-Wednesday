@@ -1,0 +1,208 @@
+{
+  "id": "vegetation.pot.moneypole",
+  "label": "Money Plant on Moss Pole",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "money_plant",
+    "moss_pole",
+    "indoor",
+    "verandah",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.34,
+    1.05,
+    0.09
+  ],
+  "materials": [
+    {
+      "color": "#6a5a44",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/money_plant_a",
+      "color": "#b8e0a0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "lush",
+      "partColors": [
+        null,
+        "#b8e0a0"
+      ]
+    },
+    {
+      "name": "variegated",
+      "partColors": [
+        null,
+        "#d8e0b8"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        "#c0c8a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.045,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.03
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.86
+      ],
+      "pos": [
+        0,
+        0.58,
+        -0.03
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.045,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.03
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.045,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.03
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: money plant climbing a jute moss pole in the verandah corner \u2014 every Jaipur home's green corner."
+}

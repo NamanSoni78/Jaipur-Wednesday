@@ -1,0 +1,339 @@
+{
+  "id": "vegetation.tree.neem.twintrunk",
+  "label": "Neem Twin-Trunk Forked",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "neem",
+    "forked",
+    "park",
+    "class:vegetation"
+  ],
+  "bbox": [
+    4.41,
+    5.37,
+    4.27
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_neem_v2_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        null,
+        "#9cc89c"
+      ]
+    },
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        null,
+        "#d8cfa0"
+      ]
+    },
+    {
+      "name": "fresh_green",
+      "partColors": [
+        null,
+        "#c2e0b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.2
+      ],
+      "pos": [
+        -0.16,
+        1.1098,
+        0.05
+      ],
+      "rot": [
+        0,
+        0,
+        7
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.0
+      ],
+      "pos": [
+        0.16,
+        1.0098,
+        -0.05
+      ],
+      "rot": [
+        0,
+        0,
+        -8
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        3.6098,
+        0.0
+      ],
+      "rot": [
+        7,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        3.4898,
+        0.0
+      ],
+      "rot": [
+        -8,
+        36,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        3.3698,
+        0.0
+      ],
+      "rot": [
+        7,
+        72,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        3.2498,
+        0.0
+      ],
+      "rot": [
+        -8,
+        108,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        3.1298,
+        0.0
+      ],
+      "rot": [
+        7,
+        144,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.6,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        4.6098,
+        0.0
+      ],
+      "rot": [
+        74,
+        20,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.2
+      ],
+      "pos": [
+        -0.16,
+        1.1098,
+        0.05
+      ],
+      "rot": [
+        0,
+        0,
+        7
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.0
+      ],
+      "pos": [
+        0.16,
+        1.0098,
+        -0.05
+      ],
+      "rot": [
+        0,
+        0,
+        -8
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        3.6098,
+        0.0
+      ],
+      "rot": [
+        7,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        3.4898,
+        0.0
+      ],
+      "rot": [
+        -8,
+        36,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        3.3698,
+        0.0
+      ],
+      "rot": [
+        7,
+        72,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.17,
+        2.6
+      ],
+      "pos": [
+        0.0,
+        1.3098,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.4,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        3.6098,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the forked neem from a coppiced stump \u2014 two codominant stems, common in park neems."
+}

@@ -1,0 +1,334 @@
+{
+  "id": "vegetation.street.sapling.row3",
+  "label": "Sapling Row x3 (Staked)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "street",
+    "sapling",
+    "row",
+    "staked",
+    "new_road",
+    "class:default"
+  ],
+  "bbox": [
+    4.78,
+    1.03,
+    0.4
+  ],
+  "materials": [
+    {
+      "color": "#c8b088",
+      "roughness": 0.7,
+      "metalness": 0.2
+    },
+    {
+      "tex": "vegetation/leaves_silveroak_cutout",
+      "color": "#c8d4c8",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh",
+      "partColors": [
+        null,
+        "#c8d4c8"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        "#d8d4c0"
+      ]
+    },
+    {
+      "name": "parched",
+      "partColors": [
+        "#b8a078",
+        "#e0d0a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.014,
+        0.9
+      ],
+      "pos": [
+        -2.19,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.35
+      ],
+      "pos": [
+        -2.19,
+        0.85,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.3
+      ],
+      "pos": [
+        -2.19,
+        0.82,
+        0.0
+      ],
+      "rot": [
+        0,
+        80,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.014,
+        0.9
+      ],
+      "pos": [
+        0.01,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.35
+      ],
+      "pos": [
+        0.01,
+        0.85,
+        0.0
+      ],
+      "rot": [
+        0,
+        50,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.3
+      ],
+      "pos": [
+        0.01,
+        0.82,
+        0.0
+      ],
+      "rot": [
+        0,
+        130,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.014,
+        0.9
+      ],
+      "pos": [
+        2.21,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.35
+      ],
+      "pos": [
+        2.21,
+        0.85,
+        0.0
+      ],
+      "rot": [
+        0,
+        100,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.3
+      ],
+      "pos": [
+        2.21,
+        0.82,
+        0.0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.014,
+        0.9
+      ],
+      "pos": [
+        -2.19,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.3
+      ],
+      "pos": [
+        -2.19,
+        0.82,
+        0.0
+      ],
+      "rot": [
+        0,
+        80,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.35
+      ],
+      "pos": [
+        0.01,
+        0.85,
+        0.0
+      ],
+      "rot": [
+        0,
+        50,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.014,
+        0.9
+      ],
+      "pos": [
+        2.21,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.3
+      ],
+      "pos": [
+        2.21,
+        0.82,
+        0.0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.014,
+        0.9
+      ],
+      "pos": [
+        -2.19,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.35
+      ],
+      "pos": [
+        -2.19,
+        0.85,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: rope-tied saplings on new JDA sectors \u2014 green tape stakes and small crowns."
+}

@@ -1,0 +1,271 @@
+{
+  "id": "vegetation.hanging.coir",
+  "label": "Hanging Coir Basket (Green)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hanging",
+    "coir",
+    "basket",
+    "balcony",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.32,
+    0.63,
+    0.32
+  ],
+  "materials": [
+    {
+      "color": "#8a7a5e",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/bush_leafy_cutout",
+      "color": "#c8c8a0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_trail",
+      "partColors": [
+        null,
+        "#c8c8a0"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        "#d0c8a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.004,
+          0.12
+        ],
+        [
+          0.13,
+          0.124
+        ],
+        [
+          0.16,
+          0.22
+        ],
+        [
+          0.1,
+          0.26
+        ]
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.15,
+          0.24,
+          0.0
+        ],
+        [
+          -0.04,
+          0.57,
+          0.0
+        ],
+        [
+          0.0,
+          0.62,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.15,
+          0.24,
+          0.0
+        ],
+        [
+          0.04,
+          0.57,
+          0.0
+        ],
+        [
+          0.0,
+          0.62,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.004,
+          0.12
+        ],
+        [
+          0.13,
+          0.124
+        ],
+        [
+          0.16,
+          0.22
+        ],
+        [
+          0.1,
+          0.26
+        ]
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.15,
+          0.24,
+          0.0
+        ],
+        [
+          -0.04,
+          0.57,
+          0.0
+        ],
+        [
+          0.0,
+          0.62,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.15,
+          0.24,
+          0.0
+        ],
+        [
+          0.04,
+          0.57,
+          0.0
+        ],
+        [
+          0.0,
+          0.62,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.004,
+          0.12
+        ],
+        [
+          0.13,
+          0.124
+        ],
+        [
+          0.16,
+          0.22
+        ],
+        [
+          0.1,
+          0.26
+        ]
+      ],
+      "seg": 9,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: coir hanging basket trailing plain green foliage."
+}

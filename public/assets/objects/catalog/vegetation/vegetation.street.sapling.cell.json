@@ -1,0 +1,384 @@
+{
+  "id": "vegetation.street.sapling.cell",
+  "label": "Street Sapling Cell (Guard + Mud Ring)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "street",
+    "sapling",
+    "guard",
+    "mud_ring",
+    "municipal",
+    "class:default"
+  ],
+  "bbox": [
+    0.84,
+    1.05,
+    1.32
+  ],
+  "materials": [
+    {
+      "color": "#3f7f86",
+      "roughness": 0.6,
+      "metalness": 0.3
+    },
+    {
+      "tex": "vegetation/mud_ring_a",
+      "color": "#8a7862",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_gulmohar_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "new_planting",
+      "partColors": [
+        "#3f7f86",
+        null,
+        "#c8d8b0"
+      ]
+    },
+    {
+      "name": "rusty_guard",
+      "partColors": [
+        "#8a5a3a",
+        null,
+        "#d0c8a0"
+      ]
+    },
+    {
+      "name": "dry_ring",
+      "partColors": [
+        null,
+        "#c0a888",
+        "#e0d0a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.2,
+          0.004
+        ],
+        [
+          0.32,
+          0.04
+        ],
+        [
+          0.42,
+          0.09
+        ],
+        [
+          0.4,
+          0.1
+        ]
+      ],
+      "seg": 9,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.0
+      ],
+      "pos": [
+        0.16,
+        0.55,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.0
+      ],
+      "pos": [
+        -0.16,
+        0.55,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        0.16
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.16
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.14,
+          0.6,
+          0
+        ],
+        [
+          0,
+          0.6,
+          0.14
+        ],
+        [
+          -0.14,
+          0.6,
+          0
+        ],
+        [
+          0,
+          0.6,
+          -0.14
+        ],
+        [
+          0.14,
+          0.6,
+          0
+        ]
+      ],
+      "r": 0.004,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.012,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.72,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.2,
+          0.004
+        ],
+        [
+          0.32,
+          0.04
+        ],
+        [
+          0.42,
+          0.09
+        ],
+        [
+          0.4,
+          0.1
+        ]
+      ],
+      "seg": 9,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.0
+      ],
+      "pos": [
+        0.16,
+        0.55,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.0
+      ],
+      "pos": [
+        -0.16,
+        0.55,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        0.16
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.16
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.012,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.72,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Reference: the complete new street-tree cell the JDA digs on new roads \u2014 square mud watering ring + 4-post guard + sapling."
+}

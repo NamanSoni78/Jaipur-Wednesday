@@ -1,0 +1,379 @@
+{
+  "id": "vegetation.kitchen.kyari",
+  "label": "Kitchen Herb Kyari (Tulsi-Mint Bed)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "kitchen",
+    "herb",
+    "kyari",
+    "garden",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    0.4,
+    0.6
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/cement_pot_a",
+      "color": "#c8bfae",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/tulsi_plant_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/weeds_crack_cutout",
+      "color": "#b8d898",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_herbs",
+      "partColors": [
+        null,
+        "#b8d8a0",
+        "#b8d8a0"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        "#d0c8a0",
+        "#d0c8a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.18,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        -0.42,
+        0.28,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        -0.42,
+        0.26,
+        0
+      ],
+      "rot": [
+        0,
+        70,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        -0.14,
+        0.28,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        -0.14,
+        0.26,
+        0
+      ],
+      "rot": [
+        0,
+        115,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        0.14,
+        0.28,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.14,
+        0.26,
+        0
+      ],
+      "rot": [
+        0,
+        160,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        0.42,
+        0.28,
+        0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.42,
+        0.26,
+        0
+      ],
+      "rot": [
+        0,
+        205,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.18,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        -0.42,
+        0.28,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        -0.42,
+        0.26,
+        0
+      ],
+      "rot": [
+        0,
+        70,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        -0.14,
+        0.28,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        -0.14,
+        0.26,
+        0
+      ],
+      "rot": [
+        0,
+        115,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        0.14,
+        0.28,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.18,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        -0.42,
+        0.28,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        -0.42,
+        0.26,
+        0
+      ],
+      "rot": [
+        0,
+        70,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the raised brick-cement kyari of kitchen gardens \u2014 tulsi at one end, mint, coriander, chilli in a row."
+}
