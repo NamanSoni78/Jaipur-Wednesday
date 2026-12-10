@@ -1,0 +1,108 @@
+{
+  "id": "roads.side.wire_rope_post_end",
+  "label": "Wire-Rope Barrier Concrete Anchor Terminal",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "barrier",
+    "highway",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.42, 0.745, 0.95],
+  "materials": [
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#bcb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#aeb5bc",
+      "roughness": 0.42,
+      "metalness": 0.78
+    },
+    {
+      "color": "#ffaa22",
+      "emissive": "#ff9900",
+      "emissiveIntensity": 1.8,
+      "roughness": 0.25,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        null,
+        "#bcc2c8",
+        null
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#a6a095",
+        "#8b9094",
+        null
+      ]
+    },
+    {
+      "name": "yellow_cap",
+      "partColors": [
+        "#d8a828",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.42, 0.24, 0.9],
+      "pos": [0, 0.12, 0],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [0, 0.18, -0.35],
+        [0, 0.72, 0.45]
+      ],
+      "r": 0.025,
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.12, 0.1, 0.04],
+      "pos": [0, 0.28, -0.42],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.42, 0.24, 0.9],
+      "pos": [0, 0.12, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.06, 0.65, 0.08],
+      "pos": [0, 0.42, 0.32],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.42, 0.5, 0.9],
+      "pos": [0, 0.25, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Concrete ground-anchor terminal post for terminating highway wire-rope safety barrier runs."
+}

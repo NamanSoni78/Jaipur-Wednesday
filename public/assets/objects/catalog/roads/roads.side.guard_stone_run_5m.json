@@ -1,0 +1,172 @@
+{
+  "id": "roads.side.guard_stone_run_5m",
+  "label": "Roadside Guard Stones Row — 4 Stones (5m Run)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "guard-stone",
+    "nahargarh",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.24, 0.78, 3.99],
+  "materials": [
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#e4dfd2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b83028",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#232325",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_red_crown",
+      "partColors": [
+        "#ebe5d8",
+        "#c43028",
+        null
+      ]
+    },
+    {
+      "name": "chuna_black_crown",
+      "partColors": [
+        "#ebe5d8",
+        "#222224",
+        null
+      ]
+    },
+    {
+      "name": "weathered_dusty",
+      "partColors": [
+        "#c7beaa",
+        "#9c3e34",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.24, 0.18, 0.24],
+      "pos": [0, 0.09, -1.875],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [0.22, 0.46, 0.22],
+      "pos": [0, 0.41, -1.875],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [0.09, 0.11, 0.14],
+      "pos": [0, 0.71, -1.875],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.24, 0.18, 0.24],
+      "pos": [0, 0.09, -0.625],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [0.22, 0.46, 0.22],
+      "pos": [0, 0.41, -0.625],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [0.09, 0.11, 0.14],
+      "pos": [0, 0.71, -0.625],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.24, 0.18, 0.24],
+      "pos": [0, 0.09, 0.625],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [0.22, 0.46, 0.22],
+      "pos": [0, 0.41, 0.625],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [0.09, 0.11, 0.14],
+      "pos": [0, 0.71, 0.625],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.24, 0.18, 0.24],
+      "pos": [0, 0.09, 1.875],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [0.22, 0.46, 0.22],
+      "pos": [0, 0.41, 1.875],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [0.09, 0.11, 0.14],
+      "pos": [0, 0.71, 1.875],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.24, 0.76, 0.24],
+      "pos": [0, 0.38, -1.875],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.24, 0.76, 0.24],
+      "pos": [0, 0.38, -0.625],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.24, 0.76, 0.24],
+      "pos": [0, 0.38, 0.625],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.24, 0.76, 0.24],
+      "pos": [0, 0.38, 1.875],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.24, 0.76, 0.24],
+      "pos": [0, 0.38, -1.875],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "notes": "5m roadside run of 4 whitewashed Rajasthani guard stones spaced at 1.25m for hill curves and culverts."
+}

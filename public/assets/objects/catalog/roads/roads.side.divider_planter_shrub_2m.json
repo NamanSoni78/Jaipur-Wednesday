@@ -1,0 +1,199 @@
+{
+  "id": "roads.side.divider_planter_shrub_2m",
+  "label": "Median Planter with Jaipur Bougainvillea Shrubs (2m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "divider",
+    "planter",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [1.0, 1.2027, 2.0],
+  "materials": [
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d88e92",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/soil_planter_a",
+      "color": "#bfa784",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#6c9248",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.45
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#c8467a",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "magenta_bougainvillea",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#cf3c78"
+      ]
+    },
+    {
+      "name": "orange_marigold",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#e88424"
+      ]
+    },
+    {
+      "name": "white_oleander",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#ece6d8"
+      ]
+    },
+    {
+      "name": "all_green_neem",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#5e8540"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.14, 0.48, 2.0],
+      "pos": [-0.43, 0.24, 0],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [0.72, 0.4, 2.0],
+      "pos": [0, 0.2, 0],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [0.82, 0.72],
+      "pos": [0, 0.72, -0.55],
+      "rot": [0, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.82, 0.72],
+      "pos": [0, 0.72, -0.55],
+      "rot": [0, 60, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.82, 0.72],
+      "pos": [0, 0.72, -0.55],
+      "rot": [0, 120, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.64, 0.5],
+      "pos": [0.06, 0.92, -0.55],
+      "rot": [12, 35, 0],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [0.82, 0.72],
+      "pos": [0, 0.72, 0.55],
+      "rot": [0, 0, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.82, 0.72],
+      "pos": [0, 0.72, 0.55],
+      "rot": [0, 60, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.82, 0.72],
+      "pos": [0, 0.72, 0.55],
+      "rot": [0, 120, 0],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [0.64, 0.5],
+      "pos": [0.06, 0.92, 0.55],
+      "rot": [12, 35, 0],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.14, 0.48, 2.0],
+      "pos": [-0.43, 0.24, 0],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [0.72, 0.4, 2.0],
+      "pos": [0, 0.2, 0],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [0.82, 0.72],
+      "pos": [0, 0.72, -0.55],
+      "rot": [0, 0, 0],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [0.82, 0.72],
+      "pos": [0, 0.72, -0.55],
+      "rot": [0, 90, 0],
+      "mat": 2,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [1.0, 0.48, 2.0],
+      "pos": [0, 0.24, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.75, 0.58, 1.8],
+      "pos": [0, 0.76, 0],
+      "mat": 2
+    }
+  ],
+  "notes": "Jaipur avenue divider planter (2m) planted with hardy desert bougainvillea/oleander shrubs using alpha-cutout leaf cards."
+}

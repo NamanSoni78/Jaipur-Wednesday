@@ -1,0 +1,138 @@
+{
+  "id": "roads.side.culvert_pipe_twin",
+  "label": "Twin Hume-Pipe Culvert Headwall (3.6m Wide)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "culvert",
+    "drainage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [3.68, 1.76, 1.265],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d48d8d",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#141414",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c0bab0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        null,
+        "#d68e90",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_concrete",
+      "partColors": [
+        null,
+        "#b4aea2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_damp",
+      "partColors": [
+        "#827f75",
+        "#b57670",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [3.6, 0.14, 1.25],
+      "pos": [0.0, 0.07, 0.0075],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.6, 1.5, 0.36],
+      "pos": [0.0, 0.89, -0.4225],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [0.46, 0.46, 0.46],
+      "pos": [-0.72, 0.62, -0.3825],
+      "rot": [90, 0, 0],
+      "seg": 14,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [0.38, 0.38, 0.48],
+      "pos": [-0.72, 0.62, -0.3725],
+      "rot": [90, 0, 0],
+      "seg": 14,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [3.68, 0.12, 0.42],
+      "pos": [0.0, 1.7, -0.4225],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [3.6, 0.14, 1.25],
+      "pos": [0.0, 0.07, 0.0075],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.6, 1.5, 0.36],
+      "pos": [0.0, 0.89, -0.4225],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [0.42, 0.42, 0.46],
+      "pos": [-0.72, 0.62, -0.3825],
+      "rot": [90, 0, 0],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [3.6, 1.7, 0.85],
+      "pos": [0.0, 0.85, -0.1425],
+      "mat": 1
+    }
+  ],
+  "notes": "Twin 900mm RCC Hume-pipe highway culvert with Jaipur pink sandstone headwall for monsoon runoff channels."
+}

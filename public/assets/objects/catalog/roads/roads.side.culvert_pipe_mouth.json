@@ -1,0 +1,135 @@
+{
+  "id": "roads.side.culvert_pipe_mouth",
+  "label": "RCC Hume-Pipe Culvert with Masonry Headwall (900mm)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "culvert",
+    "drainage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [2.48, 1.68, 1.23],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d48d8d",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#141414",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c0bab0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        null,
+        "#d68e90",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_concrete",
+      "partColors": [
+        null,
+        "#b4aea2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        null,
+        "#c6a06c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [2.4, 0.14, 1.2],
+      "pos": [0.0, 0.07, 0.015],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [2.4, 1.45, 0.34],
+      "pos": [0.0, 0.86, -0.415],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [0.48, 0.48, 0.44],
+      "pos": [0.0, 0.62, -0.375],
+      "rot": [90, 0, 0],
+      "seg": 16,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [0.4, 0.4, 0.46],
+      "pos": [0.0, 0.62, -0.365],
+      "rot": [90, 0, 0],
+      "seg": 16,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [2.48, 0.1, 0.4],
+      "pos": [0.0, 1.63, -0.415],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [2.4, 0.14, 1.2],
+      "pos": [0.0, 0.07, 0.015],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [2.4, 1.45, 0.34],
+      "pos": [0.0, 0.86, -0.415],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [0.46, 0.46, 0.44],
+      "pos": [0.0, 0.62, -0.375],
+      "rot": [90, 0, 0],
+      "seg": 10,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [2.4, 1.64, 0.8],
+      "pos": [0.0, 0.82, -0.135],
+      "mat": 1
+    }
+  ],
+  "notes": "Single 900mm RCC Hume-pipe culvert mouth framed by a Jaipur sandstone headwall and concrete apron."
+}

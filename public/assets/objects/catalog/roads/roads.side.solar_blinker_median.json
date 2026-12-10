@@ -1,0 +1,128 @@
+{
+  "id": "roads.side.solar_blinker_median",
+  "label": "Median Nose Solar Blinker Bollard (1.1m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "blinker",
+    "solar",
+    "night-emissive",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.28, 1.03, 0.28],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#aeb5bc",
+      "roughness": 0.42,
+      "metalness": 0.78
+    },
+    {
+      "color": "#24262b",
+      "roughness": 0.45,
+      "metalness": 0.3
+    },
+    {
+      "color": "#1d2c42",
+      "roughness": 0.2,
+      "metalness": 0.4
+    },
+    {
+      "color": "#ffaa18",
+      "emissive": "#ff9900",
+      "emissiveIntensity": 3.4,
+      "roughness": 0.25,
+      "metalness": 0.1
+    },
+    {
+      "color": "#e2ae20",
+      "roughness": 0.65,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "amber_yellow",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#ffaa18",
+        "#e2ae20"
+      ]
+    },
+    {
+      "name": "red_warning",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#ff3322",
+        "#cc3028"
+      ]
+    },
+    {
+      "name": "dusty_worn",
+      "partColors": [
+        "#94908a",
+        null,
+        null,
+        null,
+        "#b89028"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [0.11, 0.14, 0.8],
+      "pos": [0, 0.4, 0],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.12, 0.12, 0.18],
+      "pos": [0, 0.89, 0],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [0.13, 0.13, 0.05],
+      "pos": [0, 1.005, 0],
+      "seg": 10,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [0.11, 0.14, 0.8],
+      "pos": [0, 0.4, 0],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [0.12, 0.12, 0.22],
+      "pos": [0, 0.91, 0],
+      "seg": 6,
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.24, 1.02, 0.24],
+      "pos": [0, 0.51, 0],
+      "mat": 4
+    }
+  ],
+  "anchors": {
+    "lightEmit": [0.0, 0.89, 0.0]
+  },
+  "notes": "1.03m solar-powered amber flashing median-nose warning bollard used at Jaipur flyover splits and roundabouts."
+}

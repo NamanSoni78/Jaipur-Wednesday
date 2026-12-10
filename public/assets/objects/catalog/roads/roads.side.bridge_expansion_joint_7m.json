@@ -1,0 +1,83 @@
+{
+  "id": "roads.side.bridge_expansion_joint_7m",
+  "label": "Steel Bridge Deck Expansion Joint (7m Wide)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "bridge",
+    "surface",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [7.0, 0.024, 0.44],
+  "materials": [
+    {
+      "tex": "roads/cast_iron_a",
+      "color": "#686664",
+      "roughness": 0.52,
+      "metalness": 0.78
+    },
+    {
+      "color": "#1e1d1c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "worn_steel",
+      "partColors": [
+        "#787674",
+        null
+      ]
+    },
+    {
+      "name": "rusted_monsoon",
+      "partColors": [
+        "#846450",
+        null
+      ]
+    },
+    {
+      "name": "fresh_galv",
+      "partColors": [
+        "#9aa0a6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [7.0, 0.024, 0.16],
+      "pos": [0, 0.012, -0.14],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [7.0, 0.018, 0.12],
+      "pos": [0, 0.009, 0.0],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [7.0, 0.022, 0.42],
+      "pos": [0, 0.011, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [7.0, 0.42],
+      "pos": [0, 0.012, 0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "7.0m flyover/bridge carriageway elastomeric-and-steel strip-seal expansion joint."
+}

@@ -1,0 +1,91 @@
+{
+  "id": "roads.side.cateye_stud_yellow",
+  "label": "Reflective Cat-Eye Road Stud (Yellow)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "reflector",
+    "night-emissive",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.12, 0.025, 0.13],
+  "materials": [
+    {
+      "tex": "roads/cast_iron_a",
+      "color": "#605e5c",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "color": "#f5c224",
+      "emissive": "#ffaa11",
+      "emissiveIntensity": 2.8,
+      "roughness": 0.25,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "bright_new",
+      "partColors": [
+        "#7a7874",
+        "#f5c224"
+      ]
+    },
+    {
+      "name": "scuffed_dusty",
+      "partColors": [
+        "#54524e",
+        "#f5c224"
+      ]
+    },
+    {
+      "name": "aluminium_body",
+      "partColors": [
+        "#b8bec4",
+        "#f5c224"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.12, 0.022, 0.12],
+      "pos": [0, 0.011, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.09, 0.014, 0.02],
+      "pos": [0, 0.018, 0.055],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.12, 0.022, 0.12],
+      "pos": [0, 0.011, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.09, 0.014, 0.02],
+      "pos": [0, 0.018, 0.055],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.12, 0.024, 0.12],
+      "pos": [0, 0.012, 0],
+      "mat": 1
+    }
+  ],
+  "notes": "IRC 120×120mm cast-aluminium raised pavement marker (cat-eye stud) with dual yellow night-reflective lenses."
+}

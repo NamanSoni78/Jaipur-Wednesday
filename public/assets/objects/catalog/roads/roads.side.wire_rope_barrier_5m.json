@@ -1,0 +1,178 @@
+{
+  "id": "roads.side.wire_rope_barrier_5m",
+  "label": "Highway 3-Strand Wire-Rope Safety Barrier (5m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "barrier",
+    "highway",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.16, 0.9, 5.024],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#aeb5bc",
+      "roughness": 0.42,
+      "metalness": 0.78
+    },
+    {
+      "tex": "roads/cast_iron_a",
+      "color": "#585654",
+      "roughness": 0.65,
+      "metalness": 0.65
+    },
+    {
+      "color": "#ffaa22",
+      "emissive": "#ff9900",
+      "emissiveIntensity": 1.8,
+      "roughness": 0.25,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_fresh",
+      "partColors": [
+        "#c0c6cc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_steel",
+      "partColors": [
+        "#8f9496",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_monsoon",
+      "partColors": [
+        "#8c6a52",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.08, 0.9, 0.06],
+      "pos": [0, 0.45, -2.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.16, 0.04, 0.16],
+      "pos": [0, 0.02, -2.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.9, 0.06],
+      "pos": [0, 0.45, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.16, 0.04, 0.16],
+      "pos": [0, 0.02, 0.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.9, 0.06],
+      "pos": [0, 0.45, 2.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.16, 0.04, 0.16],
+      "pos": [0, 0.02, 2.0],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [0, 0.42, -2.5],
+        [0, 0.42, 2.5]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [0, 0.58, -2.5],
+        [0, 0.58, 2.5]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [0, 0.74, -2.5],
+        [0, 0.74, 2.5]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.09, 0.08, 0.03],
+      "pos": [0, 0.84, 0.0],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.08, 0.9, 0.06],
+      "pos": [0, 0.45, -2.0],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.9, 0.06],
+      "pos": [0, 0.45, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.03, 0.03, 5.0],
+      "pos": [0, 0.58, 0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.03, 0.03, 5.0],
+      "pos": [0, 0.74, 0],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.08, 0.9, 0.06],
+      "pos": [0, 0.45, -2.0],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [0.04, 0.3, 5.0],
+      "pos": [0, 0.62, 0],
+      "mat": 1
+    }
+  ],
+  "notes": "NH-48 / Jaipur Ring Road 3-strand tensioned steel wire-rope median barrier (5m module, 900mm tall posts)."
+}

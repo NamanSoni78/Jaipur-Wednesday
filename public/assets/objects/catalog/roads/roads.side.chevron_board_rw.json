@@ -1,0 +1,110 @@
+{
+  "id": "roads.side.chevron_board_rw",
+  "label": "Hazard & Divider Chevron Board (Red-White)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "chevron",
+    "sign",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.6, 1.84, 0.28],
+  "materials": [
+    {
+      "tex": "roads/chevron_rw_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.15
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#aeb5bc",
+      "roughness": 0.42,
+      "metalness": 0.78
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b8b2a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "clean_reflective",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_weathered",
+      "partColors": [
+        "#d4cbb8",
+        "#8f9496",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#c6bea8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.28, 0.12, 0.28],
+      "pos": [0, 0.06, 0],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [0.032, 0.035, 1.55],
+      "pos": [0, 0.88, -0.02],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.6, 0.72, 0.03],
+      "pos": [0, 1.48, 0.02],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.07, 1.55, 0.07],
+      "pos": [0, 0.775, -0.02],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.6, 0.72, 0.03],
+      "pos": [0, 1.48, 0.02],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.6, 0.72, 0.03],
+      "pos": [0, 1.48, 0.02],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.07, 1.15, 0.07],
+      "pos": [0, 0.575, 0],
+      "mat": 1
+    }
+  ],
+  "notes": "IRC 600×720mm reflective curve warning chevron board (RW) on 1.8m galvanized steel post with concrete footing."
+}
