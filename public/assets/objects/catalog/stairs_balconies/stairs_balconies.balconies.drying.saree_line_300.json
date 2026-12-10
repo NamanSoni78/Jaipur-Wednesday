@@ -1,0 +1,462 @@
+{
+  "id": "stairs_balconies.balconies.drying.saree_line_300",
+  "label": "Wide Drying-Line Fitted Balcony (3.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "drying_line",
+    "lived_in",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    2.15,
+    1.15
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b0aca4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/grill_waves_a_cutout",
+      "color": "#2e343b",
+      "roughness": 0.52,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#363c42",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "stairs_balconies/cloth_drying_a",
+      "color": "#e25464",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/cloth_drying_a",
+      "color": "#d9942a",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "saree_crimson_marigold",
+      "partColors": [
+        "#b0aca4",
+        "#2e343b",
+        "#363c42",
+        "#e25464",
+        "#d9942a"
+      ]
+    },
+    {
+      "name": "dupatta_indigo_teal",
+      "partColors": [
+        "#c8969e",
+        "#2f6b72",
+        "#26545a",
+        "#3a6294",
+        "#44948c"
+      ]
+    },
+    {
+      "name": "cotton_white_ochre",
+      "partColors": [
+        "#d6cec0",
+        "#3a444a",
+        "#2e363c",
+        "#ebe4d8",
+        "#d49c42"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.545
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.04
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        0.545
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.545
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.07,
+        0.94
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        1.05
+      ],
+      "pos": [
+        -1.46,
+        1.64,
+        0.515
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        2.92
+      ],
+      "pos": [
+        0.0,
+        2.07,
+        0.515
+      ],
+      "mat": 2,
+      "seg": 4,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        2.92
+      ],
+      "pos": [
+        0.0,
+        2.01,
+        0.335
+      ],
+      "mat": 2,
+      "seg": 4,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.92
+      ],
+      "pos": [
+        -0.66,
+        1.59,
+        0.515
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.65,
+        0.78
+      ],
+      "pos": [
+        0.54,
+        1.61,
+        0.335
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.42,
+        0.09
+      ],
+      "pos": [
+        0.75,
+        0.96,
+        0.545
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.545
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.04
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        0.545
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.545
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.07,
+        0.94
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.92
+      ],
+      "pos": [
+        -0.66,
+        1.59,
+        0.515
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.65,
+        0.78
+      ],
+      "pos": [
+        0.54,
+        1.61,
+        0.335
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.42,
+        0.09
+      ],
+      "pos": [
+        0.75,
+        0.96,
+        0.545
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.545
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.9
+      ],
+      "pos": [
+        -0.66,
+        1.59,
+        0.515
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.65,
+        0.76
+      ],
+      "pos": [
+        0.54,
+        1.61,
+        0.335
+      ],
+      "mat": 4
+    }
+  ],
+  "anchors": {
+    "wallMountCenter": [
+      0.0,
+      0.14,
+      -0.575
+    ],
+    "deckCenter": [
+      0.0,
+      0.14,
+      0.0
+    ]
+  },
+  "notes": "Ref: 3.0m Jaipur apartment balcony with dual overhead clothes lines and draped Rajasthani textiles."
+}

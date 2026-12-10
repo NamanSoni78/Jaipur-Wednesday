@@ -1,0 +1,250 @@
+{
+  "id": "stairs_balconies.balconies.terrace.corner_return_150",
+  "label": "Terrace-Edge Parapet 90-Deg Corner Return (1.5m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "terrace",
+    "parapet",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    1.05,
+    1.5
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d97b8f",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#efe6d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b4b0a8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#efe6d8",
+        "#b4b0a8"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e2d8c8",
+        "#f0e8da",
+        "#b4b0a8"
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d2a058",
+        "#efe4d0",
+        "#b8a890"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.97,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.485,
+        -0.64
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.97,
+        1.5
+      ],
+      "pos": [
+        -0.64,
+        0.485,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.08,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        -0.64
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.08,
+        1.5
+      ],
+      "pos": [
+        -0.64,
+        1.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.05,
+        0.28
+      ],
+      "pos": [
+        -0.61,
+        0.525,
+        -0.61
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.97,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.485,
+        -0.64
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.97,
+        1.5
+      ],
+      "pos": [
+        -0.64,
+        0.485,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.08,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        -0.64
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.08,
+        1.5
+      ],
+      "pos": [
+        -0.64,
+        1.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.05,
+        0.28
+      ],
+      "pos": [
+        -0.61,
+        0.525,
+        -0.61
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        1.05,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        -0.64
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        1.05,
+        1.5
+      ],
+      "pos": [
+        -0.64,
+        0.525,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "start": [
+      -0.75,
+      0.0,
+      0.0
+    ],
+    "end": [
+      0.75,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: 1.5m x 1.5m 90-degree corner return with corner pier for rooftop terrace parapets."
+}

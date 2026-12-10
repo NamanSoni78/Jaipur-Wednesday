@@ -1,0 +1,309 @@
+{
+  "id": "stairs_balconies.balconies.cantilever.ss_glass_360",
+  "label": "Wide Cantilevered RCC Balcony — SS & Glass (3.6m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "cantilever",
+    "modern",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.6,
+    1.2,
+    1.25
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#bab6ae",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e2e6ea",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "color": "#9cc4d6",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.36,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/granite_black_a",
+      "color": "#34383e",
+      "roughness": 0.28,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_ss_clear",
+      "partColors": [
+        "#bab6ae",
+        "#e2e6ea",
+        "#9cc4d6",
+        "#34383e"
+      ]
+    },
+    {
+      "name": "white_black_smoke",
+      "partColors": [
+        "#e6e0d4",
+        "#32383e",
+        "#586874",
+        "#2a2e34"
+      ]
+    },
+    {
+      "name": "warm_sand_gold",
+      "partColors": [
+        "#d6c6ac",
+        "#d6be86",
+        "#9ec4cc",
+        "#4a3e34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.16,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.605
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.1775,
+        0.595
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.045,
+        1.25
+      ],
+      "pos": [
+        -1.77,
+        1.1775,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.04,
+        0.04
+      ],
+      "pos": [
+        -1.77,
+        0.68,
+        0.595
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.04,
+        0.04
+      ],
+      "pos": [
+        -1.77,
+        0.68,
+        -0.595
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.48,
+        0.9,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.595
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.9,
+        1.13
+      ],
+      "pos": [
+        -1.77,
+        0.67,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.16,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.1775,
+        0.595
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.52,
+        0.94,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.595
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.94,
+        1.17
+      ],
+      "pos": [
+        -1.77,
+        0.68,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.16,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        1.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.595
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.04,
+        1.25
+      ],
+      "pos": [
+        -1.77,
+        0.68,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "wallMountCenter": [
+      0.0,
+      0.16,
+      -0.625
+    ],
+    "deckCenter": [
+      0.0,
+      0.16,
+      0.0
+    ]
+  },
+  "notes": "Ref: Wide 3.6m modern Jaipur apartment cantilevered balcony with frameless-look SS + glass parapet."
+}

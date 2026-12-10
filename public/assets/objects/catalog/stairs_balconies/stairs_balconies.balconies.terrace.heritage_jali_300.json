@@ -1,0 +1,266 @@
+{
+  "id": "stairs_balconies.balconies.terrace.heritage_jali_300",
+  "label": "Jaipur Heritage Terrace-Edge Jali Balustrade (3.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "terrace",
+    "parapet",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.05,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d97b8f",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#efe6d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/jaali_lattice_cutout",
+      "color": "#e8dcc6",
+      "roughness": 0.86,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#efe6d8",
+        "#e8dcc6"
+      ]
+    },
+    {
+      "name": "ochre_haveli",
+      "partColors": [
+        "#d2a058",
+        "#f0e8da",
+        "#e6d4b2"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e2d8c8",
+        "#f2ece0",
+        "#dcd2c0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.36,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        1.05,
+        0.24
+      ],
+      "pos": [
+        -1.38,
+        0.525,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        1.05,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.61
+      ],
+      "pos": [
+        -0.75,
+        0.665,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.36,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        1.05,
+        0.24
+      ],
+      "pos": [
+        -1.38,
+        0.525,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        1.05,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.61
+      ],
+      "pos": [
+        -0.75,
+        0.665,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.05,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        1.005,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "start": [
+      -1.5,
+      0.0,
+      0.0
+    ],
+    "end": [
+      1.5,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: Walled-City Jaipur rooftop terrace parapet with pink masonry piers, chuna coping, and twin star-lattice jaali panels, 3.0m."
+}
