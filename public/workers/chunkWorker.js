@@ -86,6 +86,32 @@ function terrainNormal(wx, wz, eps) {
   return _n;
 }
 
+// W11 (BUG-0025): exact rendered 51x51 ground mesh triangle height (+0.02 m lift)
+// so building bases & water depths match the actual rendered terrain triangles.
+function groundMeshY(wx, wz) {
+  var half = WSIZE / 2;
+  var ci = clamp(Math.floor((wx + half) / CHUNK), 0, GRIDN - 1);
+  var czIdx = clamp(Math.floor((wz + half) / CHUNK), 0, GRIDN - 1);
+  var cx0 = -half + ci * CHUNK;
+  var cz0 = -half + czIdx * CHUNK;
+  var N = 51;
+  var step = CHUNK / (N - 1); // 8.0 m
+  var gx = clamp(Math.floor((wx - cx0) / step), 0, N - 2);
+  var gz = clamp(Math.floor((wz - cz0) / step), 0, N - 2);
+  var lx = clamp((wx - (cx0 + gx * step)) / step, 0, 1);
+  var lz = clamp((wz - (cz0 + gz * step)) / step, 0, 1);
+  var vx0 = cx0 + gx * step;
+  var vz0 = cz0 + gz * step;
+  var y00 = heightAt(vx0, vz0) + 0.02;
+  var y10 = heightAt(vx0 + step, vz0) + 0.02;
+  var y01 = heightAt(vx0, vz0 + step) + 0.02;
+  var y11 = heightAt(vx0 + step, vz0 + step) + 0.02;
+  if (lx + lz <= 1) {
+    return y00 + lx * (y10 - y00) + lz * (y01 - y00);
+  }
+  return y11 + (1 - lx) * (y01 - y11) + (1 - lz) * (y10 - y11);
+}
+
 /* ============================== atlas tile UVs ============================== */
 
 // AT = { facades:{cols,rows,inset,tiles:{}}, roofs:{...}, roads:{...}, ground:{...} }
@@ -454,14 +480,26 @@ GeoBuilder.prototype.out = function () {
 
 /* ============================== ground ============================== */
 
+// W11 (BUG-0027): zone tints calibrated for multi-tile ground atlas; urban
+// uses a cooler hardpack tint so street-level ground reads as packed dirt, not sand.
 var ZONE_TINT = [
-  [0.3, 0.42, 0.22], // park
-  [0.22, 0.33, 0.16], // forest
-  [0.45, 0.42, 0.24], // scrub
-  [0.52, 0.45, 0.24], // farmland
-  [0.62, 0.54, 0.4], // barren
-  [0.16, 0.24, 0.34], // water
-  [0.42, 0.4, 0.38], // urban
+  [0.44, 0.56, 0.32], // 0 park (dry_grass)
+  [0.34, 0.48, 0.25], // 1 forest (forest_floor)
+  [0.54, 0.50, 0.30], // 2 scrub (dry_grass)
+  [0.60, 0.52, 0.32], // 3 farmland (sand_dirt)
+  [0.66, 0.58, 0.46], // 4 barren (rock_gravel)
+  [0.36, 0.40, 0.42], // 5 water (sand_dirt lakebed/shore)
+  [0.38, 0.36, 0.34], // 6 urban (sand_dirt -> packed urban dirt/hardpack)
+];
+// zone -> ground atlas tile name (atlas.json ground.tiles)
+var ZONE_GROUND_TILE = [
+  "dry_grass",    // 0 park
+  "forest_floor", // 1 forest
+  "dry_grass",    // 2 scrub
+  "sand_dirt",    // 3 farmland
+  "rock_gravel",  // 4 barren
+  "sand_dirt",    // 5 water
+  "sand_dirt",    // 6 urban
 ];
 // zone priority: water > forest > park > farmland > scrub > barren > urban
 var ZONE_PRIORITY = [5, 1, 0, 3, 2, 4, 6];
@@ -499,7 +537,7 @@ function buildGround(chunk, X0, Z0, ring) {
       zones.push({ t: z.t | 0, poly: poly });
     }
   }
-  var groundTile = tileOf(AT.ground, "sand_dirt", "dry_grass");
+
   var lightX = -0.5;
   var lightY = 0.72;
   var lightZ = -0.5; // NW hillshade light
@@ -508,40 +546,146 @@ function buildGround(chunk, X0, Z0, ring) {
   lightY /= lLen;
   lightZ /= lLen;
 
+  // Precompute 51x51 grid positions, normals, zone types, and raw vertex colors.
+  var NN = N * N;
+  var gxPos = new Float32Array(NN * 3);
+  var gxNor = new Float32Array(NN * 3);
+  var gxCol = new Float32Array(NN * 3);
+  var gxZone = new Uint8Array(NN);
+
   for (var vz = 0; vz < N; vz++) {
     for (var vx = 0; vx < N; vx++) {
+      var idx = vz * N + vx;
       var wx = X0 + (vx * CHUNK) / (N - 1);
       var wz = Z0 + (vz * CHUNK) / (N - 1);
       var y = heightAt(wx, wz) + 0.02;
       var nrm = terrainNormal(wx, wz, 8);
-      gb.pos.push(wx, y, wz);
-      gb.nor.push(nrm[0], nrm[1], nrm[2]);
-      var tuv = tileUV(wx / 8, wz / 8, groundTile, AT.ground);
-      gb.uv.push(tuv[0], tuv[1]);
-      // zone tint with priority, then hillshade
-      var tint = ZONE_TINT[6];
+      gxPos[idx * 3] = wx;
+      gxPos[idx * 3 + 1] = y;
+      gxPos[idx * 3 + 2] = wz;
+      gxNor[idx * 3] = nrm[0];
+      gxNor[idx * 3 + 1] = nrm[1];
+      gxNor[idx * 3 + 2] = nrm[2];
+
+      var zType = 6; // default urban
       for (var q = 0; q < ZONE_PRIORITY.length; q++) {
         var type = ZONE_PRIORITY[q];
         for (var zz = 0; zz < zones.length; zz++) {
           if (zones[zz].t === type && pointInPolyFlat(wx, wz, zones[zz].poly)) {
-            tint = ZONE_TINT[type];
-            q = ZONE_PRIORITY.length; // break outer
+            zType = type;
+            q = ZONE_PRIORITY.length;
             break;
           }
         }
         if (q >= ZONE_PRIORITY.length) break;
       }
+      gxZone[idx] = zType;
+
+      var tint = ZONE_TINT[zType] || ZONE_TINT[6];
+      // Steep exposed Aravalli slopes (>~28 deg) blend toward rocky barren color
+      if (zType !== 5 && nrm[1] < 0.88) {
+        var rockT = clamp((0.88 - nrm[1]) / 0.18, 0, 1);
+        var rockTint = ZONE_TINT[4];
+        tint = [
+          tint[0] + (rockTint[0] - tint[0]) * rockT,
+          tint[1] + (rockTint[1] - tint[1]) * rockT,
+          tint[2] + (rockTint[2] - tint[2]) * rockT,
+        ];
+      }
       var shade = 0.75 + 0.25 * clamp(nrm[0] * lightX + nrm[1] * lightY + nrm[2] * lightZ, 0, 1);
-      gb.col.push(tint[0] * shade, tint[1] * shade, tint[2] * shade);
+      gxCol[idx * 3] = tint[0] * shade;
+      gxCol[idx * 3 + 1] = tint[1] * shade;
+      gxCol[idx * 3 + 2] = tint[2] * shade;
     }
   }
+
+  // Smooth vertex colors across interior zone edges (3x3 box blend; chunk border
+  // vertices stay unblurred so adjacent chunks weld seamlessly).
+  var smCol = new Float32Array(gxCol);
+  for (var bz = 1; bz < N - 1; bz++) {
+    for (var bx = 1; bx < N - 1; bx++) {
+      var rSum = 0, gSum = 0, bSum = 0;
+      for (var oz = -1; oz <= 1; oz++) {
+        for (var ox = -1; ox <= 1; ox++) {
+          var ni = ((bz + oz) * N + (bx + ox)) * 3;
+          rSum += gxCol[ni];
+          gSum += gxCol[ni + 1];
+          bSum += gxCol[ni + 2];
+        }
+      }
+      var bi = (bz * N + bx) * 3;
+      smCol[bi] = rSum / 9;
+      smCol[bi + 1] = gSum / 9;
+      smCol[bi + 2] = bSum / 9;
+    }
+  }
+
+  // Resolve ground atlas tile bounds once (2x2 grid with 2-texel inset).
+  // Emitting per-quad non-shared vertices fixes two BUG-0027 defects:
+  // (a) previously 400/(51-1) = 8.0 m made wx/8 an exact integer so tileUV
+  //     collapsed every ground vertex to (0,0);
+  // (b) per-quad UVs map [0..1] cleanly inside ONE zone tile with zero atlas
+  //     seam smearing across zone transitions.
+  var gAtlas = AT.ground;
+  var tw = 1 / gAtlas.cols;
+  var th = 1 / gAtlas.rows;
+  var ins = gAtlas.inset;
+  var tileBounds = {};
+  var tileNames = ["dry_grass", "sand_dirt", "rock_gravel", "forest_floor"];
+  for (var tn = 0; tn < tileNames.length; tn++) {
+    var name = tileNames[tn];
+    var tObj = tileOf(gAtlas, name, "sand_dirt");
+    tileBounds[name] = [
+      tObj.x * tw + ins,
+      (tObj.x + 1) * tw - ins,
+      tObj.y * th + ins,
+      (tObj.y + 1) * th - ins,
+    ];
+  }
+
+  // Emit 50x50 quads with exact same triangle split as before:
+  // (v00, v01, v10) and (v10, v01, v11) so groundMeshY() matches bit-for-bit.
   for (var gz = 0; gz < N - 1; gz++) {
     for (var gx = 0; gx < N - 1; gx++) {
-      var v = gz * N + gx;
-      gb.idx.push(v, v + N, v + 1, v + 1, v + N, v + N + 1);
+      var i00 = gz * N + gx;
+      var i10 = i00 + 1;
+      var i01 = i00 + N;
+      var i11 = i01 + 1;
+
+      // Pick quad tile from corner zone (steep slopes >~28 deg use rock_gravel)
+      var nyAvg = 0.25 * (gxNor[i00 * 3 + 1] + gxNor[i10 * 3 + 1] + gxNor[i01 * 3 + 1] + gxNor[i11 * 3 + 1]);
+      var qZone = gxZone[i00];
+      var qTileName = (qZone !== 5 && nyAvg < 0.88)
+        ? "rock_gravel"
+        : (ZONE_GROUND_TILE[qZone] || "sand_dirt");
+      var tb = tileBounds[qTileName] || tileBounds.sand_dirt;
+      var u0 = tb[0], u1 = tb[1], v0 = tb[2], v1 = tb[3];
+
+      var baseV = gb.v;
+      gb.v += 4;
+      gb.pos.push(
+        gxPos[i00 * 3], gxPos[i00 * 3 + 1], gxPos[i00 * 3 + 2],
+        gxPos[i10 * 3], gxPos[i10 * 3 + 1], gxPos[i10 * 3 + 2],
+        gxPos[i01 * 3], gxPos[i01 * 3 + 1], gxPos[i01 * 3 + 2],
+        gxPos[i11 * 3], gxPos[i11 * 3 + 1], gxPos[i11 * 3 + 2],
+      );
+      gb.nor.push(
+        gxNor[i00 * 3], gxNor[i00 * 3 + 1], gxNor[i00 * 3 + 2],
+        gxNor[i10 * 3], gxNor[i10 * 3 + 1], gxNor[i10 * 3 + 2],
+        gxNor[i01 * 3], gxNor[i01 * 3 + 1], gxNor[i01 * 3 + 2],
+        gxNor[i11 * 3], gxNor[i11 * 3 + 1], gxNor[i11 * 3 + 2],
+      );
+      gb.uv.push(u0, v0, u1, v0, u0, v1, u1, v1);
+      gb.col.push(
+        smCol[i00 * 3], smCol[i00 * 3 + 1], smCol[i00 * 3 + 2],
+        smCol[i10 * 3], smCol[i10 * 3 + 1], smCol[i10 * 3 + 2],
+        smCol[i01 * 3], smCol[i01 * 3 + 1], smCol[i01 * 3 + 2],
+        smCol[i11 * 3], smCol[i11 * 3 + 1], smCol[i11 * 3 + 2],
+      );
+      // Match original winding: (00, 01, 10) and (10, 01, 11)
+      gb.idx.push(baseV, baseV + 2, baseV + 1, baseV + 1, baseV + 2, baseV + 3);
     }
   }
-  gb.v = N * N;
   return gb.out();
 }
 
@@ -619,14 +763,36 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
     var rc = b.rc;
     var wallCol = c ? [s2l(c[0]), s2l(c[1]), s2l(c[2])] : [0.8, 0.78, 0.74];
     var roofCol = rc ? [s2l(rc[0]), s2l(rc[1]), s2l(rc[2])] : [0.55, 0.54, 0.52];
-    // base = min footprint-corner terrain - 0.4 sink (+ mh for building parts)
-    var base = Infinity;
+    // W11 (BUG-0025): sample the EXACT rendered 51x51 ground mesh height
+    // (groundMeshY) across footprint corners, edge midpoints, and centroid.
+    // Floor 0 starts at yMax so no wall is ever buried on slopes; a stone
+    // foundation plinth (emitted below into `rg`) covers yMin - 0.35 .. base
+    // so downhill sides never float.
+    var yMin = Infinity;
+    var yMax = -Infinity;
+    var hc = groundMeshY(cx, cz);
+    if (hc < yMin) yMin = hc;
+    if (hc > yMax) yMax = hc;
     for (var q = 0; q < pts.length; q++) {
-      var hh = heightAt(pts[q][0], pts[q][1]);
-      if (hh < base) base = hh;
+      var pA = pts[q];
+      var pB = pts[(q + 1) % pts.length];
+      var hh = groundMeshY(pA[0], pA[1]);
+      if (hh < yMin) yMin = hh;
+      if (hh > yMax) yMax = hh;
+      var eL = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]);
+      var subSteps = Math.max(1, Math.ceil(eL / 2.0));
+      for (var ss = 1; ss < subSteps; ss++) {
+        var frac = ss / subSteps;
+        var hm = groundMeshY(pA[0] + (pB[0] - pA[0]) * frac, pA[1] + (pB[1] - pA[1]) * frac);
+        if (hm < yMin) yMin = hm;
+        if (hm > yMax) yMax = hm;
+      }
     }
-    base -= 0.4;
-    if (b.mh && b.mh > 0) base += b.mh / 100;
+    var base = yMax + 0.02;
+    var hasMinHeight = b.mh && b.mh > 0;
+    if (hasMinHeight) base += b.mh / 100;
+    var plinthBot = yMin - 0.35;
+    var plinthTop = base + 0.02;
     var top = base + hM;
     var facadeTile = b.t
       ? tileOf(AT.facades, b.t, "plaster_cream")   // hero override (V0.11)
@@ -714,6 +880,47 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
           );
           gb.idx.push(i0 + 1, i0, i0 + 2, i0, i0 + 3, i0 + 2);
         }
+      }
+    }
+
+    // W11 (BUG-0025): foundation plinth skirt (plinthBot .. plinthTop) around
+    // ground-resting footprints. Emitted into `rg` (stone/roofs mesh, no
+    // emissive windows) so `gb` remains pure per-floor wall quads.
+    if (!hasMinHeight && plinthTop > plinthBot) {
+      var plinthTile = tileOf(AT.roofs, "sandstone_slab", "gravel_flat");
+      var pColR = 0.40, pColG = 0.37, pColB = 0.33;
+      var pCum = 0;
+      for (var pe = 0; pe < n; pe++) {
+        var pa = ring2[pe];
+        var pb = ring2[(pe + 1) % n];
+        var pLen = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]);
+        if (pLen < 0.01) continue;
+        var pdx = (pb[0] - pa[0]) / pLen;
+        var pdz = (pb[1] - pa[1]) / pLen;
+        var pnx = pdz;
+        var pnz = -pdx;
+        var pu0 = tileUV((pCum / 4.0) % 1, 0, plinthTile, AT.roofs);
+        var pu1 = tileUV(((pCum + Math.min(pLen, 3.9)) / 4.0) % 1, 0, plinthTile, AT.roofs);
+        var pu2 = tileUV(((pCum + Math.min(pLen, 3.9)) / 4.0) % 1, 0.45, plinthTile, AT.roofs);
+        var pu3 = tileUV((pCum / 4.0) % 1, 0.45, plinthTile, AT.roofs);
+        pCum += pLen;
+        var pi0 = rg.v;
+        rg.v += 4;
+        rg.pos.push(
+          pa[0], plinthBot, pa[1],
+          pb[0], plinthBot, pb[1],
+          pb[0], plinthTop, pb[1],
+          pa[0], plinthTop, pa[1],
+        );
+        rg.nor.push(pnx, 0, pnz, pnx, 0, pnz, pnx, 0, pnz, pnx, 0, pnz);
+        rg.uv.push(pu0[0], pu0[1], pu1[0], pu1[1], pu2[0], pu2[1], pu3[0], pu3[1]);
+        rg.col.push(
+          pColR, pColG, pColB,
+          pColR, pColG, pColB,
+          pColR, pColG, pColB,
+          pColR, pColG, pColB,
+        );
+        rg.idx.push(pi0 + 1, pi0, pi0 + 2, pi0, pi0 + 3, pi0 + 2);
       }
     }
 
@@ -965,13 +1172,29 @@ function buildRoads(chunk, X0, Z0, ring) {
 
 /* ============================== water ============================== */
 
+function pointSegDist2(px, pz, ax, az, bx, bz) {
+  var dx = bx - ax;
+  var dz = bz - az;
+  var l2 = dx * dx + dz * dz;
+  if (l2 < 1e-8) return (px - ax) * (px - ax) + (pz - az) * (pz - az);
+  var t = clamp(((px - ax) * dx + (pz - az) * dz) / l2, 0, 1);
+  var qx = ax + t * dx - px;
+  var qz = az + t * dz - pz;
+  return qx * qx + qz * qz;
+}
+
 function buildWater(chunk, X0, Z0) {
   var wa = chunk.wa || [];
   if (!wa.length) return null;
   var pos = [];
   var uv = [];
+  var dep = []; // W11 (BUG-0026): per-vertex water depth in meters (packed in col.r)
   var idx = [];
   var vc = 0;
+  var X1 = X0 + CHUNK;
+  var Z1 = Z0 + CHUNK;
+  var BND_EPS = 0.25;
+
   for (var wi = 0; wi < wa.length; wi++) {
     var lvl = (wa[wi].lvl || 0) / 100;
     var p = wa[wi].p || [];
@@ -980,6 +1203,44 @@ function buildWater(chunk, X0, Z0) {
     for (var k = 0; k + 1 < p.length; k += 2) {
       flat.push(X0 + p[k] / 100, Z0 + p[k + 1] / 100);
     }
+
+    // Collect real shoreline edges (exclude chunk-boundary clip edges so
+    // chunk borders across Man Sagar never show artificial shallow seams).
+    var shoreEdges = [];
+    var mPts = flat.length / 2;
+    for (var se = 0; se < mPts; se++) {
+      var sx0 = flat[se * 2];
+      var sz0 = flat[se * 2 + 1];
+      var se2 = (se + 1) % mPts;
+      var sx1 = flat[se2 * 2];
+      var sz1 = flat[se2 * 2 + 1];
+      var onX0 = Math.abs(sx0 - X0) < BND_EPS && Math.abs(sx1 - X0) < BND_EPS;
+      var onX1 = Math.abs(sx0 - X1) < BND_EPS && Math.abs(sx1 - X1) < BND_EPS;
+      var onZ0 = Math.abs(sz0 - Z0) < BND_EPS && Math.abs(sz1 - Z0) < BND_EPS;
+      var onZ1 = Math.abs(sz0 - Z1) < BND_EPS && Math.abs(sz1 - Z1) < BND_EPS;
+      if (!onX0 && !onX1 && !onZ0 && !onZ1) {
+        shoreEdges.push(sx0, sz0, sx1, sz1);
+      }
+    }
+
+    function vertexDepth(wx, wz) {
+      var demDepth = lvl - heightAt(wx, wz);
+      // Distance to nearest real shoreline edge -> natural lake shelf (~1:15)
+      var minD2 = 6400; // 80 m default for pure-interior lake chunks
+      for (var e = 0; e < shoreEdges.length; e += 4) {
+        var d2 = pointSegDist2(wx, wz, shoreEdges[e], shoreEdges[e + 1], shoreEdges[e + 2], shoreEdges[e + 3]);
+        if (d2 < minD2) minD2 = d2;
+      }
+      var shoreDist = Math.sqrt(minD2);
+      var polyDepth = Math.min(4.5, shoreDist * 0.065);
+      // Combine with DEM where terrain rises near/above water level (shoals/islands)
+      var d = Math.max(0, polyDepth);
+      if (demDepth < 0.28) {
+        d = Math.min(d, Math.max(0, demDepth));
+      }
+      return d;
+    }
+
     var tris = earcutRing(flat);
     // subdivide each triangle until edges <= 12 m (max depth 5)
     var stack = [];
@@ -995,6 +1256,7 @@ function buildWater(chunk, X0, Z0) {
       idx.push(vc, vc + 1, vc + 2);
       pos.push(ax, lvl, az, bx, lvl, bz, cx2, lvl, cz2);
       uv.push(ax / 12, az / 12, bx / 12, bz / 12, cx2 / 12, cz2 / 12);
+      dep.push(vertexDepth(ax, az), vertexDepth(bx, bz), vertexDepth(cx2, cz2));
       vc += 3;
     }
     function split(ax, az, bx, bz, cx2, cz2, depth) {
@@ -1033,9 +1295,10 @@ function buildWater(chunk, X0, Z0) {
   var nor = new Float32Array(vc * 3);
   var col = new Float32Array(vc * 3);
   for (var i = 0; i < vc; i++) {
+    var d = dep[i];
     nor[i * 3 + 1] = 1;
-    col[i * 3] = 1;
-    col[i * 3 + 1] = 1;
+    col[i * 3] = d;                      // depth in meters
+    col[i * 3 + 1] = clamp(d / 4, 0, 1); // normalized 0..1 depth
     col[i * 3 + 2] = 1;
   }
   out.nor = nor;
@@ -1069,7 +1332,7 @@ function buildProps(chunk, X0, Z0, ring) {
     var k = tk[q];
     var kx = X0 + k[0] / 100;
     var kz = Z0 + k[1] / 100;
-    var ky = heightAt(kx, kz) - 0.4 + (k[2] || 0) / 100;
+    var ky = groundMeshY(kx, kz) + (k[2] || 0) / 100;
     tanks.push(kx, ky, kz);
   }
   // chhatris on big monuments (ring 1 only); hero records may force a count
@@ -1109,12 +1372,12 @@ function buildProps(chunk, X0, Z0, ring) {
       var count = chForce > 0 ? chForce : (area > 2400 ? 3 : area > 900 ? 2 : 1);
       // roof plane height
       var hM = (bd.h || 200) / 100;
-      var base = Infinity;
+      var base = -Infinity;
       for (var w = 0; w < pts.length; w++) {
-        var hh = heightAt(pts[w][0], pts[w][1]);
-        if (hh < base) base = hh;
+        var hh = groundMeshY(pts[w][0], pts[w][1]);
+        if (hh > base) base = hh;
       }
-      var roofY = base - 0.4 + hM;
+      var roofY = base + hM;
       for (var c = 0; c < count; c++) {
         var ox = cx + (rng() - 0.5) * (maxX - minX) * 0.35;
         var oz = cz + (rng() - 0.5) * (maxZ - minZ) * 0.35;
