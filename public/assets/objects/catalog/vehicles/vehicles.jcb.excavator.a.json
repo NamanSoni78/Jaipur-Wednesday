@@ -1,0 +1,610 @@
+{
+  "id": "vehicles.jcb.excavator.a",
+  "label": "Tracked Mini Excavator with Dozer Blade",
+  "category": "vehicles",
+  "tags": [
+    "vehicles",
+    "public",
+    "construction",
+    "heavy",
+    "jaipur",
+    "class:detail"
+  ],
+  "bbox": [
+    1.75,
+    2.585,
+    3.6679
+  ],
+  "materials": [
+    {
+      "tex": "vehicles/car_paint_dusty_a",
+      "color": "#e2a614",
+      "roughness": 0.58,
+      "metalness": 0.18
+    },
+    {
+      "tex": "vehicles/engine_grime_a",
+      "color": "#787c82",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "vehicles/chrome_worn_a",
+      "color": "#d8dce0",
+      "roughness": 0.26,
+      "metalness": 0.88
+    },
+    {
+      "tex": "vehicles/tire_tread_a",
+      "color": "#c8c4bc",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#9ab2c0",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.42,
+      "side": "double"
+    },
+    {
+      "tex": "vehicles/headlight_lens_a",
+      "color": "#fff4d6",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#ffe4a0",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "color": "#e89820",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#ff9910",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "tex": "vehicles/seat_rexine_a",
+      "color": "#383430",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/stripe_school_a",
+      "color": "#f2f2ee",
+      "roughness": 0.52,
+      "metalness": 0.15
+    },
+    {
+      "tex": "vehicles/rust_wheelarch_a",
+      "color": "#d4c8be",
+      "roughness": 0.86,
+      "metalness": 0.35
+    }
+  ],
+  "variants": [
+    {
+      "name": "jcb_yellow",
+      "partColors": [
+        "#e2a614",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cat_amber",
+      "partColors": [
+        "#d49218",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#c2922c",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.52,
+        2.24
+      ],
+      "pos": [
+        -0.68,
+        0.26,
+        -0.6789
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.22,
+        1.64
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.6789
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.72,
+        1.68
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        -0.8589
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.28,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        -1.5989
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        1.12,
+        1.04
+      ],
+      "pos": [
+        -0.26,
+        1.78,
+        -0.6389
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.1,
+        1.12
+      ],
+      "pos": [
+        -0.26,
+        2.38,
+        -0.6389
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        -0.26,
+        2.5,
+        -0.6389
+      ],
+      "seg": 8,
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.28,
+        1.98
+      ],
+      "pos": [
+        0.36,
+        1.66,
+        0.4611
+      ],
+      "mat": 0,
+      "rot": [
+        -44.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.22,
+        1.54
+      ],
+      "pos": [
+        0.36,
+        1.6,
+        1.3011
+      ],
+      "mat": 1,
+      "rot": [
+        62.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.46,
+        0.54
+      ],
+      "pos": [
+        0.36,
+        0.66,
+        1.5011
+      ],
+      "mat": 1,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.6411
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.52,
+        2.24
+      ],
+      "pos": [
+        -0.68,
+        0.26,
+        -0.6789
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.22,
+        1.64
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.6789
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.72,
+        1.68
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        -0.8589
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.28,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        -1.5989
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        1.12,
+        1.04
+      ],
+      "pos": [
+        -0.26,
+        1.78,
+        -0.6389
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.1,
+        1.12
+      ],
+      "pos": [
+        -0.26,
+        2.38,
+        -0.6389
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.28,
+        1.98
+      ],
+      "pos": [
+        0.36,
+        1.66,
+        0.4611
+      ],
+      "mat": 0,
+      "rot": [
+        -44.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.22,
+        1.54
+      ],
+      "pos": [
+        0.36,
+        1.6,
+        1.3011
+      ],
+      "mat": 1,
+      "rot": [
+        62.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.46,
+        0.54
+      ],
+      "pos": [
+        0.36,
+        0.66,
+        1.5011
+      ],
+      "mat": 1,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.6411
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.52,
+        2.24
+      ],
+      "pos": [
+        -0.68,
+        0.26,
+        -0.6789
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.22,
+        1.64
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.6789
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.72,
+        1.68
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        -0.8589
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.28,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        -1.5989
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        1.12,
+        1.04
+      ],
+      "pos": [
+        -0.26,
+        1.78,
+        -0.6389
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.1,
+        1.12
+      ],
+      "pos": [
+        -0.26,
+        2.38,
+        -0.6389
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.28,
+        1.98
+      ],
+      "pos": [
+        0.36,
+        1.66,
+        0.4611
+      ],
+      "mat": 0,
+      "rot": [
+        -44.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.46,
+        0.54
+      ],
+      "pos": [
+        0.36,
+        0.66,
+        1.5011
+      ],
+      "mat": 1,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.6411
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0.0,
+      1.2,
+      -0.6789
+    ]
+  },
+  "notes": "Reference: Indian construction heavy machine (Tracked Mini Excavator with Dozer Blade — excavator), authentic JCB/Escorts yellow livery, amber safety beacon, hydraulic booms/drums/forks."
+}
