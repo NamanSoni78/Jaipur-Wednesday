@@ -1,0 +1,524 @@
+{
+  "v": 1,
+  "area": "a7",
+  "_comment": "W7 area rules — South Jaipur & C-Scheme. Run: python3 scripts/pipeline/07_area_overrides.py --area a7 (order matters: specific rules first, area-wide jitter last; ovAbsent keeps it re-runnable).",
+  "rules": [
+    {
+      "id": "sms-campus",
+      "_comment": "SMS Hospital campus blocks (institutions east of Hospital Road): institutional tiling, 3-4 floors",
+      "match": {
+        "chunk": ["c12_19"],
+        "worldRect": [1000, 1200, 3600, 3810],
+        "role": [0, 1, 2],
+        "ovAbsent": true,
+        "p": 0.75
+      },
+      "ops": {
+        "r": 3,
+        "t": "commercial",
+        "f": 3,
+        "c": { "palette": ["#e6e0d4", "#dde0dc", "#e8e2d6"], "jitter": 0.05 },
+        "rc": { "palette": ["#8a8580", "#948f89"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "surya-campus",
+      "_comment": "Surya Hospitals campus (hospital cluster around 941.8,3861.3)",
+      "match": {
+        "chunk": ["c12_19"],
+        "worldRect": [860, 1010, 3800, 3960],
+        "role": [0, 1, 2],
+        "ovAbsent": true,
+        "p": 0.8
+      },
+      "ops": {
+        "r": 3,
+        "t": "commercial",
+        "f": 3,
+        "c": { "palette": ["#e6e0d4", "#e2e4e0", "#e8e2d6"], "jitter": 0.05 },
+        "rc": { "palette": ["#8a8580", "#948f89"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "kcj-diagnostic",
+      "_comment": "KCJ Diagnostic block + clinic row on Adinath Marg west end",
+      "match": {
+        "chunk": ["c12_19"],
+        "worldRect": [770, 860, 3760, 3870],
+        "role": [0, 1, 2],
+        "ovAbsent": true,
+        "p": 0.7
+      },
+      "ops": {
+        "r": 3,
+        "t": "commercial",
+        "f": 3,
+        "c": { "palette": ["#e6e0d4", "#dde0dc"], "jitter": 0.05 },
+        "rc": { "palette": ["#8a8580", "#948f89"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "heart-hospital",
+      "_comment": "Heart & General Hospital block on Vivekanand Marg",
+      "match": {
+        "chunk": ["c11_19"],
+        "worldRect": [470, 575, 3560, 3680],
+        "role": [0, 1, 2],
+        "ovAbsent": true,
+        "p": 0.6
+      },
+      "ops": {
+        "r": 3,
+        "t": "commercial",
+        "f": 3,
+        "c": { "palette": ["#e6e0d4", "#dde0dc"], "jitter": 0.05 },
+        "rc": { "palette": ["#8a8580"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "silver-leaf-school",
+      "_comment": "Silver Leaf School campus (west, on the railway side)",
+      "match": {
+        "chunk": ["c4_18"],
+        "worldRect": [-2340, -2230, 3220, 3330],
+        "role": [0, 1, 2],
+        "ovAbsent": true,
+        "p": 0.6
+      },
+      "ops": {
+        "r": 3,
+        "t": "commercial",
+        "f": 3,
+        "c": { "palette": ["#e6e0d4", "#e8e2d6"], "jitter": 0.05 },
+        "rc": { "palette": ["#8a8580"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "amrapali-museum",
+      "_comment": "Amrapali Museum heritage block: red sandstone + chhatris",
+      "match": {
+        "chunk": ["c8_18"],
+        "worldRect": [-660, -555, 3220, 3330],
+        "ovAbsent": true,
+        "p": 0.5
+      },
+      "ops": {
+        "r": 3,
+        "t": "red_sandstone",
+        "ch": 2,
+        "hAdd": 2.0,
+        "rt": "sandstone_slab",
+        "c": { "palette": ["#c8846a", "#b8785c"], "jitter": 0.05 },
+        "rc": { "palette": ["#b8836a"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "real-connect-church",
+      "_comment": "Real Connect Church: white gabled religious block",
+      "match": {
+        "chunk": ["c7_18"],
+        "worldRect": [-935, -860, 3315, 3400],
+        "ovAbsent": true,
+        "p": 0.55
+      },
+      "ops": {
+        "r": 4,
+        "t": "weathered_white",
+        "rf": 2,
+        "hAdd": 2.0,
+        "rt": "sandstone_slab",
+        "c": { "palette": ["#f2ede1", "#efe9dc"], "jitter": 0.04 },
+        "rc": { "palette": ["#b8836a", "#c09070"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "patel-marg-bungalows",
+      "_comment": "Dileep-Kothi heritage belt along Sardar Patel Road: white bungalows at lighter probability",
+      "match": {
+        "chunk": ["c7_19", "c8_19"],
+        "worldRect": [-1100, -400, 3320, 3900],
+        "role": [0, 2],
+        "maxAreaM2": 900,
+        "maxH": 11,
+        "ovAbsent": true,
+        "p": 0.4
+      },
+      "ops": {
+        "t": "weathered_white",
+        "rf": 2,
+        "f": 2,
+        "rt": "sandstone_slab",
+        "c": { "palette": ["#efe9dc", "#e4ddcc", "#f2ede1"], "jitter": 0.05 },
+        "rc": { "palette": ["#b8836a", "#c09070", "#a87858"], "jitter": 0.06 }
+      }
+    },
+    {
+      "id": "cscheme-bungalow-gabled",
+      "_comment": "C-SCHEME CORE: white/cream bungalows, ~45% gabled terracotta roofs, 2 floors",
+      "match": {
+        "chunk": ["c9_18", "c9_19", "c10_19"],
+        "worldRect": [-400, 80, 3240, 3910],
+        "role": [0, 2],
+        "maxAreaM2": 900,
+        "maxH": 11,
+        "ovAbsent": true,
+        "p": 0.48
+      },
+      "ops": {
+        "t": "weathered_white",
+        "rf": 2,
+        "f": 2,
+        "rt": "sandstone_slab",
+        "c": { "palette": ["#efe9dc", "#e4ddcc", "#f2ede1"], "jitter": 0.05 },
+        "rc": { "palette": ["#b8836a", "#c09070", "#a87858"], "jitter": 0.06 }
+      }
+    },
+    {
+      "id": "cscheme-bungalow-parapet",
+      "_comment": "C-SCHEME CORE remainder: parapet flat roofs, weathered white, 2 floors",
+      "match": {
+        "chunk": ["c9_18", "c9_19", "c10_19"],
+        "worldRect": [-400, 80, 3240, 3910],
+        "role": [0, 2],
+        "maxAreaM2": 900,
+        "maxH": 11,
+        "ovAbsent": true,
+        "p": 0.52
+      },
+      "ops": {
+        "t": "weathered_white",
+        "rf": 1,
+        "f": 2,
+        "rc": { "palette": ["#8a8580", "#7e7a76", "#948f89"], "jitter": 0.05 },
+        "c": { "palette": ["#efe9dc", "#e4ddcc", "#f2ede1"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "cscheme-bungalow-single",
+      "_comment": "C-SCHEME CORE remainder: single-storey whites",
+      "match": {
+        "chunk": ["c9_18", "c9_19", "c10_19"],
+        "worldRect": [-400, 80, 3240, 3910],
+        "role": [0, 2],
+        "maxAreaM2": 900,
+        "maxH": 11,
+        "ovAbsent": true
+      },
+      "ops": {
+        "t": "weathered_white",
+        "rf": 1,
+        "f": 1,
+        "rc": { "palette": ["#8a8580", "#7e7a76"], "jitter": 0.05 },
+        "c": { "palette": ["#efe9dc", "#e4ddcc"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "statue-circle-frontage",
+      "_comment": "Statue Circle frontage: showrooms/offices facing the roundabout",
+      "match": {
+        "chunk": ["c10_19"],
+        "worldRect": [-20, 200, 3850, 4000],
+        "role": [0, 1, 2],
+        "ovAbsent": true,
+        "p": 0.7
+      },
+      "ops": {
+        "t": "commercial",
+        "g": "shopfront_v2",
+        "f": 2,
+        "c": { "palette": ["#efe9dc", "#e4ddcc", "#d8d2c4"], "jitter": 0.04 },
+        "rc": { "palette": ["#8a8580", "#948f89"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "prithviraj-frontage",
+      "_comment": "Prithviraj Road commercial strip: street-level shopfronts on buildings within 10 m of the road",
+      "match": {
+        "worldRect": [-400, 1060, 3880, 4000],
+        "role": [0, 1, 2],
+        "nearRoad": { "maxM": 20, "classes": [1, 2, 3, 4] },
+        "ovAbsent": true,
+        "p": 0.55
+      },
+      "ops": {
+        "t": "commercial",
+        "g": "shopfront_v2",
+        "f": 2,
+        "c": { "palette": ["#efe9dc", "#e4ddcc", "#d8d2c4"], "jitter": 0.04 },
+        "rc": { "palette": ["#8a8580", "#948f89"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "ashok-marg-institutional",
+      "_comment": "Ashok Marg north edge: offices/institutions (hotels, directorates)",
+      "match": {
+        "worldRect": [-800, 10, 3200, 3305],
+        "role": [0, 1, 2],
+        "ovAbsent": true,
+        "p": 0.5
+      },
+      "ops": {
+        "r": 1,
+        "t": "commercial",
+        "f": 3,
+        "c": { "palette": ["#d8d2c4", "#cfc9c0", "#c8c4bc"], "jitter": 0.04 },
+        "rc": { "palette": ["#8a8580", "#9aa4ac"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "ajmer-road-shops",
+      "_comment": "Ajmer Road corridor: street-front shops on both sides of the trunk road",
+      "match": {
+        "worldRect": [-1250, -800, 3200, 3600],
+        "role": [0, 1, 2],
+        "nearRoad": { "maxM": 20, "classes": [1, 2] },
+        "ovAbsent": true,
+        "p": 0.6
+      },
+      "ops": {
+        "t": "commercial",
+        "g": "shopfront_v2",
+        "f": 2,
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8"], "jitter": 0.05 },
+        "rc": { "palette": ["#8a8580", "#948f89"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "hospital-entrance-glass",
+      "_comment": "Institutional buildings at the street get a glass entrance floor",
+      "match": {
+        "role": [1, 3],
+        "nearRoad": { "maxM": 10, "classes": [1, 2, 3, 4, 5] },
+        "ovAbsent": true
+      },
+      "ops": {
+        "g": "glass_v2"
+      }
+    },
+    {
+      "id": "a7-fabric-jitter",
+      "_comment": "Area-wide de-pinking + per-building jitter for everything not yet treated (kills the flat-slab read; cream/ochre + pink accents)",
+      "match": {
+        "ovAbsent": true
+      },
+      "ops": {
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8", "#cf8878", "#d89c92"], "jitter": 0.07 }
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "chunk": "c12_19",
+      "xy": [1127.1, 3691.3],
+      "radius": 25,
+      "_comment": "SMS HOSPITAL main block",
+      "ops": {
+        "r": 3,
+        "t": "commercial",
+        "f": 4,
+        "hSet": 1420,
+        "g": "glass_v2",
+        "c": "#e6e0d4",
+        "rc": "#8a8580",
+        "nm": "SMS Hospital"
+      }
+    },
+    {
+      "chunk": "c12_19",
+      "xy": [812.6, 3816.9],
+      "radius": 25,
+      "_comment": "KCJ DIAGNOSTIC AND RESEARCH CENTRE",
+      "ops": {
+        "r": 3,
+        "t": "office_glass",
+        "f": 3,
+        "hSet": 1100,
+        "g": "glass_v2",
+        "c": "#dde0dc",
+        "rc": "#8a8580"
+      }
+    },
+    {
+      "chunk": "c12_19",
+      "xy": [945.0, 3850.0],
+      "radius": 45,
+      "_comment": "Surya Hospitals main blocks",
+      "ops": {
+        "r": 3,
+        "t": "office_glass",
+        "f": 4,
+        "hSet": 1350,
+        "g": "glass_v2",
+        "c": "#e2e4e0",
+        "rc": "#8a8580"
+      }
+    },
+    {
+      "chunk": "c11_19",
+      "xy": [516.2, 3620.8],
+      "radius": 20,
+      "_comment": "HEART AND GENERAL HOSPITAL",
+      "ops": {
+        "r": 3,
+        "t": "commercial",
+        "f": 3,
+        "g": "glass_v2",
+        "c": "#e6e0d4",
+        "rc": "#8a8580"
+      }
+    },
+    {
+      "chunk": "c8_18",
+      "xy": [-615.3, 3269.9],
+      "radius": 40,
+      "_comment": "Amrapali Museum",
+      "ops": {
+        "r": 3,
+        "t": "red_sandstone",
+        "ch": 2,
+        "hAdd": 2.0,
+        "rt": "sandstone_slab",
+        "c": "#c8846a",
+        "rc": "#b8836a"
+      }
+    },
+    {
+      "chunk": "c7_18",
+      "xy": [-912.6, 3349.3],
+      "radius": 25,
+      "_comment": "Real Connect Church",
+      "ops": {
+        "r": 4,
+        "t": "weathered_white",
+        "rf": 2,
+        "hAdd": 2.0,
+        "rt": "sandstone_slab",
+        "c": "#f2ede1",
+        "rc": "#b8836a"
+      }
+    },
+    {
+      "chunk": "c7_19",
+      "xy": [-1079.2, 3649.4],
+      "radius": 15,
+      "_comment": "Dileep Kothi (heritage bungalow)",
+      "ops": {
+        "t": "weathered_white",
+        "rf": 2,
+        "ch": 1,
+        "hAdd": 1.5,
+        "rt": "sandstone_slab",
+        "c": "#efe9dc",
+        "rc": "#b8836a"
+      }
+    },
+    {
+      "chunk": "c7_19",
+      "xy": [-988.9, 3759.7],
+      "radius": 12,
+      "_comment": "Devi Niketan Hotel",
+      "ops": {
+        "r": 1,
+        "t": "commercial",
+        "f": 3,
+        "c": "#e8e2d6",
+        "rc": "#8a8580"
+      }
+    },
+    {
+      "chunk": "c7_18",
+      "xy": [-1173.0, 3294.4],
+      "radius": 20,
+      "_comment": "Hathroi Fort: crenellated ramparts",
+      "ops": {
+        "r": 6,
+        "t": "red_sandstone",
+        "cr": 1,
+        "hAdd": 1.5,
+        "rt": "sandstone_slab",
+        "c": "#b8785c",
+        "rc": "#b8836a"
+      }
+    },
+    {
+      "chunk": "c4_18",
+      "xy": [-2153.7, 3261.0],
+      "radius": 30,
+      "_comment": "Jaipur Junction railway station",
+      "ops": {
+        "r": 3,
+        "t": "commercial",
+        "f": 3,
+        "hSet": 1150,
+        "c": "#d8d2c4",
+        "rc": "#8a8580"
+      }
+    },
+    {
+      "chunk": "c4_19",
+      "xy": [-2245.5, 3791.3],
+      "radius": 25,
+      "_comment": "National Sorting Hub (postal warehouse)",
+      "ops": {
+        "r": 5,
+        "t": "industrial_brick",
+        "f": 2,
+        "rt": "tin_rusted",
+        "c": "#b0a8a0",
+        "rc": "#9aa4ac"
+      }
+    },
+    {
+      "chunk": "c9_18",
+      "xy": [-150.9, 3227.4],
+      "radius": 15,
+      "_comment": "D38 modern apartment tower",
+      "ops": {
+        "t": "office_glass",
+        "c": "#dde0dc",
+        "rc": "#8a8580"
+      }
+    },
+    {
+      "chunk": "c6_19",
+      "xy": [-1578.8, 3945.6],
+      "radius": 8,
+      "_comment": "Sant Ram Memorial Tandon Eye Centre",
+      "ops": {
+        "r": 3,
+        "t": "commercial",
+        "f": 3,
+        "g": "glass_v2",
+        "c": "#e6e0d4"
+      }
+    },
+    {
+      "chunk": "c6_19",
+      "xy": [-1581.1, 3904.8],
+      "radius": 8,
+      "_comment": "Balaji Dham Media",
+      "ops": {
+        "t": "office_glass",
+        "g": "glass_v2",
+        "c": "#dde0dc"
+      }
+    }
+  ],
+  "suppress": [
+    {
+      "xy": [52.9, 3923.0],
+      "radius": 26,
+      "_comment": "Statue Circle roundabout garden: clear the stray generic building that sits on the statue island"
+    },
+    {
+      "xy": [1015.0, 3712.0],
+      "radius": 15,
+      "_comment": "SMS Hospital west entrance apron: clear tiny sheds for ambulance/driveway clarity"
+    },
+    {
+      "xy": [950.0, 3845.0],
+      "radius": 12,
+      "_comment": "Surya Hospitals entrance apron: clear tiny sheds"
+    }
+  ]
+}
