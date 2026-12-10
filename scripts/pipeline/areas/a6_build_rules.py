@@ -29,7 +29,7 @@ OUT = os.path.abspath(os.path.join(HERE, "a6_rules.json"))
 RES_ROLES = [0, 1, 2, 3, 5]   # guard: never touch religious/monument records
 
 WHITE = {"palette": ["#f0ece2", "#e6e0d2", "#efe8da"], "jitter": 0.05}
-PASTEL = {"palette": ["#e8c4bc", "#efe0cc", "#d8e0cc", "#e8d8b8", "#e4c8d0"],
+PASTEL = {"palette": ["#dca8b0", "#f2e6d2", "#bcd8c0", "#e8cf9e", "#ccbede"],
           "jitter": 0.06}
 PINK = {"palette": ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70"], "jitter": 0.06}
 WARM = {"palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8", "#d4b892"],
@@ -53,22 +53,35 @@ RULES = [
 
     # ---- Ajmer Rd / Station Rd / MI Rd commercial wedge (frontage rows)
     {"id": "comm-front-3f",
-     "_comment": "shopfront ground floors on all arterial frontages <=15 m (14-16 m roads: centroid lands past the centerline by half-width + half-depth)",
-     "match": {"worldRect": WEDGE, "nearRoad": {"maxM": 20, "classes": [1, 2, 3, 4]},
+     "_comment": "shopfront ground floors on all arterial frontages <=24 m (14-16 m roads + 2 shop rows deep)",
+     "match": {"worldRect": WEDGE, "nearRoad": {"maxM": 24, "classes": [1, 2, 3, 4]},
                "role": RES_ROLES, "p": 0.55, "ovAbsent": True},
      "ops": {"t": "commercial", "g": "shopfront_v2", "c": SIGNBAND, "rc": "#6a5a4a",
              "f": 3, "hSet": 1030, "r": 1}},
     {"id": "comm-front-4f",
-     "match": {"worldRect": WEDGE, "nearRoad": {"maxM": 20, "classes": [1, 2, 3, 4]},
+     "match": {"worldRect": WEDGE, "nearRoad": {"maxM": 24, "classes": [1, 2, 3, 4]},
                "role": RES_ROLES, "p": 0.73, "ovAbsent": True},
      "ops": {"t": "commercial", "g": "shopfront_v2", "c": SIGNBAND, "rc": "#6a5a4a",
              "f": 4, "hSet": 1380, "r": 1}},
     {"id": "comm-front-tall",
-     "match": {"worldRect": WEDGE, "nearRoad": {"maxM": 20, "classes": [1, 2, 3, 4]},
+     "match": {"worldRect": WEDGE, "nearRoad": {"maxM": 24, "classes": [1, 2, 3, 4]},
                "role": RES_ROLES, "ovAbsent": True},
      "ops": {"t": "office_glass", "g": "shopfront_v2",
              "c": {"palette": ["#4a5866", "#3a4a5a", "#5a6874"], "jitter": 0.04},
              "rc": "#5a5a5a", "f": 5, "hSet": 1700, "r": 1}},
+
+    # ---- Ajmer Rd strip core: everything off the frontage rows is still
+    #      market fabric (2-3 shop rows deep), not housing
+    {"id": "comm-ajmer-core",
+     "match": {"worldRect": [-900, 2950, -540, 3200], "role": RES_ROLES,
+               "p": 0.6, "ovAbsent": True},
+     "ops": {"t": "commercial", "c": SIGNBAND, "rc": "#6a5a4a",
+             "f": 3, "hSet": 1030, "r": 1}},
+    {"id": "comm-ajmer-core-4f",
+     "match": {"worldRect": [-900, 2950, -540, 3200], "role": RES_ROLES,
+               "ovAbsent": True},
+     "ops": {"t": "commercial", "c": SIGNBAND, "rc": "#6a5a4a",
+             "f": 4, "hSet": 1380, "r": 1}},
 
     # ---- Station Rd spine north of the wedge (partial coverage, lower)
     {"id": "comm-spine-north",

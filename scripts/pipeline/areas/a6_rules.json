@@ -41,7 +41,7 @@
   },
   {
    "id": "comm-front-3f",
-   "_comment": "shopfront ground floors on all arterial frontages <=15 m (14-16 m roads: centroid lands past the centerline by half-width + half-depth)",
+   "_comment": "shopfront ground floors on all arterial frontages <=24 m (14-16 m roads + 2 shop rows deep)",
    "match": {
     "worldRect": [
      -2050,
@@ -50,7 +50,7 @@
      3200
     ],
     "nearRoad": {
-     "maxM": 20,
+     "maxM": 24,
      "classes": [
       1,
       2,
@@ -97,7 +97,7 @@
      3200
     ],
     "nearRoad": {
-     "maxM": 20,
+     "maxM": 24,
      "classes": [
       1,
       2,
@@ -144,7 +144,7 @@
      3200
     ],
     "nearRoad": {
-     "maxM": 20,
+     "maxM": 24,
      "classes": [
       1,
       2,
@@ -175,6 +175,79 @@
     "rc": "#5a5a5a",
     "f": 5,
     "hSet": 1700,
+    "r": 1
+   }
+  },
+  {
+   "id": "comm-ajmer-core",
+   "match": {
+    "worldRect": [
+     -900,
+     2950,
+     -540,
+     3200
+    ],
+    "role": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ],
+    "p": 0.6,
+    "ovAbsent": true
+   },
+   "ops": {
+    "t": "commercial",
+    "c": {
+     "palette": [
+      "#1e4d2b",
+      "#5c2020",
+      "#7a3026",
+      "#e8dcc4",
+      "#3a4a5a"
+     ],
+     "jitter": 0.05
+    },
+    "rc": "#6a5a4a",
+    "f": 3,
+    "hSet": 1030,
+    "r": 1
+   }
+  },
+  {
+   "id": "comm-ajmer-core-4f",
+   "match": {
+    "worldRect": [
+     -900,
+     2950,
+     -540,
+     3200
+    ],
+    "role": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ],
+    "ovAbsent": true
+   },
+   "ops": {
+    "t": "commercial",
+    "c": {
+     "palette": [
+      "#1e4d2b",
+      "#5c2020",
+      "#7a3026",
+      "#e8dcc4",
+      "#3a4a5a"
+     ],
+     "jitter": 0.05
+    },
+    "rc": "#6a5a4a",
+    "f": 4,
+    "hSet": 1380,
     "r": 1
    }
   },
@@ -441,11 +514,11 @@
     "t": "plaster_pastel",
     "c": {
      "palette": [
-      "#e8c4bc",
-      "#efe0cc",
-      "#d8e0cc",
-      "#e8d8b8",
-      "#e4c8d0"
+      "#dca8b0",
+      "#f2e6d2",
+      "#bcd8c0",
+      "#e8cf9e",
+      "#ccbede"
      ],
      "jitter": 0.06
     },
@@ -479,11 +552,11 @@
     "t": "plaster_pastel",
     "c": {
      "palette": [
-      "#e8c4bc",
-      "#efe0cc",
-      "#d8e0cc",
-      "#e8d8b8",
-      "#e4c8d0"
+      "#dca8b0",
+      "#f2e6d2",
+      "#bcd8c0",
+      "#e8cf9e",
+      "#ccbede"
      ],
      "jitter": 0.06
     },
@@ -515,11 +588,11 @@
     "t": "plaster_pastel",
     "c": {
      "palette": [
-      "#e8c4bc",
-      "#efe0cc",
-      "#d8e0cc",
-      "#e8d8b8",
-      "#e4c8d0"
+      "#dca8b0",
+      "#f2e6d2",
+      "#bcd8c0",
+      "#e8cf9e",
+      "#ccbede"
      ],
      "jitter": 0.06
     },
