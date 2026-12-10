@@ -1,0 +1,414 @@
+{
+  "id": "lights.post.cobra.led65k.a",
+  "label": "Municipal Cobra LED Pole (6500K Cool, 7m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "street",
+    "post",
+    "cobra",
+    "led",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    6.605,
+    1.4
+  ],
+  "materials": [
+    {
+      "tex": "lights/galvanized_pole_a",
+      "color": "#b0b8c0",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#383d42",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 2.8,
+      "tex": "lights/led_matrix_cool_a"
+    },
+    {
+      "tex": "lights/concrete_plinth_a",
+      "color": "#9c968c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2e4e38",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#c67a2c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#38767e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.51
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1368,
+        0.072,
+        -0.3732
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1368,
+        0.072,
+        -0.6468
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.115,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        -0.51
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.072,
+        5.95
+      ],
+      "pos": [
+        0.0,
+        3.415,
+        -0.51
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.24,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.435
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          6.28,
+          -0.51
+        ],
+        [
+          0.0,
+          6.54,
+          -0.2725
+        ],
+        [
+          0.0,
+          6.58,
+          0.1075
+        ],
+        [
+          0.0,
+          6.46,
+          0.32
+        ]
+      ],
+      "r": 0.024,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.08,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        6.46,
+        0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.03,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        6.515,
+        0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.035,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        6.412,
+        0.44
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.51
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.115,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        -0.51
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.072,
+        5.95
+      ],
+      "pos": [
+        0.0,
+        3.415,
+        -0.51
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.08,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        6.46,
+        0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.035,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        6.412,
+        0.44
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.51
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.115,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        -0.51
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.072,
+        5.95
+      ],
+      "pos": [
+        0.0,
+        3.415,
+        -0.51
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.08,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        6.46,
+        0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.035,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        6.412,
+        0.44
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      6.38,
+      0.44
+    ]
+  },
+  "notes": "Reference: 7m galvanized municipal pole with 6500K cool bluish-white LED cobra luminaire common on Jaipur ring roads."
+}

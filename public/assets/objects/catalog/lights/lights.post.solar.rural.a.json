@@ -1,0 +1,412 @@
+{
+  "id": "lights.post.solar.rural.a",
+  "label": "Outskirts Galvanized Pipe Solar Lamp Post (5.5m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "street",
+    "post",
+    "solar",
+    "rural",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.64,
+    5.655,
+    0.98
+  ],
+  "materials": [
+    {
+      "tex": "lights/galvanized_pole_a",
+      "color": "#9aa2a8",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "lights/rust_dark_iron_a",
+      "color": "#6c4e3e",
+      "roughness": 0.82,
+      "metalness": 0.48
+    },
+    {
+      "tex": "lights/solar_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.18,
+      "metalness": 0.25
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.6,
+      "tex": "lights/led_matrix_warm_a"
+    },
+    {
+      "tex": "lights/concrete_plinth_a",
+      "color": "#969086",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2e4e38",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#c67a2c",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#38767e",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.22
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.056,
+        5.26
+      ],
+      "pos": [
+        0.0,
+        2.77,
+        -0.22
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.34,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.7,
+        -0.38
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.04,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        5.52,
+        -0.22
+      ],
+      "mat": 1,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        5.544,
+        -0.208
+      ],
+      "mat": 2,
+      "rot": [
+        -62.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          5.05,
+          -0.22
+        ],
+        [
+          0.0,
+          5.18,
+          0.2
+        ]
+      ],
+      "r": 0.02,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.07,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        5.18,
+        0.3
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.03,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        5.14,
+        0.3
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.22
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.056,
+        5.26
+      ],
+      "pos": [
+        0.0,
+        2.77,
+        -0.22
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.34,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.7,
+        -0.38
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.04,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        5.52,
+        -0.22
+      ],
+      "mat": 1,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.07,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        5.18,
+        0.3
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.03,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        5.14,
+        0.3
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.22
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.056,
+        5.26
+      ],
+      "pos": [
+        0.0,
+        2.77,
+        -0.22
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.34,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.7,
+        -0.38
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.04,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        5.52,
+        -0.22
+      ],
+      "mat": 1,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.03,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        5.14,
+        0.3
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      5.1,
+      0.3
+    ]
+  },
+  "notes": "Reference: 5.5m Nahargarh foothills / village road galvanized pipe solar pole with weathered battery box and warm LED head."
+}

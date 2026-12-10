@@ -1,0 +1,375 @@
+{
+  "id": "lights.post.solar.integrated.a",
+  "label": "All-in-One Integrated Solar LED Street Pole (6m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "street",
+    "post",
+    "solar",
+    "led",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    6.0,
+    1.0
+  ],
+  "materials": [
+    {
+      "tex": "lights/galvanized_pole_a",
+      "color": "#a4acb2",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2e3338",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/solar_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.18,
+      "metalness": 0.25
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 2.7,
+      "tex": "lights/led_matrix_cool_a"
+    },
+    {
+      "tex": "lights/concrete_plinth_a",
+      "color": "#948e84",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2e4e38",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#c67a2c",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#38767e",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.06,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.3294
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1224,
+        0.072,
+        -0.207
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1224,
+        0.072,
+        -0.4518
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.068,
+        5.7
+      ],
+      "pos": [
+        0.0,
+        2.91,
+        -0.3294
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          5.65,
+          -0.3294
+        ],
+        [
+          0.0,
+          5.86,
+          -0.0594
+        ]
+      ],
+      "r": 0.024,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.07,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        5.88,
+        0.1106
+      ],
+      "mat": 1,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        5.922,
+        0.1106
+      ],
+      "mat": 2,
+      "rot": [
+        -102.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.03,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        5.83,
+        0.2306
+      ],
+      "mat": 3,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.06,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.3294
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.068,
+        5.7
+      ],
+      "pos": [
+        0.0,
+        2.91,
+        -0.3294
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.07,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        5.88,
+        0.1106
+      ],
+      "mat": 1,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.03,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        5.83,
+        0.2306
+      ],
+      "mat": 3,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.068,
+        5.7
+      ],
+      "pos": [
+        0.0,
+        2.91,
+        -0.3294
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.07,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        5.88,
+        0.1106
+      ],
+      "mat": 1,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.03,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        5.83,
+        0.2306
+      ],
+      "mat": 3,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      5.78,
+      0.2306
+    ]
+  },
+  "notes": "Reference: 6m Indian JDA/MNRE all-in-one integrated solar street lamp with top PV module and underside cool LED array."
+}

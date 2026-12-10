@@ -1,0 +1,483 @@
+{
+  "id": "lights.post.sodium.classic.a",
+  "label": "Classic Stepped Tubular Sodium Street Pole (SOX, 7.5m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "street",
+    "post",
+    "sodium",
+    "sox",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    7.29,
+    1.42
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#4c5652",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3c4044",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#ffcf88",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9c3c",
+      "emissiveIntensity": 3.2,
+      "tex": "lights/sox_amber_glass_a"
+    },
+    {
+      "tex": "lights/concrete_plinth_a",
+      "color": "#8f8980",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2e4e38",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#c67a2c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#38767e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.52
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1368,
+        0.072,
+        -0.3832
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1368,
+        0.072,
+        -0.6568
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        2.736
+      ],
+      "pos": [
+        0.0,
+        1.428,
+        -0.52
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.062,
+        2.304
+      ],
+      "pos": [
+        0.0,
+        3.948,
+        -0.52
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        2.016
+      ],
+      "pos": [
+        0.0,
+        6.108,
+        -0.52
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.22,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.45,
+        -0.43
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          7.02,
+          -0.52
+        ],
+        [
+          0.0,
+          7.26,
+          -0.1875
+        ],
+        [
+          0.0,
+          7.24,
+          0.29
+        ]
+      ],
+      "r": 0.024,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        7.21,
+        0.43
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        7.27,
+        0.43
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        7.145,
+        0.43
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.52
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        2.736
+      ],
+      "pos": [
+        0.0,
+        1.428,
+        -0.52
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.062,
+        2.304
+      ],
+      "pos": [
+        0.0,
+        3.948,
+        -0.52
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        2.016
+      ],
+      "pos": [
+        0.0,
+        6.108,
+        -0.52
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.22,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.45,
+        -0.43
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        7.21,
+        0.43
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        7.27,
+        0.43
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        7.145,
+        0.43
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.52
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        2.736
+      ],
+      "pos": [
+        0.0,
+        1.428,
+        -0.52
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.062,
+        2.304
+      ],
+      "pos": [
+        0.0,
+        3.948,
+        -0.52
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        2.016
+      ],
+      "pos": [
+        0.0,
+        6.108,
+        -0.52
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        7.21,
+        0.43
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        7.145,
+        0.43
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      7.11,
+      0.43
+    ]
+  },
+  "notes": "Reference: Classic Indian IS-2713 stepped tubular steel street pole with iconic warm orange SOX sodium vapor tear-drop bowl (#ff9c3c)."
+}

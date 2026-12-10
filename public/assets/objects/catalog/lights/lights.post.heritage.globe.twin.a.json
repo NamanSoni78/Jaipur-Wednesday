@@ -1,0 +1,479 @@
+{
+  "id": "lights.post.heritage.globe.twin.a",
+  "label": "Johari Bazaar Twin-Globe Cast-Iron Heritage Post (5.1m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "street",
+    "post",
+    "heritage",
+    "jaipur",
+    "globe",
+    "twin",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.51,
+    5.035,
+    0.48
+  ],
+  "materials": [
+    {
+      "tex": "lights/cast_iron_heritage_a",
+      "color": "#1f2226",
+      "roughness": 0.62,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#cfa85a",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.7,
+      "tex": "lights/glass_frosted_a"
+    },
+    {
+      "tex": "lights/stone_carved_a",
+      "color": "#cc8c86",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_black",
+      "partColors": [
+        "#222528",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "bronze_patina",
+      "partColors": [
+        "#4c3c28",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#5c262c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#243d30",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.14,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.21,
+          0.14
+        ],
+        [
+          0.16,
+          0.36
+        ],
+        [
+          0.12,
+          0.65
+        ],
+        [
+          0.14,
+          0.74
+        ],
+        [
+          0.085,
+          1.05
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.076,
+        3.25
+      ],
+      "pos": [
+        0.0,
+        2.675,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.06,
+          4.25
+        ],
+        [
+          0.11,
+          4.38
+        ],
+        [
+          0.07,
+          4.48
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.045,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        4.6,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          4.28,
+          0.0
+        ],
+        [
+          0.24,
+          4.15,
+          0.0
+        ],
+        [
+          0.46,
+          4.38,
+          0.0
+        ],
+        [
+          0.58,
+          4.52,
+          0.0
+        ]
+      ],
+      "r": 0.022,
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.18,
+          4.16,
+          0.0
+        ],
+        [
+          0.34,
+          4.02,
+          0.0
+        ],
+        [
+          0.48,
+          4.24,
+          0.0
+        ]
+      ],
+      "r": 0.012,
+      "seg": 3,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0.58,
+        4.56,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.175
+      ],
+      "pos": [
+        0.58,
+        4.76,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.04,
+        0.11
+      ],
+      "pos": [
+        0.58,
+        4.98,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.14,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.21,
+          0.14
+        ],
+        [
+          0.16,
+          0.36
+        ],
+        [
+          0.12,
+          0.65
+        ],
+        [
+          0.14,
+          0.74
+        ],
+        [
+          0.085,
+          1.05
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.076,
+        3.25
+      ],
+      "pos": [
+        0.0,
+        2.675,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.06,
+          4.25
+        ],
+        [
+          0.11,
+          4.38
+        ],
+        [
+          0.07,
+          4.48
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.175
+      ],
+      "pos": [
+        0.58,
+        4.76,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.14,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.21,
+          0.14
+        ],
+        [
+          0.16,
+          0.36
+        ],
+        [
+          0.12,
+          0.65
+        ],
+        [
+          0.14,
+          0.74
+        ],
+        [
+          0.085,
+          1.05
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.076,
+        3.25
+      ],
+      "pos": [
+        0.0,
+        2.675,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "pos": [
+        0.58,
+        4.76,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.58,
+      4.76,
+      0.0
+    ],
+    "lightEmit2": [
+      -0.58,
+      4.76,
+      0.0
+    ]
+  },
+  "notes": "Reference: Iconic Johari Bazaar & MI Road twin-globe black cast-iron heritage lamp post with scrolled brass-trimmed arms."
+}
