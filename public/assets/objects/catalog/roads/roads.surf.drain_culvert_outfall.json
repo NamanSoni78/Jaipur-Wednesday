@@ -1,0 +1,119 @@
+{
+  "id": "roads.surf.drain_culvert_outfall",
+  "label": "Open Drain Outfall to Culvert Headwall",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "drainage",
+    "culvert",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [1.1, 0.58, 1.22],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#9e998e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#bcb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#262520",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#8c897e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dry_dusty",
+      "partColors": [
+        "#c2b8a6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mossy_concrete",
+      "partColors": [
+        "#7e8774",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#c8968a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.64, 0.08, 1.2],
+      "pos": [0, 0.04, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.12, 0.34, 1.2],
+      "pos": [-0.26, 0.17, 0],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [1.1, 0.58, 0.22],
+      "pos": [0, 0.29, -0.5],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [0.18, 0.18, 0.26],
+      "pos": [0, 0.22, -0.48],
+      "rot": [90, 0, 0],
+      "seg": 12,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.64, 0.3, 1.2],
+      "pos": [0, 0.15, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [1.1, 0.58, 0.22],
+      "pos": [0, 0.29, -0.5],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [1.1, 0.58, 1.2],
+      "pos": [0, 0.29, 0],
+      "mat": 1
+    }
+  ],
+  "notes": "Roadside storm drain outfall transitioning an open concrete nali into a 360mm culvert pipe headwall."
+}

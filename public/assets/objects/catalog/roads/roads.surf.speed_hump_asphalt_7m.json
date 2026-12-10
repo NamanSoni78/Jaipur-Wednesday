@@ -1,0 +1,135 @@
+{
+  "id": "roads.surf.speed_hump_asphalt_7m",
+  "label": "Wide Asphalt Speed Hump (7.0m × 1.8m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "speed-bump",
+    "exterior",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [7.0, 0.123, 1.8],
+  "materials": [
+    {
+      "tex": "roads/asphalt_jaipur_a",
+      "color": "#9c978e",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/speed_bump_yb_a",
+      "color": "#d6ccb8",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [7.0, 0.045, 1.8],
+      "pos": [0, 0.0225, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    },
+    {
+      "op": "box",
+      "size": [6.94, 0.045, 1.15],
+      "pos": [0, 0.0675, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    },
+    {
+      "op": "box",
+      "size": [6.86, 0.03, 0.55],
+      "pos": [0, 0.105, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [6.44, 0.42],
+      "pos": [0, 0.123, 0],
+      "rot": [-90, 0, 0],
+      "mat": 1,
+      "uv": {
+        "scale": [7, 1]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [7.0, 0.045, 1.8],
+      "pos": [0, 0.0225, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    },
+    {
+      "op": "box",
+      "size": [6.94, 0.045, 1.15],
+      "pos": [0, 0.0675, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    },
+    {
+      "op": "box",
+      "size": [6.86, 0.03, 0.55],
+      "pos": [0, 0.105, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [7.0, 0.1, 1.65],
+      "pos": [0, 0.05, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Wide Indian bituminous asphalt speed hump (7.0m × 1.8m × 120mm high) with faded yellow-black warning stripe on crest."
+}

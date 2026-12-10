@@ -1,0 +1,111 @@
+{
+  "id": "roads.surf.manhole_jmc_sunken",
+  "label": "Cast-Iron Manhole Cover (JMC Sewer, Sunken Ring)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "manhole",
+    "utility",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.96, 0.05, 0.96],
+  "materials": [
+    {
+      "tex": "roads/manhole_jmc_a",
+      "color": "#9c948a",
+      "roughness": 0.68,
+      "metalness": 0.62
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b4aea2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/asphalt_cracked_a",
+      "color": "#5c5750",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#78746e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_monsoon",
+      "partColors": [
+        "#8c5c44",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#a39886",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_tarred",
+      "partColors": [
+        "#4c4a48",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [0.46, 0.48, 0.04],
+      "pos": [0, 0.02, 0],
+      "seg": 16,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [0.34, 0.34, 0.012],
+      "pos": [0.0, 0.036, 0.0],
+      "rot": [0, 0, 0],
+      "seg": 16,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [0.46, 0.48, 0.04],
+      "pos": [0, 0.02, 0],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [0.34, 0.34, 0.012],
+      "pos": [0, 0.036, 0],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [0.46, 0.46, 0.05],
+      "pos": [0, 0.025, 0],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "notes": "Sunken JMC manhole recessed inside a 40mm cracked concrete depression ring."
+}

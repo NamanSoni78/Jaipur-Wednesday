@@ -1,0 +1,125 @@
+{
+  "id": "roads.surf.drain_open_u_5m",
+  "label": "Open Concrete Storm Drain Channel — U-Nali (5m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "drainage",
+    "nali",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.56, 0.28, 5.0],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#9e998e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#bcb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#262520",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#8c897e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dry_dusty",
+      "partColors": [
+        "#c2b8a6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mossy_concrete",
+      "partColors": [
+        "#7e8774",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#c8968a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.56, 0.06, 5.0],
+      "pos": [0, 0.03, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 5]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.28, 5.0],
+      "pos": [-0.23, 0.14, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [1, 5]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [0.34, 5.0],
+      "pos": [0, 0.064, 0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.56, 0.06, 5.0],
+      "pos": [0, 0.03, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 5]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.28, 5.0],
+      "pos": [-0.23, 0.14, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [1, 5]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.56, 0.28, 5.0],
+      "pos": [0, 0.14, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Authentic Jaipur open U-shaped concrete roadside storm drain (nali, 5m module, 360mm clear channel, 280mm deep)."
+}

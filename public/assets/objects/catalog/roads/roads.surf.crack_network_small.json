@@ -1,0 +1,72 @@
+{
+  "id": "roads.surf.crack_network_small",
+  "label": "Tar-Sealed Crack Network Decal (1.8m × 1.8m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "cracks",
+    "weathered",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [1.8, 0.02, 1.8],
+  "materials": [
+    {
+      "tex": "roads/crack_net_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_tar_seal",
+      "partColors": [
+        "#2e2c2a"
+      ]
+    },
+    {
+      "name": "dusty_fissures",
+      "partColors": [
+        "#8c8272"
+      ]
+    },
+    {
+      "name": "aged_grey",
+      "partColors": [
+        "#64605a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [1.8, 1.8],
+      "pos": [0, 0.006, 0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [1.8, 1.8],
+      "pos": [0, 0.006, 0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [1.8, 1.8],
+      "pos": [0, 0.006, 0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Tar-sealed road surface alligator crack network decal (1.8m × 1.8m) with crisp SVG alpha cutout."
+}

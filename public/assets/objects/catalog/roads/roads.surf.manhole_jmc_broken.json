@@ -1,0 +1,118 @@
+{
+  "id": "roads.surf.manhole_jmc_broken",
+  "label": "Cast-Iron Manhole Cover (JMC Sewer, Broken & Tilted)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "manhole",
+    "utility",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.96, 0.116, 0.96],
+  "materials": [
+    {
+      "tex": "roads/manhole_jmc_a",
+      "color": "#9c948a",
+      "roughness": 0.68,
+      "metalness": 0.62
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b4aea2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/asphalt_cracked_a",
+      "color": "#5c5750",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#78746e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_monsoon",
+      "partColors": [
+        "#8c5c44",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#a39886",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_tarred",
+      "partColors": [
+        "#4c4a48",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [0.46, 0.48, 0.05],
+      "pos": [0, 0.025, 0],
+      "seg": 16,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [0.34, 0.34, 0.03],
+      "pos": [0.03, 0.055, 0.0],
+      "rot": [6, 0, -5],
+      "seg": 16,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.16, 0.04, 0.12],
+      "pos": [-0.36, 0.02, 0.28],
+      "rot": [5, 25, 0],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [0.46, 0.48, 0.05],
+      "pos": [0, 0.025, 0],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [0.34, 0.34, 0.03],
+      "pos": [0, 0.055, 0],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [0.46, 0.46, 0.06],
+      "pos": [0, 0.03, 0],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "notes": "Damaged Jaipur manhole with cracked concrete collar and slightly dislodged tilted cast-iron lid."
+}

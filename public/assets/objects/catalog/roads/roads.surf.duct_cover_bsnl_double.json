@@ -1,0 +1,91 @@
+{
+  "id": "roads.surf.duct_cover_bsnl_double",
+  "label": "BSNL Telecom Duct Cover — Double Chamber (1.5m × 0.7m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "utility",
+    "telecom",
+    "bsnl",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [1.56, 0.05, 0.74],
+  "materials": [
+    {
+      "tex": "roads/manhole_bsnl_a",
+      "color": "#a69e92",
+      "roughness": 0.66,
+      "metalness": 0.62
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b8b2a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#78746e",
+        null
+      ]
+    },
+    {
+      "name": "rusted_monsoon",
+      "partColors": [
+        "#8c5c44",
+        null
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#a39886",
+        null
+      ]
+    },
+    {
+      "name": "dark_tarred",
+      "partColors": [
+        "#4c4a48",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [1.56, 0.032, 0.74],
+      "pos": [0, 0.016, 0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.68, 0.028, 0.6],
+      "pos": [-0.37, 0.036, 0],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [1.56, 0.048, 0.74],
+      "pos": [0, 0.024, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [1.56, 0.048, 0.74],
+      "pos": [0, 0.024, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Double-leaf BSNL footpath/roadside fiber-optic junction chamber with embossed cast-iron covers."
+}

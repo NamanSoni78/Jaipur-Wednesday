@@ -1,0 +1,90 @@
+{
+  "id": "roads.surf.manhole_heavy_double",
+  "label": "Heavy-Duty Double Cast-Iron Chamber Cover (1.4m × 0.75m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "manhole",
+    "utility",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [1.46, 0.055, 0.8],
+  "materials": [
+    {
+      "tex": "roads/manhole_jda_a",
+      "color": "#9c948a",
+      "roughness": 0.65,
+      "metalness": 0.65
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b4aea2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#78746e",
+        null
+      ]
+    },
+    {
+      "name": "rusted_monsoon",
+      "partColors": [
+        "#8c5c44",
+        null
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#a39886",
+        null
+      ]
+    },
+    {
+      "name": "dark_tarred",
+      "partColors": [
+        "#4c4a48",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [1.46, 0.035, 0.8],
+      "pos": [0, 0.0175, 0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.64, 0.03, 0.68],
+      "pos": [-0.34, 0.04, 0],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [1.46, 0.05, 0.8],
+      "pos": [0, 0.025, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [1.46, 0.05, 0.8],
+      "pos": [0, 0.025, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Twin-leaf heavy-duty arterial road utility chamber cover (1.46m × 0.80m) in cast iron and concrete frame."
+}

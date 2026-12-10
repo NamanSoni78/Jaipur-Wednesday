@@ -1,0 +1,135 @@
+{
+  "id": "roads.surf.catch_basin_double",
+  "label": "Double Kerb-Inlet Catch Basin (2.0m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "drainage",
+    "catch-basin",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.945, 0.15, 2.0],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#a8a399",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/grating_box_a",
+      "color": "#8c867e",
+      "roughness": 0.65,
+      "metalness": 0.65
+    },
+    {
+      "color": "#1a1918",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#8c897e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dry_dusty",
+      "partColors": [
+        "#c2b8a6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mossy_concrete",
+      "partColors": [
+        "#7e8774",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#c8968a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.65, 0.04, 2.0],
+      "pos": [0.0525, 0.02, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.48, 0.044, 1.88],
+      "pos": [0.0725, 0.022, 0.0],
+      "mat": 1,
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.22, 0.05, 2.0],
+      "pos": [-0.2675, 0.125, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.18, 0.1, 1.84],
+      "pos": [-0.2575, 0.05, 0.0],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [0.22, 0.15, 0.08],
+      "pos": [-0.2675, 0.075, -0.96],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.65, 0.04, 2.0],
+      "pos": [0.0525, 0.02, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.48, 0.044, 1.88],
+      "pos": [0.0725, 0.022, 0.0],
+      "mat": 1,
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.22, 0.05, 2.0],
+      "pos": [-0.2675, 0.125, 0.0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.85, 0.15, 2.0],
+      "pos": [-0.0475, 0.075, 0.0],
+      "mat": 0
+    }
+  ],
+  "notes": "IRC roadside kerb-inlet stormwater catch basin (2.0m) with dark throat opening and cast-iron gully grate."
+}
