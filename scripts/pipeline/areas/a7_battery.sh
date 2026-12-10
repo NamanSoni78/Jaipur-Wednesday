@@ -5,7 +5,7 @@
 set -u
 STAGE="${1:-before}"
 BASE="http://localhost:3000"
-OUT="research/qa/areas"
+OUT="/home/z/my-project/jaipur-wednesday/research/qa/areas"
 cd "$(dirname "$0")/../../../.." || exit 1
 mkdir -p "$OUT"
 
@@ -31,13 +31,18 @@ for entry in "${POSITIONS[@]}"; do
   echo "== ${STAGE}/${name}"
   agent-browser open "$url" >/dev/null 2>&1
   ok=0
-  for i in $(seq 1 40); do
+  for i in $(seq 1 50); do
     r="$(agent-browser eval "document.body.innerText.includes('UP / 0 Q')" 2>/dev/null)"
     if echo "$r" | grep -q "true"; then ok=1; break; fi
     sleep 2
   done
+  if [ "$ok" -eq 1 ]; then
+    sleep 6
+    r2="$(agent-browser eval "document.body.innerText.includes('UP / 0 Q')" 2>/dev/null)"
+    echo "$r2" | grep -q "true" || echo "  WARN: queue refilled after idle"
+  fi
   [ "$ok" -eq 0 ] && echo "  WARN: stream not idle (continuing)"
-  sleep 18
+  sleep 24
   agent-browser screenshot "$out" >/dev/null 2>&1
   echo "  -> $out ($(du -h "$out" 2>/dev/null | cut -f1))"
 done

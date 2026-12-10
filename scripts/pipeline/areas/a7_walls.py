@@ -165,7 +165,8 @@ def main():
         x0, z0 = i * CS - WORLD / 2, j * CS - WORLD / 2
         bs = ch.get("b", [])
         # strip previous wall records (idempotent)
-        bs = [b for b in bs if b.get("ov") != WALL_OV and b.get("ov") != "a7-circle-wall"]
+        bs = [b for b in bs if b.get("ov") != WALL_OV and b.get("ov") != "a7-campus-wall"
+              and b.get("ov") != "a7-circle-wall"]
         roads = []
         for rd in ch.get("rd", []):
             roads.append((
