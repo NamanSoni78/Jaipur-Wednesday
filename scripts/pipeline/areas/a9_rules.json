@@ -1,0 +1,286 @@
+{
+  "v": 1,
+  "area": "a9",
+  "_comment": "W9 rules for a9 (Galtaji & the Eastern Edge). Derived from fleet/reports/w9-analysis.md. Order matters: suppress runs after rules in 07_area_overrides.py; rules run in listed order. ovAbsent keeps village rules re-runnable after other rules of the same file mark buildings.",
+
+  "rules": [
+    {
+      "id": "a9-villages-farmstead",
+      "_comment": "Mud-white rural farmsteads in the 12 rural + 4 village chunks of the NE hill country. Mud-plaster palette with heavy jitter, 1-floor (62%) or 2-floor (38%) with heights consistent with f (worker emits per-floor strips; h must match f*3.2m). Mixed roofs follow in later rules.",
+      "match": {
+        "chunk": ["c17_5", "c18_5", "c19_5", "c17_6", "c18_6", "c19_6", "c17_7", "c18_7", "c19_7", "c17_8", "c18_8", "c19_8", "c18_9", "c19_9", "c18_10", "c19_10", "c19_11"],
+        "ovAbsent": true,
+        "p": 0.62
+      },
+      "ops": {
+        "c": { "palette": ["#e8e0d0", "#ddd3bc", "#e5dccb", "#d8ceb4", "#e2d8c2"], "jitter": 0.10 },
+        "f": 1,
+        "hSet": 380,
+        "rt": "gravel_flat",
+        "rc": "#8a8580",
+        "rf": 0,
+        "r": 0
+      }
+    },
+    {
+      "id": "a9-villages-farmstead-2f",
+      "_comment": "The remaining 38% of rural farmsteads: 2-floor with 6.6m height (h consistent with f=2).",
+      "match": {
+        "chunk": ["c17_5", "c18_5", "c19_5", "c17_6", "c18_6", "c19_6", "c17_7", "c18_7", "c19_7", "c17_8", "c18_8", "c19_8", "c18_9", "c19_9", "c18_10", "c19_10", "c19_11"],
+        "ovAbsent": true
+      },
+      "ops": {
+        "c": { "palette": ["#e8e0d0", "#ddd3bc", "#e5dccb", "#d8ceb4", "#e2d8c2"], "jitter": 0.10 },
+        "f": 2,
+        "hSet": 660,
+        "rt": "gravel_flat",
+        "rc": "#8a8580",
+        "rf": 0,
+        "r": 0
+      }
+    },
+    {
+      "id": "a9-villages-gable",
+      "_comment": "35% of the rural farmsteads get gabled roofs (rf=2), per work order. Roof tile stays whatever the tile rules assign; gable geometry uses the same tile.",
+      "match": {
+        "chunk": ["c17_5", "c18_5", "c19_5", "c17_6", "c18_6", "c19_6", "c17_7", "c18_7", "c19_7", "c17_8", "c18_8", "c19_8", "c18_9", "c19_9", "c18_10", "c19_10", "c19_11"],
+        "p": 0.35
+      },
+      "ops": {
+        "rf": 2
+      }
+    },
+    {
+      "id": "a9-villages-tin-remaining",
+      "_comment": "Roof tile distribution over the farmsteads: ~30% rusted tin total (flat sheds + gables). Farmstead base already set gravel; this rule flips a fraction to tin.",
+      "match": {
+        "chunk": ["c17_5", "c18_5", "c19_5", "c17_6", "c18_6", "c19_6", "c17_7", "c18_7", "c19_7", "c17_8", "c18_8", "c19_8", "c18_9", "c19_9", "c18_10", "c19_10", "c19_11"],
+        "p": 0.30
+      },
+      "ops": {
+        "rt": "tin_rusted",
+        "rc": "#9aa4ac"
+      }
+    },
+    {
+      "id": "a9-villages-sandstone-chapel",
+      "_comment": "~8% of rural buildings are small plastered shrines with sandstone slab roofs (village temple fabric).",
+      "match": {
+        "chunk": ["c17_5", "c18_5", "c19_5", "c17_6", "c18_6", "c19_6", "c17_7", "c18_7", "c19_7", "c17_8", "c18_8", "c19_8", "c18_9", "c19_9", "c18_10", "c19_10", "c19_11"],
+        "p": 0.08
+      },
+      "ops": {
+        "rt": "sandstone_slab",
+        "rc": "#b8836a",
+        "ch": 1
+      }
+    },
+    {
+      "id": "a9-sprawl-repalette",
+      "_comment": "Eastern sprawl (j11-j19 band): kill the wrong Pink-City treatment. Earthy cream/pastel/ochre/white mix with jitter (real eastern Jaipur: unpainted plaster + cream + ochre). Replaces pink_jharokha/pink_plain effective tiles via forced t.",
+      "match": {
+        "chunk": ["c17_9", "c17_10", "c17_11", "c17_12", "c17_13", "c17_14", "c17_15", "c17_16", "c17_17", "c17_18", "c17_19", "c18_11", "c18_12", "c18_13", "c18_14", "c18_15", "c18_16", "c18_17", "c18_18", "c18_19", "c19_12", "c19_13", "c19_14", "c19_15", "c19_16", "c19_17", "c19_18", "c19_19"],
+        "ovAbsent": true
+      },
+      "ops": {
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8", "#d9c9a8", "#e2d6be", "#d4c8a8"], "jitter": 0.07 },
+        "rc": "#8a8580",
+        "rt": "gravel_flat",
+        "f": 2,
+        "hSet": 680
+      }
+    },
+    {
+      "id": "a9-sprawl-plaster-pastel",
+      "_comment": "40% of sprawl gets the pastel plaster family (t forced) for facade variety.",
+      "match": {
+        "chunk": ["c17_9", "c17_10", "c17_11", "c17_12", "c17_13", "c17_14", "c17_15", "c17_16", "c17_17", "c17_18", "c17_19", "c18_11", "c18_12", "c18_13", "c18_14", "c18_15", "c18_16", "c18_17", "c18_18", "c18_19", "c19_12", "c19_13", "c19_14", "c19_15", "c19_16", "c19_17", "c19_18", "c19_19"],
+        "p": 0.40
+      },
+      "ops": { "t": "plaster_pastel" }
+    },
+    {
+      "id": "a9-sprawl-ochre",
+      "_comment": "25% ochre residential (the warm unpainted-plaster look of east Jaipur).",
+      "match": {
+        "chunk": ["c17_9", "c17_10", "c17_11", "c17_12", "c17_13", "c17_14", "c17_15", "c17_16", "c17_17", "c17_18", "c17_19", "c18_11", "c18_12", "c18_13", "c18_14", "c18_15", "c18_16", "c18_17", "c18_18", "c18_19", "c19_12", "c19_13", "c19_14", "c19_15", "c19_16", "c19_17", "c19_18", "c19_19"],
+        "p": 0.25
+      },
+      "ops": {
+        "t": "ochre_residential",
+        "c": { "palette": ["#d9b98a", "#cfab7c", "#e0c496"], "jitter": 0.08 }
+      }
+    },
+    {
+      "id": "a9-sprawl-weathered",
+      "_comment": "15% weathered white (older painted houses fading).",
+      "match": {
+        "chunk": ["c17_9", "c17_10", "c17_11", "c17_12", "c17_13", "c17_14", "c17_15", "c17_16", "c17_17", "c17_18", "c17_19", "c18_11", "c18_12", "c18_13", "c18_14", "c18_15", "c18_16", "c18_17", "c18_18", "c18_19", "c19_12", "c19_13", "c19_14", "c19_15", "c19_16", "c19_17", "c19_18", "c19_19"],
+        "p": 0.15
+      },
+      "ops": {
+        "t": "weathered_white",
+        "c": { "palette": ["#ded8cc", "#d4cec2", "#e4ded2"], "jitter": 0.05 }
+      }
+    },
+    {
+      "id": "a9-sprawl-3floor",
+      "_comment": "Height sanity: a minority of sprawl rows reads as 3-floor houses; h set to 9.6m (3*3.2) to match f=3. Applies to buildings already >=7.5m.",
+      "match": {
+        "chunk": ["c17_9", "c17_10", "c17_11", "c17_12", "c17_13", "c17_14", "c17_15", "c17_16", "c17_17", "c17_18", "c17_19", "c18_11", "c18_12", "c18_13", "c18_14", "c18_15", "c18_16", "c18_17", "c18_18", "c18_19", "c19_12", "c19_13", "c19_14", "c19_15", "c19_16", "c19_17", "c19_18", "c19_19"],
+        "minH": 7.5,
+        "p": 0.35
+      },
+      "ops": { "f": 3, "hSet": 960 }
+    },
+    {
+      "id": "a9-sprawl-shopfront",
+      "_comment": "Street-level shopfronts on lane-front buildings across the sprawl: nearRoad <=12m, all drivable classes, 45% coverage. The GTA street-read lever (g op) for the eastern market lanes.",
+      "match": {
+        "chunk": ["c17_9", "c17_10", "c17_11", "c17_12", "c17_13", "c17_14", "c17_15", "c17_16", "c17_17", "c17_18", "c17_19", "c18_11", "c18_12", "c18_13", "c18_14", "c18_15", "c18_16", "c18_17", "c18_18", "c18_19", "c19_12", "c19_13", "c19_14", "c19_15", "c19_16", "c19_17", "c19_18", "c19_19"],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 9] },
+        "p": 0.45
+      },
+      "ops": {
+        "g": "shopfront_v2",
+        "r": 2
+      }
+    },
+    {
+      "id": "a9-galta-market",
+      "_comment": "Pilgrim-market stalls along the last 200m of the Galtaji approach (the lane from Galta Road up to the temple, worldRect x 3590-3805, z 1310-1450). 50% of lane-front buildings get shopfront ground floors + commercial role.",
+      "match": {
+        "worldRect": [3590, 1310, 3805, 1450],
+        "nearRoad": { "maxM": 14, "classes": [2, 5, 6, 7] },
+        "p": 0.5
+      },
+      "ops": {
+        "g": "shopfront",
+        "t": "pink_plain_v2",
+        "c": { "palette": ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70"], "jitter": 0.08 },
+        "rc": "#cfa090",
+        "rt": "pink_plaster",
+        "r": 2
+      }
+    },
+    {
+      "id": "a9-galta-market-rows2",
+      "_comment": "Market densification band: courtyard/tea-stall rows behind the lane front (nearRoad<=20m), 50%. ovAbsent is NOT set because sprawl rules always mark these rows first; ops are identical-seeded so re-runs are stable. Protected from border fade by the a9-galta ov prefix.",
+      "match": {
+        "worldRect": [3600, 1310, 3805, 1450],
+        "nearRoad": { "maxM": 20, "classes": [2, 5, 6, 7] },
+        "p": 0.5
+      },
+      "ops": {
+        "g": "shopfront",
+        "t": "pink_plain_v2",
+        "c": { "palette": ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70"], "jitter": 0.08 },
+        "rc": "#cfa090",
+        "rt": "pink_plaster",
+        "r": 2,
+        "f": 2,
+        "hSet": 680
+      }
+    },
+    {
+      "id": "a9-galta-core-pink",
+      "_comment": "Buildings immediately around the suppressed Galtaji core (45-90m ring, outside the GLB sites but part of the complex approach): temple-town pink plaster with chhatri accents. Runs AFTER market rule; ovAbsent so it does not double-mark.",
+      "match": {
+        "worldRect": [3720, 1300, 3920, 1460],
+        "ovAbsent": true,
+        "p": 0.6
+      },
+      "ops": {
+        "t": "pink_plain",
+        "c": { "palette": ["#d9a588", "#cf9b7e", "#e2b49a"], "jitter": 0.06 },
+        "rc": "#cfa090",
+        "rt": "pink_plaster",
+        "ch": 1
+      }
+    },
+    {
+      "id": "a9-mandir-upgrades",
+      "_comment": "Religious buildings (the Gurdwara) + buildings named as mandirs get monument treatment: red sandstone + chhatris + crenellated parapet.",
+      "match": {
+        "role": [4],
+        "chunk": ["c18_16"]
+      },
+      "ops": {
+        "t": "red_sandstone",
+        "c": "#c8846a",
+        "rc": "#b8836a",
+        "rt": "sandstone_slab",
+        "ch": 3,
+        "cr": 1,
+        "r": 6,
+        "hAdd": 1.2
+      }
+    },
+    {
+      "id": "a9-border-fade-small",
+      "_comment": "Border fade on the i19 band: 20% of the smallest buildings (<=60 m2) fade out so the eastern edge thins into scrub. Rule marks them for the suppress-equivalent: we shrink + repaint instead of deleting (suppress cannot be conditional on size) - actually 07 does not support conditional delete, so the fade is: small buildings get mh (min-height) set? No - cleanest: mark p 0.2 smallest for the a9_props.py tree/scrub takeover and suppress via overrides list from analysis data. This rule handles the VISUAL thinning: shrink heights to single-floor sheds.",
+      "match": {
+        "chunk": ["c19_5", "c19_6", "c19_7", "c19_8", "c19_9", "c19_10", "c19_11", "c19_12", "c19_13", "c19_14", "c19_15", "c19_16", "c19_17", "c19_18", "c19_19"],
+        "maxAreaM2": 60,
+        "p": 0.35
+      },
+      "ops": {
+        "f": 1,
+        "hSet": 420,
+        "c": { "palette": ["#e8e0d0", "#ddd3bc", "#e5dccb"], "jitter": 0.10 },
+        "rt": "tin_rusted",
+        "rc": "#9aa4ac",
+        "rf": 2
+      }
+    }
+  ],
+
+  "overrides": [
+    {
+      "chunk": "c19_13",
+      "xy": [3804.9, 1380.4],
+      "radius": 14,
+      "ops": { "t": "red_sandstone", "ch": 2, "cr": 1, "r": 6 }
+    },
+    {
+      "chunk": "c17_13",
+      "idx": 236,
+      "_comment": "Shri Shwet Siddhi Vinayak Mandir - village mandir upgrade (197 m2 block nearest the landmark point)",
+      "ops": {
+        "t": "red_sandstone",
+        "c": "#c8846a",
+        "rc": "#b8836a",
+        "rt": "sandstone_slab",
+        "ch": 3,
+        "cr": 1,
+        "r": 6,
+        "f": 2,
+        "hSet": 760,
+        "nm": "Shri Shwet Siddhi Vinayak Mandir"
+      }
+    },
+    {
+      "chunk": "c18_19",
+      "idx": 330,
+      "_comment": "Pashupati Ashutosh Mahadev Mandir - village mandir upgrade (215 m2 block 15.7m from landmark point)",
+      "ops": {
+        "t": "red_sandstone",
+        "c": "#c8846a",
+        "rc": "#b8836a",
+        "rt": "sandstone_slab",
+        "ch": 3,
+        "cr": 1,
+        "r": 6,
+        "f": 2,
+        "hSet": 760,
+        "nm": "Pashupati Ashutosh Mahadev Mandir"
+      }
+    }
+  ],
+
+  "suppress": [
+    { "xy": [3804.9, 1380.4], "radius": 45 },
+    { "xy": [3770.0, 1382.0], "radius": 22 },
+    { "xy": [3940.0, 1230.0], "radius": 18 }
+  ]
+}
