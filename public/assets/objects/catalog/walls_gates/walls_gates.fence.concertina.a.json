@@ -1,0 +1,208 @@
+{
+  "id": "walls_gates.fence.concertina.a",
+  "label": "Concertina Coil Run (2m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "fence",
+    "concertina",
+    "security",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.34,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concertina_cutout",
+      "color": "#b8b2aa",
+      "roughness": 0.5,
+      "metalness": 0.6,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#3c4044",
+      "roughness": 0.55,
+      "metalness": 0.75
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.3
+      ],
+      "pos": [
+        -0.75,
+        0.16,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.3
+      ],
+      "pos": [
+        -0.25,
+        0.16,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.3
+      ],
+      "pos": [
+        0.25,
+        0.16,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.3
+      ],
+      "pos": [
+        0.75,
+        0.16,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.3
+      ],
+      "pos": [
+        -0.75,
+        0.16,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.3
+      ],
+      "pos": [
+        0.25,
+        0.16,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.32,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Concertina coil run: clipped coils on a rail — high-security sites (railway, IT parks). Cutout texture would be lost at 0.3m; solid cylinders read better at distance."
+}

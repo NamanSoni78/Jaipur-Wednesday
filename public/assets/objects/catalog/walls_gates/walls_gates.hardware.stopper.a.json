@@ -1,0 +1,112 @@
+{
+  "id": "walls_gates.hardware.stopper.a",
+  "label": "Gate Drop-Bolt Stopper",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "hardware",
+    "class:default"
+  ],
+  "bbox": [
+    0.1,
+    0.24,
+    0.18
+  ],
+  "materials": [
+    {
+      "color": "#2e3033",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.9
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        12
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.03,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.015,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Floor stopper: drop-bolt receiver set into the ground so open gate leaves stay parked."
+}

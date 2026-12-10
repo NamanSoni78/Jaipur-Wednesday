@@ -1,0 +1,164 @@
+{
+  "id": "walls_gates.bollard.steel.a",
+  "label": "Steel Pipe Bollard with Chain Eye (0.9m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "street",
+    "bollard",
+    "steel",
+    "security",
+    "class:default"
+  ],
+  "bbox": [
+    0.2,
+    0.9,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/steel_sheet_a",
+      "color": "#5a6a72",
+      "roughness": 0.45,
+      "metalness": 0.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "steel_blue",
+      "partColors": [
+        "#5a6a72"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e"
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b"
+      ]
+    },
+    {
+      "name": "mustard",
+      "partColors": [
+        "#c98a2a"
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.85
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.72,
+        0.05
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.9,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Steel pipe bollard with chain eye for linking chains across entries. Parking lot edges everywhere."
+}

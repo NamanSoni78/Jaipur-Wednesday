@@ -1,0 +1,146 @@
+{
+  "id": "walls_gates.sign.warning.a",
+  "label": "Warning Sign (beware of dog)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "signage",
+    "gate",
+    "security",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    1.56,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/warning_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2e3033",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.16,
+        0.01
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.02
+      ],
+      "pos": [
+        -0.08,
+        1.55,
+        0.005
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.72,
+        -0.02
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.16,
+        0.01
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.72,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.72,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.16,
+        0.01
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Warning sign plate on a stem at 1.5m — beware of dog / no parking / CCTV signs at gates."
+}

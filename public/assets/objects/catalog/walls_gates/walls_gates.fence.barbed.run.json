@@ -1,0 +1,173 @@
+{
+  "id": "walls_gates.fence.barbed.run",
+  "label": "Barbed Wire Run (2.4m span)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "fence",
+    "barbed",
+    "security",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    1.85,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/barbed_cutout",
+      "color": "#8a8a8e",
+      "roughness": 0.6,
+      "metalness": 0.6,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.75,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.45,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.75,
+        0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          5,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.75,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          5,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.45,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          5,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.75,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          5,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "Barbed wire line run 2.4m: alphaTest wire planes with barbs; sits on posts at 1.15/1.45/1.75m. Cheap security everywhere."
+}

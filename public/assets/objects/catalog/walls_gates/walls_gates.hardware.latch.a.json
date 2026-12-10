@@ -1,0 +1,117 @@
+{
+  "id": "walls_gates.hardware.latch.a",
+  "label": "Gate Slide Latch",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "hardware",
+    "class:default"
+  ],
+  "bbox": [
+    0.18,
+    0.16,
+    0.08
+  ],
+  "materials": [
+    {
+      "color": "#2e3033",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.9
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.08,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.1,
+        0.03
+      ],
+      "pos": [
+        0.07,
+        0.06,
+        0.02
+      ],
+      "rot": [
+        0,
+        0,
+        15
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.06
+      ],
+      "pos": [
+        -0.02,
+        0.05,
+        0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.08,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.08,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Slide latch bar + lever handle — inner locking of gate leaves."
+}

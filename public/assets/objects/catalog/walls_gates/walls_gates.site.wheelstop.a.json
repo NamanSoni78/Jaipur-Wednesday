@@ -1,0 +1,142 @@
+{
+  "id": "walls_gates.site.wheelstop.a",
+  "label": "Parking Wheel Stopper (1.6m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "street",
+    "parking",
+    "class:default"
+  ],
+  "bbox": [
+    1.6,
+    0.16,
+    0.13
+  ],
+  "materials": [
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c9b03a",
+      "roughness": 0.6,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "yellow_tips",
+      "partColors": [
+        null,
+        "#c9b03a"
+      ]
+    },
+    {
+      "name": "red_tips",
+      "partColors": [
+        null,
+        "#c0392b"
+      ]
+    },
+    {
+      "name": "black_tips",
+      "partColors": [
+        null,
+        "#2a2a2a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.14,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.02,
+        0.13
+      ],
+      "pos": [
+        0,
+        0.145,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.13
+      ],
+      "pos": [
+        -0.7,
+        0.07,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.13
+      ],
+      "pos": [
+        0.7,
+        0.07,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.14,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.14,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Concrete wheel stopper with painted tips — basement/gate parking slots in apartments."
+}

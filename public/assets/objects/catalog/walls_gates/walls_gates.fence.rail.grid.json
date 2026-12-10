@@ -1,0 +1,257 @@
+{
+  "id": "walls_gates.fence.rail.grid",
+  "label": "Steel Railing Panel — Grid Mesh (2.4m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "fence",
+    "railing",
+    "steel",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    1.05,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/steel_sheet_a",
+      "color": "#5a6a72",
+      "roughness": 0.45,
+      "metalness": 0.7
+    },
+    {
+      "tex": "walls_gates/rail_grid_cutout",
+      "color": "#8a9298",
+      "roughness": 0.5,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#2e3033",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "steel_blue",
+      "partColors": [
+        "#5a6a72",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard",
+      "partColors": [
+        "#c98a2a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.02,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.05,
+        0.05
+      ],
+      "pos": [
+        -1.175,
+        0.525,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        0.8500000000000001
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        0.8500000000000001
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "pos": [
+        -1.14,
+        0.025,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.02,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        0.8500000000000001
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        1.05,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Grid-mesh railing: frame + double-sided alphaTest grid panel. The mesh reads from both sides."
+}

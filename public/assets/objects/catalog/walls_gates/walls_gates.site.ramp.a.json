@@ -1,0 +1,100 @@
+{
+  "id": "walls_gates.site.ramp.a",
+  "label": "Gate Threshold Ramp (car entry)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "ramp",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    0.24,
+    0.8
+  ],
+  "materials": [
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete",
+      "partColors": [
+        "#b8b0a4"
+      ]
+    },
+    {
+      "name": "paved_stone",
+      "partColors": [
+        "#c8b088"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.12,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.24,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.12,
+        -0.14
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.12,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.2
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.12,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.2
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Threshold ramp bridging the street-to-plot level difference at gates — sloped entry for cars/scooters. 3m matches gate width."
+}

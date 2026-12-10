@@ -1,0 +1,107 @@
+{
+  "id": "walls_gates.site.stepstones.a",
+  "label": "Gate Step Stones (2 risers)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "steps",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    0.12,
+    0.62
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/sandstone_a",
+      "color": "#c8b088",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sandstone",
+      "partColors": [
+        "#c8b088"
+      ]
+    },
+    {
+      "name": "granite",
+      "partColors": [
+        "#8a8880"
+      ]
+    },
+    {
+      "name": "kota",
+      "partColors": [
+        "#a8b098"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.06,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.12,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.3
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.06,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.06,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Two-riser stone steps at the gate threshold where the compound sits above the lane. Kota/sandstone variants."
+}
