@@ -1,0 +1,194 @@
+{
+  "id": "signage.biz.plate.marble.b",
+  "label": "Black Granite Engraved Inauguration Plaque",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "nameplate",
+    "exterior",
+    "class:default",
+    "granite",
+    "civic"
+  ],
+  "bbox": [
+    0.54,
+    0.34,
+    0.092
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_ca_a",
+      "color": "#ffffff",
+      "roughness": 0.26,
+      "metalness": 0.020000000000000004
+    },
+    {
+      "tex": "signage/mat_granite_black_a",
+      "color": "#1c2026",
+      "roughness": 0.26,
+      "metalness": 0.05
+    },
+    {
+      "color": "#d4af37",
+      "roughness": 0.28,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#1c2026",
+        null
+      ]
+    },
+    {
+      "name": "warm_patina",
+      "partColors": [
+        "#f2e6cf",
+        "#c4a878",
+        null
+      ]
+    },
+    {
+      "name": "dark_finish",
+      "partColors": [
+        "#e0d8cc",
+        "#4a423a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.34,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.17,
+        0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.515,
+        0.315
+      ],
+      "pos": [
+        0,
+        0.17,
+        0.039
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.048
+      ],
+      "pos": [
+        -0.242,
+        0.312,
+        0.022
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.048
+      ],
+      "pos": [
+        -0.242,
+        0.028,
+        0.022
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.34,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.17,
+        0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.515,
+        0.315
+      ],
+      "pos": [
+        0,
+        0.17,
+        0.039
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.34,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.17,
+        0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.515,
+        0.315
+      ],
+      "pos": [
+        0,
+        0.17,
+        0.039
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Polished black Indian granite wall plaque (54x34cm) with gold studs."
+}

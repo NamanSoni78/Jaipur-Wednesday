@@ -1,0 +1,195 @@
+{
+  "id": "signage.biz.plate.marble.a",
+  "label": "Makrana White Marble Engraved Villa Nameplate",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "nameplate",
+    "exterior",
+    "class:default",
+    "marble",
+    "heritage",
+    "residential"
+  ],
+  "bbox": [
+    0.5,
+    0.28,
+    0.088
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_marble_a",
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_marble_makrana_a",
+      "color": "#f4f1ea",
+      "roughness": 0.3,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c9a028",
+      "roughness": 0.3,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#f4f1ea",
+        null
+      ]
+    },
+    {
+      "name": "warm_patina",
+      "partColors": [
+        "#f2e6cf",
+        "#c4a878",
+        null
+      ]
+    },
+    {
+      "name": "dark_finish",
+      "partColors": [
+        "#e0d8cc",
+        "#4a423a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.28,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.021
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.475,
+        0.255
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.037
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.046
+      ],
+      "pos": [
+        -0.222,
+        0.252,
+        0.021
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.046
+      ],
+      "pos": [
+        -0.222,
+        0.028,
+        0.021
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.28,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.021
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.475,
+        0.255
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.037
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.28,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.021
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.475,
+        0.255
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.037
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Jaipur Makrana white marble slab engraved with gold lettering ('KHANDELWAL VILLA', 50x28cm)."
+}

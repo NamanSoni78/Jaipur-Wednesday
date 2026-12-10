@@ -1,0 +1,195 @@
+{
+  "id": "signage.biz.plate.acrylic.a",
+  "label": "Frosted Acrylic Standoff Modern Office Plate",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "nameplate",
+    "exterior",
+    "class:default",
+    "acrylic",
+    "modern",
+    "office"
+  ],
+  "bbox": [
+    0.46,
+    0.24,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_acrylic_a",
+      "color": "#ffffff",
+      "roughness": 0.18,
+      "metalness": 0.020000000000000004
+    },
+    {
+      "color": "#263244",
+      "roughness": 0.18,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d6dc",
+      "roughness": 0.4,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#263244",
+        null
+      ]
+    },
+    {
+      "name": "warm_patina",
+      "partColors": [
+        "#f2e6cf",
+        "#c4a878",
+        null
+      ]
+    },
+    {
+      "name": "dark_finish",
+      "partColors": [
+        "#e0d8cc",
+        "#4a423a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.014
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.435,
+        0.215
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.032
+      ],
+      "pos": [
+        -0.202,
+        0.212,
+        0.014
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.032
+      ],
+      "pos": [
+        -0.202,
+        0.028,
+        0.014
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.014
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.435,
+        0.215
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.023
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.014
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.435,
+        0.215
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.023
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Modern printed acrylic studio nameplate mounted on 4 stainless steel standoffs (46x24cm)."
+}

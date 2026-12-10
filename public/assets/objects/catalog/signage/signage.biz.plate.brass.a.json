@@ -1,0 +1,194 @@
+{
+  "id": "signage.biz.plate.brass.a",
+  "label": "Engraved Polished Brass Residence Nameplate",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "nameplate",
+    "exterior",
+    "class:default",
+    "brass",
+    "residential"
+  ],
+  "bbox": [
+    0.42,
+    0.22,
+    0.064
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_brass_a",
+      "color": "#ffffff",
+      "roughness": 0.32,
+      "metalness": 0.35200000000000004
+    },
+    {
+      "tex": "signage/mat_brass_aged_a",
+      "color": "#d4af37",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "color": "#e8c85a",
+      "roughness": 0.25,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#d4af37",
+        null
+      ]
+    },
+    {
+      "name": "warm_patina",
+      "partColors": [
+        "#f2e6cf",
+        "#c4a878",
+        null
+      ]
+    },
+    {
+      "name": "dark_finish",
+      "partColors": [
+        "#e0d8cc",
+        "#4a423a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.22,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.395,
+        0.195
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.034
+      ],
+      "pos": [
+        -0.182,
+        0.192,
+        0.015
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.034
+      ],
+      "pos": [
+        -0.182,
+        0.028,
+        0.015
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.22,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.395,
+        0.195
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.22,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.395,
+        0.195
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Engraved solid brass house nameplate ('SHARMA NIWAS', 42x22cm) with 4 brass dome screws."
+}
