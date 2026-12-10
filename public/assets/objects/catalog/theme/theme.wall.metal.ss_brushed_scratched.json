@@ -1,0 +1,191 @@
+{
+  "id": "theme.wall.metal.ss_brushed_scratched",
+  "label": "Brushed Stainless Steel Panel (Scratched)",
+  "category": "theme",
+  "tags": [
+    "theme",
+    "wall",
+    "master_material",
+    "metal",
+    "commercial",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    2.5,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "theme/metal_ss_brushed_scratched",
+      "color": "#ffffff",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "color": "#b5aa9c",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#8f8375",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_master",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_dust_15",
+      "partColors": [
+        "#f2e9dc",
+        "#c2b6a6",
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#faf4ea",
+        "#cfc5b6",
+        null
+      ]
+    },
+    {
+      "name": "warm_evening",
+      "partColors": [
+        "#f5dfd0",
+        "#b8a696",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.88,
+        2.22,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.31,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.2,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0,
+        2.46,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.22,
+        0.14
+      ],
+      "pos": [
+        -1.47,
+        1.31,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.88,
+        2.22,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.31,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.2,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0,
+        2.46,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.5,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.25,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Scratched commercial stainless steel panel. Ref: Chai stall / dhaba kitchen."
+}

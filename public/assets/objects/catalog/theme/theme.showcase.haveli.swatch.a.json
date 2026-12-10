@@ -1,0 +1,443 @@
+{
+  "id": "theme.showcase.haveli.swatch.a",
+  "label": "Hero Calibration: Jaipur Haveli Multi-Material Facade Bay",
+  "category": "theme",
+  "tags": [
+    "theme",
+    "showcase",
+    "haveli",
+    "heritage",
+    "class:hero"
+  ],
+  "bbox": [
+    3.2,
+    3.2,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "theme/plaster_jaipur_pink_fresh",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/stone_sandstone_pink_raw",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/stone_sandstone_red_carved",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/wood_painted_indigo_chip",
+      "color": "#ffffff",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/roof_terracotta_weathered",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/metal_brass_aged",
+      "color": "#ffffff",
+      "roughness": 0.34,
+      "metalness": 0.9
+    },
+    {
+      "tex": "theme/overlay_drip_rain_cutout",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "alphaTest": 0.45,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "old_city_indigo",
+      "partColors": [
+        "#ffffff",
+        null,
+        null,
+        "#ffffff",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "bazaar_teal",
+      "partColors": [
+        "#f5d8dc",
+        null,
+        null,
+        "#5e9e9e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "geru_maroon",
+      "partColors": [
+        "#dca89d",
+        null,
+        null,
+        "#8f3b3b",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.34,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.17,
+        -0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        2.38,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.53,
+        -0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        2.42,
+        0.26
+      ],
+      "pos": [
+        -1.52,
+        1.55,
+        -0.05
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        1.38,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.5,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        1.44,
+        0.14
+      ],
+      "pos": [
+        -0.58,
+        1.5,
+        0.05
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.12,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.76,
+        0.1
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.12,
+        0.22
+      ],
+      "pos": [
+        0,
+        2.24,
+        0.09
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        -0.08,
+        1.46,
+        0.11
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.16,
+        0.08,
+        0.42
+      ],
+      "pos": [
+        0,
+        2.74,
+        0.05
+      ],
+      "rot": [
+        12,
+        0,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.22,
+        0.3
+      ],
+      "pos": [
+        -1.18,
+        2.58,
+        0.05
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.22,
+        0.3
+      ],
+      "pos": [
+        -0.42,
+        2.58,
+        0.05
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.24,
+        0.24
+      ],
+      "pos": [
+        0,
+        2.94,
+        -0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.2
+      ],
+      "pos": [
+        -1.2,
+        3.12,
+        -0.06
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.2
+      ],
+      "pos": [
+        -0.4,
+        3.12,
+        -0.06
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.8,
+        2.2
+      ],
+      "pos": [
+        0,
+        1.54,
+        0.048
+      ],
+      "mat": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.34,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.17,
+        -0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        2.38,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.53,
+        -0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.38,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.5,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.16,
+        0.08,
+        0.42
+      ],
+      "pos": [
+        0,
+        2.74,
+        0.05
+      ],
+      "rot": [
+        12,
+        0,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.32,
+        0.24
+      ],
+      "pos": [
+        0,
+        2.98,
+        -0.06
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        3.16,
+        0.26
+      ],
+      "pos": [
+        0,
+        1.58,
+        -0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.16,
+        0.1,
+        0.42
+      ],
+      "pos": [
+        0,
+        2.74,
+        0.05
+      ],
+      "rot": [
+        12,
+        0,
+        0
+      ],
+      "mat": 4
+    }
+  ],
+  "notes": "HERO justified: Complete Jaipur haveli facade material-harmony benchmark combining sandstone plinth, Jaipur Pink plaster, carved red sandstone trim, chipped indigo teak shutters, terracotta chhajja overhang, brass hardware, and rain drip decal."
+}

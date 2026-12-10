@@ -1,0 +1,202 @@
+{
+  "id": "theme.roof.tar_gravel.weathered",
+  "label": "Tar & Gravel Flat Roof (Weathered)",
+  "category": "theme",
+  "tags": [
+    "theme",
+    "roof",
+    "master_material",
+    "roof",
+    "flat",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    0.44,
+    3.0
+  ],
+  "materials": [
+    {
+      "tex": "theme/roof_tar_gravel_weathered",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "color": "#5c422e",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b5a998",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_master",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_dust_15",
+      "partColors": [
+        "#f0e6d8",
+        "#6e5540",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#f7f0e6",
+        "#7a6450",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.8,
+        0.14,
+        2.8
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.36,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.18,
+        -1.43
+      ],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.36,
+        2.72
+      ],
+      "pos": [
+        -1.43,
+        0.18,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.06,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.39,
+        -1.41
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.06,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.15,
+        1.38
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.84,
+        0.14,
+        2.84
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.36,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.18,
+        -1.43
+      ],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.36,
+        2.72
+      ],
+      "pos": [
+        -1.43,
+        0.18,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.22,
+        3.0
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Sun-baked dusty tar-and-gravel flat roof with parapet. Ref: Old city terrace."
+}
