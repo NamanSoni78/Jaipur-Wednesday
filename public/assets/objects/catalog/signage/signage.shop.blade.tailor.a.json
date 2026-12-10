@@ -1,0 +1,297 @@
+{
+  "id": "signage.shop.blade.tailor.a",
+  "label": "Projecting Double-Sided Tailor Tin Blade Sign",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "shop",
+    "blade",
+    "projecting",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.16,
+    0.74,
+    1.084
+  ],
+  "materials": [
+    {
+      "tex": "signage/shop_blade_tailor_a",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#1f2a6e",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#3a3d42",
+      "roughness": 0.5,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "deep_green",
+      "partColors": [
+        null,
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        null,
+        "#c98a2a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f82",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.74,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.37,
+        -0.53
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.573,
+        -0.42
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.196,
+        -0.42
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.58,
+        0.74
+      ],
+      "pos": [
+        0,
+        0.37,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        0.52
+      ],
+      "pos": [
+        0.049,
+        0.37,
+        0.04
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        0.52
+      ],
+      "pos": [
+        -0.049,
+        0.37,
+        0.04
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.58,
+        0.74
+      ],
+      "pos": [
+        0,
+        0.37,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        0.52
+      ],
+      "pos": [
+        0.049,
+        0.37,
+        0.04
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        0.52
+      ],
+      "pos": [
+        -0.049,
+        0.37,
+        0.04
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.406,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.37,
+        -0.42
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.58,
+        0.74
+      ],
+      "pos": [
+        0,
+        0.37,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        0.52
+      ],
+      "pos": [
+        0.049,
+        0.37,
+        0.04
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        0.52
+      ],
+      "pos": [
+        -0.049,
+        0.37,
+        0.04
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Double-sided perpendicular projecting blade sign (0.74m projection x 0.58m tall) mounted via twin steel wall brackets. Artwork: signage/shop_blade_tailor_a at 128px (justified for text legibility)."
+}

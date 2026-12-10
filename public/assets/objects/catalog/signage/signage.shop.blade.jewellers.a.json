@@ -1,0 +1,337 @@
+{
+  "id": "signage.shop.blade.jewellers.a",
+  "label": "Ornate Heritage Jewellers Projecting Sign",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "shop",
+    "blade",
+    "projecting",
+    "exterior",
+    "class:detail",
+    "emissive",
+    "night"
+  ],
+  "bbox": [
+    0.16,
+    0.974,
+    1.228
+  ],
+  "materials": [
+    {
+      "tex": "signage/shop_jewellers_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.0,
+      "emissive": "#ffd166",
+      "emissiveIntensity": 1.7
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#5c1420",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#3a3d42",
+      "roughness": 0.5,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "deep_green",
+      "partColors": [
+        null,
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        null,
+        "#c98a2a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f82",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.88,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.44,
+        -0.6
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.692,
+        -0.49
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.224,
+        -0.49
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.72,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.44,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.66
+      ],
+      "pos": [
+        0.049,
+        0.44,
+        0.04
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.66
+      ],
+      "pos": [
+        -0.049,
+        0.44,
+        0.04
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.87,
+          -0.6
+        ],
+        [
+          0,
+          0.96,
+          -0.35
+        ],
+        [
+          0,
+          0.8,
+          0.46
+        ]
+      ],
+      "r": 0.014,
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        0,
+        0.8,
+        0.49
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.72,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.44,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.66
+      ],
+      "pos": [
+        0.049,
+        0.44,
+        0.04
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.66
+      ],
+      "pos": [
+        -0.049,
+        0.44,
+        0.04
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.504,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.44,
+        -0.49
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.72,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.44,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.66
+      ],
+      "pos": [
+        0.049,
+        0.44,
+        0.04
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.66
+      ],
+      "pos": [
+        -0.049,
+        0.44,
+        0.04
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Double-sided perpendicular projecting blade sign (0.88m projection x 0.72m tall) mounted via twin steel wall brackets. Artwork: signage/shop_jewellers_a at 128px (justified for text legibility)."
+}

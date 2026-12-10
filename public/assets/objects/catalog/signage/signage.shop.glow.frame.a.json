@@ -1,0 +1,271 @@
+{
+  "id": "signage.shop.glow.frame.a",
+  "label": "Backlit Glow-Sign Acrylic Box (Single)",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "shop",
+    "led",
+    "emissive",
+    "night",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.04,
+    0.72,
+    0.256
+  ],
+  "materials": [
+    {
+      "tex": "signage/shop_flex_salon_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0,
+      "emissive": "#ff85c0",
+      "emissiveIntensity": 1.75
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#3a3d42",
+      "roughness": 0.38,
+      "metalness": 0.72
+    },
+    {
+      "color": "#ff85c0",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff85c0",
+      "emissiveIntensity": 2.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "deep_green",
+      "partColors": [
+        null,
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        null,
+        "#c98a2a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f82",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.72,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.03,
+        0.04,
+        0.165
+      ],
+      "pos": [
+        0,
+        0.02,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.03,
+        0.04,
+        0.165
+      ],
+      "pos": [
+        0,
+        0.7,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.72,
+        0.165
+      ],
+      "pos": [
+        -1.0,
+        0.36,
+        0.005
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.93,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.36,
+        0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.022,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.678,
+        0.076
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.022,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.042,
+        0.076
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.12,
+        0.06
+      ],
+      "pos": [
+        -0.72,
+        0.36,
+        -0.098
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.72,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.93,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.36,
+        0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.92,
+        0.024,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.678,
+        0.076
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.72,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.93,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.36,
+        0.075
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      0.36,
+      0.082
+    ]
+  },
+  "notes": "Reference: Indian backlit acrylic LED glow-sign box (2.0x0.72m) with aluminum bezel and night-bloom emissive face. Artwork: signage/shop_flex_salon_a at 128px (justified for text legibility). Standard backlit glow-sign frame with aluminum bezel."
+}

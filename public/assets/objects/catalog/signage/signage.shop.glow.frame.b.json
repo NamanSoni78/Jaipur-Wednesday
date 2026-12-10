@@ -1,0 +1,289 @@
+{
+  "id": "signage.shop.glow.frame.b",
+  "label": "Double-Sided Glowing Shop Lightbox",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "shop",
+    "led",
+    "emissive",
+    "night",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.64,
+    0.68,
+    0.256
+  ],
+  "materials": [
+    {
+      "tex": "signage/shop_led_pharmacy_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0,
+      "emissive": "#7affb2",
+      "emissiveIntensity": 1.8
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#2e3632",
+      "roughness": 0.38,
+      "metalness": 0.72
+    },
+    {
+      "color": "#7affb2",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#7affb2",
+      "emissiveIntensity": 2.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "deep_green",
+      "partColors": [
+        null,
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        null,
+        "#c98a2a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f82",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.34,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.63,
+        0.04,
+        0.165
+      ],
+      "pos": [
+        0,
+        0.02,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.63,
+        0.04,
+        0.165
+      ],
+      "pos": [
+        0,
+        0.66,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.68,
+        0.165
+      ],
+      "pos": [
+        -0.8,
+        0.34,
+        0.005
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.53,
+        0.61
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.022,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.638,
+        0.076
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.022,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.042,
+        0.076
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.12,
+        0.06
+      ],
+      "pos": [
+        -0.576,
+        0.34,
+        -0.098
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.53,
+        0.61
+      ],
+      "pos": [
+        0,
+        0.34,
+        -0.075
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.34,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.53,
+        0.61
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.024,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.638,
+        0.076
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.34,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.53,
+        0.61
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.075
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      0.34,
+      0.082
+    ]
+  },
+  "notes": "Reference: Indian backlit acrylic LED glow-sign box (1.6x0.68m) with aluminum bezel and night-bloom emissive face. Artwork: signage/shop_led_pharmacy_a at 128px (justified for text legibility). Double-sided corridor/arcade backlit lightbox."
+}
