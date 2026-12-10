@@ -1,0 +1,191 @@
+{
+  "id": "micro_details.penetration.conduit.vertical.single",
+  "label": "Vertical PVC Electrical Conduit Run (2.5m Single)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_penetrations",
+    "electrical",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.08,
+    2.505,
+    0.088
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#b8b4aa",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/galvanized_metal_a",
+      "color": "#b8bec4",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "pvc_grey",
+      "partColors": [
+        "#8e9499",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_beige",
+      "partColors": [
+        "#b8b09c",
+        null
+      ]
+    },
+    {
+      "name": "chuna_painted",
+      "partColors": [
+        "#dcd5c5",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_painted",
+      "partColors": [
+        "#d98998",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        2.5
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.022
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.017,
+        0.017,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.022
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.018,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.018,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.018,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.6,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.018,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        2.25,
+        0.018
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        2.5
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.022
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        2.5
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.022
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      1.25,
+      0.0
+    ]
+  },
+  "notes": "Surface-mounted 25mm single PVC electrical conduit run (2.5m) with galvanized saddle clips. Ref: Jaipur exterior retrofit wiring."
+}

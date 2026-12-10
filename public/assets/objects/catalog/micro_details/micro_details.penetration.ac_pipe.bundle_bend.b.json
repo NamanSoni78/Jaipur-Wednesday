@@ -1,0 +1,300 @@
+{
+  "id": "micro_details.penetration.ac_pipe.bundle_bend.b",
+  "label": "Split-AC Angled Wall-to-Condenser Pipe Run",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_penetrations",
+    "ac",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.05,
+    1.023,
+    0.182
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#d4d0c5",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#9ea4aa",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9e9b93",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#222428",
+      "roughness": 0.62,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "beige_wrap",
+      "partColors": [
+        "#d4d0c5",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "black_wrap",
+      "partColors": [
+        "#2c2e32",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_dusty",
+      "partColors": [
+        "#9a9e9f",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        -0.45,
+        0.948,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.45,
+          0.948,
+          0.02
+        ],
+        [
+          -0.45,
+          0.948,
+          0.06
+        ],
+        [
+          -0.15,
+          0.848,
+          0.04
+        ],
+        [
+          0.22,
+          0.448,
+          0.035
+        ],
+        [
+          0.22,
+          0.028,
+          0.035
+        ]
+      ],
+      "r": 0.026,
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.42,
+          0.908,
+          0.02
+        ],
+        [
+          -0.42,
+          0.908,
+          0.05
+        ],
+        [
+          -0.12,
+          0.798,
+          0.035
+        ],
+        [
+          0.26,
+          0.408,
+          0.03
+        ],
+        [
+          0.26,
+          0.028,
+          0.03
+        ]
+      ],
+      "r": 0.011,
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.02,
+        0.045
+      ],
+      "pos": [
+        0.24,
+        0.228,
+        0.024
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        -0.45,
+        0.948,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.45,
+          0.948,
+          0.02
+        ],
+        [
+          -0.45,
+          0.948,
+          0.06
+        ],
+        [
+          -0.15,
+          0.848,
+          0.04
+        ],
+        [
+          0.22,
+          0.448,
+          0.035
+        ],
+        [
+          0.22,
+          0.028,
+          0.035
+        ]
+      ],
+      "r": 0.026,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.42,
+          0.908,
+          0.02
+        ],
+        [
+          -0.42,
+          0.908,
+          0.05
+        ],
+        [
+          -0.12,
+          0.798,
+          0.035
+        ],
+        [
+          0.26,
+          0.408,
+          0.03
+        ],
+        [
+          0.26,
+          0.028,
+          0.03
+        ]
+      ],
+      "r": 0.011,
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        -0.45,
+        0.948,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.45,
+          0.948,
+          0.02
+        ],
+        [
+          -0.45,
+          0.948,
+          0.06
+        ],
+        [
+          -0.15,
+          0.848,
+          0.04
+        ],
+        [
+          0.22,
+          0.448,
+          0.035
+        ],
+        [
+          0.22,
+          0.028,
+          0.035
+        ]
+      ],
+      "r": 0.026,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Diagonal split-AC insulated copper line-set + drain hose curving from an interior wall bore to a lower balcony condenser unit. Ref: Jaipur apartments."
+}

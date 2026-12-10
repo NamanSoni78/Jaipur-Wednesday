@@ -1,0 +1,300 @@
+{
+  "id": "micro_details.penetration.conduit.tjunction.b",
+  "label": "Industrial Steel Conduit T-Junction Box",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_penetrations",
+    "electrical",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.91,
+    0.715,
+    0.138
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/galvanized_metal_a",
+      "color": "#9ca4ac",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#6e6660",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_grey",
+      "partColors": [
+        "#6c737a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#3f7f86",
+        null
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "rust_maroon",
+      "partColors": [
+        "#7a3028",
+        null
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        "#c89a38",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.11,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.058
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.05,
+        0.036
+      ],
+      "pos": [
+        -0.34,
+        0.65,
+        0.018
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.018,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.018
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.11,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.058
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.024
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.024
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.11,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.058
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.024
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.024
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.65,
+      0.0
+    ]
+  },
+  "notes": "Surface-mounted 3-way conduit junction box (11x11cm) branching left, right, and downward with saddle clamps. Ref: Jaipur commercial alleys."
+}

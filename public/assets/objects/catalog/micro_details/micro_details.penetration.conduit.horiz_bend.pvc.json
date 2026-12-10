@@ -1,0 +1,275 @@
+{
+  "id": "micro_details.penetration.conduit.horiz_bend.pvc",
+  "label": "Horizontal PVC Conduit Run with Corner Bend & Junction Box",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_penetrations",
+    "electrical",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.438,
+    0.387,
+    0.116
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#b8b4aa",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#72665e",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "pvc_grey",
+      "partColors": [
+        "#8e9499",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_beige",
+      "partColors": [
+        "#b8b09c",
+        null
+      ]
+    },
+    {
+      "name": "chuna_painted",
+      "partColors": [
+        "#dcd5c5",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_painted",
+      "partColors": [
+        "#d98998",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.2,
+          0.336,
+          0.022
+        ],
+        [
+          0.85,
+          0.336,
+          0.022
+        ],
+        [
+          0.95,
+          0.256,
+          0.022
+        ],
+        [
+          0.95,
+          0.016,
+          0.022
+        ]
+      ],
+      "r": 0.014,
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.044
+      ],
+      "pos": [
+        -0.15,
+        0.336,
+        0.024
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.01
+      ],
+      "pos": [
+        -0.15,
+        0.336,
+        0.048
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.055,
+        0.036
+      ],
+      "pos": [
+        -1.0,
+        0.336,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.055,
+        0.036
+      ],
+      "pos": [
+        -0.55,
+        0.336,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.055,
+        0.036
+      ],
+      "pos": [
+        0.25,
+        0.336,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.055,
+        0.036
+      ],
+      "pos": [
+        0.72,
+        0.336,
+        0.018
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.2,
+          0.336,
+          0.022
+        ],
+        [
+          0.85,
+          0.336,
+          0.022
+        ],
+        [
+          0.95,
+          0.256,
+          0.022
+        ],
+        [
+          0.95,
+          0.016,
+          0.022
+        ]
+      ],
+      "r": 0.014,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.044
+      ],
+      "pos": [
+        -0.15,
+        0.336,
+        0.024
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.2,
+          0.336,
+          0.022
+        ],
+        [
+          0.85,
+          0.336,
+          0.022
+        ],
+        [
+          0.95,
+          0.256,
+          0.022
+        ],
+        [
+          0.95,
+          0.016,
+          0.022
+        ]
+      ],
+      "r": 0.014,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.32,
+      0.0
+    ]
+  },
+  "notes": "2.2m horizontal pvc surface electrical conduit with 90-degree downward bend and circular screw-lid junction box. Ref: Jaipur shopfronts and residential corridors."
+}

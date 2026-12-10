@@ -1,0 +1,219 @@
+{
+  "id": "micro_details.plumbing.hopper.conical.a",
+  "label": "Galvanized Rainwater Hopper Head with Leaf Mesh",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "roof_plumbing",
+    "exterior",
+    "pipe",
+    "class:default"
+  ],
+  "bbox": [
+    0.34,
+    0.425,
+    0.62
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/galvanized_metal_a",
+      "color": "#c2c7cc",
+      "roughness": 0.45,
+      "metalness": 0.75
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#a86a50",
+      "roughness": 0.82,
+      "metalness": 0.5
+    },
+    {
+      "tex": "micro_details/mesh_vent_screen_cutout",
+      "color": "#b0b5ba",
+      "roughness": 0.6,
+      "metalness": 0.5,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_grey",
+      "partColors": [
+        "#6c737a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        "#33527a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rust_maroon",
+      "partColors": [
+        "#7a3028",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        "#c89a38",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.058,
+          0.16
+        ],
+        [
+          0.155,
+          0.38
+        ],
+        [
+          0.165,
+          0.42
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.14
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.06,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.12
+      ],
+      "pos": [
+        -0.1,
+        0.36,
+        0.07
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        0.14
+      ],
+      "mat": 2,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.058,
+          0.16
+        ],
+        [
+          0.155,
+          0.38
+        ],
+        [
+          0.165,
+          0.42
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.14
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.058,
+          0.16
+        ],
+        [
+          0.155,
+          0.38
+        ],
+        [
+          0.165,
+          0.42
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.14
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Conical galvanized sheet-metal rainwater collector hopper (32cm top dia x 42cm high) mounted under roof scupper with wire leaf screen. Ref: Jaipur old bungalows & schools."
+}

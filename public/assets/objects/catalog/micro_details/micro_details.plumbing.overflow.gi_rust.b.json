@@ -1,0 +1,270 @@
+{
+  "id": "micro_details.plumbing.overflow.gi_rust.b",
+  "label": "Rusted GI Overflow Elbow with Heavy Rust Trail",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "roof_plumbing",
+    "exterior",
+    "pipe",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.39,
+    1.765,
+    0.65
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#a86a50",
+      "roughness": 0.82,
+      "metalness": 0.5
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9e9b93",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/decal_rust_trail_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_rust",
+      "partColors": [
+        "#9c5236",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_iron",
+      "partColors": [
+        "#524640",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_over",
+      "partColors": [
+        "#c9858f",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.68,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          1.68,
+          0.02
+        ],
+        [
+          0.0,
+          1.68,
+          0.24
+        ],
+        [
+          0.0,
+          1.52,
+          0.3
+        ]
+      ],
+      "r": 0.02,
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.68,
+        0.08
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        1.62
+      ],
+      "pos": [
+        0.0,
+        0.82,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.68,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          1.68,
+          0.02
+        ],
+        [
+          0.0,
+          1.68,
+          0.24
+        ],
+        [
+          0.0,
+          1.52,
+          0.3
+        ]
+      ],
+      "r": 0.02,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.68,
+        0.08
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        1.62
+      ],
+      "pos": [
+        0.0,
+        0.82,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.68,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          1.68,
+          0.02
+        ],
+        [
+          0.0,
+          1.68,
+          0.24
+        ],
+        [
+          0.0,
+          1.52,
+          0.3
+        ]
+      ],
+      "r": 0.02,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        1.62
+      ],
+      "pos": [
+        0.0,
+        0.82,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      1.68,
+      0.0
+    ]
+  },
+  "notes": "Rusted 32mm galvanized iron tank overflow pipe with downward 90-degree elbow and heavy 1.6m vertical iron-oxide stain decal (2cm offset). Ref: older Jaipur residential blocks."
+}

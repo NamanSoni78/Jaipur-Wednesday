@@ -1,0 +1,234 @@
+{
+  "id": "micro_details.penetration.wire_entry.single.a",
+  "label": "Wall Wire Entry Bore-Hole with Mortar Seal",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_penetrations",
+    "cables",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.12,
+    0.491,
+    0.138
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#222428",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9e9b93",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d8d4ca",
+      "roughness": 0.65,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cement_grey",
+      "partColors": [
+        null,
+        "#9e9b93",
+        null
+      ]
+    },
+    {
+      "name": "white_putty",
+      "partColors": [
+        null,
+        "#dcd8ce",
+        null
+      ]
+    },
+    {
+      "name": "pink_patched",
+      "partColors": [
+        null,
+        "#d48a98",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.055,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.431,
+        0.013
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.431,
+          0.01
+        ],
+        [
+          0.0,
+          0.431,
+          0.055
+        ],
+        [
+          0.02,
+          0.261,
+          0.04
+        ],
+        [
+          0.0,
+          0.011,
+          0.02
+        ]
+      ],
+      "r": 0.009,
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.014,
+        0.022
+      ],
+      "pos": [
+        0.01,
+        0.171,
+        0.012
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.055,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.431,
+        0.013
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.431,
+          0.01
+        ],
+        [
+          0.0,
+          0.431,
+          0.055
+        ],
+        [
+          0.02,
+          0.261,
+          0.04
+        ],
+        [
+          0.0,
+          0.011,
+          0.02
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.055,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.431,
+        0.013
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.431,
+          0.01
+        ],
+        [
+          0.0,
+          0.431,
+          0.055
+        ],
+        [
+          0.02,
+          0.261,
+          0.04
+        ],
+        [
+          0.0,
+          0.011,
+          0.02
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.42,
+      0.0
+    ]
+  },
+  "notes": "Drilled masonry cable entry hole plugged with hand-pressed grey cement mortar and black service wire dropping with drip curve. Ref: Jaipur residential walls."
+}
