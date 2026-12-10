@@ -16,6 +16,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Engine } from "@/engine/engine";
 import { createEngine } from "@/engine/engine";
 import type {
+  BenchReport,
   EngineSettings,
   HudStats,
   LabParams,
@@ -85,6 +86,65 @@ function fmtClock(hours: number): string {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
+type QualityPresetId = "potato" | "balanced" | "cinema";
+
+const QUALITY_PRESETS: Record<
+  QualityPresetId,
+  {
+    label: string;
+    patch: Pick<
+      EngineSettings,
+      "renderDistance" | "pixelRatio" | "ao" | "bloom" | "shadows" | "shadowMapSize"
+    >;
+  }
+> = {
+  potato: {
+    label: "POTATO",
+    patch: {
+      renderDistance: 600,
+      pixelRatio: 1,
+      ao: false,
+      bloom: true,
+      shadows: false,
+      shadowMapSize: 1024,
+    },
+  },
+  balanced: {
+    label: "BALANCED",
+    patch: {
+      renderDistance: 1000,
+      pixelRatio: 1,
+      ao: true,
+      bloom: true,
+      shadows: true,
+      shadowMapSize: 2048,
+    },
+  },
+  cinema: {
+    label: "CINEMA",
+    patch: {
+      renderDistance: 2000,
+      pixelRatio: 1.5,
+      ao: true,
+      bloom: true,
+      shadows: true,
+      shadowMapSize: 2048,
+    },
+  },
+};
+
+function matchesPreset(s: EngineSettings, id: QualityPresetId): boolean {
+  const p = QUALITY_PRESETS[id].patch;
+  return (
+    s.renderDistance === p.renderDistance &&
+    s.pixelRatio === p.pixelRatio &&
+    s.ao === p.ao &&
+    s.bloom === p.bloom &&
+    s.shadows === p.shadows &&
+    (!p.shadows || s.shadowMapSize === p.shadowMapSize)
+  );
+}
+
 function fmtNum(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
@@ -148,6 +208,8 @@ function parseLabParams(search: string): LabParams | null {
   }
   const auto = flag("auto");
   if (auto !== undefined) lab.auto = auto;
+  const bench = flag("bench");
+  if (bench !== undefined) lab.bench = bench;
   if (Object.keys(lab).length === 0) return null; // only unknown params
   return lab;
 }
@@ -221,6 +283,7 @@ export default function GameShell() {
   const [showSettings, setShowSettings] = useState(false);
   const [showTravel, setShowTravel] = useState(false);
   const [showHelp, setShowHelp] = useState(true);
+  const [benchReport, setBenchReport] = useState<BenchReport | null>(null);
 
   /* ------------------------ engine lifecycle ------------------------ */
   useEffect(() => {
@@ -247,10 +310,11 @@ export default function GameShell() {
         setLandmarks(eng.getLandmarks());
 
         eng.on("progress", (p) => setProgress(p));
-        // QA Lab: ?auto=1 bypasses the title-screen click-through
-        eng.on("ready", () => setPhase(lab?.auto ? "entered" : "title"));
+        // QA Lab: ?auto=1 or ?bench=1 bypasses the title-screen click-through
+        eng.on("ready", () => setPhase(lab?.auto || lab?.bench ? "entered" : "title"));
         eng.on("lock", (l) => setLocked(l));
         eng.on("error", (e) => setError(e.message));
+        eng.on("benchDone", (r) => setBenchReport(r));
         eng.on("stats", (s) => {
           setStats(s);
           const cur = settingsRef.current;
@@ -360,6 +424,31 @@ export default function GameShell() {
     },
     [],
   );
+
+  const applyPreset = useCallback((id: QualityPresetId) => {
+    const cur = settingsRef.current;
+    if (!cur) return;
+    const next: EngineSettings = { ...cur, ...QUALITY_PRESETS[id].patch };
+    settingsRef.current = next;
+    setSettingsState(next);
+    engineRef.current?.applySettings(next);
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const downloadBench = useCallback(() => {
+    if (!benchReport) return;
+    const blob = new Blob([JSON.stringify(benchReport, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `jw-bench-rd${benchReport.settings.renderDistance}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, [benchReport]);
 
   const onEnter = () => {
     engine?.enter();
@@ -472,7 +561,44 @@ export default function GameShell() {
               <b>
                 <span ref={clockTextRef}>17:30</span>
               </b>
+              <span>MEM</span>
+              <b>
+                {stats
+                  ? `${stats.geoMemory ?? 0}G / ${stats.texMemory ?? 0}T${
+                      stats.jsHeapMb != null ? ` / ${stats.jsHeapMb}MB` : ""
+                    }`
+                  : "--"}
+              </b>
+              <span>BUILD</span>
+              <b>
+                {stats
+                  ? `${stats.workerBuildAvgMs ?? 0} / ${stats.workerBuildP95Ms ?? 0} ms`
+                  : "--"}
+              </b>
+              <span>UPLOAD</span>
+              <b>
+                {stats
+                  ? `${stats.uploadQueueDepth ?? 0} Q / ${stats.streamHitches ?? 0} H`
+                  : "--"}
+              </b>
+              <span>LAYERS</span>
+              <b>
+                {stats?.drawCallsByLayer
+                  ? `G${stats.drawCallsByLayer.ground} B${stats.drawCallsByLayer.buildings} Rf${stats.drawCallsByLayer.roofs} Rd${stats.drawCallsByLayer.roads} W${stats.drawCallsByLayer.water} P${
+                      stats.drawCallsByLayer.trees +
+                      stats.drawCallsByLayer.lights +
+                      stats.drawCallsByLayer.tanks
+                    }`
+                  : "--"}
+              </b>
             </div>
+            {benchReport ? (
+              <div style={{ marginTop: 8 }}>
+                <button type="button" className="jw-mini jw-mini-on" onClick={downloadBench}>
+                  BENCH DONE ({benchReport.summary.avgFps} FPS) - DOWNLOAD JSON
+                </button>
+              </div>
+            ) : null}
           </div>
 
           {/* compass */}
@@ -609,6 +735,20 @@ export default function GameShell() {
               </button>
             </div>
             <div className="jw-drawer-body">
+              <div className="jw-set-title">QUALITY PRESET</div>
+              <div className="jw-btnrow">
+                {(["potato", "balanced", "cinema"] as QualityPresetId[]).map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={`jw-mini${matchesPreset(settings, id) ? " jw-mini-on" : ""}`}
+                    onClick={() => applyPreset(id)}
+                  >
+                    {QUALITY_PRESETS[id].label}
+                  </button>
+                ))}
+              </div>
+
               <div className="jw-set-title">TIME OF DAY — {fmtClock(settings.timeOfDay)}</div>
               <input
                 className="jw-range"
@@ -682,6 +822,13 @@ export default function GameShell() {
                   onClick={() => applySetting("shadows", !settings.shadows)}
                 >
                   {settings.shadows ? "ON" : "OFF"}
+                </button>
+                <button
+                  type="button"
+                  className={`jw-mini${settings.shadowMapSize === 1024 ? " jw-mini-on" : ""}`}
+                  onClick={() => applySetting("shadowMapSize", 1024)}
+                >
+                  1024
                 </button>
                 <button
                   type="button"

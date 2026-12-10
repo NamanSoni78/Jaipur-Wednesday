@@ -14,6 +14,8 @@ import * as THREE from "three";
 import {
   DEFAULT_SETTINGS,
   SETTINGS_KEY,
+  type BenchReport,
+  type BenchSample,
   type EngineEvent,
   type EngineEventMap,
   type EngineSettings,
@@ -123,6 +125,8 @@ export async function createEngine(
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap; // BUG-0002: soft filter on hard edges
+  renderer.shadowMap.autoUpdate = false; // W13: throttle shadow redraws to camera/sun/R1 changes
+  renderer.shadowMap.needsUpdate = true;
   renderer.info.autoReset = false;
 
   const scene = new THREE.Scene();
@@ -216,6 +220,11 @@ export async function createEngine(
   const postfx: PostFXSystem = createPostFX(renderer, scene, camera, sw, sh, pixelRatio);
   // QA Lab: postfx starts with AO + bloom enabled regardless of settings,
   // so force the requested state explicitly (shadows: sun starts casting)
+  // Apply persisted/lab postfx and shadow settings cleanly on boot
+  postfx.setAO(settings.ao);
+  postfx.setBloom(settings.bloom);
+  sky.setShadowsEnabled(settings.shadows);
+  if (settings.shadowMapSize !== 2048) sky.setShadowMapSize(settings.shadowMapSize);
   if (lab) {
     if (lab.ao !== undefined) postfx.setAO(lab.ao);
     if (lab.bloom !== undefined) postfx.setBloom(lab.bloom);
@@ -330,6 +339,51 @@ export async function createEngine(
   let lastTimeEmitted = -1;
   const tmpDir = new THREE.Vector3();
 
+  // W13: shadow-map update throttling state
+  let shadowDirty = true;
+  let shadowSkipCounter = 0;
+  const SHADOW_MOVE_SQ_M = 16; // > 4 m camera move triggers shadow update
+  const SHADOW_SUN_EPS_RAD = 0.002; // ~0.11 deg sun movement threshold
+  const SHADOW_THROTTLE_FRAMES = 4;
+  const lastShadowPos = new THREE.Vector3(1e9, 1e9, 1e9);
+  const lastShadowSunDir = new THREE.Vector3(0, 1, 0);
+
+  // W13: frustum scratch for per-layer draw-call breakdown (zero GC)
+  const _projScreenMat = new THREE.Matrix4();
+  const _frustum = new THREE.Frustum();
+
+  // W13: ?bench=1 auto-orbit benchmark harness (60 s fixed-radius orbit)
+  const BENCH_DURATION_S = 60;
+  const BENCH_RADIUS_M = 260;
+  const benchCenterX = lab?.pos ? camera.position.x : lab?.spawn ? camera.position.x : jalMahal.x;
+  const benchCenterZ = lab?.pos ? camera.position.z : lab?.spawn ? camera.position.z : jalMahal.z;
+  const benchCenterY = heightAt(benchCenterX, benchCenterZ);
+  const bench = {
+    active: Boolean(lab?.bench),
+    done: false,
+    elapsedS: 0,
+    nextSampleS: 1,
+    samples: [] as BenchSample[],
+    frameMsHistory: [] as number[],
+  };
+  if (bench.active) {
+    intro.active = false;
+    intro.done = true;
+    const bx = benchCenterX + BENCH_RADIUS_M;
+    const bz = benchCenterZ;
+    camera.position.set(bx, heightAt(bx, bz) + 80, bz);
+    camera.lookAt(benchCenterX, benchCenterY + 15, benchCenterZ);
+    freeCam.syncFromCamera(camera);
+  }
+
+  function readJsHeapMb(): number | null {
+    const perf = performance as Performance & { memory?: { usedJSHeapSize?: number } };
+    if (perf.memory && typeof perf.memory.usedJSHeapSize === "number") {
+      return Math.round((perf.memory.usedJSHeapSize / (1024 * 1024)) * 10) / 10;
+    }
+    return null;
+  }
+
   /* ---------------- relight ---------------- */
   function applyTime(): void {
     sky.setTimeOfDay(timeOfDay);
@@ -403,6 +457,13 @@ export async function createEngine(
   window.addEventListener("resize", onResize);
 
   /* ---------------- stats ---------------- */
+  function computeLayerCalls() {
+    camera.updateMatrixWorld();
+    _projScreenMat.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    _frustum.setFromProjectionMatrix(_projScreenMat);
+    return streamer.getLayerDrawCalls(_frustum);
+  }
+
   function emitStats(): void {
     const info = renderer.info;
     const st = streamer.getStats();
@@ -429,21 +490,90 @@ export async function createEngine(
       speedKmh: freeCam.speedKmh(),
       timeOfDay,
       heading: freeCam.headingDeg(),
+      drawCallsByLayer: computeLayerCalls(),
+      geoMemory: info.memory.geometries,
+      texMemory: info.memory.textures,
+      workerBuildAvgMs: Math.round(st.workerBuildAvgMs * 10) / 10,
+      workerBuildP95Ms: Math.round(st.workerBuildP95Ms * 10) / 10,
+      uploadQueueDepth: st.uploadQueueDepth,
+      maxUploadQueueDepth: st.maxUploadQueueDepth,
+      streamHitches: st.streamHitches,
+      jsHeapMb: readJsHeapMb(),
     };
     bus.emit("stats", stats);
+  }
+
+  function finalizeBench(): void {
+    bench.active = false;
+    bench.done = true;
+    const samples = bench.samples;
+    const st = streamer.getStats();
+    const fpsArr = samples.map((s) => s.fps).sort((a, b) => a - b);
+    const frameArr = bench.frameMsHistory.slice().sort((a, b) => a - b);
+    const avg = (arr: number[]) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0);
+    const heaps = samples.map((s) => s.jsHeapMb).filter((v): v is number => v !== null);
+    const geos = samples.map((s) => s.geoMemory);
+    const report: BenchReport = {
+      version: manifest.version || "V0.11.1-w13",
+      timestamp: new Date().toISOString(),
+      durationS: BENCH_DURATION_S,
+      settings: {
+        renderDistance: settings.renderDistance,
+        pixelRatio,
+        shadows: settings.shadows,
+        shadowMapSize: settings.shadowMapSize,
+        ao: settings.ao,
+        bloom: settings.bloom,
+      },
+      summary: {
+        avgFps: Math.round(avg(fpsArr) * 10) / 10,
+        p05Fps: fpsArr[Math.floor(fpsArr.length * 0.05)] ?? 0,
+        avgFrameMs: Math.round(avg(frameArr) * 10) / 10,
+        p95FrameMs: Math.round((frameArr[Math.min(frameArr.length - 1, Math.floor(frameArr.length * 0.95))] ?? 0) * 10) / 10,
+        avgTriangles: Math.round(avg(samples.map((s) => s.triangles))),
+        maxTriangles: samples.length ? Math.max(...samples.map((s) => s.triangles)) : 0,
+        avgDrawCalls: Math.round(avg(samples.map((s) => s.drawCalls)) * 10) / 10,
+        maxDrawCalls: samples.length ? Math.max(...samples.map((s) => s.drawCalls)) : 0,
+        drawCallsByLayer: computeLayerCalls(),
+        workerBuildAvgMs: Math.round(st.workerBuildAvgMs * 10) / 10,
+        workerBuildP95Ms: Math.round(st.workerBuildP95Ms * 10) / 10,
+        maxUploadQueueDepth: st.maxUploadQueueDepth,
+        streamHitches: st.streamHitches,
+        geoMemoryStart: geos[0] ?? renderer.info.memory.geometries,
+        geoMemoryPeak: geos.length ? Math.max(...geos) : renderer.info.memory.geometries,
+        geoMemoryEnd: geos[geos.length - 1] ?? renderer.info.memory.geometries,
+        jsHeapStartMb: heaps.length ? heaps[0] : null,
+        jsHeapPeakMb: heaps.length ? Math.max(...heaps) : null,
+        jsHeapEndMb: heaps.length ? heaps[heaps.length - 1] : null,
+      },
+      samples,
+    };
+    console.info("[JW_BENCH_JSON]", JSON.stringify(report));
+    (window as unknown as Record<string, unknown>).__jwBenchResult = report;
+    bus.emit("benchDone", report);
   }
 
   /* ---------------- frame loop ---------------- */
   const frame = (now: number) => {
     if (disposed) return;
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.05, Math.max(0.0001, (now - lastT) / 1000));
+    const rawFrameMs = Math.max(0.1, now - lastT);
+    const dt = Math.min(0.05, Math.max(0.0001, rawFrameMs / 1000));
     lastT = now;
     elapsed += dt;
     fps = fps * 0.92 + (1 / dt) * 0.08;
 
-    // camera control: teleport > intro > freecam
-    if (teleport.active) {
+    // camera control: bench > teleport > intro > freecam
+    if (bench.active) {
+      bench.elapsedS += rawFrameMs / 1000;
+      bench.frameMsHistory.push(rawFrameMs);
+      const theta = (bench.elapsedS / BENCH_DURATION_S) * Math.PI * 2;
+      const bx = benchCenterX + Math.cos(theta) * BENCH_RADIUS_M;
+      const bz = benchCenterZ + Math.sin(theta) * BENCH_RADIUS_M;
+      camera.position.set(bx, heightAt(bx, bz) + 80, bz);
+      camera.lookAt(benchCenterX, benchCenterY + 15, benchCenterZ);
+      freeCam.syncFromCamera(camera);
+    } else if (teleport.active) {
       teleport.update(dt);
     } else if (intro.active) {
       updateIntro(dt);
@@ -457,13 +587,37 @@ export async function createEngine(
       applyTime();
     }
 
-    // streaming
+    // streaming + adaptive frame-time-aware geometry upload
     camera.getWorldDirection(tmpDir);
     streamer.update(camera.position, tmpDir, elapsed);
-    streamer.processUploads();
+    streamer.processUploads(rawFrameMs);
 
-    // sky + environment (PMREM refresh spread out, at most every 2 s)
-    sky.updateShadow(camera);
+    // sky + throttled shadow map redraw (W13):
+    // Ring-1 chunks are the only shadow casters. Skip redundant shadow-pass
+    // redraws when camera & sun are stationary; update immediately on R1
+    // chunk changes or settings changes, or every N frames during motion.
+    const r1Changed = streamer.consumeRing1Dirty();
+    if (settings.shadows) {
+      const camMoved = camera.position.distanceToSquared(lastShadowPos) > SHADOW_MOVE_SQ_M;
+      const sunMoved = sky.state.sunDir.angleTo(lastShadowSunDir) > SHADOW_SUN_EPS_RAD;
+      if (shadowDirty || r1Changed) {
+        sky.updateShadow(camera);
+        renderer.shadowMap.needsUpdate = true;
+        lastShadowPos.copy(camera.position);
+        lastShadowSunDir.copy(sky.state.sunDir);
+        shadowDirty = false;
+        shadowSkipCounter = 0;
+      } else if (camMoved || sunMoved) {
+        shadowSkipCounter++;
+        if (shadowSkipCounter >= SHADOW_THROTTLE_FRAMES) {
+          sky.updateShadow(camera);
+          renderer.shadowMap.needsUpdate = true;
+          lastShadowPos.copy(camera.position);
+          lastShadowSunDir.copy(sky.state.sunDir);
+          shadowSkipCounter = 0;
+        }
+      }
+    }
     if (sky.environmentDirty && now - lastEnvT > 2000) {
       lastEnvT = now;
       sky.updateEnvironment(renderer, scene);
@@ -476,6 +630,34 @@ export async function createEngine(
     postfx.setBloomStrength(sky.state.bloom);
     renderer.info.reset();
     postfx.render();
+
+    // W13: ?bench=1 1 Hz sampling & 60 s finalize
+    if (bench.active) {
+      if (bench.elapsedS >= bench.nextSampleS) {
+        bench.nextSampleS = Math.floor(bench.elapsedS) + 1;
+        const stB = streamer.getStats();
+        bench.samples.push({
+          tS: Math.round(bench.elapsedS * 10) / 10,
+          fps: Math.round(fps * 10) / 10,
+          frameMs: Math.round(rawFrameMs * 10) / 10,
+          triangles: renderer.info.render.triangles,
+          drawCalls: renderer.info.render.calls,
+          chunksR1: stB.r1,
+          chunksR2: stB.r2,
+          chunksR3: stB.r3,
+          geoMemory: renderer.info.memory.geometries,
+          texMemory: renderer.info.memory.textures,
+          workerBuildAvgMs: Math.round(stB.workerBuildAvgMs * 10) / 10,
+          workerBuildP95Ms: Math.round(stB.workerBuildP95Ms * 10) / 10,
+          uploadQueueDepth: stB.uploadQueueDepth,
+          streamHitches: stB.streamHitches,
+          jsHeapMb: readJsHeapMb(),
+        });
+      }
+      if (bench.elapsedS >= BENCH_DURATION_S) {
+        finalizeBench();
+      }
+    }
 
     // HUD throttles
     minimap.update(camera.position.x, camera.position.z, freeCam.headingDeg());
@@ -546,6 +728,7 @@ export async function createEngine(
           timeOfDay = next.timeOfDay;
         }
         applyTime();
+        shadowDirty = true;
       }
       if (next.renderDistance !== prev.renderDistance) {
         streamer.setRenderDistance(next.renderDistance);
@@ -563,9 +746,11 @@ export async function createEngine(
       }
       if (next.shadows !== prev.shadows) {
         sky.setShadowsEnabled(next.shadows);
+        shadowDirty = true;
       }
       if (next.shadowMapSize !== prev.shadowMapSize) {
         sky.setShadowMapSize(next.shadowMapSize);
+        shadowDirty = true;
       }
       if (next.ao !== prev.ao) postfx.setAO(next.ao);
       if (next.bloom !== prev.bloom) postfx.setBloom(next.bloom);
