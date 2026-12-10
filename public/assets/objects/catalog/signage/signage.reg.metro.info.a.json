@@ -1,0 +1,237 @@
+{
+  "id": "signage.reg.metro.info.a",
+  "label": "Jaipur Metro Pink Line Illuminated Pylon Sign",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "transit",
+    "metro",
+    "emissive",
+    "night",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.76,
+    3.16,
+    0.44
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_metro_a",
+      "color": "#ffffff",
+      "roughness": 0.32,
+      "metalness": 0.0,
+      "emissive": "#ff85b3",
+      "emissiveIntensity": 1.5
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c2185b",
+      "roughness": 0.35,
+      "metalness": 0.6
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_line",
+      "partColors": [
+        null,
+        "#c2185b",
+        null
+      ]
+    },
+    {
+      "name": "orange_line",
+      "partColors": [
+        null,
+        "#e65100",
+        null
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        null,
+        "#374151",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.24,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        2.85,
+        0.22
+      ],
+      "pos": [
+        0,
+        1.66,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.08,
+        0.26
+      ],
+      "pos": [
+        0,
+        3.12,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        1.15
+      ],
+      "pos": [
+        0,
+        2.35,
+        0.114
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        1.15
+      ],
+      "pos": [
+        0,
+        2.35,
+        -0.114
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.24,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        2.85,
+        0.22
+      ],
+      "pos": [
+        0,
+        1.66,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.08,
+        0.26
+      ],
+      "pos": [
+        0,
+        3.12,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        1.15
+      ],
+      "pos": [
+        0,
+        2.35,
+        0.114
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        2.85,
+        0.22
+      ],
+      "pos": [
+        0,
+        1.66,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        1.15
+      ],
+      "pos": [
+        0,
+        2.35,
+        0.114
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      2.35,
+      0.15
+    ]
+  },
+  "notes": "Reference: Jaipur Metro Pink Line backlit station entrance wayfinding totem (0.70x3.16m). Artwork: signage/reg_metro_a at 128px."
+}

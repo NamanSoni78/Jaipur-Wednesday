@@ -1,0 +1,217 @@
+{
+  "id": "signage.reg.ward.b",
+  "label": "Colony Sector Entrance Welcome Twin-Pole Board",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "civic",
+    "colony",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.9,
+    3.07,
+    0.4
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_ward_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#0d4a8a",
+      "roughness": 0.62,
+      "metalness": 0.62
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue",
+      "partColors": [
+        null,
+        "#0d4a8a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f80",
+        null
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        null,
+        "#1b5e36",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.22,
+        0.4
+      ],
+      "pos": [
+        -1.25,
+        0.11,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.06,
+        2.85
+      ],
+      "pos": [
+        -1.25,
+        1.62,
+        0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.8,
+        0.78,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.68,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.68,
+        0.68
+      ],
+      "pos": [
+        0,
+        2.68,
+        0.045
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.68,
+        0.68
+      ],
+      "pos": [
+        0,
+        2.68,
+        -0.045
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.06,
+        2.85
+      ],
+      "pos": [
+        -1.25,
+        1.62,
+        0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.8,
+        0.78,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.68,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.68,
+        0.68
+      ],
+      "pos": [
+        0,
+        2.68,
+        0.045
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.8,
+        0.78,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.68,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.68,
+        0.68
+      ],
+      "pos": [
+        0,
+        2.68,
+        0.045
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Residential colony sector entrance board (Malviya Nagar / Vaishali Nagar style, 2.8m wide)."
+}

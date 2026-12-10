@@ -1,0 +1,250 @@
+{
+  "id": "signage.reg.street.heritage.a",
+  "label": "Pink Sandstone Heritage Monument Direction Sign",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "heritage",
+    "walled_city",
+    "wayfinding",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.05,
+    2.81,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_heritage_dir_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#c96f80",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d4a437",
+      "roughness": 0.35,
+      "metalness": 0.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f80",
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        null,
+        "#a85242",
+        null
+      ]
+    },
+    {
+      "name": "ochre_stone",
+      "partColors": [
+        null,
+        "#c99562",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        2.3,
+        0.24
+      ],
+      "pos": [
+        0,
+        1.38,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.46,
+        0.1
+      ],
+      "pos": [
+        0,
+        2.15,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.94,
+        0.36
+      ],
+      "pos": [
+        0,
+        2.15,
+        0.175
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.14,
+          0
+        ],
+        [
+          0.16,
+          0.08
+        ],
+        [
+          0.08,
+          0.18
+        ],
+        [
+          0.01,
+          0.28
+        ]
+      ],
+      "pos": [
+        0,
+        2.53,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        2.3,
+        0.24
+      ],
+      "pos": [
+        0,
+        1.38,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.46,
+        0.1
+      ],
+      "pos": [
+        0,
+        2.15,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.94,
+        0.36
+      ],
+      "pos": [
+        0,
+        2.15,
+        0.175
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        2.3,
+        0.24
+      ],
+      "pos": [
+        0,
+        1.38,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.46,
+        0.1
+      ],
+      "pos": [
+        0,
+        2.15,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.94,
+        0.36
+      ],
+      "pos": [
+        0,
+        2.15,
+        0.175
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Jaipur Tourism pink-sandstone pillar heritage monument direction sign with brass finial (2.8m tall)."
+}

@@ -1,0 +1,186 @@
+{
+  "id": "signage.reg.houseno.b",
+  "label": "Rajasthani Pink Ceramic Tile House Number (108)",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "exterior",
+    "class:default",
+    "houseno",
+    "heritage",
+    "residential"
+  ],
+  "bbox": [
+    0.28,
+    0.22,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_houseno_b",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#c96f80",
+      "roughness": 0.55,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#c96f80"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#e2d9c6",
+        "#5c5a55"
+      ]
+    },
+    {
+      "name": "rusted_edge",
+      "partColors": [
+        "#d6cab8",
+        "#6e4736"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.22,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.25,
+        0.19
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.11,
+        0.19,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.11,
+        0.03,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.22,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.25,
+        0.19
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.22,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.25,
+        0.19
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Hand-painted Jaipur pink ceramic tile house number plaque (28x22cm)."
+}
