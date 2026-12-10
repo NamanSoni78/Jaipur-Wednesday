@@ -1,0 +1,206 @@
+{
+  "id": "rooftop.solar.inverter",
+  "label": "Solar Inverter + DC Conduit",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "solar",
+    "power",
+    "utility",
+    "hardware",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.84,
+    1.91,
+    0.23
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d8d4cc",
+      "roughness": 0.5,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/steel_galv_a",
+      "color": "#c8ccd0",
+      "roughness": 0.45,
+      "metalness": 0.75
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#8a5a2a",
+      "roughness": 0.6,
+      "metalness": 0.4
+    },
+    {
+      "color": "#14161a",
+      "roughness": 0.8,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "white",
+      "partColors": [
+        "#d8d4cc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.6,
+        0.18
+      ],
+      "pos": [
+        -0.203,
+        1.1,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.12
+      ],
+      "pos": [
+        -0.203,
+        1.3200000000000003,
+        0.087
+      ],
+      "mat": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          1.7,
+          0.1
+        ],
+        [
+          0,
+          2.1,
+          0.1
+        ],
+        [
+          0.6,
+          2.1,
+          0.1
+        ]
+      ],
+      "r": 0.016,
+      "mat": 1,
+      "seg": 4,
+      "pos": [
+        -0.203,
+        -0.29999999999999993,
+        -0.008
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          1.1,
+          0.1
+        ],
+        [
+          0,
+          0.7,
+          0.1
+        ]
+      ],
+      "r": 0.016,
+      "mat": 1,
+      "seg": 4,
+      "pos": [
+        -0.203,
+        -0.29999999999999993,
+        -0.008
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        1.8,
+        0.06
+      ],
+      "pos": [
+        0.03699999999999998,
+        0.9,
+        -0.008
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.6,
+        0.18
+      ],
+      "pos": [
+        -0.203,
+        1.1,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.5
+      ],
+      "pos": [
+        -0.203,
+        1.15,
+        0.092
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.6,
+        0.2
+      ],
+      "pos": [
+        -0.203,
+        1.1,
+        -0.008
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Grid-tie inverter on the stair-room wall: IP65 box + DC conduit from the array + earthing strip. Ref: 3kW Growatt/Su-Kam wall units."
+}

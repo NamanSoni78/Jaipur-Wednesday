@@ -1,0 +1,126 @@
+{
+  "id": "rooftop.solar.panel.lean",
+  "label": "Spare PV Panel Leaning on Parapet",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "solar",
+    "spare",
+    "utility",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.51,
+    1.65,
+    2.12
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/solar_mono_dusty_a",
+      "color": "#8a94a0",
+      "roughness": 0.3,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty",
+      "partColors": [
+        "#8a94a0",
+        null
+      ]
+    },
+    {
+      "name": "black",
+      "partColors": [
+        "#101014",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.04,
+        2.28
+      ],
+      "pos": [
+        0.18250000000000005,
+        1.14,
+        5.551115123125783e-17
+      ],
+      "mat": 0,
+      "rot": [
+        -24,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.5,
+        0.06
+      ],
+      "pos": [
+        -0.7175,
+        0.25,
+        -0.6199999999999999
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.05,
+        2.28
+      ],
+      "pos": [
+        0.18250000000000005,
+        1.14,
+        5.551115123125783e-17
+      ],
+      "rot": [
+        -24,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.06,
+        2.28
+      ],
+      "pos": [
+        0.18250000000000005,
+        1.14,
+        5.551115123125783e-17
+      ],
+      "rot": [
+        -24,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Spare/replacement module leaned against the parapet — waiting for the electrician who promised to come Tuesday."
+}
