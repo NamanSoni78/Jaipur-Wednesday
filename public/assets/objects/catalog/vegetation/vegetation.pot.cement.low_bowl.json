@@ -1,0 +1,152 @@
+{
+  "id": "vegetation.pot.cement.low_bowl",
+  "label": "Cement Planter (low_bowl)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "cement",
+    "garden",
+    "modern",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.45,
+    0.16,
+    0.45
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/cement_pot_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4a3a2e",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e8e4dc",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d98a9a",
+        null
+      ]
+    },
+    {
+      "name": "stained",
+      "partColors": [
+        "#b0a890",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.009,
+          0.0
+        ],
+        [
+          0.126,
+          0.004
+        ],
+        [
+          0.144,
+          0.036
+        ],
+        [
+          0.189,
+          0.117
+        ],
+        [
+          0.2205,
+          0.153
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.17199,
+        0.17199,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.144,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.009,
+          0.0
+        ],
+        [
+          0.126,
+          0.004
+        ],
+        [
+          0.144,
+          0.036
+        ],
+        [
+          0.189,
+          0.117
+        ],
+        [
+          0.2205,
+          0.153
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.187,
+        0.221,
+        0.153
+      ],
+      "pos": [
+        0,
+        0.077,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: cast-cement planters of traffic islands and new colonies; raw grey, water-stained. Soil disc on top."
+}

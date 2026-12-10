@@ -1,0 +1,246 @@
+{
+  "id": "vegetation.bush.untrimmed.scrub.medium",
+  "label": "Untrimmed Leafy Bush (medium)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "bush",
+    "exterior",
+    "wild",
+    "scrub",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.68,
+    1.2,
+    1.46
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bush_leafy_cutout",
+      "color": "#c8c8a0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#4a5c38",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_green",
+      "partColors": [
+        "#d0d8b0",
+        null
+      ]
+    },
+    {
+      "name": "dry_olive",
+      "partColors": [
+        "#e0d8b0",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        "#a8c898",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "sphere",
+      "size": [
+        0.5249999999999999
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.68,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.672,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.68,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.672,
+        0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.512,
+        0.945
+      ],
+      "pos": [
+        0,
+        0.651,
+        0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.84
+      ],
+      "pos": [
+        0.21,
+        0.493,
+        0.14
+      ],
+      "rot": [
+        10,
+        25,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.5249999999999999
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.68,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.672,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.68,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.672,
+        0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.512,
+        0.945
+      ],
+      "pos": [
+        0,
+        0.651,
+        0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.5249999999999999
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.68,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.672,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: untrimmed roadside/plot-corner bush \u2014 the wild shrub of empty Jaipur plots: irregular, sparse at the base, dusty. Built as crossed cutout cards over a dark under-volume (sphere cluster). Spec: ~1.4m wide, 1.0m tall."
+}

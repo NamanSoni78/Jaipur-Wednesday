@@ -1,0 +1,277 @@
+{
+  "id": "vegetation.hedge.straight.low",
+  "label": "Trimmed Hedge Module 1m (low 0.6m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "garden",
+    "modular",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.02,
+    0.58,
+    0.53
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bush_leafy_cutout",
+      "color": "#9aa878",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#5a6b42",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_green",
+      "partColors": [
+        "#d0d8b0",
+        "#5f6b45"
+      ]
+    },
+    {
+      "name": "dry_olive",
+      "partColors": [
+        "#e0d8b0",
+        "#7a7a4e"
+      ]
+    },
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        "#a8c898",
+        "#4a5c38"
+      ]
+    },
+    {
+      "name": "kanti_dark",
+      "partColors": [
+        "#b8c8a0",
+        "#3e4e30"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.54,
+        0.41000000000000003
+      ],
+      "pos": [
+        0,
+        0.27,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.552
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.255
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.552
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.255
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.495
+      ],
+      "pos": [
+        0,
+        0.58,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.522,
+        0.42
+      ],
+      "pos": [
+        0.48,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.522,
+        0.42
+      ],
+      "pos": [
+        -0.48,
+        0.24,
+        0
+      ],
+      "rot": [
+        0,
+        270,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.54,
+        0.41000000000000003
+      ],
+      "pos": [
+        0,
+        0.27,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.552
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.255
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.552
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.255
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.495
+      ],
+      "pos": [
+        0,
+        0.58,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.552
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.255
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.495
+      ],
+      "pos": [
+        0,
+        0.58,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the trimmed hedge (kanti/cypress-mix) bounding every Jaipur garden, park and roundabout. Municipality trims to flat-top boxes roughly 0.8-1.2m tall. Module = 1m straight; interior box keeps the volume solid, leaf cards on both long faces + top give depth. Spec: 0.6m tall x 1.0m module (place side by side for runs)."
+}

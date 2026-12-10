@@ -1,0 +1,390 @@
+{
+  "id": "vegetation.tree.dead.snapped",
+  "label": "Dead Snapped-Top Tree (4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "dead",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    2.8,
+    4.37,
+    2.68
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_dead_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_bleached",
+      "partColors": [
+        null,
+        "#e8e2d8"
+      ]
+    },
+    {
+      "name": "dry_pale",
+      "partColors": [
+        null,
+        "#dcd0c0"
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        null,
+        "#c8b8a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.11,
+        2.8
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        -0.15
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.04,
+        1.908
+      ],
+      "pos": [
+        -0.5,
+        3.164,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.04,
+        1.813
+      ],
+      "pos": [
+        0.55,
+        3.08,
+        -0.2
+      ],
+      "rot": [
+        -18,
+        30,
+        -30
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.032,
+        1.717
+      ],
+      "pos": [
+        0.1,
+        3.136,
+        0.55
+      ],
+      "rot": [
+        -28,
+        0,
+        5
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.028,
+        1.24
+      ],
+      "pos": [
+        -0.2,
+        2.94,
+        -0.7
+      ],
+      "rot": [
+        -30,
+        -20,
+        12
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.8,
+        2.1
+      ],
+      "pos": [
+        0.0,
+        3.1,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.785
+      ],
+      "pos": [
+        0.0,
+        3.1,
+        0.0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.576,
+        1.995
+      ],
+      "pos": [
+        0.0,
+        3.1,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.24,
+        1.68
+      ],
+      "pos": [
+        0.4,
+        2.89,
+        0.0
+      ],
+      "rot": [
+        12,
+        35,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.11,
+        2.8
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        -0.15
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        -0.15
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        -0.15
+      ],
+      "rot": [
+        -18,
+        30,
+        -30
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.52,
+        1.89
+      ],
+      "pos": [
+        0.0,
+        3.1,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.52,
+        1.89
+      ],
+      "pos": [
+        0.0,
+        3.1,
+        0.0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.52,
+        1.89
+      ],
+      "pos": [
+        0.0,
+        3.1,
+        0.0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.165,
+        0.121,
+        2.8
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        -0.15
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.66,
+        2.205
+      ],
+      "pos": [
+        0.0,
+        3.1,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.527,
+        2.1
+      ],
+      "pos": [
+        -0.075,
+        3.1,
+        0.0
+      ],
+      "rot": [
+        -12,
+        65,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: drought-kikar dieback + electricity clearance \u2014 dead dry trees standing on Jaipur's outskirts: grey bleached trunk, snapped top, bare twisted twigs (vegetation/leaves_dead_cutout), no foliage. Strong silhouette for arid lanes and plots. Spec: H=4.2m."
+}

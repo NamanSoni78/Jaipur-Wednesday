@@ -1,0 +1,122 @@
+{
+  "id": "vegetation.pot.aged.bowl.small",
+  "label": "Aged Water-Stained Terracotta Pot (bowl)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "terracotta",
+    "aged",
+    "weathered",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.27,
+    0.1,
+    0.27
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "stained",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "heavily_aged",
+      "partColors": [
+        "#b8a890"
+      ]
+    },
+    {
+      "name": "painted_chipped",
+      "partColors": [
+        "#8fa8b8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0055,
+          0.0
+        ],
+        [
+          0.077,
+          0.004
+        ],
+        [
+          0.088,
+          0.022
+        ],
+        [
+          0.1155,
+          0.0715
+        ],
+        [
+          0.1348,
+          0.0935
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0055,
+          0.0
+        ],
+        [
+          0.077,
+          0.004
+        ],
+        [
+          0.088,
+          0.022
+        ],
+        [
+          0.1155,
+          0.0715
+        ],
+        [
+          0.1348,
+          0.0935
+        ]
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.135,
+        0.094
+      ],
+      "pos": [
+        0,
+        0.047,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: the unglazed terracotta matka-flower pot of every Jaipur nursery and courtyard \u2014 hand-thrown, warm red clay (vegetation/terracotta_a), aged pots get white water-stains (terracotta_aged_a). Classic shapes: tapered standard, tall, wide bowl, rimmed, surahi. Lathe profiles from real pot silhouettes; rim ring + base foot. The abandoned-pot look: white mineral streaks, damp base."
+}

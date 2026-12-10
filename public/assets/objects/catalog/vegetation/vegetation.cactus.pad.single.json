@@ -1,0 +1,111 @@
+{
+  "id": "vegetation.cactus.pad.single",
+  "label": "Prickly Pear Cactus Single Pad",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "cactus",
+    "arid",
+    "garden",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.57,
+    0.74,
+    0.57
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/cactus_pad_a",
+      "color": "#a8c8a0",
+      "roughness": 0.7,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_green",
+      "partColors": [
+        "#a8c8a0"
+      ]
+    },
+    {
+      "name": "pale_dry",
+      "partColors": [
+        "#c8c8a0"
+      ]
+    },
+    {
+      "name": "deep_green",
+      "partColors": [
+        "#88b088"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.26
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.28
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.28
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "seg": 3,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Echinopsis/Opuntia \u2014 cactus in pots and dry gardens (Rajasthan's arid climate suits them; common in police-station and highway plantations). Opuntia pads are flat ovals; tall columnar Euphorbia/Cereus in pots outside sarkari offices. Opuntia single pad ~0.55m; flattened cylinder + soil mound base."
+}

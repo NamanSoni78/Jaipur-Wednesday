@@ -1,0 +1,146 @@
+{
+  "id": "vegetation.pot.ceramic.maroon",
+  "label": "Glazed Ceramic Pot (maroon)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "ceramic",
+    "glazed",
+    "garden",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.26,
+    0.15,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_glaze_a",
+      "color": "#7a2e2e",
+      "roughness": 0.35,
+      "metalness": 0.05
+    },
+    {
+      "color": "#5a4a38",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "glossy",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "worn",
+      "partColors": [
+        "#e0d8cc",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.006,
+          0.0
+        ],
+        [
+          0.066,
+          0.004
+        ],
+        [
+          0.078,
+          0.03
+        ],
+        [
+          0.09,
+          0.108
+        ],
+        [
+          0.099,
+          0.12
+        ],
+        [
+          0.12,
+          0.135
+        ],
+        [
+          0.126,
+          0.15
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1008,
+        0.1008,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.006,
+          0.0
+        ],
+        [
+          0.066,
+          0.004
+        ],
+        [
+          0.078,
+          0.03
+        ],
+        [
+          0.09,
+          0.108
+        ],
+        [
+          0.099,
+          0.12
+        ]
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.107,
+        0.126,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: glazed ceramic pot from Jaipur's fancy nurseries (Bapu Nagar / C-Scheme garden shops) \u2014 glossy crackle glaze."
+}

@@ -1,0 +1,246 @@
+{
+  "id": "vegetation.bush.untrimmed.lantana.small",
+  "label": "Lantana Bush (small)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "bush",
+    "exterior",
+    "wild",
+    "lantana",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.08,
+    0.77,
+    0.94
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bush_lantana_cutout",
+      "color": "#c8c8a0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#4a5c38",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "orange_bloom",
+      "partColors": [
+        "#ffd8b0",
+        null
+      ]
+    },
+    {
+      "name": "dry_season",
+      "partColors": [
+        "#e0d8b0",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        "#a8c898",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "sphere",
+      "size": [
+        0.3375
+      ],
+      "pos": [
+        0,
+        0.3375,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        0.675
+      ],
+      "pos": [
+        0,
+        0.432,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        0.675
+      ],
+      "pos": [
+        0,
+        0.432,
+        0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.972,
+        0.608
+      ],
+      "pos": [
+        0,
+        0.419,
+        0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.81,
+        0.54
+      ],
+      "pos": [
+        0.135,
+        0.317,
+        0.09
+      ],
+      "rot": [
+        10,
+        25,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.3375
+      ],
+      "pos": [
+        0,
+        0.3375,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        0.675
+      ],
+      "pos": [
+        0,
+        0.432,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        0.675
+      ],
+      "pos": [
+        0,
+        0.432,
+        0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.972,
+        0.608
+      ],
+      "pos": [
+        0,
+        0.419,
+        0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.3375
+      ],
+      "pos": [
+        0,
+        0.3375,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        0.675
+      ],
+      "pos": [
+        0,
+        0.432,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: untrimmed roadside/plot-corner bush \u2014 the wild shrub of empty Jaipur plots: irregular, sparse at the base, dusty. Built as crossed cutout cards over a dark under-volume (sphere cluster). Spec: ~0.9m wide, 0.7m tall."
+}

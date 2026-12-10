@@ -1,0 +1,263 @@
+{
+  "id": "vegetation.hedge.corner.tall",
+  "label": "Trimmed Hedge Corner L (1.2m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "garden",
+    "modular",
+    "corner",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.5,
+    1.18,
+    1.04
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bush_leafy_cutout",
+      "color": "#9aa878",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#5a6b42",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_green",
+      "partColors": [
+        "#d0d8b0",
+        "#5f6b45"
+      ]
+    },
+    {
+      "name": "dry_olive",
+      "partColors": [
+        "#e0d8b0",
+        "#7a7a4e"
+      ]
+    },
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        "#a8c898",
+        "#4a5c38"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.14,
+        0.45999999999999996
+      ],
+      "pos": [
+        -0.25,
+        0.57,
+        0.2325
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45999999999999996,
+        1.14,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.57,
+        -0.0175
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.104
+      ],
+      "pos": [
+        -0.25,
+        0.6,
+        0.5125
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.104
+      ],
+      "pos": [
+        -0.25,
+        0.6,
+        -0.0475
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        0.84
+      ],
+      "pos": [
+        -0.73,
+        0.48,
+        0.2325
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        1.104
+      ],
+      "pos": [
+        0.28,
+        0.6,
+        -0.0175
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        0.54
+      ],
+      "pos": [
+        -0.25,
+        1.18,
+        0.2325
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        0.54
+      ],
+      "pos": [
+        0.25,
+        1.18,
+        -0.0175
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.14,
+        0.45999999999999996
+      ],
+      "pos": [
+        -0.25,
+        0.57,
+        0.2325
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45999999999999996,
+        1.14,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.57,
+        -0.0175
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.104
+      ],
+      "pos": [
+        -0.25,
+        0.6,
+        0.5125
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.104
+      ],
+      "pos": [
+        -0.25,
+        0.6,
+        0.5125
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the trimmed hedge (kanti/cypress-mix) bounding every Jaipur garden, park and roundabout. Municipality trims to flat-top boxes roughly 0.8-1.2m tall. Module = 1m straight; interior box keeps the volume solid, leaf cards on both long faces + top give depth. L-corner module for turning hedge runs at plot corners."
+}

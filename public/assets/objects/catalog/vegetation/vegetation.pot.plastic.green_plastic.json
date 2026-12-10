@@ -1,0 +1,124 @@
+{
+  "id": "vegetation.pot.plastic.green_plastic",
+  "label": "Plastic Nursery Pot (green_plastic)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "plastic",
+    "nursery",
+    "garden",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.21,
+    0.17,
+    0.21
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/plastic_pot_a",
+      "color": "#4a7a4a",
+      "roughness": 0.55,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#c8c0b4"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0055,
+          0.0
+        ],
+        [
+          0.055,
+          0.004
+        ],
+        [
+          0.0633,
+          0.011
+        ],
+        [
+          0.0825,
+          0.088
+        ],
+        [
+          0.088,
+          0.121
+        ],
+        [
+          0.0963,
+          0.143
+        ],
+        [
+          0.1018,
+          0.165
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0055,
+          0.0
+        ],
+        [
+          0.055,
+          0.004
+        ],
+        [
+          0.0633,
+          0.011
+        ],
+        [
+          0.0825,
+          0.088
+        ],
+        [
+          0.088,
+          0.121
+        ]
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.086,
+        0.102,
+        0.165
+      ],
+      "pos": [
+        0,
+        0.083,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: the ubiquitous cheap plastic nursery pot, stacked outside every Jaipur sabzi-adjacent nursery; sun-bleached fast."
+}

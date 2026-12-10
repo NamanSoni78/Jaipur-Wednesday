@@ -1,0 +1,121 @@
+{
+  "id": "vegetation.pot.growbag.medium",
+  "label": "Poly Grow Bag (medium)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "growbag",
+    "garden",
+    "rooftop",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.3,
+    0.32,
+    0.3
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/growbag_a",
+      "color": "#2a2a2a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4a3a2e",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#5a5a5a",
+        null
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        "#3a5a3a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.144,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.138,
+        0.138,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.305,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.144,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.144,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: rooftop-kitchen-garden poly grow bags (terrace vegetable culture of Jaipur); woven black geo-textile."
+}

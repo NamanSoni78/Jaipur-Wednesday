@@ -1,0 +1,246 @@
+{
+  "id": "vegetation.bush.flower.chandni.small",
+  "label": "Chandni Bush (White) (small)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "bush",
+    "flowering",
+    "garden",
+    "chandni",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.88,
+    0.61,
+    0.77
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bush_chandni_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#3e4e30",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_bloom",
+      "partColors": [
+        "#f8f0e8",
+        null
+      ]
+    },
+    {
+      "name": "ivory",
+      "partColors": [
+        "#e8e0d0",
+        null
+      ]
+    },
+    {
+      "name": "fresh_green",
+      "partColors": [
+        "#b8d8a0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "sphere",
+      "size": [
+        0.27999999999999997
+      ],
+      "pos": [
+        0,
+        0.28,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "rot": [
+        0,
+        55,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.81,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "rot": [
+        0,
+        110,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.704,
+        0.425
+      ],
+      "pos": [
+        0.1,
+        0.3,
+        0.06
+      ],
+      "rot": [
+        8,
+        30,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.27999999999999997
+      ],
+      "pos": [
+        0,
+        0.28,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "rot": [
+        0,
+        55,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.81,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "rot": [
+        0,
+        110,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.27999999999999997
+      ],
+      "pos": [
+        0,
+        0.28,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the flowering shrubs of Jaipur compounds \u2014 bougainvillea (bougainvillea, the MAGENTA fence-creeper, clipped into bushes on compound walls), gudhal hibiscus (red, temple offerings), chandni (white pinwheel flowers), jaswandi. Crossed cards over dark volume. Spec: ~0.9m x 0.5m."
+}

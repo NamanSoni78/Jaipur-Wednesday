@@ -1,0 +1,370 @@
+{
+  "id": "vegetation.tree.lollipop.old",
+  "label": "Old Pollarded Lollipop Tree (7m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.4,
+    7.36,
+    3.29
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_lollipop_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_regrowth",
+      "partColors": [
+        null,
+        "#c2e0b0"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        "#d8cfa0"
+      ]
+    },
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        null,
+        "#9cc89c"
+      ]
+    },
+    {
+      "name": "pre_monsoon_dry",
+      "partColors": [
+        null,
+        "#e0d098"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.16,
+        4.6
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        -0.25
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.4,
+        2.72
+      ],
+      "pos": [
+        0.0,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.89,
+        2.312
+      ],
+      "pos": [
+        0.0,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.128,
+        2.584
+      ],
+      "pos": [
+        0.0,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.72,
+        2.312
+      ],
+      "pos": [
+        0.0,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.89,
+        2.312
+      ],
+      "pos": [
+        0.3,
+        5.74,
+        0.3
+      ],
+      "rot": [
+        10,
+        25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.89,
+        2.312
+      ],
+      "pos": [
+        -0.3,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        -8,
+        115,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.16,
+        4.6
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        -0.25
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        2.3
+      ],
+      "pos": [
+        0.0,
+        3.91,
+        -0.25
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        2.3
+      ],
+      "pos": [
+        0.0,
+        3.91,
+        -0.25
+      ],
+      "rot": [
+        -18,
+        30,
+        -30
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.06,
+        2.448
+      ],
+      "pos": [
+        0.0,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.06,
+        2.448
+      ],
+      "pos": [
+        0.0,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.06,
+        2.448
+      ],
+      "pos": [
+        0.0,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.06,
+        2.448
+      ],
+      "pos": [
+        0.0,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.264,
+        0.176,
+        4.6
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        -0.25
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.23,
+        2.856
+      ],
+      "pos": [
+        0.0,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.068,
+        2.72
+      ],
+      "pos": [
+        -0.125,
+        5.74,
+        0.0
+      ],
+      "rot": [
+        -12,
+        65,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: roadside trees pollarded by the municipal committee \u2014 the 'lollipop' look of Indian city roads: trunk + few thick stubby branch knuckles + dense rounded regrown crown at one level. Common neem/pilkhan trees after the winter prune. Spec: H=7.2m."
+}

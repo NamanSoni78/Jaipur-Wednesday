@@ -1,0 +1,313 @@
+{
+  "id": "vegetation.pot.money.standard",
+  "label": "Potted Money Plant",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "garden",
+    "container",
+    "money",
+    "courtyard",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.34,
+    0.6,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/money_plant_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged",
+      "partColors": [
+        "#c8b8a8",
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e8e0d0",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d98a9a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.005,
+          0.0
+        ],
+        [
+          0.05,
+          0.004
+        ],
+        [
+          0.0575,
+          0.01
+        ],
+        [
+          0.075,
+          0.08
+        ],
+        [
+          0.08,
+          0.11
+        ],
+        [
+          0.0875,
+          0.13
+        ],
+        [
+          0.0925,
+          0.15
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07585,
+        0.07585,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.114
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.5
+      ],
+      "pos": [
+        0.114,
+        0.25,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        -0.114
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.5
+      ],
+      "pos": [
+        -0.114,
+        0.25,
+        -0.0
+      ],
+      "rot": [
+        0,
+        270,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.005,
+          0.0
+        ],
+        [
+          0.05,
+          0.004
+        ],
+        [
+          0.0575,
+          0.01
+        ],
+        [
+          0.075,
+          0.08
+        ],
+        [
+          0.08,
+          0.11
+        ],
+        [
+          0.0875,
+          0.13
+        ],
+        [
+          0.0925,
+          0.15
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07585,
+        0.07585,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.114
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.5
+      ],
+      "pos": [
+        0.114,
+        0.25,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.076,
+        0.092,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.107,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: potted money in a standard terracotta pot \u2014 the standard Jaipur courtyard/nursery look. Lathe pot + soil + plant cards. Pot color variants tint material 0 only."
+}

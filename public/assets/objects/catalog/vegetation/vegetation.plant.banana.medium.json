@@ -1,0 +1,360 @@
+{
+  "id": "vegetation.plant.banana.medium",
+  "label": "Banana Plant (medium)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "banana",
+    "garden",
+    "courtyard",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.46,
+    2.34,
+    1.65
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_a",
+      "color": "#b8c890",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_banana_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_lush",
+      "partColors": [
+        null,
+        "#b8e0a0"
+      ]
+    },
+    {
+      "name": "dusty_summer",
+      "partColors": [
+        null,
+        "#d0d0a8"
+      ]
+    },
+    {
+      "name": "wind_torn",
+      "partColors": [
+        null,
+        "#c0cc98"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.12,
+        1.32
+      ],
+      "pos": [
+        0,
+        0.66,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        0.28
+      ],
+      "rot": [
+        -38,
+        0.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        0.198,
+        1.61,
+        0.198
+      ],
+      "rot": [
+        -25,
+        45.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        0.28,
+        1.61,
+        0.0
+      ],
+      "rot": [
+        -38,
+        90.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        0.198,
+        1.61,
+        -0.198
+      ],
+      "rot": [
+        -25,
+        135.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        -0.28
+      ],
+      "rot": [
+        -38,
+        180.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        -0.198,
+        1.61,
+        -0.198
+      ],
+      "rot": [
+        -25,
+        225.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        -0.28,
+        1.61,
+        -0.0
+      ],
+      "rot": [
+        -38,
+        270.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        -0.198,
+        1.61,
+        0.198
+      ],
+      "rot": [
+        -25,
+        315.0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.12,
+        1.32
+      ],
+      "pos": [
+        0,
+        0.66,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        0.28
+      ],
+      "rot": [
+        -38,
+        0.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        0.198,
+        1.61,
+        0.198
+      ],
+      "rot": [
+        -25,
+        45.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        0.28,
+        1.61,
+        0.0
+      ],
+      "rot": [
+        -38,
+        90.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        0.8184
+      ],
+      "pos": [
+        0.198,
+        1.61,
+        -0.198
+      ],
+      "rot": [
+        -25,
+        135.0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.12,
+        1.32
+      ],
+      "pos": [
+        0,
+        0.66,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4520000000000002,
+        0.9239999999999999
+      ],
+      "pos": [
+        0,
+        1.44,
+        0
+      ],
+      "rot": [
+        -30,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4520000000000002,
+        0.9239999999999999
+      ],
+      "pos": [
+        0,
+        1.44,
+        0
+      ],
+      "rot": [
+        -30,
+        70,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Musa paradisiaca \u2014 banana in courtyards and kitchen gardens; pseudostem (lathe) + huge paddle leaves (cutout cards) radiating with torn wind-split edges. 2-3m. Spec: H=2.4m, 8 leaf cards."
+}

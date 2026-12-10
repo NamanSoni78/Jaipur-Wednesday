@@ -1,0 +1,406 @@
+{
+  "id": "vegetation.tree.neem.mature",
+  "label": "Neem Tree Mature (6.5m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    5.23,
+    7.14,
+    3.87
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_neem_v2_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        null,
+        "#9cc89c"
+      ]
+    },
+    {
+      "name": "fresh_green",
+      "partColors": [
+        null,
+        "#c2e0b0"
+      ]
+    },
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        null,
+        "#d8cfa0"
+      ]
+    },
+    {
+      "name": "pre_monsoon_dry",
+      "partColors": [
+        null,
+        "#e0d098"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.13,
+        3.2
+      ],
+      "pos": [
+        -0.0101,
+        1.6,
+        -0.2
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        2.31
+      ],
+      "pos": [
+        -0.0101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.57,
+        1.964
+      ],
+      "pos": [
+        -0.0101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.864,
+        2.195
+      ],
+      "pos": [
+        -0.0101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.36,
+        1.964
+      ],
+      "pos": [
+        -0.0101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.57,
+        1.617
+      ],
+      "pos": [
+        0.9139,
+        4.548,
+        0.5
+      ],
+      "rot": [
+        15,
+        18,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.57,
+        1.617
+      ],
+      "pos": [
+        -0.9341,
+        4.617,
+        -0.4
+      ],
+      "rot": [
+        -12,
+        160,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.604,
+        2.604
+      ],
+      "pos": [
+        0.0899,
+        6.165,
+        -0.0
+      ],
+      "rot": [
+        75,
+        30,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.31,
+        1.271
+      ],
+      "pos": [
+        0.4899,
+        4.271,
+        0.2
+      ],
+      "rot": [
+        12,
+        60,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.13,
+        3.2
+      ],
+      "pos": [
+        -0.0101,
+        1.6,
+        -0.2
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        1.6
+      ],
+      "pos": [
+        -0.0101,
+        2.72,
+        -0.2
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        1.6
+      ],
+      "pos": [
+        -0.0101,
+        2.72,
+        -0.2
+      ],
+      "rot": [
+        -18,
+        30,
+        -30
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.78,
+        2.079
+      ],
+      "pos": [
+        -0.0101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.78,
+        2.079
+      ],
+      "pos": [
+        -0.0101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.78,
+        2.079
+      ],
+      "pos": [
+        -0.0101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.78,
+        2.079
+      ],
+      "pos": [
+        -0.0101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.242,
+        0.143,
+        3.2
+      ],
+      "pos": [
+        -0.0101,
+        1.6,
+        -0.2
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.99,
+        2.425
+      ],
+      "pos": [
+        -0.0101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.79,
+        2.31
+      ],
+      "pos": [
+        -0.1101,
+        5.195,
+        -0.0
+      ],
+      "rot": [
+        -12,
+        65,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Azadirachta indica (neem), the default Jaipur street tree (roadside plantations everywhere). Urban specimens 5-8m, umbrella crown from ~2.5-3.5m, trunk dia 0.2-0.4m, dusty blue-green pinnate foliage. Trunk + forked branches (samples/bark_neem_a texture reused for batch compatibility) + 8-9 crossed alpha-cards (vegetation/leaves_neem_v2_cutout). LOD2: trunk + 2 crossed cards tilted -12deg for noon sun. Spec: H=6.5m canopy 4.2m."
+}

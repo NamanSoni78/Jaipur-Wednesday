@@ -1,0 +1,370 @@
+{
+  "id": "vegetation.tree.silveroak.old",
+  "label": "Silver Oak Old (12m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    4.2,
+    12.31,
+    4.37
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#b0a890",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_silveroak_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver",
+      "partColors": [
+        null,
+        "#e8e4dc"
+      ]
+    },
+    {
+      "name": "lush",
+      "partColors": [
+        null,
+        "#c8d4c8"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        "#e0d8c4"
+      ]
+    },
+    {
+      "name": "bloom",
+      "partColors": [
+        null,
+        "#ffc8a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.14,
+        6.5
+      ],
+      "pos": [
+        0.0,
+        3.25,
+        -0.3
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.2,
+        4.83
+      ],
+      "pos": [
+        0.0,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.57,
+        4.106
+      ],
+      "pos": [
+        0.0,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.864,
+        4.588
+      ],
+      "pos": [
+        0.0,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.36,
+        4.106
+      ],
+      "pos": [
+        0.0,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.36,
+        3.623
+      ],
+      "pos": [
+        0.3,
+        8.716,
+        0.3
+      ],
+      "rot": [
+        10,
+        25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.73,
+        3.381
+      ],
+      "pos": [
+        -0.3,
+        8.861,
+        0.0
+      ],
+      "rot": [
+        -8,
+        105,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.14,
+        6.5
+      ],
+      "pos": [
+        0.0,
+        3.25,
+        -0.3
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        3.25
+      ],
+      "pos": [
+        0.0,
+        5.525,
+        -0.3
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        3.25
+      ],
+      "pos": [
+        0.0,
+        5.525,
+        -0.3
+      ],
+      "rot": [
+        -18,
+        30,
+        -30
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.78,
+        4.347
+      ],
+      "pos": [
+        0.0,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.78,
+        4.347
+      ],
+      "pos": [
+        0.0,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.78,
+        4.347
+      ],
+      "pos": [
+        0.0,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.78,
+        4.347
+      ],
+      "pos": [
+        0.0,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.264,
+        0.154,
+        6.5
+      ],
+      "pos": [
+        0.0,
+        3.25,
+        -0.3
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.99,
+        5.072
+      ],
+      "pos": [
+        0.0,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.79,
+        4.83
+      ],
+      "pos": [
+        -0.15,
+        9.585,
+        0.0
+      ],
+      "rot": [
+        -12,
+        65,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Grevillea robusta (silver oak) \u2014 tall conical avenue tree of Jaipur's institutional roads, 8-14m; silvery fern-like leaves, orange brush blooms in mature specimens; straight dark trunk. Spec: H=12.0m."
+}

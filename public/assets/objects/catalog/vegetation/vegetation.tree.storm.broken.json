@@ -1,0 +1,390 @@
+{
+  "id": "vegetation.tree.storm.broken",
+  "label": "Storm-Broken Tree (6m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "dead",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    4.0,
+    6.46,
+    3.83
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_storm_broken_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "shocked_green",
+      "partColors": [
+        null,
+        "#b0c898"
+      ]
+    },
+    {
+      "name": "dusty_wilted",
+      "partColors": [
+        null,
+        "#d0c498"
+      ]
+    },
+    {
+      "name": "torn_dry",
+      "partColors": [
+        null,
+        "#e0d098"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.13,
+        3.6
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        -0.2
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.04,
+        3.051
+      ],
+      "pos": [
+        -0.5,
+        4.068,
+        -0.05
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.04,
+        2.898
+      ],
+      "pos": [
+        0.55,
+        3.96,
+        -0.25
+      ],
+      "rot": [
+        -18,
+        30,
+        -30
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.032,
+        2.746
+      ],
+      "pos": [
+        0.1,
+        4.032,
+        0.5
+      ],
+      "rot": [
+        -28,
+        0,
+        5
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.028,
+        1.983
+      ],
+      "pos": [
+        -0.2,
+        3.78,
+        -0.75
+      ],
+      "rot": [
+        -30,
+        -20,
+        12
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.0,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.4,
+        2.55
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        0.0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.68,
+        2.85
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.2,
+        2.4
+      ],
+      "pos": [
+        0.4,
+        4.35,
+        0.0
+      ],
+      "rot": [
+        12,
+        35,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.13,
+        3.6
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        -0.2
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        3.06,
+        -0.2
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.04,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        3.06,
+        -0.2
+      ],
+      "rot": [
+        -18,
+        30,
+        -30
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.7
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.7
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        0.0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        2.7
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        0.0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.209,
+        0.143,
+        3.6
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        -0.2
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.8,
+        3.15
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.61,
+        3.0
+      ],
+      "pos": [
+        -0.1,
+        4.65,
+        0.0
+      ],
+      "rot": [
+        -12,
+        65,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: monsoon-storm-damaged tree \u2014 torn half canopy, snapped branch stubs, wilted leaves (vegetation/leaves_storm_broken_cutout). Jaipur's July downpours leave these on every main road. Spec: H=6.2m."
+}
