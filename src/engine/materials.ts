@@ -35,7 +35,12 @@ export interface MaterialLibrary {
 
 const BULB_BASE = 1.6;
 
-function loadTexture(url: string, srgb: boolean, anisotropy: number): Promise<THREE.Texture> {
+function loadTexture(
+  url: string,
+  srgb: boolean,
+  anisotropy: number,
+  repeat = false,
+): Promise<THREE.Texture> {
   return new Promise((resolve, reject) => {
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
@@ -43,9 +48,14 @@ function loadTexture(url: string, srgb: boolean, anisotropy: number): Promise<TH
       url,
       (tex) => {
         tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-        // UVs are wrapped into single tiles by the worker -> clamp, never repeat
-        tex.wrapS = THREE.ClampToEdgeWrapping;
-        tex.wrapT = THREE.ClampToEdgeWrapping;
+        // Atlas UVs are wrapped into single tiles by the worker -> clamp;
+        // standalone tileable maps (waterNormal) use RepeatWrapping.
+        const wrap = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+        tex.wrapS = wrap;
+        tex.wrapT = wrap;
+        tex.generateMipmaps = true;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
         tex.anisotropy = anisotropy;
         tex.needsUpdate = true;
         resolve(tex);
@@ -61,11 +71,15 @@ export async function createMaterialLibrary(
   maxAnisotropy: number,
 ): Promise<MaterialLibrary> {
   const base = resolveUrl("world/atlas/");
-  const anisotropy = Math.min(8, maxAnisotropy);
+  const anisotropy = Math.min(4, maxAnisotropy);
   const textures: THREE.Texture[] = [];
-  const load = (rel: string | undefined, srgb: boolean): Promise<THREE.Texture | null> => {
+  const load = (
+    rel: string | undefined,
+    srgb: boolean,
+    repeat = false,
+  ): Promise<THREE.Texture | null> => {
     if (!rel) return Promise.resolve(null);
-    return loadTexture(base + rel, srgb, anisotropy).then((tex) => {
+    return loadTexture(base + rel, srgb, anisotropy, repeat).then((tex) => {
       textures.push(tex);
       return tex;
     });
@@ -81,7 +95,7 @@ export async function createMaterialLibrary(
   const roadNormal = await load(atlas.roads.images.normal, false);
   const groundAlbedo = await load(atlas.ground.images.albedo, true);
   const groundNormal = await load(atlas.ground.images.normal, false);
-  const waterNormal = await load(atlas.water.normal, false);
+  const waterNormal = await load(atlas.water.normal, false, true);
 
   const buildings = new THREE.MeshStandardMaterial({
     name: "buildings",

@@ -27,6 +27,76 @@ def emis_warm(rng) -> np.ndarray:
     return (EMIS_LO * (1 - t) + EMIS_HI * t).astype(np.float32)
 
 
+def emis_cfl_band(N: int, x0: int, y0: int, x1: int, y1: int, rng) -> np.ndarray:
+    """Realistic warm CFL/tungsten interior light gradient inside a window rect.
+    Brighter warm-white ceiling tube wash near top, warm amber mid-room below."""
+    out = np.zeros((N, N, 3), np.float32)
+    h = max(1, y1 - y0)
+    w = max(1, x1 - x0)
+    yy = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None, None]
+    # Warm CFL top band (#ffe4ad) fading to cozy tungsten lower room (#ffa954)
+    c_top = np.array([1.0, 0.89, 0.68], np.float32)
+    c_bot = np.array([0.96, 0.63, 0.30], np.float32)
+    # Slight per-window color temperature shift (warm CFL vs incandescent)
+    temp = rng.uniform(0.0, 1.0)
+    c_top = c_top * (0.92 + 0.14 * temp)
+    c_bot = c_bot * (0.88 + 0.18 * (1.0 - temp))
+    band = c_top[None, None, :] * (1.0 - yy) + c_bot[None, None, :] * yy
+    # Bright ceiling tube highlight in upper 28% of window
+    tube = 1.0 + 0.35 * np.exp(-((yy - 0.18) / 0.14) ** 2)
+    # Soft vignette toward vertical jambs
+    xx = np.linspace(-1.0, 1.0, w, dtype=np.float32)[None, :, None]
+    vig = 1.0 - 0.22 * (xx ** 2)
+    patch = np.clip(band * tube * vig * (0.82 + 0.30 * rng.uniform(0, 1)), 0.0, 1.0)
+    # Safe slice into canvas
+    sy0, sy1 = max(0, y0), min(N, y1)
+    sx0, sx1 = max(0, x0), min(N, x1)
+    if sy1 > sy0 and sx1 > sx0:
+        out[sy0:sy1, sx0:sx1, :] = patch[sy0 - y0:sy1 - y0, sx0 - x0:sx1 - x0, :]
+    return out
+
+
+def stone_courses(canvas: TileCanvas, rng, course_h: int = 32, block_w: int = 64,
+                  mortar_dark: float = 0.16, var: float = 0.06, depth: float = -0.006):
+    """Horizontal ashlar sandstone courses with staggered vertical joints.
+    Periods divide 512 cleanly so both H and V seams stay zero-phase."""
+    N = canvas.N
+    # Per-course subtle tonal shift (visible at 4 m, subtle at 100 m)
+    n_courses = N // course_h
+    n_blocks = N // block_w
+    tone = np.ones((N, N), np.float32)
+    for r in range(n_courses):
+        y0, y1 = r * course_h, (r + 1) * course_h
+        c_shift = 1.0 + rng.uniform(-var, var)
+        off = (3 * block_w // 4) if (r % 2 == 1) else (block_w // 4)
+        for b in range(n_blocks):
+            b_shift = c_shift * (1.0 + rng.uniform(-var * 0.7, var * 0.7))
+            x0 = (b * block_w + off) % N
+            x1 = x0 + block_w
+            if x1 <= N:
+                tone[y0:y1, x0:x1] = b_shift
+            else:
+                tone[y0:y1, x0:N] = b_shift
+                tone[y0:y1, 0:x1 - N] = b_shift
+    canvas.albedo = np.clip(canvas.albedo * tone[:, :, None], 0.0, 1.0)
+
+    # Mortar joint lines (wrap-safe)
+    jm = Mask(N)
+    for y in range(0, N, course_h):
+        jm.rect([0, y, N, y + 2])
+    for r in range(n_courses):
+        y0, y1 = r * course_h, (r + 1) * course_h
+        off = (3 * block_w // 4) if (r % 2 == 1) else (block_w // 4)
+        for b in range(n_blocks):
+            x = (b * block_w + off) % N
+            jm.rect([x, y0, x + 2, y1])
+    jarr = jm.array()
+    canvas.albedo *= (1.0 - jarr[:, :, None] * mortar_dark)
+    canvas.height = canvas.height + jarr * depth
+    canvas.rough = np.clip(canvas.rough + jarr * 0.04, 0.05, 0.98)
+    canvas.detail = np.maximum(canvas.detail, blur(jarr, 0.6) * 0.65)
+
+
 # ----------------------------------------------------------------- elements
 
 def streak(canvas: TileCanvas, x: int, y0: int, length: int, width: int,
@@ -66,13 +136,21 @@ def indian_window(canvas: TileCanvas, cx: int, floor_base_row: int, rng,
     y1 = floor_base_row - int(sill_m * PXMY)
     y0 = y1 - H
     x0, x1 = cx - W // 2, cx + W // 2
-    frame_col = frame_col or hexc("#e8e2d2")
-    glass_col = glass_col or np.array(hexc("#232b34"), np.float32)
+    if frame_col is None:
+        frame_col = hexc("#e8e2d2")
+    if glass_col is None:
+        glass_col = np.array(hexc("#232b34"), np.float32)
 
-    # --- recess / reveal
+    # --- recess / reveal (deeper jamb + soffit shadow for crisp 4 m read)
     rev = Mask(N)
-    rev.rect([x0 - 8, y0 - 8, x1 + 8, y1 + 8])
-    canvas.paint(rev.array(), height=-0.05, detail=1.0)
+    rev.rect([x0 - 9, y0 - 9, x1 + 9, y1 + 9])
+    revm = rev.array()
+    canvas.paint(revm, height=-0.065, detail=1.0)
+    # Shadow cast inside the reveal (strongest at top soffit & left jamb)
+    jamb = Mask(N)
+    jamb.rect([x0 - 8, y0 - 8, x1 + 8, y0 + 2])
+    jamb.rect([x0 - 8, y0 - 8, x0 + 2, y1 + 4])
+    canvas.albedo *= (1.0 - blur(jamb.array(), 1.5)[:, :, None] * 0.34)
 
     # --- stone sill (bottom)
     sill = Mask(N)
@@ -139,18 +217,18 @@ def indian_window(canvas: TileCanvas, cx: int, floor_base_row: int, rng,
             pl.line([(x0 + dx, y0 + 6), (x0 + dx, y1 - 6)], width=2, fill=160)
         canvas.albedo *= (1 - (pl.array() * sm)[:, :, None] * 0.35)
     elif rng.random() < lit_frac:
-        # lit window: warm emissive with curtain silhouette
-        e = emis_warm(rng) * (0.8 + 0.4 * rng.uniform(0, 1))
+        # lit window: realistic warm CFL/tungsten interior band + curtain silhouette
+        cfl = emis_cfl_band(N, x0, y0, x1, y1, rng)
         cur = Mask(N)
         if rng.random() < 0.5:
             for i in range(rng.randint(2, 4)):
                 xx = x0 + int(W * (0.15 + 0.25 * i))
                 cur.rect([xx, y0 + 4, xx + int(W * 0.10), y1 - 4], fill=200)
         else:
-            cur.rect([x0, y1 - int(H * 0.3), x1, y1], fill=210)
+            cur.rect([x0, y1 - int(H * 0.32), x1, y1], fill=215)
         cm = cur.array() * gm
         canvas.emissive = canvas.emissive * (1 - gm[:, :, None]) + \
-            (e[None, None, :] * (1 - 0.75 * cm[:, :, None])) * gm[:, :, None]
+            (cfl * (1 - 0.72 * cm[:, :, None])) * gm[:, :, None]
 
     # --- AC box beside/below the window
     if ac_frac > 0 and rng.random() < ac_frac:
@@ -322,31 +400,67 @@ def base_plaster_tile(tile_id: str, mat, tint, tint_strength, rng_extra=0.0):
 def tile_pink_plain(mat, v2=False):
     tid = "pink_plain_v2" if v2 else "pink_plain"
     rng = rng_for(tid)
-    pink = hexc("#cf8875")
-    c = base_plaster_tile(tid, mat, pink, 0.82)
-    sun_fade(c, rng)
-    floor_band(c, hexc("#e7c9a8") if not v2 else hexc("#e2c2a0"))
+    pink = hexc("#cc7f6c") if not v2 else hexc("#c77865")
+    c = base_plaster_tile(tid, mat, pink, 0.84)
+    # Stone-course ashlar banding (visible at 4 m, subtle at 100 m)
+    stone_courses(c, rng, course_h=32, block_w=64, mortar_dark=0.17, var=0.065, depth=-0.007)
+    sun_fade(c, rng, amount=0.065)
+    trim_col = hexc("#efe2cc") if not v2 else hexc("#ead8bc")
+    floor_band(c, trim_col, band_h=14)
+    # Jaipur chuna-white lime-painted border line below cornice
+    chuna = Mask(512)
+    for row in (0, 256):
+        chuna.rect([-4, row + 12, 516, row + 15])
+        chuna.rect([-4, row - 15, 516, row - 12])
+    c.paint(chuna.array(), color=hexc("#f4ecdc"), rough=0.72, height=0.008, detail=0.6)
+    # 2 windows per floor for richer 4 m architectural rhythm + realistic lit clustering
     for f, base_row in ((0, 512), (1, 256)):
-        cx = 256 + int(rng.randint(-30, 30))
-        indian_window(c, cx, base_row, rng, shutter_frac=0.30 if v2 else 0.12,
-                      lit_frac=0.35, ac_frac=0.10 if f == 0 else 0.05)
-    weathering(c, rng, 0.07)
-    grime_base(c, rng)
+        floor_lit = 0.58 if (f == (1 if v2 else 0)) else 0.14
+        for cx in (148 + int(rng.randint(-12, 12)), 364 + int(rng.randint(-12, 12))):
+            indian_window(c, cx, base_row, rng, w_px=126, h_px=124,
+                          shutter_frac=0.32 if v2 else 0.16,
+                          lit_frac=floor_lit, ac_frac=0.16 if f == 0 else 0.06,
+                          frame_col=hexc("#f2e8d4"))
+    # Extra vertical rain/dust weathering streaks from cornice
+    for _ in range(5):
+        streak(c, int(rng.randint(16, 496)), int(rng.choice([14, 270])),
+               int(rng.randint(55, 115)), int(rng.randint(3, 6)), 0.34, rng, tint_brown=True)
+    weathering(c, rng, 0.11)
+    grime_base(c, rng, strength=0.34)
     return c
 
 
 def tile_pink_jharokha(mat):
     tid = "pink_jharokha"
     rng = rng_for(tid)
-    pink = hexc("#c47a66")
-    stone = hexc("#e3c4a4")
-    c = base_plaster_tile(tid, mat, pink, 0.85)
-    sun_fade(c, rng)
-    floor_band(c, stone)
+    pink = hexc("#bf725e")
+    stone = hexc("#ebd1b2")
+    c = base_plaster_tile(tid, mat, pink, 0.86)
+    stone_courses(c, rng, course_h=32, block_w=64, mortar_dark=0.18, var=0.07, depth=-0.008)
+    sun_fade(c, rng, amount=0.06)
+    floor_band(c, stone, band_h=14)
+    # Chuna-white Jaipur heritage framing band
+    chuna = Mask(512)
+    for row in (0, 256):
+        chuna.rect([-4, row + 13, 516, row + 16])
+    c.paint(chuna.array(), color=hexc("#f5eedf"), rough=0.7, height=0.01, detail=0.7)
     for f, base_row in ((0, 512), (1, 256)):
-        jharokha(c, 256 + int(rng.randint(-24, 24)), base_row, rng, pink, stone, lit_frac=0.3)
-    weathering(c, rng, 0.08)
-    grime_base(c, rng)
+        cx = 256 + int(rng.randint(-20, 20))
+        jharokha(c, cx, base_row, rng, pink, stone, lit_frac=0.45 if f == 1 else 0.18)
+        # Flanking blind recessed arches (Jaipur haveli rhythm)
+        for sx in (64, 448):
+            m = Mask(512)
+            m.rect([sx - 28, base_row - 165, sx + 28, base_row - 70])
+            sm = m.array()
+            c.paint(sm, color=np.array(pink, np.float32) * 0.78, rough=0.82, height=-0.03, detail=0.9, feather=0.6)
+            fr = Mask(512)
+            fr.rect([sx - 32, base_row - 169, sx + 32, base_row - 66])
+            c.paint(np.clip(fr.array() - sm, 0, 1), color=hexc("#f2e5ce"), rough=0.72, height=0.012, detail=0.8)
+    for _ in range(4):
+        streak(c, int(rng.randint(20, 492)), int(rng.choice([16, 272])),
+               int(rng.randint(60, 120)), 4, 0.34, rng, tint_brown=True)
+    weathering(c, rng, 0.11)
+    grime_base(c, rng, strength=0.35)
     return c
 
 
@@ -1017,13 +1131,274 @@ def tile_brick_v2(mat):
     return c
 
 
+# ----------------------------------------------------------------- W12 Atlas V2 new Jaipur families
+
+def tile_pink_deep(mat):
+    """Darker terracotta-pink Jaipur heritage facade with heavy jharokha shadow & chuna trim."""
+    tid = "pink_deep"
+    rng = rng_for(tid)
+    pink = hexc("#9e4f3f")
+    stone = hexc("#dfc0a0")
+    c = base_plaster_tile(tid, mat, pink, 0.88)
+    stone_courses(c, rng, course_h=32, block_w=64, mortar_dark=0.22, var=0.08, depth=-0.009)
+    sun_fade(c, rng, amount=0.06)
+    floor_band(c, stone, band_h=16)
+    # Decorative chuna-white geometric border lines + dentils
+    chuna = Mask(512)
+    for row in (0, 256):
+        chuna.rect([-4, row + 14, 516, row + 17])
+        chuna.rect([-4, row - 17, 516, row - 14])
+        for x in range(8, 512, 32):
+            chuna.rect([x, row + 18, x + 12, row + 24], fill=210)
+    c.paint(chuna.array(), color=hexc("#f2e6d0"), rough=0.72, height=0.015, detail=0.85)
+    for f, base_row in ((0, 512), (1, 256)):
+        cx = 256 + int(rng.randint(-14, 14))
+        jharokha(c, cx, base_row, rng, pink, stone, lit_frac=0.50 if f == 0 else 0.15)
+        # Extra deep cast shadow beneath balcony corbels
+        sh = Mask(512)
+        sh.rect([cx - 102, base_row - 52, cx + 102, base_row - 26])
+        c.albedo *= (1.0 - blur(sh.array(), 4.0)[:, :, None] * 0.42)
+    for _ in range(5):
+        streak(c, int(rng.randint(20, 492)), int(rng.choice([18, 274])),
+               int(rng.randint(65, 130)), 4, 0.36, rng, tint_brown=True)
+    weathering(c, rng, 0.12)
+    grime_base(c, rng, strength=0.38)
+    return c
+
+
+def tile_marble_inlay(mat):
+    """White Makrana marble civic/monument panels with pietra-dura inlay borders."""
+    tid = "marble_inlay"
+    rng = rng_for(tid)
+    N = 512
+    marble = hexc("#ebe6dc")
+    c = base_plaster_tile(tid, mat, marble, 0.90)
+    # Subtle marble veining (periodic anisotropic spectral noise)
+    vein = spectral_noise(N, rng, beta=2.1, fmin=2, aniso_x=0.6, aniso_y=2.2)
+    v_line = np.exp(-((vein - 0.52) / 0.045) ** 2).astype(np.float32)
+    c.albedo *= (1.0 - v_line[:, :, None] * 0.14)
+    c.rough = np.clip(c.rough * 0.55 + 0.18, 0.18, 0.55)  # honed marble sheen
+    # Large ashlar marble slabs (64x64)
+    stone_courses(c, rng, course_h=64, block_w=128, mortar_dark=0.12, var=0.03, depth=-0.005)
+    # Floor cornice with dark slate & sandstone inlay strip
+    floor_band(c, hexc("#dfd8ca"), band_h=16, rough=0.45)
+    inlay_dark = hexc("#5a4d42")
+    inlay_gold = hexc("#b88e5a")
+    for row in (0, 256):
+        in1 = Mask(N)
+        in1.rect([-4, row - 22, N + 4, row - 17])
+        in1.rect([-4, row + 17, N + 4, row + 22])
+        c.paint(in1.array(), color=inlay_dark, rough=0.38, height=0.008, detail=0.8)
+        in2 = Mask(N)
+        for x in range(16, N, 64):
+            in2.polygon([(x, row + 22), (x + 16, row + 30), (x + 32, row + 22), (x + 16, row + 14)])
+        c.paint(in2.array(), color=inlay_gold, rough=0.42, height=0.01, detail=0.75)
+    # Carved dado panel borders + tall civic arched/framed windows
+    for f, base_row in ((0, 512), (1, 256)):
+        # Dado panel frame between windows
+        dado = Mask(N)
+        dado.rect([18, base_row - 60, 494, base_row - 16])
+        dado_in = Mask(N)
+        dado_in.rect([24, base_row - 54, 488, base_row - 22])
+        c.paint(np.clip(dado.array() - dado_in.array(), 0, 1), color=inlay_dark, rough=0.45, height=-0.006, detail=0.8)
+        for cx in (148, 364):
+            indian_window(c, cx, base_row, rng, w_px=120, h_px=128, sill_m=0.85,
+                          frame_col=hexc("#c8b89e"), glass_col=np.array(hexc("#1f2b36"), np.float32),
+                          shutter_frac=0.0, lit_frac=0.35 if f == 0 else 0.15, ac_frac=0.0, lintel=True)
+    weathering(c, rng, 0.05)
+    grime_base(c, rng, strength=0.16)
+    return c
+
+
+def tile_indigo_shop(mat):
+    """Indigo-painted Rajasthani shop-house front (ground-floor module, not stacked)."""
+    tid = "indigo_shop"
+    rng = rng_for(tid)
+    N = 512
+    indigo = hexc("#3f5c8a")
+    c = base_plaster_tile(tid, mat, indigo, 0.88)
+    stone_courses(c, rng, course_h=32, block_w=64, mortar_dark=0.14, var=0.05, depth=-0.005)
+    sun_fade(c, rng, amount=0.07)
+    floor_band(c, hexc("#e8e2d2"), band_h=14)
+    # Upper floor: indigo lime-wash + cream-framed Indian windows
+    for cx in (150 + int(rng.randint(-10, 10)), 362 + int(rng.randint(-10, 10))):
+        indian_window(c, cx, 256, rng, w_px=126, h_px=120, shutter_frac=0.25,
+                      lit_frac=0.45, frame_col=hexc("#f2ece0"))
+    # Ground floor: painted bazaar signboard + striped awning + indigo shutter + stone plinth
+    sign_strip(c, rng, rows=(266, 304), cols=(10, 502), n_glyphs=6, glyph_h=24, big=True)
+    awning(c, rng, enabled=True)
+    rolling_shutter(c, rng, rows=(336, 494))
+    # Tint shutter slightly toward deep indigo-slate
+    sh_m = Mask(N)
+    sh_m.rect([16, 336, N - 16, 494])
+    c.albedo = c.albedo * (1 - sh_m.array()[:, :, None] * 0.25) +         np.array(hexc("#2f476e"), np.float32)[None, None, :] * (sh_m.array()[:, :, None] * 0.25)
+    plinth(c, rng, rows=(494, 512))
+    weathering(c, rng, 0.09)
+    grime_base(c, rng, strength=0.24)
+    return c
+
+
+def tile_painted_brick(mat):
+    """Lime-washed brick with peeling ochre/cream color-wash exposing raw brick."""
+    tid = "painted_brick"
+    rng = rng_for(tid)
+    N = 512
+    c = TileCanvas(N, seed=tid)
+    c.set_base(mat["albedo"], mat["rough"], mat["normal"])
+    from materials import _tint
+    # Raw warm red-terracotta brick underneath
+    raw_brick = _tint(c.albedo, np.array(hexc("#a85842"), np.float32), 0.55)
+    # Peeling lime-cream color-wash on top
+    lime_wash = _tint(c.albedo, np.array(hexc("#e6d8be"), np.float32), 0.88)
+    n1 = spectral_noise(N, rng, beta=2.1, fmin=3, fmax=90)
+    n2 = spectral_noise(N, rng, beta=2.6, fmin=8, fmax=140)
+    peel = np.clip(((n1 * 0.65 + n2 * 0.35) - 0.52) * 4.5, 0.0, 1.0)
+    peel_b = blur(peel, 0.8)
+    c.albedo[:] = lime_wash * (1.0 - peel_b[:, :, None]) + raw_brick * peel_b[:, :, None]
+    # Peeling edge shadow & height step
+    edge = np.clip(blur(peel_b, 2.0) - peel_b, 0.0, 1.0) * 2.5
+    c.albedo *= (1.0 - np.clip(edge, 0, 1)[:, :, None] * 0.28)
+    c.rough = np.clip(c.rough + 0.06 * peel_b, 0.08, 0.98)
+    sun_fade(c, rng, amount=0.05)
+    floor_band(c, hexc("#cfc2aa"), band_h=12)
+    for f, base_row in ((0, 512), (1, 256)):
+        for cx in (152 + int(rng.randint(-10, 10)), 360 + int(rng.randint(-10, 10))):
+            indian_window(c, cx, base_row, rng, w_px=128, h_px=118,
+                          shutter_frac=0.38, lit_frac=0.32 if f == 0 else 0.18,
+                          ac_frac=0.10 if f == 0 else 0.0, frame_col=hexc("#ece2cc"))
+    weathering(c, rng, 0.10)
+    grime_base(c, rng, strength=0.30)
+    return c
+
+
+def tile_plaster_decay(mat):
+    """Patched weathered old-city plaster with cement repairs, cracks, and monsoon stains."""
+    tid = "plaster_decay"
+    rng = rng_for(tid)
+    N = 512
+    base_col = hexc("#cfc2ae")
+    c = base_plaster_tile(tid, mat, base_col, 0.86)
+    # Mismatched grey cement repair patches
+    n_patch = spectral_noise(N, rng, beta=1.9, fmin=2, fmax=40)
+    patch_m = blur(np.clip((n_patch - 0.58) * 5.0, 0.0, 1.0), 1.2)
+    c.paint(patch_m, color=hexc("#9c968c"), rough=0.92, height=0.008, detail=0.55, feather=1.0)
+    # Exposed warm-brown mortar/brick scars
+    n_scar = spectral_noise(N, rng, beta=2.5, fmin=6, fmax=110)
+    scar_m = blur(np.clip((n_scar - 0.70) * 6.0, 0.0, 1.0), 0.8)
+    c.paint(scar_m, color=hexc("#8c5e44"), rough=0.96, height=-0.012, detail=0.85, feather=0.6)
+    # Damp dark monsoon stains
+    n_damp = spectral_noise(N, rng, beta=1.7, fmin=2, aniso_x=1.8, aniso_y=0.9)
+    damp = blur(np.clip((n_damp - 0.52) * 3.2, 0.0, 1.0), 2.5)
+    c.albedo *= (1.0 - damp[:, :, None] * 0.42)
+    c.rough = np.clip(c.rough + damp * 0.06, 0.1, 0.98)
+    # Hairline plaster cracks
+    for _ in range(6):
+        x, y = int(rng.randint(24, N - 24)), int(rng.randint(24, N - 24))
+        cm = Mask(N)
+        pts = [(x, y)]
+        for _s in range(7):
+            x += int(rng.randint(-22, 22))
+            y += int(rng.randint(-18, 28))
+            pts.append((x, y))
+        cm.line(pts, width=2, fill=190)
+        ca = cm.array()
+        c.albedo *= (1.0 - ca[:, :, None] * 0.45)
+        c.height = c.height - ca * 0.008
+    floor_band(c, hexc("#b8ae9c"), band_h=12)
+    for f, base_row in ((0, 512), (1, 256)):
+        for cx in (152 + int(rng.randint(-14, 14)), 360 + int(rng.randint(-14, 14))):
+            indian_window(c, cx, base_row, rng, w_px=126, h_px=116,
+                          shutter_frac=0.45, lit_frac=0.25 if f == 1 else 0.15,
+                          ac_frac=0.14 if f == 0 else 0.0, frame_col=hexc("#c6bba6"))
+    for _ in range(6):
+        streak(c, int(rng.randint(16, 496)), int(rng.choice([12, 268])),
+               int(rng.randint(70, 140)), 5, 0.40, rng, tint_brown=True)
+    weathering(c, rng, 0.12)
+    grime_base(c, rng, strength=0.40)
+    return c
+
+
+def tile_tile_modern(mat):
+    """Glazed ceramic/granite tile-clad modern facade (SE Jaipur — Malviya Nagar / C-Scheme)."""
+    tid = "tile_modern"
+    rng = rng_for(tid)
+    N = 512
+    c = TileCanvas(N, seed=tid)
+    c.set_base(mat["albedo"], mat["rough"], mat["normal"])
+    from materials import _tint
+    # Warm ivory-taupe glazed ceramic base
+    c.albedo[:] = _tint(c.albedo, np.array(hexc("#d6cfc2"), np.float32), 0.85)
+    c.rough[:] = 0.28  # glazed ceramic sheen
+    # Crisp 64x32 ceramic cladding tiles with subtle per-tile tone variation
+    stone_courses(c, rng, course_h=32, block_w=64, mortar_dark=0.24, var=0.04, depth=-0.005)
+    # Dark charcoal granite accent band at each floor spandrel
+    for row in (0, 256):
+        sp = Mask(N)
+        sp.rect([-4, row - 18, N + 4, row + 18])
+        c.paint(sp.array(), color=hexc("#44484e"), rough=0.32, height=0.014, detail=0.95, feather=0.4)
+        # Sleek brushed-aluminum trim strip
+        al = Mask(N)
+        al.rect([-4, row + 18, N + 4, row + 22])
+        al.rect([-4, row - 22, N + 4, row - 18])
+        c.paint(al.array(), color=hexc("#9ea4aa"), rough=0.35, height=0.018, detail=0.9)
+    # Modern wide dark-aluminum sliding windows + glass balcony rail
+    for f, base_row in ((0, 512), (1, 256)):
+        wx0, wx1 = 56, 456
+        wy1 = base_row - 54
+        wy0 = wy1 - 134
+        # Dark frame
+        fr = Mask(N)
+        fr.rect([wx0 - 6, wy0 - 6, wx1 + 6, wy1 + 6])
+        inner = Mask(N)
+        inner.rect([wx0, wy0, wx1, wy1])
+        c.paint(np.clip(fr.array() - inner.array(), 0, 1), color=hexc("#2f343a"), rough=0.38, height=0.015, detail=1.0)
+        # 3 sliding glass panes with sky reflection gradient
+        gm = inner.array()
+        gy = np.linspace(0, 1, wy1 - wy0)[:, None, None]
+        g_full = np.zeros((N, N, 3), np.float32)
+        g_full[wy0:wy1, wx0:wx1, :] = np.array(hexc("#2a3a48"), np.float32)[None, None, :] * (1.35 - 0.65 * gy)
+        c.albedo = c.albedo * (1 - gm[:, :, None]) + g_full * gm[:, :, None]
+        c.rough = c.rough * (1 - gm) + 0.08 * gm
+        c.height = c.height * (1 - gm) + (-0.05) * gm
+        c.detail = np.maximum(c.detail, gm)
+        # Vertical aluminum mullions (3 bays)
+        mul = Mask(N)
+        for bx in (wx0 + 133, wx0 + 266):
+            mul.rect([bx - 3, wy0, bx + 3, wy1])
+        c.paint(mul.array() * gm, color=hexc("#383e45"), rough=0.38, height=-0.02, detail=1.0)
+        # Warm CFL interior glow on one floor (clustered realistic night look)
+        if f == 1:
+            lit_m = Mask(N)
+            lit_m.rect([wx0, wy0, wx0 + 263, wy1])
+            lm = lit_m.array() * gm
+            cfl = emis_cfl_band(N, wx0, wy0, wx0 + 263, wy1, rng)
+            # Subtle horizontal blind slats on left bay
+            bl = Mask(N)
+            for by in range(wy0 + 8, wy1 - 6, 8):
+                bl.rect([wx0, by, wx0 + 130, by + 3], fill=180)
+            bm = bl.array() * lm
+            c.emissive = c.emissive * (1 - lm[:, :, None]) + (cfl * (1 - 0.65 * bm[:, :, None])) * lm[:, :, None]
+        # Balcony steel rail across lower third
+        rl = Mask(N)
+        rl.rect([wx0 - 6, wy1 - 36, wx1 + 6, wy1 - 31])
+        for bx in range(wx0, wx1 + 1, 28):
+            rl.rect([bx - 1, wy1 - 31, bx + 1, wy1 + 4])
+        c.paint(rl.array(), color=hexc("#687078"), rough=0.40, height=0.04, detail=1.0)
+    weathering(c, rng, 0.04)
+    return c
+
+
 # ------------------------------------------------------------------ registry
 
 FACADE_IDS = [
+    # Original 16 tiles (backwards-compatible names + coordinates)
     ("pink_plain", 0, 0), ("pink_jharokha", 1, 0), ("plaster_cream", 2, 0), ("plaster_pastel", 3, 0),
     ("shopfront", 0, 1), ("commercial", 1, 1), ("office_glass", 2, 1), ("red_sandstone", 3, 1),
     ("industrial_brick", 0, 2), ("ochre_residential", 1, 2), ("weathered_white", 2, 2), ("tin_shed", 3, 2),
     ("pink_plain_v2", 0, 3), ("shopfront_v2", 1, 3), ("glass_v2", 2, 3), ("brick_v2", 3, 3),
+    # W12 Atlas V2: 6 new Jaipur facade families (cols 4..7 in 8x8 4096px grid)
+    ("pink_deep", 4, 0), ("marble_inlay", 5, 0), ("indigo_shop", 6, 0), ("painted_brick", 7, 0),
+    ("plaster_decay", 4, 1), ("tile_modern", 5, 1),
 ]
 
 
@@ -1057,6 +1432,18 @@ def build_facade(tile_id: str, mats: dict) -> dict:
         c = tile_glass_v2(mats["concrete"])
     elif tile_id == "brick_v2":
         c = tile_brick_v2(mats["brick"])
+    elif tile_id == "pink_deep":
+        c = tile_pink_deep(mats["plaster"])
+    elif tile_id == "marble_inlay":
+        c = tile_marble_inlay(mats["plaster"])
+    elif tile_id == "indigo_shop":
+        c = tile_indigo_shop(mats["plaster"])
+    elif tile_id == "painted_brick":
+        c = tile_painted_brick(mats["brick"])
+    elif tile_id == "plaster_decay":
+        c = tile_plaster_decay(mats["plaster"])
+    elif tile_id == "tile_modern":
+        c = tile_tile_modern(mats["concrete"])
     else:
         raise KeyError(tile_id)
     return c.outputs()
