@@ -1,0 +1,248 @@
+{
+  "id": "stairs_balconies.stairs.landing.wood_teak_120",
+  "label": "Teak Timber Quarter-Turn Stair Landing (1.2m x 1.2m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "stairs",
+    "landing",
+    "wood",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    1.2,
+    1.2
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/wood_teak_worn_a",
+      "color": "#9e6d44",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/wood_teak_worn_a",
+      "color": "#784e2e",
+      "roughness": 0.78,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#9e6d44",
+        "#784e2e"
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#6b4228",
+        "#4d2e1b"
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#9e6d44",
+        "#33527a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.03,
+        0.57
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        1.08
+      ],
+      "pos": [
+        -0.57,
+        1.03,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -0.53,
+        0.53,
+        -0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -0.53,
+        0.53,
+        0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -0.53,
+        0.53,
+        -0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -0.53,
+        0.53,
+        0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        -0.53
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "deckTop": [
+      0.0,
+      1.2,
+      0.0
+    ],
+    "edgeSouth": [
+      0.0,
+      1.2,
+      0.6
+    ],
+    "edgeNorth": [
+      0.0,
+      1.2,
+      -0.6
+    ],
+    "edgeEast": [
+      0.6,
+      1.2,
+      0.0
+    ],
+    "edgeWest": [
+      -0.6,
+      1.2,
+      0.0
+    ]
+  },
+  "notes": "Ref: Interior haveli timber stair landing with teak deck planks and sturdy corner posts, H=1.20m."
+}

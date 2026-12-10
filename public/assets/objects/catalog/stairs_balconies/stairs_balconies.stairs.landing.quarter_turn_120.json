@@ -1,0 +1,248 @@
+{
+  "id": "stairs_balconies.stairs.landing.quarter_turn_120",
+  "label": "Quarter-Turn Square Stair Landing (1.2m x 1.2m, H=1.2m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "stairs",
+    "landing",
+    "concrete",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    1.2,
+    1.2
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/kota_stone_a",
+      "color": "#849086",
+      "roughness": 0.42,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#a8a49c",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "kota_stone",
+      "partColors": [
+        "#849086",
+        "#a8a49c"
+      ]
+    },
+    {
+      "name": "terrazzo",
+      "partColors": [
+        "#d4cbb8",
+        "#a8a094"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e2dacb",
+        "#c6beb0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.03,
+        0.57
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        1.08
+      ],
+      "pos": [
+        -0.57,
+        1.03,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -0.53,
+        0.53,
+        -0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -0.53,
+        0.53,
+        0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -0.53,
+        0.53,
+        -0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -0.53,
+        0.53,
+        0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        -0.53
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "deckTop": [
+      0.0,
+      1.2,
+      0.0
+    ],
+    "edgeSouth": [
+      0.0,
+      1.2,
+      0.6
+    ],
+    "edgeNorth": [
+      0.0,
+      1.2,
+      -0.6
+    ],
+    "edgeEast": [
+      0.6,
+      1.2,
+      0.0
+    ],
+    "edgeWest": [
+      -0.6,
+      1.2,
+      0.0
+    ]
+  },
+  "notes": "Ref: 90-degree quarter-turn L-stair corner landing clad in Kota stone, H=1.20m."
+}

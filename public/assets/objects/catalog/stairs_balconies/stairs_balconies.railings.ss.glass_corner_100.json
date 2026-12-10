@@ -1,0 +1,364 @@
+{
+  "id": "stairs_balconies.railings.ss.glass_corner_100",
+  "label": "Stainless Steel & Glass 90-Deg Corner Railing (1.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "railings",
+    "steel",
+    "modern",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    1.05,
+    1.0
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e2e6ea",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8bec4",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "color": "#a6cad8",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.38,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss_clear",
+      "partColors": [
+        "#e2e6ea",
+        "#b8bec4",
+        "#a6cad8"
+      ]
+    },
+    {
+      "name": "chrome_tinted_blue",
+      "partColors": [
+        "#eef2f6",
+        "#c2c8ce",
+        "#5c8fa8"
+      ]
+    },
+    {
+      "name": "champagne_gold_ss",
+      "partColors": [
+        "#d6c08c",
+        "#b8a06e",
+        "#9ec0c8"
+      ]
+    },
+    {
+      "name": "matte_black_smoke",
+      "partColors": [
+        "#363c42",
+        "#2a2e34",
+        "#546068"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.02
+      ],
+      "pos": [
+        -0.46,
+        0.51,
+        -0.46
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        -0.46,
+        0.01,
+        -0.46
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.02
+      ],
+      "pos": [
+        0.46,
+        0.51,
+        -0.46
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        0.46,
+        0.01,
+        -0.46
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.02
+      ],
+      "pos": [
+        -0.46,
+        0.51,
+        0.46
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        -0.46,
+        0.01,
+        0.46
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.025,
+        -0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        1.0
+      ],
+      "pos": [
+        -0.46,
+        1.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.83,
+        0.016
+      ],
+      "pos": [
+        0.02,
+        0.515,
+        -0.46
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.83,
+        0.88
+      ],
+      "pos": [
+        -0.46,
+        0.515,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.05,
+        0.05
+      ],
+      "pos": [
+        -0.46,
+        0.525,
+        -0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.025,
+        -0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        1.0
+      ],
+      "pos": [
+        -0.46,
+        1.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.83,
+        0.016
+      ],
+      "pos": [
+        0.02,
+        0.525,
+        -0.46
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.83,
+        0.9
+      ],
+      "pos": [
+        -0.46,
+        0.525,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        -0.46
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.05,
+        1.0
+      ],
+      "pos": [
+        -0.46,
+        0.525,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.025,
+        -0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        1.0
+      ],
+      "pos": [
+        -0.46,
+        1.025,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "start": [
+      -0.5,
+      0.0,
+      0.0
+    ],
+    "end": [
+      0.5,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: 90-degree L-corner SS + glass balustrade module (1.0m x 1.0m) for cantilevered balconies."
+}

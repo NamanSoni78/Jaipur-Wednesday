@@ -1,0 +1,346 @@
+{
+  "id": "stairs_balconies.railings.ss.stair_sloped_200",
+  "label": "Stainless Steel Sloped Stair Railing (2.0m Run)",
+  "category": "stairs_balconies",
+  "tags": [
+    "railings",
+    "steel",
+    "modern",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.08,
+    2.15,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e2e6ea",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8bec4",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "color": "#a6cad8",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.38,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss_clear",
+      "partColors": [
+        "#e2e6ea",
+        "#b8bec4",
+        "#a6cad8"
+      ]
+    },
+    {
+      "name": "chrome_tinted_blue",
+      "partColors": [
+        "#eef2f6",
+        "#c2c8ce",
+        "#5c8fa8"
+      ]
+    },
+    {
+      "name": "champagne_gold_ss",
+      "partColors": [
+        "#d6c08c",
+        "#b8a06e",
+        "#9ec0c8"
+      ]
+    },
+    {
+      "name": "matte_black_smoke",
+      "partColors": [
+        "#363c42",
+        "#2a2e34",
+        "#546068"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.96
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.96
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.61,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        -0.96
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.21,
+        -0.96
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.92,
+          0.96
+        ],
+        [
+          0.0,
+          2.12,
+          -0.96
+        ]
+      ],
+      "r": 0.024,
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.6,
+          0.96
+        ],
+        [
+          0.0,
+          1.8,
+          -0.96
+        ]
+      ],
+      "r": 0.012,
+      "mat": 1,
+      "seg": 5
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.3,
+          0.96
+        ],
+        [
+          0.0,
+          1.5,
+          -0.96
+        ]
+      ],
+      "r": 0.012,
+      "mat": 1,
+      "seg": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.92,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.96
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.92,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        -0.96
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.92,
+          0.96
+        ],
+        [
+          0.0,
+          2.12,
+          -0.96
+        ]
+      ],
+      "r": 0.026,
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.5,
+          0.96
+        ],
+        [
+          0.0,
+          1.7,
+          -0.96
+        ]
+      ],
+      "r": 0.014,
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.92,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.96
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.92,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        -0.96
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.92,
+          0.96
+        ],
+        [
+          0.0,
+          2.12,
+          -0.96
+        ]
+      ],
+      "r": 0.028,
+      "mat": 0,
+      "seg": 3
+    }
+  ],
+  "anchors": {
+    "bottom": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "top": [
+      0.0,
+      1.2,
+      -1.0
+    ]
+  },
+  "notes": "Ref: Sloped SS 304 staircase railing pitched at 31 deg (1.20m rise over 2.00m run — snaps directly to half_120 stair flights)."
+}

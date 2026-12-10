@@ -1,0 +1,213 @@
+{
+  "id": "stairs_balconies.railings.hardware.iron_newel_post",
+  "label": "Ornate Cast-Iron Stair Newel Post (1.16m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "railings",
+    "hardware",
+    "iron",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.2,
+    1.18,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#2e343b",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#3e464e",
+      "roughness": 0.55,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "forged_black",
+      "partColors": [
+        "#2e343b",
+        "#3e464e"
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6b72",
+        "#3f7f86"
+      ]
+    },
+    {
+      "name": "antique_bronze",
+      "partColors": [
+        "#5c4a34",
+        "#7a6448"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.08,
+          0.0
+        ],
+        [
+          0.08,
+          0.08
+        ],
+        [
+          0.055,
+          0.12
+        ],
+        [
+          0.042,
+          0.45
+        ],
+        [
+          0.058,
+          0.52
+        ],
+        [
+          0.04,
+          0.85
+        ],
+        [
+          0.062,
+          0.92
+        ],
+        [
+          0.025,
+          0.98
+        ],
+        [
+          0.055,
+          1.05
+        ],
+        [
+          0.0,
+          1.12
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 10
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.08,
+          0.0
+        ],
+        [
+          0.055,
+          0.12
+        ],
+        [
+          0.058,
+          0.52
+        ],
+        [
+          0.062,
+          0.92
+        ],
+        [
+          0.055,
+          1.05
+        ],
+        [
+          0.0,
+          1.12
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.06,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "anchors": {
+    "railAttach": [
+      0.0,
+      0.96,
+      0.0
+    ]
+  },
+  "notes": "Ref: Colonial/haveli Jaipur cast-iron turned stair starter newel post with square anchor plinth and urn finial."
+}

@@ -1,0 +1,248 @@
+{
+  "id": "stairs_balconies.stairs.landing.concrete_dogleg_120",
+  "label": "Concrete Dog-Leg Mid-Landing (2.5m x 1.2m, H=1.2m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "stairs",
+    "landing",
+    "concrete",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    2.5,
+    1.2,
+    1.2
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b6b2aa",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/concrete_worn_a",
+      "color": "#9a958d",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#b6b2aa",
+        "#9a958d"
+      ]
+    },
+    {
+      "name": "chuna_wash",
+      "partColors": [
+        "#dcd4c4",
+        "#c0b8a8"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d498a2",
+        "#b87a86"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.03,
+        0.57
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        1.08
+      ],
+      "pos": [
+        -1.22,
+        1.03,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -1.18,
+        0.53,
+        -0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -1.18,
+        0.53,
+        0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.22,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -1.18,
+        0.53,
+        -0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        -1.18,
+        0.53,
+        0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.25,
+        1.06,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        -0.53
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "deckTop": [
+      0.0,
+      1.2,
+      0.0
+    ],
+    "edgeSouth": [
+      0.0,
+      1.2,
+      0.6
+    ],
+    "edgeNorth": [
+      0.0,
+      1.2,
+      -0.6
+    ],
+    "edgeEast": [
+      1.25,
+      1.2,
+      0.0
+    ],
+    "edgeWest": [
+      -1.25,
+      1.2,
+      0.0
+    ]
+  },
+  "notes": "Ref: Mid-landing for 2.40m dog-leg staircase. Pairs directly with two stairs.concrete.half_120 flights (width 2.50m = 2x1.20m + 10cm stairwell gap)."
+}

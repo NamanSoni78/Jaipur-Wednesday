@@ -1,0 +1,415 @@
+{
+  "id": "stairs_balconies.railings.grill.belly_circles_150",
+  "label": "Compact Belly-Out Circles Safety Grill (1.5m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "railings",
+    "grill",
+    "iron",
+    "jaipur",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    1.15,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/grill_circles_a_cutout",
+      "color": "#2e343b",
+      "roughness": 0.5,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#262b30",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#3a424a",
+      "roughness": 0.55,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "forged_black",
+      "partColors": [
+        "#2e343b",
+        "#262b30",
+        "#3a424a"
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6b72",
+        "#24545a",
+        "#3f7f86"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2d4e3e",
+        "#223b2f",
+        "#3b6450"
+      ]
+    },
+    {
+      "name": "oxide_maroon",
+      "partColors": [
+        "#6e2e2e",
+        "#542222",
+        "#883a3a"
+      ]
+    },
+    {
+      "name": "cream_enamel",
+      "partColors": [
+        "#dcd4c2",
+        "#c4bba8",
+        "#e6dfd0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.045,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        1.1275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.035,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.15,
+        0.045
+      ],
+      "pos": [
+        -0.73,
+        0.575,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.02,
+        0.07
+      ],
+      "pos": [
+        -0.7,
+        0.01,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        0.552
+      ],
+      "pos": [
+        0.0,
+        0.322,
+        0.04
+      ],
+      "mat": 0,
+      "rot": [
+        -14.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        0.552
+      ],
+      "pos": [
+        0.0,
+        0.828,
+        0.04
+      ],
+      "mat": 0,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.71,
+          0.04,
+          -0.09
+        ],
+        [
+          -0.71,
+          0.345,
+          0.1
+        ],
+        [
+          -0.71,
+          0.805,
+          0.1
+        ],
+        [
+          -0.71,
+          1.11,
+          -0.09
+        ]
+      ],
+      "r": 0.016,
+      "mat": 2,
+      "seg": 5
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.04,
+          -0.09
+        ],
+        [
+          0.0,
+          0.345,
+          0.1
+        ],
+        [
+          0.0,
+          0.805,
+          0.1
+        ],
+        [
+          0.0,
+          1.11,
+          -0.09
+        ]
+      ],
+      "r": 0.016,
+      "mat": 2,
+      "seg": 5
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.71,
+          0.04,
+          -0.09
+        ],
+        [
+          0.71,
+          0.345,
+          0.1
+        ],
+        [
+          0.71,
+          0.805,
+          0.1
+        ],
+        [
+          0.71,
+          1.11,
+          -0.09
+        ]
+      ],
+      "r": 0.016,
+      "mat": 2,
+      "seg": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.025,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.1
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.045,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        1.1275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.035,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.15,
+        0.045
+      ],
+      "pos": [
+        -0.73,
+        0.575,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        1.07
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.15,
+        0.045
+      ],
+      "pos": [
+        -0.73,
+        0.575,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.44,
+        1.09
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "start": [
+      -0.75,
+      0.0,
+      0.0
+    ],
+    "end": [
+      0.75,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: 1.5m curved belly-out Jaipur window/balcony safety grill with interlocking circles pattern."
+}
