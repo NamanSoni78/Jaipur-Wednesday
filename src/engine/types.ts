@@ -120,6 +120,8 @@ export interface WorkerDone {
   i: number;
   j: number;
   ring: ChunkRing;
+  /** worker geometry build duration in ms (W13 telemetry) */
+  buildMs?: number;
   ground: GeoArrays;
   buildings: GeoArrays;
   /** roof caps + gable slopes — separate atlas (deviation note in report-C) */
@@ -171,8 +173,8 @@ export interface EngineSettings {
   /** 1 | 1.5 | 2 */
   pixelRatio: number;
   shadows: boolean;
-  /** 2048 | 4096 */
-  shadowMapSize: 2048 | 4096;
+  /** 1024 | 2048 | 4096 */
+  shadowMapSize: 1024 | 2048 | 4096;
   ao: boolean;
   bloom: boolean;
   /** advance time automatically (1 game hour per real minute) */
@@ -242,11 +244,25 @@ export interface LabParams {
   pos?: LabSpawnPos;
   /** skip the title-screen click-through (?auto=1) — consumed by GameShell */
   auto?: boolean;
+  /** 60 s auto-orbit benchmark path (?bench=1) — logs + downloads JSON snapshot (W13) */
+  bench?: boolean;
 }
 
 // ---------------------------------------------------------------------------
 // HUD stats (4 Hz via event bus; snapshot for canvas draws)
 // ---------------------------------------------------------------------------
+
+export interface DrawCallsByLayer {
+  ground: number;
+  buildings: number;
+  roofs: number;
+  roads: number;
+  water: number;
+  trees: number;
+  lights: number;
+  tanks: number;
+  other: number;
+}
 
 export interface HudStats {
   fps: number;
@@ -269,6 +285,70 @@ export interface HudStats {
   timeOfDay: number;
   /** degrees, 0 = north (compass heading) */
   heading: number;
+  /** W13 extended performance telemetry */
+  drawCallsByLayer?: DrawCallsByLayer;
+  geoMemory?: number;
+  texMemory?: number;
+  workerBuildAvgMs?: number;
+  workerBuildP95Ms?: number;
+  uploadQueueDepth?: number;
+  maxUploadQueueDepth?: number;
+  streamHitches?: number;
+  jsHeapMb?: number | null;
+}
+
+export interface BenchSample {
+  tS: number;
+  fps: number;
+  frameMs: number;
+  triangles: number;
+  drawCalls: number;
+  chunksR1: number;
+  chunksR2: number;
+  chunksR3: number;
+  geoMemory: number;
+  texMemory: number;
+  workerBuildAvgMs: number;
+  workerBuildP95Ms: number;
+  uploadQueueDepth: number;
+  streamHitches: number;
+  jsHeapMb: number | null;
+}
+
+export interface BenchReport {
+  version: string;
+  timestamp: string;
+  durationS: number;
+  settings: {
+    renderDistance: number;
+    pixelRatio: number;
+    shadows: boolean;
+    shadowMapSize: number;
+    ao: boolean;
+    bloom: boolean;
+  };
+  summary: {
+    avgFps: number;
+    p05Fps: number;
+    avgFrameMs: number;
+    p95FrameMs: number;
+    avgTriangles: number;
+    maxTriangles: number;
+    avgDrawCalls: number;
+    maxDrawCalls: number;
+    drawCallsByLayer: DrawCallsByLayer;
+    workerBuildAvgMs: number;
+    workerBuildP95Ms: number;
+    maxUploadQueueDepth: number;
+    streamHitches: number;
+    geoMemoryStart: number;
+    geoMemoryPeak: number;
+    geoMemoryEnd: number;
+    jsHeapStartMb: number | null;
+    jsHeapPeakMb: number | null;
+    jsHeapEndMb: number | null;
+  };
+  samples: BenchSample[];
 }
 
 export interface EngineEventMap {
@@ -280,6 +360,7 @@ export interface EngineEventMap {
   timeOfDay: number;
   teleportEnd: undefined;
   introDone: undefined;
+  benchDone: BenchReport;
 }
 
 export type EngineEvent = keyof EngineEventMap;

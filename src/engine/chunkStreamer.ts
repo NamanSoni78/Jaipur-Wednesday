@@ -23,6 +23,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type {
   AtlasManifest,
   ChunkRing,
+  DrawCallsByLayer,
   GeoArrays,
   LayerToggles,
   WorkerDone,
@@ -35,11 +36,14 @@ import { resolveUrl } from "./manifest";
 
 /* ------------------------------ constants ------------------------------ */
 
-const R1_M = 700;
-const R2_M = 1400;
-const MAX_IN_FLIGHT = 6;
-const WORKER_COUNT = 2;
-const UPLOADS_PER_FRAME = 1;
+const R1_MAX_M = 580;
+const R2_MAX_M = 1250;
+const R1_MIN_M = 290; // guarantees camera's own chunk (center <= 283 m) is always R1
+/** adaptive upload thresholds (W13): 2 on fast frames w/ backlog, 0 on heavy frames */
+const UPLOAD_BACKLOG_THRESHOLD = 6;
+const FAST_FRAME_MS = 12;
+const SLOW_FRAME_MS = 24;
+const BUILD_SAMPLE_WINDOW = 64;
 /** chunk-center distance past R3 before we tear a chunk down */
 const DISPOSE_MARGIN_M = 150;
 /** recompute the desired set when the camera moves this far or this long */
@@ -72,6 +76,12 @@ export interface StreamerStats {
   r3: number;
   inFlight: number;
   queued: number;
+  uploadQueueDepth: number;
+  maxUploadQueueDepth: number;
+  streamHitches: number;
+  workerBuildAvgMs: number;
+  workerBuildP95Ms: number;
+  workerCount: number;
 }
 
 export interface StreamerCallbacks {
@@ -151,6 +161,13 @@ export class ChunkStreamer {
 
   private layers: LayerToggles;
   private nextWorker = 0;
+  private readonly maxInFlight: number;
+
+  // W13 telemetry & shadow dirty tracking
+  private readonly buildMsSamples: number[] = [];
+  private maxUploadQueueDepth = 0;
+  private streamHitches = 0;
+  private ring1Dirty = true;
 
   /** initial R1 set around spawn -> progress -> ready */
   private initialPending: Set<number> | null = null;
@@ -189,8 +206,16 @@ export class ChunkStreamer {
     this.halfSizeM = manifest.sizeM / 2;
     this.setRingRadii(renderDistanceM);
 
+    // W13: scale worker pool with CPU threads: min(4, max(2, cores - 2))
+    const hw =
+      typeof navigator !== "undefined" && navigator.hardwareConcurrency
+        ? navigator.hardwareConcurrency
+        : 4;
+    const workerCount = Math.min(4, Math.max(2, hw - 2));
+    this.maxInFlight = Math.max(6, workerCount * 2);
+
     const url = resolveUrl("workers/chunkWorker.js");
-    for (let w = 0; w < WORKER_COUNT; w++) {
+    for (let w = 0; w < workerCount; w++) {
       const worker = new Worker(url);
       // each worker owns a copy of the height buffer (transferable)
       const buffer = heightfield.bufferSlice();
@@ -228,11 +253,26 @@ export class ChunkStreamer {
     this.dispatch();
   }
 
-  /** drain <= 1 finished chunk per frame into the scene */
-  processUploads(): void {
-    for (let n = 0; n < UPLOADS_PER_FRAME; n++) {
+  /**
+   * Adaptive frame-time-aware geometry upload drain (W13):
+   * - lastFrameMs > 24 ms and queue <= 6 -> 0 uploads (avoid stacking a hitch)
+   * - lastFrameMs < 12 ms and queue > 6  -> 2 uploads (drain backlog quickly)
+   * - otherwise                          -> 1 upload (safety valve prevents starvation)
+   * Stale/disposed queue entries are skipped without consuming upload budget.
+   */
+  processUploads(lastFrameMs = 16.6): number {
+    const depth = this.uploadQueue.length;
+    if (depth === 0) return 0;
+    let budget = 1;
+    if (lastFrameMs > SLOW_FRAME_MS && depth <= UPLOAD_BACKLOG_THRESHOLD) {
+      budget = 0;
+    } else if (lastFrameMs < FAST_FRAME_MS && depth > UPLOAD_BACKLOG_THRESHOLD) {
+      budget = 2;
+    }
+    let uploaded = 0;
+    while (uploaded < budget && this.uploadQueue.length > 0) {
       const data = this.uploadQueue.shift();
-      if (!data) return;
+      if (!data) break;
       const rec = this.chunks.get(this.key(data.i, data.j));
       if (!rec || rec.status === "disposed") continue;
       const group = this.buildGroup(data);
@@ -241,23 +281,36 @@ export class ChunkStreamer {
       rec.builtRing = data.ring;
       if (group) this.scene.add(group);
       rec.status = "ready";
+      if (data.ring === 1) this.ring1Dirty = true;
+      uploaded++;
     }
+    if (uploaded > 1) this.streamHitches++;
+    return uploaded;
+  }
+
+  /** returns true once if any Ring-1 shadow-casting chunk changed since last check */
+  consumeRing1Dirty(): boolean {
+    if (!this.ring1Dirty) return false;
+    this.ring1Dirty = false;
+    return true;
   }
 
   /**
-   * Ring radii scale WITH the render distance (BUG-0019): R1/R2 used to be
-   * fixed at 700/1400 m so a small rd never reduced the streamed detail —
-   * the user still paid full tri/draw-call cost at "minimum". Now:
-   *   r1 = min(700, max(rd, 350))  — 350 floor keeps the camera's own chunk
-   *                                (center up to ~283 m away) at full detail
-   *   r2 = min(1400, max(r1 + 50, rd))
-   *   r3 = max(r2 + 50, rd)
-   * rd = 2000 (default) reproduces the old 700/1400/2000 exactly.
+   * Proportional ring radii scaling (W13, refines BUG-0019):
+   * - r3 = max(290, rd)
+   * - r1 = min(580, max(290, min(r3, rd * 0.6)))
+   * - r2 = min(1250, max(r1, min(r3, rd * 0.85)))
+   * Floor 290 m guarantees the camera's own chunk (center <= 283 m) is always
+   * Ring 1 even at rd=80, while rd=600/1000/2000 keep R1 focused on the near
+   * field (<= ~350-580 m chunk centers) and push distance chunks to R2/R3 LOD.
    */
   private setRingRadii(rd: number): void {
-    this.r1M = Math.min(R1_M, Math.max(rd, 350));
-    this.r2M = Math.min(R2_M, Math.max(this.r1M + 50, rd));
-    this.r3M = Math.max(this.r2M + 50, rd);
+    const r3 = Math.max(R1_MIN_M, rd);
+    const r1 = Math.min(R1_MAX_M, Math.max(R1_MIN_M, Math.min(r3, rd * 0.6)));
+    const r2 = Math.min(R2_MAX_M, Math.max(r1, Math.min(r3, rd * 0.85)));
+    this.r1M = r1;
+    this.r2M = r2;
+    this.r3M = r3;
     this.disposeM = this.r3M + DISPOSE_MARGIN_M;
   }
 
@@ -290,7 +343,59 @@ export class ChunkStreamer {
         queued++;
       }
     }
-    return { r1, r2, r3, inFlight, queued };
+    let workerBuildAvgMs = 0;
+    let workerBuildP95Ms = 0;
+    if (this.buildMsSamples.length > 0) {
+      let sum = 0;
+      for (let k = 0; k < this.buildMsSamples.length; k++) sum += this.buildMsSamples[k];
+      workerBuildAvgMs = sum / this.buildMsSamples.length;
+      const sorted = this.buildMsSamples.slice().sort((a, b) => a - b);
+      workerBuildP95Ms = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))];
+    }
+    return {
+      r1,
+      r2,
+      r3,
+      inFlight,
+      queued,
+      uploadQueueDepth: this.uploadQueue.length,
+      maxUploadQueueDepth: this.maxUploadQueueDepth,
+      streamHitches: this.streamHitches,
+      workerBuildAvgMs,
+      workerBuildP95Ms,
+      workerCount: this.workers.length,
+    };
+  }
+
+  /** count visible chunk meshes by layer (optionally frustum-culled) */
+  getLayerDrawCalls(frustum?: THREE.Frustum): DrawCallsByLayer {
+    const out: DrawCallsByLayer = {
+      ground: 0,
+      buildings: 0,
+      roofs: 0,
+      roads: 0,
+      water: 0,
+      trees: 0,
+      lights: 0,
+      tanks: 0,
+      other: 0,
+    };
+    for (const rec of this.chunks.values()) {
+      if (!rec.group || !rec.group.visible) continue;
+      for (const child of rec.group.children) {
+        if (!child.visible) continue;
+        if (frustum) {
+          const mesh = child as THREE.Mesh;
+          if (mesh.geometry && mesh.geometry.boundingSphere) {
+            if (!frustum.intersectsSphere(mesh.geometry.boundingSphere)) continue;
+          }
+        }
+        const key = (child.userData.layerKey || child.userData.layer || "other") as keyof DrawCallsByLayer;
+        if (key in out) out[key]++;
+        else out.other++;
+      }
+    }
+    return out;
   }
 
   /** safety valve: engine may force the initial set complete (watchdog) */
@@ -345,9 +450,10 @@ export class ChunkStreamer {
 
         if (dist > this.disposeM) {
           if (rec) {
+            if (rec.builtRing === 1) this.ring1Dirty = true;
             if (this.inFlight.has(key)) {
               // flight still in the air: tear down visuals now, the result
-              // will be dropped when it lands (onWorkerMessage resets state)
+              // will be dropped when it lands (onWorkerMessage deletes rec)
               if (rec.group) {
                 this.disposeGroup(rec.group);
                 rec.group = null;
@@ -430,6 +536,19 @@ export class ChunkStreamer {
     for (const rec of pending) rec.status = "queued";
     this.pendingList = pending;
 
+    // prune disposed chunks from uploadQueue so stale entries do not inflate depth
+    if (this.uploadQueue.length > 0) {
+      let write = 0;
+      for (let r = 0; r < this.uploadQueue.length; r++) {
+        const item = this.uploadQueue[r];
+        const rec = this.chunks.get(this.key(item.i, item.j));
+        if (rec && rec.status !== "disposed") {
+          this.uploadQueue[write++] = item;
+        }
+      }
+      this.uploadQueue.length = write;
+    }
+
     // snapshot the initial R1 set once for the loading screen
     if (!this.initialPending && !this.initialFired) {
       const set = new Set<number>();
@@ -449,7 +568,7 @@ export class ChunkStreamer {
   }
 
   private dispatch(): void {
-    while (this.inFlight.size < MAX_IN_FLIGHT && this.pendingList.length > 0) {
+    while (this.inFlight.size < this.maxInFlight && this.pendingList.length > 0) {
       const rec = this.pendingList.shift();
       if (!rec) return;
       if (rec.status !== "queued") continue; // stale entry
@@ -471,13 +590,21 @@ export class ChunkStreamer {
     this.inFlight.delete(key);
     if (this.disposed) return;
     if (rec) rec.pendingRing = 0; // always clear, even for dropped results
+    if (typeof msg.buildMs === "number" && Number.isFinite(msg.buildMs)) {
+      this.buildMsSamples.push(msg.buildMs);
+      if (this.buildMsSamples.length > BUILD_SAMPLE_WINDOW) this.buildMsSamples.shift();
+    }
     if (!rec || rec.status === "disposed") {
-      // chunk was disposed while in flight — nothing to land
+      // chunk was disposed while in flight — drop and delete record (prevents Map leak)
+      if (rec) this.chunks.delete(key);
       this.noteInitialProgress(key);
       return;
     }
     rec.status = "building";
     this.uploadQueue.push(msg);
+    if (this.uploadQueue.length > this.maxUploadQueueDepth) {
+      this.maxUploadQueueDepth = this.uploadQueue.length;
+    }
     this.noteInitialProgress(key);
   }
 
@@ -578,7 +705,10 @@ export class ChunkStreamer {
     );
     if (buildings) group.add(buildings);
     const roofs = this.makeMesh(d.roofs, this.materials.roofs, "buildings", castShadows, true);
-    if (roofs) group.add(roofs);
+    if (roofs) {
+      roofs.userData.layerKey = "roofs";
+      group.add(roofs);
+    }
 
     const roads = this.makeMesh(d.roads, this.materials.roads, "roads", false, true);
     if (roads) group.add(roads);

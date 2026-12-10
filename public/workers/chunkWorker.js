@@ -483,7 +483,8 @@ function pointInPolyFlat(px, pz, poly) {
 }
 
 function buildGround(chunk, X0, Z0, ring) {
-  var N = 51;
+  // W13 LOD: keep 51x51 (~8 m) in R1; drop to 26x26 (~16 m) in R2/R3
+  var N = ring === 1 ? 51 : 26;
   var gb = new GeoBuilder();
   var zones = [];
   var zn = chunk.zn || [];
@@ -589,7 +590,7 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
     if (simplify) pts = simplifyRing(pts, 0.3);
     if (pts.length < 3) continue;
     var area = Math.abs(ringArea(pts));
-    if (ring >= 3 && area < 60) continue; // drop tiny far buildings
+    if (ring >= 3 && area < 80) continue; // W13 LOD: drop tiny far buildings (<80 m^2)
     // bbox + centroid
     var minX = Infinity;
     var minZ = Infinity;
@@ -660,28 +661,31 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
       var dz = (bb[1] - a[1]) / edgeLen;
       var nx = dz;
       var nz = -dx; // outward for positive-shoelace ring
-      // subdivide long edges so every quad spans <= 4 m (one tile width)
-      var segs = Math.max(1, Math.ceil(edgeLen / TILE_W_M));
+      // W13 LOD: R1 keeps full per-floor strips + 4 m u-subdivision (zero visual change);
+      // R2 keeps 4 m u-subdivision (kills shimmer) but emits a single quad over full height;
+      // R3 emits a single quad per edge (no u-subdivision, no per-floor strips).
+      var segs = ring >= 3 ? 1 : Math.max(1, Math.ceil(edgeLen / TILE_W_M));
       var segLen = edgeLen / segs;
+      var stripCount = ring === 1 ? floors : 1;
       for (var s = 0; s < segs; s++) {
         var sax = a[0] + dx * segLen * s;
         var saz = a[1] + dz * segLen * s;
         var sbx = a[0] + dx * segLen * (s + 1);
         var sbz = a[1] + dz * segLen * (s + 1);
-        var uA = (u0 + cum / TILE_W_M) % 1;
-        var uB = (u0 + (cum + segLen) / TILE_W_M) % 1;
+        var uA = ring >= 3 ? 0 : (u0 + cum / TILE_W_M) % 1;
+        var uB = ring >= 3 ? 0.999 : (u0 + (cum + segLen) / TILE_W_M) % 1;
         cum += segLen;
-        // per-floor strips: floor fl samples the v-band
+        // per-floor strips in R1: floor fl samples the v-band
         // [(fl % 2) * 0.5, +0.5] of the tile (pattern repeats every 2 floors);
-        // the last strip takes the remainder up to `top`, and a short single
-        // floor still gets its FULL band (squash beats a flat-color crop).
-        for (var fl = 0; fl < floors; fl++) {
-          // floor 0 uses the street-level tile when the `g` op is set
-          var stripTile = fl === 0 && groundTile ? groundTile : facadeTile;
-          var y0 = base + fl * FLOOR_M;
-          var y1 = fl === floors - 1 ? top : base + (fl + 1) * FLOOR_M;
+        // in R2/R3: single quad from base to top using band [0, 0.5] (stays inside
+        // one tile + one band, sub-pixel at >350 m).
+        for (var fl = 0; fl < stripCount; fl++) {
+          // floor 0 uses the street-level tile when the `g` op is set (R1 only)
+          var stripTile = ring === 1 && fl === 0 && groundTile ? groundTile : facadeTile;
+          var y0 = ring === 1 ? base + fl * FLOOR_M : base;
+          var y1 = ring === 1 ? (fl === floors - 1 ? top : base + (fl + 1) * FLOOR_M) : top;
           if (y1 - y0 <= 0) continue; // guard: never emit an inverted strip
-          var vA = (fl % 2) * 0.5;
+          var vA = ring === 1 ? (fl % 2) * 0.5 : 0;
           var vB = vA + 0.5;
           // quad: A=pi_bottom B=pj_bottom C=pj_top D=pi_top; tris (B,A,C)(A,D,C)
           var t0 = tileUV(uA, vA, stripTile, AT.facades);
@@ -813,8 +817,8 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
       }
     }
 
-    // V0.11 hero crenellation: merlons along the wall top (cr === 1, ring <= 2)
-    if (b.cr === 1 && ring <= 2) {
+    // V0.11 hero crenellation: merlons along the wall top (W13 LOD: ring 1 only; sub-pixel at >350 m)
+    if (b.cr === 1 && ring === 1) {
       var MW = 1.6, MG = 1.3, MH = 1.0, MD = 1.1;   // merlon w/gap/height/depth
       for (var e2 = 0; e2 < n; e2++) {
         var a2 = ring2[e2];
@@ -883,6 +887,7 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
 
 function buildRoads(chunk, X0, Z0, ring) {
   var gb = new GeoBuilder();
+  if (ring >= 3) return gb.out(); // W13 LOD: SPEC-ENGINE §3 — no roads in R3
   var rds = chunk.rd || [];
   var withSidewalks = ring <= 2;
   var SIDEWALK_W = 2.5;
@@ -1046,7 +1051,7 @@ function buildProps(chunk, X0, Z0, ring) {
   var tanks = [];
   var chhatris = [];
   var tr = ring === 1 ? chunk.tr || [] : [];
-  var sl = ring <= 2 ? chunk.sl || [] : [];
+  var sl = ring === 1 ? chunk.sl || [] : []; // W13 LOD: SPEC-ENGINE §3 — no props in R2/R3
   var tk = ring === 1 ? chunk.tk || [] : [];
   for (var i = 0; i < tr.length; i++) {
     var t = tr[i];
@@ -1242,6 +1247,7 @@ self.onmessage = async function (ev) {
       return;
     }
     var out;
+    var tBuild0 = typeof performance !== "undefined" ? performance.now() : Date.now();
     try {
       var gbB = new GeoBuilder();
       var gbR = new GeoBuilder();
@@ -1251,6 +1257,7 @@ self.onmessage = async function (ev) {
         i: i,
         j: j,
         ring: ring,
+        buildMs: (typeof performance !== "undefined" ? performance.now() : Date.now()) - tBuild0,
         ground: buildGround(chunk, X0, Z0, ring),
         buildings: gbB.out(),
         roofs: gbR.out(),
