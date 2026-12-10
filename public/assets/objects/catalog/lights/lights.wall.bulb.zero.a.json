@@ -1,0 +1,241 @@
+{
+  "id": "lights.wall.bulb.zero.a",
+  "label": "Indian 'Zero-Watt' Colored Night Bulb",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "bulb",
+    "night",
+    "zero_watt",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.075,
+    0.075,
+    0.11
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#dfd8c6",
+      "roughness": 0.58,
+      "metalness": 0.05
+    },
+    {
+      "color": "#ff6858",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff3828",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_amber",
+      "partColors": [
+        null,
+        "#ff9c3c"
+      ]
+    },
+    {
+      "name": "temple_red",
+      "partColors": [
+        null,
+        "#ff3828"
+      ]
+    },
+    {
+      "name": "night_blue",
+      "partColors": [
+        null,
+        "#4488ff"
+      ]
+    },
+    {
+      "name": "emerald",
+      "partColors": [
+        null,
+        "#32e868"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        -0.044
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        -0.014
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        0.028
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        -0.044
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        -0.014
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        0.028
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        -0.044
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        -0.014
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.052,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        0.028
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.036,
+      0.036
+    ]
+  },
+  "notes": "Reference: Iconic Indian 15W 'zero-watt' colored night bulb in wall holder (amber, red, blue, green variants)."
+}

@@ -1,0 +1,163 @@
+{
+  "id": "lights.wall.step.strip.a",
+  "label": "Under-Tread Warm LED Step Nosing Bar (0.9m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "step",
+    "strip",
+    "stair",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.9,
+    0.04,
+    0.04
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#34383e",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.028,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.014,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.007,
+        0.006
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.028,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.014,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.007,
+        0.006
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.028,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.014,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.007,
+        0.006
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.005,
+      0.008
+    ]
+  },
+  "notes": "Reference: 90cm anodized aluminum step-nosing profile with recessed downward warm LED strip."
+}

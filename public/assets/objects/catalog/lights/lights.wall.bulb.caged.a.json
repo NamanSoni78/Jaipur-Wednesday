@@ -1,0 +1,334 @@
+{
+  "id": "lights.wall.bulb.caged.a",
+  "label": "Wire-Caged Industrial Bare Bulb Wall Light",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "bulb",
+    "caged",
+    "industrial",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.12,
+    0.12,
+    0.165
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#34383e",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/wire_cage_cutout",
+      "color": "#3a3e44",
+      "roughness": 0.55,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 3.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.06,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.0693
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.028,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.0393
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0157
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.058,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0207
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.058,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0757
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.06,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.0693
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.028,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.0393
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0157
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.058,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0207
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.058,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0757
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.06,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.0693
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.076,
+        0.076,
+        0.076
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0157
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.058,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0207
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.06,
+      0.0307
+    ]
+  },
+  "notes": "Reference: Metal wire-guarded utility bare-bulb wall sconce for garages, godowns, and alley doorways."
+}

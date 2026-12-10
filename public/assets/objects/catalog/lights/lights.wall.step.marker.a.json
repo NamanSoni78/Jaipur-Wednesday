@@ -1,0 +1,165 @@
+{
+  "id": "lights.wall.step.marker.a",
+  "label": "Driveway & Step Amber LED Cat-Eye Marker",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "step",
+    "marker",
+    "road",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.12,
+    0.04,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2aa",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#ffbe55",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9018",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "amber",
+      "partColors": [
+        null,
+        "#ff9018"
+      ]
+    },
+    {
+      "name": "warm_white",
+      "partColors": [
+        null,
+        "#ffd9a0"
+      ]
+    },
+    {
+      "name": "cool_blue",
+      "partColors": [
+        null,
+        "#4488ff"
+      ]
+    },
+    {
+      "name": "red",
+      "partColors": [
+        null,
+        "#ff3828"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.022,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.012,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.048
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.022,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.012,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.048
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.022,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.012,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.048
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.028,
+      0.05
+    ]
+  },
+  "notes": "Reference: 12cm cast-aluminum surface-mounted dual-sided LED driveway/step marker stud."
+}

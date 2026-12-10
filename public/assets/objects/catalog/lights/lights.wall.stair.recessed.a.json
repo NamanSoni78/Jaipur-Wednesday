@@ -1,0 +1,188 @@
+{
+  "id": "lights.wall.stair.recessed.a",
+  "label": "Recessed Louvered LED Stair Riser Light",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "stair",
+    "recessed",
+    "led",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.095,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#363a40",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/bollard_slat_cutout",
+      "color": "#2c3036",
+      "roughness": 0.45,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.095,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.0475,
+        -0.0042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.07,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.0475,
+        0.0118
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.0475,
+        0.0217
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.095,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.0475,
+        -0.0042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.07,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.0475,
+        0.0118
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.095,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.0475,
+        -0.0042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.07,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.0475,
+        0.0118
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.048,
+      0.0205
+    ]
+  },
+  "notes": "Reference: 22cm louvered architectural LED stair-riser wall wash light."
+}

@@ -1,0 +1,312 @@
+{
+  "id": "lights.wall.bracket.lantern.a",
+  "label": "Scrolled Wrought-Iron Hanging Wall Lantern",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "bracket",
+    "lantern",
+    "heritage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.24,
+    0.49,
+    0.475
+  ],
+  "materials": [
+    {
+      "tex": "lights/cast_iron_heritage_a",
+      "color": "#222528",
+      "roughness": 0.62,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#caa454",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.8,
+      "tex": "lights/glass_ribbed_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.34,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.295,
+        -0.2238
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.395,
+          -0.2138
+        ],
+        [
+          0.0,
+          0.475,
+          -0.0638
+        ],
+        [
+          0.0,
+          0.435,
+          0.0963
+        ],
+        [
+          0.0,
+          0.355,
+          0.1162
+        ]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.195,
+          -0.2138
+        ],
+        [
+          0.0,
+          0.295,
+          -0.0838
+        ],
+        [
+          0.0,
+          0.415,
+          0.0162
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.12,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.305,
+        0.1162
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.075,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.1162
+      ],
+      "seg": 6,
+      "mat": 2,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.075,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.1162
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.34,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.295,
+        -0.2238
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.12,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.305,
+        0.1162
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.075,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.1162
+      ],
+      "seg": 4,
+      "mat": 2,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.075,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.1162
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.34,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.295,
+        -0.2238
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.12,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.305,
+        0.1162
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.075,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.1162
+      ],
+      "seg": 4,
+      "mat": 2,
+      "smooth": false,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.16,
+      0.1162
+    ]
+  },
+  "notes": "Reference: 52cm scrolled wrought-iron wall bracket with hanging hexagonal ribbed-glass haveli lantern."
+}
