@@ -1,0 +1,269 @@
+{
+  "id": "lights.shop.tube.twin.a",
+  "label": "4ft Twin-Tube Commercial Reflector Trough",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "tube",
+    "twin",
+    "commercial",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    1.24,
+    0.08,
+    0.225
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d8d4ca",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ece8de",
+      "roughness": 0.58,
+      "metalness": 0.05
+    },
+    {
+      "color": "#f8faf4",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#f2f5ea",
+      "emissiveIntensity": 2.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8ce",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ivory",
+      "partColors": [
+        "#c9bfa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#8c6e58",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#788088",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.0555,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.05,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.0305,
+        0.09
+      ],
+      "mat": 0,
+      "rot": [
+        30.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        -0.6,
+        0.0275,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.16
+      ],
+      "pos": [
+        0.0,
+        0.0195,
+        0.04
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.0555,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.05,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.0305,
+        0.09
+      ],
+      "mat": 0,
+      "rot": [
+        30.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.16
+      ],
+      "pos": [
+        0.0,
+        0.0195,
+        0.04
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.0555,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.05,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.0305,
+        0.09
+      ],
+      "mat": 0,
+      "rot": [
+        30.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.16
+      ],
+      "pos": [
+        0.0,
+        0.0195,
+        0.04
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "z",
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.0105,
+      0.0
+    ]
+  },
+  "notes": "Reference: 4ft twin-tube angled-wing metal reflector trough used in Jaipur kirana shops, offices, and workshops."
+}

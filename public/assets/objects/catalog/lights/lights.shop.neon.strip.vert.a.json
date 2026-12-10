@@ -1,0 +1,201 @@
+{
+  "id": "lights.shop.neon.strip.vert.a",
+  "label": "Vertical Facade Pillar LED Accent Tube (2.2m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "neon",
+    "strip",
+    "facade",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.075,
+    2.205,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#30343a",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#a8f4ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#38e4ff",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "magenta",
+      "partColors": [
+        null,
+        "#ff44aa"
+      ]
+    },
+    {
+      "name": "cyan",
+      "partColors": [
+        null,
+        "#38e4ff"
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        null,
+        "#ff9c28"
+      ]
+    },
+    {
+      "name": "emerald",
+      "partColors": [
+        null,
+        "#32e868"
+      ]
+    },
+    {
+      "name": "warm_gold",
+      "partColors": [
+        null,
+        "#ffd278"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        -0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        -0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        -0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.16
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.021
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        -0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.16
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.021
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        -0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.16
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.021
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      1.1,
+      0.031
+    ]
+  },
+  "notes": "Reference: 2.2m vertical corner-pillar glowing LED neon tube bar on Jaipur commercial showrooms."
+}

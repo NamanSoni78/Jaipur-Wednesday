@@ -1,0 +1,287 @@
+{
+  "id": "lights.shop.exit.hanging.a",
+  "label": "Suspended Double-Sided Emergency EXIT Sign",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "exit",
+    "emergency",
+    "hanging",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.37,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c4cacf",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#34383e",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/sign_exit_green_a",
+      "color": "#ffffff",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#32e868",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8ce",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ivory",
+      "partColors": [
+        "#c9bfa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#8c6e58",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#788088",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.035,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.16
+      ],
+      "pos": [
+        -0.12,
+        0.26,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.18,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.017
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.017
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.035,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.18,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.017
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.017
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.035,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.18,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.017
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.017
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.09,
+      0.0205
+    ],
+    "lightEmit2": [
+      0.0,
+      0.09,
+      -0.0205
+    ]
+  },
+  "notes": "Reference: Ceiling-rod suspended double-sided illuminated green EXIT corridor sign."
+}

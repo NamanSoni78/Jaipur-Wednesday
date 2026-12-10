@@ -1,0 +1,300 @@
+{
+  "id": "lights.shop.focus.bracket.a",
+  "label": "Long-Arm Swivel Shop-Sign Focus Floodlight",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "focus",
+    "bracket",
+    "sign",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    0.19,
+    0.96
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#32363c",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/galvanized_pole_a",
+      "color": "#969ea6",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 3.1,
+      "tex": "lights/flood_reflector_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#8c2e26",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "deep_green",
+      "partColors": [
+        "#285438",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#2d4a72",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#30343a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.0949,
+        -0.4674
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.1049,
+        -0.0374
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.0949,
+        0.4026
+      ],
+      "mat": 0,
+      "rot": [
+        -32.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.21,
+        0.15,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.0749,
+        0.3626
+      ],
+      "mat": 2,
+      "rot": [
+        -32.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.0949,
+        -0.4674
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.1049,
+        -0.0374
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.0949,
+        0.4026
+      ],
+      "mat": 0,
+      "rot": [
+        -32.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.21,
+        0.15,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.0749,
+        0.3626
+      ],
+      "mat": 2,
+      "rot": [
+        -32.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.1049,
+        -0.0374
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.0949,
+        0.4026
+      ],
+      "mat": 0,
+      "rot": [
+        -32.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.21,
+        0.15,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.0749,
+        0.3626
+      ],
+      "mat": 2,
+      "rot": [
+        -32.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.0649,
+      0.3426
+    ]
+  },
+  "notes": "Reference: 0.9m projecting wall-bracket LED focus floodlight aimed down at shop signboards."
+}

@@ -1,0 +1,286 @@
+{
+  "id": "lights.shop.exit.twinspot.a",
+  "label": "Emergency Battery Twin-Head Bug-Eye Light",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "exit",
+    "emergency",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.3,
+    0.275,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e2ded4",
+      "roughness": 0.58,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#32363c",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#ff6858",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff3828",
+      "emissiveIntensity": 1.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8ce",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ivory",
+      "partColors": [
+        "#c9bfa8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#8c6e58",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#788088",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.18,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.0196
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "pos": [
+        0.09,
+        0.05,
+        0.0284
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.036,
+        0.08
+      ],
+      "pos": [
+        -0.1,
+        0.22,
+        0.0004
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        65.0,
+        18.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.018
+      ],
+      "pos": [
+        -0.11,
+        0.23,
+        0.0404
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        65.0,
+        18.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.18,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.0196
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "pos": [
+        0.09,
+        0.05,
+        0.0284
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.036,
+        0.08
+      ],
+      "pos": [
+        -0.1,
+        0.22,
+        0.0004
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        65.0,
+        18.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.018
+      ],
+      "pos": [
+        -0.11,
+        0.23,
+        0.0404
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        65.0,
+        18.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.18,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.0196
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        0.09,
+        0.05,
+        0.0284
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.018
+      ],
+      "pos": [
+        -0.11,
+        0.23,
+        0.0404
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        65.0,
+        18.0,
+        0.0
+      ],
+      "mirror": "x",
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.23,
+      0.0504
+    ]
+  },
+  "notes": "Reference: Wall-mounted rechargeable twin-head emergency spotlight unit for stairwells and shops."
+}

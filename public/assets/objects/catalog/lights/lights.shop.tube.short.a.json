@@ -1,0 +1,221 @@
+{
+  "id": "lights.shop.tube.short.a",
+  "label": "Compact 2ft Stall Tube Light Batten",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "tube",
+    "compact",
+    "stall",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.62,
+    0.075,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d8d2c6",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ece8de",
+      "roughness": 0.58,
+      "metalness": 0.05
+    },
+    {
+      "color": "#f8faf4",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#f2f5ea",
+      "emissiveIntensity": 2.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8ce",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ivory",
+      "partColors": [
+        "#c9bfa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#8c6e58",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#788088",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.038,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.019,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.048,
+        0.044
+      ],
+      "pos": [
+        -0.295,
+        0.041,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.038,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.019,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.048,
+        0.044
+      ],
+      "pos": [
+        -0.295,
+        0.041,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.038,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.019,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.061,
+      0.0
+    ]
+  },
+  "notes": "Reference: 2ft (62cm) compact tube batten common inside Jaipur paan kiosks, chai stalls, and tailors."
+}

@@ -1,0 +1,195 @@
+{
+  "id": "lights.shop.awning.strip.cool.a",
+  "label": "Under-Awning Aluminum Channel Cool LED Strip (2.4m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "awning",
+    "strip",
+    "led",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    0.065,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2aa",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#34383e",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#8c2e26",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "deep_green",
+      "partColors": [
+        "#285438",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#2d4a72",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#30343a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.032,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.033,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        -1.05,
+        0.038,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.022,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.032,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.033,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.022,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.032,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.033,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.022,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.003,
+      0.0
+    ]
+  },
+  "notes": "Reference: 2.4m cool-white 6500K under-awning linear LED light bar for bright Jaipur textile & electronics shops."
+}

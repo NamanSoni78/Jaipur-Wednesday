@@ -1,0 +1,242 @@
+{
+  "id": "lights.shop.focus.linear.a",
+  "label": "Linear LED Facade Wall-Washer Bar (1.0m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "focus",
+    "linear",
+    "led",
+    "facade",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.155,
+    0.105
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#34383e",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#929aa2",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.9,
+      "tex": "lights/led_matrix_warm_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#8c2e26",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "deep_green",
+      "partColors": [
+        "#285438",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#2d4a72",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#30343a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.09,
+        0.07
+      ],
+      "pos": [
+        -0.42,
+        0.045,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.07,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.015
+      ],
+      "mat": 2,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.09,
+        0.07
+      ],
+      "pos": [
+        -0.42,
+        0.045,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.07,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.015
+      ],
+      "mat": 2,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.07,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.015
+      ],
+      "mat": 2,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.135,
+      0.02
+    ]
+  },
+  "notes": "Reference: 1m tilt-bracket aluminum linear LED wall-washer for cornice and parapet grazing."
+}
