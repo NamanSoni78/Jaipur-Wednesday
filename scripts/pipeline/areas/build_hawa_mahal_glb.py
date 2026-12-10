@@ -244,7 +244,7 @@ bin_len = len(pos_arr) + len(col_arr) + len(idx_arr)
 # GLB total length = header(12) + json chunk hdr(8) + json + bin chunk hdr(8) + bin
 total_len = 12 + 8 + len(json_b) + 8 + bin_len
 header = struct.pack("<III", 0x46546C67, 2, total_len)
-json_chunk_hdr = struct.pack("<I4s", len(json_b), b"json")
+json_chunk_hdr = struct.pack("<I4s", len(json_b), b"JSON")
 bin_chunk_hdr = struct.pack("<I4s", bin_len, b"BIN\x00")
 
 glb = b"".join([header, json_chunk_hdr, json_b, bin_chunk_hdr, pos_arr, col_arr, idx_arr])

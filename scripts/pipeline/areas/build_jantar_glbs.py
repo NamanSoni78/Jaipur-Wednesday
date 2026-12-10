@@ -130,7 +130,7 @@ def write_glb(mesh, path, name):
     header = struct.pack("<III", 0x46546C67, 2, total_len)
     glb = b"".join([
         header,
-        struct.pack("<I4s", len(json_b), b"json"), json_b,
+        struct.pack("<I4s", len(json_b), b"JSON"), json_b,
         struct.pack("<I4s", bin_len, b"BIN\x00"),
         pos_arr, col_arr, idx_arr,
     ])
