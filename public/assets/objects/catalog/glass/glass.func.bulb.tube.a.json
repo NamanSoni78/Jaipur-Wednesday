@@ -1,0 +1,215 @@
+{
+  "id": "glass.func.bulb.tube.a",
+  "label": "4-Foot T8 Glass Fluorescent Tube Light (122cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "bulb",
+    "tubelight",
+    "lighting",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    1.22,
+    0.06,
+    0.06
+  ],
+  "materials": [
+    {
+      "color": "#eef6ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#dff0ff",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d8de",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#eceae4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cool_white_6500k",
+      "partColors": [
+        "#eef6ff",
+        "#d0d8de",
+        "#eceae4"
+      ]
+    },
+    {
+      "name": "warm_white_3000k",
+      "partColors": [
+        "#fff2d4",
+        "#d0d8de",
+        "#eceae4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.022,
+        0.034
+      ],
+      "pos": [
+        0,
+        0.048,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.042,
+        0.032
+      ],
+      "pos": [
+        -0.598,
+        0.024,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.022
+      ],
+      "pos": [
+        -0.578,
+        0.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.022,
+        0.034
+      ],
+      "pos": [
+        0,
+        0.048,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.022,
+        0.034
+      ],
+      "pos": [
+        0,
+        0.048,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.06,
+      0
+    ],
+    "lightEmit": [
+      0,
+      0.02,
+      0
+    ]
+  },
+  "notes": "Standard Indian 4-foot (122cm) T8 glass tubelight on slim batten — the primary interior/shop light across Jaipur."
+}

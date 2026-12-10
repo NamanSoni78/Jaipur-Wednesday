@@ -1,0 +1,256 @@
+{
+  "id": "glass.func.bulb.incandescent.a",
+  "label": "Incandescent Glass Light Bulb (A60 E27)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "bulb",
+    "lighting",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    0.08,
+    0.14,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#fff4d8",
+      "roughness": 0.04,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.42,
+      "side": "front"
+    },
+    {
+      "tex": "glass/frame_brass_ornate_a",
+      "color": "#c9a227",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#ffdf88",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 3.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_edison",
+      "partColors": [
+        "#fff4d8",
+        "#c9a227",
+        "#ffdf88"
+      ]
+    },
+    {
+      "name": "amber_vintage",
+      "partColors": [
+        "#ffd288",
+        "#b08824",
+        "#ff9922"
+      ]
+    },
+    {
+      "name": "clear_silver_cap",
+      "partColors": [
+        "#f2f8fc",
+        "#c8d0d6",
+        "#fff2cc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.013,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.016,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.042
+      ],
+      "pos": [
+        0,
+        0.072,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.015,
+          0.03
+        ],
+        [
+          0.02,
+          0.052
+        ],
+        [
+          0.036,
+          0.085
+        ],
+        [
+          0.038,
+          0.105
+        ],
+        [
+          0.028,
+          0.128
+        ],
+        [
+          0.0,
+          0.138
+        ]
+      ],
+      "seg": 10,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.013,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.016,
+        0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.015,
+          0.03
+        ],
+        [
+          0.02,
+          0.052
+        ],
+        [
+          0.036,
+          0.085
+        ],
+        [
+          0.038,
+          0.105
+        ],
+        [
+          0.028,
+          0.128
+        ],
+        [
+          0.0,
+          0.138
+        ]
+      ],
+      "seg": 5,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.013,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.016,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.015,
+          0.03
+        ],
+        [
+          0.02,
+          0.052
+        ],
+        [
+          0.036,
+          0.085
+        ],
+        [
+          0.038,
+          0.105
+        ],
+        [
+          0.028,
+          0.128
+        ],
+        [
+          0.0,
+          0.138
+        ]
+      ],
+      "seg": 4,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "socket": [
+      0,
+      0,
+      0
+    ],
+    "lightEmit": [
+      0,
+      0.09,
+      0
+    ]
+  },
+  "notes": "Classic Indian A60 incandescent glass light bulb (8x14cm) with E27 brass screw base and warm glowing filament."
+}

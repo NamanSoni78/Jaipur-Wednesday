@@ -1,0 +1,201 @@
+{
+  "id": "glass.func.lantern.cylinder.a",
+  "label": "Frosted Cylindrical Lamp Glass Diffuser (18x28cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "lantern",
+    "frosted",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.18,
+    0.28,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_frosted_a",
+      "color": "#f4f6f8",
+      "roughness": 0.28,
+      "metalness": 0.02,
+      "transparent": true,
+      "opacity": 0.72,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#3c4248",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "milky_charcoal",
+      "partColors": [
+        "#f4f6f8",
+        "#3c4248"
+      ]
+    },
+    {
+      "name": "warm_opal_brass",
+      "partColors": [
+        "#fff2d8",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "silver_ss",
+      "partColors": [
+        "#f4f6f8",
+        "#c4ccd2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.27,
+        0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.082,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "seg": 12,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.27,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.082,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "seg": 6,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.082,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "seg": 4,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0,
+      0
+    ],
+    "lightEmit": [
+      0,
+      0.14,
+      0
+    ]
+  },
+  "notes": "Frosted opal cylindrical glass diffuser sleeve (18x28cm) for modern Jaipur gate-pillar sconces and garden bollards."
+}

@@ -1,0 +1,162 @@
+{
+  "id": "glass.func.block.single.a",
+  "label": "Single Wavy Architectural Glass Block (19x19cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "block",
+    "architectural",
+    "class:default"
+  ],
+  "bbox": [
+    0.19,
+    0.19,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "glass/glass_block_a",
+      "color": "#d8eef4",
+      "roughness": 0.14,
+      "metalness": 0.06,
+      "transparent": true,
+      "opacity": 0.64,
+      "side": "front"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d4d6d2",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_wavy",
+      "partColors": [
+        "#d8eef4",
+        "#d4d6d2"
+      ]
+    },
+    {
+      "name": "aqua_blue",
+      "partColors": [
+        "#94d4e8",
+        "#d4d6d2"
+      ]
+    },
+    {
+      "name": "amber_warm",
+      "partColors": [
+        "#e8c488",
+        "#d4d6d2"
+      ]
+    },
+    {
+      "name": "emerald_tint",
+      "partColors": [
+        "#94d4b4",
+        "#d4d6d2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.19,
+        0.068
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.176,
+        0.176,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.19,
+        0.068
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.176,
+        0.176,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.19,
+        0.068
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.176,
+        0.176,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.095,
+      0
+    ]
+  },
+  "notes": "Standard 190x190x80mm hollow wavy-ripple architectural glass block (Seves/Indian stairwell standard)."
+}

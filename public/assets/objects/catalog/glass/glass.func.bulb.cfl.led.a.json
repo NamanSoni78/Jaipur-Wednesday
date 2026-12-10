@@ -1,0 +1,271 @@
+{
+  "id": "glass.func.bulb.cfl.led.a",
+  "label": "Frosted Milky LED Dome Bulb (B22 Bayonet)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "bulb",
+    "lighting",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    0.08,
+    0.15,
+    0.08
+  ],
+  "materials": [
+    {
+      "color": "#f4f8ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#e8f4ff",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dee2",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#f0f0ec",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cool_daylight_6500k",
+      "partColors": [
+        "#f4f8ff",
+        "#d8dee2",
+        "#f0f0ec"
+      ]
+    },
+    {
+      "name": "warm_white_3000k",
+      "partColors": [
+        "#fff2d4",
+        "#d8dee2",
+        "#f0f0ec"
+      ]
+    },
+    {
+      "name": "neutral_4000k",
+      "partColors": [
+        "#fbfaf4",
+        "#d8dee2",
+        "#f0f0ec"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.013,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.015,
+        0.052
+      ],
+      "pos": [
+        0,
+        0.052,
+        0
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.034,
+          0.078
+        ],
+        [
+          0.036,
+          0.102
+        ],
+        [
+          0.03,
+          0.125
+        ],
+        [
+          0.018,
+          0.14
+        ],
+        [
+          0.0,
+          0.146
+        ]
+      ],
+      "seg": 10,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.013,
+        0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.015,
+        0.052
+      ],
+      "pos": [
+        0,
+        0.052,
+        0
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.034,
+          0.078
+        ],
+        [
+          0.036,
+          0.102
+        ],
+        [
+          0.03,
+          0.125
+        ],
+        [
+          0.018,
+          0.14
+        ],
+        [
+          0.0,
+          0.146
+        ]
+      ],
+      "seg": 5,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.013,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.015,
+        0.052
+      ],
+      "pos": [
+        0,
+        0.052,
+        0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.034,
+          0.078
+        ],
+        [
+          0.036,
+          0.102
+        ],
+        [
+          0.03,
+          0.125
+        ],
+        [
+          0.018,
+          0.14
+        ],
+        [
+          0.0,
+          0.146
+        ]
+      ],
+      "seg": 4,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "socket": [
+      0,
+      0,
+      0
+    ],
+    "lightEmit": [
+      0,
+      0.11,
+      0
+    ]
+  },
+  "notes": "Ubiquitous Indian 9W-15W milky frosted B22 LED bulb (8x15cm) with white thermal collar and bright dome."
+}

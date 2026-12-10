@@ -1,0 +1,205 @@
+{
+  "id": "glass.func.block.column.a",
+  "label": "Stairwell Glass Block Light Column 2x10 (42x210cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "block",
+    "stairwell",
+    "architectural",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    2.1,
+    0.1
+  ],
+  "materials": [
+    {
+      "tex": "glass/glass_block_a",
+      "color": "#d8eef4",
+      "roughness": 0.14,
+      "metalness": 0.06,
+      "transparent": true,
+      "opacity": 0.64,
+      "side": "front"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d6d8d4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_white",
+      "partColors": [
+        "#d8eef4",
+        "#d6d8d4"
+      ]
+    },
+    {
+      "name": "aqua_stairwell",
+      "partColors": [
+        "#94d4e8",
+        "#d6d8d4"
+      ]
+    },
+    {
+      "name": "jaipur_pink_trim",
+      "partColors": [
+        "#d8eef4",
+        "#d97b8f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        2.1,
+        0.1
+      ],
+      "pos": [
+        -0.195,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.03,
+        0.1
+      ],
+      "pos": [
+        0,
+        2.085,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.03,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        2.04,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.05,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          10
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        2.1,
+        0.1
+      ],
+      "pos": [
+        -0.195,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        2.04,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.05,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          10
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        2.1,
+        0.1
+      ],
+      "pos": [
+        -0.195,
+        1.05,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        2.04,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.05,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          10
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0,
+      0,
+      0
+    ]
+  },
+  "notes": "Vertical 2x10 stairwell daylight glass-block column (42x210cm), classic on 1970s-2000s Jaipur residential exteriors."
+}

@@ -1,0 +1,221 @@
+{
+  "id": "glass.func.tabletop.dining.a",
+  "label": "6-Seater Tempered Glass Dining Table Top (180x95cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "tabletop",
+    "furniture",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    1.8,
+    0.05,
+    0.95
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#ccece4",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.46,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d8de",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_green",
+      "partColors": [
+        "#ccece4",
+        "#d0d8de"
+      ]
+    },
+    {
+      "name": "smoked_grey",
+      "partColors": [
+        "#7e8c98",
+        "#343a40"
+      ]
+    },
+    {
+      "name": "tinted_bronze",
+      "partColors": [
+        "#b48c6e",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.014
+      ],
+      "pos": [
+        -0.72,
+        0.007,
+        0.34
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.014
+      ],
+      "pos": [
+        -0.72,
+        0.007,
+        -0.34
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.016,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.022,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.008,
+        0.89
+      ],
+      "pos": [
+        0,
+        0.034,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.014
+      ],
+      "pos": [
+        -0.72,
+        0.007,
+        0.34
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.016,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.022,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.008,
+        0.89
+      ],
+      "pos": [
+        0,
+        0.034,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.014
+      ],
+      "pos": [
+        -0.72,
+        0.007,
+        0.34
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.016,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.022,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.008,
+        0.89
+      ],
+      "pos": [
+        0,
+        0.034,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "surface": [
+      0,
+      0.038,
+      0
+    ]
+  },
+  "notes": "Heavy 15mm chamfered glass dining tabletop (180x95cm) for Indian family dining tables."
+}

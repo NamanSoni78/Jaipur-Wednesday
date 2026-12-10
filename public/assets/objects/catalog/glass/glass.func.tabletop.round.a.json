@@ -1,0 +1,163 @@
+{
+  "id": "glass.func.tabletop.round.a",
+  "label": "Round Beveled Glass Cafe Table Top (90cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "tabletop",
+    "furniture",
+    "cafe",
+    "class:default"
+  ],
+  "bbox": [
+    0.9,
+    0.04,
+    0.9
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#ccece4",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.44,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d8de",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_green",
+      "partColors": [
+        "#ccece4",
+        "#d0d8de"
+      ]
+    },
+    {
+      "name": "smoked_grey",
+      "partColors": [
+        "#7e8c98",
+        "#343a40"
+      ]
+    },
+    {
+      "name": "frosted_white",
+      "partColors": [
+        "#e8f2f5",
+        "#d0d8de"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.007,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.45,
+        0.45,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.022,
+        0
+      ],
+      "seg": 16,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.007,
+        0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.45,
+        0.45,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.022,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.007,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.45,
+        0.45,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.022,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "surface": [
+      0,
+      0.03,
+      0
+    ]
+  },
+  "notes": "Circular 90cm 12mm tempered glass cafe/patio table top with central stainless pedestal boss."
+}
