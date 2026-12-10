@@ -1,0 +1,181 @@
+{
+  "id": "power_infra.wall.meter.1ph_digital.a",
+  "label": "Domestic 1-Phase Digital JVVNL Energy Meter",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "meter",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.19,
+    0.34,
+    0.238
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/pvc_box_a",
+      "color": "#d2d4ce",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/meter_face_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#c4c8c6",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_cream",
+      "partColors": [
+        "#d4cfc2",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_charcoal",
+      "partColors": [
+        "#484c50",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_dust",
+      "partColors": [
+        "#c8a8a8",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.24,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.104
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        -0.045,
+        0.2,
+        0.106
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.1
+      ],
+      "pos": [
+        -0.045,
+        0.05,
+        0.05
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.24,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.24,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.21,
+      0.0
+    ]
+  },
+  "notes": "Standard 180x240x100mm JVVNL single-phase digital static kWh meter with LCD readout face, blinking red pulse LED, and bottom service leads."
+}

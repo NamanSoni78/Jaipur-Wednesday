@@ -1,0 +1,258 @@
+{
+  "id": "power_infra.wall.meter.3ph_ct.a",
+  "label": "Commercial 3-Phase CT Energy Meter & Chamber",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "meter",
+    "commercial",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.37,
+    0.7,
+    0.378
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/feeder_paint_a",
+      "color": "#929ca0",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "power_infra/meter_3phase_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a9298",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8cc",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4e6e58",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.28,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.25,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.164
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.184
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.08
+      ],
+      "pos": [
+        -0.1,
+        0.04,
+        0.09
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.09
+      ],
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.28,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.28,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.37,
+      0.0
+    ]
+  },
+  "notes": "3-phase 4-wire CT-operated commercial kWh meter mounted above a sealed galvanized CT chamber for Jaipur shops and workshops."
+}

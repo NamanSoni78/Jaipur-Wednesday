@@ -1,0 +1,234 @@
+{
+  "id": "power_infra.wall.switch.tpic_3ph.a",
+  "label": "Heavy 3-Phase TPIC Cast-Iron Main Switch (100A)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "switch",
+    "commercial",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.518,
+    0.53,
+    0.414
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/cast_iron_a",
+      "color": "#52585c",
+      "roughness": 0.72,
+      "metalness": 0.6
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "cast_iron_grey",
+      "partColors": [
+        "#52585c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "oxidized_brown",
+      "partColors": [
+        "#6b5040",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "battleship_blue",
+      "partColors": [
+        "#4c5c6c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "olive_industrial",
+      "partColors": [
+        "#545e4a",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.44,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.42,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.185
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.17,
+          0.32,
+          0.09
+        ],
+        [
+          0.24,
+          0.32,
+          0.09
+        ],
+        [
+          0.24,
+          0.46,
+          0.18
+        ]
+      ],
+      "r": 0.014,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.14,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.202
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.1
+      ],
+      "pos": [
+        -0.08,
+        0.05,
+        0.09
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.09
+      ],
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.44,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.42,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.185
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.44,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.09
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.3,
+      0.0
+    ]
+  },
+  "notes": "100A 415V Triple-Pole Iron-Clad (TPIC) heavy cast-iron main fuse-switch box with long side lever for workshops & shops."
+}

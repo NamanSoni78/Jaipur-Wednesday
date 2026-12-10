@@ -1,0 +1,208 @@
+{
+  "id": "power_infra.wall.conduit_elbow.a",
+  "label": "Wall Conduit 90-Degree L-Bend & Inspection Box",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "conduit",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.546,
+    0.78,
+    0.113
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null
+      ]
+    },
+    {
+      "name": "grey_pvc",
+      "partColors": [
+        "#aeb4b6",
+        null
+      ]
+    },
+    {
+      "name": "rusted_gi",
+      "partColors": [
+        "#8c684e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.018,
+          0.022
+        ],
+        [
+          0.0,
+          0.678,
+          0.022
+        ],
+        [
+          0.06,
+          0.738,
+          0.022
+        ],
+        [
+          0.75,
+          0.738,
+          0.022
+        ]
+      ],
+      "r": 0.018,
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.065,
+        0.055
+      ],
+      "pos": [
+        0.02,
+        0.718,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.024,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.278,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.065,
+        0.04
+      ],
+      "pos": [
+        0.48,
+        0.738,
+        0.018
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.018,
+          0.022
+        ],
+        [
+          0.0,
+          0.678,
+          0.022
+        ],
+        [
+          0.06,
+          0.738,
+          0.022
+        ],
+        [
+          0.75,
+          0.738,
+          0.022
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.065,
+        0.055
+      ],
+      "pos": [
+        0.02,
+        0.718,
+        0.024
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.018,
+          0.022
+        ],
+        [
+          0.0,
+          0.678,
+          0.022
+        ],
+        [
+          0.06,
+          0.738,
+          0.022
+        ],
+        [
+          0.75,
+          0.738,
+          0.022
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.02,
+      0.718,
+      0.0
+    ]
+  },
+  "notes": "0.75m x 0.75m 90-degree surface conduit elbow with cast inspection junction box."
+}

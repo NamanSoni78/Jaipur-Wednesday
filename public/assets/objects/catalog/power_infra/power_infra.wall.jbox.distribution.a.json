@@ -1,0 +1,247 @@
+{
+  "id": "power_infra.wall.jbox.distribution.a",
+  "label": "JVVNL 4-Way LT Street Distribution Box",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "jbox",
+    "lt",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.53,
+    0.702,
+    0.513
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/feeder_paint_a",
+      "color": "#929ca0",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a9298",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8cc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4e6e58",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.56,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.11
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.52,
+        0.02
+      ],
+      "pos": [
+        -0.12,
+        0.36,
+        0.225
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.24
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        -0.14,
+        0.06,
+        0.11
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        -0.05,
+        0.06,
+        0.11
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.56,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.11
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.56,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.11
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.36,
+      0.0
+    ]
+  },
+  "notes": "480x560x220mm JVVNL pole/wall-mounted 4-way LT distribution box with sloped canopy and 4 outgoing service cable stubs."
+}

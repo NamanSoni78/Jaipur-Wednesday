@@ -1,0 +1,255 @@
+{
+  "id": "power_infra.wall.conduit_riser.3m.a",
+  "label": "Exterior 3m Service Weatherhead Conduit Riser",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "conduit",
+    "riser",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.354,
+    3.08,
+    0.554
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a9298",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#86624a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8cc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4e6e58",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.85
+      ],
+      "pos": [
+        0.0,
+        1.425,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          2.84,
+          0.03
+        ],
+        [
+          0.0,
+          3.04,
+          0.09
+        ],
+        [
+          0.0,
+          2.98,
+          0.2
+        ]
+      ],
+      "r": 0.03,
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          2.96,
+          0.2
+        ],
+        [
+          0.05,
+          2.75,
+          0.26
+        ],
+        [
+          0.16,
+          2.88,
+          0.22
+        ]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.85
+      ],
+      "pos": [
+        0.0,
+        1.425,
+        0.03
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          2.84,
+          0.03
+        ],
+        [
+          0.0,
+          3.04,
+          0.09
+        ],
+        [
+          0.0,
+          2.98,
+          0.2
+        ]
+      ],
+      "r": 0.03,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.85
+      ],
+      "pos": [
+        0.0,
+        1.425,
+        0.03
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      1.5,
+      0.0
+    ],
+    "dripTip": [
+      0.16,
+      2.88,
+      0.22
+    ]
+  },
+  "notes": "3m exterior GI service mast running from meter box up past roof parapet with curved gooseneck weatherhead."
+}

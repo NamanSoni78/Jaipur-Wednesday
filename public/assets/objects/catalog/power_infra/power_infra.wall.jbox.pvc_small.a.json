@@ -1,0 +1,202 @@
+{
+  "id": "power_infra.wall.jbox.pvc_small.a",
+  "label": "Small Weatherproof Grey PVC Junction Box",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "jbox",
+    "pvc",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.18,
+    0.265,
+    0.22
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/pvc_box_a",
+      "color": "#c4c8c6",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#c4c8c6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_cream",
+      "partColors": [
+        "#d4cfc2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_charcoal",
+      "partColors": [
+        "#484c50",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_dust",
+      "partColors": [
+        "#c8a8a8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.045
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.17,
+        0.17,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.035
+      ],
+      "pos": [
+        -0.04,
+        0.09,
+        0.045
+      ],
+      "seg": 5,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.1
+      ],
+      "pos": [
+        -0.04,
+        0.05,
+        0.045
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.045
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.17,
+        0.17,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.095
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.045
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.17,
+        0.17,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.095
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.21,
+      0.0
+    ]
+  },
+  "notes": "IP65 160x160x90mm dusty grey outdoor PVC electrical junction box with bottom cable glands."
+}

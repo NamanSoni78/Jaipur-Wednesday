@@ -1,0 +1,178 @@
+{
+  "id": "power_infra.wall.mcb.box_8way.a",
+  "label": "8-Way Metal MCB Distribution Board",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "mcb",
+    "residential",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.31,
+    0.29,
+    0.242
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d4d2c8",
+      "roughness": 0.55,
+      "metalness": 0.55
+    },
+    {
+      "tex": "power_infra/mcb_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.1
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a9298",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#86624a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8cc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4e6e58",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.28,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.26,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.105
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.116
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.28,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.26,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.105
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.28,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.14,
+      0.0
+    ]
+  },
+  "notes": "300x280x100mm sheet-steel 8-way MCB distribution board with exposed DIN-rail breaker row."
+}

@@ -1,0 +1,290 @@
+{
+  "id": "power_infra.wall.jbox.open_tangled.a",
+  "label": "Open-Lid Street Junction Box with Spilling Wires",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "jbox",
+    "weathered",
+    "tangle",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.741,
+    0.471,
+    0.833
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/feeder_paint_a",
+      "color": "#929ca0",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#d6cec6",
+      "roughness": 0.8,
+      "metalness": 0.5
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/fiber_tag_a",
+      "color": "#f06818",
+      "roughness": 0.48,
+      "metalness": 0.05
+    },
+    {
+      "color": "#b87333",
+      "roughness": 0.35,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a9298",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8cc",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4e6e58",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.42,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.251,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.4,
+        0.018
+      ],
+      "pos": [
+        -0.26,
+        0.251,
+        0.28
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -52.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.06,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.291,
+        0.12
+      ],
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.06,
+          0.311,
+          0.13
+        ],
+        [
+          -0.04,
+          0.211,
+          0.24
+        ],
+        [
+          0.06,
+          0.111,
+          0.22
+        ],
+        [
+          0.02,
+          0.011,
+          0.14
+        ]
+      ],
+      "r": 0.011,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.08,
+          0.291,
+          0.13
+        ],
+        [
+          0.14,
+          0.191,
+          0.25
+        ],
+        [
+          0.02,
+          0.071,
+          0.24
+        ],
+        [
+          -0.08,
+          0.151,
+          0.18
+        ]
+      ],
+      "r": 0.01,
+      "seg": 3,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.271,
+          0.13
+        ],
+        [
+          -0.08,
+          0.141,
+          0.22
+        ],
+        [
+          0.04,
+          0.031,
+          0.2
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.42,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.251,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.4,
+        0.018
+      ],
+      "pos": [
+        -0.26,
+        0.251,
+        0.28
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -52.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.42,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.251,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.251,
+      0.0
+    ]
+  },
+  "notes": "Lived-in Jaipur bazaar detail: rusted metal distribution box with door left ajar and tangled black/orange wires spilling out."
+}

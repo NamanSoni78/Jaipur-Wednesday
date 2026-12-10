@@ -1,0 +1,132 @@
+{
+  "id": "power_infra.wall.mcb.box_4way.a",
+  "label": "4-Way Surface MCB Distribution Box",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "mcb",
+    "residential",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.19,
+    0.21,
+    0.186
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/pvc_box_a",
+      "color": "#d8dad4",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/mcb_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#c4c8c6",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_cream",
+      "partColors": [
+        "#d4cfc2",
+        null
+      ]
+    },
+    {
+      "name": "industrial_charcoal",
+      "partColors": [
+        "#484c50",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_dust",
+      "partColors": [
+        "#c8a8a8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.2,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.088
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.2,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.042
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.2,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.042
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.1,
+      0.0
+    ]
+  },
+  "notes": "Compact 180x200x85mm 4-way SPN surface-mount MCB enclosure with miniature circuit breaker toggles."
+}

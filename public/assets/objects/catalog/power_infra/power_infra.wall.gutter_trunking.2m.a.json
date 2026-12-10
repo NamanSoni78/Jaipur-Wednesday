@@ -1,0 +1,168 @@
+{
+  "id": "power_infra.wall.gutter_trunking.2m.a",
+  "label": "Galvanized Steel Cable Gutter / Trunking (2m)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "conduit",
+    "commercial",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.03,
+    0.155,
+    0.206
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a9298",
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#86624a",
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8cc",
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4e6e58",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.12,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.045
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.02,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.048
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.14,
+        0.095
+      ],
+      "pos": [
+        -0.65,
+        0.07,
+        0.045
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.12,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.045
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.02,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.048
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.12,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.045
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.07,
+      0.0
+    ]
+  },
+  "notes": "2m 120x90mm galvanized sheet-metal cable trunking channel for commercial shopfront meter wiring."
+}
