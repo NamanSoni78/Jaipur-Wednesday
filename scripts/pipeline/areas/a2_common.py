@@ -80,8 +80,10 @@ def load_chunk(cid):
 
 
 def save_chunk(cid, data):
-    with gzip.open(os.path.join(CHUNKS, f"{cid}.json.gz"), "wt", compresslevel=6) as fh:
-        json.dump(data, fh, separators=(",", ":"))
+    """gzip level 9, mtime=0 -> byte-identical re-runs (02_chunks.py rule)."""
+    blob = json.dumps(data, separators=(",", ":")).encode("utf-8")
+    with open(os.path.join(CHUNKS, f"{cid}.json.gz"), "wb") as fh:
+        fh.write(gzip.compress(blob, compresslevel=9, mtime=0))
 
 
 def area_chunks(area_id):
