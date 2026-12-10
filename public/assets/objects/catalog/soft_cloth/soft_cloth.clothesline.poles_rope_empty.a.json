@@ -1,0 +1,360 @@
+{
+  "id": "soft_cloth.clothesline.poles_rope_empty.a",
+  "label": "Rooftop Iron Clothesline Posts with Stray Pins",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "clothesline",
+    "rooftop",
+    "exterior",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    3.35,
+    1.955,
+    0.15
+  ],
+  "materials": [
+    {
+      "color": "#52585e",
+      "roughness": 0.65,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "tex": "soft_cloth/jute_weave_a",
+      "color": "#988a72",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#d44432",
+      "roughness": 0.65,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusted_grey",
+      "partColors": [
+        "#52585e",
+        null,
+        "#d44432"
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#3e6248",
+        null,
+        "#e09024"
+      ]
+    },
+    {
+      "name": "old_blue",
+      "partColors": [
+        "#42647c",
+        null,
+        "#d85058"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.95
+      ],
+      "pos": [
+        -1.6,
+        0.975,
+        0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.04,
+        0.14
+      ],
+      "pos": [
+        -1.6,
+        0.02,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        -1.6,
+        1.89,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.6,
+          1.89,
+          0.0
+        ],
+        [
+          -1.0667,
+          1.8122,
+          0.0
+        ],
+        [
+          -0.5333,
+          1.7656,
+          0.0
+        ],
+        [
+          0.0,
+          1.75,
+          0.0
+        ],
+        [
+          0.5333,
+          1.7656,
+          0.0
+        ],
+        [
+          1.0667,
+          1.8122,
+          0.0
+        ],
+        [
+          1.6,
+          1.89,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.055,
+        0.02
+      ],
+      "pos": [
+        -0.85,
+        1.7995,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.055,
+        0.02
+      ],
+      "pos": [
+        0.15,
+        1.7612,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.055,
+        0.02
+      ],
+      "pos": [
+        0.95,
+        1.8094,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.95
+      ],
+      "pos": [
+        -1.6,
+        0.975,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.04,
+        0.14
+      ],
+      "pos": [
+        -1.6,
+        0.02,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        -1.6,
+        1.89,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.6,
+          1.89,
+          0.0
+        ],
+        [
+          -1.0667,
+          1.8122,
+          0.0
+        ],
+        [
+          -0.5333,
+          1.7656,
+          0.0
+        ],
+        [
+          0.0,
+          1.75,
+          0.0
+        ],
+        [
+          0.5333,
+          1.7656,
+          0.0
+        ],
+        [
+          1.0667,
+          1.8122,
+          0.0
+        ],
+        [
+          1.6,
+          1.89,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.055,
+        0.02
+      ],
+      "pos": [
+        -0.85,
+        1.7995,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.95
+      ],
+      "pos": [
+        -1.6,
+        0.975,
+        0
+      ],
+      "seg": 3,
+      "mat": 0,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.04,
+        0.14
+      ],
+      "pos": [
+        -1.6,
+        0.02,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.6,
+          1.89,
+          0.0
+        ],
+        [
+          0.0,
+          1.75,
+          0.0
+        ],
+        [
+          1.6,
+          1.89,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 1
+    }
+  ],
+  "notes": "Ref: Pair of 1.95m rooftop iron clothesline posts with sagging wire and 3 stray clothespins left clipped on."
+}
