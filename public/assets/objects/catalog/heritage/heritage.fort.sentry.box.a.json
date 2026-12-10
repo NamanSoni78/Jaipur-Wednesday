@@ -1,0 +1,313 @@
+{
+  "id": "heritage.fort.sentry.box.a",
+  "label": "Cantilevered Corner Bartizan Sentry Turret",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "fort",
+    "watchtower",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.68,
+    3.14,
+    1.68
+  ],
+  "materials": [
+    {
+      "tex": "heritage/fort_rubble_a",
+      "color": "#d8ccb6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/merlon_slit_a",
+      "color": "#dcc6a0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/dome_plaster_fluted_a",
+      "color": "#f2ede2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d97b8f",
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#d4b483",
+        "#d4b483",
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#b55d47",
+        "#b55d47",
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#ebe6dc",
+        "#ebe6dc",
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#c99a52",
+        "#c99a52",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cone",
+      "size": [
+        0.76,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.76,
+        0.76,
+        1.22
+      ],
+      "pos": [
+        0.0,
+        1.49,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.84,
+        0.84,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.6624,
+          0.0
+        ],
+        [
+          0.7488,
+          0.1496
+        ],
+        [
+          0.7632,
+          0.2856
+        ],
+        [
+          0.6768,
+          0.4216
+        ],
+        [
+          0.504,
+          0.5304
+        ],
+        [
+          0.2736,
+          0.612
+        ],
+        [
+          0.1152,
+          0.6596
+        ],
+        [
+          0.0,
+          0.68
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.02,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cone",
+      "size": [
+        0.76,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.76,
+        0.76,
+        1.22
+      ],
+      "pos": [
+        0.0,
+        1.49,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.84,
+        0.84,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.6624,
+          0.0
+        ],
+        [
+          0.7488,
+          0.1496
+        ],
+        [
+          0.7632,
+          0.2856
+        ],
+        [
+          0.6768,
+          0.4216
+        ],
+        [
+          0.504,
+          0.5304
+        ],
+        [
+          0.2736,
+          0.612
+        ],
+        [
+          0.1152,
+          0.6596
+        ],
+        [
+          0.0,
+          0.68
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.76,
+        0.76,
+        1.22
+      ],
+      "pos": [
+        0.0,
+        1.49,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "notes": "Ref: Amber / Jaigarh Fort cantilevered corbelled corner bartizan turret (1.68m dia x 3.14m H)."
+}

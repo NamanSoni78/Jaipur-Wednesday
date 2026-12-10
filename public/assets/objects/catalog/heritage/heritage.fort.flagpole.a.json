@@ -1,0 +1,199 @@
+{
+  "id": "heritage.fort.flagpole.a",
+  "label": "Rajput Fort Rampart Flagpole & Pennant",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "fort",
+    "flagpole",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.74,
+    5.56,
+    0.92
+  ],
+  "materials": [
+    {
+      "tex": "heritage/fort_rubble_a",
+      "color": "#d8ccb6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "heritage/fabric_saffron_a",
+      "color": "#ff8a2a",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.46,
+        0.56
+      ],
+      "pos": [
+        -0.41,
+        0.28,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.075,
+        4.9
+      ],
+      "pos": [
+        -0.41,
+        3.0,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.08
+      ],
+      "pos": [
+        -0.41,
+        5.48,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.04,
+          0.0
+        ],
+        [
+          1.28,
+          0.28
+        ],
+        [
+          0.04,
+          0.62
+        ]
+      ],
+      "depth": 0.02,
+      "pos": [
+        -0.41,
+        4.72,
+        -0.01
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.46,
+        0.56
+      ],
+      "pos": [
+        -0.41,
+        0.28,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.075,
+        4.9
+      ],
+      "pos": [
+        -0.41,
+        3.0,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.46,
+        0.56
+      ],
+      "pos": [
+        -0.41,
+        0.28,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "notes": "Ref: Amber/Nahargarh rampart stone-plinth brass flagpole (5.56m H) with Rajasthani pennant."
+}

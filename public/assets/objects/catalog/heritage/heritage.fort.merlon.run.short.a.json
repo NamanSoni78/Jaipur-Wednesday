@@ -1,0 +1,229 @@
+{
+  "id": "heritage.fort.merlon.run.short.a",
+  "label": "Short 2-Merlon Fort Battlement Connector",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "fort",
+    "battlement",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.02,
+    2.41,
+    0.98
+  ],
+  "materials": [
+    {
+      "tex": "heritage/fort_rubble_a",
+      "color": "#d8ccb6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/merlon_slit_a",
+      "color": "#dcc6a0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/lime_plaster_aged_a",
+      "color": "#efe8d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d97b8f",
+        "#f0e6d6"
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#d4b483",
+        "#ebe0cc"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#b55d47",
+        "#d8b498"
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#ebe6dc",
+        "#d6cfc0"
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#c99a52",
+        "#e0cfa8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.05,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.14,
+        0.98
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.86,
+        0.72
+      ],
+      "pos": [
+        -0.5,
+        1.62,
+        0.08
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.36,
+        0.72
+      ],
+      "pos": [
+        -0.5,
+        2.05,
+        0.08
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.05,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.14,
+        0.98
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.86,
+        0.72
+      ],
+      "pos": [
+        -0.5,
+        1.62,
+        0.08
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.36,
+        0.72
+      ],
+      "pos": [
+        -0.5,
+        2.05,
+        0.08
+      ],
+      "mat": 2,
+      "seg": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.05,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: half-length 2-merlon fort battlement connector module (2.02m W x 2.41m H)."
+}
