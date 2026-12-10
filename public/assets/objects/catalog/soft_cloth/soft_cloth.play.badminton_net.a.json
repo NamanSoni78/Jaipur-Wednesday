@@ -1,0 +1,354 @@
+{
+  "id": "soft_cloth.play.badminton_net.a",
+  "label": "Street Badminton Net & Portable Poles (5.0m)",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "play",
+    "badminton",
+    "net",
+    "sport",
+    "street",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    6.02,
+    1.5625,
+    0.37
+  ],
+  "materials": [
+    {
+      "color": "#52565c",
+      "roughness": 0.5,
+      "metalness": 0.78,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "tex": "soft_cloth/net_badminton_cutout",
+      "color": "#f2eee4",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "soft_cloth/cotton_washed_a",
+      "color": "#f0ece2",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "soft_cloth/jute_weave_a",
+      "color": "#988464",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_white",
+      "partColors": [
+        null,
+        "#f2eee4",
+        "#f0ece2",
+        null
+      ]
+    },
+    {
+      "name": "dark_net_white_tape",
+      "partColors": [
+        null,
+        "#4a4e54",
+        "#f0ece2",
+        null
+      ]
+    },
+    {
+      "name": "worn_colony_net",
+      "partColors": [
+        null,
+        "#d8d2c4",
+        "#dcd4c2",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.02,
+        1.55
+      ],
+      "pos": [
+        -2.45,
+        0.775,
+        0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.18,
+        0.08
+      ],
+      "pos": [
+        -2.45,
+        0.04,
+        0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.86,
+        0.76
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        4.88,
+        0.055,
+        0.014
+      ],
+      "pos": [
+        0,
+        1.53,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -2.45,
+          1.52,
+          0
+        ],
+        [
+          -2.75,
+          0.75,
+          0
+        ],
+        [
+          -3.0,
+          0.04,
+          0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.02,
+        1.55
+      ],
+      "pos": [
+        -2.45,
+        0.775,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.18,
+        0.08
+      ],
+      "pos": [
+        -2.45,
+        0.04,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.86,
+        0.76
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        4.88,
+        0.055,
+        0.014
+      ],
+      "pos": [
+        0,
+        1.53,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -2.45,
+          1.52,
+          0
+        ],
+        [
+          -2.75,
+          0.75,
+          0
+        ],
+        [
+          -3.0,
+          0.04,
+          0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.02,
+        1.55
+      ],
+      "pos": [
+        -2.45,
+        0.775,
+        0
+      ],
+      "seg": 3,
+      "mat": 0,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.18,
+        0.08
+      ],
+      "pos": [
+        -2.45,
+        0.04,
+        0
+      ],
+      "seg": 3,
+      "mat": 0,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.86,
+        0.76
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        4.88,
+        0.055,
+        0.014
+      ],
+      "pos": [
+        0,
+        1.53,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -2.45,
+          1.52,
+          0
+        ],
+        [
+          -2.75,
+          0.75,
+          0
+        ],
+        [
+          -3.0,
+          0.04,
+          0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Ref: Classic Indian colony evening street badminton net (5.0m span x 1.55m H) with alpha-cutout knotted mesh, white top tape, and weighted poles."
+}

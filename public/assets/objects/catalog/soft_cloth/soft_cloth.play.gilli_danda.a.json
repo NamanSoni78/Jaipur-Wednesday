@@ -1,0 +1,240 @@
+{
+  "id": "soft_cloth.play.gilli_danda.a",
+  "label": "Traditional Wooden Gilli-Danda Street Game Set",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "play",
+    "gilli_danda",
+    "traditional",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.6239,
+    0.041,
+    0.2541
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#a8804e",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#c89e64",
+      "roughness": 0.78,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_wood",
+      "partColors": [
+        "#a8804e",
+        "#c89e64"
+      ]
+    },
+    {
+      "name": "painted_tips",
+      "partColors": [
+        "#8c6438",
+        "#942834"
+      ]
+    },
+    {
+      "name": "weathered_stick",
+      "partColors": [
+        "#8a7456",
+        "#b49870"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.018,
+        -0.04
+      ],
+      "rot": [
+        0,
+        12,
+        90
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.08
+      ],
+      "pos": [
+        0.04,
+        0.016,
+        0.09
+      ],
+      "rot": [
+        0,
+        -18,
+        90
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.016,
+        0.045
+      ],
+      "pos": [
+        -0.02,
+        0.016,
+        0.07
+      ],
+      "rot": [
+        0,
+        -18,
+        90
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.016,
+        0.045
+      ],
+      "pos": [
+        0.1,
+        0.016,
+        0.11
+      ],
+      "rot": [
+        0,
+        -18,
+        -90
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.018,
+        -0.04
+      ],
+      "rot": [
+        0,
+        12,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.08
+      ],
+      "pos": [
+        0.04,
+        0.016,
+        0.09
+      ],
+      "rot": [
+        0,
+        -18,
+        90
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.016,
+        0.045
+      ],
+      "pos": [
+        -0.02,
+        0.016,
+        0.07
+      ],
+      "rot": [
+        0,
+        -18,
+        90
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.016,
+        0.045
+      ],
+      "pos": [
+        0.1,
+        0.016,
+        0.11
+      ],
+      "rot": [
+        0,
+        -18,
+        -90
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.018,
+        -0.04
+      ],
+      "rot": [
+        0,
+        12,
+        90
+      ],
+      "seg": 3,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "notes": "Ref: Classic Indian street game gilli-danda — 62cm turned wooden danda stick and 16cm double-tapered gilli."
+}

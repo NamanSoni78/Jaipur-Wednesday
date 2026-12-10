@@ -1,0 +1,269 @@
+{
+  "id": "soft_cloth.play.badminton_racket.a",
+  "label": "Badminton Racket with String Mesh",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "play",
+    "badminton",
+    "sport",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.63,
+    0.04
+  ],
+  "materials": [
+    {
+      "color": "#384874",
+      "roughness": 0.38,
+      "metalness": 0.72,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "tex": "soft_cloth/net_badminton_cutout",
+      "color": "#f2eee4",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "soft_cloth/cotton_washed_a",
+      "color": "#2a2c30",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "navy_frame",
+      "partColors": [
+        "#384874",
+        null,
+        "#2a2c30"
+      ]
+    },
+    {
+      "name": "crimson_frame",
+      "partColors": [
+        "#942834",
+        null,
+        "#e8e2d6"
+      ]
+    },
+    {
+      "name": "teal_frame",
+      "partColors": [
+        "#387478",
+        null,
+        "#2c3036"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.015,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.52,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.21
+      ],
+      "pos": [
+        0,
+        0.52,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.015,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.52,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.21
+      ],
+      "pos": [
+        0,
+        0.52,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.015,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 3,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "seg": 3,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.52,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 3,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.21
+      ],
+      "pos": [
+        0,
+        0.52,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Ref: Standard 65cm badminton racket with oval rim, alpha-cutout string mesh, and taped grip."
+}
