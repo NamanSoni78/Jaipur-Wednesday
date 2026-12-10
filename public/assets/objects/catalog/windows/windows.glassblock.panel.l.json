@@ -1,0 +1,133 @@
+{
+  "id": "windows.glassblock.panel.l",
+  "label": "Glass Block Panel (l)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "glassblock",
+    "bathroom",
+    "stairwell",
+    "modern"
+  ],
+  "bbox": [
+    0.63,
+    1.01,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "windows/glassblock_flat",
+      "color": "#ffffff",
+      "roughness": 0.15,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e8a0ac",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.505,
+        0.005
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.93,
+        0.02
+      ],
+      "pos": [
+        -0.295,
+        0.505,
+        -0.015
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.97,
+        -0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.04,
+        -0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.51,
+        0.05,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.985,
+        0.005
+      ],
+      "mat": 1
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_surround",
+      "partColors": [
+        "#e8a0ac",
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "chuna_surround",
+      "partColors": [
+        "#e8e2d0",
+        "#d6d0c0"
+      ]
+    },
+    {
+      "name": "grey_surround",
+      "partColors": [
+        "#9a9a9e",
+        "#8a8a8e"
+      ]
+    }
+  ],
+  "notes": "Frosted glass-block panel: 190x190x80mm blocks in silicone/mortar rows in a plaster reveal — the standard Indian stairwell/bathroom window of 80s-2000s construction. Texture tiles per block (3x5). Ref: Jaipur Vaishali Nagar flats. 0.63x1.01m."
+}

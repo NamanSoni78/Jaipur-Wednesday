@@ -1,0 +1,273 @@
+{
+  "id": "windows.casement.alu.s.open",
+  "label": "Aluminum Casement Window (s, open)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "casement",
+    "alu",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    0.9,
+    1.05,
+    0.329
+  ],
+  "materials": [
+    {
+      "tex": "windows/alu_silver_worn_a",
+      "color": "#c8c8cc",
+      "roughness": 0.45,
+      "metalness": 0.75
+    },
+    {
+      "color": "#b8c8cc",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "color": "#8a8a8e",
+      "roughness": 0.4,
+      "metalness": 0.85
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0,
+        0.08
+      ],
+      "pos": [
+        -0.425,
+        0.5,
+        -0.0943
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0,
+        0.08
+      ],
+      "pos": [
+        0.425,
+        0.5,
+        -0.0943
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.975,
+        -0.0943
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.05,
+        0.128
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.0943
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.1263
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.9,
+        0.03
+      ],
+      "pos": [
+        -0.4,
+        0.5,
+        -0.0543
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.9,
+        0.03
+      ],
+      "pos": [
+        -0.0424,
+        0.5,
+        0.1356
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        -28,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.365,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        -0.2212,
+        0.95,
+        0.0407
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        -28,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.365,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        -0.2212,
+        0.09,
+        0.0407
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        -28,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.325,
+        0.84
+      ],
+      "pos": [
+        -0.2212,
+        0.5,
+        0.0407
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        -28,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.11,
+        0.02
+      ],
+      "pos": [
+        -0.0603,
+        0.5,
+        0.1261
+      ],
+      "mat": 3,
+      "rot": [
+        0,
+        -28,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.84
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.1143
+      ],
+      "mat": 1
+    }
+  ],
+  "variants": [
+    {
+      "name": "alu_worn",
+      "partColors": [
+        "#c8c8cc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#4a6b52",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Aluminum casement, leaf open 28deg (half the city has one stuck open). Ref: standard Indian residential casement (Godrej pressed-steel / teak), 0.9x1.0m. Single glazed leaf; handle on mid rail."
+}

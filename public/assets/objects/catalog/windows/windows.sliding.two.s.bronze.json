@@ -1,0 +1,262 @@
+{
+  "id": "windows.sliding.two.s.bronze",
+  "label": "Aluminum 2-Track Sliding Window (s, bronze)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "sliding",
+    "aluminum",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    1.2,
+    1.2,
+    0.094
+  ],
+  "materials": [
+    {
+      "tex": "windows/alu_silver_worn_a",
+      "color": "#6b4a2e",
+      "roughness": 0.5,
+      "metalness": 0.6
+    },
+    {
+      "color": "#b8c8cc",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "color": "#232a30",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8bcc2",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.2,
+        0.06
+      ],
+      "pos": [
+        -0.57,
+        0.6,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.2,
+        0.06
+      ],
+      "pos": [
+        0.57,
+        0.6,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.17,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        1.08
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.054,
+        1.08,
+        0.024
+      ],
+      "pos": [
+        -0.3,
+        0.57,
+        0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.054,
+        1.08,
+        0.024
+      ],
+      "pos": [
+        -0.033,
+        0.57,
+        0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.054,
+        1.08,
+        0.024
+      ],
+      "pos": [
+        0.243,
+        0.57,
+        0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.606,
+        0.054,
+        0.024
+      ],
+      "pos": [
+        0.27,
+        1.113,
+        0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.606,
+        0.054,
+        0.024
+      ],
+      "pos": [
+        0.27,
+        0.087,
+        0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        1.07
+      ],
+      "pos": [
+        0.27,
+        0.6,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.47,
+        1.07
+      ],
+      "pos": [
+        -0.33,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.24,
+        0.6,
+        0.025
+      ],
+      "mat": 3
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_silver",
+      "partColors": [
+        "#c8c8cc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "worn_bronze",
+      "partColors": [
+        "#6b4a2e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Standard Indian aluminum 2-track sliding window (Finlock/L&T style): one fixed + one sliding panel, nylon rollers on a twin track, 60mm frame. Ref: ubiquitous in Jaipur flats, C-Scheme balconies. Opening 1.2x1.2m. Panel = 55% width on the front track; fixed pane behind. Variants tint the frame (silver/bronze are anodized real finishes; indigo/teal are paint-over-aluminum common in Jaipur)."
+}

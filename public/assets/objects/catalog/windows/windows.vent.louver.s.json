@@ -1,0 +1,200 @@
+{
+  "id": "windows.vent.louver.s",
+  "label": "Louvered Glass Ventilator (s)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "ventilator",
+    "louver",
+    "bathroom",
+    "exterior"
+  ],
+  "bbox": [
+    0.6,
+    0.4,
+    0.092
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#7a8a94",
+      "roughness": 0.6,
+      "metalness": 0.3
+    },
+    {
+      "color": "#a8c8c4",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.45
+    },
+    {
+      "color": "#14181c",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.36,
+        0.06
+      ],
+      "pos": [
+        -0.28,
+        0.22,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.36,
+        0.06
+      ],
+      "pos": [
+        0.28,
+        0.22,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.38,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.02,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.2,
+        -0.032
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.028,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.1086,
+        -0.0
+      ],
+      "mat": 1,
+      "rot": [
+        38,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.028,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.2,
+        -0.0
+      ],
+      "mat": 1,
+      "rot": [
+        38,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.028,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.2914,
+        -0.0
+      ],
+      "mat": 1,
+      "rot": [
+        38,
+        0,
+        0
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_std",
+      "partColors": [
+        "#7a8a94",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusty",
+      "partColors": [
+        "#b3592e",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Glass louver ventilator, the Indian bathroom/toilet window: 3 parallel glass blades tilted 38deg in a steel frame, above door height. Ref: ubiquitous over Jaipur bathrooms and stairwells. 0.6x0.4m; blades readable from the street."
+}
