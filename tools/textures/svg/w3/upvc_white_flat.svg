@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- upvc_white_a: matte grey-white UPVC with STRONG contrast variation: molded
+       plate seams, shadowed vents, dirt patches. Must pass stddev >= 4 at 64px. -->
+  <defs>
+    <pattern id="g" width="128" height="128" patternUnits="userSpaceOnUse">
+      <rect width="128" height="128" fill="#eae8e2"/>
+      <rect width="128" height="128" fill="none" stroke="#c2beb6" stroke-width="4"/>
+      <!-- molded panel seam (dark groove) -->
+      <path d="M14,14 L114,14 L114,54 L14,54 Z" fill="#e4e1da" stroke="#b8b4ac" stroke-width="5"/>
+      <!-- dirt shadow bottom-right -->
+      <path d="M70,90 Q100,80 124,96 L124,124 L64,124 Q58,104 70,90 Z" fill="#c9c4ba"/>
+      <!-- scuffs -->
+      <path d="M20,70 L50,64 M60,76 L92,70" stroke="#b0aca4" stroke-width="6" fill="none"/>
+      <circle cx="104" cy="30" r="8" fill="#bcb8b0"/>
+      <circle cx="36" cy="104" r="5" fill="#c0bcb4"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+</svg>
