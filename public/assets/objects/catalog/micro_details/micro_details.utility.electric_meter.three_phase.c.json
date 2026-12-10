@@ -1,0 +1,228 @@
+{
+  "id": "micro_details.utility.electric_meter.three_phase.c",
+  "label": "Three-Phase Commercial Electric Meter Box",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "electrical",
+    "commercial",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.41,
+    0.73,
+    0.4
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/painted_metal_chipped_a",
+      "color": "#8c949c",
+      "roughness": 0.62,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/meter_dial_electric_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff2a1a",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#222428",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/hazard_stripe_a",
+      "color": "#ffffff",
+      "roughness": 0.65,
+      "metalness": 0.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_grey",
+      "partColors": [
+        "#6c737a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        "#33527a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rust_maroon",
+      "partColors": [
+        "#7a3028",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        "#c89a38",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.48,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.03,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        0.182
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.182
+      ],
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "pos": [
+        -0.11,
+        0.62,
+        0.184
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.24
+      ],
+      "pos": [
+        -0.07,
+        0.12,
+        0.06
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.48,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.09
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.48,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.09
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.46,
+      0.0
+    ]
+  },
+  "notes": "Heavy-duty 3-phase JVVNL commercial meter enclosure (38x48cm) with rain canopy, hazard warning stripe, power LED, and armored cable glands. Ref: Jaipur shops & workshops."
+}

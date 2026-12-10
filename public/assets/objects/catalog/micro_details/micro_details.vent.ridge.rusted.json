@@ -1,0 +1,227 @@
+{
+  "id": "micro_details.vent.ridge.rusted",
+  "label": "Weathered Rusted Tin Workshop Ridge Vent (1.5m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ventilators",
+    "rooftop",
+    "metal",
+    "class:default"
+  ],
+  "bbox": [
+    1.57,
+    0.2995,
+    0.52
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8f5238",
+      "roughness": 0.82,
+      "metalness": 0.5
+    },
+    {
+      "tex": "micro_details/mesh_vent_screen_cutout",
+      "color": "#949aa0",
+      "roughness": 0.55,
+      "metalness": 0.5,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_rust",
+      "partColors": [
+        "#8f5238",
+        null
+      ]
+    },
+    {
+      "name": "faded_blue",
+      "partColors": [
+        "#4b6b82",
+        null
+      ]
+    },
+    {
+      "name": "old_zinc",
+      "partColors": [
+        "#8d9296",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.14
+      ],
+      "mat": 0,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        -0.07
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.085
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.022,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        -0.095
+      ],
+      "mat": 0,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.14
+      ],
+      "mat": 0,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        -0.07
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.022,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        -0.095
+      ],
+      "mat": 0,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.14
+      ],
+      "mat": 0,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.022,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        -0.095
+      ],
+      "mat": 0,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "notes": "1.5m continuous sheet-metal roof ridge ventilator cap with raised screened exhaust throat and pitched weather hood. Ref: Jaipur Vishwakarma Industrial Area & bazaar tin sheds."
+}

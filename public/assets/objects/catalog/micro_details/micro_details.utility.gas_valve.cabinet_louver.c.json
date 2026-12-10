@@ -1,0 +1,181 @@
+{
+  "id": "micro_details.utility.gas_valve.cabinet_louver.c",
+  "label": "Louvered Metal Gas Meter Safety Cabinet",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "gas",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.45,
+    0.525,
+    0.45
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/painted_metal_chipped_a",
+      "color": "#d9ad28",
+      "roughness": 0.62,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/louver_slats_a",
+      "color": "#c49c24",
+      "roughness": 0.65,
+      "metalness": 0.5
+    },
+    {
+      "tex": "micro_details/hazard_stripe_a",
+      "color": "#ffffff",
+      "roughness": 0.65,
+      "metalness": 0.2
+    },
+    {
+      "tex": "micro_details/cast_iron_pipe_a",
+      "color": "#464542",
+      "roughness": 0.8,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#d9ad28",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cream_beige",
+      "partColors": [
+        "#d6cfbe",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "slate_grey",
+      "partColors": [
+        "#788088",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.52,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.1
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.202
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.202
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.202
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.05,
+        0.02
+      ],
+      "pos": [
+        0.18,
+        0.26,
+        0.21
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.52,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.1
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.52,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.1
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.26,
+      0.0
+    ]
+  },
+  "notes": "Ventilated sheet-steel gas meter cabinet (44x52cm) with upper/lower louver slots for leak dissipation and hazard band. Ref: Jaipur residential societies."
+}

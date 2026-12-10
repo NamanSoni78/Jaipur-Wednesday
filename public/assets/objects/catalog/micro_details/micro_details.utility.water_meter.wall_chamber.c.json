@@ -1,0 +1,184 @@
+{
+  "id": "micro_details.utility.water_meter.wall_chamber.c",
+  "label": "Low-Wall Concrete Water Meter Chamber with Iron Door",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "water",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.71,
+    0.325,
+    0.415
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#a29e96",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/painted_metal_chipped_a",
+      "color": "#4c6c8c",
+      "roughness": 0.62,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/copper_pipe_patina_a",
+      "color": "#a88844",
+      "roughness": 0.52,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_grey",
+      "partColors": [
+        null,
+        "#6c737a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        null,
+        "#3f7f86",
+        null
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "rust_maroon",
+      "partColors": [
+        null,
+        "#7a3028",
+        null
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        null,
+        "#c89a38",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.32,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.24,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.175
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.05,
+        0.025
+      ],
+      "pos": [
+        0.15,
+        0.16,
+        0.19
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.18
+      ],
+      "pos": [
+        -0.26,
+        0.12,
+        0.09
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.32,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.09
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.32,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.09
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.16,
+      0.0
+    ]
+  },
+  "notes": "Low boundary-wall recessed concrete water meter cubby (46x32cm) with painted iron inspection door and side brass supply unions. Ref: Jaipur compound walls."
+}

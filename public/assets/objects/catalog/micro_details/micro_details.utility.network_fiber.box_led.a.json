@@ -1,0 +1,269 @@
+{
+  "id": "micro_details.utility.network_fiber.box_led.a",
+  "label": "ISP Fiber-Optic Wall Splitter Box with Status LEDs",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "network",
+    "emissive",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.25,
+    0.604,
+    0.25
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#dedcd4",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "color": "#33ee66",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#22dd55",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff2a1a",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#222428",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8c828",
+      "roughness": 0.5,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "off_white_abs",
+      "partColors": [
+        "#dedcd4",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "light_grey_abs",
+      "partColors": [
+        "#aeb4ba",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_charcoal",
+      "partColors": [
+        "#3a3e44",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.3,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.449,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.28,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.449,
+        0.102
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        -0.06,
+        0.529,
+        0.112
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        -0.03,
+        0.529,
+        0.112
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.169,
+        0.024
+      ],
+      "seg": 10,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.169,
+        0.024
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.04,
+          0.309,
+          0.04
+        ],
+        [
+          -0.04,
+          0.189,
+          0.03
+        ]
+      ],
+      "r": 0.006,
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.04,
+          0.309,
+          0.04
+        ],
+        [
+          0.05,
+          0.009,
+          0.02
+        ]
+      ],
+      "r": 0.007,
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.3,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.449,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.28,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.449,
+        0.102
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.3,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.449,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.44,
+      0.0
+    ]
+  },
+  "notes": "Airtel/JioFiber-style weatherproof wall-mounted FTTH fiber-optic distribution box (24x30cm) with glowing green/red status LEDs, yellow patch pigtail, and coiled black drop slack."
+}

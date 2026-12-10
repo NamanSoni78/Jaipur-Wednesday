@@ -1,0 +1,256 @@
+{
+  "id": "micro_details.utility.telecom_dp.closed.a",
+  "label": "BSNL Wall Telephone DP Junction Box (Closed)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "telecom",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.29,
+    0.7778,
+    0.306
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/painted_metal_chipped_a",
+      "color": "#8e949a",
+      "roughness": 0.62,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8f553c",
+      "roughness": 0.82,
+      "metalness": 0.5
+    },
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#222428",
+      "roughness": 0.62,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_grey",
+      "partColors": [
+        "#6c737a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        "#33527a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rust_maroon",
+      "partColors": [
+        "#7a3028",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        "#c89a38",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.34,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.57,
+        0.065
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.025,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.072
+      ],
+      "mat": 0,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.06,
+        0.02
+      ],
+      "pos": [
+        0.11,
+        0.57,
+        0.135
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.06,
+          0.41,
+          0.05
+        ],
+        [
+          -0.07,
+          0.23,
+          0.04
+        ],
+        [
+          -0.05,
+          0.01,
+          0.02
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.41,
+          0.05
+        ],
+        [
+          0.01,
+          0.21,
+          0.045
+        ],
+        [
+          0.02,
+          0.01,
+          0.02
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.06,
+          0.41,
+          0.05
+        ],
+        [
+          0.08,
+          0.25,
+          0.05
+        ],
+        [
+          0.07,
+          0.01,
+          0.02
+        ]
+      ],
+      "r": 0.007,
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.34,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.57,
+        0.065
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.025,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.072
+      ],
+      "mat": 0,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.34,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.57,
+        0.065
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.56,
+      0.0
+    ]
+  },
+  "notes": "Weathered grey painted steel BSNL 10-pair/20-pair telephone Distribution Point (DP) wall box (26x34cm) with multiple black drop cables exiting beneath. Ref: Jaipur lanes."
+}
