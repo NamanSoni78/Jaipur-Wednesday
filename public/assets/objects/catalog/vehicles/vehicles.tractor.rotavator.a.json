@@ -1,0 +1,268 @@
+{
+  "id": "vehicles.tractor.rotavator.a",
+  "label": "Tractor Rear Rotavator / Tiller Implement",
+  "category": "vehicles",
+  "tags": [
+    "vehicles",
+    "commercial",
+    "tractor",
+    "implement",
+    "rural",
+    "class:default"
+  ],
+  "bbox": [
+    1.97,
+    1.161,
+    0.706
+  ],
+  "materials": [
+    {
+      "tex": "vehicles/car_paint_rust_a",
+      "color": "#c43824",
+      "roughness": 0.78,
+      "metalness": 0.25
+    },
+    {
+      "tex": "vehicles/engine_grime_a",
+      "color": "#787c82",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "vehicles/rust_wheelarch_a",
+      "color": "#d4c8be",
+      "roughness": 0.86,
+      "metalness": 0.35
+    }
+  ],
+  "variants": [
+    {
+      "name": "implement_red",
+      "partColors": [
+        "#c43824",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "implement_blue",
+      "partColors": [
+        "#28588c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "implement_yellow",
+      "partColors": [
+        "#c99220",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.44,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.22,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        -0.008
+      ],
+      "seg": 10,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.3,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.42,
+          0.62,
+          0.272
+        ],
+        [
+          0.0,
+          1.12,
+          0.312
+        ],
+        [
+          0.42,
+          0.62,
+          0.272
+        ]
+      ],
+      "r": 0.036,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.44,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.22,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        -0.008
+      ],
+      "seg": 7,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.3,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.42,
+          0.62,
+          0.272
+        ],
+        [
+          0.0,
+          1.12,
+          0.312
+        ],
+        [
+          0.42,
+          0.62,
+          0.272
+        ]
+      ],
+      "r": 0.036,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.44,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.22,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        -0.008
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.3,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.072
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "hitchTop": [
+      0.0,
+      1.14,
+      0.292
+    ]
+  },
+  "notes": "Reference: Indian tractor 3-point hitch rotavator implement, real dims ~2.04m W x 1.18m H x 0.72m D."
+}
