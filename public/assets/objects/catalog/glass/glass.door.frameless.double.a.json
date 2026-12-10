@@ -1,0 +1,236 @@
+{
+  "id": "glass.door.frameless.double.a",
+  "label": "Double-Leaf Frameless Showroom Glass Door",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "door",
+    "frameless",
+    "commercial",
+    "showroom",
+    "class:default"
+  ],
+  "bbox": [
+    1.85,
+    2.2,
+    0.15
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e4f4fa",
+      "roughness": 0.06,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.35,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dce2",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "tex": "glass/pane_frosted_band_cutout",
+      "color": "#ffffff",
+      "roughness": 0.18,
+      "metalness": 0.04,
+      "transparent": true,
+      "opacity": 0.88,
+      "side": "front"
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss",
+      "partColors": [
+        "#e4f4fa",
+        "#d4dce2",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "gold_hotel",
+      "partColors": [
+        "#eef6fa",
+        "#c9a227",
+        "#fff8ea"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#d6e6f0",
+        "#2a2e34",
+        "#eef4f8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        2.16,
+        0.012
+      ],
+      "pos": [
+        -0.46,
+        1.09,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.055,
+        0.028
+      ],
+      "pos": [
+        -0.83,
+        2.14,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.055,
+        0.028
+      ],
+      "pos": [
+        -0.83,
+        0.04,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.052,
+        0.028
+      ],
+      "pos": [
+        -0.08,
+        0.04,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.85
+      ],
+      "pos": [
+        -0.11,
+        1.08,
+        0.058
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.85
+      ],
+      "pos": [
+        -0.11,
+        1.08,
+        -0.058
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.02,
+        0.11
+      ],
+      "pos": [
+        -0.11,
+        1.38,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.02,
+        0.11
+      ],
+      "pos": [
+        -0.11,
+        0.78,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        2.16,
+        0.012
+      ],
+      "pos": [
+        -0.46,
+        1.09,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        2.16,
+        0.012
+      ],
+      "pos": [
+        -0.46,
+        1.09,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0,
+      0
+    ]
+  },
+  "notes": "Double-leaf 185x220cm frameless toughened glass entrance doors with paired 850mm stainless H-handles and patch fittings. Reference: MI Road / Gaurav Tower / Vaishali Nagar showrooms."
+}

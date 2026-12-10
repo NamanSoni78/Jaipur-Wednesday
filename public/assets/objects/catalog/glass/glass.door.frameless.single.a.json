@@ -1,0 +1,236 @@
+{
+  "id": "glass.door.frameless.single.a",
+  "label": "Frameless Toughened Glass Door with Patch Fittings",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "door",
+    "frameless",
+    "commercial",
+    "shop",
+    "class:default"
+  ],
+  "bbox": [
+    0.95,
+    2.15,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_frosted_band_cutout",
+      "color": "#ffffff",
+      "roughness": 0.18,
+      "metalness": 0.04,
+      "transparent": true,
+      "opacity": 0.9,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dce2",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "color": "#26292c",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss",
+      "partColors": [
+        "#ffffff",
+        "#d4dce2",
+        null
+      ]
+    },
+    {
+      "name": "matte_black_hardware",
+      "partColors": [
+        "#eef6fa",
+        "#2a2e34",
+        null
+      ]
+    },
+    {
+      "name": "brass_showroom",
+      "partColors": [
+        "#fff8ec",
+        "#c9a227",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        2.12,
+        0.012
+      ],
+      "pos": [
+        0,
+        1.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.055,
+        0.028
+      ],
+      "pos": [
+        -0.38,
+        2.095,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.055,
+        0.028
+      ],
+      "pos": [
+        -0.38,
+        0.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.01,
+        0.11
+      ],
+      "pos": [
+        -0.36,
+        0.005,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.052,
+        0.028
+      ],
+      "pos": [
+        0.39,
+        0.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.62
+      ],
+      "pos": [
+        0.34,
+        1.05,
+        0.055
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.05
+      ],
+      "pos": [
+        0.34,
+        1.24,
+        0.028
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.05
+      ],
+      "pos": [
+        0.34,
+        0.86,
+        0.028
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        2.12,
+        0.012
+      ],
+      "pos": [
+        0,
+        1.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        2.12,
+        0.012
+      ],
+      "pos": [
+        0,
+        1.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.46,
+      0.0,
+      0
+    ]
+  },
+  "notes": "Standard Indian 12mm toughened frameless showroom/office glass door (95x215cm) with Ozone/Dorma-style stainless steel top/bottom patch fittings, floor spring plate, bottom lock, and 600mm tubular H-pull handle."
+}

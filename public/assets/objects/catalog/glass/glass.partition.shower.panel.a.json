@@ -1,0 +1,218 @@
+{
+  "id": "glass.partition.shower.panel.a",
+  "label": "Frameless Glass Shower Enclosure Panel (90x200cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "partition",
+    "shower",
+    "bathroom",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.9,
+    2.0,
+    0.45
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e6f6fa",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.3,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dce2",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "chrome_clear",
+      "partColors": [
+        "#e6f6fa",
+        "#dce2e6"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#dcecf2",
+        "#282c30"
+      ]
+    },
+    {
+      "name": "brushed_gold",
+      "partColors": [
+        "#eef6fa",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        2.0,
+        0.028
+      ],
+      "pos": [
+        -0.438,
+        1.0,
+        0.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.022,
+        0.028
+      ],
+      "pos": [
+        0.01,
+        0.011,
+        0.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        1.97,
+        0.01
+      ],
+      "pos": [
+        0.01,
+        1.008,
+        0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.41
+      ],
+      "pos": [
+        0.36,
+        1.94,
+        -0.005
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        0.024
+      ],
+      "pos": [
+        0.36,
+        1.94,
+        0.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.015
+      ],
+      "pos": [
+        0.36,
+        1.94,
+        -0.21
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        2.0,
+        0.028
+      ],
+      "pos": [
+        -0.438,
+        1.0,
+        0.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        1.97,
+        0.01
+      ],
+      "pos": [
+        0.01,
+        1.008,
+        0.2
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        2.0,
+        0.028
+      ],
+      "pos": [
+        -0.438,
+        1.0,
+        0.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        1.97,
+        0.01
+      ],
+      "pos": [
+        0.01,
+        1.008,
+        0.2
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallL": [
+      -0.45,
+      0,
+      0
+    ]
+  },
+  "notes": "Modern 10mm toughened walk-in bathroom glass shower screen (90x200cm) with wall U-channel and overhead SS stabilizer bar."
+}

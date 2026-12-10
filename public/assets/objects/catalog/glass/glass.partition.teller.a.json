@@ -1,0 +1,257 @@
+{
+  "id": "glass.partition.teller.a",
+  "label": "Bank / Ticket Counter Security Glass Partition",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "partition",
+    "commercial",
+    "bank",
+    "ticket",
+    "class:default"
+  ],
+  "bbox": [
+    1.4,
+    1.2,
+    0.28
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#dff0f5",
+      "roughness": 0.06,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.38,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c4ccd2",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "tex": "glass/bakery_wood_a",
+      "color": "#d8d0c2",
+      "roughness": 0.58,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "ss_marble",
+      "partColors": [
+        null,
+        "#c4ccd2",
+        "#e2ded4"
+      ]
+    },
+    {
+      "name": "charcoal_bank",
+      "partColors": [
+        null,
+        "#32363c",
+        "#c8c0b2"
+      ]
+    },
+    {
+      "name": "brass_heritage",
+      "partColors": [
+        null,
+        "#c9a227",
+        "#7c5236"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.012,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.044,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.16,
+        0.055
+      ],
+      "pos": [
+        -0.6775,
+        0.62,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.31,
+        0.04,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.18,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.31,
+        1.0,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.66,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.065,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.72,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 12,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.16,
+        0.055
+      ],
+      "pos": [
+        -0.6775,
+        0.62,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.31,
+        0.04,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.18,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.31,
+        1.0,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.66,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.31,
+        1.0,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.66,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "counter": [
+      0,
+      0,
+      0
+    ]
+  },
+  "notes": "Indian bank / metro / railway ticket-counter laminated security glass partition (140x120cm) with recessed cash deal tray and circular stainless speak-through ring."
+}
