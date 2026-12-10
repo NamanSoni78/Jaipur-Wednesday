@@ -10427,13 +10427,11 @@
   },
   {
    "id": "mkt-shopfront",
-   "_c": "street ground floors: p .62 -> plain shutter-shop band (dominant)",
+   "_c": "lane ground floors (class 3-6): p .62 plain shutter shops",
    "match": {
     "nearRoad": {
      "maxM": 12,
      "classes": [
-      1,
-      2,
       3,
       4,
       5,
@@ -10448,14 +10446,30 @@
    }
   },
   {
+   "id": "mkt-shopfront-artery",
+   "_c": "artery ground floors (class 1-2, wider roads push the front row to 12-16 m centroid): p .62 plain shutter shops",
+   "match": {
+    "nearRoad": {
+     "maxM": 16,
+     "classes": [
+      1,
+      2
+     ]
+    },
+    "maxAreaM2": 700,
+    "p": 0.62
+   },
+   "ops": {
+    "g": "shopfront"
+   }
+  },
+  {
    "id": "mkt-shopfront-v2",
-   "_c": "second pass p .34 over ALL front -> arcade v2; double-hit keeps v2. Net ~55% plain / 45% arcade, ~75% total shops",
+   "_c": "second pass p .34 over ALL lane front -> arcade v2; double-hit keeps v2. Net ~55% plain / 45% arcade, ~75% total shops",
    "match": {
     "nearRoad": {
      "maxM": 12,
      "classes": [
-      1,
-      2,
       3,
       4,
       5,
@@ -10470,11 +10484,29 @@
    }
   },
   {
-   "id": "mkt-bazaar-warm",
-   "_c": "bazaar artery fronts: warm sign-band identity palette",
+   "id": "mkt-shopfront-v2-artery",
+   "_c": "second pass p .34 over ALL artery front -> arcade v2",
    "match": {
     "nearRoad": {
-     "maxM": 12,
+     "maxM": 16,
+     "classes": [
+      1,
+      2
+     ]
+    },
+    "maxAreaM2": 700,
+    "p": 0.34
+   },
+   "ops": {
+    "g": "shopfront_v2"
+   }
+  },
+  {
+   "id": "mkt-bazaar-warm",
+   "_c": "bazaar artery fronts (16 m band): warm sign-band identity palette",
+   "match": {
+    "nearRoad": {
+     "maxM": 16,
      "classes": [
       1,
       2,
@@ -10502,7 +10534,7 @@
    "_c": "c15_16 campus district frontage: cool identity palette",
    "match": {
     "nearRoad": {
-     "maxM": 12,
+     "maxM": 16,
      "classes": [
       1,
       2,

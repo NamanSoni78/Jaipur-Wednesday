@@ -51,10 +51,8 @@
    "_c": "tall front slabs lean commercial (balconied slabs over shops)",
    "match": {
     "nearRoad": {
-     "maxM": 12,
+     "maxM": 13,
      "classes": [
-      1,
-      2,
       3,
       4,
       5,
@@ -71,18 +69,57 @@
    }
   },
   {
+   "id": "mkt-slab-front-artery",
+   "_c": "tall artery-front slabs (class 1-2, 16 m front band)",
+   "match": {
+    "nearRoad": {
+     "maxM": 16,
+     "classes": [
+      1,
+      2
+     ]
+    },
+    "minH": 15.0,
+    "maxAreaM2": 700
+   },
+   "ops": {
+    "t": "commercial",
+    "rt": "gravel_flat",
+    "rc": "#8e8e8a"
+   }
+  },
+  {
    "id": "mkt-slab-glass",
    "_c": "street-front towers h>=18: p .55 glass curtain wall over the arcade",
    "match": {
     "nearRoad": {
-     "maxM": 12,
+     "maxM": 13,
      "classes": [
-      1,
-      2,
       3,
       4,
       5,
       6
+     ]
+    },
+    "minH": 18.0,
+    "maxAreaM2": 700,
+    "p": 0.55
+   },
+   "ops": {
+    "t": "office_glass",
+    "rt": "gravel_flat",
+    "rc": "#9aa4ac"
+   }
+  },
+  {
+   "id": "mkt-slab-glass-artery",
+   "_c": "artery-front towers h>=18: p .55 glass over the arcade (16 m band)",
+   "match": {
+    "nearRoad": {
+     "maxM": 16,
+     "classes": [
+      1,
+      2
      ]
     },
     "minH": 18.0,

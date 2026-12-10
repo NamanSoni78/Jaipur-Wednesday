@@ -224,14 +224,28 @@ PASS2 = [
     {
         "id": "mkt-slab-front",
         "_c": "tall front slabs lean commercial (balconied slabs over shops)",
-        "match": {"nearRoad": {"maxM": 12, "classes": [1, 2, 3, 4, 5, 6]},
+        "match": {"nearRoad": {"maxM": 13, "classes": [3, 4, 5, 6]},
+                  "minH": 15.0, "maxAreaM2": 700},
+        "ops": {"t": "commercial", "rt": "gravel_flat", "rc": "#8e8e8a"},
+    },
+    {
+        "id": "mkt-slab-front-artery",
+        "_c": "tall artery-front slabs (class 1-2, 16 m front band)",
+        "match": {"nearRoad": {"maxM": 16, "classes": [1, 2]},
                   "minH": 15.0, "maxAreaM2": 700},
         "ops": {"t": "commercial", "rt": "gravel_flat", "rc": "#8e8e8a"},
     },
     {
         "id": "mkt-slab-glass",
         "_c": "street-front towers h>=18: p .55 glass curtain wall over the arcade",
-        "match": {"nearRoad": {"maxM": 12, "classes": [1, 2, 3, 4, 5, 6]},
+        "match": {"nearRoad": {"maxM": 13, "classes": [3, 4, 5, 6]},
+                  "minH": 18.0, "maxAreaM2": 700, "p": 0.55},
+        "ops": {"t": "office_glass", "rt": "gravel_flat", "rc": "#9aa4ac"},
+    },
+    {
+        "id": "mkt-slab-glass-artery",
+        "_c": "artery-front towers h>=18: p .55 glass over the arcade (16 m band)",
+        "match": {"nearRoad": {"maxM": 16, "classes": [1, 2]},
                   "minH": 18.0, "maxAreaM2": 700, "p": 0.55},
         "ops": {"t": "office_glass", "rt": "gravel_flat", "rc": "#9aa4ac"},
     },
@@ -246,23 +260,38 @@ ARTERY_CLASSES = [1, 2, 4]
 
 RULES.append({
     "id": "mkt-shopfront",
-    "_c": "street ground floors: p .62 -> plain shutter-shop band (dominant)",
-    "match": {"nearRoad": {"maxM": 12, "classes": MKT_CLASSES},
+    "_c": "lane ground floors (class 3-6): p .62 plain shutter shops",
+    "match": {"nearRoad": {"maxM": 12, "classes": [3, 4, 5, 6]},
+              "maxAreaM2": 700, "p": 0.62},
+    "ops": {"g": "shopfront"},
+})
+RULES.append({
+    "id": "mkt-shopfront-artery",
+    "_c": ("artery ground floors (class 1-2, wider roads push the front row "
+           "to 12-16 m centroid): p .62 plain shutter shops"),
+    "match": {"nearRoad": {"maxM": 16, "classes": [1, 2]},
               "maxAreaM2": 700, "p": 0.62},
     "ops": {"g": "shopfront"},
 })
 RULES.append({
     "id": "mkt-shopfront-v2",
-    "_c": ("second pass p .34 over ALL front -> arcade v2; double-hit keeps v2. "
-           "Net ~55% plain / 45% arcade, ~75% total shops"),
-    "match": {"nearRoad": {"maxM": 12, "classes": MKT_CLASSES},
+    "_c": ("second pass p .34 over ALL lane front -> arcade v2; double-hit "
+           "keeps v2. Net ~55% plain / 45% arcade, ~75% total shops"),
+    "match": {"nearRoad": {"maxM": 12, "classes": [3, 4, 5, 6]},
+              "maxAreaM2": 700, "p": 0.34},
+    "ops": {"g": "shopfront_v2"},
+})
+RULES.append({
+    "id": "mkt-shopfront-v2-artery",
+    "_c": "second pass p .34 over ALL artery front -> arcade v2",
+    "match": {"nearRoad": {"maxM": 16, "classes": [1, 2]},
               "maxAreaM2": 700, "p": 0.34},
     "ops": {"g": "shopfront_v2"},
 })
 RULES.append({
     "id": "mkt-bazaar-warm",
-    "_c": "bazaar artery fronts: warm sign-band identity palette",
-    "match": {"nearRoad": {"maxM": 12, "classes": ARTERY_CLASSES},
+    "_c": "bazaar artery fronts (16 m band): warm sign-band identity palette",
+    "match": {"nearRoad": {"maxM": 16, "classes": ARTERY_CLASSES},
               "maxAreaM2": 700},
     "ops": {"c": {"palette": ["#e8c890", "#dca86a", "#d4956c", "#c8875a",
                               "#e0b080", "#e2c49a"],
@@ -271,7 +300,7 @@ RULES.append({
 RULES.append({
     "id": "mkt-institutional-cool",
     "_c": "c15_16 campus district frontage: cool identity palette",
-    "match": {"nearRoad": {"maxM": 12, "classes": ARTERY_CLASSES},
+    "match": {"nearRoad": {"maxM": 16, "classes": ARTERY_CLASSES},
               "maxAreaM2": 700,
               "worldRect": [2000, 2400, 2400, 2800]},
     "ops": {"c": {"palette": ["#d8d8cc", "#ccd4d4", "#c8d0d4", "#d4d8d8"],

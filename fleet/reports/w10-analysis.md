@@ -140,36 +140,56 @@ and three sacred anchors + tank-strewn slab roofs as landmarks.
 
 ## 5. Design decisions feeding the rule set (a10_rules.json)
 
-1. **Height cells**: 120×140 m grid (10×20 = 200 cells). Zone bases — west
-   pocket (X < 1960) f 2–3 (a3/a7 transition); S1/S3 (X 1960–2400) f 4–6;
-   S2 (X 2400–2800, Z < 2000) f 5–8 — the modern core; S4 f 4–7; S5/S6
-   (Z > 2800) f 3–6; south edge (Z > 3640) f 2–4. Per-cell ±1 jitter,
-   clamped [2, 8]. hSet = f×320 + 20–60 cm (keeps per-floor strips legal:
-   f·3.2 ≤ h, no strip above the roofline). Small footprints (< 60 m²)
-   capped at f3 (no pencil towers).
-2. **Persona cascade** (the anti-repetition core): one exclusive
-   `ovAbsent` p-cascade assigning a complete appearance package
-   (t + rt + c palette + jitter 0.06–0.08 + rc) per building:
-   mint-apartment .15, sky-apartment .08, cream-slab .13, cream-pinkroof
-   .08, white-weathered .08, white-tin .07, ochre .06, ochre-tin .06,
-   pink-jaipur .09, commercial .10 (f ≥ 4), office-glass .05 (h ≥ 17 m),
-   catch-all cream remainder — 0% pink_jharokha remains.
-3. **Market layer**: nearRoad ≤ 12 m on classes 1–6, p 0.40/0.58 two-stage
-   (≈75% get `g` shopfront/shopfront_v2; 55/45 split). Artery fronts
-   (classes 1, 2, 4) get warm bazaar sign-band palettes; the c15_16
-   institutional rect gets cool palettes. Tall front slabs (h ≥ 15 m) lean
-   `commercial`. Corner accents: nearRoad ≤ 5 m, p 0.18, zone-capped
-   absolute f (+1 over zone base, max 8).
-4. **Institutional**: footprint ≥ 900 m² → f 3, weathered_white/commercial,
-   cool creams, gravel roofs, no shopfronts.
-5. **Sacred anchors**: coordinate overrides (temple red_sandstone + ch 1–3;
-   masjids weathered_white + ch 1; compound walls hSet 250 + cr 1 +
-   pink_plain_v2; gate structures) + `mark up=1` so the paired `suppress`
-   (11–14 m clutter radii) can never delete a keeper.
-6. **Props rebuild (a10_props.py, after rules)**: tk 65%/45%/25% by f ≥ 4/3/2
-   (cap 240/chunk), polygon-tested placement; park trees in the 3 zn t=0
-   polys + an Anandpuri circle; avenue trees every 30 m at 45% along
-   class-4 roads. Streetlights untouched (28–80/chunk, cap 120 fine).
+ENGINE FINDING (applies to every area agent): `07_area_overrides.py` freezes
+`hM`/`f`/`area_m2`/`tile` per building BEFORE the rule loop, so `minH`/`floors`
+matchers only see values from EARLIER INVOCATIONS, and any rule that applies
+consumes the `ovAbsent` exclusivity for the whole run. Consequence: the a10
+rule set is a 4-pass architecture (see BUG-0031 proposal in w10-report.md):
+
+- **pass 1** `a10_rules.json` — persona cascade + height cells + market +
+  institutional + corners (only matchers that read frozen-safe values).
+- **pass 2** `a10_rules_pass2.json` — in-cell floor bumps (+1 floor on
+  p .45 of ≥60 m² buildings; needs its own pass for p-gate exclusivity).
+- **pass 3** `a10_rules_pass3.json` — tall-building tile upgrades reading the
+  FINAL heights (tall-glass h≥17 p .30, tall-commercial h≥11 p .30,
+  mkt-slab-front h≥15, mkt-slab-glass h≥18 p .55).
+- **pass 4** `a10_rules_pass4.json` — sacred-anchor overrides + suppress LAST
+  (so pass-3 commercial/glass rules can never overwrite temple/masjid tiles).
+- **a10_polish.py** — neighbor-aware anti-clone pass: finds any pair ≤18 m
+  identical in all five SHARED_RULES §8 dimensions and nudges one channel
+  ±18 (neighbor-aware choice, protected records exempt). 320 buildings
+  nudged; residual = 1 pair of Kali Mata compound wall segments, identical
+  BY DESIGN (a continuous temple compound wall).
+- **a10_props.py** — tank rebuild (slab-first priority: 65%/45%/25% by
+  f≥4/3/2, cap 240/chunk; 62.4% slab coverage) + park/avenue trees.
+
+Rule layers in detail:
+1. **Height cells** (pass 1): 120×140 m grid (200 cells). Zone bases — west
+   pocket (X < 1960) f 2–3 (a3/a7 transition); S1/S3 f 4–6; S2 (X ≥ 2400,
+   Z < 2000) f 6–8 — the modern core; S4 f 5–7; S5/S6 f 3–6; south edge
+   (Z > 3640) f 2–4. Per-cell ±1 via integer hash, `int(base+0.5)` rounding
+   (Python banker's rounding silently dropped the .5 bases — fixed in the
+   generator). hSet = f×320 + 20–60 cm, capped 2600 cm (f·3.2 ≤ hM keeps
+   per-floor strips legal; NO >8 floors, max 26.0 m). Small footprints <45 m²
+   capped f3; narrow infill 45–60 m² capped f4 (builder-floor houses).
+2. **Persona cascade** (pass 1, first): one exclusive `ovAbsent` p-cascade
+   per building assigning a complete appearance package (t + rt + c palette
+   jitter 0.09 + rc): mint .16, sky .09, cream .15, cream-pink .09, white .09,
+   white-tin .08, ochre .07, ochre-tin .07, pink-jaipur .10, cream-rest
+   catch-all .10 — zero pink_jharokha/pink_plain remain in a10.
+3. **Market layer** (pass 1): nearRoad ≤ 12 m classes 1–6, maxArea 700 —
+   two-stage g split (p .62 plain + p .34 v2 over all → net ~55/45,
+   ~75% shopped); bazaar arteries (classes 1,2,4) warm sign-band palettes;
+   c15_16 rect cool institutional palettes. Pass 3 adds tall-front
+   commercial/glass. Corner accents: nearRoad ≤ 8 m, p .12, minArea 50,
+   zone-capped absolute f (+0..2 over cell), never > f8.
+4. **Institutional** (pass 1): footprint ≥ 900 m² → f 3 campuses,
+   weathered_white .55 / commercial rest, cool creams, gravel roofs.
+5. **Sacred anchors** (pass 4): Kali Mata Mandir (red_sandstone sanctum
+   ch 3 + 5 crenellated pink compound walls 2.5 m + red gate wall),
+   Behlol Khan Masjid (white masjid ch 1 + crenellated minaret 11.5 m),
+   Gulzar Masjid (white lane masjid ch 1 + pink compound wall); keepers
+   marked `up=1` + real `nm` names; suppress radii 9–14 m clean the clutter.
 
 ## 6. QA camera plan (alt = world-Y = ground + AGL; ground from heightmap)
 
