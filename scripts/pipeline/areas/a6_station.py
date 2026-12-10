@@ -50,7 +50,7 @@ CORRIDOR = [
     (-2771, 3062), (-2687, 3090), (-2513, 3161), (-2420, 3188),
     (-2312, 3206),
 ]
-CORRIDOR_HW = 40.0  # half-width west of the landuse polygon
+CORRIDOR_HW = 45.0  # right-of-way half-width around the centerline
 
 # landuse=railway (OSM way 375890432), world m (Z+ south) — Z already negated
 RAIL_POLY = [
@@ -134,8 +134,9 @@ def point_in_poly(px, pz, poly):
 def on_rail_land(px, pz):
     if point_in_poly(px, pz, RAIL_POLY):
         return True
-    # west of the polygon the corridor is a plain 2-3 track band
-    if px < -3550 and corridor_dist(px, pz) < CORRIDOR_HW:
+    # surveyed right-of-way: 45 m each side of the real main-line trace
+    # (the OSM landuse polygon edge is ragged around Panipech)
+    if corridor_dist(px, pz) < CORRIDOR_HW:
         return True
     return False
 
@@ -228,6 +229,40 @@ def main():
     inject_b = {}   # cid -> list of building records
     inject_rd = {}  # cid -> list of road records
     inject_sl = {}  # cid -> list of [x,y] cm
+
+    # -- main-line trackbeds west of the throat (3 parallel strips along the
+    #    surveyed corridor polyline; each polyline segment = one record)
+    def polyline_strip(points, off, half):
+        recs = []
+        for k in range(len(points) - 1):
+            ax, az = points[k]
+            bx, bz = points[k + 1]
+            L = math.hypot(bx - ax, bz - az) or 1.0
+            nx, nz = (bz - az) / L, -(bx - ax) / L
+            ring = [
+                (ax + nx * (off - half), az + nz * (off - half)),
+                (bx + nx * (off - half), bz + nz * (off - half)),
+                (bx + nx * (off + half), bz + nz * (off + half)),
+                (ax + nx * (off + half), az + nz * (off + half)),
+            ]
+            recs.append(ring)
+        return recs
+
+    for off in (-6.5, 0.0, 6.5):
+        for ring in polyline_strip(CORRIDOR, off, 1.8):
+            cx = sum(p[0] for p in ring) / 4
+            cz = sum(p[1] for p in ring) / 4
+            cid = chunk_of(cx, cz)
+            if cid not in OWNED:
+                continue
+            rec = {
+                "p": ring, "h": 60, "f": 1, "r": 5,
+                "c": [88, 86, 82], "rc": [96, 94, 90],
+                "t": "commercial", "rt": "gravel_flat",
+                "ov": "w6-track",
+            }
+            inject_b.setdefault(cid, []).append(rec)
+            stats["tracks"] += 1
 
     # -- platform slabs: 3 terrain-following segments each, extent per offset
     for t in SLAB_T:
