@@ -1,0 +1,202 @@
+{
+  "id": "rooftop.mast.booster.panel",
+  "label": "Mobile Signal Booster Panel",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "antenna",
+    "booster",
+    "mobile",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.64,
+    3.04,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#8a8f94",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2c2e30",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey",
+      "partColors": [
+        "#8a8f94",
+        "#2c2e30",
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#d8d4cc",
+        "#2c2e30",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.03,
+        3.0
+      ],
+      "pos": [
+        -0.065,
+        1.5,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8,
+      "capped": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        -0.065,
+        2.85,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.2,
+        0.1
+      ],
+      "pos": [
+        0.235,
+        1.6,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.3,
+          1.7,
+          0
+        ],
+        [
+          0.05,
+          2.6,
+          0
+        ]
+      ],
+      "r": 0.008,
+      "mat": 0,
+      "seg": 4,
+      "pos": [
+        -0.065,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.35,
+        0.2,
+        0.35
+      ],
+      "pos": [
+        -0.065,
+        0.1,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.03,
+        3.0
+      ],
+      "pos": [
+        -0.065,
+        1.5,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.32,
+        0.05
+      ],
+      "pos": [
+        -0.065,
+        2.85,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.035,
+        3.0
+      ],
+      "pos": [
+        -0.065,
+        1.5,
+        0.0
+      ],
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.35,
+        0.06
+      ],
+      "pos": [
+        -0.065,
+        2.85,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Signal-booster pole with the flat panel antenna + junction box — the one-bar-room fix, 3m GI mast."
+}

@@ -1,0 +1,190 @@
+{
+  "id": "rooftop.mast.booster.whips",
+  "label": "Twin Whip Booster Antennas",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "antenna",
+    "booster",
+    "mobile",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.61,
+    3.03,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f4348",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2c2e30",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        "#2c2e30",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.03,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.22,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.8
+      ],
+      "pos": [
+        -0.25,
+        2.12,
+        0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.8
+      ],
+      "pos": [
+        0.25,
+        2.12,
+        0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.18,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.5,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.35,
+        0.2,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.03,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.8
+      ],
+      "pos": [
+        -0.25,
+        2.12,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        3.0,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Two 1.8m whip antennas on a cross-arm + junction box — the rooftop internet-router booster."
+}

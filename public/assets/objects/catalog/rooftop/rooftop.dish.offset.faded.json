@@ -1,0 +1,316 @@
+{
+  "id": "rooftop.dish.offset.faded",
+  "label": "DTH Offset Dish, Sun-Faded",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "dish",
+    "antenna",
+    "tv",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.61,
+    0.96,
+    0.67
+  ],
+  "materials": [
+    {
+      "color": "#b8bcae",
+      "roughness": 0.6,
+      "metalness": 0.1,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f4348",
+      "roughness": 0.6,
+      "metalness": 0.6
+    },
+    {
+      "tex": "rooftop/plastic_tank_algae_a",
+      "color": "#b8b09a",
+      "roughness": 0.75,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey",
+      "partColors": [
+        "#9aa0a4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#e2e0d8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded",
+      "partColors": [
+        "#b8bcae",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.1224744871391589,
+          0.022
+        ],
+        [
+          0.1732050807568877,
+          0.044
+        ],
+        [
+          0.21213203435596426,
+          0.066
+        ],
+        [
+          0.2449489742783178,
+          0.088
+        ],
+        [
+          0.27386127875258304,
+          0.11
+        ],
+        [
+          0.3,
+          0.132
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        -0.03809156924638801
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        56.0,
+        0.0,
+        0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.55,
+          0.12
+        ],
+        [
+          0,
+          0.78,
+          0.35
+        ]
+      ],
+      "r": 0.012,
+      "mat": 2,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        -0.08809156924638802
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        0.281908430753612
+      ],
+      "mat": 2,
+      "seg": 5,
+      "capped": true,
+      "rot": [
+        70,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        -0.208091569246388
+      ],
+      "mat": 2,
+      "rot": [
+        24,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        -0.208091569246388
+      ],
+      "mat": 2,
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.24,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.24809156924638803
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.48,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.01190843075361199
+      ],
+      "mat": 3,
+      "rot": [
+        56,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.21,
+          0.066
+        ],
+        [
+          0.3,
+          0.132
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        -0.03809156924638801
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        56,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.7,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        -0.208091569246388
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.03190843075361198
+      ],
+      "rot": [
+        56,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.8,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        -0.208091569246388
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Faded + algae-streaked dish — 10 years of monsoons on the north side."
+}
