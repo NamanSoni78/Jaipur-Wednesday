@@ -1,0 +1,183 @@
+{
+  "id": "market.goods.gas.cylinder.single.a",
+  "label": "Indian LPG Gas Cylinder (14.2kg / 19kg)",
+  "category": "market",
+  "tags": [
+    "market",
+    "goods",
+    "gas",
+    "lpg",
+    "prop",
+    "class:default"
+  ],
+  "bbox": [
+    0.314,
+    0.639,
+    0.314
+  ],
+  "materials": [
+    {
+      "color": "#cc2b2b",
+      "roughness": 0.42,
+      "metalness": 0.45,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "domestic_red",
+      "partColors": [
+        "#cc2b2b",
+        null
+      ]
+    },
+    {
+      "name": "commercial_blue",
+      "partColors": [
+        "#1e5ca8",
+        null
+      ]
+    },
+    {
+      "name": "hp_crimson",
+      "partColors": [
+        "#b01e24",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.155,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.155,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.485,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.155,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.155,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.485,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.155,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Standard Indian domestic red (14.2kg) / commercial blue (19kg) LPG gas cylinder with collar ring and brass regulator valve."
+}

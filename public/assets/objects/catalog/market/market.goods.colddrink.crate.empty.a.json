@@ -1,0 +1,158 @@
+{
+  "id": "market.goods.colddrink.crate.empty.a",
+  "label": "Empty Perforated Plastic Bottle Crate",
+  "category": "market",
+  "tags": [
+    "market",
+    "goods",
+    "crate",
+    "empty",
+    "prop",
+    "class:default"
+  ],
+  "bbox": [
+    0.464,
+    0.269,
+    0.344
+  ],
+  "materials": [
+    {
+      "color": "#1e58a8",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "tex": "market/crate_mesh_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#1e58a8",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "tex": "samples/plastic_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "coca_red",
+      "partColors": [
+        "#c82a2a",
+        "#c82a2a"
+      ]
+    },
+    {
+      "name": "pepsi_blue",
+      "partColors": [
+        "#1e58a8",
+        "#1e58a8"
+      ]
+    },
+    {
+      "name": "sprite_green",
+      "partColors": [
+        "#26823e",
+        "#26823e"
+      ]
+    },
+    {
+      "name": "mango_yellow",
+      "partColors": [
+        "#e0a624",
+        "#e0a624"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.17
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        -0.17
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.25
+      ],
+      "pos": [
+        -0.23,
+        0.14,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Single empty perforated plastic beverage/dairy crate used outside shops and as impromptu chai-tapri seating."
+}

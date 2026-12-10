@@ -1,0 +1,183 @@
+{
+  "id": "market.goods.spice.tray.a",
+  "label": "Wooden Bazaar Spice Tray with Brass Scoop",
+  "category": "market",
+  "tags": [
+    "market",
+    "goods",
+    "spice",
+    "tray",
+    "countertop",
+    "class:default"
+  ],
+  "bbox": [
+    0.464,
+    0.234,
+    0.364
+  ],
+  "materials": [
+    {
+      "color": "#7a4e2a",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "tex": "market/spice_turmeric_a"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "turmeric_gold",
+      "partColors": [
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "chili_red",
+      "partColors": [
+        null,
+        "#c42420",
+        null
+      ]
+    },
+    {
+      "name": "coriander_green",
+      "partColors": [
+        null,
+        "#788c38",
+        null
+      ]
+    },
+    {
+      "name": "garam_masala",
+      "partColors": [
+        null,
+        "#a66430",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.16,
+        0.16
+      ],
+      "pos": [
+        -0.02,
+        0.15,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.018,
+        0.12
+      ],
+      "pos": [
+        0.14,
+        0.11,
+        0.08
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        65.0,
+        35.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.16,
+        0.16
+      ],
+      "pos": [
+        -0.02,
+        0.15,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.16,
+        0.16
+      ],
+      "pos": [
+        -0.02,
+        0.15,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "notes": "Shallow wooden spice tray heaped with bright spice powder and a shiny brass weighing scoop."
+}
