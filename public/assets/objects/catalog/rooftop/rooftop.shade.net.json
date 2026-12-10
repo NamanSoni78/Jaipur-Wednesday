@@ -1,0 +1,226 @@
+{
+  "id": "rooftop.shade.net",
+  "label": "Green Shade Net Canopy",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "shelter",
+    "net",
+    "sports",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.51,
+    2.31,
+    1.91
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/shade_net_cutout",
+      "color": "#2e5e2a",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f4348",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_net",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "graphite_posts",
+      "partColors": [
+        null,
+        "#3f4348"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.05
+      ],
+      "pos": [
+        -1.15,
+        1.1,
+        -0.85
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.05
+      ],
+      "pos": [
+        -1.15,
+        1.1,
+        0.85
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.05
+      ],
+      "pos": [
+        1.15,
+        1.1,
+        -0.85
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.05
+      ],
+      "pos": [
+        1.15,
+        1.1,
+        0.85
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.5,
+        1.9
+      ],
+      "pos": [
+        0,
+        2.3,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        -90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0,
+        2.25,
+        0.85
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        2.5,
+        1.9
+      ],
+      "pos": [
+        0,
+        2.3,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.05
+      ],
+      "pos": [
+        -1.15,
+        1.1,
+        -0.85
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.2,
+        0.05
+      ],
+      "pos": [
+        -1.15,
+        1.1,
+        0.85
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        2.5,
+        1.9
+      ],
+      "pos": [
+        0,
+        2.3,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.2,
+        0.08
+      ],
+      "pos": [
+        -1.15,
+        1.1,
+        -0.85
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Green HDPE net on steel posts (2.4 x 1.8) — terrace badminton/ya children's play shade, the 2020s look."
+}

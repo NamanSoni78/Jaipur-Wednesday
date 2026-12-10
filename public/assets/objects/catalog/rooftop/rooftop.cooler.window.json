@@ -1,0 +1,238 @@
+{
+  "id": "rooftop.cooler.window",
+  "label": "Window Khadda Cooler (Box-in-Wall)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "cooler",
+    "appliance",
+    "hvac",
+    "window",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.21,
+    1.41,
+    0.59
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#8a8f94",
+      "roughness": 0.55,
+      "metalness": 0.5
+    },
+    {
+      "tex": "rooftop/woodwool_pad_a",
+      "color": "#c9b088",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/ac_fan_a",
+      "color": "#2c3134",
+      "roughness": 0.6,
+      "metalness": 0.3
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e9e4d6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "metal_grey",
+      "partColors": [
+        "#8a8f94",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "fiber_blue",
+      "partColors": [
+        "#7a94a8",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.225
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.62,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -0.05499999999999999
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.5
+      ],
+      "pos": [
+        -0.355,
+        0.7,
+        -0.05499999999999999
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.5
+      ],
+      "pos": [
+        0.355,
+        0.7,
+        -0.05499999999999999
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.22
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.05,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.05499999999999999
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.62,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -0.05499999999999999
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.22
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.225
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.62,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -0.05499999999999999
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.225
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Window cooler box protruding 0.35m outside the wall: pad sides + fan blowing IN through the window opening. Ref: the classic khadda cooler of single rooms."
+}

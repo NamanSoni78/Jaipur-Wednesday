@@ -1,0 +1,290 @@
+{
+  "id": "rooftop.cooler.desert.old",
+  "label": "Rusty Old Desert Cooler",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "cooler",
+    "appliance",
+    "hvac",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.62,
+    0.98,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#8a8f94",
+      "roughness": 0.55,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/woodwool_pad_a",
+      "color": "#c9b088",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/ac_fan_a",
+      "color": "#2c3134",
+      "roughness": 0.6,
+      "metalness": 0.3
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#26282a",
+      "roughness": 0.5,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/steel_galv_a",
+      "color": "#c8ccd0",
+      "roughness": 0.45,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "metal_grey",
+      "partColors": [
+        "#8a8f94",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "fiber_blue",
+      "partColors": [
+        "#7a94a8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusty",
+      "partColors": [
+        "#b08a6a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.9,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.357,
+        0.7200000000000001
+      ],
+      "pos": [
+        -0.295,
+        0.45,
+        0
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.357,
+        0.7200000000000001
+      ],
+      "pos": [
+        0.295,
+        0.45,
+        0
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.49299999999999994,
+        0.7200000000000001
+      ],
+      "pos": [
+        0,
+        0.45,
+        -0.215
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.40599999999999997,
+        0.63
+      ],
+      "pos": [
+        0,
+        0.45,
+        0.22
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.61,
+        0.06,
+        0.44999999999999996
+      ],
+      "pos": [
+        0,
+        0.93,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.06
+      ],
+      "pos": [
+        -0.21999999999999997,
+        0.04,
+        0.13999999999999999
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.06
+      ],
+      "pos": [
+        -0.21999999999999997,
+        0.04,
+        -0.13999999999999999
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.06
+      ],
+      "pos": [
+        0.21999999999999997,
+        0.04,
+        0.13999999999999999
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.06
+      ],
+      "pos": [
+        0.21999999999999997,
+        0.04,
+        -0.13999999999999999
+      ],
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.9,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.40599999999999997,
+        0.63
+      ],
+      "pos": [
+        0,
+        0.45,
+        0.22
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.9,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "20-year-old sheet-metal cooler, rust at every seam, pad frame sagging."
+}

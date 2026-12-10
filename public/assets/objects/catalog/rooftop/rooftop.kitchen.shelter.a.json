@@ -1,0 +1,274 @@
+{
+  "id": "rooftop.kitchen.shelter.a",
+  "label": "Terrace Kitchen Shelter (Tin Roof)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "kitchen",
+    "shelter",
+    "structure",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.31,
+    2.36,
+    2.01
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/tin_corrugated_a",
+      "color": "#b8bcc0",
+      "roughness": 0.55,
+      "metalness": 0.6
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#a8a49a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/brick_exposed_a",
+      "color": "#b98868",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "tin_galv",
+      "partColors": [
+        "#b8bcc0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "tin_rust",
+      "partColors": [
+        "#b08a6a",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.0,
+        0.06
+      ],
+      "pos": [
+        -1.0,
+        1.0,
+        -0.795008599171108
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.0,
+        0.06
+      ],
+      "pos": [
+        -1.0,
+        1.0,
+        0.8049914008288921
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.0,
+        0.06
+      ],
+      "pos": [
+        1.0,
+        1.0,
+        -0.795008599171108
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.0,
+        0.06
+      ],
+      "pos": [
+        1.0,
+        1.0,
+        0.8049914008288921
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.03,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        2.15,
+        0.004991400828892045
+      ],
+      "mat": 0,
+      "rot": [
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.75,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.375,
+        -0.395008599171108
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        -0.395008599171108
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.04,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        -0.645008599171108
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.04,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        2.15,
+        0.004991400828892045
+      ],
+      "rot": [
+        10,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.0,
+        0.06
+      ],
+      "pos": [
+        -1.0,
+        1.0,
+        -0.795008599171108
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.8,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        -0.395008599171108
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.06,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.004991400828892045
+      ],
+      "rot": [
+        10,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        2.0,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        -0.29500859917110794
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Open terrace kitchen: 4 posts + corrugated tin slope 2.2 x 1.8 + counter slab + shelf — cooking moves to the roof in summer (every household in Chawls and village-edge houses)."
+}

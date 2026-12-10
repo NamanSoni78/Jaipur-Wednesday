@@ -1,0 +1,278 @@
+{
+  "id": "rooftop.kitchen.shelter.tarp",
+  "label": "Bamboo Tarp Kitchen Canopy",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "kitchen",
+    "shelter",
+    "tarp",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.22,
+    2.91,
+    1.81
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/bamboo_pole_a",
+      "color": "#c8a06a",
+      "roughness": 0.75,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/canvas_tarp_a",
+      "color": "#4a6a9a",
+      "roughness": 0.7,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_tarp",
+      "partColors": [
+        "#c8a06a",
+        "#4a6a9a"
+      ]
+    },
+    {
+      "name": "green_tarp",
+      "partColors": [
+        "#c8a06a",
+        "#3a6a4a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        2.0
+      ],
+      "pos": [
+        -0.9,
+        1.0001996134418623,
+        -0.7
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        2.0
+      ],
+      "pos": [
+        -0.9,
+        1.0001996134418623,
+        0.7
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        -3
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        2.0
+      ],
+      "pos": [
+        0.9,
+        1.0001996134418623,
+        -0.7
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        2.0
+      ],
+      "pos": [
+        0.9,
+        1.0001996134418623,
+        0.7
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        2.000199613441862,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        8,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        1.7501996134418623,
+        -0.65
+      ],
+      "mat": 1,
+      "rot": [
+        70,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.4,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.20019961344186218,
+        -0.3
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        2.000199613441862,
+        0.0
+      ],
+      "rot": [
+        8,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        2.0
+      ],
+      "pos": [
+        -0.9,
+        1.0001996134418623,
+        -0.7
+      ],
+      "rot": [
+        0,
+        0,
+        3
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        2.0
+      ],
+      "pos": [
+        0.9,
+        1.0001996134418623,
+        0.7
+      ],
+      "rot": [
+        0,
+        0,
+        3
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.4,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        1.9501996134418622,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.0,
+        0.08
+      ],
+      "pos": [
+        -0.9,
+        1.0001996134418623,
+        -0.7
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Bamboo frame + blue tarp roof canopy — the monsoon kitchen."
+}

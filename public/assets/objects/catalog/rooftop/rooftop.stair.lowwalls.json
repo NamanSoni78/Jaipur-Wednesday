@@ -1,0 +1,211 @@
+{
+  "id": "rooftop.stair.lowwalls",
+  "label": "Low Wall Stair Kanteen (3 Sides)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "stairkanteen",
+    "structure",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.74,
+    0.66,
+    2.11
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#e9e4d6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_worn_a",
+      "color": "#b8b2a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a9a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e9e4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a5f82",
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4e8a8b",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.6,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        -0.35
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.6,
+        1.4
+      ],
+      "pos": [
+        -0.8,
+        0.3,
+        0.35
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.6,
+        1.4
+      ],
+      "pos": [
+        0.8,
+        0.3,
+        0.35
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.625,
+        0.35
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.6,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        -0.35
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.6,
+        1.4
+      ],
+      "pos": [
+        -0.8,
+        0.3,
+        0.35
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      },
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.6,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        -0.35
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Stair exit with 0.6m low walls on 3 sides only (no cage, no room) — the minimal old-city treatment."
+}

@@ -1,0 +1,176 @@
+{
+  "id": "rooftop.stabilizer.wall",
+  "label": "Wall Voltage Stabilizer (Cylinder)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "appliance",
+    "power",
+    "hardware",
+    "exterior",
+    "micro",
+    "class:default"
+  ],
+  "bbox": [
+    0.41,
+    0.71,
+    0.41
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2e5e3a",
+      "roughness": 0.5,
+      "metalness": 0.6
+    },
+    {
+      "tex": "rooftop/steel_galv_a",
+      "color": "#c8ccd0",
+      "roughness": 0.45,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "green",
+      "partColors": [
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#8a8f94",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.512,
+        0.039999999999999994
+      ],
+      "mat": 0,
+      "seg": 10,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.08,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.512,
+        0.039999999999999994
+      ],
+      "mat": 0,
+      "seg": 8,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.6320000000000001,
+        -0.12000000000000001
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          1.35,
+          0
+        ],
+        [
+          0,
+          1.0,
+          0
+        ]
+      ],
+      "r": 0.012,
+      "mat": 1,
+      "seg": 4,
+      "pos": [
+        0.0,
+        -0.988,
+        0.039999999999999994
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.512,
+        0.039999999999999994
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.35,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.512,
+        0.039999999999999994
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Old copper-wound cylinder stabilizer mounted on the wall + conduit down — pre-UPS tech still soldiering on."
+}
