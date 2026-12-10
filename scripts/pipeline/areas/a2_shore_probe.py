@@ -113,7 +113,9 @@ def main():
             continue
         tx = terrain_contour_x(z, wx - 40.0, wx + 40.0, WL_REL)
         h_wl = C.height_at(wx, z)
-        h_in = [C.height_at(wx + off, z) for off in (4.0, 9.0, 15.0)]
+        # bank is WEST of waX on the west shore (lake interior is east):
+        # inland offsets are wx - off, not wx + off
+        h_in = [C.height_at(wx - off, z) for off in (4.0, 9.0, 15.0)]
         shore.append({
             "z": round(z, 1),
             "waX": round(wx, 1),
@@ -140,7 +142,7 @@ def main():
                         "h": round(C.height_at(x, north), 2)})
         x += 8.0
 
-    # building proximity along the west shore (which chunks to consult)
+    # building proximity along the west shore (sample 10 m INLAND = west)
     near = []
     for s in shore:
         if -3200 <= s["z"] < -2800:
@@ -149,11 +151,28 @@ def main():
             cids = ("c14_3", "c15_3")
         else:
             cids = ("c14_4", "c15_4")
-        bd = buildings_near(cids, s["waX"] + 10.0, s["z"])
+        bd = buildings_near(cids, s["waX"] - 10.0, s["z"])
         near.append(None if bd is None else round(bd, 1))
 
+    # arm south-shore probe (c16_2 lobe): for x-slices find the southernmost
+    # water z in the band -3200..-3000 (the lobe's south boundary)
+    arm = []
+    x = 2380.0
+    while x <= 2620.0:
+        zs = -3000.0
+        south = None
+        while zs >= -3200.0:
+            if inside_any(polys, x, zs):
+                south = zs
+                break
+            zs -= 2.0
+        if south is not None:
+            arm.append({"x": round(x, 1), "zSouth": round(south, 1),
+                        "h": round(C.height_at(x, south), 2)})
+        x += 8.0
+
     out = {"waterLevelRelM": WL_REL, "westShore": shore,
-           "northTip": tip, "buildingDistIn10m": near}
+           "northTip": tip, "armSouth": arm, "buildingDistIn10m": near}
     path = os.path.join(C.ROOT, "research", "qa", "areas",
                         "a2-shore-probe.json")
     with open(path, "w") as fh:
@@ -169,7 +188,11 @@ def main():
     print(f"\nnorth tip (x, northmost water z, terrain there):")
     for t in tip:
         print(f"  x={t['x']:.0f} z={t['zNorth']:.0f} h={t['h']:.2f}")
-    print(f"\nwrote {path} ({len(shore)} shore slices, {len(tip)} tip slices)")
+    print(f"\narm south shore (x, southernmost water z, terrain there):")
+    for t in arm:
+        print(f"  x={t['x']:.0f} z={t['zSouth']:.0f} h={t['h']:.2f}")
+    print(f"\nwrote {path} ({len(shore)} shore slices, {len(tip)} tip, "
+          f"{len(arm)} arm slices)")
 
 
 if __name__ == "__main__":
