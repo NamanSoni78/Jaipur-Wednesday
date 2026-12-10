@@ -20,14 +20,14 @@ mkdir -p "$OUT"
 # alt = WORLD Y. Terrain in the walled city ~435-450 m abs; world Y = abs - 411ish.
 # Walled-city ground worldY ~ 25; so alt=30..35 gives AGL ~5-10 m street shots.
 POSITIONS=(
-  "hawa_golden|?auto=1&t=17.5&pr=0.5&rd=1200&pos=1450,1450&alt=30&heading=270"
-  "hawa_morning|?auto=1&t=8&pr=0.5&rd=1200&pos=1450,1450&alt=30&heading=270"
-  "johari_canyon|?auto=1&t=17.5&pr=0.5&rd=1200&pos=1357,1525&alt=15&heading=200"
-  "palace_from_jantar|?auto=1&t=17.5&pr=0.5&rd=1200&pos=1115,1477&alt=35&heading=245"
-  "gate_street|?auto=1&t=17.5&pr=0.5&rd=1200&pos=335,1520&alt=27&heading=0"
-  "mi_road|?auto=1&t=17.5&pr=0.5&rd=1200&pos=466,3013&alt=45&heading=180"
-  "albert|?auto=1&t=17.5&pr=0.5&rd=1200&pos=1184,2996&alt=60&heading=0"
-  "night_bazaar|?auto=1&t=2&pr=0.5&rd=1200&pos=1357,1525&alt=20&heading=200"
+  "hawa_golden|?auto=1&t=17.5&pr=0.5&rd=1200&pos=1450,1450&alt=63&heading=270"
+  "hawa_morning|?auto=1&t=8&pr=0.5&rd=1200&pos=1450,1450&alt=63&heading=270"
+  "johari_canyon|?auto=1&t=17.5&pr=0.5&rd=1200&pos=1357,1525&alt=59&heading=200"
+  "palace_from_jantar|?auto=1&t=17.5&pr=0.5&rd=1200&pos=1115,1477&alt=53&heading=245"
+  "gate_street|?auto=1&t=17.5&pr=0.5&rd=1200&pos=335,1520&alt=61&heading=0"
+  "mi_road|?auto=1&t=17.5&pr=0.5&rd=1200&pos=466,3013&alt=54&heading=180"
+  "albert|?auto=1&t=17.5&pr=0.5&rd=1200&pos=1184,2996&alt=63&heading=0"
+  "night_bazaar|?auto=1&t=2&pr=0.5&rd=1200&pos=1357,1525&alt=59&heading=200"
 )
 
 for entry in "${POSITIONS[@]}"; do
