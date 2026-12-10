@@ -31,13 +31,13 @@ shot station-facade "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-2122,3100&alt=7
 # 2. same, night (full postfx)
 shot station-night "$B/?t=2&pr=0.5&rd=1200&pos=-2122,3100&alt=70&heading=180&auto=1"
 # 3. Civil Lines bungalow lane under trees
-shot civil-lines "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-1800,2620&alt=59&heading=168&auto=1"
+shot civil-lines "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-1830,2700&alt=78&heading=330&auto=1"
 # 4. Ajmer Road strip
-shot ajmer-road "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-700,3085&alt=60&heading=203&auto=1"
+shot ajmer-road "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-790,3085&alt=56&heading=122&auto=1"
 # 5. Bani Park lane
-shot bani-park "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-2120,1930&alt=66&heading=88&auto=1"
+shot bani-park "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-2050,1900&alt=75&heading=100&auto=1"
 # 6. rail corridor godowns (from above)
 shot rail-corridor "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-3230,2760&alt=72&heading=137&auto=1"
 # 7. platforms from the throat
-shot platforms "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-2620,3060&alt=62&heading=222&auto=1"
+shot platforms "$B/?t=17.5&pr=0.5&rd=1200&ao=0&bloom=0&pos=-2540,3135&alt=66&heading=140&auto=1"
 echo "done: $TAG"
