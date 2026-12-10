@@ -1,0 +1,263 @@
+{
+  "id": "windows.mesh.chainlink",
+  "label": "Chain-Link Mesh Panel Window",
+  "category": "windows",
+  "tags": [
+    "window",
+    "mesh",
+    "chainlink",
+    "security",
+    "budget",
+    "exterior"
+  ],
+  "bbox": [
+    1.2,
+    1.0,
+    0.07
+  ],
+  "materials": [
+    {
+      "tex": "windows/grill_mesh_cutout",
+      "color": "#7a7e84",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.45,
+      "side": "double"
+    },
+    {
+      "color": "#22262a",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.05
+      ],
+      "pos": [
+        -0.58,
+        0.5,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.98,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.12,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.05
+      ],
+      "pos": [
+        -0.58,
+        0.5,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.98,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.12,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.05
+      ],
+      "pos": [
+        -0.58,
+        0.5,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.98,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.12,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_std",
+      "partColors": [
+        "#7a7e84",
+        null
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#4a6b52",
+        null
+      ]
+    }
+  ],
+  "notes": "Chain-link window panel: diamond-woven wire mesh stretched on a light angle frame — the budget security of store-rooms and rear passages. Reuses the dense mesh cutout. Ref: rear facades, servant rooms. 1.2x1.0m."
+}

@@ -1,0 +1,337 @@
+{
+  "id": "windows.balcony.railwindow",
+  "label": "Balcony Window with Safety Rail",
+  "category": "windows",
+  "tags": [
+    "window",
+    "balcony",
+    "rail",
+    "safety",
+    "family",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    1.5,
+    1.1,
+    0.154
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#6a8a7a",
+      "roughness": 0.6,
+      "metalness": 0.35
+    },
+    {
+      "color": "#a8c4d0",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2e2e34",
+      "roughness": 0.5,
+      "metalness": 0.7
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.1,
+        0.1
+      ],
+      "pos": [
+        -0.725,
+        0.55,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.05,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.05,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.042
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.36,
+        0.94
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.34
+      ],
+      "pos": [
+        0,
+        0.18,
+        0.035
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.34
+      ],
+      "pos": [
+        0,
+        0.38,
+        0.035
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.94
+      ],
+      "pos": [
+        -0.6,
+        0.55,
+        0.035
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.94
+      ],
+      "pos": [
+        0,
+        0.55,
+        0.035
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.94
+      ],
+      "pos": [
+        0.6,
+        0.55,
+        0.035
+      ],
+      "seg": 5,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.1,
+        0.1
+      ],
+      "pos": [
+        -0.725,
+        0.55,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.05,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.05,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.55,
+        -0.042
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.36,
+        0.94
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.1,
+        0.1
+      ],
+      "pos": [
+        -0.725,
+        0.55,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.05,
+        0.1
+      ],
+      "pos": [
+        0,
+        1.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.05,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_frame",
+      "partColors": [
+        "#6a8a7a",
+        null,
+        null,
+        "#2e2e34"
+      ]
+    },
+    {
+      "name": "grey_frame",
+      "partColors": [
+        "#8a8a90",
+        null,
+        null,
+        "#2e2e34"
+      ]
+    }
+  ],
+  "notes": "Balcony window with an interior safety rail: two horizontal tubes + three verticals across the lower glass — the families-with-kids safety retrofit on every balcony window. Ref: Jaipur apartments, 90s+. 1.5x1.1m."
+}

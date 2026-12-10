@@ -1,0 +1,301 @@
+{
+  "id": "windows.slot.toilet.s",
+  "label": "Toilet Steel Slot Window (s)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "slot",
+    "toilet",
+    "steel",
+    "tiny",
+    "exterior"
+  ],
+  "bbox": [
+    0.4,
+    0.4,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "windows/steel_paint_indigo_a",
+      "color": "#3a5f7d",
+      "roughness": 0.6,
+      "metalness": 0.55
+    },
+    {
+      "color": "#a8c8c4",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.5
+    },
+    {
+      "color": "#14181c",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/grill_bars_h_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        -0.1825,
+        0.2,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.035,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.3825,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.035,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.33,
+        0.33
+      ],
+      "pos": [
+        0,
+        0.2,
+        -0.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.31,
+        0.31
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.024
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        -0.1825,
+        0.2,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.035,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.3825,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.035,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.33,
+        0.33
+      ],
+      "pos": [
+        0,
+        0.2,
+        -0.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.31,
+        0.31
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.024
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        -0.1825,
+        0.2,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.035,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.3825,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.035,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "indigo_paint",
+      "partColors": [
+        "#3a5f7d",
+        null,
+        null,
+        "#2e2e34"
+      ]
+    },
+    {
+      "name": "grey_paint",
+      "partColors": [
+        "#8a8a90",
+        null,
+        null,
+        "#2e2e34"
+      ]
+    },
+    {
+      "name": "green_paint",
+      "partColors": [
+        "#4a6b52",
+        null,
+        null,
+        "#2e2e34"
+      ]
+    }
+  ],
+  "notes": "Tiny toilet slot window: steel frame + frosted glass + bar grill — the smallest opening on any Indian facade, near the ceiling. Ref: side walls of every colony house. 0.4x0.4m."
+}

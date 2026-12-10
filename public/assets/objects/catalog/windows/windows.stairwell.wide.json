@@ -1,0 +1,279 @@
+{
+  "id": "windows.stairwell.wide",
+  "label": "Wide Stairwell Window",
+  "category": "windows",
+  "tags": [
+    "window",
+    "stairwell",
+    "wide",
+    "low",
+    "modern",
+    "exterior"
+  ],
+  "bbox": [
+    2.4,
+    0.9,
+    0.116
+  ],
+  "materials": [
+    {
+      "tex": "windows/alu_silver_worn_a",
+      "color": "#b8bcc0",
+      "roughness": 0.45,
+      "metalness": 0.75
+    },
+    {
+      "color": "#b8ccd8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "color": "#26262c",
+      "roughness": 0.5,
+      "metalness": 0.6
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.08
+      ],
+      "pos": [
+        -1.175,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.875,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.05,
+        0.112
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.3,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.45,
+        -0.032
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.3,
+        0.76
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.8,
+        0.03
+      ],
+      "pos": [
+        -0.4,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.8,
+        0.03
+      ],
+      "pos": [
+        0.4,
+        0.45,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.08
+      ],
+      "pos": [
+        -1.175,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.875,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.05,
+        0.112
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.3,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.45,
+        -0.032
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.3,
+        0.76
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.08
+      ],
+      "pos": [
+        -1.175,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.875,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.05,
+        0.112
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver",
+      "partColors": [
+        "#b8bcc0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e8e8e4",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Wide low stairwell window (2.4 x 0.9m): 4-pane aluminum grid lighting a half-landing. Ref: every apartment staircase in the city — visible as the dark glass band on side elevations."
+}

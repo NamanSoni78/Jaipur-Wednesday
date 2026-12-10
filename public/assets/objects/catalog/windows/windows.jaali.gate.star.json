@@ -1,0 +1,271 @@
+{
+  "id": "windows.jaali.gate.star",
+  "label": "Jali Compound Entrance Gate — Star",
+  "category": "windows",
+  "tags": [
+    "window",
+    "jaali",
+    "gate",
+    "entrance",
+    "heritage",
+    "boundary",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.46,
+    1.86,
+    0.209
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#c8a888",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_star_a_cutout",
+      "color": "#dccfae",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#1a140e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "color": "#8a8a8e",
+      "roughness": 0.4,
+      "metalness": 0.85
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.8,
+        0.16
+      ],
+      "pos": [
+        -0.66,
+        0.9,
+        -0.0025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.74,
+        -0.0025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.1,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.05,
+        -0.0025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.06,
+        1.46
+      ],
+      "pos": [
+        0,
+        0.92,
+        -0.0025
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.06,
+        1.46
+      ],
+      "pos": [
+        0,
+        0.92,
+        -0.0625
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.4,
+        0.02
+      ],
+      "pos": [
+        -0.3,
+        0.92,
+        0.0775
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        -0.1,
+        0.9,
+        0.0875
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.8,
+        0.16
+      ],
+      "pos": [
+        -0.66,
+        0.9,
+        -0.0025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.74,
+        -0.0025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.1,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.05,
+        -0.0025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.8,
+        0.16
+      ],
+      "pos": [
+        -0.66,
+        0.9,
+        -0.0025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0,
+        1.74,
+        -0.0025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.1,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.05,
+        -0.0025
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sandstone_natural",
+      "partColors": [
+        "#c8a888",
+        "#dccfae",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        "#eab8c0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e8e2d0",
+        "#efe9dc",
+        null,
+        null
+      ]
+    }
+  ],
+  "notes": "Small compound gate in a jali screen wall: lattice leaf with a steel handle, mounted in a stone frame. Pedestrian entrance of modern heritage-style compounds. Ref: Civil Lines villa gates, school compounds. 1.2x1.8m."
+}

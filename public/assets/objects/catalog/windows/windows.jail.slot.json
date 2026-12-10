@@ -1,0 +1,176 @@
+{
+  "id": "windows.jail.slot",
+  "label": "Deep Wall Slot Window (Jail Window)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "slot",
+    "deep",
+    "basement",
+    "understair",
+    "exterior"
+  ],
+  "bbox": [
+    0.76,
+    0.96,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#c8b0a0",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7
+    },
+    {
+      "color": "#0e0c0a",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.96,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.94
+      ],
+      "pos": [
+        -0.18,
+        0.48,
+        0.19
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.94
+      ],
+      "pos": [
+        -0.06,
+        0.48,
+        0.19
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.94
+      ],
+      "pos": [
+        0.06,
+        0.48,
+        0.19
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.94
+      ],
+      "pos": [
+        0.18,
+        0.48,
+        0.19
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.4,
+        -0.16
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.96,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.96,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_wall",
+      "partColors": [
+        "#c8b0a0",
+        "#2e2e34",
+        null
+      ]
+    },
+    {
+      "name": "grey_wall",
+      "partColors": [
+        "#9a9a9e",
+        "#2e2e34",
+        null
+      ]
+    }
+  ],
+  "notes": "Deep slot window: a narrow opening in a 400mm-thick wall with vertical bars at the face and a near-black interior — under-stair stores, basements, jail-like passages of old buildings. Ref: haveli service levels. 0.6x0.8m opening."
+}

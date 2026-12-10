@@ -1,0 +1,291 @@
+{
+  "id": "windows.vent.hollowblock",
+  "label": "RCC Hollow Vent Block",
+  "category": "windows",
+  "tags": [
+    "window",
+    "vent",
+    "block",
+    "rcc",
+    "hollow",
+    "exterior"
+  ],
+  "bbox": [
+    0.42,
+    0.22,
+    0.22
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_worn_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#1a1a1e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.06,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.06,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        -0.17,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.17,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.1,
+        -0.07
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.06,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.06,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        -0.17,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.17,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.06,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.06,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        -0.17,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.17,
+        0.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey",
+      "partColors": [
+        "#b6b2a8",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        null
+      ]
+    }
+  ],
+  "notes": "Single RCC hollow block (400x200x200): the modern vent unit set into parapets and gable walls individually — Part-2 can stack/space them for rhythm. Two open cells with webs. Ref: new construction sites pre-cast. 0.4x0.2m."
+}

@@ -1,0 +1,302 @@
+{
+  "id": "windows.repair.putty",
+  "label": "Old Window with Putty-Repaired Pane",
+  "category": "windows",
+  "tags": [
+    "window",
+    "repair",
+    "putty",
+    "worn",
+    "heritage",
+    "lived_in",
+    "exterior"
+  ],
+  "bbox": [
+    0.9,
+    1.0,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#8a6a44",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/glass_dusty_a",
+      "color": "#c8d4d8",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.55
+    },
+    {
+      "color": "#1a140e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8dcc0",
+      "roughness": 0.7,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.0,
+        0.09
+      ],
+      "pos": [
+        -0.42,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.97,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.06,
+        0.126
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.037
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.72,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.64,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.36
+      ],
+      "pos": [
+        -0.03,
+        0.24,
+        0.004
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        1.5
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.58,
+        0.006
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.38
+      ],
+      "pos": [
+        -0.37,
+        0.26,
+        0.006
+      ],
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.0,
+        0.09
+      ],
+      "pos": [
+        -0.42,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.97,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.06,
+        0.126
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.037
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.0,
+        0.09
+      ],
+      "pos": [
+        -0.42,
+        0.5,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.97,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.06,
+        0.126
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_natural",
+      "partColors": [
+        "#8a6a44",
+        null,
+        null,
+        "#e8dcc0"
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#4a6b52",
+        null,
+        null,
+        "#e8dcc0"
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        null,
+        null,
+        "#e8dcc0"
+      ]
+    }
+  ],
+  "notes": "Old window with a replaced pane: mismatched new glass patch with visible putty rolls — decades of repair visible in one window. The tilt makes the patch catch light differently. Ref: any old-city house. 0.9x1.0m."
+}
