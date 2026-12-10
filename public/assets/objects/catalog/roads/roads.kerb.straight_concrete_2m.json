@@ -1,0 +1,175 @@
+{
+  "id": "roads.kerb.straight_concrete_2m",
+  "label": "Precast Concrete Kerb 2m (Worn)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "kerb",
+    "exterior",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [
+    0.15,
+    0.15,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c4beb3",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#9c968b",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#b8b2a6",
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#cfc2a8",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e6e0d2",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98b92",
+        null
+      ]
+    },
+    {
+      "name": "mossy_monsoon",
+      "partColors": [
+        "#8e9484",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.12,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.03,
+        2.0
+      ],
+      "pos": [
+        -0.015,
+        0.135,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.12,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.03,
+        2.0
+      ],
+      "pos": [
+        -0.015,
+        0.135,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "notes": "IRC 150x150mm Indian roadside kerb (2.0m module) with top street-side chamfer; tiles seamlessly at z=±1.0m."
+}

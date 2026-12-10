@@ -1,0 +1,174 @@
+{
+  "id": "roads.footpath.paver_2x5m_tactile",
+  "label": "Interlocking Paver Footpath 2m × 5m (Yellow Tactile Strip)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "footpath",
+    "paver",
+    "exterior",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.17,
+    5.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/paver_interlock_a",
+      "color": "#cfc4b8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c4beb3",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e0b020",
+      "roughness": 0.72,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#cfc5b4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_damp",
+      "partColors": [
+        "#8c8982",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_sandstone",
+      "partColors": [
+        "#d6a492",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_grey",
+      "partColors": [
+        "#a8a49c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.15,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.154,
+        5.0
+      ],
+      "pos": [
+        0.925,
+        0.077,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.012,
+        5.0
+      ],
+      "pos": [
+        0.15,
+        0.156,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.15,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          6
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.154,
+        5.0
+      ],
+      "pos": [
+        0.925,
+        0.077,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.15,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Smart City Jaipur interlocking zigzag concrete paver footpath (2.0m × 5.0m, H=150mm)."
+}
