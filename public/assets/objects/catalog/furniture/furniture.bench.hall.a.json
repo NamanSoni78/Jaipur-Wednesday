@@ -1,0 +1,239 @@
+{
+  "id": "furniture.bench.hall.a",
+  "label": "Hallway Bench (wood)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "seating",
+    "bench",
+    "class:default"
+  ],
+  "bbox": [
+    1.14,
+    0.49,
+    0.37
+  ],
+  "materials": [
+    {
+      "color": "#9a7448",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#8a8074",
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "tex": "furniture/velvet_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#6e4a2e",
+        null
+      ]
+    },
+    {
+      "name": "teal_paint",
+      "partColors": [
+        "#3f7f86",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_paint",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.42,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.21,
+        0.12
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.42,
+        0.06
+      ],
+      "pos": [
+        0.52,
+        0.21,
+        0.12
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.42,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.21,
+        -0.12
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.42,
+        0.06
+      ],
+      "pos": [
+        0.52,
+        0.21,
+        -0.12
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.445,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.02,
+        0.37
+      ],
+      "pos": [
+        0,
+        0.478,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.06,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.42,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.21,
+        0.12
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.42,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.21,
+        -0.12
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.07,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.42,
+        0.07
+      ],
+      "pos": [
+        -0.52,
+        0.21,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.42,
+        0.07
+      ],
+      "pos": [
+        -0.3,
+        0.21,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: sheesham entry bench, 1100x340x470mm — the shoe-wearing bench of Indian hallways. Optional lower shelf variant holds the footwear."
+}

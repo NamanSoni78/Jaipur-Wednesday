@@ -1,0 +1,258 @@
+{
+  "id": "furniture.chair.office.visitor.b",
+  "label": "Visitor Chair (4-leg)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "seating",
+    "office",
+    "class:default"
+  ],
+  "bbox": [
+    0.5,
+    0.89,
+    0.49
+  ],
+  "materials": [
+    {
+      "color": "#4a5568",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a"
+    },
+    {
+      "color": "#2c2c2e",
+      "roughness": 0.5,
+      "metalness": 0.6,
+      "tex": "samples/paint_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "navy",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#3a3a3c",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#5a2626",
+        null
+      ]
+    },
+    {
+      "name": "olive",
+      "partColors": [
+        "#6f7a58",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.42,
+        0.035
+      ],
+      "pos": [
+        -0.22,
+        0.21,
+        0.18
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.42,
+        0.035
+      ],
+      "pos": [
+        0.22,
+        0.21,
+        0.18
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.42,
+        0.035
+      ],
+      "pos": [
+        -0.22,
+        0.21,
+        -0.18
+      ],
+      "mat": 1,
+      "rot": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.42,
+        0.035
+      ],
+      "pos": [
+        0.22,
+        0.21,
+        -0.18
+      ],
+      "mat": 1,
+      "rot": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.07,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.47,
+        0.03,
+        0.43
+      ],
+      "pos": [
+        0,
+        0.475,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.68,
+        -0.19
+      ],
+      "mat": 0,
+      "rot": [
+        8,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.42,
+        0.04
+      ],
+      "pos": [
+        -0.22,
+        0.21,
+        0.18
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.44,
+        0.04
+      ],
+      "pos": [
+        -0.22,
+        0.22,
+        -0.17
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.09,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.4,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.68,
+        -0.18
+      ],
+      "mat": 0,
+      "rot": [
+        8,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.45,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Four-leg visitor chair with pad — the cheaper cousin found in school offices and clinics."
+}
