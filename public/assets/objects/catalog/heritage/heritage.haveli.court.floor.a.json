@@ -1,0 +1,167 @@
+{
+  "id": "heritage.haveli.court.floor.a",
+  "label": "Checkered Marble Haveli Courtyard Floor Module",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "haveli",
+    "courtyard",
+    "floor",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    4.0,
+    0.12,
+    4.0
+  ],
+  "materials": [
+    {
+      "tex": "heritage/tile_court_a",
+      "color": "#f0ece4",
+      "roughness": 0.42,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/sandstone_buff_a",
+      "color": "#e4cfa8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        null,
+        "#d4b483"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        null,
+        "#b55d47"
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        null,
+        "#ebe6dc"
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        null,
+        "#c99a52"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.1,
+        4.0
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        1.92
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.12,
+        3.68
+      ],
+      "pos": [
+        -1.92,
+        0.06,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.1,
+        4.0
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          4
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.1,
+        4.0
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          4
+        ]
+      }
+    }
+  ],
+  "notes": "Ref: Makrana marble & black-slate diamond-checkered haveli chowk floor tile module (4.0m x 0.12m x 4.0m)."
+}

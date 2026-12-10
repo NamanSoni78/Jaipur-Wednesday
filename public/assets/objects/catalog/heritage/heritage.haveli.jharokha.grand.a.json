@@ -1,0 +1,594 @@
+{
+  "id": "heritage.haveli.jharokha.grand.a",
+  "label": "Grand 3-Sided Rajasthani Stone Jharokha (Hero)",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "haveli",
+    "jharokha",
+    "window",
+    "balcony",
+    "landmark",
+    "exterior",
+    "class:hero"
+  ],
+  "bbox": [
+    2.9362,
+    3.41,
+    1.4473
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_pink_a",
+      "color": "#e0909e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/lime_plaster_aged_a",
+      "color": "#efe8d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/jaali_rajput_cutout",
+      "color": "#e8c8d0",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "color": "#1a1512",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/wall_band_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#f0e6d6",
+        "#d97b8f",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#ebe0cc",
+        "#d4b483",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#d8b498",
+        "#b55d47",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#d6cfc0",
+        "#ebe6dc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#e0cfa8",
+        "#c99a52",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        3.12,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        -0.6536
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.56,
+        0.86
+      ],
+      "pos": [
+        -1.04,
+        0.28,
+        -0.1736
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.56,
+        0.86
+      ],
+      "pos": [
+        -0.36,
+        0.28,
+        -0.1736
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.48,
+        0.18,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -0.0936
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.38,
+        0.58,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.0936
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.075,
+        1.24
+      ],
+      "pos": [
+        -1.08,
+        1.92,
+        0.3264
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.075,
+        1.24
+      ],
+      "pos": [
+        -0.38,
+        1.92,
+        0.3264
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.075,
+        1.24
+      ],
+      "pos": [
+        -1.08,
+        1.92,
+        -0.4936
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.08,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        1.92,
+        0.3064
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        1.12
+      ],
+      "pos": [
+        -1.08,
+        1.92,
+        -0.0936
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1.2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.04,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        1.92,
+        -0.4936
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        2.68,
+        0.08,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        2.6,
+        0.5064
+      ],
+      "mat": 0,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.08,
+        1.24
+      ],
+      "pos": [
+        -1.26,
+        2.6,
+        -0.0536
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        24.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.34,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        2.9,
+        -0.0936
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.26,
+        1.12
+      ],
+      "pos": [
+        -0.88,
+        2.76,
+        -0.0936
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0855,
+          0.0
+        ],
+        [
+          0.045,
+          0.0476
+        ],
+        [
+          0.0765,
+          0.1088
+        ],
+        [
+          0.0315,
+          0.1632
+        ],
+        [
+          0.0522,
+          0.2108
+        ],
+        [
+          0.0198,
+          0.2584
+        ],
+        [
+          0.0063,
+          0.306
+        ],
+        [
+          0.0,
+          0.34
+        ]
+      ],
+      "pos": [
+        0.0,
+        3.07,
+        -0.0736
+      ],
+      "mat": 3,
+      "seg": 6
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0665,
+          0.0
+        ],
+        [
+          0.035,
+          0.0336
+        ],
+        [
+          0.0595,
+          0.0768
+        ],
+        [
+          0.0245,
+          0.1152
+        ],
+        [
+          0.0406,
+          0.1488
+        ],
+        [
+          0.0154,
+          0.1824
+        ],
+        [
+          0.0049,
+          0.216
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "pos": [
+        -0.74,
+        2.92,
+        -0.0736
+      ],
+      "mat": 3,
+      "seg": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        3.12,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        -0.6536
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.48,
+        0.18,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -0.0936
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.38,
+        0.58,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.0936
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.34,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        2.9,
+        -0.0936
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.26,
+        1.12
+      ],
+      "pos": [
+        -0.88,
+        2.76,
+        -0.0936
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        3.12,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        -0.6536
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.48,
+        0.18,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -0.0936
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.38,
+        0.58,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.0936
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.34,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        2.9,
+        -0.0936
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "HERO justification: Hawa Mahal / Patwon-ki-Haveli signature 3-sided projecting stone jharokha (2.94m W x 3.55m H x 1.46m D) with 4 corbels, painted apron, 6 colonnettes, 3-sided Rajput jaali screens, sloped chhajja, curved Bangladar roof, and triple gilded finials."
+}

@@ -1,0 +1,276 @@
+{
+  "id": "heritage.haveli.court.balcony.a",
+  "label": "Upper-Floor Haveli Courtyard Jaali Balcony",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "haveli",
+    "courtyard",
+    "balcony",
+    "jaali",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.26,
+    1.29,
+    0.98
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_pink_a",
+      "color": "#e0909e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/wood_carved_haveli_a",
+      "color": "#8c5a38",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/jaali_floral_cutout",
+      "color": "#e6d4b8",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "heritage/lime_plaster_aged_a",
+      "color": "#efe8d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        "#d97b8f",
+        "#f0e6d6"
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        null,
+        "#d4b483",
+        "#ebe0cc"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        null,
+        "#b55d47",
+        "#d8b498"
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        null,
+        "#ebe6dc",
+        "#d6cfc0"
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        null,
+        "#c99a52",
+        "#e0cfa8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.18,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.32,
+        0.76
+      ],
+      "pos": [
+        -1.36,
+        0.16,
+        -0.08
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.32,
+        0.76
+      ],
+      "pos": [
+        -0.46,
+        0.16,
+        -0.08
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.04,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.4
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.76
+      ],
+      "pos": [
+        -1.56,
+        0.79,
+        -0.02
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.24,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.22,
+        0.4
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.94
+      ],
+      "pos": [
+        -1.56,
+        1.22,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.88,
+        0.18
+      ],
+      "pos": [
+        -1.54,
+        0.85,
+        0.4
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.18,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.24,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.22,
+        0.4
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.18,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        -0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: overhanging upper-storey haveli chowk gallery balcony (3.24m W x 1.27m H x 0.94m D) with carved teak corbels and floral jaali balustrade."
+}

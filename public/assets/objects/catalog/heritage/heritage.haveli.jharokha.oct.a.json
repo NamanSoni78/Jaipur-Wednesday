@@ -1,0 +1,529 @@
+{
+  "id": "heritage.haveli.jharokha.oct.a",
+  "label": "Semi-Octagonal Domed Hawa Mahal Jharokha",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "haveli",
+    "jharokha",
+    "window",
+    "dome",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.04,
+    3.19,
+    2.04
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_pink_a",
+      "color": "#e0909e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/dome_plaster_fluted_a",
+      "color": "#f2ede2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/jaali_rajput_cutout",
+      "color": "#e8c4cc",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "color": "#1a1512",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d97b8f",
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#d4b483",
+        "#d4b483",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#b55d47",
+        "#b55d47",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#ebe6dc",
+        "#ebe6dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#c99a52",
+        "#c99a52",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        2.42,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        1.23,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.84,
+        0.56,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.82,
+        0.82,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.07,
+        1.08
+      ],
+      "pos": [
+        -0.68,
+        1.51,
+        0.3
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.07,
+        1.08
+      ],
+      "pos": [
+        -0.28,
+        1.51,
+        0.64
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.12,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        1.51,
+        0.52
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.12,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        1.51,
+        -0.3
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.88,
+        1.02,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.11,
+        -0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.6992,
+          0.0
+        ],
+        [
+          0.7904,
+          0.1584
+        ],
+        [
+          0.8056,
+          0.3024
+        ],
+        [
+          0.7144,
+          0.4464
+        ],
+        [
+          0.532,
+          0.5616
+        ],
+        [
+          0.2888,
+          0.648
+        ],
+        [
+          0.1216,
+          0.6984
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        -0.0
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0855,
+          0.0
+        ],
+        [
+          0.045,
+          0.042
+        ],
+        [
+          0.0765,
+          0.096
+        ],
+        [
+          0.0315,
+          0.144
+        ],
+        [
+          0.0522,
+          0.186
+        ],
+        [
+          0.0198,
+          0.228
+        ],
+        [
+          0.0063,
+          0.27
+        ],
+        [
+          0.0,
+          0.3
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.89,
+        -0.0
+      ],
+      "mat": 3,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        2.42,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        1.23,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.84,
+        0.56,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.82,
+        0.82,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.88,
+        1.02,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.11,
+        -0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.6992,
+          0.0
+        ],
+        [
+          0.7904,
+          0.1584
+        ],
+        [
+          0.8056,
+          0.3024
+        ],
+        [
+          0.7144,
+          0.4464
+        ],
+        [
+          0.532,
+          0.5616
+        ],
+        [
+          0.2888,
+          0.648
+        ],
+        [
+          0.1216,
+          0.6984
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        -0.0
+      ],
+      "mat": 1,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        2.42,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        1.23,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.84,
+        0.56,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.82,
+        0.82,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.88,
+        1.02,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.11,
+        -0.0
+      ],
+      "mat": 0,
+      "seg": 4,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.6992,
+          0.0
+        ],
+        [
+          0.7904,
+          0.1584
+        ],
+        [
+          0.8056,
+          0.3024
+        ],
+        [
+          0.7144,
+          0.4464
+        ],
+        [
+          0.532,
+          0.5616
+        ],
+        [
+          0.2888,
+          0.648
+        ],
+        [
+          0.1216,
+          0.6984
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        -0.0
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "notes": "Ref: Hawa Mahal honeycomb semi-octagonal projecting pink-sandstone jharokha oriel (2.04m W x 3.34m H) crowned by a fluted bulbous dome."
+}
