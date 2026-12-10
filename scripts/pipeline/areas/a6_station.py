@@ -77,6 +77,8 @@ BAND_S0 = 12                # band start along u (m)
 BAND_Z_MAX = 3198           # keep slab CENTROIDS north of the a6 boundary
 SLAB_T = (-39, -26, -13, 0, 13, 26, 39)   # 7 platform offsets along N
 SLAB_HALF_W = 4.0
+TRACK_T = (-32.5, -19.5, -6.5, 6.5, 19.5, 32.5)  # trackbeds between platforms
+TRACK_HALF_W = 2.0
 CANOPY_T = (-13, 0, 13)
 CANOPY_S0 = 180
 CANOPY_HALF_W = 6.0
@@ -219,7 +221,7 @@ def main():
 
     stats = {"cleared": 0, "forecourt": 0, "platforms": 0, "canopies": 0,
              "columns": 0, "lights": 0, "roads": 0, "stripped": 0,
-             "godowns": 0, "colony": 0}
+             "godowns": 0, "colony": 0, "tracks": 0}
     touched = set()
 
     # group injections by chunk first
@@ -246,6 +248,26 @@ def main():
             }
             inject_b.setdefault(cid, []).append(rec)
             stats["platforms"] += 1
+
+    # -- trackbed strips between the platform slabs (dark ballast read)
+    for t in TRACK_T:
+        smax = band_s_max(t)
+        bounds = [BAND_S0 + (smax - BAND_S0) * k / 3.0 for k in range(4)]
+        for (s0, s1) in zip(bounds, bounds[1:]):
+            ring = quad_ring(s0, s1, t, TRACK_HALF_W)
+            cx = sum(p[0] for p in ring) / 4
+            cz = sum(p[1] for p in ring) / 4
+            cid = chunk_of(cx, cz)
+            if cid not in OWNED:
+                continue
+            rec = {
+                "p": ring, "h": 60, "f": 1, "r": 5,
+                "c": [88, 86, 82], "rc": [96, 94, 90],
+                "t": "commercial", "rt": "gravel_flat",
+                "ov": "w6-track",
+            }
+            inject_b.setdefault(cid, []).append(rec)
+            stats["tracks"] += 1
 
     # -- canopies (floating tin roofs over the middle platforms)
     for t in CANOPY_T:
@@ -433,7 +455,7 @@ def main():
           f"forecourt cleared {stats['forecourt']}, platforms {stats['platforms']}, "
           f"canopies {stats['canopies']}, columns {stats['columns']}, "
           f"road segs {stats['roads']}, lights {stats['lights']}, "
-          f"godowns {stats['godowns']}, colony {stats['colony']}, "
+          f"tracks {stats['tracks']}, godowns {stats['godowns']}, colony {stats['colony']}, "
           f"stripped old w6-* records {stats['stripped']}")
 
 
