@@ -1,0 +1,198 @@
+{
+  "id": "furniture.table.bajot.a",
+  "label": "Bajot (plain low table)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "heritage",
+    "bajot",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    0.3,
+    0.42
+  ],
+  "materials": [
+    {
+      "color": "#9a7448",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#d9b96a",
+      "roughness": 0.35,
+      "metalness": 0.85,
+      "tex": "furniture/brass_patina_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_teak",
+      "partColors": [
+        "#5a3a22",
+        null
+      ]
+    },
+    {
+      "name": "painted_maroon",
+      "partColors": [
+        "#8a3a34",
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.032,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.284,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.25,
+        0.04
+      ],
+      "pos": [
+        -0.18,
+        0.125,
+        0.18
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.25,
+        0.04
+      ],
+      "pos": [
+        -0.18,
+        0.125,
+        -0.18
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.31999999999999995,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.15
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.31999999999999995,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.12,
+        -0.15
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.27999999999999997,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.25,
+        0.04
+      ],
+      "pos": [
+        -0.18,
+        0.125,
+        0.18
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.25,
+        0.04
+      ],
+      "pos": [
+        -0.18,
+        0.125,
+        -0.18
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.3,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: bajot/patla — the low Rajasthani table 420x420x300mm; puja thalis, tea trays and offerings live on bajots in every Jaipur home."
+}

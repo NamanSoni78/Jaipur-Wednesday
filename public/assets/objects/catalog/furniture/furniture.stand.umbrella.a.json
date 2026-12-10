@@ -1,0 +1,161 @@
+{
+  "id": "furniture.stand.umbrella.a",
+  "label": "Umbrella Stand (steel, occupied)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "hall",
+    "stand",
+    "class:default"
+  ],
+  "bbox": [
+    0.31,
+    0.81,
+    0.31
+  ],
+  "materials": [
+    {
+      "color": "#2c2c2e",
+      "roughness": 0.5,
+      "metalness": 0.6,
+      "tex": "furniture/metal_scuff_a"
+    },
+    {
+      "color": "#8a3a34",
+      "roughness": 0.4,
+      "metalness": 0.0,
+      "tex": "samples/plastic_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#8b939a",
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.15,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.155,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.028,
+        0.78
+      ],
+      "pos": [
+        0.05,
+        0.4,
+        -0.02
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        6
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.02
+      ],
+      "pos": [
+        0.09,
+        0.79,
+        -0.02
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.15,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: steel umbrella stand with one furled umbrella — monsoon Jaipur's hallway fixture."
+}

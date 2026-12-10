@@ -1,0 +1,347 @@
+{
+  "id": "furniture.chair.dining.cane.a",
+  "label": "Cane Dining Chair",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "seating",
+    "dining",
+    "cane",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    0.89,
+    0.42
+  ],
+  "materials": [
+    {
+      "color": "#a8814e",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#d8b97e",
+      "roughness": 0.75,
+      "metalness": 0.0,
+      "tex": "furniture/cane_weave_a",
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "honey",
+      "partColors": [
+        null,
+        "#e0b877"
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#7a5a34",
+        "#c9a869"
+      ]
+    },
+    {
+      "name": "white_wash",
+      "partColors": [
+        "#d9cdb4",
+        "#e3d6b8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.44,
+        0.04
+      ],
+      "pos": [
+        -0.19,
+        0.22,
+        0.16
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.44,
+        0.04
+      ],
+      "pos": [
+        0.19,
+        0.22,
+        0.16
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.86,
+        0.04
+      ],
+      "pos": [
+        -0.19,
+        0.43,
+        -0.16
+      ],
+      "mat": 0,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.86,
+        0.04
+      ],
+      "pos": [
+        0.19,
+        0.43,
+        -0.16
+      ],
+      "mat": 0,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.465,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        -90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.66,
+        -0.15
+      ],
+      "mat": 1,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.845,
+        -0.175
+      ],
+      "mat": 0,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.465,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        -90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.44,
+        0.04
+      ],
+      "pos": [
+        -0.19,
+        0.22,
+        0.16
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.86,
+        0.04
+      ],
+      "pos": [
+        -0.19,
+        0.43,
+        -0.16
+      ],
+      "mat": 0,
+      "rot": [
+        4,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.34,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.66,
+        -0.15
+      ],
+      "mat": 1,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.46,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.66,
+        -0.15
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.42,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.21,
+        0.14
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.42,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.21,
+        -0.14
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Cane dining chair — woven seat and back on teak frame; the airy cousin of the wooden dining chair."
+}

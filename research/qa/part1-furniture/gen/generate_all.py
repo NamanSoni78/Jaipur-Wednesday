@@ -8,7 +8,7 @@ sys.path.insert(0, str(HERE))
 
 import common
 
-MODULES = ["chairs", "stools", "sofas", "beds", "bedding", "tables", "storage", "decor"]
+MODULES = ["chairs", "stools", "sofas", "beds", "bedding", "tables", "storage", "decor", "extras"]
 
 
 def main() -> int:

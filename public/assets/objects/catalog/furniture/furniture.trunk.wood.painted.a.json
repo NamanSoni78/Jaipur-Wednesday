@@ -1,0 +1,198 @@
+{
+  "id": "furniture.trunk.wood.painted.a",
+  "label": "Painted Storage Chest",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "storage",
+    "trunk",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.9,
+    0.5,
+    0.53
+  ],
+  "materials": [
+    {
+      "color": "#7d5c38",
+      "roughness": 0.7,
+      "metalness": 0.0,
+      "tex": "furniture/teak_aged_a"
+    },
+    {
+      "color": "#d9b96a",
+      "roughness": 0.4,
+      "metalness": 0.85,
+      "tex": "furniture/brass_patina_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark",
+      "partColors": [
+        "#5a3a22",
+        null
+      ]
+    },
+    {
+      "name": "painted_red",
+      "partColors": [
+        "#8a3a34",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.42,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.08,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.5,
+        0.015
+      ],
+      "pos": [
+        -0.42000000000000004,
+        0.25,
+        0.245
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.5,
+        0.015
+      ],
+      "pos": [
+        -0.42000000000000004,
+        0.25,
+        -0.245
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.015,
+        0.5
+      ],
+      "pos": [
+        -0.42000000000000004,
+        0.485,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.05,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.38,
+        0.255
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.5,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.5,
+        0.02
+      ],
+      "pos": [
+        -0.42000000000000004,
+        0.25,
+        0.25
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.5,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Storage chest repainted in teal enamel with brass straps — the refreshed heirloom."
+}

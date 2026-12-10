@@ -1,0 +1,361 @@
+{
+  "id": "furniture.utility.drying.a",
+  "label": "Clothes Drying Stand (with clothes)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "utility",
+    "laundry",
+    "class:default"
+  ],
+  "bbox": [
+    1.65,
+    1.02,
+    0.43
+  ],
+  "materials": [
+    {
+      "color": "#d5d8da",
+      "roughness": 0.4,
+      "metalness": 0.6,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#c9bfa8",
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "steel_clothes",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "steel_empty",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_clothes",
+      "partColors": [
+        "#8b939a",
+        "#c9bfa8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.02,
+        0.03
+      ],
+      "pos": [
+        -0.72,
+        0.51,
+        0.2
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -10
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.02,
+        0.03
+      ],
+      "pos": [
+        -0.72,
+        0.51,
+        -0.2
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -10
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.02,
+        0.03
+      ],
+      "pos": [
+        0.72,
+        0.51,
+        0.2
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.02,
+        0.03
+      ],
+      "pos": [
+        0.72,
+        0.51,
+        -0.2
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.98,
+        0.2
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.98,
+        -0.2
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.42,
+        0.03
+      ],
+      "pos": [
+        -0.48,
+        0.74,
+        0.2
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        1.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.42,
+        0.03
+      ],
+      "pos": [
+        -0.12,
+        0.74,
+        0.2
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        1.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.42,
+        0.03
+      ],
+      "pos": [
+        0.3,
+        0.74,
+        0.2
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        -1.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.42,
+        0.03
+      ],
+      "pos": [
+        0.58,
+        0.31000000000000005,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        -1.5
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.02,
+        0.03
+      ],
+      "pos": [
+        -0.72,
+        0.51,
+        0.2
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        10
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.02,
+        0.03
+      ],
+      "pos": [
+        -0.72,
+        0.51,
+        -0.2
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        10
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.98,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.44,
+        0.04
+      ],
+      "pos": [
+        -0.2,
+        0.74,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        1.0,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: the foldable steel drying stand — 1.5m winged frame, the permanent fixture of Indian balconies; a few clothes hanging for the lived-in read."
+}

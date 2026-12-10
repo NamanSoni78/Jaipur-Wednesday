@@ -1,0 +1,212 @@
+{
+  "id": "furniture.bed.headboard.carved.a",
+  "label": "Carved Jharokha Headboard",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "bedroom",
+    "bed",
+    "headboard",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    1.55,
+    1.28,
+    0.19
+  ],
+  "materials": [
+    {
+      "color": "#8a5a2e",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_a"
+    },
+    {
+      "color": "#d9b96a",
+      "roughness": 0.35,
+      "metalness": 0.85,
+      "tex": "furniture/brass_patina_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_brass",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark",
+      "partColors": [
+        "#5a3a22",
+        null
+      ]
+    },
+    {
+      "name": "teal_paint",
+      "partColors": [
+        "#3f7f86",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.45,
+        0.95,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.675,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.53,
+        0.12,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.22,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.1,
+        0.07
+      ],
+      "pos": [
+        -0.34,
+        1.1099999999999999,
+        0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        14
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.1,
+        0.07
+      ],
+      "pos": [
+        0.34,
+        1.1099999999999999,
+        0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -14
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.12,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.19,
+        0.015
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.05
+      ],
+      "pos": [
+        0,
+        0.95,
+        0.045
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.028
+      ],
+      "pos": [
+        -0.675,
+        0.9099999999999999,
+        0.045
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.21,
+        0.015,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.675,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        1.25,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.625,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        1.25,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.625,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Heritage headboard with ogee-arch crest and brass bosses — the jharokha window silhouette translated to furniture; pairs with the heritage wardrobe."
+}

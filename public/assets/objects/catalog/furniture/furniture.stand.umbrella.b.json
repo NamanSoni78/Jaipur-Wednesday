@@ -1,0 +1,154 @@
+{
+  "id": "furniture.stand.umbrella.b",
+  "label": "Umbrella Stand (wooden slat)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "hall",
+    "stand",
+    "class:default"
+  ],
+  "bbox": [
+    0.39,
+    0.52,
+    0.3
+  ],
+  "materials": [
+    {
+      "color": "#9a7448",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#5a3a22"
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#e3ded2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.14,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.15,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.48
+      ],
+      "pos": [
+        -0.12,
+        0.24,
+        0.12
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        14
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.48
+      ],
+      "pos": [
+        -0.12,
+        0.24,
+        -0.12
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -14
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.15,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Wooden slat umbrella stand — the furniture-matched version."
+}

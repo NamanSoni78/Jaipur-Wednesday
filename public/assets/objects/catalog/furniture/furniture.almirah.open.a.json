@@ -1,0 +1,293 @@
+{
+  "id": "furniture.almirah.open.a",
+  "label": "Steel Almirah (open, clothes hanging)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "storage",
+    "almirah",
+    "open",
+    "class:default"
+  ],
+  "bbox": [
+    1.33,
+    1.83,
+    0.5
+  ],
+  "materials": [
+    {
+      "color": "#8b939a",
+      "roughness": 0.5,
+      "metalness": 0.6,
+      "tex": "furniture/metal_scuff_a"
+    },
+    {
+      "color": "#c8ccd0",
+      "roughness": 0.35,
+      "metalness": 0.9,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#c9bfa8",
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_clothes",
+      "partColors": [
+        null,
+        null,
+        "#c9bfa8"
+      ]
+    },
+    {
+      "name": "grey_indigo",
+      "partColors": [
+        null,
+        null,
+        "#33527a"
+      ]
+    },
+    {
+      "name": "cream_brick",
+      "partColors": [
+        "#d9d2c0",
+        null,
+        "#8a3a34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.915,
+        -0.24
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.71,
+        0.5
+      ],
+      "pos": [
+        -0.445,
+        0.915,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.71,
+        0.5
+      ],
+      "pos": [
+        0.445,
+        0.915,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.03,
+        0.5
+      ],
+      "pos": [
+        0,
+        1.74,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8600000000000001,
+        0.025,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8600000000000001,
+        0.025,
+        0.44
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.8200000000000001
+      ],
+      "pos": [
+        0,
+        1.55,
+        0.02
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        1.6500000000000001,
+        0.24
+      ],
+      "pos": [
+        -0.56,
+        0.915,
+        0.10999999999999999
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        55,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.72,
+        0.05
+      ],
+      "pos": [
+        -0.2,
+        1.16,
+        0.02
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.8,
+        0.05
+      ],
+      "pos": [
+        0.02,
+        1.12,
+        0.03
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        -1.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.6,
+        0.05
+      ],
+      "pos": [
+        0.24,
+        1.22,
+        0.01
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        2
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.71,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.915,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.76,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.14,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.83,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.915,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Almirah caught open: hanging rail with clothes on it, one door ajar at 55 degrees — the lived-in bedroom moment Part-2 needs."
+}

@@ -1,0 +1,146 @@
+{
+  "id": "furniture.basket.waste.b",
+  "label": "Waste Bin (lidded)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "basket",
+    "class:default"
+  ],
+  "bbox": [
+    0.48,
+    0.52,
+    0.48
+  ],
+  "materials": [
+    {
+      "color": "#5a6a6e",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "samples/plastic_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "blue",
+      "partColors": [
+        "#2e5a8f"
+      ]
+    },
+    {
+      "name": "red",
+      "partColors": [
+        "#8a3a34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.14,
+          0.008
+        ],
+        [
+          0.135,
+          0.06
+        ],
+        [
+          0.155,
+          0.3
+        ],
+        [
+          0.145,
+          0.34
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.15,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.01
+        ],
+        [
+          0.24,
+          0.5
+        ],
+        [
+          0.21,
+          0.52
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.21,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Lidded waste bin — the smell-containment upgrade."
+}

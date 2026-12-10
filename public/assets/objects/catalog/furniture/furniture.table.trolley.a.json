@@ -1,0 +1,260 @@
+{
+  "id": "furniture.table.trolley.a",
+  "label": "Bar Trolley (glass shelf, casters)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "living",
+    "trolley",
+    "class:default"
+  ],
+  "bbox": [
+    0.62,
+    0.98,
+    0.4
+  ],
+  "materials": [
+    {
+      "color": "#6e4226",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "furniture/rosewood_polish_a"
+    },
+    {
+      "color": "#c8d8dc",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.28
+    },
+    {
+      "color": "#d9b96a",
+      "roughness": 0.4,
+      "metalness": 0.85,
+      "tex": "furniture/brass_patina_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "walnut_brass",
+      "partColors": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "black",
+      "partColors": [
+        "#2c2c2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.03,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.765,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.36000000000000004
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        -90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.75
+      ],
+      "pos": [
+        -0.28,
+        0.375,
+        0.17
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.75
+      ],
+      "pos": [
+        -0.28,
+        0.375,
+        -0.17
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.2,
+        0.1
+      ],
+      "pos": [
+        -0.16,
+        0.88,
+        0.04
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.14,
+        0.1
+      ],
+      "pos": [
+        0.14,
+        0.8500000000000001,
+        0.06
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.14,
+        0.05
+      ],
+      "pos": [
+        0.26,
+        0.88,
+        -0.1
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -8
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -0.25,
+        0.03,
+        0.12000000000000001
+      ],
+      "seg": 5,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.03
+      ],
+      "pos": [
+        -0.25,
+        0.03,
+        -0.12000000000000001
+      ],
+      "seg": 5,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.03,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.765,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.02,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.43,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.78
+      ],
+      "pos": [
+        -0.27,
+        0.39,
+        0
+      ],
+      "seg": 3,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.78,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: serving trolley / bar cart 620x400x780 — brass frame, glass mid shelf, casters; rolls the good stuff to the guests."
+}

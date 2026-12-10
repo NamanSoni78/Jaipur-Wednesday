@@ -1,0 +1,209 @@
+{
+  "id": "furniture.table.side.cane.b",
+  "label": "Cane Nightstand (drawer)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "bedroom",
+    "side",
+    "cane",
+    "class:default"
+  ],
+  "bbox": [
+    0.45,
+    0.56,
+    0.5
+  ],
+  "materials": [
+    {
+      "color": "#a8814e",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#d8b97e",
+      "roughness": 0.75,
+      "metalness": 0.0,
+      "tex": "furniture/cane_weave_a",
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "honey",
+      "partColors": [
+        null,
+        "#e0b877"
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#7a5a34",
+        "#c9a869"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.03,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.545,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.033,
+        0.5,
+        0.4
+      ],
+      "pos": [
+        -0.20400000000000001,
+        0.28,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.05,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.48000000000000004,
+        0.19
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.48000000000000004,
+        0.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.48000000000000004,
+        0.21
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.33999999999999997,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.195
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.02,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.04,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.54,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.033,
+        0.5,
+        0.4
+      ],
+      "pos": [
+        -0.20400000000000001,
+        0.28,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.56,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.28,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Cane-front nightstand with drawer — pairs with the cane bed sets of the cane furniture family."
+}

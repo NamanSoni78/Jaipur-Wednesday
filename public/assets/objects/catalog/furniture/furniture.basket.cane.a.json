@@ -1,0 +1,154 @@
+{
+  "id": "furniture.basket.cane.a",
+  "label": "Cane Storage Basket",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "basket",
+    "class:default"
+  ],
+  "bbox": [
+    0.84,
+    0.52,
+    0.48
+  ],
+  "materials": [
+    {
+      "color": "#d8b97e",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "furniture/cane_weave_a"
+    },
+    {
+      "color": "#a8814e",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "honey",
+      "partColors": [
+        null,
+        "#e0b877"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.01
+        ],
+        [
+          0.22,
+          0.16
+        ],
+        [
+          0.24,
+          0.3
+        ],
+        [
+          0.22,
+          0.33
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.4
+      ],
+      "pos": [
+        -0.22,
+        0.2,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.01
+        ],
+        [
+          0.24,
+          0.5
+        ],
+        [
+          0.21,
+          0.52
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.21,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.26,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Round cane basket with wrap handles — toys, magazines, onions."
+}

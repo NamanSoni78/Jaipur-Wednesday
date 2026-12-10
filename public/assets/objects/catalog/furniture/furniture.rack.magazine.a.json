@@ -1,0 +1,255 @@
+{
+  "id": "furniture.rack.magazine.a",
+  "label": "Magazine Rack (with magazines)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "living",
+    "rack",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    0.54,
+    0.36
+  ],
+  "materials": [
+    {
+      "color": "#9a7448",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#e8e2d0",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "samples/plastic_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#5a3a22",
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#e3ded2",
+        "#d9d2c0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.52,
+        0.05
+      ],
+      "pos": [
+        -0.17,
+        0.26,
+        -0.13
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.52,
+        0.05
+      ],
+      "pos": [
+        0.17,
+        0.26,
+        -0.13
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.46,
+        0.05
+      ],
+      "pos": [
+        -0.17,
+        0.23,
+        0.15
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.46,
+        0.05
+      ],
+      "pos": [
+        0.17,
+        0.23,
+        0.15
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.028,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.4,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.34,
+        -0.145
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.24,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.29,
+        -0.112
+      ],
+      "mat": 1,
+      "rot": [
+        14,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.22,
+        0.02
+      ],
+      "pos": [
+        0.015,
+        0.285,
+        -0.088
+      ],
+      "mat": 1,
+      "rot": [
+        8,
+        0,
+        -3
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.022,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.52,
+        0.05
+      ],
+      "pos": [
+        -0.17,
+        0.26,
+        -0.13
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.46,
+        0.05
+      ],
+      "pos": [
+        -0.17,
+        0.23,
+        0.15
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.42,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.33,
+        -0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.5,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: wooden magazine rack with a tilted deck — newspapers and India Today issues lean here."
+}

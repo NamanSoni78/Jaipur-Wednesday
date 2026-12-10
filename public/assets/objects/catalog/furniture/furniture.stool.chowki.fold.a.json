@@ -1,0 +1,169 @@
+{
+  "id": "furniture.stool.chowki.fold.a",
+  "label": "Folding Chowki (X-legs)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "seating",
+    "chowki",
+    "folding",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    0.33,
+    0.36
+  ],
+  "materials": [
+    {
+      "color": "#9a7448",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86"
+      ]
+    },
+    {
+      "name": "painted_maroon",
+      "partColors": [
+        "#8a3a34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.03,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.305,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.32,
+        0.035
+      ],
+      "pos": [
+        -0.15,
+        0.16,
+        0.15
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        10
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.32,
+        0.035
+      ],
+      "pos": [
+        -0.15,
+        0.16,
+        -0.15
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -10
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.1,
+        0.15
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.045,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.298,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.32,
+        0.04
+      ],
+      "pos": [
+        -0.15,
+        0.16,
+        0.15
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        10
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.32,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Folding X-leg chowki — flat-packs to 40mm; the function-hall and yagna seating that stores by the hundred."
+}

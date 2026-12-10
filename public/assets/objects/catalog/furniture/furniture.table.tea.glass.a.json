@@ -1,0 +1,189 @@
+{
+  "id": "furniture.table.tea.glass.a",
+  "label": "Tea Table (glass top)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "living",
+    "table",
+    "class:default"
+  ],
+  "bbox": [
+    1.05,
+    0.5,
+    0.55
+  ],
+  "materials": [
+    {
+      "color": "#c8d8dc",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.3
+    },
+    {
+      "color": "#6e4226",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "furniture/rosewood_polish_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "glass_walnut",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "glass_black",
+      "partColors": [
+        null,
+        "#2c2c2e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        -90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.24,
+        0.135
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.24,
+        -0.135
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.42000000000000004,
+        0.04
+      ],
+      "pos": [
+        -0.465,
+        0.21000000000000002,
+        0.20500000000000002
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.42000000000000004,
+        0.04
+      ],
+      "pos": [
+        -0.465,
+        0.21000000000000002,
+        -0.20500000000000002
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.04,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.46,
+        0.04
+      ],
+      "pos": [
+        -0.465,
+        0.23,
+        0.20500000000000002
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.46,
+        0.04
+      ],
+      "pos": [
+        -0.465,
+        0.23,
+        -0.20500000000000002
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.5,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Glass-top center table on wood frame — the 2010s drawing room."
+}

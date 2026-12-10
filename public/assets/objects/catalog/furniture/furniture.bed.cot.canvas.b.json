@@ -1,0 +1,259 @@
+{
+  "id": "furniture.bed.cot.canvas.b",
+  "label": "Canvas Cot (chipped, rusted)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "bedroom",
+    "cot",
+    "canvas",
+    "class:default"
+  ],
+  "bbox": [
+    0.85,
+    0.38,
+    1.86
+  ],
+  "materials": [
+    {
+      "color": "#6e8a52",
+      "roughness": 0.5,
+      "metalness": 0.6,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#c9bfa8",
+      "roughness": 0.98,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_canvas",
+      "partColors": [
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_canvas",
+      "partColors": [
+        "#8b939a",
+        null
+      ]
+    },
+    {
+      "name": "maroon_canvas",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    },
+    {
+      "name": "chipped_rust",
+      "partColors": [
+        "#8a6a4e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.34,
+        0.04
+      ],
+      "pos": [
+        -0.385,
+        0.17,
+        0.9099999999999999
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        6
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.34,
+        0.04
+      ],
+      "pos": [
+        -0.385,
+        0.17,
+        -0.9099999999999999
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -6
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8099999999999999,
+        0.035,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.9099999999999999
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8099999999999999,
+        0.035,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.34,
+        -0.9099999999999999
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.045,
+        1.7799999999999998
+      ],
+      "pos": [
+        0,
+        0.34,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8099999999999999,
+        0.02,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.36,
+        0.04
+      ],
+      "pos": [
+        -0.385,
+        0.18,
+        0.8999999999999999
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        6
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.36,
+        0.04
+      ],
+      "pos": [
+        -0.385,
+        0.18,
+        -0.8999999999999999
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -6
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        0.05,
+        1.7999999999999998
+      ],
+      "pos": [
+        0,
+        0.345,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.8099999999999999,
+        0.06,
+        1.8399999999999999
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.36,
+        0.05
+      ],
+      "pos": [
+        -0.375,
+        0.18,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        6
+      ],
+      "mirror": "x"
+    }
+  ],
+  "notes": "The same cot after a decade: chipped green paint, rust at the folding joints."
+}
