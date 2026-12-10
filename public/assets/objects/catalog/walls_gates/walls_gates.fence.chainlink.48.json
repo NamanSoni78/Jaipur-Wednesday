@@ -1,0 +1,203 @@
+{
+  "id": "walls_gates.fence.chainlink.48",
+  "label": "Chain-Link Fence Run (4.8m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "fence",
+    "chainlink",
+    "class:default"
+  ],
+  "bbox": [
+    4.8,
+    1.8,
+    0.07
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/steel_sheet_a",
+      "color": "#5a6a72",
+      "roughness": 0.45,
+      "metalness": 0.7
+    },
+    {
+      "tex": "walls_gates/chainlink_cutout",
+      "color": "#9aa2a8",
+      "roughness": 0.5,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#9aa2a8",
+        null
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#3f7f86",
+        null
+      ]
+    },
+    {
+      "name": "painted_gray",
+      "partColors": [
+        "#6a6a70",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        1.8
+      ],
+      "pos": [
+        -2.38,
+        0.9,
+        0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.7,
+        1.6500000000000001
+      ],
+      "pos": [
+        0,
+        0.925,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.7,
+        1.6500000000000001
+      ],
+      "pos": [
+        0,
+        0.925,
+        0
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        4.74,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0,
+        1.74,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        4.74,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        1.8
+      ],
+      "pos": [
+        -2.38,
+        0.9,
+        0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.7,
+        1.6500000000000001
+      ],
+      "pos": [
+        0,
+        0.925,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        4.8,
+        1.8
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "4.8m chain-link run between posts."
+}

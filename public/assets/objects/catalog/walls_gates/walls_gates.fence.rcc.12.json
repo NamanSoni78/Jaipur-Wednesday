@@ -1,0 +1,159 @@
+{
+  "id": "walls_gates.fence.rcc.12",
+  "label": "Precast RCC Slab Fence (1.2m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "fence",
+    "rcc",
+    "concrete",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    1.5,
+    0.09
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_a",
+      "color": "#c8c2b2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#ffffff",
+        "#c8c2b2"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e9e4d6",
+        "#e9e4d6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.5,
+        0.09
+      ],
+      "pos": [
+        -0.53,
+        0.75,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9199999999999999,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9199999999999999,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.3999999999999999,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.5,
+        0.09
+      ],
+      "pos": [
+        -0.53,
+        0.75,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9199999999999999,
+        1.2,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        1.5,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.2m RCC slab fence."
+}

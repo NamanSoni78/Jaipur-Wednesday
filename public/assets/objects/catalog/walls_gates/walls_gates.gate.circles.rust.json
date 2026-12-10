@@ -1,0 +1,267 @@
+{
+  "id": "walls_gates.gate.circles.rust",
+  "label": "Rusted Old Steel Gate — Circle Motif (3m)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "gate",
+    "steel",
+    "rust",
+    "worn",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.96,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/rust_heavy_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.45
+    },
+    {
+      "tex": "walls_gates/rust_heavy_a",
+      "color": "#8a4a2a",
+      "roughness": 0.85,
+      "metalness": 0.4
+    },
+    {
+      "color": "#6a5a40",
+      "roughness": 0.5,
+      "metalness": 0.6
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.9,
+        0.05
+      ],
+      "pos": [
+        -1.455,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        -0.74,
+        1.8599999999999999,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        -0.74,
+        0.04,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.13,
+        0.02
+      ],
+      "pos": [
+        -1.3399999999999999,
+        1.0699999999999998,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        1.74,
+        0.02
+      ],
+      "pos": [
+        -1.3399999999999999,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.13,
+        0.02
+      ],
+      "pos": [
+        -0.94,
+        1.0699999999999998,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        1.74,
+        0.02
+      ],
+      "pos": [
+        -0.94,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.13,
+        0.02
+      ],
+      "pos": [
+        -0.5399999999999999,
+        1.0699999999999998,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        1.74,
+        0.02
+      ],
+      "pos": [
+        -0.5399999999999999,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.13,
+        0.02
+      ],
+      "pos": [
+        -0.1399999999999999,
+        1.0699999999999998,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        1.74,
+        0.02
+      ],
+      "pos": [
+        -0.1399999999999999,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        1.9,
+        0.04
+      ],
+      "pos": [
+        -0.74,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.9,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.95,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Rusted circle-motif gate — the rust twin of gate.circles.a; old-city godowns."
+}

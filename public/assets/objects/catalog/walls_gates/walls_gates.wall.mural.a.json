@@ -1,0 +1,147 @@
+{
+  "id": "walls_gates.wall.mural.a",
+  "label": "Faded Mural Wall (painted ad)",
+  "category": "walls_gates",
+  "tags": [
+    "exterior",
+    "boundary",
+    "wall",
+    "mural",
+    "painted",
+    "class:default"
+  ],
+  "bbox": [
+    3.06,
+    2.2,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/mural_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/plaster_faded_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8b0a4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": null,
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.18,
+        0.24000000000000002
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.9300000000000002,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.145,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.06,
+        0.09,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.1550000000000002,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.8,
+        1.6500000000000001
+      ],
+      "pos": [
+        0,
+        1.0350000000000001,
+        0.10500000000000001
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.1100000000000003,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.0550000000000002,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.8,
+        1.6500000000000001
+      ],
+      "pos": [
+        0,
+        1.0350000000000001,
+        0.10500000000000001
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Compound wall with faded hand-painted mural (movie poster / brand ad) — Jaipur street walls carry decades of these. Mural texture on the street face only."
+}
