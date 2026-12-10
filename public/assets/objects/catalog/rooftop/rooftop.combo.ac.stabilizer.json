@@ -1,0 +1,223 @@
+{
+  "id": "rooftop.combo.ac.stabilizer",
+  "label": "AC Outdoor + Voltage Stabilizer",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "combo",
+    "ac",
+    "stabilizer",
+    "power",
+    "hvac",
+    "class:detail"
+  ],
+  "bbox": [
+    1.67,
+    1.61,
+    0.44
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d8d4cc",
+      "roughness": 0.5,
+      "metalness": 0.55
+    },
+    {
+      "tex": "rooftop/ac_fan_a",
+      "color": "#3a4045",
+      "roughness": 0.5,
+      "metalness": 0.3
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2e5e3a",
+      "roughness": 0.5,
+      "metalness": 0.6
+    }
+  ],
+  "variants": [],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        0.62,
+        0.36
+      ],
+      "pos": [
+        -0.395,
+        0.31,
+        0.026999999999999996
+      ],
+      "mat": 0,
+      "rot": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3654,
+        0.44
+      ],
+      "pos": [
+        -0.5864,
+        0.31,
+        0.213
+      ],
+      "mat": 1,
+      "rot": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.435,
+        0.4,
+        0.02
+      ],
+      "pos": [
+        -0.22100000000000003,
+        0.31,
+        -0.163
+      ],
+      "mat": 0,
+      "rot": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.35
+      ],
+      "pos": [
+        0.655,
+        1.42,
+        0.026999999999999996
+      ],
+      "mat": 3,
+      "seg": 9,
+      "capped": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0.655,
+        1.54,
+        -0.133
+      ],
+      "mat": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.75,
+          1.35,
+          0
+        ],
+        [
+          0.75,
+          0.9,
+          0
+        ]
+      ],
+      "r": 0.012,
+      "mat": 2,
+      "seg": 4,
+      "pos": [
+        -0.09500000000000003,
+        -0.08000000000000002,
+        0.026999999999999996
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        0.62,
+        0.36
+      ],
+      "pos": [
+        -0.395,
+        0.31,
+        0.026999999999999996
+      ],
+      "mat": 0,
+      "rot": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3654,
+        0.44
+      ],
+      "pos": [
+        -0.5864,
+        0.31,
+        0.213
+      ],
+      "mat": 1,
+      "rot": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        0.62,
+        0.36
+      ],
+      "pos": [
+        -0.395,
+        0.31,
+        0.026999999999999996
+      ],
+      "mat": 0,
+      "rot": [
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    }
+  ],
+  "notes": "AC unit + cylinder stabilizer on the wall + conduit — the old-school voltage protection pair."
+}
