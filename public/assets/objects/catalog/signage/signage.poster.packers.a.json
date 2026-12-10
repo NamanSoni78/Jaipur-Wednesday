@@ -1,0 +1,129 @@
+{
+  "id": "signage.poster.packers.a",
+  "label": "Street-Pole Wrapped Adhesive Flyer Collar",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "sticker",
+    "pole",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.194,
+    0.66,
+    0.194
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_plumber_a",
+      "color": "#ffffff",
+      "roughness": 0.68,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "signage/poster_tolet_a",
+      "color": "#ffffff",
+      "roughness": 0.72,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "cyan_white",
+      "partColors": [
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "yellow_fade",
+      "partColors": [
+        "#fff2b2",
+        "#e8dfc8"
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#c8d4d4",
+        "#d6ccb8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.21,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.097,
+        0.097,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.53,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.33,
+        0
+      ],
+      "seg": 6,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.33,
+        0
+      ],
+      "seg": 4,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Ubiquitous Indian street-pole wrapped packers/loans/plumber adhesive flyer sleeve (190mm dia x 0.67m)."
+}

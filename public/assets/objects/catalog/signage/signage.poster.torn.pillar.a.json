@@ -1,0 +1,136 @@
+{
+  "id": "signage.poster.torn.pillar.a",
+  "label": "Bazaar Pillar Torn Poster Wrap Collar",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "torn",
+    "pillar",
+    "weathered",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.328,
+    0.67,
+    0.328
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_torn_a_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "signage/poster_torn_b_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "mixed",
+      "partColors": [
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "faded",
+      "partColors": [
+        "#dfd5c0",
+        "#d4cab5"
+      ]
+    },
+    {
+      "name": "grimy",
+      "partColors": [
+        "#bfb39c",
+        "#b5a890"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.164,
+        0.164,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.43,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 6,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 4,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Ragged torn flyers wrapped around bazaar arcade/flyover pillars (320mm dia)."
+}

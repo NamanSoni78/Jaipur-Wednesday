@@ -1,0 +1,205 @@
+{
+  "id": "signage.poster.devotional.b",
+  "label": "Peacock & Temple Shrine Devotional Poster",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "decal",
+    "wall",
+    "exterior",
+    "class:default",
+    "devotional",
+    "fluorescent"
+  ],
+  "bbox": [
+    0.5818,
+    0.8024,
+    0.022
+  ],
+  "materials": [
+    {
+      "tex": "signage/art_devotional_b",
+      "color": "#ffffff",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "signage/mat_tin_weathered_a",
+      "color": "#e8e0cf",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d8c79e",
+      "roughness": 0.55,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh",
+      "partColors": [
+        "#ffffff",
+        "#ece5d5",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#e5dcc8",
+        "#d6ccb8",
+        null
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#cfc2ab",
+        "#bfb19a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.78,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.4012,
+        0.003
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.77
+      ],
+      "pos": [
+        0,
+        0.4012,
+        0.007
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.022,
+        0.004
+      ],
+      "pos": [
+        -0.26,
+        0.7762,
+        0.009
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.022,
+        0.004
+      ],
+      "pos": [
+        -0.26,
+        0.0262,
+        0.009
+      ],
+      "rot": [
+        0,
+        0,
+        -35
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.78,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.4012,
+        0.003
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.77
+      ],
+      "pos": [
+        0,
+        0.4012,
+        0.007
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.77
+      ],
+      "pos": [
+        0,
+        0.4012,
+        0.007
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Jaipur street wall poster (0.56x0.78m) pasted on thin paper backing with corner tape/curl. Artwork: signage/art_devotional_b. AI-painted royal-blue & pink devotional art (64px)."
+}

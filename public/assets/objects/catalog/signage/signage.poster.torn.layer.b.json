@@ -1,0 +1,250 @@
+{
+  "id": "signage.poster.torn.layer.b",
+  "label": "4-Layer Shredded Wall Poster Buildup",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "torn",
+    "weathered",
+    "decal",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.2924,
+    0.942,
+    0.032
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_torn_a_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "signage/poster_torn_b_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "signage/poster_torn_c_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "signage/art_movie_action_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_mix",
+      "partColors": [
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#e8dfc8"
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#e5dcc8",
+        "#dfd4bc",
+        "#e2d6be",
+        "#cfc3ad"
+      ]
+    },
+    {
+      "name": "monsoon_stained",
+      "partColors": [
+        "#c9bda6",
+        "#c4b89f",
+        "#bfb298",
+        "#b8aa90"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.7
+      ],
+      "pos": [
+        -0.34,
+        0.4627,
+        0.004
+      ],
+      "rot": [
+        0,
+        0,
+        8
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.76
+      ],
+      "pos": [
+        -0.05,
+        0.5427,
+        0.008
+      ],
+      "rot": [
+        0,
+        0,
+        -4
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        0.72
+      ],
+      "pos": [
+        0.28,
+        0.4427,
+        0.012
+      ],
+      "rot": [
+        0,
+        0,
+        5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.54
+      ],
+      "pos": [
+        0.06,
+        0.3027,
+        0.016
+      ],
+      "rot": [
+        0,
+        0,
+        -9
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.7
+      ],
+      "pos": [
+        -0.34,
+        0.4627,
+        0.004
+      ],
+      "rot": [
+        0,
+        0,
+        8
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.76
+      ],
+      "pos": [
+        -0.05,
+        0.5427,
+        0.008
+      ],
+      "rot": [
+        0,
+        0,
+        -4
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        0.72
+      ],
+      "pos": [
+        0.28,
+        0.4427,
+        0.012
+      ],
+      "rot": [
+        0,
+        0,
+        5
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.7
+      ],
+      "pos": [
+        -0.34,
+        0.4627,
+        0.004
+      ],
+      "rot": [
+        0,
+        0,
+        8
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.76
+      ],
+      "pos": [
+        -0.05,
+        0.5427,
+        0.008
+      ],
+      "rot": [
+        0,
+        0,
+        -4
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Reference: Overlapping ragged torn poster buildup (1.24x0.92m) using alpha-cutout ragged paper layers offset in Z. Heavy multi-month shredded paper buildup."
+}
