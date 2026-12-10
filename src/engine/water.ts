@@ -95,12 +95,17 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         vec3 n = normalize(vec3(n1.x + n2.x, 2.6, n1.y + n2.y));
 
         vec3 viewDir = normalize(uCamPos - vWorldPos);
-        float fres = pow(1.0 - max(dot(viewDir, n), 0.0), 3.0);
-        vec3 col = mix(uDeepColor, uSkyColor, clamp(fres, 0.0, 1.0));
+        // BUG-0010: pow-3 fresnel went ~0 looking straight down from altitude
+        // -> flat dark-teal "olive" lake. Exponent 5 + a 22% sky-reflection
+        // floor gives a believable bright aerial lake color.
+        float fres = pow(1.0 - max(dot(viewDir, n), 0.0), 5.0);
+        vec3 col = mix(uDeepColor, uSkyColor, clamp(0.22 + 0.78 * fres, 0.0, 1.0));
 
         vec3 h = normalize(viewDir + uSunDir);
+        // tight glitter + broad soft lobe (aerial sparkle survives high angles)
         float spec = pow(max(dot(n, h), 0.0), 220.0);
-        col += uSunColor * spec * 1.6;
+        float spec2 = pow(max(dot(n, h), 0.0), 40.0);
+        col += uSunColor * (spec * 1.6 + spec2 * 0.14);
 
         // FogExp2 match (ShaderMaterial ignores scene.fog)
         float dist = length(uCamPos - vWorldPos);
@@ -121,6 +126,12 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
       (material.uniforms.uSunDir.value as THREE.Vector3).copy(sunDir);
       (material.uniforms.uSunColor.value as THREE.Color).copy(sunColor);
       (material.uniforms.uSkyColor.value as THREE.Color).copy(skyColor);
+      // night-adaptive deep color: scale with sky luminance so the lake does
+      // not stay bright teal after sunset
+      const l = skyColor.getHSL({ h: 0, s: 0, l: 0 }).l;
+      const k = THREE.MathUtils.clamp(l / 0.45, 0.3, 1.0);
+      (material.uniforms.uDeepColor.value as THREE.Color)
+        .setHex(0x1a4560).multiplyScalar(k);
     },
     setFog(color: THREE.Color, density: number) {
       (material.uniforms.fogColor.value as THREE.Color).copy(color);

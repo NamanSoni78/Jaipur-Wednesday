@@ -30,6 +30,7 @@ import { ChunkStreamer } from "./chunkStreamer";
 import { createPostFX, type PostFXSystem } from "./postfx";
 import { createFreeCam, type FreeCamSystem } from "./freeCam";
 import { createTeleport, type TeleportSystem } from "./teleport";
+import { loadHeroGLBs, type HeroGLBSystem } from "./heroGLB";
 import { createMinimap, type MinimapSystem } from "./minimap";
 
 /* ------------------------------ event bus ------------------------------ */
@@ -139,6 +140,11 @@ export async function createEngine(
 
   const sky: SkySystem = createSkySystem(scene, new THREE.Vector3());
   const water: WaterSystem = createWaterSystem(materials.waterNormal);
+
+  // V0.11: hand-authored hero meshes (Mech3D/Blender GLBs). Silent no-op
+  // when public/world/heroes/ has no manifest — chunk-data heroes are the
+  // baseline system (scripts/pipeline/06_heroes.py).
+  const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield);
 
   const heightAt = (x: number, z: number) => heightfield.heightAt(x, z);
 
@@ -589,6 +595,7 @@ export async function createEngine(
       postfx.dispose();
       sky.dispose();
       water.dispose();
+      heroesGLB.dispose();
       materials.dispose();
       renderer.dispose();
       scene.clear();

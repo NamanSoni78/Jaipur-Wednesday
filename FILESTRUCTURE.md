@@ -10,7 +10,7 @@ jaipur-wednesday/
 ├── FILESTRUCTURE.md           # this file
 ├── README.md                  # intro, quickstart, controls, attribution
 │
-├── skills/                    # project skill library (from user's SKILLS.zip, updated over time)
+├── skills/                    # * LOST in sandbox rollback — re-extract from upload/SKILLS.zip when needed
 │   ├── open-world-architecture/   # stack/streaming/layering discipline (V0.1 core)
 │   ├── open-world-rendering/       # lighting/postfx/look-dev tiers + capture loop
 │   ├── open-world-3d-assets/       # modeling/texture/LOD discipline (V0.11+ heroes, V0.5 vehicles)
@@ -23,12 +23,11 @@ jaipur-wednesday/
 │   ├── SPEC-WORLD-DATA.md     # CONTRACT: chunk JSON schema, manifest.json, heightmap.bin, pipeline rules
 │   ├── SPEC-TEXTURES.md       # CONTRACT: atlas layout, tiles, file names, JSON manifest
 │   ├── SPEC-ENGINE.md         # CONTRACT: engine modules, worker protocol, lighting presets, HUD
-│   └── HERO-LANDMARKS.md      # * V0.11: hero GLB list + Mech3D pipeline notes
+│   └── HERO-LANDMARKS.md      # * V0.11: hero GLB list + Mech3D pipeline notes (see public/world/heroes/README.md)
 │
 ├── work/                      # scratch dir for work orders given to subagents (not app code)
-│   ├── A_PIPELINE.md          # * work order: data pipeline agent
-│   ├── B_ATLAS.md             # * work order: texture atlas agent
-│   └── C_ENGINE.md            # * work order: engine agent
+│   ├── WO-A-engine-fixes.md   # V0.1.1: sky/PCF/lab-params work order (executed)
+│   └── WO-B-worker-uv-fix.md  # V0.1.1: BUG-0011 per-floor UV work order (executed)
 │
 ├── scripts/
 │   ├── pipeline/              # Python: real Jaipur data pipeline (owner: agent A / future sessions)
@@ -39,8 +38,17 @@ jaipur-wednesday/
 │   │   ├── 03_heightmap.py    # 1024x1024 uint16 heightmap.bin
 │   │   ├── 04_minimap.py      # minimap.png + landmarks.json
 │   │   ├── 05_validate.py     # QA: counts, NaN checks, sample plots → research/qa/pipeline/
-│   │   └── run_all.sh
-│   ├── atlas/                 # Python: texture atlas generator (owner: agent B / future sessions)
+│   │   ├── 06_heroes.py       # V0.11: hero landmarks — DEM-traced Nahargarh/Jaigarh walls +
+│   │   │                       # ridge connector, procedural 5-tier Hawa Mahal, Jal Mahal base,
+│   │   │                       # named-monument upgrades, suppression (idempotent chunk patcher)
+│   │   └── run_all.sh          # full pipeline (run 06_heroes.py after this)
+│   ├── atlas/                 # Python: texture atlas generator (CC0 sources + Jaipur facades)
+│   │   └── qa.py               # seam QA: per-line P99 relative metric + VLM wrap waiver
+│   ├── art/
+│   │   └── gen_loading.py      # Pollinations title art + watermark crop (BUG-0008)
+│   ├── qa/
+│   │   ├── test_worker_uvs.js  # node harness: real worker + real chunks → UV assertions
+│   │   └── run_battery_v2.sh   # screenshot battery (9 positions, lab params, HUD poll)
 │   └── mock/                  # mock_world.py placeholder generator (dev only, overwritten by pipeline)
 │
 ├── public/
@@ -50,7 +58,8 @@ jaipur-wednesday/
 │   │   ├── minimap.png        # top-down map for HUD minimap + big map overlay
 │   │   ├── landmarks.json     # teleport targets (curated + Overture places)
 │   │   ├── chunks/c{i}_{j}.json.gz   # 400 chunks, i=0..19 west→east, j=0..19 north→south
-│   │   └── atlas/             # texture atlas (albedo/normal/rough/emissive + atlas.json)
+│   │   ├── atlas/             # texture atlas (albedo/normal/rough/emissive + atlas.json)
+│   │   └── heroes/            # V0.11: hand-authored hero GLBs (Mech3D/Blender) + manifest.json
 │   ├── workers/
 │   │   └── chunkWorker.js     # plain-JS web worker (self-contained; fetch→gunzip→geometry build)
 │   └── art/                   # loading/title art (AI-generated, user's Pollinations key)
@@ -74,7 +83,8 @@ jaipur-wednesday/
 │       ├── freeCam.ts         # pointer-lock fly camera
 │       ├── water.ts           # animated water shader
 │       ├── minimap.ts          # HUD minimap + M big map
-│       └── teleport.ts        # landmark flyTo
+│       ├── teleport.ts        # landmark flyTo
+│       └── heroGLB.ts         # V0.11: Mech3D/Blender GLB hero loader (public/world/heroes/)
 │
 ├── research/                  # evidence, QA artifacts, archived context
 │   ├── CONTEXT_chat_with_another_ai.txt   # full prior chat (world design history)

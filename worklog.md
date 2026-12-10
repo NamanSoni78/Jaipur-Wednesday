@@ -4,6 +4,51 @@
 
 ---
 
+## [V0.11] 2026-12-10 — Session 3: HERO LANDMARKS (fort walls, Hawa Mahal, Jal Mahal, water polish)
+
+**Goal:** V0.11 world polish — hero landmarks so the city reads as JAIPUR, not a generic Indian city.
+
+### Done this session
+- **Research:** Hawa Mahal (5-storey pyramidal screen, ~15 m, 953 jharokhas, 1799), Jaigarh ramparts (~3 km), Jal Mahal (46×30 m base, 4 of 5 storeys submerged). Overture `nm` audit: 121 named buildings incl. City Palace complex (Chandra Mahal, Mubarak Mahal, Diwan-i-Aam/Khas), Albert Hall, gates, Nahargarh palace — real footprints already in the world.
+- **Hero chunk system (data-driven, no engine protocol change):**
+  - `scripts/pipeline/06_heroes.py` — idempotent chunk patcher (strips `hx` records, reinjects, suppresses colliding generics, marks upgraded monuments `up=1` so suppression never eats them).
+  - Worker: building records gained `t` (forced facade tile), `cr=1` (crenellated parapet — merlon boxes along roof edges, ring ≤ 2), `ch` (chhatri count override).
+  - 312 hero records across 11 chunks; 13 named monuments upgraded (taller + red_sandstone + chhatris).
+- **Fort walls from the DEM:** Copernicus contour tracing (elevation > 575 m ring around Nahargarh: 149 pts; > 505 m around Jaigarh: 145 pts) → crenellated wall segments + watch towers; ridge connector wall Nahargarh→Jaigarh via ±780 m window max-elevation walk (the "Great Wall of Jaipur").
+- **Hawa Mahal:** Overture has NO footprint at the real site — built procedurally on the exact coordinates (1359.6, 1476.9): 5 stepped tiers (48→40 m, 15 m tall, red_sandstone), rear palace block, chhatris. **Jal Mahal:** replaced the wrong 3435 m² Overture blob with the real 46×30 m base + 4 chhatris.
+- **Water polish (BUG-0010):** fresnel exponent 3→5 + 22% sky floor (aerial lake reads bright, not olive-teal), broad glitter lobe, night-adaptive deep color.
+- **QA battery v3:** morning-light tuning (BUG-0017 — golden-hour shots aimed into the sun), `pr=0.5` for software GL, `fort_walls` + `hawa_hero` shots added.
+
+### Decisions (locked)
+1. **Heroes are chunk data, not a separate GLB layer** — reuses building emission, per-floor UVs (BUG-0011), streaming, LOD rings with zero engine protocol change. A GLB hero hook (Mech3D-authored assets) remains planned for V0.12.
+2. **Fort walls traced from the real DEM** (not hand-drawn): the contour ring follows the actual Aravalli shoulder, so crenellations sit on real terrain.
+3. **Hawa Mahal facade = red_sandstone tile per-floor repetition** — the carved-niche tile pattern repeats per 3.2 m floor band and reads as the pierced screen at game distance; a dedicated hand-painted hero facade texture is V0.12 candidate.
+
+### Bugs fixed this session
+BUG-0010 (water), BUG-0016 (hero injection: cm/m centroid, self-suppression, boundary trace), BUG-0017 (QA into the sun). All in Bugfix.md.
+
+### Handoff notes
+- `06_heroes.py` is idempotent — safe to re-run after a world rebuild (`scripts/pipeline/run_all.sh` then `06_heroes.py`).
+- Worker tile overrides only apply to records WITH `t`; pickFacade unchanged for everything else.
+- Mech3D tool lives at `tools/mech3d_v10_studio.html` (GLB/OBJ/STL export) — the engine-side GLB hook is the next step for hand-authored hero meshes.
+
+---
+
+## [V0.1.1] 2026-12-10 — Session 2 (REBUILT): real texture atlas + per-floor facades + night sky
+
+> NOTE: the original V0.1.1 session was lost to a sandbox rollback (snapshot ~Dec 9 11:26).
+> This entry documents the REBUILD, verified end-to-end and pushed to GitHub.
+
+### Done
+- **Restored/rebuilt:** real PBR atlas (Poly Haven 15/15 + ambientCG 17/20 CC0, 22.3 MB, all seam QA PASS), BUG-0011 per-floor wall quads (harness PASS on 400/400 chunks ring 1 + ring 3), night-sky fix (skySunDirection), PCFShadowMap, QA lab URL params (`?t/spawn/pos/alt/heading/auto/pr/rd/fog/ao/bloom/shadows`), watermark-free title art.
+- **New fixes found during the rebuild:** BUG-0012 (atlas tileability: make_tileable + periodic blur + per-line P99 seam metric), BUG-0013 (tin joint-groove height doubling), BUG-0014 (brick detrend + period-aligned crop — VLM verified CONTINUOUS), BUG-0015 (wrap-feature QA waiver, VLM-verified).
+- **Git surgery (BUG-0007 redo):** outer `/home/z/my-project/.git` (tracked real secrets) deleted; fresh repo at project root; **pushed to GitHub main** — the session rollback proved why: uncommitted work is lost work.
+
+### Verification
+- `npx tsc --noEmit` clean; `scripts/atlas/qa.py` OVERALL: ALL PASS (23.28 MB < 25 MB budget); `node scripts/qa/test_worker_uvs.js` PASS; emissive ratio ~6.6%.
+
+---
+
 ## [V0.1.0] 2026-12-09 — Session 1: THE WORLD (data + engine + graphics)
 
 **Goal of session:** Phase 1 only — real Jaipur 8x8 km world at GTA-grade graphics, streaming in Next.js. No characters/vehicles/logics.

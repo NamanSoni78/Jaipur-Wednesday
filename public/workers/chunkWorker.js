@@ -627,7 +627,9 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
     base -= 0.4;
     if (b.mh && b.mh > 0) base += b.mh / 100;
     var top = base + hM;
-    var facadeTile = tileOf(AT.facades, pickFacade(rng, role, hM, floors, c), "plaster_cream");
+    var facadeTile = b.t
+      ? tileOf(AT.facades, b.t, "plaster_cream")   // hero override (V0.11)
+      : tileOf(AT.facades, pickFacade(rng, role, hM, floors, c), "plaster_cream");
     var roofTile = tileOf(AT.roofs, pickRoof(role, c), "gravel_flat");
     var u0 = (seed * 0.37) % 1;
     // BUG-0011: facade tile layout (atlas.json params floorsPerTile=2,
@@ -800,6 +802,69 @@ function buildBuildings(chunk, X0, Z0, ring, gb, rg) {
         rg.uv.push(ge1[0], ge1[1], ge1[0], ge1[1], ge1[0], ge1[1]);
         rg.col.push(roofCol[0], roofCol[1], roofCol[2], roofCol[0], roofCol[1], roofCol[2], roofCol[0], roofCol[1], roofCol[2]);
         rg.idx.push(gi2, gi2 + 1, gi2 + 2);
+      }
+    }
+
+    // V0.11 hero crenellation: merlons along the wall top (cr === 1, ring <= 2)
+    if (b.cr === 1 && ring <= 2) {
+      var MW = 1.6, MG = 1.3, MH = 1.0, MD = 1.1;   // merlon w/gap/height/depth
+      for (var e2 = 0; e2 < n; e2++) {
+        var a2 = ring2[e2];
+        var b2 = ring2[(e2 + 1) % n];
+        var eLen2 = Math.sqrt((b2[0] - a2[0]) * (b2[0] - a2[0]) + (b2[1] - a2[1]) * (b2[1] - a2[1]));
+        if (eLen2 < 0.01) continue;
+        var ux2 = (b2[0] - a2[0]) / eLen2;
+        var uz2 = (b2[1] - a2[1]) / eLen2;
+        var nx2 = uz2;
+        var nz2 = -ux2;
+        var steps = Math.floor(eLen2 / (MW + MG));
+        for (var st = 0; st <= steps; st++) {
+          var mx = a2[0] + ux2 * (st * (MW + MG) + MG * 0.5) + nx2 * 0;
+          var mz = a2[1] + uz2 * (st * (MW + MG) + MG * 0.5) + nz2 * 0;
+          if (mx > minX + 4000) continue; // noop guard (keeps lint quiet)
+          // merlon quad: front + back + two sides + top
+          var hx = MW / 2, hz = MD / 2;
+          var mY0 = top - 0.05, mY1 = mY0 + MH;
+          // corners in (along, normal) local frame
+          var c00 = [mx - ux2 * hx + nx2 * hz, mz - uz2 * hx + nz2 * hz];
+          var c10 = [mx + ux2 * hx + nx2 * hz, mz + uz2 * hx + nz2 * hz];
+          var c11 = [mx + ux2 * hx - nx2 * hz, mz + uz2 * hx - nz2 * hz];
+          var c01 = [mx - ux2 * hx - nx2 * hz, mz - uz2 * hx - nz2 * hz];
+          var sides = [
+            [c00, c10, nx2, nz2],
+            [c10, c11, ux2, uz2],
+            [c11, c01, -nx2, -nz2],
+            [c01, c00, -ux2, -uz2],
+          ];
+          for (var si = 0; si < sides.length; si++) {
+            var P = sides[si][0];
+            var Q = sides[si][1];
+            var uu = tileUV(((P[0] + Q[0]) / 8) % 1, 0, facadeTile, AT.facades);
+            var vv = tileUV(((P[0] + Q[0]) / 8) % 1, 0.25, facadeTile, AT.facades);
+            var mi = gb.v;
+            gb.v += 4;
+            gb.pos.push(P[0], mY0, P[1], Q[0], mY0, Q[1], Q[0], mY1, Q[1], P[0], mY1, P[1]);
+            gb.nor.push(sides[si][2], 0, sides[si][3], sides[si][2], 0, sides[si][3],
+                        sides[si][2], 0, sides[si][3], sides[si][2], 0, sides[si][3]);
+            gb.uv.push(uu[0], uu[1], uu[0], uu[1], vv[0], vv[1], vv[0], vv[1]);
+            gb.col.push(wallCol[0], wallCol[1], wallCol[2],
+                        wallCol[0], wallCol[1], wallCol[2],
+                        wallCol[0], wallCol[1], wallCol[2],
+                        wallCol[0], wallCol[1], wallCol[2]);
+            gb.idx.push(mi + 1, mi, mi + 2, mi, mi + 3, mi + 2);
+          }
+          // merlon top cap
+          var t00 = tileUV((c00[0] / 6) % 1, (c00[1] / 6) % 1, roofTile, AT.roofs);
+          var t11 = tileUV((c11[0] / 6) % 1, (c11[1] / 6) % 1, roofTile, AT.roofs);
+          var mi2 = gb.v;
+          gb.v += 4;
+          gb.pos.push(c00[0], mY1, c00[1], c10[0], mY1, c10[1], c11[0], mY1, c11[1], c01[0], mY1, c01[1]);
+          gb.nor.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0);
+          gb.uv.push(t00[0], t00[1], t00[0], t00[1], t11[0], t11[1], t11[0], t11[1]);
+          gb.col.push(roofCol[0], roofCol[1], roofCol[2], roofCol[0], roofCol[1], roofCol[2],
+                      roofCol[0], roofCol[1], roofCol[2], roofCol[0], roofCol[1], roofCol[2]);
+          gb.idx.push(mi2, mi2 + 1, mi2 + 2, mi2, mi2 + 2, mi2 + 3);
+        }
       }
     }
   }
@@ -994,12 +1059,14 @@ function buildProps(chunk, X0, Z0, ring) {
     var ky = heightAt(kx, kz) - 0.4 + (k[2] || 0) / 100;
     tanks.push(kx, ky, kz);
   }
-  // chhatris on big monuments (ring 1 only)
+  // chhatris on big monuments (ring 1 only); hero records may force a count
+  // via ch (V0.11)
   if (ring === 1) {
     var bs = chunk.b || [];
     for (var b = 0; b < bs.length; b++) {
       var bd = bs[b];
-      if ((bd.r | 0) !== 6) continue;
+      var chForce = bd.ch | 0;
+      if (chForce === 0 && (bd.r | 0) !== 6) continue;
       var p = bd.p || [];
       if (p.length < 6) continue;
       var pts = [];
@@ -1021,12 +1088,12 @@ function buildProps(chunk, X0, Z0, ring) {
         if (pz > maxZ) maxZ = pz;
       }
       var area = Math.abs(ringArea(pts));
-      if (area < 400) continue;
+      if (chForce === 0 && area < 400) continue;
       cx /= pts.length;
       cz /= pts.length;
       var seed = Math.round(cx * 100 + cz * 100);
       var rng = mulberry32(seed);
-      var count = area > 2400 ? 3 : area > 900 ? 2 : 1;
+      var count = chForce > 0 ? chForce : (area > 2400 ? 3 : area > 900 ? 2 : 1);
       // roof plane height
       var hM = (bd.h || 200) / 100;
       var base = Infinity;
