@@ -1,0 +1,343 @@
+{
+  "id": "glass.special.railing.corner.a",
+  "label": "90-Degree Corner Tempered Glass Railing (110x105cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "railing",
+    "balcony",
+    "corner",
+    "architectural",
+    "class:default"
+  ],
+  "bbox": [
+    1.1,
+    1.05,
+    1.1
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#d8f0f6",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.36,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dce2",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_ss",
+      "partColors": [
+        "#d8f0f6",
+        "#d4dce2"
+      ]
+    },
+    {
+      "name": "smoked_black",
+      "partColors": [
+        "#8696a4",
+        "#2a2e34"
+      ]
+    },
+    {
+      "name": "brass_luxury",
+      "partColors": [
+        "#e2f2f6",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.03
+      ],
+      "pos": [
+        -0.5,
+        0.515,
+        -0.5
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.03
+      ],
+      "pos": [
+        0.5,
+        0.515,
+        -0.5
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.03
+      ],
+      "pos": [
+        -0.5,
+        0.515,
+        0.5
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.9,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        -0.5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.04
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.5
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.9,
+        0.96
+      ],
+      "pos": [
+        -0.5,
+        0.52,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.04
+      ],
+      "pos": [
+        -0.5,
+        1.02,
+        0.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.03
+      ],
+      "pos": [
+        -0.5,
+        0.515,
+        -0.5
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.03
+      ],
+      "pos": [
+        0.5,
+        0.515,
+        -0.5
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.03
+      ],
+      "pos": [
+        -0.5,
+        0.515,
+        0.5
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.9,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        -0.5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.04
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.5
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.9,
+        0.96
+      ],
+      "pos": [
+        -0.5,
+        0.52,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.04
+      ],
+      "pos": [
+        -0.5,
+        1.02,
+        0.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.03
+      ],
+      "pos": [
+        -0.5,
+        0.515,
+        -0.5
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.9,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        -0.5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.9,
+        0.96
+      ],
+      "pos": [
+        -0.5,
+        0.52,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "corner": [
+      -0.5,
+      0,
+      -0.5
+    ]
+  },
+  "notes": "90-degree L-corner tempered glass terrace/balcony railing module matching glass.special.railing.straight.a."
+}

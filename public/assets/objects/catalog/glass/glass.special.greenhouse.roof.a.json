@@ -1,0 +1,284 @@
+{
+  "id": "glass.special.greenhouse.roof.a",
+  "label": "Greenhouse Sloped Glass Roof Bay with Vent",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "greenhouse",
+    "roof",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.72,
+    1.4
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e4f6ea",
+      "roughness": 0.08,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.38,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c2cac6",
+      "roughness": 0.36,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#e4f6ea",
+        "#c2cac6"
+      ]
+    },
+    {
+      "name": "botanical_green",
+      "partColors": [
+        "#e4f6ea",
+        "#3a5a42"
+      ]
+    },
+    {
+      "name": "white_alu",
+      "partColors": [
+        "#eef6f0",
+        "#eae6dc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.66,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.66
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.04,
+        0.92
+      ],
+      "pos": [
+        -0.97,
+        0.35,
+        0.33
+      ],
+      "rot": [
+        41,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.04,
+        0.92
+      ],
+      "pos": [
+        -0.97,
+        0.35,
+        -0.33
+      ],
+      "rot": [
+        -41,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.035,
+        0.92
+      ],
+      "pos": [
+        -0.32,
+        0.35,
+        0.33
+      ],
+      "rot": [
+        41,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.035,
+        0.92
+      ],
+      "pos": [
+        -0.32,
+        0.35,
+        -0.33
+      ],
+      "rot": [
+        -41,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.94,
+        0.01,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.36,
+        0.33
+      ],
+      "rot": [
+        41,
+        0,
+        0
+      ],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.66,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.66
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.94,
+        0.01,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.36,
+        0.33
+      ],
+      "rot": [
+        41,
+        0,
+        0
+      ],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.66,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.94,
+        0.01,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.36,
+        0.33
+      ],
+      "rot": [
+        41,
+        0,
+        0
+      ],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "anchors": {
+    "eave": [
+      0,
+      0,
+      0
+    ]
+  },
+  "notes": "Pitched 2.0m x 1.4m greenhouse glass roof bay matching glass.special.greenhouse.wall.a."
+}

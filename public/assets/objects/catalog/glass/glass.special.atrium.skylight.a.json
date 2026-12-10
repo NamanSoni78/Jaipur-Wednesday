@@ -1,0 +1,285 @@
+{
+  "id": "glass.special.atrium.skylight.a",
+  "label": "Grid Glass Atrium Skylight Module (240x240cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "atrium",
+    "skylight",
+    "architectural",
+    "commercial",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    0.35,
+    2.4
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_sky_blue_a",
+      "color": "#cdeaff",
+      "roughness": 0.05,
+      "metalness": 0.16,
+      "transparent": true,
+      "opacity": 0.4,
+      "side": "front"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3a4046",
+      "roughness": 0.5,
+      "metalness": 0.68
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c4ccd2",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_steel",
+      "partColors": [
+        "#cdeaff",
+        "#3a4046",
+        "#c4ccd2"
+      ]
+    },
+    {
+      "name": "white_mall",
+      "partColors": [
+        "#dff4ff",
+        "#e8e6e0",
+        "#c4ccd2"
+      ]
+    },
+    {
+      "name": "bronze_hotel",
+      "partColors": [
+        "#e0ccb8",
+        "#544236",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.18,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.12,
+        1.15
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.18,
+        2.2
+      ],
+      "pos": [
+        -1.15,
+        0.12,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.26,
+        0.14,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.14,
+        2.26
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.21,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.32,
+        0.018,
+        2.32
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.18,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.12,
+        1.15
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.18,
+        2.2
+      ],
+      "pos": [
+        -1.15,
+        0.12,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.26,
+        0.14,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.14,
+        2.26
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.32,
+        0.018,
+        2.32
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.18,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.12,
+        1.15
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.18,
+        2.2
+      ],
+      "pos": [
+        -1.15,
+        0.12,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.32,
+        0.018,
+        2.32
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0,
+      0
+    ]
+  },
+  "notes": "Modular 2.4m x 2.4m structural steel-and-glass atrium skylight bay (WTP / GT Central / Jaipur hotel atrium style)."
+}

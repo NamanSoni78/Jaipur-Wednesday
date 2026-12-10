@@ -1,0 +1,232 @@
+{
+  "id": "glass.special.railing.straight.a",
+  "label": "Tempered Glass Balcony & Stair Railing Panel (150x105cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "railing",
+    "balcony",
+    "stair",
+    "architectural",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    1.05,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#d8f0f6",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.36,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dce2",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_ss",
+      "partColors": [
+        "#d8f0f6",
+        "#d4dce2"
+      ]
+    },
+    {
+      "name": "smoked_grey_black",
+      "partColors": [
+        "#8696a4",
+        "#2a2e34"
+      ]
+    },
+    {
+      "name": "blue_tint_ss",
+      "partColors": [
+        "#b4dcf6",
+        "#d4dce2"
+      ]
+    },
+    {
+      "name": "brass_luxury",
+      "partColors": [
+        "#e2f2f6",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.014,
+        0.075
+      ],
+      "pos": [
+        -0.52,
+        0.007,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.15,
+        0.045
+      ],
+      "pos": [
+        -0.52,
+        0.082,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.93,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.5
+      ],
+      "pos": [
+        0,
+        1.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.014,
+        0.075
+      ],
+      "pos": [
+        -0.52,
+        0.007,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.93,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.5
+      ],
+      "pos": [
+        0,
+        1.02,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.014,
+        0.075
+      ],
+      "pos": [
+        -0.52,
+        0.007,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.93,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0,
+      0,
+      0
+    ],
+    "handrailL": [
+      -0.75,
+      1.02,
+      0
+    ],
+    "handrailR": [
+      0.75,
+      1.02,
+      0
+    ]
+  },
+  "notes": "Standard 150x105cm 12mm toughened glass railing panel with SS floor spigots and 44mm tubular handrail. Sized to coordinate with W17 stairs & balconies."
+}

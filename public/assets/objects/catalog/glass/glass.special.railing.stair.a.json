@@ -1,0 +1,277 @@
+{
+  "id": "glass.special.railing.stair.a",
+  "label": "Sloped Staircase Tempered Glass Railing Panel (32 deg)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "railing",
+    "stair",
+    "architectural",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    1.85,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#d8f0f6",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.36,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dce2",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_ss",
+      "partColors": [
+        "#d8f0f6",
+        "#d4dce2"
+      ]
+    },
+    {
+      "name": "smoked_black",
+      "partColors": [
+        "#8696a4",
+        "#2a2e34"
+      ]
+    },
+    {
+      "name": "brass_rail",
+      "partColors": [
+        "#e2f2f6",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.96
+      ],
+      "pos": [
+        -0.64,
+        0.48,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.96
+      ],
+      "pos": [
+        0.64,
+        1.28,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.61,
+          0.14
+        ],
+        [
+          0.61,
+          0.9
+        ],
+        [
+          0.61,
+          1.72
+        ],
+        [
+          -0.61,
+          0.96
+        ]
+      ],
+      "depth": 0.012,
+      "pos": [
+        0,
+        0,
+        -0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.62
+      ],
+      "pos": [
+        0,
+        1.38,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -58
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.96
+      ],
+      "pos": [
+        -0.64,
+        0.48,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.96
+      ],
+      "pos": [
+        0.64,
+        1.28,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.61,
+          0.14
+        ],
+        [
+          0.61,
+          0.9
+        ],
+        [
+          0.61,
+          1.72
+        ],
+        [
+          -0.61,
+          0.96
+        ]
+      ],
+      "depth": 0.012,
+      "pos": [
+        0,
+        0,
+        -0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.62
+      ],
+      "pos": [
+        0,
+        1.38,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -58
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.96
+      ],
+      "pos": [
+        -0.64,
+        0.48,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.61,
+          0.14
+        ],
+        [
+          0.61,
+          0.9
+        ],
+        [
+          0.61,
+          1.72
+        ],
+        [
+          -0.61,
+          0.96
+        ]
+      ],
+      "depth": 0.012,
+      "pos": [
+        0,
+        0,
+        -0.006
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "start": [
+      -0.64,
+      0,
+      0
+    ],
+    "end": [
+      0.64,
+      0.8,
+      0
+    ]
+  },
+  "notes": "32-degree sloped staircase tempered glass balustrade (1.28m run x 0.80m rise) with parallelogram glass infill and tubular SS handrail. Coordinated for W17 stairs."
+}
