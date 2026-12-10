@@ -1,0 +1,210 @@
+{
+  "id": "vegetation.bush.scrub.dry.small",
+  "label": "Dry Scrub Bush (small)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "bush",
+    "scrub",
+    "arid",
+    "wasteland",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.88,
+    0.51,
+    0.77
+  ],
+  "materials": [
+    {
+      "color": "#8a7a5e",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/weeds_crack_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_gold",
+      "partColors": [
+        null,
+        "#e8d8a8"
+      ]
+    },
+    {
+      "name": "dead_brown",
+      "partColors": [
+        null,
+        "#d8c0a0"
+      ]
+    },
+    {
+      "name": "sparse_green",
+      "partColors": [
+        null,
+        "#c0b888"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "sphere",
+      "size": [
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.288,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.288,
+        0.0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.704,
+        0.352
+      ],
+      "pos": [
+        0.0,
+        0.266,
+        0.0
+      ],
+      "rot": [
+        0,
+        120,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.288,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.288,
+        0.0
+      ],
+      "rot": [
+        0,
+        60,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.288,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the arid scrub of Jaipur's empty plots and Aravalli fringe \u2014 dry twiggy bushes (katara/kair), sparse golden grass, dust. The anti-rainforest set: browns dominate."
+}

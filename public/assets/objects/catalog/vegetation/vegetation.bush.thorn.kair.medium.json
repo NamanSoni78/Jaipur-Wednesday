@@ -1,0 +1,211 @@
+{
+  "id": "vegetation.bush.thorn.kair.medium",
+  "label": "Kair Thorn Bush (medium)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "bush",
+    "thorn",
+    "desert",
+    "scrub",
+    "kair",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.4,
+    0.95,
+    1.15
+  ],
+  "materials": [
+    {
+      "color": "#7a8a5a",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_kikar_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_stems",
+      "partColors": [
+        null,
+        "#d8d0a0"
+      ]
+    },
+    {
+      "name": "dry_gold",
+      "partColors": [
+        null,
+        "#e8d8a0"
+      ]
+    },
+    {
+      "name": "post_rain_green",
+      "partColors": [
+        null,
+        "#b8c890"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "sphere",
+      "size": [
+        0.385
+      ],
+      "pos": [
+        0.0,
+        0.385,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.91
+      ],
+      "pos": [
+        0.0,
+        0.4942,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.91
+      ],
+      "pos": [
+        0.0,
+        0.4942,
+        0.0
+      ],
+      "rot": [
+        0,
+        55,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.19,
+        0.819
+      ],
+      "pos": [
+        0.0,
+        0.4762,
+        0.0
+      ],
+      "rot": [
+        0,
+        110,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.385
+      ],
+      "pos": [
+        0.0,
+        0.385,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.91
+      ],
+      "pos": [
+        0.0,
+        0.4942,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.91
+      ],
+      "pos": [
+        0.0,
+        0.4942,
+        0.0
+      ],
+      "rot": [
+        0,
+        55,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.385
+      ],
+      "pos": [
+        0.0,
+        0.385,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.91
+      ],
+      "pos": [
+        0.0,
+        0.4942,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Capparis decidua (kair/teeta) \u2014 the leafless green-stemmed thorn bush of Rajasthan scrub; tiny red-berries; aafreet kummat with feathery leaves. Desert-edge hedgerow look."
+}

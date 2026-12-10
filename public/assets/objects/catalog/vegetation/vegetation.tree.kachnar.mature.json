@@ -1,0 +1,368 @@
+{
+  "id": "vegetation.tree.kachnar.mature",
+  "label": "Kachnar Orchid Tree (mature)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "flowering",
+    "spring",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.8,
+    5.09,
+    3.74
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/bush_lantana_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "purple_bloom",
+      "partColors": [
+        null,
+        "#d8b0e0"
+      ]
+    },
+    {
+      "name": "pink_bloom",
+      "partColors": [
+        null,
+        "#f0c8d8"
+      ]
+    },
+    {
+      "name": "leafy_summer",
+      "partColors": [
+        null,
+        "#c8d8b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.1,
+        3.0
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.07,
+        2.5245
+      ],
+      "pos": [
+        -0.5,
+        3.3899999999999997,
+        0.15
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.07,
+        2.398275
+      ],
+      "pos": [
+        0.55,
+        3.3000000000000003,
+        -0.05
+      ],
+      "rot": [
+        -18,
+        30,
+        -30
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.05600000000000001,
+        2.27205
+      ],
+      "pos": [
+        0.1,
+        3.3600000000000003,
+        0.7
+      ],
+      "rot": [
+        -28,
+        0,
+        5
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.027999999999999997,
+        0.049,
+        1.6409250000000002
+      ],
+      "pos": [
+        -0.2,
+        3.1500000000000004,
+        -0.55
+      ],
+      "rot": [
+        -30,
+        -20,
+        12
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.8,
+        2.09
+      ],
+      "pos": [
+        0,
+        3.855,
+        0
+      ],
+      "rot": [
+        -8,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.23,
+        1.776
+      ],
+      "pos": [
+        0,
+        3.855,
+        0
+      ],
+      "rot": [
+        -8,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.496,
+        1.985
+      ],
+      "pos": [
+        0,
+        3.855,
+        0
+      ],
+      "rot": [
+        -8,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.04,
+        1.776
+      ],
+      "pos": [
+        0,
+        3.855,
+        0
+      ],
+      "rot": [
+        -8,
+        135,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.04,
+        1.567
+      ],
+      "pos": [
+        0.4,
+        3.437,
+        0.3
+      ],
+      "rot": [
+        10,
+        25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.66,
+        1.359
+      ],
+      "pos": [
+        -0.4,
+        3.542,
+        0
+      ],
+      "rot": [
+        -8,
+        115,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.1,
+        3.0
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.8,
+        2.09
+      ],
+      "pos": [
+        0,
+        3.855,
+        0
+      ],
+      "rot": [
+        -8,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.23,
+        1.776
+      ],
+      "pos": [
+        0,
+        3.855,
+        0
+      ],
+      "rot": [
+        -8,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.496,
+        1.985
+      ],
+      "pos": [
+        0,
+        3.855,
+        0
+      ],
+      "rot": [
+        -8,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17600000000000002,
+        0.11000000000000001,
+        3.0
+      ],
+      "pos": [
+        0,
+        1.5,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.61,
+        2.09
+      ],
+      "pos": [
+        0,
+        3.855,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Bauhinia variegata (kachnar) \u2014 the purple-orchid tree of Jaipur's spring (Feb-March, flowers before leaves); small 4-6m street + temple tree with twin-lobed leaves. H=5.0m. Bloom texture: lantana cutout tinted purple."
+}
