@@ -1,0 +1,378 @@
+{
+  "id": "market.service.barber.chair.street.a",
+  "label": "Roadside Street-Barber Chair & Mirror Setup",
+  "category": "market",
+  "tags": [
+    "market",
+    "service",
+    "barber",
+    "street",
+    "bundle",
+    "class:detail"
+  ],
+  "bbox": [
+    0.564,
+    1.764,
+    1.015
+  ],
+  "materials": [
+    {
+      "color": "#2c3036",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#7a2228",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#744824",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#d8eef8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.58,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "maroon_rexine",
+      "partColors": [
+        null,
+        "#7a2228",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "black_rexine",
+      "partColors": [
+        null,
+        "#24262a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal_rexine",
+      "partColors": [
+        null,
+        "#3f7f86",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.28,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.2145
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.05,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.2145
+      ],
+      "seg": 7,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.09,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.2145
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.48,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        0.4245
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.04,
+        0.44
+      ],
+      "pos": [
+        -0.25,
+        0.68,
+        0.2145
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.03,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        -0.0455
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.76,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.4855
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.48,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.4605
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.04,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        -0.3855
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.28,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.2145
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.05,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.2145
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.09,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.2145
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.48,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        0.4245
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.76,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.4855
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.04,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        -0.3855
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.28,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.2145
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.09,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.2145
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.48,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        0.4245
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.76,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.4855
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Classic Jaipur sidewalk/verandah barber setup: vintage maroon-leather chrome swivel chair with footrest and wall-mounted wooden mirror with grooming shelf."
+}

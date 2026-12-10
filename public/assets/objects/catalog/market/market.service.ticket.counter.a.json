@@ -1,0 +1,312 @@
+{
+  "id": "market.service.ticket.counter.a",
+  "label": "Mela & Bus-Stand Ticket Counter Booth",
+  "category": "market",
+  "tags": [
+    "market",
+    "service",
+    "kiosk",
+    "ticket",
+    "street",
+    "class:detail"
+  ],
+  "bbox": [
+    1.764,
+    2.386,
+    1.584
+  ],
+  "materials": [
+    {
+      "color": "#7a4e2a",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#d97b8f",
+      "roughness": 0.58,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#cde6f0",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "double"
+    },
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d97b8f",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        null,
+        "#3f7f86",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cobalt",
+      "partColors": [
+        null,
+        "#265999",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        null,
+        "#e8e2d0",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.96,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        1.24,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        -0.71
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.24,
+        1.24
+      ],
+      "pos": [
+        -0.75,
+        1.58,
+        -0.12
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.08,
+        1.58
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.62,
+        0.05,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        0.54
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.94,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.5,
+        0.48
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.94
+      ],
+      "pos": [
+        -0.45,
+        1.5,
+        0.5
+      ],
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.94
+      ],
+      "pos": [
+        -0.22,
+        1.5,
+        0.5
+      ],
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.94
+      ],
+      "pos": [
+        0.22,
+        1.5,
+        0.5
+      ],
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.94
+      ],
+      "pos": [
+        0.45,
+        1.5,
+        0.5
+      ],
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.26,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.52
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.96,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.08,
+        1.58
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.96,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.12
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Jaipur bus-stand / monument / fairground ticket booth (1.56x2.3m) with Jaipur-pink painted cabin, barred glass ticket window, wooden pass-through sill, and sloped iron roof."
+}

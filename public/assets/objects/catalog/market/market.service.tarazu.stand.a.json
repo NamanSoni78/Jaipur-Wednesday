@@ -1,0 +1,195 @@
+{
+  "id": "market.service.tarazu.stand.a",
+  "label": "Countertop Cast-Iron & Brass Tarazu Scale",
+  "category": "market",
+  "tags": [
+    "market",
+    "service",
+    "scale",
+    "tarazu",
+    "countertop",
+    "class:default"
+  ],
+  "bbox": [
+    0.624,
+    0.405,
+    0.224
+  ],
+  "materials": [
+    {
+      "color": "#2c343e",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#d4ad2e",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_iron",
+      "partColors": [
+        "#2c343e",
+        null
+      ]
+    },
+    {
+      "name": "green_iron",
+      "partColors": [
+        "#285838",
+        null
+      ]
+    },
+    {
+      "name": "red_iron",
+      "partColors": [
+        "#8a2824",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.05,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.032,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.022,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.08,
+        0.025
+      ],
+      "pos": [
+        -0.21,
+        0.16,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.23
+      ],
+      "pos": [
+        -0.21,
+        0.275,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.05,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.032,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.08,
+        0.025
+      ],
+      "pos": [
+        -0.21,
+        0.16,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.05,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Classic kirana-counter cast-iron pillar tarazu balance scale with twin suspended brass pans."
+}

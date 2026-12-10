@@ -1,0 +1,248 @@
+{
+  "id": "market.service.juice.press.machine.a",
+  "label": "Cast-Iron Hand-Lever Citrus Juice Press",
+  "category": "market",
+  "tags": [
+    "market",
+    "service",
+    "juice",
+    "countertop",
+    "prop",
+    "class:default"
+  ],
+  "bbox": [
+    0.224,
+    0.732,
+    0.312
+  ],
+  "materials": [
+    {
+      "color": "#2c4a38",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_iron",
+      "partColors": [
+        "#2c4a38",
+        null
+      ]
+    },
+    {
+      "name": "red_iron",
+      "partColors": [
+        "#9e2424",
+        null
+      ]
+    },
+    {
+      "name": "silver_iron",
+      "partColors": [
+        "#8c949c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.104
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.065,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.016
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.006
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        36.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.126
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.104
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.065,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.016
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.006
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        36.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.104
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.065,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.016
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "notes": "Heavy cast-iron manual hand-lever mousambi/orange/pomegranate juicer with stainless press cone."
+}

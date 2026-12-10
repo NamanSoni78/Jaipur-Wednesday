@@ -1,0 +1,330 @@
+{
+  "id": "market.service.xerox.kiosk.a",
+  "label": "Complete Xerox-STD-PCO Street Kiosk Cabin",
+  "category": "market",
+  "tags": [
+    "market",
+    "service",
+    "kiosk",
+    "xerox",
+    "bundle",
+    "night",
+    "emissive",
+    "class:hero"
+  ],
+  "bbox": [
+    2.044,
+    2.379,
+    1.724
+  ],
+  "materials": [
+    {
+      "color": "#184a8c",
+      "roughness": 0.5,
+      "metalness": 0.35,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#f2c929",
+      "roughness": 0.5,
+      "metalness": 0.2,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#d8dce0",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#cde6f0",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.32,
+      "side": "double"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "market/rate_board_xerox_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#eef8ff",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "std_yellow",
+      "partColors": [
+        "#f2c929",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cobalt_blue",
+      "partColors": [
+        "#184a8c",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.92,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        -0.08
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        1.28,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.56,
+        -0.75
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.28,
+        1.4
+      ],
+      "pos": [
+        -0.895,
+        1.56,
+        -0.08
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.08,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.0
+      ],
+      "mat": 4,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.05,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.56
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.94,
+        0.03
+      ],
+      "pos": [
+        -0.44,
+        1.42,
+        0.58
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.56,
+        0.52
+      ],
+      "pos": [
+        -0.32,
+        1.22,
+        -0.18
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.06,
+        0.46
+      ],
+      "pos": [
+        -0.32,
+        1.53,
+        -0.18
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.64
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        2.04,
+        0.16
+      ],
+      "seg": 6,
+      "mat": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.92,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        -0.08
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.08,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.0
+      ],
+      "mat": 4,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.92,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        -0.08
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      2.0,
+      0.16
+    ]
+  },
+  "notes": "HERO complete Indian Xerox/Print/Lamination/STD-PCO street kiosk justified by full exterior+interior architecture: yellow/blue cabin, sliding glass window, interior heavy photocopier, counter ledge, Xerox-STD fascia, and glowing tube light."
+}
