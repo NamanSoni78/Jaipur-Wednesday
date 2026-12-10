@@ -1,0 +1,81 @@
+{
+  "id": "roads.mark.oil_stain_patch",
+  "label": "Diesel & Engine Oil Stain Road Decal (Auto/Bus Stop)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "marking",
+    "decal",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "wear",
+    "oil-stain"
+  ],
+  "bbox": [1.6, 0.02, 2.2],
+  "materials": [
+    {
+      "tex": "roads/tire_polish_cutout",
+      "color": "#1e1d1c",
+      "roughness": 0.35,
+      "metalness": 0.0,
+      "side": "double",
+      "transparent": true,
+      "opacity": 0.62
+    }
+  ],
+  "variants": [
+    {
+      "name": "light_traffic",
+      "partColors": [
+        "#5a5652"
+      ]
+    },
+    {
+      "name": "heavy_diesel",
+      "partColors": [
+        "#282624"
+      ]
+    },
+    {
+      "name": "dusty_tracks",
+      "partColors": [
+        "#8c8272"
+      ]
+    },
+    {
+      "name": "monsoon_sheen",
+      "partColors": [
+        "#1f2022"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [1.6, 2.2],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [1.6, 2.2],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [1.6, 2.2],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Dark glossy diesel/engine oil drip stain decal (1.6m × 2.2m) typical of Jaipur bus bays, signal stops, and auto stands."
+}

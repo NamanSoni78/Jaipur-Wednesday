@@ -1,0 +1,93 @@
+{
+  "id": "roads.mark.tire_polish_2l_10m",
+  "label": "Two-Lane Dual Tire-Polish Wear Decal (10m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "marking",
+    "decal",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "wear",
+    "tire-polish"
+  ],
+  "bbox": [5.9, 0.02, 10.0],
+  "materials": [
+    {
+      "tex": "roads/tire_polish_cutout",
+      "color": "#ffffff",
+      "roughness": 0.52,
+      "metalness": 0.0,
+      "side": "double",
+      "transparent": true,
+      "opacity": 0.46
+    }
+  ],
+  "variants": [
+    {
+      "name": "light_traffic",
+      "partColors": [
+        "#5a5652"
+      ]
+    },
+    {
+      "name": "heavy_diesel",
+      "partColors": [
+        "#282624"
+      ]
+    },
+    {
+      "name": "dusty_tracks",
+      "partColors": [
+        "#8c8272"
+      ]
+    },
+    {
+      "name": "monsoon_sheen",
+      "partColors": [
+        "#1f2022"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [2.4, 10.0],
+      "pos": [-1.75, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [1, 2]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [2.4, 10.0],
+      "pos": [-1.75, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [1, 2]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [2.4, 10.0],
+      "pos": [-1.75, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [1, 2]
+      }
+    }
+  ],
+  "notes": "Dual-lane worn tire-polish decal pair (10m) spaced at x=±1.75m for dropping directly onto 7.0m two-lane Jaipur roads."
+}

@@ -1,0 +1,80 @@
+{
+  "id": "roads.mark.arrow_left",
+  "label": "Lane Arrow Decal — Left Turn",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "marking",
+    "decal",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "arrow",
+    "lane"
+  ],
+  "bbox": [1.5, 0.02, 3.2],
+  "materials": [
+    {
+      "tex": "roads/arrow_left_cutout",
+      "color": "#ece7da",
+      "roughness": 0.84,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_thermoplastic",
+      "partColors": [
+        "#f0ede4"
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#d6cfc0"
+      ]
+    },
+    {
+      "name": "heavily_faded",
+      "partColors": [
+        "#afa89a"
+      ]
+    },
+    {
+      "name": "yellow_alt",
+      "partColors": [
+        "#e0ad26"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [1.5, 3.2],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [1.5, 3.2],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [1.5, 3.2],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "IRC painted thermoplastic road lane direction arrow decal (1.5m × 3.2m) with crisp SVG alpha cutout."
+}
