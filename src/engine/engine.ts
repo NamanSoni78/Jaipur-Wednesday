@@ -27,11 +27,229 @@ import { createMaterialLibrary } from "./materials";
 import { createSkySystem, LOOK_PRESETS, type SkySystem } from "./sky";
 import { createWaterSystem, type WaterSystem } from "./water";
 import { ChunkStreamer } from "./chunkStreamer";
-import { createPostFX, type PostFXSystem } from "./postfx";
+import {
+  createPostFX,
+  type BloomParams,
+  type ColorGradeParams,
+  type PostFXSystem,
+} from "./postfx";
 import { createFreeCam, type FreeCamSystem } from "./freeCam";
 import { createTeleport, type TeleportSystem } from "./teleport";
 import { loadHeroGLBs, type HeroGLBSystem } from "./heroGLB";
 import { createMinimap, type MinimapSystem } from "./minimap";
+
+/* ---------------- W14 look-dev tables (lighting, bloom, grade) ---------------- */
+
+interface LookAnchor {
+  t: number;
+  exposure: number;
+  sunI: number;
+  hemiI: number;
+  envI: number;
+  aoI: number;
+  windowsI: number;
+  lightsI: number;
+  bloom: BloomParams;
+  grade: ColorGradeParams;
+}
+
+/**
+ * Per-hour look-dev anchors (W14).
+ * Calibrated against Three.js Sky HDR radiance (2.0-6.0 sky dome, ~60,800 sun
+ * disc) + ACESFilmic single-pass tone mapping so daytime skies stay rich blue
+ * without milk-wash (BUG-0021) and night ramps +1.35 EV with city illumination
+ * (BUG-0022).
+ */
+export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
+  {
+    t: 0.0,
+    exposure: 1.78,
+    sunI: 0.72,
+    hemiI: 0.85,
+    envI: 0.32,
+    aoI: 0.32,
+    windowsI: 1.35,
+    lightsI: 3.2,
+    bloom: { strength: 0.52, threshold: 1.05, radius: 0.52, knee: 0.4, maxInput: 7.5 },
+    grade: { contrast: 1.06, saturation: 1.12, lift: [0.006, 0.012, 0.024], gain: [1.06, 1.0, 0.95], vignette: 0.2 },
+  },
+  {
+    t: 5.3,
+    exposure: 1.58,
+    sunI: 0.68,
+    hemiI: 0.78,
+    envI: 0.34,
+    aoI: 0.36,
+    windowsI: 1.25,
+    lightsI: 2.8,
+    bloom: { strength: 0.46, threshold: 1.15, radius: 0.5, knee: 0.4, maxInput: 7.0 },
+    grade: { contrast: 1.06, saturation: 1.12, lift: [0.01, 0.01, 0.02], gain: [1.05, 0.99, 0.95], vignette: 0.18 },
+  },
+  {
+    t: 6.3,
+    exposure: 0.85,
+    sunI: 1.85,
+    hemiI: 0.48,
+    envI: 0.45,
+    aoI: 0.5,
+    windowsI: 0.65,
+    lightsI: 1.2,
+    bloom: { strength: 0.3, threshold: 2.0, radius: 0.46, knee: 0.45, maxInput: 6.0 },
+    grade: { contrast: 1.06, saturation: 1.12, lift: [0.022, 0.005, 0.012], gain: [1.05, 0.99, 0.95], vignette: 0.16 },
+  },
+  {
+    t: 8.0,
+    exposure: 0.68,
+    sunI: 2.55,
+    hemiI: 0.56,
+    envI: 0.5,
+    aoI: 0.55,
+    windowsI: 0.0,
+    lightsI: 0.0,
+    bloom: { strength: 0.18, threshold: 2.5, radius: 0.38, knee: 0.45, maxInput: 5.5 },
+    grade: { contrast: 1.06, saturation: 1.1, lift: [0.008, 0.004, 0.0], gain: [1.04, 1.01, 0.97], vignette: 0.12 },
+  },
+  {
+    t: 12.0,
+    exposure: 0.58,
+    sunI: 2.7,
+    hemiI: 0.62,
+    envI: 0.52,
+    aoI: 0.58,
+    windowsI: 0.0,
+    lightsI: 0.0,
+    bloom: { strength: 0.14, threshold: 2.8, radius: 0.35, knee: 0.45, maxInput: 5.0 },
+    grade: { contrast: 1.05, saturation: 1.08, lift: [-0.004, 0.0, 0.008], gain: [1.0, 1.0, 1.01], vignette: 0.1 },
+  },
+  {
+    t: 16.5,
+    exposure: 0.68,
+    sunI: 2.75,
+    hemiI: 0.54,
+    envI: 0.48,
+    aoI: 0.56,
+    windowsI: 0.12,
+    lightsI: 0.1,
+    bloom: { strength: 0.2, threshold: 3.2, radius: 0.36, knee: 0.4, maxInput: 5.0 },
+    grade: { contrast: 1.08, saturation: 1.14, lift: [0.008, 0.0, -0.006], gain: [1.07, 1.01, 0.92], vignette: 0.15 },
+  },
+  {
+    t: 17.5,
+    exposure: 0.66,
+    sunI: 2.95,
+    hemiI: 0.48,
+    envI: 0.44,
+    aoI: 0.6,
+    windowsI: 0.45,
+    lightsI: 0.5,
+    bloom: { strength: 0.24, threshold: 3.8, radius: 0.36, knee: 0.4, maxInput: 5.2 },
+    grade: { contrast: 1.12, saturation: 1.2, lift: [0.01, -0.004, 0.008], gain: [1.13, 1.01, 0.86], vignette: 0.18 },
+  },
+  {
+    t: 19.3,
+    exposure: 1.08,
+    sunI: 1.35,
+    hemiI: 0.44,
+    envI: 0.36,
+    aoI: 0.46,
+    windowsI: 1.25,
+    lightsI: 2.4,
+    bloom: { strength: 0.44, threshold: 1.3, radius: 0.52, knee: 0.42, maxInput: 7.0 },
+    grade: { contrast: 1.09, saturation: 1.15, lift: [0.012, -0.002, 0.018], gain: [1.09, 0.97, 0.89], vignette: 0.2 },
+  },
+  {
+    t: 21.0,
+    exposure: 1.78,
+    sunI: 0.72,
+    hemiI: 0.85,
+    envI: 0.32,
+    aoI: 0.32,
+    windowsI: 1.35,
+    lightsI: 3.2,
+    bloom: { strength: 0.52, threshold: 1.05, radius: 0.52, knee: 0.4, maxInput: 7.5 },
+    grade: { contrast: 1.06, saturation: 1.12, lift: [0.006, 0.012, 0.024], gain: [1.06, 1.0, 0.95], vignette: 0.2 },
+  },
+];
+
+function lerpNum(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+function sampleLook(hours: number): LookAnchor {
+  const h = ((hours % 24) + 24) % 24;
+  const list = W14_LOOK_ANCHORS;
+  let a = list[list.length - 1];
+  let b = list[0];
+  let t = 0;
+  for (let i = 0; i < list.length - 1; i++) {
+    if (h >= list[i].t && h <= list[i + 1].t) {
+      a = list[i];
+      b = list[i + 1];
+      t = (h - a.t) / Math.max(1e-4, b.t - a.t);
+      break;
+    }
+  }
+  if (h > list[list.length - 1].t) {
+    a = list[list.length - 1];
+    b = list[0];
+    const span = 24 - a.t + b.t;
+    t = (h - a.t) / Math.max(1e-4, span);
+  }
+  // Smoothstep for organic transitions across hour boundaries
+  const s = t * t * (3 - 2 * t);
+  return {
+    t: h,
+    exposure: lerpNum(a.exposure, b.exposure, s),
+    sunI: lerpNum(a.sunI, b.sunI, s),
+    hemiI: lerpNum(a.hemiI, b.hemiI, s),
+    envI: lerpNum(a.envI, b.envI, s),
+    aoI: lerpNum(a.aoI, b.aoI, s),
+    windowsI: lerpNum(a.windowsI, b.windowsI, s),
+    lightsI: lerpNum(a.lightsI, b.lightsI, s),
+    bloom: {
+      strength: lerpNum(a.bloom.strength, b.bloom.strength, s),
+      threshold: lerpNum(a.bloom.threshold, b.bloom.threshold, s),
+      radius: lerpNum(a.bloom.radius, b.bloom.radius, s),
+      knee: lerpNum(a.bloom.knee, b.bloom.knee, s),
+      maxInput: lerpNum(a.bloom.maxInput, b.bloom.maxInput, s),
+    },
+    grade: {
+      contrast: lerpNum(a.grade.contrast, b.grade.contrast, s),
+      saturation: lerpNum(a.grade.saturation, b.grade.saturation, s),
+      lift: [
+        lerpNum(a.grade.lift[0], b.grade.lift[0], s),
+        lerpNum(a.grade.lift[1], b.grade.lift[1], s),
+        lerpNum(a.grade.lift[2], b.grade.lift[2], s),
+      ],
+      gain: [
+        lerpNum(a.grade.gain[0], b.grade.gain[0], s),
+        lerpNum(a.grade.gain[1], b.grade.gain[1], s),
+        lerpNum(a.grade.gain[2], b.grade.gain[2], s),
+      ],
+      vignette: lerpNum(a.grade.vignette, b.grade.vignette, s),
+    },
+  };
+}
+
+/** W14 night ambient floor + pooled streetlight constants (BUG-0022) */
+const NIGHT_HEMI_SKY = new THREE.Color(0x2a3552);
+const NIGHT_HEMI_GROUND = new THREE.Color(0x1a1512);
+const NIGHT_MOON_COLOR = new THREE.Color(0x7392d6);
+
+const STREETLIGHT_POOL_SIZE = 32;
+const STREETLIGHT_COLOR = 0xffb85c;
+const STREETLIGHT_DISTANCE = 28;
+const STREETLIGHT_DECAY = 1.6;
+const STREETLIGHT_PEAK_INTENSITY = 42;
+const STREETLIGHT_MAX_RANGE_SQ = 110 * 110;
+const STREETLIGHT_BULB_Y_OFFSET = 6.0;
+
+/** W14 shadow calibration (Mission #3 — eliminates fort-wall acne stripes) */
+const SHADOW_NEAR_M = 40;
+const SHADOW_FAR_M = 1000;
+const SHADOW_BIAS = -0.00025;
+const SHADOW_NORMAL_BIAS_2048 = 0.045;
+const SHADOW_NORMAL_BIAS_4096 = 0.025;
 
 /* ------------------------------ event bus ------------------------------ */
 
@@ -93,6 +311,9 @@ export interface Engine {
   getLandmarks(): Landmark[];
   getSettings(): EngineSettings;
   applySettings(next: EngineSettings): void;
+  /** W14: toggle cinematic color grade pass live */
+  setColorGradeEnabled(on: boolean): void;
+  getColorGradeEnabled(): boolean;
   /** rAF-smooth reads for HUD widgets (no React state) */
   getSnapshot(): EngineSnapshot;
   dispose(): void;
@@ -120,7 +341,7 @@ export async function createEngine(
     stencil: false,
   });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.78;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap; // BUG-0002: soft filter on hard edges
   renderer.info.autoReset = false;
@@ -183,6 +404,128 @@ export async function createEngine(
     if (lab.pr !== undefined) labPixelRatio = lab.pr;
   }
 
+  /* ---------------- W14 shadow calibration ---------------- */
+  function applyShadowCalibration(mapSize: number): void {
+    sky.sun.shadow.camera.near = SHADOW_NEAR_M;
+    sky.sun.shadow.camera.far = SHADOW_FAR_M;
+    sky.sun.shadow.bias = SHADOW_BIAS;
+    sky.sun.shadow.normalBias =
+      mapSize >= 4096 ? SHADOW_NORMAL_BIAS_4096 : SHADOW_NORMAL_BIAS_2048;
+    sky.sun.shadow.camera.updateProjectionMatrix();
+  }
+  applyShadowCalibration(settings.shadowMapSize);
+
+  /* ---------------- W14 pooled night streetlights (BUG-0022) ---------------- */
+  const streetLightGroup = new THREE.Group();
+  streetLightGroup.name = "w14StreetLightPool";
+  const streetLightPool: THREE.PointLight[] = [];
+  for (let i = 0; i < STREETLIGHT_POOL_SIZE; i++) {
+    const pl = new THREE.PointLight(
+      STREETLIGHT_COLOR,
+      0,
+      STREETLIGHT_DISTANCE,
+      STREETLIGHT_DECAY,
+    );
+    pl.castShadow = false;
+    pl.visible = false;
+    streetLightGroup.add(pl);
+    streetLightPool.push(pl);
+  }
+  scene.add(streetLightGroup);
+
+  const lastLightPoolPos = new THREE.Vector3(1e9, 0, 1e9);
+  let lastLightPoolR1 = -1;
+  let lastLightPoolActive = false;
+  let streetLightDirty = true;
+
+  interface BulbCandidate {
+    x: number;
+    y: number;
+    z: number;
+    d2: number;
+  }
+
+  function updateStreetLightPool(force = false): void {
+    const nf = sky.state.nightFactor;
+    const active = nf > 0.02 && settings.layers.lights;
+    if (!active) {
+      if (lastLightPoolActive) {
+        for (let i = 0; i < STREETLIGHT_POOL_SIZE; i++) {
+          streetLightPool[i].visible = false;
+          streetLightPool[i].intensity = 0;
+        }
+        lastLightPoolActive = false;
+      }
+      return;
+    }
+
+    const r1Count = streamer.getStats().r1;
+    const moved = camera.position.distanceToSquared(lastLightPoolPos) > 144; // 12 m
+    if (!force && !streetLightDirty && lastLightPoolActive && !moved && r1Count === lastLightPoolR1) {
+      // Smoothly update intensity if nightFactor changed during dusk/dawn
+      const inten = nf * STREETLIGHT_PEAK_INTENSITY;
+      for (let i = 0; i < STREETLIGHT_POOL_SIZE; i++) {
+        if (streetLightPool[i].visible) streetLightPool[i].intensity = inten;
+      }
+      return;
+    }
+
+    streetLightDirty = false;
+    lastLightPoolActive = true;
+    lastLightPoolPos.copy(camera.position);
+    lastLightPoolR1 = r1Count;
+
+    const cx = camera.position.x;
+    const cy = camera.position.y;
+    const cz = camera.position.z;
+    const candidates: BulbCandidate[] = [];
+
+    for (let ci = 0; ci < scene.children.length; ci++) {
+      const grp = scene.children[ci];
+      if (!grp.userData.chunk || !grp.name.endsWith("_r1")) continue;
+      for (let mi = 0; mi < grp.children.length; mi++) {
+        const child = grp.children[mi];
+        if (
+          !(child instanceof THREE.InstancedMesh) ||
+          child.userData.layer !== "lights" ||
+          child.material !== materials.bulb
+        ) {
+          continue;
+        }
+        const arr = child.instanceMatrix.array;
+        const count = child.count;
+        for (let k = 0; k < count; k++) {
+          const base = k * 16;
+          const bx = arr[base + 12];
+          const by = arr[base + 13] + STREETLIGHT_BULB_Y_OFFSET;
+          const bz = arr[base + 14];
+          const dx = bx - cx;
+          const dy = by - cy;
+          const dz = bz - cz;
+          const d2 = dx * dx + dy * dy + dz * dz;
+          if (d2 <= STREETLIGHT_MAX_RANGE_SQ) {
+            candidates.push({ x: bx, y: by, z: bz, d2 });
+          }
+        }
+      }
+    }
+
+    candidates.sort((a, b) => a.d2 - b.d2);
+    const inten = nf * STREETLIGHT_PEAK_INTENSITY;
+    const used = Math.min(STREETLIGHT_POOL_SIZE, candidates.length);
+    for (let i = 0; i < used; i++) {
+      const c = candidates[i];
+      const pl = streetLightPool[i];
+      pl.position.set(c.x, c.y, c.z);
+      pl.intensity = inten;
+      pl.visible = true;
+    }
+    for (let i = used; i < STREETLIGHT_POOL_SIZE; i++) {
+      streetLightPool[i].visible = false;
+      streetLightPool[i].intensity = 0;
+    }
+  }
+
   /* ---------------- streamer ---------------- */
   const streamer = new ChunkStreamer(
     scene,
@@ -197,6 +540,7 @@ export async function createEngine(
       onProgress: (loaded, total) => bus.emit("progress", { loaded, total }),
       onInitialComplete: () => {
         readyFired = true;
+        streetLightDirty = true;
         bus.emit("ready", undefined);
       },
     },
@@ -214,13 +558,10 @@ export async function createEngine(
   camera.aspect = sw / sh;
   camera.updateProjectionMatrix();
   const postfx: PostFXSystem = createPostFX(renderer, scene, camera, sw, sh, pixelRatio);
-  // QA Lab: postfx starts with AO + bloom enabled regardless of settings,
-  // so force the requested state explicitly (shadows: sun starts casting)
-  if (lab) {
-    if (lab.ao !== undefined) postfx.setAO(lab.ao);
-    if (lab.bloom !== undefined) postfx.setBloom(lab.bloom);
-    if (lab.shadows !== undefined) sky.setShadowsEnabled(lab.shadows);
-  }
+  // Apply persisted / QA Lab toggle state explicitly
+  postfx.setAO(settings.ao);
+  postfx.setBloom(settings.bloom);
+  sky.setShadowsEnabled(settings.shadows);
 
   /* ---------------- camera systems ---------------- */
   const freeCam: FreeCamSystem = createFreeCam(canvas, camera, {
@@ -228,6 +569,7 @@ export async function createEngine(
   });
   const teleport: TeleportSystem = createTeleport(camera, heightAt, () => {
     freeCam.syncFromCamera(camera);
+    streetLightDirty = true;
     bus.emit("teleportEnd", undefined);
   });
   const minimap: MinimapSystem = createMinimap(
@@ -328,17 +670,40 @@ export async function createEngine(
   let lastEnvT = 0;
   let readyFired = false;
   let lastTimeEmitted = -1;
+  let currentLook: LookAnchor = sampleLook(timeOfDay);
   const tmpDir = new THREE.Vector3();
 
   /* ---------------- relight ---------------- */
   function applyTime(): void {
     sky.setTimeOfDay(timeOfDay);
     const st = sky.state;
-    materials.setWindowGlow(st.windowsI);
-    materials.setBulbGlow(st.lightsI);
-    water.setSky(st.sunDir, st.sunColor, st.hemiSky);
+    currentLook = sampleLook(timeOfDay);
+    const nf = st.nightFactor;
+
+    // W14 calibrated light intensities + night ambient floor (BUG-0021 / BUG-0022)
+    sky.sun.intensity = currentLook.sunI;
+    if (nf > 0) {
+      sky.sun.color.lerp(NIGHT_MOON_COLOR, nf);
+      sky.hemi.color.lerp(NIGHT_HEMI_SKY, nf);
+      sky.hemi.groundColor.lerp(NIGHT_HEMI_GROUND, nf);
+    }
+    sky.hemi.intensity = currentLook.hemiI;
+    scene.environmentIntensity = currentLook.envI;
+
+    // Emissives balanced against W14 auto-exposure curve
+    materials.setWindowGlow(currentLook.windowsI);
+    materials.setBulbGlow(currentLook.lightsI);
+
+    water.setSky(st.sunDir, sky.sun.color, sky.hemi.color);
     water.setFog(st.fogColor, settings.fogDensity);
-    renderer.toneMappingExposure = st.exposure;
+
+    // W14 auto-exposure ramp (day EV 0 -> night +1.35 EV) + postfx parameters
+    renderer.toneMappingExposure = currentLook.exposure;
+    postfx.setAOIntensity(currentLook.aoI);
+    postfx.setBloomParams(currentLook.bloom);
+    postfx.setColorGrade(currentLook.grade);
+    updateStreetLightPool(true);
+
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.color.copy(st.fogColor);
       scene.fog.density = settings.fogDensity; // sky resets it to preset
@@ -462,18 +827,21 @@ export async function createEngine(
     streamer.update(camera.position, tmpDir, elapsed);
     streamer.processUploads();
 
+    // W14 night streetlight pool (no-op during daytime)
+    updateStreetLightPool();
+
     // sky + environment (PMREM refresh spread out, at most every 2 s)
     sky.updateShadow(camera);
     if (sky.environmentDirty && now - lastEnvT > 2000) {
       lastEnvT = now;
       sky.updateEnvironment(renderer, scene);
+      scene.environmentIntensity = currentLook.envI;
     }
 
     // water animation + fog
     water.update(elapsed);
 
     // post + render
-    postfx.setBloomStrength(sky.state.bloom);
     renderer.info.reset();
     postfx.render();
 
@@ -566,12 +934,23 @@ export async function createEngine(
       }
       if (next.shadowMapSize !== prev.shadowMapSize) {
         sky.setShadowMapSize(next.shadowMapSize);
+        applyShadowCalibration(next.shadowMapSize);
       }
       if (next.ao !== prev.ao) postfx.setAO(next.ao);
       if (next.bloom !== prev.bloom) postfx.setBloom(next.bloom);
       if (layersChanged(next.layers, prev.layers)) {
         streamer.setLayers(next.layers);
+        if (next.layers.lights !== prev.layers.lights) {
+          streetLightDirty = true;
+          updateStreetLightPool(true);
+        }
       }
+    },
+    setColorGradeEnabled(on: boolean) {
+      postfx.setGradeEnabled(on);
+    },
+    getColorGradeEnabled(): boolean {
+      return postfx.gradeEnabled;
     },
     getSnapshot(): EngineSnapshot {
       return {
@@ -588,6 +967,8 @@ export async function createEngine(
       window.removeEventListener("resize", onResize);
       canvas.removeEventListener("pointerdown", onCanvasPointerDown);
       document.removeEventListener("keydown", onIntroKey);
+      for (const pl of streetLightPool) pl.dispose();
+      scene.remove(streetLightGroup);
       streamer.dispose();
       minimap.dispose();
       teleport.dispose();
@@ -606,6 +987,7 @@ export async function createEngine(
   // initial relight + first env bake
   applyTime();
   sky.updateEnvironment(renderer, scene);
+  scene.environmentIntensity = currentLook.envI;
 
   return engine;
 }
