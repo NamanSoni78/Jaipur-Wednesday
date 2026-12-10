@@ -1,0 +1,204 @@
+{
+  "id": "windows.mdf.screen.circles",
+  "label": "MDF Laser-Cut Screen — Circles",
+  "category": "windows",
+  "tags": [
+    "window",
+    "mdf",
+    "screen",
+    "modern",
+    "interior",
+    "partition"
+  ],
+  "bbox": [
+    0.96,
+    1.8,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "windows/jaali_circles_a_cutout",
+      "color": "#3a3e46",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#2a2e34",
+      "roughness": 0.5,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.8
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.78,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.8
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.78,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.8
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.78,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#3a3e46",
+        "#2a2e34"
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#e6e2da",
+        "#d6d2ca"
+      ]
+    },
+    {
+      "name": "mustard",
+      "partColors": [
+        "#c99a56",
+        "#b08548"
+      ]
+    }
+  ],
+  "notes": "Laser-cut MDF/partition screen, circles pattern — the new-build cafes/showrooms language. Tall 0.9x1.8m panel, black or painted. AlphaTest cutout see-through. Ref: Jaipur boutique hotels (Pachewar, Narain Niwas renovations)."
+}

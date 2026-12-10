@@ -1,0 +1,336 @@
+{
+  "id": "windows.mesh.combo.m",
+  "label": "Mesh + Glass Combo Window (m)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "mesh",
+    "sliding",
+    "insect_screen",
+    "exterior",
+    "residential"
+  ],
+  "bbox": [
+    1.2,
+    1.2,
+    0.124
+  ],
+  "materials": [
+    {
+      "tex": "windows/alu_silver_worn_a",
+      "color": "#b0b4b8",
+      "roughness": 0.45,
+      "metalness": 0.7
+    },
+    {
+      "color": "#a8c0c8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.38
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/grill_mesh_cutout",
+      "color": "#6a6a70",
+      "roughness": 0.7,
+      "metalness": 0.5,
+      "alphaTest": 0.4,
+      "side": "double"
+    },
+    {
+      "tex": "windows/curtain_cotton_a",
+      "color": "#c9b8a0",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.08
+      ],
+      "pos": [
+        -0.575,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.03
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.06,
+        1.02
+      ],
+      "pos": [
+        0,
+        0.58,
+        -0.028
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.08
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.12,
+        1.12
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.038
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          4,
+          5
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.08
+      ],
+      "pos": [
+        -0.575,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.03
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.06,
+        1.02
+      ],
+      "pos": [
+        0,
+        0.58,
+        -0.028
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.08
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.12,
+        1.12
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.038
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          4,
+          5
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.08
+      ],
+      "pos": [
+        -0.575,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver_mesh",
+      "partColors": [
+        "#b0b4b8",
+        null,
+        null,
+        "#6a6a70",
+        "#c9b8a0"
+      ]
+    },
+    {
+      "name": "painted_green",
+      "partColors": [
+        "#4a6b52",
+        null,
+        null,
+        "#3a4a42",
+        "#c9b8a0"
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        null,
+        null,
+        "#2c3c56",
+        "#c9b8a0"
+      ]
+    }
+  ],
+  "notes": "Aluminum window with an outer mesh track (the mosquito screen every Indian window has) over glass, cotton curtain glimpse behind. Mesh = fine expanded-metal cutout at 4x5 tiles. Ref: standard Jaipur bedroom window. Part-2 can randomize curtains via variants."
+}

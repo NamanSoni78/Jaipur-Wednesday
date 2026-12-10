@@ -1,0 +1,319 @@
+{
+  "id": "windows.jaali.block.grid",
+  "label": "Concrete Jaali Block Wall — Grid",
+  "category": "windows",
+  "tags": [
+    "window",
+    "jaali",
+    "block",
+    "concrete",
+    "modern",
+    "boundary",
+    "exterior"
+  ],
+  "bbox": [
+    1.6,
+    1.2,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_worn_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_grid_a_cutout",
+      "color": "#b0aca0",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d6cfc0",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.54,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.388,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.788,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        1.2,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.54,
+        1.04
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.54,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.388,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.788,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.54,
+        1.04
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.54,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_cement",
+      "partColors": [
+        "#b6b2a8",
+        "#b0aca0",
+        "#d6cfc0"
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e2ded2",
+        "#dcD8cc",
+        "#e8e2d0"
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#e8a0ac",
+        "#e098a8",
+        "#f2c4cd"
+      ]
+    },
+    {
+      "name": "painted_ochre",
+      "partColors": [
+        "#c99a56",
+        "#c09048",
+        "#d9a441"
+      ]
+    }
+  ],
+  "notes": "Modern concrete jaali block wall module, grid cutout pattern: 2x3 course of 400x200 blocks with mortar bands + copings — the 2010s Jaipur boundary-wall standard (civil lines, school compounds, villa fences). Alpha cutout gives real see-through at golden hour. 1.6x1.2m module, Part-2 stacks these."
+}

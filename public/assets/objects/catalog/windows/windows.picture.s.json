@@ -1,0 +1,296 @@
+{
+  "id": "windows.picture.s",
+  "label": "Fixed Picture Window (s)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "picture",
+    "fixed",
+    "modern",
+    "exterior",
+    "shop"
+  ],
+  "bbox": [
+    1.2,
+    1.4,
+    0.114
+  ],
+  "materials": [
+    {
+      "tex": "windows/alu_silver_worn_a",
+      "color": "#c8c8cc",
+      "roughness": 0.4,
+      "metalness": 0.75
+    },
+    {
+      "color": "#b8ccd8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.32
+    },
+    {
+      "color": "#1a1e22",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/curtain_marigold_flat",
+      "color": "#c98a3a",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.4,
+        0.07
+      ],
+      "pos": [
+        -0.575,
+        0.7,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.07
+      ],
+      "pos": [
+        0,
+        1.375,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.05,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.3
+      ],
+      "pos": [
+        0,
+        0.7,
+        -0.028
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        1.24
+      ],
+      "pos": [
+        0,
+        0.68,
+        -0.026
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.28
+      ],
+      "pos": [
+        0,
+        0.7,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.4,
+        0.07
+      ],
+      "pos": [
+        -0.575,
+        0.7,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.07
+      ],
+      "pos": [
+        0,
+        1.375,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.05,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.3
+      ],
+      "pos": [
+        0,
+        0.7,
+        -0.028
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.08,
+        1.24
+      ],
+      "pos": [
+        0,
+        0.68,
+        -0.026
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.28
+      ],
+      "pos": [
+        0,
+        0.7,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.4,
+        0.07
+      ],
+      "pos": [
+        -0.575,
+        0.7,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.07
+      ],
+      "pos": [
+        0,
+        1.375,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.05,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver",
+      "partColors": [
+        "#c8c8cc",
+        null,
+        null,
+        "#c98a3a"
+      ]
+    },
+    {
+      "name": "black_frame",
+      "partColors": [
+        "#26262c",
+        null,
+        null,
+        "#8a5a3a"
+      ]
+    },
+    {
+      "name": "curtain_teal",
+      "partColors": [
+        "#c8c8cc",
+        null,
+        null,
+        "#3f7f86"
+      ]
+    },
+    {
+      "name": "curtain_indigo",
+      "partColors": [
+        "#c8c8cc",
+        null,
+        null,
+        "#33527a"
+      ]
+    }
+  ],
+  "notes": "Fixed picture window: big single pane in a slim anodized frame, marigold curtain glimpse behind (flat fabric texture) giving the lived-in read. Ref: shopfronts, C-Scheme offices, hotel lobbies. The dark interior plane makes the glass read. 1.2x1.4m."
+}

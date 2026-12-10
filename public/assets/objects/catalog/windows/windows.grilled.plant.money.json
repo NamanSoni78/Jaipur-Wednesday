@@ -1,0 +1,388 @@
+{
+  "id": "windows.grilled.plant.money",
+  "label": "Grilled Window with Money Plant",
+  "category": "windows",
+  "tags": [
+    "window",
+    "grill",
+    "vegetation",
+    "lived_in",
+    "exterior",
+    "residential",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.1,
+    1.2,
+    0.244
+  ],
+  "materials": [
+    {
+      "tex": "windows/frame_paint_worn_a",
+      "color": "#6a8a7a",
+      "roughness": 0.6,
+      "metalness": 0.3
+    },
+    {
+      "tex": "windows/grill_bars_v_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#9fb4c4",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    {
+      "color": "#1e2226",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/terracotta_pot_a",
+      "color": "#a8623a",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#4a7a4a",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.08
+      ],
+      "pos": [
+        -0.525,
+        0.6,
+        -0.05
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.175,
+        -0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.08
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.08
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.04,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0.33,
+        0.11,
+        0.05
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.4
+      ],
+      "pos": [
+        0.33,
+        0.36,
+        0.03
+      ],
+      "mat": 5,
+      "rot": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.34
+      ],
+      "pos": [
+        0.37,
+        0.5,
+        0.02
+      ],
+      "mat": 5,
+      "rot": [
+        0,
+        -20,
+        8
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.08
+      ],
+      "pos": [
+        -0.525,
+        0.6,
+        -0.05
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.175,
+        -0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.1
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.08
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        1.08
+      ],
+      "pos": [
+        0,
+        0.6,
+        -0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.04,
+        1.14
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.05,
+        0.12
+      ],
+      "pos": [
+        0.33,
+        0.11,
+        0.05
+      ],
+      "seg": 4,
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.08
+      ],
+      "pos": [
+        -0.525,
+        0.6,
+        -0.05
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.175,
+        -0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "money_fresh",
+      "partColors": [
+        "#6a8a7a",
+        "#2e2e34",
+        null,
+        null,
+        null,
+        "#4a7a4a"
+      ]
+    },
+    {
+      "name": "dry_olive",
+      "partColors": [
+        "#6a8a7a",
+        "#2e2e34",
+        null,
+        null,
+        null,
+        "#8a9a6a"
+      ]
+    },
+    {
+      "name": "rust_grill",
+      "partColors": [
+        "#6a8a7a",
+        "#6b4a2e",
+        null,
+        null,
+        null,
+        "#4a7a4a"
+      ]
+    }
+  ],
+  "notes": "Safety-grilled window with a potted plant spilling through the bars — THE lived-in Jaipur look. Green-painted frame, vertical bar grill, terracotta pot on the sill, foliage alpha cards. Ref: residential streets of Vaishali Nagar / Malviya Nagar. Plant species via variants (money plant / tulsi / rose)."
+}

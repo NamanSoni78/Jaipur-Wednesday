@@ -1,0 +1,303 @@
+{
+  "id": "windows.vent.bath.s",
+  "label": "Bathroom Louver Vent (s)",
+  "category": "windows",
+  "tags": [
+    "window",
+    "vent",
+    "bathroom",
+    "louver",
+    "exterior"
+  ],
+  "bbox": [
+    0.45,
+    0.45,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "windows/vent_metal_green_a",
+      "color": "#5a7a6a",
+      "roughness": 0.6,
+      "metalness": 0.4
+    },
+    {
+      "tex": "windows/grill_bars_h_cutout",
+      "color": "#2e2e34",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#14181c",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.45,
+        0.05
+      ],
+      "pos": [
+        -0.205,
+        0.225,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.45,
+        0.05
+      ],
+      "pos": [
+        0.205,
+        0.225,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.43,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.37,
+        0.37
+      ],
+      "pos": [
+        0,
+        0.225,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.35,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.225,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.45,
+        0.05
+      ],
+      "pos": [
+        -0.205,
+        0.225,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.45,
+        0.05
+      ],
+      "pos": [
+        0.205,
+        0.225,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.43,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.37,
+        0.37
+      ],
+      "pos": [
+        0,
+        0.225,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.35,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.225,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.45,
+        0.05
+      ],
+      "pos": [
+        -0.205,
+        0.225,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.45,
+        0.05
+      ],
+      "pos": [
+        0.205,
+        0.225,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.43,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_std",
+      "partColors": [
+        "#5a7a6a",
+        "#2e2e34",
+        null
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#8a8a90",
+        "#2e2e34",
+        null
+      ]
+    },
+    {
+      "name": "rusty",
+      "partColors": [
+        "#a8785a",
+        "#6b4a2e",
+        null
+      ]
+    }
+  ],
+  "notes": "Small grilled bathroom vent: enamel-painted steel frame with a horizontal bar grill — the tiny opening near the ceiling every Indian bathroom/toilet has. Ref: side walls of Jaipur homes; green enamel is the classic shade. Often above the main window or alone on bathrooms."
+}

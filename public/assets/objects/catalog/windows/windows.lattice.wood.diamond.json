@@ -1,0 +1,273 @@
+{
+  "id": "windows.lattice.wood.diamond",
+  "label": "Wooden Lattice Screen — Diamond",
+  "category": "windows",
+  "tags": [
+    "window",
+    "lattice",
+    "wood",
+    "heritage",
+    "interior",
+    "partition"
+  ],
+  "bbox": [
+    1.4,
+    1.6,
+    0.09
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#9a7448",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_diamond_a_cutout",
+      "color": "#a8824e",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#1c140c",
+      "roughness": 1.0,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        1.58,
+        0.08
+      ],
+      "pos": [
+        -0.645,
+        0.79,
+        0.0025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.535,
+        0.0025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.045,
+        0.0025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.79,
+        0.0025
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.79,
+        -0.0425
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        1.58,
+        0.08
+      ],
+      "pos": [
+        -0.645,
+        0.79,
+        0.0025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.535,
+        0.0025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.045,
+        0.0025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.79,
+        0.0025
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.79,
+        -0.0425
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        1.58,
+        0.08
+      ],
+      "pos": [
+        -0.645,
+        0.79,
+        0.0025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.535,
+        0.0025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.045,
+        0.0025
+      ],
+      "mat": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_natural",
+      "partColors": [
+        "#9a7448",
+        "#a8824e",
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86",
+        "#4a8a8b",
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#33527a",
+        "#4a6b94",
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#d97b8f",
+        "#e098a8",
+        null
+      ]
+    }
+  ],
+  "notes": "Teak lattice panel (diamond cutout) in a wooden frame with a dark backing — used as window screen, terrace divider, or interior partition. Ref: haveli side screens; modern resorts reuse the language. Dark backing plane gives depth. 1.2x1.4m."
+}
