@@ -1,0 +1,569 @@
+{
+  "v": 1,
+  "area": "a5",
+  "_comment": "W5 Northwest Industrial Belt. Layered, idempotent rules (ovAbsent on every matcher). ORDER MATTERS \u2014 first matching rule wins and sets b.ov: specific rules first, base wall-jitter LAST (it matches everything). Run: python3 scripts/pipeline/07_area_overrides.py --rules scripts/pipeline/areas/a5_rules.json",
+  "rules": [
+    {
+      "id": "a5-civic-belt",
+      "_comment": "Imperial Hospital belt (-2200,388): 2-3 storey commercial blocks, no suppress \u2014 honest civic contrast zone",
+      "match": {
+        "worldRect": [
+          -2500,
+          250,
+          -1900,
+          550
+        ],
+        "minAreaM2": 60,
+        "ovAbsent": true,
+        "p": 0.7
+      },
+      "ops": {
+        "t": "commercial",
+        "f": 3,
+        "hSet": 1050,
+        "rt": "gravel_flat",
+        "rc": {
+          "palette": [
+            "#8a8580",
+            "#94908b"
+          ],
+          "jitter": 0.05
+        }
+      }
+    },
+    {
+      "id": "a5-headgevar-ring",
+      "_comment": "Headgevar Circle roundabout ring (Hawa Sadak): commercial fronts facing roads within 20 m",
+      "match": {
+        "worldRect": [
+          -1650,
+          700,
+          -1420,
+          950
+        ],
+        "nearRoad": {
+          "maxM": 20,
+          "classes": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "ovAbsent": true,
+        "p": 0.6
+      },
+      "ops": {
+        "t": "commercial",
+        "g": "shopfront_v2",
+        "f": 2,
+        "hSet": 760
+      }
+    },
+    {
+      "id": "a5-sheds-large",
+      "_comment": "Workshop clusters: large footprints (>=150 m2) become tin sheds, 1 floor, ~5.5 m, rust/gravel roofs",
+      "match": {
+        "chunk": [
+          "c0_9",
+          "c0_10",
+          "c0_11",
+          "c1_10",
+          "c1_11",
+          "c2_10",
+          "c2_11",
+          "c3_10",
+          "c3_11",
+          "c4_10",
+          "c4_11",
+          "c5_11",
+          "c0_12",
+          "c1_12",
+          "c2_12",
+          "c3_12",
+          "c4_12",
+          "c5_12"
+        ],
+        "minAreaM2": 150,
+        "ovAbsent": true,
+        "p": 0.6
+      },
+      "ops": {
+        "t": "tin_shed",
+        "f": 1,
+        "hSet": 550,
+        "rt": "tin_rusted",
+        "rc": {
+          "palette": [
+            "#9aa4ac",
+            "#8a6a5c",
+            "#7d6a6e",
+            "#8f9aa2",
+            "#a08474"
+          ],
+          "jitter": 0.07
+        },
+        "r": 5
+      }
+    },
+    {
+      "id": "a5-sheds-large-brick",
+      "_comment": "Remaining 40% of large sheds read as industrial brick \u2014 variety between adjacent rows",
+      "match": {
+        "chunk": [
+          "c0_9",
+          "c0_10",
+          "c0_11",
+          "c1_10",
+          "c1_11",
+          "c2_10",
+          "c2_11",
+          "c3_10",
+          "c3_11",
+          "c4_10",
+          "c4_11",
+          "c5_11",
+          "c0_12",
+          "c1_12",
+          "c2_12",
+          "c3_12",
+          "c4_12",
+          "c5_12"
+        ],
+        "minAreaM2": 150,
+        "ovAbsent": true
+      },
+      "ops": {
+        "t": "industrial_brick",
+        "f": 1,
+        "hSet": 600,
+        "rt": "gravel_flat",
+        "rc": {
+          "palette": [
+            "#8a8580",
+            "#7d7a76",
+            "#94908b",
+            "#6f6c68"
+          ],
+          "jitter": 0.06
+        }
+      }
+    },
+    {
+      "id": "a5-sheds-mid",
+      "_comment": "Mid-size workshop plots (90-149 m2): smaller shed units",
+      "match": {
+        "chunk": [
+          "c0_9",
+          "c0_10",
+          "c0_11",
+          "c1_10",
+          "c1_11",
+          "c2_10",
+          "c2_11",
+          "c3_10",
+          "c3_11",
+          "c4_10",
+          "c4_11",
+          "c5_11",
+          "c0_12",
+          "c1_12",
+          "c2_12",
+          "c3_12",
+          "c4_12",
+          "c5_12"
+        ],
+        "minAreaM2": 90,
+        "maxAreaM2": 149,
+        "ovAbsent": true,
+        "p": 0.55
+      },
+      "ops": {
+        "t": "tin_shed",
+        "f": 1,
+        "hSet": 470,
+        "rt": "tin_rusted",
+        "rc": {
+          "palette": [
+            "#9aa4ac",
+            "#8a6a5c",
+            "#7d6a6e"
+          ],
+          "jitter": 0.08
+        }
+      }
+    },
+    {
+      "id": "a5-sheds-mid-brick",
+      "_comment": "30% of remaining mid sheds are brick",
+      "match": {
+        "chunk": [
+          "c0_9",
+          "c0_10",
+          "c0_11",
+          "c1_10",
+          "c1_11",
+          "c2_10",
+          "c2_11",
+          "c3_10",
+          "c3_11",
+          "c4_10",
+          "c4_11",
+          "c5_11",
+          "c0_12",
+          "c1_12",
+          "c2_12",
+          "c3_12",
+          "c4_12",
+          "c5_12"
+        ],
+        "minAreaM2": 90,
+        "maxAreaM2": 149,
+        "ovAbsent": true,
+        "p": 0.66
+      },
+      "ops": {
+        "t": "industrial_brick",
+        "f": 1,
+        "hSet": 520,
+        "rt": "gravel_flat",
+        "rc": {
+          "palette": [
+            "#8a8580",
+            "#7d7a76",
+            "#94908b"
+          ],
+          "jitter": 0.06
+        }
+      }
+    },
+    {
+      "id": "a5-workshop-fronts",
+      "_comment": "Ground-floor character: workshop fronts facing roads (any class, <=12 m) get commercial ground floor = steel-shutter read",
+      "match": {
+        "chunk": [
+          "c0_9",
+          "c0_10",
+          "c0_11",
+          "c1_10",
+          "c1_11",
+          "c2_10",
+          "c2_11",
+          "c3_10",
+          "c3_11",
+          "c4_10",
+          "c4_11",
+          "c5_11",
+          "c0_12",
+          "c1_12",
+          "c2_12",
+          "c3_12",
+          "c4_12",
+          "c5_12"
+        ],
+        "minAreaM2": 90,
+        "nearRoad": {
+          "maxM": 12,
+          "classes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        "ovAbsent": true,
+        "p": 0.8
+      },
+      "ops": {
+        "g": "commercial",
+        "t": "tin_shed"
+      }
+    },
+    {
+      "id": "a5-small-mixed",
+      "_comment": "Small plots (<90 m2) inside WORKSHOP chunks = home-workshops, 45% tin",
+      "match": {
+        "chunk": [
+          "c0_9",
+          "c0_10",
+          "c0_11",
+          "c1_10",
+          "c1_11",
+          "c2_10",
+          "c2_11",
+          "c3_10",
+          "c3_11",
+          "c4_10",
+          "c4_11",
+          "c5_11",
+          "c0_12",
+          "c1_12",
+          "c2_12",
+          "c3_12",
+          "c4_12",
+          "c5_12"
+        ],
+        "maxAreaM2": 89,
+        "ovAbsent": true,
+        "p": 0.45
+      },
+      "ops": {
+        "t": "tin_shed",
+        "f": 1,
+        "hSet": 450,
+        "rt": "tin_rusted",
+        "rc": {
+          "palette": [
+            "#9aa4ac",
+            "#8a6a5c",
+            "#7d6a6e"
+          ],
+          "jitter": 0.08
+        }
+      }
+    },
+    {
+      "id": "a5-housing-floor2",
+      "_comment": "Small worker houses in dense housing chunks: normalize to 2 floors, 6.8 m",
+      "match": {
+        "chunk": [
+          "c7_10",
+          "c7_11",
+          "c7_12",
+          "c8_12",
+          "c9_12"
+        ],
+        "maxAreaM2": 80,
+        "ovAbsent": true,
+        "p": 0.8
+      },
+      "ops": {
+        "f": 2,
+        "hSet": 680,
+        "t": "ochre_residential"
+      }
+    },
+    {
+      "id": "a5-housing-fronts",
+      "_comment": "Housing lane street fronts near roads: shopfront ground floor for corner shops (25% seeded)",
+      "match": {
+        "chunk": [
+          "c1_9",
+          "c2_9",
+          "c3_9",
+          "c4_9",
+          "c5_9",
+          "c6_9",
+          "c5_10",
+          "c6_10",
+          "c6_11",
+          "c7_10",
+          "c7_11",
+          "c7_12",
+          "c8_12",
+          "c9_12"
+        ],
+        "nearRoad": {
+          "maxM": 12,
+          "classes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        "ovAbsent": true,
+        "p": 0.25
+      },
+      "ops": {
+        "g": "shopfront",
+        "t": "ochre_residential"
+      }
+    },
+    {
+      "id": "a5-housing-gable",
+      "_comment": "~20% of worker housing gets gabled roofs (rf 2)",
+      "match": {
+        "chunk": [
+          "c1_9",
+          "c2_9",
+          "c3_9",
+          "c4_9",
+          "c5_9",
+          "c6_9",
+          "c5_10",
+          "c6_10",
+          "c6_11",
+          "c7_10",
+          "c7_11",
+          "c7_12",
+          "c8_12",
+          "c9_12"
+        ],
+        "ovAbsent": true,
+        "p": 0.2
+      },
+      "ops": {
+        "rf": 2,
+        "rt": "gravel_flat",
+        "t": "ochre_residential"
+      }
+    },
+    {
+      "id": "a5-housing-pastel",
+      "_comment": "35% of housing tiles flip to plaster_pastel",
+      "match": {
+        "chunk": [
+          "c1_9",
+          "c2_9",
+          "c3_9",
+          "c4_9",
+          "c5_9",
+          "c6_9",
+          "c5_10",
+          "c6_10",
+          "c6_11",
+          "c7_10",
+          "c7_11",
+          "c7_12",
+          "c8_12",
+          "c9_12"
+        ],
+        "ovAbsent": true,
+        "p": 0.35
+      },
+      "ops": {
+        "t": "plaster_pastel"
+      }
+    },
+    {
+      "id": "a5-housing-fabric",
+      "_comment": "Worker housing pockets: warm ochre/plaster walls with jitter",
+      "match": {
+        "chunk": [
+          "c1_9",
+          "c2_9",
+          "c3_9",
+          "c4_9",
+          "c5_9",
+          "c6_9",
+          "c5_10",
+          "c6_10",
+          "c6_11",
+          "c7_10",
+          "c7_11",
+          "c7_12",
+          "c8_12",
+          "c9_12"
+        ],
+        "ovAbsent": true
+      },
+      "ops": {
+        "t": "ochre_residential",
+        "c": {
+          "palette": [
+            "#d9c9a8",
+            "#cbb894",
+            "#e0d2b0",
+            "#c4b287",
+            "#d2c098"
+          ],
+          "jitter": 0.06
+        }
+      }
+    },
+    {
+      "id": "a5-base-mix-cream",
+      "_comment": "LAST-4 catch-alls: everything unclaimed gets a forced residential tile (mirrors the worker's seeded 4-way pick but explicit, so the r>g pink heuristic can NEVER fire in a5) plus weathered gray-green walls with jitter. 30% plaster_cream / 25% plaster_pastel / 25% ochre_residential / 20% weathered_white",
+      "match": {
+        "ovAbsent": true,
+        "p": 0.3
+      },
+      "ops": {
+        "t": "plaster_cream",
+        "c": {
+          "palette": [
+            "#a8a8a0",
+            "#9aa89e",
+            "#9dada4",
+            "#8f9a94",
+            "#a0aaa6",
+            "#a6aca8"
+          ],
+          "jitter": 0.08
+        }
+      }
+    },
+    {
+      "id": "a5-base-mix-pastel",
+      "match": {
+        "ovAbsent": true,
+        "p": 0.35
+      },
+      "ops": {
+        "t": "plaster_pastel",
+        "c": {
+          "palette": [
+            "#a8a8a0",
+            "#9aa89e",
+            "#9dada4",
+            "#8f9a94",
+            "#a0aaa6",
+            "#a6aca8"
+          ],
+          "jitter": 0.08
+        }
+      }
+    },
+    {
+      "id": "a5-base-mix-ochre",
+      "match": {
+        "ovAbsent": true,
+        "p": 0.38
+      },
+      "ops": {
+        "t": "ochre_residential",
+        "c": {
+          "palette": [
+            "#a8a8a0",
+            "#9aa89e",
+            "#9dada4",
+            "#8f9a94",
+            "#a0aaa6",
+            "#a6aca8"
+          ],
+          "jitter": 0.08
+        }
+      }
+    },
+    {
+      "id": "a5-base-mix-white",
+      "match": {
+        "ovAbsent": true
+      },
+      "ops": {
+        "t": "weathered_white",
+        "c": {
+          "palette": [
+            "#a8a8a0",
+            "#9aa89e",
+            "#9dada4",
+            "#8f9a94",
+            "#a0aaa6",
+            "#a6aca8"
+          ],
+          "jitter": 0.08
+        }
+      }
+    }
+  ]
+}
