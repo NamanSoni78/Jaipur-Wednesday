@@ -1,0 +1,327 @@
+{
+  "id": "market.display.watch.case.a",
+  "label": "Velvet Watch & Sunglasses Pedestal Display",
+  "category": "market",
+  "tags": [
+    "market",
+    "display",
+    "watch",
+    "accessories",
+    "bazaar",
+    "class:default"
+  ],
+  "bbox": [
+    0.564,
+    1.028,
+    0.444
+  ],
+  "materials": [
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#222638",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    },
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "navy_velvet",
+      "partColors": [
+        null,
+        "#222638",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon_velvet",
+      "partColors": [
+        null,
+        "#6e1c28",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "emerald_velvet",
+      "partColors": [
+        null,
+        "#1c4e36",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.22,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.05,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.03,
+        0.05
+      ],
+      "pos": [
+        -0.18,
+        0.96,
+        -0.06
+      ],
+      "mat": 2,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.03,
+        0.05
+      ],
+      "pos": [
+        -0.18,
+        0.91,
+        0.08
+      ],
+      "mat": 3,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.03,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        -0.06
+      ],
+      "mat": 2,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.03,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.91,
+        0.08
+      ],
+      "mat": 3,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.03,
+        0.05
+      ],
+      "pos": [
+        0.18,
+        0.96,
+        -0.06
+      ],
+      "mat": 2,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.03,
+        0.05
+      ],
+      "pos": [
+        0.18,
+        0.91,
+        0.08
+      ],
+      "mat": 3,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.22,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.05,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.22,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.05,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Compact freestanding iron pedestal with tilted navy velvet tray displaying bazaar watches and sunglasses."
+}

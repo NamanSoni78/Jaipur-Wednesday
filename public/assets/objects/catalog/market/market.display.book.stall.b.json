@@ -1,0 +1,171 @@
+{
+  "id": "market.display.book.stall.b",
+  "label": "Rotating Wire Magazine & Comic Rack",
+  "category": "market",
+  "tags": [
+    "market",
+    "display",
+    "books",
+    "shop",
+    "class:default"
+  ],
+  "bbox": [
+    0.524,
+    1.494,
+    0.524
+  ],
+  "materials": [
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "market/magazine_rack_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "chrome_steel",
+      "partColors": [
+        "#c8ced4",
+        null
+      ]
+    },
+    {
+      "name": "charcoal_iron",
+      "partColors": [
+        "#34363a",
+        null
+      ]
+    },
+    {
+      "name": "teal_paint",
+      "partColors": [
+        "#3f7f86",
+        null
+      ]
+    },
+    {
+      "name": "maroon_paint",
+      "partColors": [
+        "#7a2e2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.26,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.02,
+        1.46
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        1.12,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.26,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        1.12,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.26,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        1.12,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Freestanding 4-sided spinning wire magazine and comic book carousel stand (1.5m tall)."
+}

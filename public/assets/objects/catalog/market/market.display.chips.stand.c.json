@@ -1,0 +1,229 @@
+{
+  "id": "market.display.chips.stand.c",
+  "label": "Corner Wire-Grid Hanging Sachet Rack",
+  "category": "market",
+  "tags": [
+    "market",
+    "display",
+    "sachets",
+    "kirana",
+    "shop",
+    "class:default"
+  ],
+  "bbox": [
+    0.464,
+    1.598,
+    0.464
+  ],
+  "materials": [
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.8,
+      "tex": "market/wire_rack_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "market/hanging_sachets_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "chrome_steel",
+      "partColors": [
+        "#c8ced4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal_iron",
+      "partColors": [
+        "#34363a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal_paint",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon_paint",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.56
+      ],
+      "pos": [
+        -0.2,
+        0.8,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        1.44
+      ],
+      "pos": [
+        0.0,
+        0.82,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        1.18,
+        0.03
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.03
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.56
+      ],
+      "pos": [
+        -0.2,
+        0.8,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        1.44
+      ],
+      "pos": [
+        0.0,
+        0.82,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Freestanding chrome wire-grid impulse rack hung with colorful shampoo, mouth-freshener, and chips foil sachets."
+}

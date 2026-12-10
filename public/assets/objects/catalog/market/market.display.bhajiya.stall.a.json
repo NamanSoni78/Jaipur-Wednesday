@@ -1,0 +1,313 @@
+{
+  "id": "market.display.bhajiya.stall.a",
+  "label": "Street Bhajiya & Samosa Display Counter",
+  "category": "market",
+  "tags": [
+    "market",
+    "display",
+    "bhajiya",
+    "food",
+    "bundle",
+    "night",
+    "emissive",
+    "class:detail"
+  ],
+  "bbox": [
+    1.464,
+    1.374,
+    0.744
+  ],
+  "materials": [
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#d97b2a",
+      "roughness": 0.58,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#e0f2f8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.32,
+      "side": "double"
+    },
+    {
+      "color": "#c87c2a",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    },
+    {
+      "color": "#ffe8b0",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffaa44",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "saffron",
+      "partColors": [
+        null,
+        "#d97b2a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "crimson",
+      "partColors": [
+        null,
+        "#b52a2a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d97b8f",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        null,
+        "#3f7f86",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.84,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.04,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.86,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.46,
+        0.48
+      ],
+      "pos": [
+        0.28,
+        1.11,
+        0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.04,
+        0.5
+      ],
+      "pos": [
+        0.28,
+        1.35,
+        0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.18,
+        0.18
+      ],
+      "pos": [
+        0.12,
+        0.97,
+        0.04
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.18,
+        0.16
+      ],
+      "pos": [
+        0.44,
+        0.96,
+        0.04
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.035
+      ],
+      "pos": [
+        0.28,
+        1.29,
+        0.04
+      ],
+      "seg": 5,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.15,
+        0.14
+      ],
+      "pos": [
+        -0.4,
+        0.95,
+        0.0
+      ],
+      "seg": 9,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        -0.48,
+        0.91,
+        0.26
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        -0.32,
+        0.91,
+        0.26
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.84,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.46,
+        0.48
+      ],
+      "pos": [
+        0.28,
+        1.11,
+        0.04
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.84,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.28,
+      1.28,
+      0.04
+    ]
+  },
+  "notes": "Jaipur mirchi-bada, bhajiya & samosa street counter with frying kadhai, glass warmer showcase lit by an incandescent bulb, and stainless chutney bowls."
+}
