@@ -1,0 +1,248 @@
+{
+  "id": "micro_details.bundle.overflow_tank_wall.a",
+  "label": "Story Set: Tank Overflow Pipe + Rust Trail + Damp Plinth",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "story_sets",
+    "bundle",
+    "roof_plumbing",
+    "weathered",
+    "decal",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.31,
+    2.405,
+    1.09
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8f543a",
+      "roughness": 0.82,
+      "metalness": 0.52
+    },
+    {
+      "tex": "micro_details/sandstone_carved_a",
+      "color": "#d08478",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#a29e96",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/decal_rust_trail_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "micro_details/decal_damp_patch_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_sandstone",
+      "partColors": [
+        null,
+        "#d08478",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        null,
+        "#c8b28c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "concrete_slab",
+      "partColors": [
+        null,
+        "#9c9890",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          2.32,
+          0.02
+        ],
+        [
+          0.0,
+          2.32,
+          0.24
+        ],
+        [
+          0.0,
+          2.18,
+          0.3
+        ]
+      ],
+      "r": 0.022,
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        2.24
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.3,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.29,
+        0.022
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.3
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        2.24
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.3
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.3
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      1.2,
+      0.0
+    ]
+  },
+  "notes": "Complete Jaipur terrace-wall overflow vignette: rusted GI telltale elbow, 2.24m orange iron-rust wall trail (2cm offset), rising damp plinth band, and splashed sandstone slab."
+}

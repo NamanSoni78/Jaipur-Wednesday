@@ -1,0 +1,225 @@
+{
+  "id": "micro_details.sky.roof_bridge.bamboo_plank.c",
+  "label": "Bamboo & Plank Makeshift Rooftop Bridge (3.1m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "sky_clutter",
+    "wood",
+    "rooftop",
+    "jugaad",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.11,
+    0.1195,
+    0.526
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/wood_plank_weathered_a",
+      "color": "#947c60",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/wood_louver_worn_a",
+      "color": "#b49e58",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/rope_jute_a",
+      "color": "#b8986c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_bamboo",
+      "partColors": [
+        null,
+        "#b49e58",
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached_bamboo",
+      "partColors": [
+        null,
+        "#c8bc8c",
+        null
+      ]
+    },
+    {
+      "name": "dark_bamboo",
+      "partColors": [
+        null,
+        "#887642",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        3.1
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        -0.22
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.9,
+        0.045,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.092,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.09,
+        0.5
+      ],
+      "pos": [
+        -1.1,
+        0.06,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.09,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        3.1
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        -0.22
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.9,
+        0.045,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.092,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        3.1
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        -0.22
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "z",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        2.9,
+        0.045,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.092,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "3.1m Indian construction-style makeshift roof bridge made of two heavy bamboo poles lashed under a weathered wooden plank. Ref: Jaipur old-city roof lanes."
+}

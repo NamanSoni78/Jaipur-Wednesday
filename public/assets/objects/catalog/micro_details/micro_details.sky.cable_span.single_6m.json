@@ -1,0 +1,223 @@
+{
+  "id": "micro_details.sky.cable_span.single_6m",
+  "label": "Single Overhead Sagging Street Service Wire (6m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "sky_clutter",
+    "cables",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    6.06,
+    0.843,
+    0.046
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#1e2024",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/ceramic_tile_worn_a",
+      "color": "#e4dfd2",
+      "roughness": 0.35,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_jacket",
+      "partColors": [
+        "#1e2024",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_grey",
+      "partColors": [
+        "#484c52",
+        null
+      ]
+    },
+    {
+      "name": "dusty_brown",
+      "partColors": [
+        "#4c443c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -3.0,
+          0.82,
+          0.0
+        ],
+        [
+          -2.0,
+          0.4422,
+          0.0
+        ],
+        [
+          -1.0,
+          0.2156,
+          0.0
+        ],
+        [
+          0.0,
+          0.14,
+          0.0
+        ],
+        [
+          1.0,
+          0.2156,
+          0.0
+        ],
+        [
+          2.0,
+          0.4422,
+          0.0
+        ],
+        [
+          3.0,
+          0.82,
+          0.0
+        ]
+      ],
+      "r": 0.01,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.05
+      ],
+      "pos": [
+        -3.0,
+        0.82,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -3.0,
+          0.82,
+          0.0
+        ],
+        [
+          -2.0,
+          0.4422,
+          0.0
+        ],
+        [
+          -1.0,
+          0.2156,
+          0.0
+        ],
+        [
+          0.0,
+          0.14,
+          0.0
+        ],
+        [
+          1.0,
+          0.2156,
+          0.0
+        ],
+        [
+          2.0,
+          0.4422,
+          0.0
+        ],
+        [
+          3.0,
+          0.82,
+          0.0
+        ]
+      ],
+      "r": 0.01,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -3.0,
+          0.82,
+          0.0
+        ],
+        [
+          -2.0,
+          0.4422,
+          0.0
+        ],
+        [
+          -1.0,
+          0.2156,
+          0.0
+        ],
+        [
+          0.0,
+          0.14,
+          0.0
+        ],
+        [
+          1.0,
+          0.2156,
+          0.0
+        ],
+        [
+          2.0,
+          0.4422,
+          0.0
+        ],
+        [
+          3.0,
+          0.82,
+          0.0
+        ]
+      ],
+      "r": 0.01,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "leftHook": [
+      -3.0,
+      0.82,
+      0.0
+    ],
+    "rightHook": [
+      3.0,
+      0.82,
+      0.0
+    ]
+  },
+  "notes": "Overhead 6.0m catenary black insulated service cable spanning between opposite Jaipur rooftops or balconies with porcelain spool anchor ends."
+}

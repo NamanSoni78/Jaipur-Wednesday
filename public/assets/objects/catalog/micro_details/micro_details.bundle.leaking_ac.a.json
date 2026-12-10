@@ -1,0 +1,358 @@
+{
+  "id": "micro_details.bundle.leaking_ac.a",
+  "label": "Story Set: Leaking AC Drain + Algae Streak + Wet Moss Patch",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "story_sets",
+    "bundle",
+    "ac",
+    "weathered",
+    "decal",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.91,
+    1.995,
+    1.35
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#d4d0c4",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#9ca2a8",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#a29e96",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/decal_algae_drip_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "micro_details/moss_weed_ground_a",
+      "color": "#2e441e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/decal_damp_patch_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "beige_tape",
+      "partColors": [
+        "#d4d0c4",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "black_foam",
+      "partColors": [
+        "#2c2e32",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_yellowed",
+      "partColors": [
+        "#c8be9c",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        -0.05,
+        1.92,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.08,
+          1.92,
+          0.02
+        ],
+        [
+          -0.08,
+          1.92,
+          0.06
+        ],
+        [
+          -0.14,
+          1.25,
+          0.04
+        ],
+        [
+          -0.14,
+          0.25,
+          0.04
+        ]
+      ],
+      "r": 0.024,
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.04,
+          1.9,
+          0.02
+        ],
+        [
+          0.04,
+          1.9,
+          0.08
+        ],
+        [
+          0.06,
+          1.48,
+          0.07
+        ],
+        [
+          0.08,
+          1.38,
+          0.14
+        ]
+      ],
+      "r": 0.011,
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        1.85
+      ],
+      "pos": [
+        0.06,
+        0.925,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.62
+      ],
+      "pos": [
+        0.08,
+        0.014,
+        0.36
+      ],
+      "mat": 4,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.44
+      ],
+      "pos": [
+        0.08,
+        0.018,
+        0.34
+      ],
+      "mat": 5,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        -0.05,
+        1.92,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.08,
+          1.92,
+          0.02
+        ],
+        [
+          -0.08,
+          1.92,
+          0.06
+        ],
+        [
+          -0.14,
+          1.25,
+          0.04
+        ],
+        [
+          -0.14,
+          0.25,
+          0.04
+        ]
+      ],
+      "r": 0.024,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        1.85
+      ],
+      "pos": [
+        0.06,
+        0.925,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.62
+      ],
+      "pos": [
+        0.08,
+        0.014,
+        0.36
+      ],
+      "mat": 4,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        -0.05,
+        1.92,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.08,
+          1.92,
+          0.02
+        ],
+        [
+          -0.08,
+          1.92,
+          0.06
+        ],
+        [
+          -0.14,
+          1.25,
+          0.04
+        ],
+        [
+          -0.14,
+          0.25,
+          0.04
+        ]
+      ],
+      "r": 0.024,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        1.85
+      ],
+      "pos": [
+        0.06,
+        0.925,
+        0.02
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "notes": "Complete drop-in Jaipur summer AC leak story vignette: wall sleeve, insulated copper drop, dripping condensate hose, 1.85m green algae wall streak (2cm offset), and ground wet-moss puddle."
+}
