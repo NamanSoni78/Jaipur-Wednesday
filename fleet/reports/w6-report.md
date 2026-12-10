@@ -115,8 +115,15 @@ Gates (run after the final state):
 
 - `npx tsc --noEmit` → **CLEAN**
 - `node --check public/workers/chunkWorker.js` → **CLEAN**
-- `node scripts/qa/test_worker_uvs.js` → **PASS** (spot-checked c4_17,
-  c5_16 post-change; full 400-chunk sweep run twice — 0 failures, see §2.3)
+- `node scripts/qa/test_worker_uvs.js` full 400-chunk sweep →
+  **391/400 PASS on my branch, 391/400 on pristine main — identical**.
+  All **50/50 a6 chunks PASS**. The 9 failures (c8_11, c9_9/10/11,
+  c11_0/1/2, c12_0/1 — the fort-hill chunks in a2/a4/a5's territory) are
+  pre-existing on main: the V0.11 fort-wall crenellation merlon quads use a
+  different index pattern than the harness's strict per-quad assertion
+  (**BUG-0031 (proposed)** — the check predates the merlon geometry;
+  verified by running the harness on those chunks in a pristine main
+  worktree with byte-identical results).
 
 Screenshots (all `research/qa/areas/`, same camera + time before/after,
 pr=0.5, rd=1200; day shots use `ao=0&bloom=0` per the BUG-0018 SWGL
@@ -195,7 +202,12 @@ on patched data is a stable no-op.
    tracks): ground texture noise (BUG-0027, W11/W12), day postfx white-out
    on SWGL (BUG-0018/0021, W12/W14 — day QA shots use ao=0&bloom=0),
    building overlap artifacts (BUG-0024, W11).
-7. The Civil Lines "quarter" is the in-a6 Collectorate/Court arm of the
+7. **BUG-0031 (proposed)**: the UV harness's "index pattern per quad"
+   assertion rejects the V0.11 crenellation-merlon quads — 9 fort-hill
+   chunks fail on pristine main (391/400 baseline, not 400/400 as the work
+   order assumed). The gate should either whitelist merlon quads or the
+   work orders should state the real baseline.
+8. The Civil Lines "quarter" is the in-a6 Collectorate/Court arm of the
    real colonial quarter; the Jacob Road core lies in a7 (documented in
    w6-analysis.md §2.3) — W7 should dress it to match (white + gables +
    trees).
