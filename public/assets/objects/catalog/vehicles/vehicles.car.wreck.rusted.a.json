@@ -1,0 +1,409 @@
+{
+  "id": "vehicles.car.wreck.rusted.a",
+  "label": "Abandoned Rusted Sedan Shell on Brick Blocks",
+  "category": "vehicles",
+  "tags": [
+    "vehicles",
+    "car",
+    "wreck",
+    "abandoned",
+    "rust",
+    "class:default"
+  ],
+  "bbox": [
+    1.68,
+    1.405,
+    4.05
+  ],
+  "materials": [
+    {
+      "tex": "vehicles/car_paint_rust_a",
+      "color": "#7a5c4c",
+      "roughness": 0.78,
+      "metalness": 0.25
+    },
+    {
+      "tex": "vehicles/rust_wheelarch_a",
+      "color": "#d4c8be",
+      "roughness": 0.86,
+      "metalness": 0.35
+    },
+    {
+      "tex": "vehicles/engine_grime_a",
+      "color": "#787c82",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "vehicles/bullock_wood_a",
+      "color": "#a85a42",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusted_beige",
+      "partColors": [
+        "#8c7462",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_blue",
+      "partColors": [
+        "#546874",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_green",
+      "partColors": [
+        "#526454",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          2.02,
+          0.78
+        ],
+        [
+          1.42,
+          0.86
+        ],
+        [
+          1.02,
+          1.4
+        ],
+        [
+          -0.4,
+          1.4
+        ],
+        [
+          -0.94,
+          0.86
+        ],
+        [
+          -1.98,
+          0.78
+        ],
+        [
+          -2.02,
+          0.26
+        ],
+        [
+          2.02,
+          0.26
+        ]
+      ],
+      "depth": 1.66,
+      "pos": [
+        -0.83,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0,
+      "bevel": true
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.36,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.14,
+        0.68
+      ],
+      "mat": 2,
+      "rot": [
+        -34.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.62,
+        0.42
+      ],
+      "pos": [
+        -0.835,
+        1.14,
+        -0.32
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.05,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        1.44
+      ],
+      "mat": 1,
+      "rot": [
+        -6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.26,
+        0.3
+      ],
+      "pos": [
+        -0.68,
+        0.13,
+        1.24
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.26,
+        0.3
+      ],
+      "pos": [
+        -0.68,
+        0.13,
+        -1.24
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          2.02,
+          0.78
+        ],
+        [
+          1.42,
+          0.86
+        ],
+        [
+          1.02,
+          1.4
+        ],
+        [
+          -0.4,
+          1.4
+        ],
+        [
+          -0.94,
+          0.86
+        ],
+        [
+          -1.98,
+          0.78
+        ],
+        [
+          -2.02,
+          0.26
+        ],
+        [
+          2.02,
+          0.26
+        ]
+      ],
+      "depth": 1.66,
+      "pos": [
+        -0.83,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0,
+      "bevel": true
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.36,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.14,
+        0.68
+      ],
+      "mat": 2,
+      "rot": [
+        -34.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.62,
+        0.42
+      ],
+      "pos": [
+        -0.835,
+        1.14,
+        -0.32
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.05,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        1.44
+      ],
+      "mat": 1,
+      "rot": [
+        -6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.26,
+        0.3
+      ],
+      "pos": [
+        -0.68,
+        0.13,
+        1.24
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.26,
+        0.3
+      ],
+      "pos": [
+        -0.68,
+        0.13,
+        -1.24
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          2.02,
+          0.78
+        ],
+        [
+          1.42,
+          0.86
+        ],
+        [
+          1.02,
+          1.4
+        ],
+        [
+          -0.4,
+          1.4
+        ],
+        [
+          -0.94,
+          0.86
+        ],
+        [
+          -1.98,
+          0.78
+        ],
+        [
+          -2.02,
+          0.26
+        ],
+        [
+          2.02,
+          0.26
+        ]
+      ],
+      "depth": 1.66,
+      "pos": [
+        -0.83,
+        0.0,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0,
+      "bevel": true
+    }
+  ],
+  "anchors": {
+    "center": [
+      0.0,
+      0.7,
+      0.0
+    ]
+  },
+  "notes": "Reference: Abandoned rusted Indian sedan shell propped on brick blocks (back-alley Jaipur realism), real dims 4.06m L x 1.68m W x 1.40m H."
+}
