@@ -1,0 +1,210 @@
+{
+  "id": "vegetation.bush.raatrani.small",
+  "label": "Raat ki Rani Bush (small)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "bush",
+    "fragrant",
+    "night",
+    "courtyard",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.84,
+    0.69,
+    0.73
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bush_leafy_cutout",
+      "color": "#c8d0b0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#3a4a30",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "evening_bloom",
+      "partColors": [
+        "#e8e8d8",
+        null
+      ]
+    },
+    {
+      "name": "day_green",
+      "partColors": [
+        "#c0cca0",
+        null
+      ]
+    },
+    {
+      "name": "post_drop",
+      "partColors": [
+        "#d0ccc0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "sphere",
+      "size": [
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        -0.0375
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.368,
+        -0.0375
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.798,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.368,
+        -0.0375
+      ],
+      "rot": [
+        0,
+        55,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.714,
+        0.576
+      ],
+      "pos": [
+        0.1,
+        0.336,
+        0.0125
+      ],
+      "rot": [
+        6,
+        115,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        -0.0375
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.368,
+        -0.0375
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.798,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.368,
+        -0.0375
+      ],
+      "rot": [
+        0,
+        55,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        -0.0375
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.368,
+        -0.0375
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: raat ki rani (night jasmine) \u2014 the evening-fragrance shrub of old-city aangan; scraggly green bush with tiny white flowers that drop by morning."
+}

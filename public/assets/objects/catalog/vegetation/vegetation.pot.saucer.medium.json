@@ -1,0 +1,106 @@
+{
+  "id": "vegetation.pot.saucer.medium",
+  "label": "Terracotta Saucer (medium)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "saucer",
+    "accessory",
+    "nursery",
+    "class:default"
+  ],
+  "bbox": [
+    0.44,
+    0.04,
+    0.44
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta",
+      "partColors": [
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86"
+      ]
+    },
+    {
+      "name": "aged",
+      "partColors": [
+        "#c8b8a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.01,
+          0.0
+        ],
+        [
+          0.198,
+          0.004
+        ],
+        [
+          0.22,
+          0.02
+        ],
+        [
+          0.2024,
+          0.035
+        ]
+      ],
+      "seg": 9,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.198,
+        0.22,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.017,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.198,
+        0.22,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.017,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: the drip saucer under nursery pots."
+}

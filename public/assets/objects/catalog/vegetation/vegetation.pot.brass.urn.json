@@ -1,0 +1,199 @@
+{
+  "id": "vegetation.pot.brass.urn",
+  "label": "Brass Urn Planter (Marigold)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "planter",
+    "brass",
+    "wedding",
+    "temple",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.56,
+    0.38
+  ],
+  "materials": [
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.85
+    },
+    {
+      "color": "#4a3a2e",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/marigold_row_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#d4b048",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "tarnished",
+      "partColors": [
+        "#a89030",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "old_dented",
+      "partColors": [
+        "#968028",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.01,
+          0.0
+        ],
+        [
+          0.14,
+          0.004
+        ],
+        [
+          0.17,
+          0.1
+        ],
+        [
+          0.14,
+          0.22
+        ],
+        [
+          0.16,
+          0.3
+        ],
+        [
+          0.19,
+          0.34
+        ],
+        [
+          0.14,
+          0.38
+        ]
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.13,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "rot": [
+        78,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.01,
+          0.0
+        ],
+        [
+          0.14,
+          0.004
+        ],
+        [
+          0.17,
+          0.1
+        ],
+        [
+          0.14,
+          0.22
+        ],
+        [
+          0.16,
+          0.3
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.19,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: the brass (pital) planter urn at marriage gardens and temple courtyards \u2014 dented, fingerprinted, oxidizing at seams. Marigolds in the neck."
+}

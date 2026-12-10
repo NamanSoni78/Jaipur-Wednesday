@@ -1,0 +1,290 @@
+{
+  "id": "vegetation.tree.peepal.sapling",
+  "label": "Peepal Sapling with Support Stick",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "sapling",
+    "pot",
+    "peepal",
+    "nursery",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.36,
+    1.08,
+    0.31
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#c8b088",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_peepal_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "temple_gift",
+      "partColors": [
+        null,
+        null,
+        "#b8d0a0"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        null,
+        null,
+        "#d0c8a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.085,
+          0.004
+        ],
+        [
+          0.105,
+          0.04
+        ],
+        [
+          0.13,
+          0.22
+        ],
+        [
+          0.145,
+          0.26
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.011,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        4
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.7
+      ],
+      "pos": [
+        -0.07,
+        0.55,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "rot": [
+        0,
+        70,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.085,
+          0.004
+        ],
+        [
+          0.105,
+          0.04
+        ],
+        [
+          0.13,
+          0.22
+        ],
+        [
+          0.145,
+          0.26
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.011,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        4
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.7
+      ],
+      "pos": [
+        -0.07,
+        0.55,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.085,
+          0.004
+        ],
+        [
+          0.105,
+          0.04
+        ],
+        [
+          0.13,
+          0.22
+        ],
+        [
+          0.145,
+          0.26
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.011,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        4
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: peepal saplings distributed at temples, tied to a bamboo support stick."
+}

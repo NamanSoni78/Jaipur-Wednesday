@@ -1,0 +1,329 @@
+{
+  "id": "vegetation.privacy.bougainvillea.long",
+  "label": "Bougainvillea Fence (long)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "fence",
+    "bougainvillea",
+    "boundary",
+    "compound",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.5,
+    2.3,
+    0.4
+  ],
+  "materials": [
+    {
+      "color": "#6a6a6a",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "vegetation/bush_bougainvillea_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "magenta",
+      "partColors": [
+        null,
+        "#ffc8e0"
+      ]
+    },
+    {
+      "name": "deep_magenta",
+      "partColors": [
+        null,
+        "#e8a8d0"
+      ]
+    },
+    {
+      "name": "sparse_leafy",
+      "partColors": [
+        null,
+        "#c8d0b8"
+      ]
+    },
+    {
+      "name": "paper_white",
+      "partColors": [
+        null,
+        "#f8f0f0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.04,
+        1.8
+      ],
+      "pos": [
+        -1.65,
+        0.9,
+        -0.0525
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.04,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        -0.0525
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.04,
+        1.8
+      ],
+      "pos": [
+        1.65,
+        0.9,
+        -0.0525
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.5,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.75,
+        -0.0525
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.325,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        -0.0225
+      ],
+      "rot": [
+        0,
+        -6,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.325,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        -0.0075
+      ],
+      "rot": [
+        0,
+        -2,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.325,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0075
+      ],
+      "rot": [
+        0,
+        2,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.325,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0225
+      ],
+      "rot": [
+        0,
+        6,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.15,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        1.95,
+        -0.0525
+      ],
+      "rot": [
+        0,
+        5,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.04,
+        1.8
+      ],
+      "pos": [
+        -1.65,
+        0.9,
+        -0.0525
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.04,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        -0.0525
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.04,
+        1.8
+      ],
+      "pos": [
+        1.65,
+        0.9,
+        -0.0525
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.5,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.75,
+        -0.0525
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.325,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        -0.0225
+      ],
+      "rot": [
+        0,
+        -6,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.04,
+        1.8
+      ],
+      "pos": [
+        1.65,
+        0.9,
+        -0.0525
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.325,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        -0.0225
+      ],
+      "rot": [
+        0,
+        -6,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: bougainvillea trained over steel-grid fencing \u2014 the signature magenta boundary of Jaipur's posher compounds (Malviya Nagar, Vaishali Nagar)."
+}

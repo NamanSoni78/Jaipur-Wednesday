@@ -1,0 +1,273 @@
+{
+  "id": "vegetation.tree.gulmohar.sapling",
+  "label": "Gulmohar Sapling Pot",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "sapling",
+    "pot",
+    "gulmohar",
+    "nursery",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.34,
+    0.93,
+    0.33
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_gulmohar_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "first_bud",
+      "partColors": [
+        null,
+        "#ffb890"
+      ]
+    },
+    {
+      "name": "leafy",
+      "partColors": [
+        null,
+        "#c8d8b0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.08,
+          0.004
+        ],
+        [
+          0.1,
+          0.03
+        ],
+        [
+          0.12,
+          0.2
+        ],
+        [
+          0.135,
+          0.24
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.012,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.0261
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        -0.0261
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        -0.0261
+      ],
+      "rot": [
+        0,
+        65,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.24
+      ],
+      "pos": [
+        0.06,
+        0.7,
+        0.0339
+      ],
+      "rot": [
+        8,
+        120,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.08,
+          0.004
+        ],
+        [
+          0.1,
+          0.03
+        ],
+        [
+          0.12,
+          0.2
+        ],
+        [
+          0.135,
+          0.24
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.012,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.0261
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        -0.0261
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        -0.0261
+      ],
+      "rot": [
+        0,
+        65,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.08,
+          0.004
+        ],
+        [
+          0.1,
+          0.03
+        ],
+        [
+          0.12,
+          0.2
+        ],
+        [
+          0.135,
+          0.24
+        ]
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.012,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.0261
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: gulmohar sapling in a terracotta pot, first-season bloom."
+}

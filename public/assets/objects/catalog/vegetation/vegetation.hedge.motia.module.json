@@ -1,0 +1,200 @@
+{
+  "id": "vegetation.hedge.motia.module",
+  "label": "Motia Jasmine Hedge (module)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "jasmine",
+    "fragrant",
+    "garden",
+    "heritage",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.02,
+    0.48,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bush_chandni_cutout",
+      "color": "#d0e0c8",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#44543a",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_bud",
+      "partColors": [
+        "#f0f0e0",
+        "#44543a"
+      ]
+    },
+    {
+      "name": "flush_green",
+      "partColors": [
+        "#c8e0c0",
+        "#4a5a40"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#e0e0c8",
+        "#55584a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.45,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.225,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.25,
+        0.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.25,
+        -0.2
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.45,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.225,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.25,
+        0.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.25,
+        -0.2
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.25,
+        0.2
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: motia (Arabian jasmine) \u2014 the fragrant hedge of old Jaipur gardens; small dark leaves, white pinwheel buds used for gajra. Low clipped hedge modules."
+}

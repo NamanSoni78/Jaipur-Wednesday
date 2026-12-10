@@ -1,0 +1,260 @@
+{
+  "id": "vegetation.pot.drum.half_drum",
+  "label": "Painted Drum Planter (half_drum)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "planter",
+    "drum",
+    "recycled",
+    "civic",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.58,
+    0.69,
+    0.58
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3f7f86",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4a3a2e",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/bush_leafy_cutout",
+      "color": "#c8c8a0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "municipal_teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#c07830",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#b5657a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusty",
+      "partColors": [
+        "#8a5a3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.225,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2668,
+        0.2668,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.435,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.464,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.57,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.464,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.57,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.464,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.57,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.464,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.57,
+        0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.225,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2668,
+        0.2668,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.435,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.464,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.57,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.225,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2668,
+        0.2668,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.435,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the cut-steel-drum planter \u2014 200L drums cut in half, painted municipal colors, planted at chaurahas and outside police stations. Also old paint tins at chai stalls."
+}

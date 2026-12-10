@@ -1,0 +1,309 @@
+{
+  "id": "vegetation.tree.pilkhan.monsoon",
+  "label": "Pilkhan Tree Monsoon Flush",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "monsoon",
+    "seasonal",
+    "pilkhan",
+    "class:vegetation"
+  ],
+  "bbox": [
+    6.38,
+    9.87,
+    5.8
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_pilkhan_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "july_flush",
+      "partColors": [
+        null,
+        "#a0d898"
+      ]
+    },
+    {
+      "name": "august_deep",
+      "partColors": [
+        null,
+        "#88c488"
+      ]
+    },
+    {
+      "name": "september_fading",
+      "partColors": [
+        null,
+        "#c0d8a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.15,
+        3.6
+      ],
+      "pos": [
+        -0.2882,
+        1.8,
+        -0.25
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.07,
+        1.2
+      ],
+      "pos": [
+        -0.5882,
+        4.1,
+        -0.15
+      ],
+      "rot": [
+        0,
+        0,
+        30
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.8,
+        3.364
+      ],
+      "pos": [
+        -0.2882,
+        7.198,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.8,
+        3.364
+      ],
+      "pos": [
+        -0.2882,
+        7.198,
+        0.0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.8,
+        3.364
+      ],
+      "pos": [
+        -0.2882,
+        7.198,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.8,
+        3.364
+      ],
+      "pos": [
+        -0.2882,
+        7.198,
+        0.0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.93,
+        2.523
+      ],
+      "pos": [
+        0.8718,
+        6.525,
+        0.0
+      ],
+      "rot": [
+        12,
+        20,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.77,
+        3.77
+      ],
+      "pos": [
+        -0.2882,
+        8.611,
+        0.0
+      ],
+      "rot": [
+        75,
+        25,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.15,
+        3.6
+      ],
+      "pos": [
+        -0.2882,
+        1.8,
+        -0.25
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.8,
+        3.364
+      ],
+      "pos": [
+        -0.2882,
+        7.198,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.8,
+        3.364
+      ],
+      "pos": [
+        -0.2882,
+        7.198,
+        0.0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.8,
+        3.364
+      ],
+      "pos": [
+        -0.2882,
+        7.198,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.275,
+        0.165,
+        3.6
+      ],
+      "pos": [
+        -0.2882,
+        1.8,
+        -0.25
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.51,
+        3.364
+      ],
+      "pos": [
+        -0.2882,
+        7.198,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: July Jaipur after the first monsoon showers \u2014 every tree flushes luminous new green, canopies fill out; the 3-week emerald window before the dust returns. pilkhan at monsoon peak."
+}

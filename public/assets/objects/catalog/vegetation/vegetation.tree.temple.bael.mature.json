@@ -1,0 +1,304 @@
+{
+  "id": "vegetation.tree.temple.bael.mature",
+  "label": "Bael Shiv-Tree (mature)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "temple",
+    "sacred",
+    "bael",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.0,
+    4.58,
+    3.15
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_kikar_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_kikar_cutout",
+      "color": "#a8c890",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_trifoliate",
+      "partColors": [
+        null,
+        "#b0cc90"
+      ]
+    },
+    {
+      "name": "dusty_temple",
+      "partColors": [
+        null,
+        "#d0c8a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.1,
+        2.8
+      ],
+      "pos": [
+        0,
+        1.4,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.05,
+        0.8
+      ],
+      "pos": [
+        -0.2,
+        3.15,
+        0.1
+      ],
+      "rot": [
+        0,
+        0,
+        30
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.05,
+        0.7
+      ],
+      "pos": [
+        0.2,
+        3.0999999999999996,
+        -0.1
+      ],
+      "rot": [
+        -20,
+        0,
+        -25
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        6,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        -6,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        6,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        -6,
+        135,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.1,
+        1.2
+      ],
+      "pos": [
+        0.2,
+        3.49,
+        0.2
+      ],
+      "rot": [
+        14,
+        30,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.1,
+        2.8
+      ],
+      "pos": [
+        0,
+        1.4,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        6,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        -6,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.5
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        6,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.165,
+        0.11000000000000001,
+        2.8
+      ],
+      "pos": [
+        0,
+        1.4,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.85,
+        1.575
+      ],
+      "pos": [
+        0,
+        3.67,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: bael (Aegle marmelo) \u2014 the Shiv-temple tree; trifoliate leaves, thorny branches, hard-shelled fruit offered at somnath shrines. Small 4-6m tree near lingam shrines."
+}

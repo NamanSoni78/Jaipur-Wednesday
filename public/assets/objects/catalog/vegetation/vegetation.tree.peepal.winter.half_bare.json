@@ -1,0 +1,275 @@
+{
+  "id": "vegetation.tree.peepal.winter.half_bare",
+  "label": "Winter Half-Bare Tree (half_bare)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "winter",
+    "seasonal",
+    "deciduous",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.68,
+    7.22,
+    3.68
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_peepal_cutout",
+      "color": "#e0d8c0",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "january_bare",
+      "partColors": [
+        null,
+        "#e8e0d0"
+      ]
+    },
+    {
+      "name": "december_fading",
+      "partColors": [
+        null,
+        "#d0c8a8"
+      ]
+    },
+    {
+      "name": "february_buds",
+      "partColors": [
+        null,
+        "#c8b898"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.14,
+        3.4
+      ],
+      "pos": [
+        0,
+        1.7,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.06,
+        1.4
+      ],
+      "pos": [
+        -0.3,
+        4.0,
+        0.15
+      ],
+      "rot": [
+        0,
+        0,
+        38
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.05,
+        1.1
+      ],
+      "pos": [
+        0.3,
+        3.9,
+        -0.1
+      ],
+      "rot": [
+        -25,
+        0,
+        -30
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.68,
+        2.07
+      ],
+      "pos": [
+        0,
+        5.865,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.68,
+        2.07
+      ],
+      "pos": [
+        0,
+        5.865,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.68,
+        2.07
+      ],
+      "pos": [
+        0,
+        5.865,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.208,
+        2.208
+      ],
+      "pos": [
+        0.1,
+        6.486,
+        0.1
+      ],
+      "rot": [
+        70,
+        20,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.14,
+        3.4
+      ],
+      "pos": [
+        0,
+        1.7,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.68,
+        2.07
+      ],
+      "pos": [
+        0,
+        5.865,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.68,
+        2.07
+      ],
+      "pos": [
+        0,
+        5.865,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24200000000000002,
+        0.15400000000000003,
+        3.4
+      ],
+      "pos": [
+        0,
+        1.7,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.68,
+        2.07
+      ],
+      "pos": [
+        0,
+        5.865,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: January Jaipur \u2014 pilkhan and peepal half-defoliated; thinner canopies let light through; the dusty-brown season."
+}

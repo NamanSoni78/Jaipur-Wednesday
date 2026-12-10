@@ -1,0 +1,358 @@
+{
+  "id": "vegetation.tree.temple.bodhi.young",
+  "label": "Temple Bodhi Tree (young)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "temple",
+    "sacred",
+    "peepal",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.2,
+    4.88,
+    3.2
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_peepal_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/leaves_peepal_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#b03020",
+      "roughness": 0.8,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "temple_green",
+      "partColors": [
+        null,
+        "#b8d0a0",
+        null
+      ]
+    },
+    {
+      "name": "dusty_summer",
+      "partColors": [
+        null,
+        "#d8cfa0",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        null,
+        "#98bc98",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.09,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.4,
+          3.872,
+          0.2
+        ],
+        [
+          -0.25,
+          1.5,
+          0.1
+        ],
+        [
+          -0.2,
+          0.3,
+          0.05
+        ]
+      ],
+      "r": 0.014,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.5,
+          3.672,
+          -0.1
+        ],
+        [
+          0.3,
+          2.0,
+          -0.05
+        ],
+        [
+          0.25,
+          0.5,
+          0
+        ]
+      ],
+      "r": 0.011,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.2,
+        1.856
+      ],
+      "pos": [
+        0,
+        3.472,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.2,
+        1.856
+      ],
+      "pos": [
+        0,
+        3.472,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.2,
+        1.856
+      ],
+      "pos": [
+        0,
+        3.472,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.2,
+        1.856
+      ],
+      "pos": [
+        0,
+        3.472,
+        0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.56,
+        1.485
+      ],
+      "pos": [
+        0.3,
+        3.194,
+        0.3
+      ],
+      "rot": [
+        12,
+        25,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.24,
+        2.24
+      ],
+      "pos": [
+        0,
+        4.214,
+        0
+      ],
+      "rot": [
+        75,
+        20,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.09,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.2,
+        1.856
+      ],
+      "pos": [
+        0,
+        3.472,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.2,
+        1.856
+      ],
+      "pos": [
+        0,
+        3.472,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.2,
+        1.856
+      ],
+      "pos": [
+        0,
+        3.472,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15400000000000003,
+        0.099,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.04,
+        1.856
+      ],
+      "pos": [
+        0,
+        3.472,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: the bodhi/peepal clone at temple courtyards \u2014 a smaller sacred fig with prayer-flag threads and a chabutara ring. Same species as peepal, planted at shrines. H=4.5m; red kalawa thread at trunk."
+}
