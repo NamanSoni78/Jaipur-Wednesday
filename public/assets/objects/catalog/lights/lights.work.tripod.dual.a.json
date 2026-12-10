@@ -1,0 +1,486 @@
+{
+  "id": "lights.work.tripod.dual.a",
+  "label": "Heavy-Duty Twin-Head T-Bar Construction Tripod (2.1m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "work",
+    "tripod",
+    "construction",
+    "dual",
+    "halogen",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.02,
+    2.105,
+    0.89
+  ],
+  "materials": [
+    {
+      "tex": "lights/paint_yellow_work_a",
+      "color": "#e8b422",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2c3036",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#fff0cc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd28a",
+      "emissiveIntensity": 3.5,
+      "tex": "lights/flood_reflector_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#e8b422",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "construction_orange",
+      "partColors": [
+        "#dc6820",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#b82c28",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_blue",
+      "partColors": [
+        "#325c8a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        -0.14
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.78,
+          -0.14
+        ],
+        [
+          0.0,
+          0.02,
+          0.42
+        ]
+      ],
+      "r": 0.016,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.42
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.78,
+          -0.14
+        ],
+        [
+          0.485,
+          0.02,
+          -0.42
+        ]
+      ],
+      "r": 0.016,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.025
+      ],
+      "pos": [
+        0.485,
+        0.0125,
+        -0.42
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.78,
+          -0.14
+        ],
+        [
+          -0.485,
+          0.02,
+          -0.42
+        ]
+      ],
+      "r": 0.016,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.025
+      ],
+      "pos": [
+        -0.485,
+        0.0125,
+        -0.42
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        -0.14
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.86,
+        -0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.22,
+        0.11
+      ],
+      "pos": [
+        -0.28,
+        1.98,
+        -0.12
+      ],
+      "mat": 0,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.18,
+        0.03
+      ],
+      "pos": [
+        -0.28,
+        1.97,
+        -0.06
+      ],
+      "mat": 2,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        -0.14
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.78,
+          -0.14
+        ],
+        [
+          0.0,
+          0.02,
+          0.42
+        ]
+      ],
+      "r": 0.016,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.78,
+          -0.14
+        ],
+        [
+          0.485,
+          0.02,
+          -0.42
+        ]
+      ],
+      "r": 0.016,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.78,
+          -0.14
+        ],
+        [
+          -0.485,
+          0.02,
+          -0.42
+        ]
+      ],
+      "r": 0.016,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        -0.14
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.86,
+        -0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.22,
+        0.11
+      ],
+      "pos": [
+        -0.28,
+        1.98,
+        -0.12
+      ],
+      "mat": 0,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.18,
+        0.03
+      ],
+      "pos": [
+        -0.28,
+        1.97,
+        -0.06
+      ],
+      "mat": 2,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        -0.14
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.86,
+        -0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.22,
+        0.11
+      ],
+      "pos": [
+        -0.28,
+        1.98,
+        -0.12
+      ],
+      "mat": 0,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.18,
+        0.03
+      ],
+      "pos": [
+        -0.28,
+        1.97,
+        -0.06
+      ],
+      "mat": 2,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.28,
+      1.97,
+      -0.04
+    ],
+    "lightEmit2": [
+      -0.28,
+      1.97,
+      -0.04
+    ]
+  },
+  "notes": "Reference: 2.1m dual-flood T-bar construction tripod stand for roadwork and night masonry in Jaipur."
+}
