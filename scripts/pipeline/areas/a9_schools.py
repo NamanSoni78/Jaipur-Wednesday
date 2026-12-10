@@ -135,11 +135,32 @@ def main():
         i, j = int(cid[1:cid.index("_")]), int(cid[cid.index("_") + 1:])
         ox, oz = i * CS - WORLD / 2, j * CS - WORLD / 2
 
-        # ---- strip previously injected walls (idempotency) ----
-        idxs = ch.get(WALL_MARKER, [])
-        if idxs:
-            ch["b"] = [b for k, b in enumerate(ch["b"]) if k not in set(idxs)]
-        ch[WALL_MARKER] = []
+        # ---- strip previously injected wall/gate pieces (idempotent).
+        # Match by ov marker, NOT by an index list: two schools can share a
+        # chunk and each re-run must only strip wall/gate records.
+        slug = name.lower().replace(" ", "-").replace(".", "")
+        before = len(ch["b"])
+        ch["b"] = [b for b in ch["b"]
+                   if not (b.get("ov") in ("a9-school-wall", "a9-school-gate")
+                           and b.get("mk") == slug)]
+        stripped = before - len(ch["b"])
+        # legacy pieces (no mk key) from earlier versions belong to this
+        # school only if no other school shares the chunk; strip them too
+        # when their centroid sits inside this school's ring
+        keep = []
+        cx_c, cz_c = sc["center"]
+        half = sc["ring"] / 2 + 6
+        for b in ch["b"]:
+            if b.get("ov") in ("a9-school-wall", "a9-school-gate") and "mk" not in b:
+                n = len(b["p"]) // 2
+                bx = ox + sum(b["p"][0::2]) / n / 100.0
+                bz = oz + sum(b["p"][1::2]) / n / 100.0
+                if abs(bx - cx_c) <= half and abs(bz - cz_c) <= half:
+                    stripped += 1
+                    continue
+            keep.append(b)
+        ch["b"] = keep
+        ch.pop(WALL_MARKER, None)  # legacy index marker from earlier versions
 
         # ---- 1. tag main + extra school blocks ----
         ops = dict(SCHOOL_OPS)
@@ -166,7 +187,7 @@ def main():
                 "p": loc, "h": WALL_H_CM, "f": 1,
                 "c": [222, 214, 196], "rc": [190, 182, 166],
                 "r": 0, "rf": 0, "t": "weathered_white",
-                "nm": None, "ov": "a9-school-wall",
+                "nm": None, "ov": "a9-school-wall", "mk": slug,
             })
             added += 1
         # ---- 3. gate plinths at the gap center ----
@@ -189,19 +210,18 @@ def main():
                 "p": loc, "h": GATE_H_CM, "f": 1,
                 "c": [214, 150, 120], "rc": [184, 131, 106],
                 "r": 3, "rf": 0, "t": "red_sandstone", "cr": 1,
-                "nm": None, "ov": "a9-school-gate",
+                "nm": None, "ov": "a9-school-gate", "mk": slug,
             })
             added += 1
 
-        # record injected indices (everything AFTER the strip) — walls+gates
-        # are the tail of the list; safest: re-scan by ov marker
-        tail = [k for k, b in enumerate(ch["b"]) if b.get("ov") in ("a9-school-wall", "a9-school-gate")]
-        ch[WALL_MARKER] = tail
+        # wall/gate pieces are identified by their ov markers (strip on next
+        # run); no index bookkeeping needed.
         per_chunk[cid] = per_chunk.get(cid, 0) + added
         if not args.dry_run:
             save_chunk(cid, ch)
         print(f"[a9-schools] {name}: tagged main+{len(sc['extra'])} extra, "
-              f"wall/gate pieces {added} ({'DRY' if args.dry_run else 'APPLIED'})")
+              f"stripped {stripped}, wall/gate pieces {added} "
+              f"({'DRY' if args.dry_run else 'APPLIED'})")
 
     out = os.path.join(ROOT, "fleet", "reports", "w9-schools-report.json")
     with open(out, "w") as fh:
