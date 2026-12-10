@@ -370,10 +370,12 @@ def main():
         i, j = int(cid[1:cid.index("_")]), int(cid[cid.index("_") + 1:])
         x0, z0 = i * CS - WORLD / 2, j * CS - WORLD / 2
         bs = ch.get("b", [])
+        # strip ONLY our injected record types (w6-godown/w6-colony are STYLE
+        # marks on real Overture buildings and must survive re-runs)
+        INJECT_OVS = {"w6-platform", "w6-canopy", "w6-col", "w6-track", "w6-wall"}
         keep = []
         for b in bs:
-            ov = b.get("ov", "")
-            if isinstance(ov, str) and ov.startswith("w6-"):
+            if b.get("ov") in INJECT_OVS:
                 stats["stripped"] += 1
                 continue
             keep.append(b)
