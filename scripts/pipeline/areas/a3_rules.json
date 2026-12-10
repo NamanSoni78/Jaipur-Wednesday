@@ -1,0 +1,475 @@
+{
+  "v": 1,
+  "area": "a3",
+  "_comment": "W3 Walled City pass — Pink City Crown. CUMULATIVE layering: every matching rule applies in list order, later ops override earlier ops on the same key, so base coats come first and specific layers last. No ovAbsent (it would block layering: apply_ops sets ov per building). All ops are absolute setters (no hAdd) so re-application from the V0.11.1 baseline is deterministic: fixed rule order + per-building worker-identical seed. Layers: (1) wall palette+jitter, (2) roof colors/tiles, (3) gables north, (4) facade tile bands (plain mix -> jharokha bands -> ceremonial core), (5) street-level shopfronts by nearRoad (role is useless: 99% residential), (6) chaupar corner + axis tall rows, (7) MI Road modern band + Rajmandir block, (8) monument polish, (9) hero-site suppress.",
+  "rules": [
+    {
+      "id": "pink-crown-palette",
+      "_comment": "THE base coat: 8-color Jaipur crown palette + jitter 0.05 on every building in the area (pink IS the city identity; MI Road gets overridden later by its own layer).",
+      "match": {},
+      "ops": {
+        "c": {
+          "palette": ["#d9a588", "#cf9b7e", "#e2b49a", "#c58f70", "#d4a373", "#e8b08e", "#c99478", "#daa07f"],
+          "jitter": 0.05
+        }
+      }
+    },
+    {
+      "id": "roof-terracotta-mix",
+      "_comment": "Roof colors terracotta-pink range citywide (variance under the roofline).",
+      "match": {},
+      "ops": {
+        "rc": {
+          "palette": ["#b06a4a", "#a85e42", "#c07856", "#9a5a40", "#c98a68"],
+          "jitter": 0.06
+        }
+      }
+    },
+    {
+      "id": "roof-tile-pink-plaster",
+      "_comment": "Roof tile mix first coat: ~55% pink_plaster (the crown default).",
+      "match": { "p": 0.55 },
+      "ops": {
+        "rt": "pink_plaster"
+      }
+    },
+    {
+      "id": "gravel-roofs-mix",
+      "_comment": "~35% of roofs read as aged gravel/tar over old pink — roofline variety.",
+      "match": { "p": 0.35 },
+      "ops": {
+        "rt": "gravel_flat",
+        "rc": {
+          "palette": ["#8a8580", "#7e7a76", "#968f88"],
+          "jitter": 0.04
+        }
+      }
+    },
+    {
+      "id": "north-gables",
+      "_comment": "~15% gabled roofs in the older northern blocks (pre-1853 shop-house fabric).",
+      "match": {
+        "chunk": ["c10_13", "c10_14", "c11_13", "c11_14"],
+        "p": 0.15
+      },
+      "ops": {
+        "rf": 2,
+        "rt": "sandstone_slab",
+        "rc": {
+          "palette": ["#b06a4a", "#a85e42", "#c07856"],
+          "jitter": 0.05
+        }
+      }
+    },
+    {
+      "id": "facade-plain-mix",
+      "_comment": "Facade base mix: 80% pink_plain, then 45% of all get pink_plain_v2 (overriding) — net plain/plain_v2 roughly 45/35 before jharokha bands take their shares.",
+      "match": { "p": 0.8 },
+      "ops": { "t": "pink_plain" }
+    },
+    {
+      "id": "facade-plain-v2-mix",
+      "_comment": "pink_plain_v2 share (softer modern render of the same pink).",
+      "match": { "p": 0.45 },
+      "ops": { "t": "pink_plain_v2" }
+    },
+    {
+      "id": "edge-jharokha-band",
+      "_comment": "Edge blocks default: 15% jharokha accents.",
+      "match": { "p": 0.15 },
+      "ops": { "t": "pink_jharokha" }
+    },
+    {
+      "id": "axis-johari-band",
+      "_comment": "Johari axis NE-SW (measured ribbon x[1407..1514] z[1590..2400]): 35% jharokha mid-band.",
+      "match": {
+        "worldRect": [1330, 1600, 1560, 2400],
+        "p": 0.35
+      },
+      "ops": {
+        "t": "pink_jharokha",
+        "rt": "pink_plaster"
+      }
+    },
+    {
+      "id": "axis-chandpol-band",
+      "_comment": "Chandpol E-W axis through both chaupars: 35% jharokha.",
+      "match": {
+        "worldRect": [280, 1440, 1330, 1620],
+        "p": 0.35
+      },
+      "ops": {
+        "t": "pink_jharokha",
+        "rt": "pink_plaster"
+      }
+    },
+    {
+      "id": "axis-bapu-band",
+      "_comment": "Bapu N-S axis: 35% jharokha.",
+      "match": {
+        "worldRect": [880, 1900, 1000, 2450],
+        "p": 0.35
+      },
+      "ops": {
+        "t": "pink_jharokha",
+        "rt": "pink_plaster"
+      }
+    },
+    {
+      "id": "axis-kishanpole-band",
+      "_comment": "Kishanpole N-S axis: 35% jharokha.",
+      "match": {
+        "worldRect": [590, 1900, 700, 2600],
+        "p": 0.35
+      },
+      "ops": {
+        "t": "pink_jharokha",
+        "rt": "pink_plaster"
+      }
+    },
+    {
+      "id": "core-jharokha-band",
+      "_comment": "Ceremonial core (City Palace block, Badi Chaupar, Jantar, Hawa): unconditional jharokha — >60% density floor; the p-based v2 mix below softens it to ~55-60%.",
+      "match": {
+        "worldRect": [940, 1200, 1560, 1600]
+      },
+      "ops": {
+        "t": "pink_jharokha",
+        "rt": "pink_plaster"
+      }
+    },
+    {
+      "id": "core-jharokha-mix",
+      "_comment": "Within the core, ~45% get pink_plain_v2 instead so rows never read uniform (net jharokha ~55%).",
+      "match": {
+        "worldRect": [940, 1200, 1560, 1600],
+        "p": 0.45
+      },
+      "ops": { "t": "pink_plain_v2" }
+    },
+    {
+      "id": "bazaar-shopfront-core",
+      "_comment": "THE street-read lever. Covered-bazaar cores (Johari upper core + chaupar nodes): near-100% shopfront ground floors. nearRoad <= 12 m, ALL road classes (99% role 0 — never match by role).",
+      "match": {
+        "worldRect": [1250, 1400, 1560, 1750],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.97
+      },
+      "ops": {
+        "g": "shopfront_v2"
+      }
+    },
+    {
+      "id": "bazaar-signband-accents",
+      "_comment": "Shop-sign band color accents (work order §3): ~15% of covered-core street fronts paint their walls in deep bazaar colors (indigo, deep red, saffron — the real Johari exceptions).",
+      "match": {
+        "worldRect": [1250, 1400, 1560, 1750],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.15
+      },
+      "ops": {
+        "c": {
+          "palette": ["#8f1f1f", "#7a1a1a", "#1f2a6b", "#b8380a", "#5a1a40", "#8a5a0a", "#3a2a8a"],
+          "jitter": 0.08
+        }
+      }
+    },
+    {
+      "id": "bazaar-shopfront-johari-lower",
+      "_comment": "Johari lower half + Sanganeri approach: 60% coverage.",
+      "match": {
+        "worldRect": [1330, 1750, 1560, 2400],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.6
+      },
+      "ops": { "g": "shopfront_v2" }
+    },
+    {
+      "id": "bazaar-shopfront-chandpol-axis",
+      "_comment": "Chandpol E-W axis (Choti Chaupar to Chandpol Gate): 60% coverage.",
+      "match": {
+        "worldRect": [280, 1440, 1330, 1750],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.6
+      },
+      "ops": { "g": "shopfront_v2" }
+    },
+    {
+      "id": "bazaar-shopfront-bapu-axis",
+      "_comment": "Bapu Bazaar covered-bazaar core: 90% coverage.",
+      "match": {
+        "worldRect": [880, 1900, 1000, 2450],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.9
+      },
+      "ops": { "g": "shopfront_v2" }
+    },
+    {
+      "id": "bazaar-shopfront-kishanpole",
+      "_comment": "Kishanpole axis: 60% coverage.",
+      "match": {
+        "worldRect": [590, 1900, 700, 2600],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.6
+      },
+      "ops": { "g": "shopfront_v2" }
+    },
+    {
+      "id": "sidelane-shopfronts",
+      "_comment": "Side lanes within the wall: 50% coverage, classic shopfront tile (60/40 v2/plain split with the axis rules above via p).",
+      "match": {
+        "worldRect": [280, 1400, 1560, 2600],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.5
+      },
+      "ops": { "g": "shopfront" }
+    },
+    {
+      "id": "johari-covered-core-arcade",
+      "_comment": "Johari covered-bazaar signature: continuous 3-floor uniform street wall (the historic arcaded read) on the core fronts.",
+      "match": {
+        "worldRect": [1250, 1400, 1560, 1750],
+        "nearRoad": { "maxM": 12, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.97
+      },
+      "ops": {
+        "hSet": 1050,
+        "f": 3
+      }
+    },
+    {
+      "id": "bazaar-axis-tall-edges",
+      "_comment": "4-floor rows on the primary axis fronts (street-wall rhythm), only where currently short.",
+      "match": {
+        "worldRect": [1330, 1400, 1560, 2400],
+        "nearRoad": { "maxM": 14, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.3,
+        "maxH": 10.0
+      },
+      "ops": { "hSet": 1280, "f": 4 }
+    },
+    {
+      "id": "chandpol-axis-tall-edges",
+      "match": {
+        "worldRect": [280, 1440, 1330, 1620],
+        "nearRoad": { "maxM": 14, "classes": [1, 2, 3, 4, 5, 6, 7, 9] },
+        "p": 0.3,
+        "maxH": 10.0
+      },
+      "ops": { "hSet": 1280, "f": 4 }
+    },
+    {
+      "id": "chaupar-corner-tall",
+      "_comment": "Taller 4-floor rows at Badi Chaupar (the classic corner emphasis), ~120 m square at the node.",
+      "match": {
+        "worldRect": [1330, 1390, 1450, 1510],
+        "p": 0.8
+      },
+      "ops": {
+        "hSet": 1280,
+        "f": 4,
+        "rt": "pink_plaster",
+        "rc": "#b06a4a"
+      }
+    },
+    {
+      "id": "choti-chaupar-corner-tall",
+      "match": {
+        "worldRect": [508, 1660, 628, 1720],
+        "p": 0.8
+      },
+      "ops": {
+        "hSet": 1280,
+        "f": 4,
+        "rt": "pink_plaster",
+        "rc": "#b06a4a"
+      }
+    },
+    {
+      "id": "manak-chaupar-corner-tall",
+      "match": {
+        "worldRect": [940, 1820, 1060, 1880],
+        "p": 0.8
+      },
+      "ops": {
+        "hSet": 1280,
+        "f": 4,
+        "rt": "pink_plaster",
+        "rc": "#b06a4a"
+      }
+    },
+    {
+      "id": "miroad-modern",
+      "_comment": "MI Road modern edge (ribbon measured x[435..660] z[3000..3130], widened to block faces): commercial facades, shopfront_v2 ground floors, 3-5 floors, cool cream/grey palette.",
+      "match": {
+        "worldRect": [420, 2980, 680, 3150]
+      },
+      "ops": {
+        "t": "commercial",
+        "g": "shopfront_v2",
+        "f": 4,
+        "hSet": 1300,
+        "rt": "gravel_flat",
+        "c": {
+          "palette": ["#cfc8bc", "#b8b2a8", "#a8a49c", "#d8d0c2", "#9aa4ac"],
+          "jitter": 0.04
+        },
+        "rc": {
+          "palette": ["#8a8580", "#7e7a76", "#6a7078"],
+          "jitter": 0.04
+        }
+      }
+    },
+    {
+      "id": "miroad-modern-glass",
+      "_comment": "25% of MI Road stock gets office_glass (post-1960 towers), 5 floors.",
+      "match": {
+        "worldRect": [420, 2980, 680, 3150],
+        "p": 0.25
+      },
+      "ops": {
+        "t": "office_glass",
+        "f": 5,
+        "hSet": 1600,
+        "rt": "gravel_flat"
+      }
+    },
+    {
+      "id": "rajmandir-block",
+      "_comment": "Rajmandir Cinemas (162,2949) + Mani Mahal tall block (73,2853): landmark MI Road edge towers.",
+      "match": {
+        "worldRect": [60, 2820, 200, 3020]
+      },
+      "ops": {
+        "t": "commercial",
+        "g": "shopfront_v2",
+        "hSet": 1500,
+        "f": 4,
+        "rt": "gravel_flat",
+        "c": { "palette": ["#cfc8bc", "#b8b2a8"], "jitter": 0.04 }
+      }
+    },
+    {
+      "id": "monument-sandstone-roofs",
+      "_comment": "Monuments (effective tile red_sandstone — the up/hx records): sandstone_slab roofs + deep terracotta roof color.",
+      "match": {
+        "tile": ["red_sandstone"]
+      },
+      "ops": {
+        "rt": "sandstone_slab",
+        "rc": "#b8836a"
+      }
+    },
+    {
+      "id": "religious-temple-accent",
+      "_comment": "Named mandirs get weathered_white + chhatri polish (contrast accents in the pink sea).",
+      "match": { "nm": "mandir" },
+      "ops": {
+        "t": "weathered_white",
+        "rt": "sandstone_slab",
+        "ch": 2,
+        "r": 6
+      }
+    },
+    {
+      "id": "school-civic-cream",
+      "_comment": "Schools/colleges — institutional cream plaster + gravel roofs.",
+      "match": { "nm": "school" },
+      "ops": {
+        "t": "plaster_cream",
+        "rt": "gravel_flat",
+        "c": { "palette": ["#e8dcc4", "#ddd2b8", "#e6cfa8"], "jitter": 0.03 }
+      }
+    }
+  ],
+  "overrides": [
+    {
+      "chunk": "c12_17",
+      "xy": [1183.7, 2995.6],
+      "radius": 30,
+      "_comment": "Albert Hall chhatri ring polish: ch 4 verified + dome color",
+      "ops": { "ch": 4, "rc": "#b8836a", "rt": "sandstone_slab" }
+    },
+    {
+      "chunk": "c13_15",
+      "xy": [1496.1, 2374.7],
+      "radius": 25,
+      "_comment": "Sanganeri Gate: crenellated parapet + chhatri pair",
+      "ops": { "cr": 1, "ch": 2, "hSet": 1500, "f": 4, "t": "red_sandstone", "rt": "sandstone_slab", "r": 6 }
+    },
+    {
+      "chunk": "c11_16",
+      "xy": [712.9, 2525.1],
+      "radius": 25,
+      "_comment": "Ajmeri Gate records: crenellated parapets",
+      "ops": { "cr": 1, "ch": 2, "t": "red_sandstone", "rt": "sandstone_slab", "r": 6 }
+    },
+    {
+      "chunk": "c10_13",
+      "xy": [335.2, 1554.8],
+      "radius": 25,
+      "_comment": "Chandpol Gate site: gate-front rows read the gate approach",
+      "ops": { "cr": 1, "t": "red_sandstone", "rt": "sandstone_slab", "hSet": 1100, "f": 3, "r": 6 }
+    },
+    {
+      "chunk": "c11_15",
+      "xy": [651.1, 2038.0],
+      "radius": 25,
+      "_comment": "New Gate site",
+      "ops": { "cr": 1, "t": "red_sandstone", "rt": "sandstone_slab", "hSet": 1100, "f": 3, "r": 6 }
+    },
+    {
+      "chunk": "c12_16",
+      "xy": [813.1, 2426.7],
+      "radius": 25,
+      "_comment": "Ghat Gate site",
+      "ops": { "cr": 1, "t": "red_sandstone", "rt": "sandstone_slab", "hSet": 1100, "f": 3, "r": 6 }
+    },
+    {
+      "chunk": "c11_14",
+      "xy": [776.4, 1620.8],
+      "radius": 15,
+      "_comment": "Iswari Lat (Swargasuli tower): tall red sandstone victory tower, crenellated crown",
+      "ops": { "t": "red_sandstone", "rt": "sandstone_slab", "cr": 1, "ch": 0, "hSet": 2000, "f": 6, "r": 6, "rc": "#b8836a" }
+    },
+    {
+      "chunk": "c12_14",
+      "xy": [988.0, 1608.9],
+      "radius": 20,
+      "_comment": "Tripolia Gate approach rows",
+      "ops": { "t": "red_sandstone", "rt": "sandstone_slab", "cr": 1, "hSet": 1100, "f": 3, "r": 6 }
+    },
+    {
+      "chunk": "c12_13",
+      "xy": [1000.5, 1402.8],
+      "radius": 130,
+      "_comment": "City Palace complex: unify with red sandstone + monument role (chhatri display) + sandstone roofs",
+      "ops": { "t": "red_sandstone", "rt": "sandstone_slab", "r": 6, "rc": "#b8836a" }
+    },
+    {
+      "chunk": "c12_13",
+      "xy": [1114.7, 1477.2],
+      "radius": 60,
+      "_comment": "Jantar Mantar instruments zone: weathered white masonry bases + monument role; GLB dials land here",
+      "ops": { "t": "weathered_white", "rt": "sandstone_slab", "r": 6, "rc": "#c8b8a0" }
+    },
+    {
+      "chunk": "c12_13",
+      "xy": [1073, 1498],
+      "radius": 12,
+      "_comment": "Ram Yantra pair monument treatment (low cylinders)",
+      "ops": { "t": "weathered_white", "r": 6, "hSet": 300 }
+    },
+    {
+      "chunk": "c13_13",
+      "xy": [1392.6, 1452.2],
+      "radius": 30,
+      "_comment": "Badi Chaupar ceremonial square rows",
+      "ops": { "t": "pink_jharokha", "f": 3, "hSet": 1050, "rt": "pink_plaster", "ch": 1 }
+    }
+  ],
+  "suppress": [
+    { "xy": [1359.6, 1476.9], "radius": 40, "_comment": "Hawa Mahal GLB site (hx strip handled by a3_heroes.py)" },
+    { "xy": [1114.7, 1477.2], "radius": 45, "_comment": "Jantar Mantar instrument GLB site" }
+  ]
+}
