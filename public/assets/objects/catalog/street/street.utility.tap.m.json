@@ -1,0 +1,333 @@
+{
+  "id": "street.utility.tap.m",
+  "label": "Metered Civic Water-Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "water",
+    "class:default"
+  ],
+  "bbox": [
+    0.63,
+    1.085,
+    0.61
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#5682a3",
+      "roughness": 0.52,
+      "metalness": 0.62
+    },
+    {
+      "tex": "street/stone_kota_wet_a",
+      "color": "#6d7874",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/corrugated_galv_a",
+      "color": "#9ea6aa",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dde0",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "phed_blue_meter",
+      "partColors": [
+        null,
+        "#5682a3",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_meter_box",
+      "partColors": [
+        null,
+        "#7a8288",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow_meter_box",
+      "partColors": [
+        "#a8a397",
+        "#c9a336",
+        "#58635f",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.07,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.96,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        -0.14
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        1.055,
+        -0.14
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.26,
+        0.18
+      ],
+      "pos": [
+        0.22,
+        0.56,
+        -0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.015
+      ],
+      "pos": [
+        0.22,
+        0.58,
+        -0.045
+      ],
+      "seg": 8,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.22
+      ],
+      "pos": [
+        0.18,
+        0.34,
+        -0.14
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -0.013
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.009,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.742,
+        0.072
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.009,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.782,
+        0.032
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.796,
+        0.032
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.07,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.96,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        -0.14
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.26,
+        0.18
+      ],
+      "pos": [
+        0.22,
+        0.56,
+        -0.14
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.07,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.96,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        -0.14
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Metered PHED civic water connection post (~1.08m tall) with side-mounted lockable steel meter box, dial window, chrome tap, and wet Kota splash slab."
+}

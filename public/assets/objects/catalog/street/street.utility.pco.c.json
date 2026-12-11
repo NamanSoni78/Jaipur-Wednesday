@@ -1,0 +1,332 @@
+{
+  "id": "street.utility.pco.c",
+  "label": "Twin-Hood PCO Street Kiosk",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "pco",
+    "telecom",
+    "class:detail"
+  ],
+  "bbox": [
+    1.53,
+    2.24,
+    0.79
+  ],
+  "materials": [
+    {
+      "tex": "street/pco_yellow_worn_a",
+      "color": "#e0b024",
+      "roughness": 0.5,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/pco_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#2f3238",
+      "roughness": 0.68,
+      "metalness": 0.65
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/postbox_red_worn_a",
+      "color": "#c43028",
+      "roughness": 0.48,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_yellow",
+      "partColors": [
+        "#e0b024",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_aged",
+      "partColors": [
+        "#c49424",
+        null,
+        "#3d4045",
+        "#a8a397",
+        null
+      ]
+    },
+    {
+      "name": "blue_yellow_bsnl",
+      "partColors": [
+        "#2c6ca3",
+        null,
+        null,
+        null,
+        "#e0b024"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.08,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        -0.01
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        2.06
+      ],
+      "pos": [
+        0.62,
+        1.07,
+        -0.17
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.22,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.05,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        2.21,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.94,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.17
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.74,
+        0.44
+      ],
+      "pos": [
+        0.64,
+        1.44,
+        0.05
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.74,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.44,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.3,
+        0.14
+      ],
+      "pos": [
+        0.32,
+        1.42,
+        -0.07
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.19,
+        0.05
+      ],
+      "pos": [
+        0.19,
+        1.42,
+        -0.05
+      ],
+      "mat": 4,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.08,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        -0.01
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.22,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.05,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        2.21,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.94,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.17
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.08,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        -0.01
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.22,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.94,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.17
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Free-standing twin-booth STD/ISD/PCO street kiosk (1.52m x 2.24m x 0.78m) once common outside Jaipur Sindhi Camp bus stand and commercial squares."
+}

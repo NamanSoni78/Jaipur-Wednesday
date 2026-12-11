@@ -1,0 +1,266 @@
+{
+  "id": "street.utility.pyau.j",
+  "label": "Corner-Shop Terracotta Matka on Brick Ring",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "pyau",
+    "water",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.55,
+    0.8329,
+    0.55
+  ],
+  "materials": [
+    {
+      "tex": "street/brick_masonry_worn_a",
+      "color": "#b3664f",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/terracotta_pot_a",
+      "color": "#c46542",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dde0",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_brick_clay",
+      "partColors": [
+        "#b3664f",
+        "#c46542",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "pink_plaster_ring",
+      "partColors": [
+        "#d48276",
+        "#ba5c3c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lime_brick_ring",
+      "partColors": [
+        "#d6cfc0",
+        "#cc704b",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.27,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.032,
+        0.08
+      ],
+      "pos": [
+        0.18,
+        0.42,
+        0.12
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0864,
+          0.0108
+        ],
+        [
+          0.1674,
+          0.0972
+        ],
+        [
+          0.189,
+          0.2052
+        ],
+        [
+          0.1512,
+          0.3024
+        ],
+        [
+          0.081,
+          0.3672
+        ],
+        [
+          0.1026,
+          0.4104
+        ],
+        [
+          0.0886,
+          0.4212
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0486,
+        0.1026,
+        0.041
+      ],
+      "pos": [
+        0.0,
+        0.8074,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.27,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0864,
+          0.0108
+        ],
+        [
+          0.189,
+          0.2052
+        ],
+        [
+          0.1512,
+          0.3024
+        ],
+        [
+          0.1026,
+          0.4104
+        ],
+        [
+          0.0886,
+          0.4212
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.27,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Humble Jaipur kirana-shop corner hospitality (~82cm tall): a single generous terracotta matka seated on a circular brick-and-mortar ring with an inverted clay bowl lid and steel tumbler."
+}

@@ -1,0 +1,331 @@
+{
+  "id": "street.utility.hydrant.i",
+  "label": "Jaipur-Pink Heritage Zone Fire Hydrant",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "hydrant",
+    "heritage",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.45,
+    0.935,
+    0.45
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#d47368",
+      "roughness": 0.56,
+      "metalness": 0.58
+    },
+    {
+      "tex": "street/stone_sandstone_jaipur_a",
+      "color": "#d18e76",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d47368",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_heritage",
+      "partColors": [
+        "#c46252",
+        "#c9836b",
+        null
+      ]
+    },
+    {
+      "name": "geru_ochre",
+      "partColors": [
+        "#bf593f",
+        "#d6947c",
+        "#c99b3c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.09,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.13
+        ],
+        [
+          0.13,
+          0.133
+        ],
+        [
+          0.125,
+          0.18
+        ],
+        [
+          0.092,
+          0.22
+        ],
+        [
+          0.09,
+          0.64
+        ],
+        [
+          0.12,
+          0.68
+        ],
+        [
+          0.11,
+          0.78
+        ],
+        [
+          0.07,
+          0.85
+        ],
+        [
+          0.0,
+          0.88
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.905,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.08
+      ],
+      "pos": [
+        0.125,
+        0.56,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.026
+      ],
+      "pos": [
+        0.165,
+        0.56,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.11
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.09,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.13
+        ],
+        [
+          0.125,
+          0.18
+        ],
+        [
+          0.092,
+          0.22
+        ],
+        [
+          0.12,
+          0.68
+        ],
+        [
+          0.11,
+          0.78
+        ],
+        [
+          0.0,
+          0.88
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.09,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.13
+        ],
+        [
+          0.092,
+          0.22
+        ],
+        [
+          0.12,
+          0.68
+        ],
+        [
+          0.0,
+          0.88
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Walled City Jaipur heritage-zone fire hydrant (Johari Bazar / Sireh Deori Bazar, ~93cm tall), painted Jaipur terracotta-pink on a stepped sandstone plinth with brass outlets."
+}

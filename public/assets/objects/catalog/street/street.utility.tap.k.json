@@ -1,0 +1,277 @@
+{
+  "id": "street.utility.tap.k",
+  "label": "Bare Galvanized Pipe Tap on Concrete Block",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "water",
+    "class:default"
+  ],
+  "bbox": [
+    0.51,
+    0.825,
+    0.51
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/corrugated_galv_a",
+      "color": "#9ea6aa",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "street/stone_kota_wet_a",
+      "color": "#6d7874",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_raw",
+      "partColors": [
+        "#b0aba0",
+        "#9ea6aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_pipe",
+      "partColors": [
+        "#9e988c",
+        "#8c6952",
+        "#58635f",
+        "#b38a36"
+      ]
+    },
+    {
+      "name": "painted_blue_pipe",
+      "partColors": [
+        "#b5b0a5",
+        "#4c7c9e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.07,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        -0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        -0.06
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        -0.06
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        -0.033
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        0.01
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.009,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.762,
+        0.052
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.009,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.802,
+        0.012
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.816,
+        0.012
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.07,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        -0.06
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.07,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        -0.06
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Minimalist basti / roadside 1-inch galvanized iron standpipe tap (~84cm tall) cast into a rough concrete collar block over a wet splash pad."
+}

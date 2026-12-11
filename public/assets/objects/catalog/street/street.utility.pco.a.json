@@ -1,0 +1,501 @@
+{
+  "id": "street.utility.pco.a",
+  "label": "Iconic Yellow-Red STD/ISD/PCO Telephone Booth",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "pco",
+    "telecom",
+    "jaipur",
+    "class:detail"
+  ],
+  "bbox": [
+    1.11,
+    2.335,
+    1.11
+  ],
+  "materials": [
+    {
+      "tex": "street/pco_yellow_worn_a",
+      "color": "#e0b024",
+      "roughness": 0.5,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/pco_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.42,
+      "metalness": 0.15
+    },
+    {
+      "color": "#cbe2e8",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "double"
+    },
+    {
+      "color": "#f2fbff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#d8f2ff",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#282a2e",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_pco_yellow",
+      "partColors": [
+        "#e0b024",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_yellow",
+      "partColors": [
+        "#cfb14a",
+        null,
+        null,
+        null,
+        "#a8a397",
+        null
+      ]
+    },
+    {
+      "name": "mustard_worn",
+      "partColors": [
+        "#c79622",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.08,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.02,
+        0.07
+      ],
+      "pos": [
+        0.46,
+        1.09,
+        0.46
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.02,
+        0.07
+      ],
+      "pos": [
+        0.46,
+        1.09,
+        -0.46
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.72,
+        0.86
+      ],
+      "pos": [
+        0.46,
+        0.44,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.72,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        -0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.18
+      ],
+      "pos": [
+        0.46,
+        1.4,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        -0.46
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.88,
+        0.04
+      ],
+      "pos": [
+        0.36,
+        1.04,
+        0.46
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        0.46
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.66,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.22
+      ],
+      "pos": [
+        0.28,
+        1.08,
+        0.49
+      ],
+      "seg": 5,
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.24,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.535
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.06,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.26
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.14,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.11,
+        -0.28
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        -0.28
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        0.26,
+        1.1,
+        -0.32
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.08,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.72,
+        0.86
+      ],
+      "pos": [
+        0.46,
+        0.44,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.72,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        -0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.24,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.06,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.08,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.24,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.06,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      2.0,
+      0
+    ]
+  },
+  "notes": "Ref: Iconic Indian STD/ISD/PCO glass-and-metal street telephone cabin (1.10m x 2.33m x 1.10m) — yellow frame, STD/ISD/PCO red-yellow header signage, interior phone & billing meter, and glowing overhead fluorescent tube light."
+}

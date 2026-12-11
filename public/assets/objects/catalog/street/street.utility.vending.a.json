@@ -1,0 +1,288 @@
+{
+  "id": "street.utility.vending.a",
+  "label": "India Post Stamp & Coin Vending Kiosk",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "vending",
+    "postbox",
+    "class:default"
+  ],
+  "bbox": [
+    0.77,
+    1.685,
+    0.61
+  ],
+  "materials": [
+    {
+      "tex": "street/postbox_red_worn_a",
+      "color": "#c42b24",
+      "roughness": 0.48,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/pco_yellow_worn_a",
+      "color": "#e3b424",
+      "roughness": 0.5,
+      "metalness": 0.55
+    },
+    {
+      "color": "#c4f2ff",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#5cd6ff",
+      "emissiveIntensity": 2.0
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#2d3238",
+      "roughness": 0.45,
+      "metalness": 0.68
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dde0",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "india_post_red_yellow",
+      "partColors": [
+        "#c42b24",
+        "#e3b424",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "deep_red_ochre",
+      "partColors": [
+        "#a3201c",
+        "#d49f22",
+        null,
+        null,
+        "#a8a397",
+        null
+      ]
+    },
+    {
+      "name": "modern_crimson",
+      "partColors": [
+        "#d1362a",
+        "#ebd044",
+        null,
+        "#22262b",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.08,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        1.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.83,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.14,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.84,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.255
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.24,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.28,
+        0.272
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.16,
+        0.025
+      ],
+      "pos": [
+        -0.12,
+        1.0,
+        0.272
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.2,
+        0.025
+      ],
+      "pos": [
+        0.14,
+        1.0,
+        0.272
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.12,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.265
+      ],
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.08,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        1.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.83,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.14,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.08,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        1.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.83,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      1.28,
+      0.29
+    ]
+  },
+  "notes": "Ref: India Post automated stamp & postcard vending kiosk (0.76m x 1.68m x 0.60m, MI Road GPO / Jaipur Junction), with red cabinet, yellow visor, emissive LCD display, coin acceptor, and stainless dispenser tray."
+}

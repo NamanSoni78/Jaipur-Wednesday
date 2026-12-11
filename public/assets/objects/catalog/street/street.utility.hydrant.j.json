@@ -1,0 +1,291 @@
+{
+  "id": "street.utility.hydrant.j",
+  "label": "Capped Dry-Riser Wall-Side Inlet Pillar",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "hydrant",
+    "class:default"
+  ],
+  "bbox": [
+    0.43,
+    0.995,
+    0.3776
+  ],
+  "materials": [
+    {
+      "tex": "street/postbox_red_worn_a",
+      "color": "#bf2822",
+      "roughness": 0.48,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#2d2f34",
+      "roughness": 0.68,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dde0",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "fire_red",
+      "partColors": [
+        "#bf2822",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "signal_crimson",
+      "partColors": [
+        "#a11e1a",
+        "#bf943c",
+        null,
+        "#222428",
+        null
+      ]
+    },
+    {
+      "name": "weathered_red",
+      "partColors": [
+        "#a84032",
+        null,
+        "#a6a094",
+        null,
+        "#bcc2c7"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.06,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.0238
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.72,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.0238
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.805,
+        -0.0238
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.46,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.1012
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.09
+      ],
+      "pos": [
+        0.075,
+        0.38,
+        0.1262
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.025
+      ],
+      "pos": [
+        0.075,
+        0.38,
+        0.1713
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.1113
+      ],
+      "seg": 8,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.91,
+        -0.0438
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.06,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.0238
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.72,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.0238
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.05,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.805,
+        -0.0238
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.06,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.0238
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.72,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.0238
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Indian IS 904 two-way fire brigade breeching inlet / dry-riser pillar box (~99cm tall) placed at building perimeters and markets, with twin capped brass couplings and pressure gauge."
+}

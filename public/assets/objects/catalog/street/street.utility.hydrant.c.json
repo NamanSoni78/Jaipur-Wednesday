@@ -1,0 +1,326 @@
+{
+  "id": "street.utility.hydrant.c",
+  "label": "Single-Standpipe Vertical Fire Hydrant",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "hydrant",
+    "class:default"
+  ],
+  "bbox": [
+    0.31,
+    1.011,
+    0.3358
+  ],
+  "materials": [
+    {
+      "tex": "street/postbox_red_worn_a",
+      "color": "#c22b24",
+      "roughness": 0.48,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#8f241e",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#c22b24",
+        null,
+        null,
+        "#8f241e"
+      ]
+    },
+    {
+      "name": "bright_crimson",
+      "partColors": [
+        "#d43b2c",
+        null,
+        "#d4a848",
+        "#303236"
+      ]
+    },
+    {
+      "name": "weathered_oxide",
+      "partColors": [
+        "#96362b",
+        "#a39e94",
+        null,
+        "#45302c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.07,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        -0.0129
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.095,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.0129
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        -0.0129
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.078,
+        0.078,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.89,
+        -0.0129
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.0771
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        65.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.735,
+        0.1321
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        65.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.945,
+        -0.0129
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.995,
+        -0.0129
+      ],
+      "seg": 8,
+      "mat": 3,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.016,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.995,
+        -0.0129
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.016,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.995,
+        -0.0129
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.07,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        -0.0129
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.095,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.0129
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        -0.0129
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.995,
+        -0.0129
+      ],
+      "seg": 4,
+      "mat": 3,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.07,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        -0.0129
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        -0.0129
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Indian IS 5290 single-outlet standpipe hydrant (~1.01m tall) common in Jaipur commercial complexes, hospital yards, and narrow bazaar lanes. Features angled 63mm brass landing valve and top spoked handwheel."
+}

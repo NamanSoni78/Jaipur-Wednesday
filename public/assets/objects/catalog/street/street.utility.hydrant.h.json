@@ -1,0 +1,327 @@
+{
+  "id": "street.utility.hydrant.h",
+  "label": "Twin-Valve Industrial Pillar Hydrant",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "hydrant",
+    "industrial",
+    "class:default"
+  ],
+  "bbox": [
+    0.48,
+    0.895,
+    0.37
+  ],
+  "materials": [
+    {
+      "tex": "street/postbox_red_worn_a",
+      "color": "#ba2820",
+      "roughness": 0.48,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#2d3035",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "industrial_red",
+      "partColors": [
+        "#ba2820",
+        null,
+        null,
+        "#2d3035"
+      ]
+    },
+    {
+      "name": "factory_red_yellow",
+      "partColors": [
+        "#c73228",
+        null,
+        "#d4a644",
+        "#d9a824"
+      ]
+    },
+    {
+      "name": "oxide_grey",
+      "partColors": [
+        "#8c3128",
+        "#9c988e",
+        null,
+        "#42464d"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.07,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.125,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.1
+      ],
+      "pos": [
+        0.17,
+        0.7,
+        0.07
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.12
+      ],
+      "pos": [
+        0.15,
+        0.81,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.02
+      ],
+      "pos": [
+        0.15,
+        0.88,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3,
+      "capped": false,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.15,
+        0.88,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.07,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.125,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.07,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    }
+  ],
+  "notes": "Ref: Industrial twin-head fire hydrant (VKI / Sitapura industrial estate style in Jaipur, ~90cm tall) with T-manifold, dual brass landing valves and twin spoked handwheels."
+}

@@ -1,0 +1,292 @@
+{
+  "id": "street.utility.pyau.f",
+  "label": "Steel-Cage Electric Chilled Water Cooler",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "pyau",
+    "water",
+    "class:detail"
+  ],
+  "bbox": [
+    1.11,
+    1.64,
+    0.85
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dde0",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#3b6b8f",
+      "roughness": 0.56,
+      "metalness": 0.58
+    },
+    {
+      "tex": "street/wire_mesh_cutout",
+      "color": "#5a6369",
+      "roughness": 0.65,
+      "metalness": 0.6,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_cage",
+      "partColors": [
+        null,
+        "#3b6b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green_cage",
+      "partColors": [
+        null,
+        "#366b4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_grey_cage",
+      "partColors": [
+        "#c2c8cc",
+        "#6b6660",
+        "#735a4b",
+        "#a39d90"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.1,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        1.24,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.06,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.3
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.08
+      ],
+      "pos": [
+        0.2,
+        0.86,
+        0.3
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.5,
+        0.045
+      ],
+      "pos": [
+        0.5,
+        0.85,
+        0.37
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.5,
+        0.045
+      ],
+      "pos": [
+        0.5,
+        0.85,
+        -0.37
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.05,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.37
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.72,
+        1.44
+      ],
+      "pos": [
+        0.5,
+        0.86,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.98,
+        1.44
+      ],
+      "pos": [
+        0.0,
+        0.86,
+        -0.37
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.1,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        1.24,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.1,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        1.24,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Commercial Indian stainless-steel chilled water cooler (1.10m x 1.64m x 0.84m) enclosed inside a welded angle-iron & wire-mesh anti-theft security cage, ubiquitous outside Jaipur shops, banks, and temples."
+}
