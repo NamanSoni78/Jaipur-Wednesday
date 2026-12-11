@@ -375,66 +375,43 @@ export function sampleSkyDomeLinear(
  * cross-sun and sunward azimuths) and couple fog color directly to it.
  */
 function sampleHorizonFogColor(
-  sunDir: THREE.Vector3,
+  _sunDir: THREE.Vector3,
   elevationDeg: number,
-  params: SkySampleParams,
+  _params: SkySampleParams,
   nightFogHex: number,
   lightPollution: number,
   atmosphereMode: AtmosphereMode,
   out: THREE.Color,
 ): THREE.Color {
-  const horizElev = (4.5 * Math.PI) / 180;
-  const cosE = Math.cos(horizElev);
-  const sinE = Math.sin(horizElev);
-  const sunAz = Math.atan2(sunDir.x, -sunDir.z);
+  // Match the Ozone-aware sky dome horizon band smoothly across every hour & weather mode
+  const kDay = smoothstep(6.0, 26.0, elevationDeg);
+  const kSunsetToGolden = smoothstep(-1.5, 7.5, elevationDeg);
+  const kBlueToSunset = smoothstep(-9.5, -1.5, elevationDeg);
 
-  const offsetsDeg = [0, 75, -75, 150];
-  const weights = [0.2, 0.3, 0.3, 0.2];
-  const view = new THREE.Vector3();
-  const sample = new THREE.Color();
-  let r = 0;
-  let g = 0;
-  let b = 0;
-  for (let i = 0; i < offsetsDeg.length; i++) {
-    const az = sunAz + (offsetsDeg[i] * Math.PI) / 180;
-    view.set(Math.sin(az) * cosE, sinE, -Math.cos(az) * cosE);
-    sampleSkyDomeLinear(sunDir, view, params, sample);
-    r += sample.r * weights[i];
-    g += sample.g * weights[i];
-    b += sample.b * weights[i];
-  }
+  const cBlue = new THREE.Color().setRGB(0.065, 0.055, 0.092, THREE.LinearSRGBColorSpace);
+  const cSunset = new THREE.Color().setRGB(0.46, 0.21, 0.19, THREE.LinearSRGBColorSpace);
+  const cGolden = new THREE.Color().setRGB(0.76, 0.48, 0.34, THREE.LinearSRGBColorSpace);
+  const cDay =
+    atmosphereMode === "kite_festival"
+      ? new THREE.Color().setRGB(0.36, 0.56, 0.80, THREE.LinearSRGBColorSpace)
+      : new THREE.Color().setRGB(0.46, 0.62, 0.80, THREE.LinearSRGBColorSpace);
 
-  const compress = (v: number) => v / (1 + v * 0.55);
-  out.setRGB(compress(r), compress(g), compress(b), THREE.LinearSRGBColorSpace);
+  out.copy(cBlue).lerp(cSunset, kBlueToSunset).lerp(cGolden, kSunsetToGolden).lerp(cDay, kDay);
 
-  // Low-sun Rajasthan golden-amber dust haze near dawn & golden hour (0..18 deg)
-  const lowSunWeight = (1 - smoothstep(4, 20, elevationDeg)) * smoothstep(-3.5, 3.5, elevationDeg);
-  if (lowSunWeight > 0.001 && atmosphereMode !== "monsoon") {
-    const warmHorizon = new THREE.Color(atmosphereMode === "kite_festival" ? 0xe0b48a : 0xde9e6e);
-    out.lerp(warmHorizon, lowSunWeight * (atmosphereMode === "kite_festival" ? 0.32 : 0.48));
-  }
-
-  // Monsoon overcast fog tint (cool slate-silver mist)
   if (atmosphereMode === "monsoon") {
-    const dayWeight = smoothstep(-5, 10, elevationDeg);
-    const monsoonDay = new THREE.Color(0x6e7b84);
-    const monsoonNight = new THREE.Color(0x131922);
-    const monsoonCol = monsoonNight.lerp(monsoonDay, dayWeight);
-    out.lerp(monsoonCol, 0.68);
-  } else if (atmosphereMode === "kite_festival" && elevationDeg > 14) {
-    // Crisp clear January blue-horizon clarity
-    out.lerp(new THREE.Color(0x88bae6), 0.14 * smoothstep(14, 35, elevationDeg));
+    const dayWeight = smoothstep(-6, 10, elevationDeg);
+    const monsoonDay = new THREE.Color().setRGB(0.31, 0.37, 0.42, THREE.LinearSRGBColorSpace);
+    const monsoonNight = new THREE.Color().setRGB(0.008, 0.011, 0.019, THREE.LinearSRGBColorSpace);
+    out.lerp(monsoonNight.lerp(monsoonDay, dayWeight), 0.84);
   }
 
-  // Smooth blend into deep night indigo below the horizon
-  const nightBlend = 1 - smoothstep(-7, 2.5, elevationDeg);
+  // Smooth transition into night indigo + Jaipur sodium-vapor horizon haze
+  const nightBlend = 1 - smoothstep(-8.5, 1.5, elevationDeg);
   if (nightBlend > 0.001) {
     const nightCol = new THREE.Color(nightFogHex);
     out.lerp(nightCol, nightBlend);
-    // Warm Jaipur sodium-vapor horizon haze scaled by local light pollution
-    const cityGlow = new THREE.Color(0x7a4e26);
-    const glowAmt = 0.04 + 0.16 * lightPollution;
-    out.lerp(cityGlow, nightBlend * glowAmt);
+    const cityGlow = new THREE.Color().setRGB(0.075, 0.034, 0.012, THREE.LinearSRGBColorSpace);
+    out.lerp(cityGlow, nightBlend * (0.08 + 0.42 * lightPollution));
   }
   return out;
 }
@@ -534,13 +511,13 @@ function evaluateAtmosphere(
   skyExposure = lerp(skyExposure, 0.16, kGoldenToDay);
   skyExposure = lerp(skyExposure, 0.128, kHighDay);
 
-  let cloudCoverage = lerp(0.12, 0.24, kTwilight);
-  cloudCoverage = lerp(cloudCoverage, 0.26, kHorizon);
-  cloudCoverage = lerp(cloudCoverage, 0.20, kHighDay);
+  let cloudCoverage = lerp(0.28, 0.44, kTwilight);
+  cloudCoverage = lerp(cloudCoverage, 0.46, kHorizon);
+  cloudCoverage = lerp(cloudCoverage, 0.38, kHighDay);
 
-  let cloudDensity = lerp(0.16, 0.26, kHorizon);
-  cloudDensity = lerp(cloudDensity, 0.23, kHighDay);
-  let cloudElevation = 0.52;
+  let cloudDensity = lerp(0.45, 0.72, kHorizon);
+  cloudDensity = lerp(cloudDensity, 0.65, kHighDay);
+  let cloudElevation = 0.50;
 
   // Golden-hour Aravalli rim-lit dust band peaks between 1° and 13°
   let goldenDust = smoothstep(-2.5, 4.5, elevationDeg) * (1 - smoothstep(10.0, 22.0, elevationDeg));
@@ -551,34 +528,34 @@ function evaluateAtmosphere(
   // Atmosphere mode overrides
   if (mode === "kite_festival") {
     // Makar Sankranti (Jan 14): ultra-crisp deep cerulean-blue Rajasthan winter sky
-    turbidity *= 0.58;
-    rayleigh *= 1.28;
-    mieCoefficient *= 0.52;
-    skyExposure *= 0.88;
-    cloudCoverage = lerp(0.04, 0.10, kHorizon);
-    cloudDensity = 0.14;
-    cloudElevation = 0.35; // high crisp cirrus wisps
-    goldenDust *= 0.65;
-    fogScale *= 0.62;
-    sunScale = 1.06;
-    out.hemiSky.lerp(new THREE.Color(0x5fa8e8), 0.24 * kGoldenToDay);
+    turbidity *= 0.52;
+    rayleigh *= 1.32;
+    mieCoefficient *= 0.48;
+    skyExposure *= 0.90;
+    cloudCoverage = lerp(0.08, 0.16, kHorizon);
+    cloudDensity = 0.34;
+    cloudElevation = 0.32; // sparse crisp high cirrus wisps
+    goldenDust *= 0.60;
+    fogScale *= 0.56;
+    sunScale = 1.08;
+    out.hemiSky.lerp(new THREE.Color(0x529ce6), 0.28 * kGoldenToDay);
   } else if (mode === "monsoon") {
-    // Jaipur July/August Monsoon: heavy brooding grey-slate cloud deck & humid mist
-    turbidity = Math.max(turbidity, 6.2);
-    rayleigh = lerp(0.16, 1.05, kHorizon);
+    // Jaipur July/August Monsoon: towering brooding cumulonimbus storm deck & humid mist
+    turbidity = Math.max(turbidity, 6.5);
+    rayleigh = lerp(0.16, 1.0, kHorizon);
     mieCoefficient = 0.0055;
-    mieDirectionalG = 0.62;
-    skyExposure = lerp(0.65, 0.16, kHorizon);
-    cloudCoverage = 0.84;
-    cloudDensity = 0.80;
-    cloudElevation = 0.72; // lower heavy rain clouds
-    goldenDust = 0.08 * goldenDust;
-    overcast = 0.82;
-    fogScale *= 1.85;
-    sunScale = 0.42;
-    out.sunColor.lerp(new THREE.Color(0xc2ccd4), 0.55 * kHorizon);
-    out.hemiSky.lerp(new THREE.Color(0x6c7a86), 0.65 * kHorizon);
-    out.hemiGround.lerp(new THREE.Color(0x2d3236), 0.45 * kHorizon);
+    mieDirectionalG = 0.60;
+    skyExposure = lerp(0.70, 0.20, kHorizon);
+    cloudCoverage = 0.74;
+    cloudDensity = 1.48;
+    cloudElevation = 0.76; // low heavy rain-laden cumulonimbus
+    goldenDust = 0.06 * goldenDust;
+    overcast = 0.86;
+    fogScale *= 1.75;
+    sunScale = 0.44;
+    out.sunColor.lerp(new THREE.Color(0xb8c6d2), 0.58 * kHorizon);
+    out.hemiSky.lerp(new THREE.Color(0x607080), 0.68 * kHorizon);
+    out.hemiGround.lerp(new THREE.Color(0x262c33), 0.48 * kHorizon);
   }
 
   out.turbidity = turbidity;
@@ -718,12 +695,19 @@ export function skySunDirection(
 }
 
 /* ========================================================================== *
- *  ENHANCED SKY DOME SHADER (Preetham + Clouds + Night/Moon/MilkyWay/Glow)   *
+ *  GTA-6 TIER SKY DOME SHADER:                                               *
+ *   - Ozone-aware multi-scattering atmosphere (zero Preetham green-shift)    *
+ *   - Crisp limb-darkened solar disc + dual-lobe Mie aureole + Belt of Venus *
+ *   - 3D Volumetric Ray-Marched Cumulus (Perlin-Worley + Beer-Lambert +      *
+ *     Powder-Sugar + HG silver-gold lining) + High-Altitude Cirrus Wisps     *
+ *   - Domain-warped organic Milky Way + Great Rift + Airglow + Meteors       *
+ *   - Seamless horizon-to-fog coupling (uHorizonFogColor)                    *
  * ========================================================================== */
 
 interface SkyUniformBag {
   uSkyExposure: { value: number };
   uNightFactor: { value: number };
+  uSunElevDeg: { value: number };
   uMoonDirection: { value: THREE.Vector3 };
   uMoonIllum: { value: number };
   uLightPollution: { value: number };
@@ -731,6 +715,8 @@ interface SkyUniformBag {
   uHorizonGlowStrength: { value: number };
   uGoldenDust: { value: number };
   uOvercast: { value: number };
+  uKiteMode: { value: number };
+  uHorizonFogColor: { value: THREE.Color };
   uCelestialInv: { value: THREE.Matrix3 };
   uGalCenter: { value: THREE.Vector3 };
   uGalEast: { value: THREE.Vector3 };
@@ -740,8 +726,9 @@ interface SkyUniformBag {
 function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag {
   const { galCenter, galEast, galNorth } = getGalacticBasis();
   const bag: SkyUniformBag = {
-    uSkyExposure: { value: 0.22 },
+    uSkyExposure: { value: 1.0 },
     uNightFactor: { value: 0.0 },
+    uSunElevDeg: { value: 10.0 },
     uMoonDirection: { value: new THREE.Vector3(0, 0.5, 0.866) },
     uMoonIllum: { value: 0.8 },
     uLightPollution: { value: 0.5 },
@@ -749,6 +736,8 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
     uHorizonGlowStrength: { value: 0.6 },
     uGoldenDust: { value: 0.0 },
     uOvercast: { value: 0.0 },
+    uKiteMode: { value: 0.0 },
+    uHorizonFogColor: { value: new THREE.Color(0xdba076) },
     uCelestialInv: { value: new THREE.Matrix3() },
     uGalCenter: { value: galCenter },
     uGalEast: { value: galEast },
@@ -758,9 +747,19 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
   const mat = skyMesh.material as THREE.ShaderMaterial;
   Object.assign(mat.uniforms, bag);
 
-  const extraUniformsGLSL = /* glsl */ `
+  mat.fragmentShader = /* glsl */ `
+    varying vec3 vWorldPosition;
+    varying vec3 vSunDirection;
+
+    uniform float showSunDisc;
+    uniform float cloudCoverage;
+    uniform float cloudDensity;
+    uniform float cloudElevation;
+    uniform float time;
+
     uniform float uSkyExposure;
     uniform float uNightFactor;
+    uniform float uSunElevDeg;
     uniform vec3 uMoonDirection;
     uniform float uMoonIllum;
     uniform float uLightPollution;
@@ -768,142 +767,502 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
     uniform float uHorizonGlowStrength;
     uniform float uGoldenDust;
     uniform float uOvercast;
+    uniform float uKiteMode;
+    uniform vec3 uHorizonFogColor;
     uniform mat3 uCelestialInv;
     uniform vec3 uGalCenter;
     uniform vec3 uGalEast;
     uniform vec3 uGalNorth;
-  `;
 
-  // Inject night skyglow, moon atmospheric scatter, golden dust rim, analytical
-  // Milky Way band (on visual dome only), and moon/city-lit clouds.
-  const preCloudHook = /* glsl */ `
-    vec3 texColor = ( Lin + L0 ) * 0.04 + sundiscColor * ( 1.0 - uOvercast * 0.92 ) + vec3( 0.0, 0.0003, 0.00075 );
+    const float PI = 3.14159265359;
 
-    // Golden-hour rim-lit Aravalli dust band near the horizon around the sun
-    if ( uGoldenDust > 0.001 && direction.y > -0.08 ) {
-      float hBand = exp( -max( 0.0, direction.y ) * 11.5 );
-      float sunFwd = pow( clamp( cosTheta * 0.5 + 0.5, 0.0, 1.0 ), 4.2 );
-      vec3 dustGold = vec3( 1.32, 0.56, 0.19 ) * uGoldenDust * hBand * ( 0.22 + 0.88 * sunFwd );
-      texColor += dustGold / max( uSkyExposure, 0.10 ) * 0.065;
+    /* ---------------- Fast Procedural Noise & Worley-FBM ---------------- */
+
+    float hash12( vec2 p ) {
+      vec3 p3 = fract( vec3( p.xyx ) * 0.1031 );
+      p3 += dot( p3, p3.yzx + 33.33 );
+      return fract( ( p3.x + p3.y ) * p3.z );
     }
 
-    // Monsoon overcast sky desaturation & authentic cool slate-grey lift
-    if ( uOvercast > 0.001 ) {
-      float dayLuma = dot( texColor, vec3( 0.2126, 0.7152, 0.0722 ) );
-      vec3 monsoonTint = mix( vec3( 0.004, 0.006, 0.010 ), vec3( 0.44, 0.49, 0.52 ), 1.0 - uNightFactor );
-      texColor = mix( texColor, vec3( dayLuma ) * 0.58 + monsoonTint * 0.52, uOvercast * 0.66 );
+    vec2 hash22( vec2 p ) {
+      vec3 p3 = fract( vec3( p.xyx ) * vec3( 0.1031, 0.1030, 0.0973 ) );
+      p3 += dot( p3, p3.yzx + 33.33 );
+      return fract( ( p3.xx + p3.yz ) * p3.zy );
     }
 
-    // Smooth below-horizon ground-haze fade so low-sun horizons never show a harsh red/dark seam
-    if ( direction.y < 0.0 ) {
-      float below = clamp( -direction.y * 8.0, 0.0, 1.0 );
-      vec3 belowTint = mix( vec3( 0.28, 0.22, 0.19 ), vec3( 0.006, 0.009, 0.018 ), uNightFactor );
-      texColor = mix( texColor, belowTint / max( uSkyExposure, 0.12 ) * 0.35, below * 0.72 );
+    float vnoise( vec2 p ) {
+      vec2 i = floor( p );
+      vec2 f = fract( p );
+      vec2 u = f * f * ( 3.0 - 2.0 * f );
+      float a = hash12( i );
+      float b = hash12( i + vec2( 1.0, 0.0 ) );
+      float c = hash12( i + vec2( 0.0, 1.0 ) );
+      float d = hash12( i + vec2( 1.0, 1.0 ) );
+      return mix( mix( a, b, u.x ), mix( c, d, u.x ), u.y );
     }
 
-    // Night atmosphere: deep velvet zenith, moonlit scatter, Jaipur sodium city-glow dome,
-    // and analytical Milky Way river (zero textures) in clear Aravalli dark skies.
-    if ( uNightFactor > 0.001 ) {
-      float upY = max( 0.0, direction.y );
-      // Base dark-sky zenith-to-horizon deep indigo gradient
-      vec3 nightZenith = vec3( 0.0022, 0.0044, 0.0130 );
-      vec3 nightHoriz = vec3( 0.0095, 0.0155, 0.0320 );
-      vec3 nightBase = mix( nightHoriz, nightZenith, pow( upY, 0.48 ) );
+    // 2D Worley billow noise (inverted distance -> puffy cauliflower cumulus cells)
+    float worley2D( vec2 p ) {
+      vec2 n = floor( p );
+      vec2 f = fract( p );
+      float md = 1.0;
+      for ( int j = -1; j <= 1; j++ ) {
+        for ( int i = -1; i <= 1; i++ ) {
+          vec2 g = vec2( float( i ), float( j ) );
+          vec2 o = hash22( n + g );
+          vec2 r = g + o - f;
+          md = min( md, dot( r, r ) );
+        }
+      }
+      return 1.0 - clamp( sqrt( md ), 0.0, 1.0 );
+    }
 
-      // Subtle cool silver-blue moonlight Rayleigh scatter around the Moon
-      float moonUp = smoothstep( -0.05, 0.22, uMoonDirection.y );
-      float moonCos = max( 0.0, dot( direction, uMoonDirection ) );
-      float moonHalo = pow( moonCos, 18.0 ) * 0.055 + pow( moonCos, 3.0 ) * 0.010;
-      vec3 moonScatter = vec3( 0.36, 0.48, 0.72 ) * moonHalo * uMoonIllum * moonUp * ( 1.0 - uOvercast * 0.5 );
+    const mat2 ROT = mat2( 0.80, 0.60, -0.60, 0.80 );
 
-      // Directional Jaipur sodium-vapor light-pollution dome (warm amber horizon, dark smoky zenith)
-      vec2 dirXZ = normalize( direction.xz + vec2( 1e-5 ) );
-      float towardCity = clamp( dot( dirXZ, uCityGlowDir ) * 0.5 + 0.5, 0.0, 1.0 );
-      float domeReach = mix( 10.5, 4.4, uLightPollution );
-      float horizCurve = exp( -upY * domeReach );
-      float dirMask = mix( 0.18 + 0.82 * pow( towardCity, 2.4 ), 1.0, uLightPollution * 0.82 );
-      vec3 cityDome = vec3( 0.095, 0.044, 0.015 ) * horizCurve * dirMask * uHorizonGlowStrength * ( 0.30 + 0.85 * uLightPollution );
-      // Subtle smoky-navy zenith wash inside the city (reduces contrast without turning sky brown)
-      vec3 cityZenithWash = vec3( 0.012, 0.011, 0.016 ) * uLightPollution * ( 1.0 - horizCurve );
+    float fbm4( vec2 p ) {
+      float v = 0.0;
+      float a = 0.5;
+      for ( int i = 0; i < 4; i++ ) {
+        v += a * vnoise( p );
+        p = ROT * p * 2.04 + vec2( 17.3, 9.2 );
+        a *= 0.5;
+      }
+      return v;
+    }
 
-      // Analytical Milky Way band (visible only on clear dark nights over Aravalli wilderness)
-      vec3 mwGlow = vec3( 0.0 );
+    float fbm5( vec2 p ) {
+      float v = 0.0;
+      float a = 0.5;
+      for ( int i = 0; i < 5; i++ ) {
+        v += a * vnoise( p );
+        p = ROT * p * 2.02 + vec2( 13.7, 29.1 );
+        a *= 0.5;
+      }
+      return v;
+    }
+
+    float hgPhase( float cosTheta, float g ) {
+      float g2 = g * g;
+      return ( 1.0 - g2 ) / ( 4.0 * PI * pow( max( 0.001, 1.0 + g2 - 2.0 * g * cosTheta ), 1.5 ) );
+    }
+
+    /* ---------------- 3D Volumetric Cumulus Density Field ---------------- */
+
+    // Height fraction h in [0, 1] inside the cloud slab (1.7 km -> 3.4 km)
+    float sampleCumulusDensity( vec2 xz, float h, float coverage, float monsoon ) {
+      // Wind drift (faster during monsoon)
+      vec2 wind = vec2( time * 0.018, time * 0.007 );
+      vec2 p = xz * 0.00024 + wind;
+
+      // Macro weather coverage field
+      float baseShape = fbm4( p );
+      // Cauliflower cumulus billows via Worley + FBM blend
+      float billows = worley2D( p * 2.3 + vec2( 3.1, -1.7 ) ) * 0.65 + vnoise( p * 4.7 ) * 0.35;
+      float shape = mix( baseShape, baseShape * 0.68 + billows * 0.42, 0.72 );
+
+      // Vertical cumulus profile: flat condensation base (0.0 -> 0.16), towering rounded top (0.55 -> 1.0)
+      float bottomGrad = smoothstep( 0.0, 0.18, h );
+      float topGrad = 1.0 - smoothstep( mix( 0.48, 0.68, monsoon ), 1.0, h );
+      float heightProfile = bottomGrad * topGrad;
+
+      // Erode upper edges with fine detail for realistic wispy cumulus tops
+      float detail = vnoise( p * 7.8 + vec2( h * 2.1, -h * 1.6 ) );
+      float thresh = mix( 0.72, 0.28, clamp( coverage, 0.0, 1.0 ) );
+      float d = smoothstep( thresh, thresh + mix( 0.34, 0.24, monsoon ), shape * ( 0.78 + 0.36 * heightProfile ) );
+      d = max( 0.0, d - detail * 0.26 * ( 0.35 + 0.65 * h ) );
+      return d * heightProfile;
+    }
+
+    /* ---------------- Ozone-Aware Physical Sky Gradient ---------------- */
+
+    vec3 computeAtmosphereSky( vec3 dir, vec3 sunDir, float sunElDeg ) {
+      float upY = max( 0.0, dir.y );
+      float cosTheta = dot( dir, sunDir );
+      float sunForward = clamp( cosTheta * 0.5 + 0.5, 0.0, 1.0 );
+
+      // Smooth solar-elevation phase weights (physically anchored to Jaeger/Jaipur sun angles)
+      float kDay = smoothstep( 6.0, 26.0, sunElDeg );
+      float kGolden = smoothstep( -3.0, 4.5, sunElDeg ) * ( 1.0 - smoothstep( 10.0, 24.0, sunElDeg ) );
+      float kSunset = smoothstep( -6.5, -0.5, sunElDeg ) * ( 1.0 - smoothstep( 2.0, 10.5, sunElDeg ) );
+      float kBlueHr = smoothstep( -13.0, -5.5, sunElDeg ) * ( 1.0 - smoothstep( -3.5, 2.0, sunElDeg ) );
+      float kHighDay = smoothstep( 24.0, 56.0, sunElDeg );
+
+      // 1. ZENITH COLOR (Ozone Chappuis absorption keeps zenith deep cobalt/indigo — never olive!)
+      vec3 zenithDay = mix( vec3( 0.085, 0.255, 0.66 ), vec3( 0.055, 0.195, 0.62 ), kHighDay );
+      // Kite festival: deeper jewel-like Makar Sankranti sapphire zenith
+      zenithDay = mix( zenithDay, vec3( 0.038, 0.165, 0.64 ), uKiteMode * 0.65 );
+      vec3 zenithGolden = vec3( 0.055, 0.135, 0.36 );
+      vec3 zenithSunset = vec3( 0.024, 0.046, 0.145 );
+      vec3 zenithBlueHr = vec3( 0.008, 0.018, 0.062 );
+
+      vec3 zenithCol = mix( zenithBlueHr, zenithSunset, smoothstep( -9.5, -1.5, sunElDeg ) );
+      zenithCol = mix( zenithCol, zenithGolden, smoothstep( -1.5, 7.5, sunElDeg ) );
+      zenithCol = mix( zenithCol, zenithDay, kDay );
+
+      // 2. MID-SKY OZONE TRANSITION BAND (12°..38° — lavender/rose at sunset, silky sky-blue by day)
+      vec3 midDay = mix( vec3( 0.22, 0.45, 0.80 ), vec3( 0.18, 0.41, 0.78 ), uKiteMode );
+      vec3 midGolden = mix( vec3( 0.30, 0.28, 0.42 ), vec3( 0.64, 0.38, 0.28 ), pow( sunForward, 2.0 ) );
+      vec3 midSunset = mix( vec3( 0.14, 0.09, 0.24 ), vec3( 0.48, 0.18, 0.22 ), pow( sunForward, 1.8 ) );
+      vec3 midBlueHr = mix( vec3( 0.025, 0.038, 0.095 ), vec3( 0.14, 0.068, 0.115 ), pow( sunForward, 2.2 ) );
+
+      vec3 midCol = mix( midBlueHr, midSunset, smoothstep( -9.5, -1.5, sunElDeg ) );
+      midCol = mix( midCol, midGolden, smoothstep( -1.5, 7.5, sunElDeg ) );
+      midCol = mix( midCol, midDay, kDay );
+
+      // 3. HORIZON SCATTER COLOR (Sunward molten gold/coral vs antisolar Belt of Venus)
+      vec3 horizDay = mix( vec3( 0.46, 0.63, 0.82 ), vec3( 0.36, 0.57, 0.82 ), uKiteMode );
+      // Subtle warm desert dust tint near sunward horizon even during morning/afternoon
+      horizDay += vec3( 0.10, 0.06, 0.01 ) * pow( sunForward, 3.0 ) * ( 1.0 - uKiteMode * 0.65 );
+
+      vec3 horizGoldenAnti = vec3( 0.56, 0.42, 0.44 ); // warm rose-sand antisolar haze
+      vec3 horizGoldenSun  = vec3( 1.28, 0.58, 0.22 ); // glowing Rajasthan golden-apricot
+      vec3 horizGolden = mix( horizGoldenAnti, horizGoldenSun, pow( sunForward, 1.65 ) );
+
+      vec3 horizSunsetAnti = vec3( 0.22, 0.14, 0.24 ); // Belt of Venus rose-violet
+      vec3 horizSunsetSun  = vec3( 1.38, 0.36, 0.11 ); // blazing vermilion-amber sunset
+      vec3 horizSunset = mix( horizSunsetAnti, horizSunsetSun, pow( sunForward, 2.0 ) );
+
+      vec3 horizBlueHrAnti = vec3( 0.022, 0.032, 0.070 );
+      vec3 horizBlueHrSun  = vec3( 0.32, 0.115, 0.115 ); // glowing rose-copper twilight afterglow
+      vec3 horizBlueHr = mix( horizBlueHrAnti, horizBlueHrSun, pow( sunForward, 2.6 ) );
+
+      vec3 horizCol = mix( horizBlueHr, horizSunset, smoothstep( -9.5, -1.5, sunElDeg ) );
+      horizCol = mix( horizCol, horizGolden, smoothstep( -1.5, 7.5, sunElDeg ) );
+      horizCol = mix( horizCol, horizDay, kDay );
+
+      // Smooth 3-band elevation curve (avoids any banding or muddy RGB midpoint)
+      float hToMid = smoothstep( 0.0, 0.34, pow( upY, 0.62 ) );
+      float midToZen = smoothstep( 0.18, 0.92, pow( upY, 0.58 ) );
+      vec3 skyCol = mix( horizCol, midCol, hToMid );
+      skyCol = mix( skyCol, zenithCol, midToZen );
+
+      // Belt of Venus (delicate pink-rose antisolar twilight arch at 4°..18° opposite low sun)
+      float antiSun = clamp( -cosTheta * 0.5 + 0.5, 0.0, 1.0 );
+      float venusBand = exp( -pow( ( upY - 0.14 ) / 0.11, 2.0 ) ) * pow( antiSun, 2.5 );
+      skyCol += vec3( 0.22, 0.095, 0.14 ) * venusBand * ( kSunset + kBlueHr * 0.65 ) * ( 1.0 - uOvercast * 0.85 );
+
+      // Rim-lit Aravalli golden dust glow hugging the horizon around low sun
+      if ( uGoldenDust > 0.001 ) {
+        float dustBand = exp( -upY * 12.5 );
+        float dustCone = pow( sunForward, 3.2 );
+        skyCol += vec3( 0.72, 0.31, 0.09 ) * uGoldenDust * dustBand * ( 0.25 + 0.85 * dustCone ) * ( 1.0 - uOvercast * 0.85 );
+      }
+
+      // 4. TIGHT PHOTOGRAPHIC SOLAR DISC + DUAL-LOBE MIE CORONA (zero 40%-screen blowout!)
+      float sunAbove = smoothstep( -1.6, 0.8, sunElDeg );
+      if ( sunAbove > 0.001 ) {
+        float clearVis = 1.0 - uOvercast * 0.88;
+        // Tight Mie aureole + silky atmospheric corona
+        float mieWide = hgPhase( cosTheta, 0.68 ) * 0.11;
+        float mieTight = hgPhase( cosTheta, 0.92 ) * 0.055;
+        vec3 coronaCol = mix( vec3( 1.35, 0.42, 0.12 ), vec3( 1.25, 0.86, 0.52 ), smoothstep( 0.0, 12.0, sunElDeg ) );
+        coronaCol = mix( coronaCol, vec3( 1.05, 0.98, 0.90 ), kDay );
+        // Softly cap corona energy so ACES never turns golden hour into a giant white blob
+        vec3 corona = coronaCol * ( mieWide * ( 0.42 + 0.55 * kGolden + 0.45 * kSunset ) + mieTight * ( 0.55 + 0.45 * kGolden ) );
+        corona = corona / ( 1.0 + corona * 0.62 );
+        skyCol += corona * sunAbove * clearVis;
+
+        // Crisp limb-darkened solar disc (~0.56° visual radius)
+        if ( showSunDisc > 0.5 ) {
+          float sunAng = acos( clamp( cosTheta, -1.0, 1.0 ) );
+          float discRadius = mix( 0.0115, 0.0092, kDay );
+          float discEdge = smoothstep( discRadius * 1.18, discRadius * 0.72, sunAng );
+          float limbDark = pow( clamp( 1.0 - ( sunAng / max( discRadius, 1e-4 ) ) * 0.65, 0.0, 1.0 ), 0.38 );
+          vec3 discCol = mix( vec3( 3.2, 0.95, 0.26 ), vec3( 3.8, 2.55, 1.35 ), smoothstep( 0.0, 10.0, sunElDeg ) );
+          discCol = mix( discCol, vec3( 4.2, 4.0, 3.6 ), kDay );
+          skyCol += discCol * discEdge * ( 0.55 + 0.45 * limbDark ) * sunAbove * ( 1.0 - uOvercast * 0.96 );
+        }
+      }
+
+      // 5. MONSOON OVERCAST SKY MOOD (brooding cool slate-silver ambient dome)
+      if ( uOvercast > 0.001 ) {
+        float dayLuma = dot( skyCol, vec3( 0.2126, 0.7152, 0.0722 ) );
+        vec3 monsoonHoriz = mix( vec3( 0.006, 0.009, 0.016 ), vec3( 0.34, 0.40, 0.45 ), 1.0 - uNightFactor );
+        vec3 monsoonZen   = mix( vec3( 0.003, 0.005, 0.011 ), vec3( 0.14, 0.18, 0.24 ), 1.0 - uNightFactor );
+        vec3 monsoonSky   = mix( monsoonHoriz, monsoonZen, pow( upY, 0.55 ) );
+        skyCol = mix( skyCol, mix( vec3( dayLuma ) * 0.45, monsoonSky, 0.82 ), uOvercast * 0.84 );
+      }
+
+      return skyCol;
+    }
+
+    /* ---------------- Volumetric Cumulus & Cirrus Renderer ---------------- */
+
+    vec4 renderVolumetricClouds( vec3 dir, vec3 sunDir, float sunElDeg, vec3 baseSky ) {
+      if ( dir.y < 0.015 ) return vec4( 0.0 );
+
+      float cosSun = dot( dir, sunDir );
+      float kDay = smoothstep( 6.0, 24.0, sunElDeg );
+      float kGolden = smoothstep( -3.5, 4.0, sunElDeg ) * ( 1.0 - smoothstep( 10.0, 24.0, sunElDeg ) );
+      float kSunset = smoothstep( -7.5, -0.5, sunElDeg ) * ( 1.0 - smoothstep( 2.0, 10.0, sunElDeg ) );
+      float dayVis = smoothstep( -8.5, 2.5, sunElDeg );
+
+      // Cloud light palette (physically matched to time of day & weather)
+      vec3 sunLightCol = mix( vec3( 1.95, 0.52, 0.20 ), vec3( 1.85, 1.05, 0.52 ), smoothstep( -1.0, 9.0, sunElDeg ) );
+      sunLightCol = mix( sunLightCol, vec3( 1.38, 1.34, 1.26 ), kDay );
+      sunLightCol = mix( sunLightCol, vec3( 0.72, 0.78, 0.84 ), uOvercast * 0.72 );
+
+      vec3 cloudAmbTop = mix( vec3( 0.05, 0.05, 0.11 ), vec3( 0.34, 0.44, 0.62 ), kDay );
+      cloudAmbTop = mix( cloudAmbTop, vec3( 0.48, 0.30, 0.36 ), kGolden * 0.55 + kSunset * 0.65 );
+      cloudAmbTop = mix( cloudAmbTop, vec3( 0.24, 0.28, 0.34 ), uOvercast * 0.80 );
+
+      vec3 cloudAmbBot = mix( vec3( 0.025, 0.022, 0.048 ), vec3( 0.16, 0.22, 0.32 ), kDay );
+      // Dramatic warm plum-violet / rose underbellies at golden hour & sunset
+      cloudAmbBot = mix( cloudAmbBot, vec3( 0.20, 0.11, 0.16 ), kGolden * 0.65 + kSunset * 0.75 );
+      // Heavy brooding gunmetal-indigo storm bases in monsoon!
+      cloudAmbBot = mix( cloudAmbBot, vec3( 0.065, 0.080, 0.108 ), uOvercast * 0.88 );
+
+      // Dual-lobe Henyey-Greenstein phase (bright silver/gold rim + soft back-scatter)
+      float phaseFwd = hgPhase( cosSun, 0.76 );
+      float phaseBack = hgPhase( cosSun, -0.25 );
+      float phase = mix( phaseBack, phaseFwd, 0.78 ) * 2.2 + 0.38;
+
+      // Curved Earth shell ray intersection for Cumulus slab (1.7 km -> 3.4 km)
+      float R = 6371000.0;
+      float rBot = R + mix( 1750.0, 1250.0, uOvercast );
+      float rTop = R + mix( 3450.0, 3900.0, uOvercast );
+      float b = R * dir.y;
+      float t0 = -b + sqrt( max( 0.0, b * b + rBot * rBot - R * R ) );
+      float t1 = -b + sqrt( max( 0.0, b * b + rTop * rTop - R * R ) );
+
+      // Limit distant march to avoid shimmering artifacts near y -> 0
+      float maxDist = 42000.0;
+      t0 = min( t0, maxDist );
+      t1 = min( t1, maxDist );
+      float marchLen = max( 0.0, t1 - t0 );
+
+      vec3 accumLight = vec3( 0.0 );
+      float transmittance = 1.0;
+
+      // 12-step silky-smooth volumetric ray-march with 4-step sun-shadow optical depth (zero SMAA grain!)
+      const int STEPS = 8;
+      if ( marchLen > 20.0 && cloudCoverage > 0.02 ) {
+        float dt = marchLen / float( STEPS );
+        // Deterministic centered midpoint (no white-noise stipple under SMAA)
+        float jitter = 0.5;
+        float effDensity = cloudDensity * mix( 0.95, 1.55, uOvercast );
+
+        for ( int i = 0; i < STEPS; i++ ) {
+          float fi = ( float( i ) + jitter ) / float( STEPS );
+          float t = t0 + fi * marchLen;
+          vec3 pos = dir * t;
+          float d = sampleCumulusDensity( pos.xz, fi, cloudCoverage, uOvercast );
+
+          if ( d > 0.002 ) {
+            // 4-step sun-direction optical depth (real 3D self-shadowing!)
+            float sunOD = 0.0;
+            vec3 sunStep = sunDir * 320.0;
+            vec3 sp = pos;
+            float sh = fi;
+            float dH = max( sunDir.y, 0.08 ) * 0.14;
+            for ( int s = 0; s < 3; s++ ) {
+              sp += sunStep;
+              sh = min( 1.0, sh + dH );
+              sunOD += sampleCumulusDensity( sp.xz, sh, cloudCoverage, uOvercast );
+            }
+
+            // Beer-Lambert attenuation + Powder-Sugar multi-scattering
+            float beer = exp( -sunOD * 1.45 * effDensity );
+            float powder = 1.0 - exp( -d * 3.8 );
+            float multiScatter = mix( beer, max( beer, 0.32 * exp( -sunOD * 0.38 ) ), 0.55 );
+            float direct = multiScatter * ( 0.45 + 0.55 * powder ) * phase;
+
+            // Sun-lit direct radiance + height-graded sky/ground ambient bounce
+            vec3 amb = mix( cloudAmbBot, cloudAmbTop, pow( fi, 0.72 ) );
+            vec3 stepLight = ( amb + sunLightCol * direct * ( 0.95 + 0.55 * kGolden + 0.65 * kSunset ) ) * dayVis;
+
+            // Sunset/dawn blazing coral-gold underlighting on thin/lower cloud rims
+            if ( kGolden + kSunset > 0.01 && uOvercast < 0.75 ) {
+              float underRim = ( 1.0 - fi ) * pow( clamp( cosSun * 0.5 + 0.5, 0.0, 1.0 ), 2.2 ) * exp( -sunOD * 0.65 );
+              stepLight += vec3( 1.45, 0.42, 0.18 ) * underRim * ( kGolden * 0.48 + kSunset * 0.92 ) * ( 1.0 - uOvercast );
+            }
+
+            // Night cloud lighting: cool silver-blue moonlight rims + warm Jaipur city underglow
+            if ( uNightFactor > 0.01 ) {
+              float moonUp = smoothstep( -0.05, 0.22, uMoonDirection.y );
+              float moonCos = dot( dir, uMoonDirection );
+              float moonPhase = hgPhase( moonCos, 0.68 ) * 1.8 + 0.25;
+              vec3 moonLit = vec3( 0.032, 0.046, 0.078 ) * moonPhase * exp( -sunOD * 0.4 ) * uMoonIllum * moonUp;
+              vec3 cityUnder = vec3( 0.095, 0.042, 0.014 ) * uLightPollution * ( 1.0 - fi * 0.7 ) * uHorizonGlowStrength;
+              vec3 nightCloud = vec3( 0.004, 0.006, 0.013 ) + moonLit + cityUnder;
+              stepLight = mix( stepLight, nightCloud, uNightFactor );
+            }
+
+            float stepExt = d * effDensity * ( dt / 680.0 );
+            float stepTrans = exp( -stepExt );
+            accumLight += transmittance * stepLight * ( 1.0 - stepTrans );
+            transmittance *= stepTrans;
+            if ( transmittance < 0.025 ) break;
+          }
+        }
+      }
+
+      // Layer 2: High-Altitude Wind-Sheared Cirrus Wisps (8.5 km — catch blazing sunset rose-gold!)
+      if ( dir.y > 0.04 && uOvercast < 0.75 ) {
+        float tCirrus = 8500.0 / max( dir.y, 0.04 );
+        vec2 cUV = dir.xz * tCirrus * 0.000055 + vec2( time * 0.008, -time * 0.003 );
+        // Domain-warped stretched ice-crystal filaments
+        vec2 warp = vec2( fbm4( cUV * 1.6 ), fbm4( cUV * 1.6 + vec2( 5.2, 1.3 ) ) );
+        float cNoise = fbm4( cUV * vec2( 2.8, 0.9 ) + warp * 0.85 );
+        float cirrusMask = smoothstep( mix( 0.58, 0.64, uKiteMode ), 0.86, cNoise ) * smoothstep( 0.04, 0.22, dir.y );
+        float cirrusAlpha = cirrusMask * mix( 0.42, 0.30, uKiteMode ) * ( 1.0 - uOvercast );
+
+        vec3 cirrusCol = mix( vec3( 1.25, 0.34, 0.36 ), vec3( 1.55, 0.82, 0.46 ), smoothstep( -4.5, 6.0, sunElDeg ) );
+        cirrusCol = mix( cirrusCol, vec3( 1.18, 1.22, 1.28 ), kDay );
+        // Cirrus stays illuminated longer into twilight than lower clouds!
+        float cirrusDay = smoothstep( -9.0, -1.5, sunElDeg );
+        vec3 cirrusNight = vec3( 0.016, 0.024, 0.044 ) * uMoonIllum * smoothstep( -0.05, 0.2, uMoonDirection.y )
+                         + vec3( 0.032, 0.015, 0.006 ) * uLightPollution;
+        cirrusCol = mix( cirrusNight, cirrusCol, cirrusDay );
+
+        accumLight += transmittance * cirrusCol * cirrusAlpha;
+        transmittance *= ( 1.0 - cirrusAlpha * 0.65 );
+      }
+
+      // Aerial perspective: distant clouds near horizon dissolve smoothly into the sky/haze
+      float horizFade = smoothstep( 0.015, 0.14, dir.y );
+      float alpha = ( 1.0 - transmittance ) * horizFade;
+      vec3 finalCloud = mix( baseSky, accumLight / max( 1.0 - transmittance, 1e-4 ), horizFade );
+      return vec4( finalCloud, alpha );
+    }
+
+    /* ---------------- Main Fragment ---------------- */
+
+    void main() {
+      vec3 dir = normalize( vWorldPosition );
+      vec3 sunDir = normalize( vSunDirection );
+      float upY = max( 0.0, dir.y );
+
+      // 1. Base Ozone-aware physical sky
+      vec3 skyCol = computeAtmosphereSky( dir, sunDir, uSunElevDeg );
+
+      // 2. Night sky: deep velvet zenith, Aravalli oxygen airglow, moonlight Rayleigh scatter,
+      //    Jaipur sodium city-glow dome, organic domain-warped Milky Way + Great Rift, & meteors
+      if ( uNightFactor > 0.001 ) {
+        vec3 nightZenith = vec3( 0.0016, 0.0034, 0.0108 );
+        vec3 nightHoriz  = vec3( 0.0075, 0.0135, 0.0290 );
+        vec3 nightBase   = mix( nightHoriz, nightZenith, pow( upY, 0.50 ) );
+
+        // Subtle natural dark-sky oxygen airglow band (8°..20° elevation in Aravalli wilderness only)
+        float darkClean = ( 1.0 - smoothstep( 0.12, 0.55, uLightPollution ) ) * ( 1.0 - uOvercast * 0.9 );
+        float airglowBand = exp( -pow( ( upY - 0.16 ) / 0.14, 2.0 ) );
+        vec3 airglow = vec3( 0.0022, 0.0072, 0.0068 ) * airglowBand * darkClean;
+
+        // Cool silver-blue moonlight Rayleigh scatter around the Moon
+        float moonUp = smoothstep( -0.05, 0.22, uMoonDirection.y );
+        float moonCos = max( 0.0, dot( dir, uMoonDirection ) );
+        float moonHalo = pow( moonCos, 24.0 ) * 0.048 + pow( moonCos, 4.0 ) * 0.012;
+        vec3 moonScatter = vec3( 0.34, 0.46, 0.70 ) * moonHalo * uMoonIllum * moonUp * ( 1.0 - uOvercast * 0.5 );
+
+        // Directional Jaipur sodium-vapor light-pollution dome (warm terracotta-amber horizon, smoky midnight zenith)
+        vec2 dirXZ = normalize( dir.xz + vec2( 1e-5 ) );
+        float towardCity = clamp( dot( dirXZ, uCityGlowDir ) * 0.5 + 0.5, 0.0, 1.0 );
+        float domeReach = mix( 10.5, 4.2, uLightPollution );
+        float horizCurve = exp( -upY * domeReach );
+        float dirMask = mix( 0.12 + 0.88 * pow( towardCity, 2.6 ), 1.0, uLightPollution * 0.85 );
+        vec3 cityDome = vec3( 0.088, 0.039, 0.013 ) * horizCurve * dirMask * uHorizonGlowStrength * ( 0.26 + 0.86 * uLightPollution );
+        vec3 cityZenithWash = vec3( 0.010, 0.010, 0.018 ) * uLightPollution * ( 1.0 - horizCurve );
+
+        // Organic 5-octave domain-warped Milky Way star-clouds + Great Rift dark dust lanes
+        vec3 mwGlow = vec3( 0.0 );
+        ${
+          isVisualDome
+            ? /* glsl */ `
+        float darkSkyVis = uNightFactor * ( 1.0 - smoothstep( 0.14, 0.62, uLightPollution ) ) * ( 1.0 - uOvercast * 0.92 ) * ( 1.0 - uMoonIllum * moonUp * 0.40 );
+        if ( darkSkyVis > 0.01 && upY > 0.02 ) {
+          vec3 eqDir = uCelestialInv * dir;
+          float galB = asin( clamp( dot( eqDir, uGalNorth ), -1.0, 1.0 ) );
+          float galL = atan( dot( eqDir, uGalEast ), dot( eqDir, uGalCenter ) );
+
+          // Domain-warped galactic coordinates for organic billowing star-clouds (NEVER straight stripes!)
+          vec2 gUV = vec2( galL * 1.9, galB * 5.2 );
+          vec2 warp1 = vec2( fbm4( gUV + vec2( 1.7, 9.2 ) ), fbm4( gUV + vec2( 8.3, 2.8 ) ) );
+          vec2 warp2 = vec2( fbm4( gUV * 2.1 + warp1 * 1.3 ), fbm4( gUV * 2.1 + warp1 * 1.3 + vec2( 4.1, 6.7 ) ) );
+
+          // Slightly undulating Galactic plane + wide outer glow + tight luminous spine
+          float warpedB = galB + ( warp1.x - 0.5 ) * 0.085 + ( warp2.y - 0.5 ) * 0.035;
+          float coreBulge = 0.55 + 0.45 * cos( galL );
+          float outerHalo = exp( -( warpedB * warpedB ) / ( 0.068 + 0.045 * coreBulge ) );
+          float innerSpine = exp( -( warpedB * warpedB ) / 0.019 );
+
+          // Star-cloud clumping (Sagittarius, Scutum, Cygnus, Orion/Perseus knots)
+          float starClouds = fbm5( gUV * 1.75 + warp1 * 1.45 );
+          float fineFilaments = fbm4( gUV * 4.6 + warp2 * 1.2 );
+          float clouds = clamp( starClouds * 1.25 + fineFilaments * 0.45 - 0.32, 0.0, 1.35 );
+
+          // Dark filamentary Great Rift & Coalsack dust lanes carving through the bright spine
+          float riftCenter = 0.018 * sin( galL * 2.6 + 0.5 ) + ( warp1.y - 0.5 ) * 0.045;
+          float riftBand = exp( -pow( ( galB - riftCenter ) / 0.048, 2.0 ) );
+          float dustNoise = smoothstep( 0.36, 0.72, fbm5( gUV * 2.8 + warp2 * 1.6 + vec2( 11.3, 5.1 ) ) );
+          float dustAtten = 1.0 - 0.84 * riftBand * dustNoise;
+
+          // Subtle rose-magenta H-II emission nebulae knots along the Galactic equator
+          float hii = smoothstep( 0.72, 0.90, fineFilaments ) * innerSpine * dustAtten;
+
+          float airmassFade = smoothstep( 0.02, 0.18, upY );
+          // Warm amber-gold core (Sagittarius) -> cool sapphire-silver outer arm (Orion/Perseus)
+          vec3 outerArmCol = vec3( 0.34, 0.46, 0.76 );
+          vec3 coreGoldCol = vec3( 0.76, 0.62, 0.46 );
+          vec3 mwBaseCol = mix( outerArmCol, coreGoldCol, clamp( ( coreBulge - 0.35 ) * 1.25, 0.0, 0.85 ) );
+
+          vec3 neb = mwBaseCol * ( outerHalo * 0.38 + innerSpine * 0.92 * clouds ) * dustAtten;
+          neb += vec3( 0.55, 0.22, 0.34 ) * hii * 0.26;
+          mwGlow = neb * 0.115 * darkSkyVis * airmassFade;
+        }
+
+        // Occasional Aravalli dark-sky shooting star / meteor streak (zero extra draw calls)
+        if ( darkSkyVis > 0.35 && upY > 0.18 ) {
+          float mPeriod = 11.0;
+          float mSlot = floor( time / mPeriod );
+          float mT = fract( time / mPeriod );
+          if ( mT < 0.075 ) {
+            float mProg = mT / 0.075;
+            vec2 mSeed = hash22( vec2( mSlot, 42.7 ) );
+            float mAz = mSeed.x * 6.28318;
+            float mEl = 0.35 + mSeed.y * 0.65;
+            vec3 mOrigin = normalize( vec3( cos( mAz ) * cos( mEl ), sin( mEl ), sin( mAz ) * cos( mEl ) ) );
+            vec3 mTan = normalize( cross( mOrigin, vec3( 0.2, 1.0, 0.1 ) ) );
+            vec3 mDir = normalize( mTan * 0.75 - vec3( 0.0, 0.65, 0.0 ) );
+            vec3 mHead = normalize( mOrigin + mDir * ( mProg * 0.22 ) );
+            vec3 rel = dir - mHead;
+            float along = dot( rel, -mDir );
+            float perp = length( rel - ( -mDir ) * along );
+            float trailLen = 0.075;
+            if ( along > 0.0 && along < trailLen ) {
+              float tail = ( 1.0 - along / trailLen );
+              float core = exp( -perp * perp * 260000.0 ) * tail * tail * sin( mProg * PI );
+              mwGlow += vec3( 0.85, 0.95, 1.25 ) * core * 1.8 * darkSkyVis;
+            }
+          }
+        }`
+            : ""
+        }
+
+        skyCol = mix( skyCol, nightBase + airglow + moonScatter + cityDome + cityZenithWash + mwGlow, uNightFactor );
+      }
+
+      // 3. 3D Volumetric Ray-Marched Cumulus & High Cirrus Clouds (visual dome only for crisp perf)
       ${
         isVisualDome
           ? /* glsl */ `
-      float darkSkyVis = uNightFactor * ( 1.0 - smoothstep( 0.15, 0.68, uLightPollution ) ) * ( 1.0 - uOvercast * 0.9 ) * ( 1.0 - uMoonIllum * moonUp * 0.36 );
-      if ( darkSkyVis > 0.01 && upY > 0.03 ) {
-        vec3 eqDir = uCelestialInv * direction;
-        float galB = asin( clamp( dot( eqDir, uGalNorth ), -1.0, 1.0 ) );
-        float galL = atan( dot( eqDir, uGalEast ), dot( eqDir, uGalCenter ) );
-        float band = exp( -( galB * galB ) / 0.042 );
-        float coreBulge = 0.62 + 0.38 * cos( galL );
-        // Organic cloudiness & dark Great Rift dust lane via Sky.js noise()
-        vec2 mwUV = vec2( galL * 2.4, galB * 6.8 );
-        float mwCloud = 0.62 + 0.38 * fbm( mwUV, 0.0 );
-        float rift = exp( -pow( ( galB - 0.012 ) / 0.052, 2.0 ) ) * smoothstep( -0.18, 0.42, noise( mwUV * 1.5 + vec2( 3.1, 1.7 ) ) );
-        float mwIntensity = band * coreBulge * clamp( mwCloud, 0.25, 1.35 ) * ( 1.0 - 0.66 * rift );
-        float airmassFade = smoothstep( 0.03, 0.20, upY );
-        vec3 mwTint = mix( vec3( 0.46, 0.57, 0.84 ), vec3( 0.72, 0.66, 0.56 ), clamp( coreBulge - 0.42, 0.0, 0.5 ) );
-        mwGlow = mwTint * mwIntensity * 0.125 * darkSkyVis * airmassFade;
-      }`
+      vec4 clouds = renderVolumetricClouds( dir, sunDir, uSunElevDeg, skyCol );
+      skyCol = mix( skyCol, clouds.rgb, clouds.a );`
           : ""
       }
 
-      texColor = mix( texColor, nightBase + moonScatter + cityDome + cityZenithWash + mwGlow, uNightFactor );
+      // 4. Seamless horizon-to-fog blending below dir.y = 0.03 (ZERO flat grey void or red seam!)
+      float belowBlend = smoothstep( 0.035, -0.045, dir.y );
+      skyCol = mix( skyCol, uHorizonFogColor, belowBlend );
+
+      gl_FragColor = vec4( max( skyCol, vec3( 0.0 ) ), 1.0 );
     }
   `;
-
-  // Enhance cloud lighting so clouds obey golden hour warmth, monsoon slate grey,
-  // night moonlight silver rims, AND warm city light-pollution underglow.
-  const enhancedCloudBlock = /* glsl */ `
-        vec3 cloudColor = skyAmbient + sunColor * shade;
-        cloudColor += sunColor * silver * edge * 0.65;
-        // Golden-hour warm apricot/rose tint on cloud rims & undersides
-        cloudColor += vec3( 0.42, 0.18, 0.06 ) * uGoldenDust * ( 0.35 + 0.85 * silver * edge );
-        cloudColor *= max( dayFactor, 0.02 );
-
-        // Night cloud lighting: moonlight silver rim + warm city light-pollution underglow
-        if ( uNightFactor > 0.01 ) {
-          float moonUpC = smoothstep( -0.05, 0.22, uMoonDirection.y );
-          float moonCosC = clamp( dot( direction, uMoonDirection ), -1.0, 1.0 );
-          float moonSilver = clamp( 0.51 / pow( 1.49 - moonCosC * 1.4, 1.5 ), 0.0, 2.5 );
-          vec3 moonCloud = vec3( 0.022, 0.030, 0.048 ) * shade + vec3( 0.045, 0.060, 0.095 ) * moonSilver * edge;
-          moonCloud *= uMoonIllum * moonUpC;
-          vec3 cityUnderglow = vec3( 0.055, 0.028, 0.011 ) * uLightPollution * ( 0.45 + 0.55 * ( 1.0 - shade ) );
-          cloudColor = mix( cloudColor, vec3( 0.005, 0.007, 0.013 ) + moonCloud + cityUnderglow, uNightFactor );
-        }
-
-        // Monsoon overcast clouds: brooding slate-grey underbellies
-        if ( uOvercast > 0.01 ) {
-          vec3 rainCloudDay = mix( vec3( 0.18, 0.21, 0.23 ), vec3( 0.46, 0.50, 0.53 ), shade );
-          vec3 rainCloudNight = vec3( 0.008, 0.010, 0.016 ) + vec3( 0.025, 0.014, 0.006 ) * uLightPollution;
-          vec3 rainCloud = mix( rainCloudDay, rainCloudNight, uNightFactor );
-          cloudColor = mix( cloudColor, rainCloud, uOvercast * 0.78 );
-        }
-  `;
-
-  let frag = extraUniformsGLSL + "\n" + mat.fragmentShader;
-  frag = frag.replace(
-    "vec3 texColor = ( Lin + L0 ) * 0.04 + sundiscColor + vec3( 0.0, 0.0003, 0.00075 );",
-    preCloudHook,
-  );
-  frag = frag.replace(
-    /vec3 cloudColor = skyAmbient \+ sunColor \* shade;[\s\S]*?cloudColor \*= max\( dayFactor, 0\.03 \);/,
-    enhancedCloudBlock,
-  );
-  frag = frag.replace(
-    "gl_FragColor = vec4( texColor, 1.0 );",
-    "gl_FragColor = vec4( texColor * uSkyExposure, 1.0 );",
-  );
-
-  mat.fragmentShader = frag;
   mat.needsUpdate = true;
   return bag;
 }
 
 /* ========================================================================== *
- *  PROCEDURAL PHASE-ACCURATE MOON MESH + HALO (zero external textures)       *
+ *  TELESCOPE-GRADE PROCEDURAL MOON MESH + ICE-CRYSTAL HALO (zero textures)   *
  * ========================================================================== */
 
 interface MoonObject {
@@ -927,8 +1286,8 @@ function createMoonObject(): MoonObject {
   const group = new THREE.Group();
   group.name = "jaipurMoon";
 
-  // Radius 86 m at 4200 m distance (~2.35° visual diameter — cinematic & readable maria)
-  const geo = new THREE.SphereGeometry(86, 36, 28);
+  // Radius 92 m at 4200 m distance (~2.5° cinematic diameter — telescope-readable craters & maria)
+  const geo = new THREE.SphereGeometry(92, 48, 36);
   const uniforms = {
     uSunDir: { value: new THREE.Vector3(1, 0, 0) },
     uOpacity: { value: 1.0 },
@@ -969,6 +1328,12 @@ function createMoonObject(): MoonObject {
         return fract( ( p.x + p.y ) * p.z );
       }
 
+      vec3 hash33( vec3 p ) {
+        p = fract( p * vec3( 0.1031, 0.1030, 0.0973 ) );
+        p += dot( p, p.yxz + 33.33 );
+        return fract( ( p.xxy + p.yxx ) * p.zyx );
+      }
+
       float noise3( vec3 p ) {
         vec3 i = floor( p );
         vec3 f = fract( p );
@@ -985,12 +1350,41 @@ function createMoonObject(): MoonObject {
       float fbm3( vec3 p ) {
         float v = 0.0;
         float a = 0.5;
-        for ( int i = 0; i < 4; i++ ) {
+        for ( int i = 0; i < 5; i++ ) {
           v += a * noise3( p );
-          p = p * 2.05 + vec3( 1.7, 3.2, 2.1 );
+          p = p * 2.06 + vec3( 1.7, 3.2, 2.1 );
           a *= 0.5;
         }
         return v;
+      }
+
+      // Procedural 3D Voronoi impact crater rims + bowls
+      float craterField( vec3 p ) {
+        vec3 n = floor( p );
+        vec3 f = fract( p );
+        float md = 1.0;
+        for ( int k = -1; k <= 1; k++ ) {
+          for ( int j = -1; j <= 1; j++ ) {
+            for ( int i = -1; i <= 1; i++ ) {
+              vec3 g = vec3( float( i ), float( j ), float( k ) );
+              vec3 o = hash33( n + g );
+              vec3 r = g + o - f;
+              md = min( md, dot( r, r ) );
+            }
+          }
+        }
+        float d = sqrt( md );
+        // Crater bowl depression + raised rim ring
+        float bowl = smoothstep( 0.0, 0.32, d ) - 1.0;
+        float rim  = exp( -pow( ( d - 0.34 ) / 0.075, 2.0 ) ) * 0.42;
+        return bowl * 0.55 + rim;
+      }
+
+      float moonHeight( vec3 p ) {
+        float h = fbm3( p * 3.8 + vec3( 1.2, -0.7, 0.9 ) ) * 0.45;
+        h += craterField( p * 5.2 ) * 0.35;
+        h += craterField( p * 12.5 + vec3( 3.7 ) ) * 0.18;
+        return h;
       }
 
       void main() {
@@ -998,28 +1392,52 @@ function createMoonObject(): MoonObject {
         vec3 V = normalize( vViewDir );
         vec3 L = normalize( uSunDir );
 
-        // Procedural lunar maria (dark basaltic plains) + bright highland regolith
-        float mare = fbm3( vObjPos * 2.6 + vec3( 0.8, -0.4, 1.2 ) );
-        float crater = fbm3( vObjPos * 9.5 + vec3( 4.1, 1.3, -2.5 ) );
-        float mareMask = smoothstep( 0.44, 0.64, mare );
-        vec3 highland = vec3( 0.88, 0.87, 0.84 );
-        vec3 maria = vec3( 0.46, 0.48, 0.51 );
-        vec3 albedo = mix( highland, maria, mareMask ) * ( 0.88 + 0.24 * crater );
+        // 1. High-contrast basaltic Lunar Maria basins + bright highlands + Tycho ejecta rays
+        float mareA = fbm3( vObjPos * 2.2 + vec3( 0.9, -0.5, 1.4 ) );
+        float mareB = fbm3( vObjPos * 4.4 + vec3( -1.8, 0.6, 2.1 ) );
+        float mareMask = smoothstep( 0.44, 0.62, mareA * 0.72 + mareB * 0.28 );
 
-        // Lommel-Seeliger lunar regolith reflectance (flat full-moon brightness + crisp terminator)
-        float NdotL = dot( N, L );
+        // Bright Tycho-style crater ejecta rays in southern highlands
+        vec3 tychoPos = normalize( vec3( 0.22, -0.68, 0.70 ) );
+        float tychoDist = acos( clamp( dot( vObjPos, tychoPos ), -1.0, 1.0 ) );
+        float tychoAng = atan( vObjPos.x - tychoPos.x, vObjPos.z - tychoPos.z );
+        float rays = pow( 0.5 + 0.5 * sin( tychoAng * 11.0 + fbm3( vObjPos * 8.0 ) * 2.5 ), 4.0 );
+        float ejecta = exp( -tychoDist * 3.6 ) * ( 0.35 + 0.65 * rays );
+
+        float fineRegolith = fbm3( vObjPos * 14.0 + vec3( 4.1, 1.3, -2.5 ) );
+        vec3 highland = vec3( 0.88, 0.86, 0.82 );
+        vec3 maria    = vec3( 0.23, 0.26, 0.31 );
+        vec3 albedo = mix( highland, maria, mareMask ) * ( 0.80 + 0.34 * fineRegolith );
+        albedo = mix( albedo, vec3( 0.98, 0.97, 0.94 ), ejecta * 0.38 );
+
+        // 2. Analytic finite-difference crater normal perturbation (crisp terminator relief!)
+        float eps = 0.015;
+        float h0 = moonHeight( vObjPos );
+        vec3 grad = vec3(
+          moonHeight( vObjPos + vec3( eps, 0.0, 0.0 ) ) - h0,
+          moonHeight( vObjPos + vec3( 0.0, eps, 0.0 ) ) - h0,
+          moonHeight( vObjPos + vec3( 0.0, 0.0, eps ) ) - h0
+        ) / eps;
+        // Project gradient onto tangent plane and perturb normal (stronger in highlands)
+        vec3 surfGrad = grad - N * dot( grad, N );
+        float reliefAmp = mix( 0.14, 0.045, mareMask );
+        vec3 Np = normalize( N - surfGrad * reliefAmp );
+
+        // 3. Lommel-Seeliger regolith BRDF with cratered terminator shadowing
+        float NdotL_macro = dot( N, L );
+        float NdotL = dot( Np, L );
         float NdotV = max( 0.05, dot( N, V ) );
-        float litMask = smoothstep( -0.04, 0.06, NdotL );
-        float ls = max( 0.0, NdotL ) / ( max( 0.0, NdotL ) + NdotV * 0.65 );
-        float lit = litMask * pow( ls, 0.55 ) * 1.42;
+        float litMacro = smoothstep( -0.05, 0.05, NdotL_macro );
+        float ls = max( 0.0, NdotL ) / ( max( 0.0, NdotL ) + NdotV * 0.58 );
+        float lit = litMacro * pow( ls, 0.58 ) * 0.96;
 
         // Subtle cool earthshine on the unlit limb
-        vec3 earthshineCol = vec3( 0.24, 0.32, 0.48 ) * uEarthshine * ( 1.0 - litMask );
+        vec3 earthshineCol = vec3( 0.22, 0.30, 0.46 ) * uEarthshine * ( 1.0 - litMacro );
 
-        // Soft edge anti-aliasing
-        float limb = smoothstep( 0.0, 0.14, NdotV );
-        vec3 col = ( albedo * lit * uHorizonTint + albedo * earthshineCol );
-        float alpha = limb * uOpacity * clamp( litMask + uEarthshine * 3.5, 0.0, 1.0 );
+        // Crisp limb anti-aliasing
+        float limb = smoothstep( 0.0, 0.12, NdotV );
+        vec3 col = albedo * lit * uHorizonTint + albedo * earthshineCol;
+        float alpha = limb * uOpacity * clamp( litMacro + uEarthshine * 3.8, 0.0, 1.0 );
         gl_FragColor = vec4( col, alpha );
       }
     `,
@@ -1030,8 +1448,8 @@ function createMoonObject(): MoonObject {
   mesh.renderOrder = 2;
   group.add(mesh);
 
-  // Soft atmospheric lunar corona / halo (billboarded toward camera)
-  const haloGeo = new THREE.PlaneGeometry(520, 520);
+  // Soft atmospheric lunar aureole + subtle ice-crystal ring (billboarded toward camera)
+  const haloGeo = new THREE.PlaneGeometry(620, 620);
   const haloUniforms = {
     uColor: { value: new THREE.Color(0x88a4cc) },
     uOpacity: { value: 0.28 },
@@ -1056,9 +1474,14 @@ function createMoonObject(): MoonObject {
       varying vec2 vUv;
       void main() {
         float d = length( vUv - 0.5 ) * 2.0;
-        float glow = exp( -d * d * 5.5 ) * 0.65 + exp( -d * 3.2 ) * 0.35;
-        glow *= smoothstep( 1.0, 0.2, d );
-        gl_FragColor = vec4( uColor * glow * uOpacity, glow * uOpacity );
+        // Inner warm-ivory aureole + outer cool-silver Rayleigh scatter
+        float inner = exp( -d * d * 12.0 ) * 0.72;
+        float outer = exp( -d * 3.1 ) * 0.34;
+        float ring  = exp( -pow( ( d - 0.52 ) / 0.10, 2.0 ) ) * 0.065;
+        float fade  = smoothstep( 1.0, 0.18, d );
+        vec3 col = mix( vec3( 1.05, 0.98, 0.88 ), uColor, smoothstep( 0.12, 0.42, d ) );
+        float energy = ( inner + outer + ring ) * fade * uOpacity;
+        gl_FragColor = vec4( col * energy, energy );
       }
     `,
   });
@@ -1083,7 +1506,7 @@ function createMoonObject(): MoonObject {
 }
 
 /* ========================================================================== *
- *  REAL J2000 INSTANCED-POINT STARFIELD (zero textures, 1 draw call)         *
+ *  REAL J2000 DIAMOND-PINPOINT STARFIELD (~11,440 stars, 1 draw call, 0 tex) *
  * ========================================================================== */
 
 interface StarfieldObject {
@@ -1145,6 +1568,7 @@ function createStarfieldObject(): StarfieldObject {
 
       varying vec3 vColor;
       varying float vAlpha;
+      varying float vJewel;
 
       void main() {
         // Rotate J2000 equatorial unit vector into Jaipur horizontal frame
@@ -1154,6 +1578,7 @@ function createStarfieldObject(): StarfieldObject {
         if ( hDir.y < 0.015 || uNightFactor < 0.01 ) {
           vAlpha = 0.0;
           vColor = vec3( 0.0 );
+          vJewel = 0.0;
           gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 );
           gl_PointSize = 0.0;
           return;
@@ -1161,56 +1586,71 @@ function createStarfieldObject(): StarfieldObject {
 
         // Magnitude visibility cutoff against Jaipur light-pollution limiting magnitude
         float magMargin = uLimitingMag - aMag;
-        float magVis = smoothstep( -0.45, 0.95, magMargin );
+        float magVis = smoothstep( -0.35, 0.90, magMargin );
         if ( aLayer > 0.5 ) {
           magVis *= uMilkyWayVis;
         }
 
         // Atmospheric extinction near horizon (high airmass)
-        float airmass = smoothstep( 0.015, 0.16, hDir.y );
+        float airmass = smoothstep( 0.015, 0.15, hDir.y );
 
         // Subtle atmospheric scintillation (twinkling): stronger near horizon, calm at zenith
-        float scintAmp = mix( 0.24, 0.06, smoothstep( 0.05, 0.45, hDir.y ) ) * ( 1.0 - aLayer * 0.8 );
-        float twinkle = 1.0 + scintAmp * sin( uTime * ( 2.2 + fract( aPhase * 3.7 ) * 2.6 ) + aPhase );
+        float scintAmp = mix( 0.28, 0.07, smoothstep( 0.05, 0.45, hDir.y ) ) * ( 1.0 - aLayer * 0.82 );
+        float twinkle = 1.0 + scintAmp * sin( uTime * ( 2.4 + fract( aPhase * 3.7 ) * 2.8 ) + aPhase );
 
-        // Pogson magnitude-to-flux curve tuned for crisp dark-sky readability
-        float flux = clamp( pow( 10.0, -0.20 * ( aMag - 1.6 ) ), 0.18, 2.4 );
+        // Pogson magnitude-to-flux curve: brilliant jewels + vivid constellations + sparkling diamond-dust
+        float flux = clamp( pow( 10.0, -0.20 * ( aMag - 2.1 ) ), 0.34, 3.0 );
         if ( aLayer > 0.5 ) {
-          flux = clamp( pow( 10.0, -0.18 * ( aMag - 4.4 ) ) * 0.58, 0.16, 0.65 );
+          flux = clamp( pow( 10.0, -0.18 * ( aMag - 4.6 ) ) * 0.88, 0.28, 0.92 );
         }
 
         // Overcast attenuation (monsoon clouds hide almost all stars)
-        float weatherVis = 1.0 - uOvercast * 0.94;
+        float weatherVis = 1.0 - uOvercast * 0.95;
 
-        vAlpha = clamp( magVis * airmass * uNightFactor * weatherVis * flux * twinkle, 0.0, 1.75 );
-        vColor = aColor;
+        vAlpha = clamp( magVis * airmass * uNightFactor * weatherVis * flux * twinkle, 0.0, 2.2 );
+        // Vivid blackbody star color saturation
+        float luma = dot( aColor, vec3( 0.2126, 0.7152, 0.0722 ) );
+        vColor = mix( vec3( luma ), aColor, 1.45 );
+        // Only 1st-magnitude jewels (Sirius, Rigel, Betelgeuse, Vega, Capella, etc.) get delicate diffraction spikes
+        vJewel = aLayer < 0.5 ? smoothstep( 1.35, -0.35, aMag ) : 0.0;
 
         vec3 worldOffset = hDir * uRadius;
         vec4 mvPosition = modelViewMatrix * vec4( worldOffset, 1.0 );
         gl_Position = projectionMatrix * mvPosition;
 
-        // Point size: bright constellation stars jewel-like, faint stars crisp pinpoints
+        // Crisp pinpoint sizes (jewel-like constellations, NO blurry cotton balls!)
         float baseSize = aLayer > 0.5
-          ? mix( 1.7, 2.6, clamp( ( 6.2 - aMag ) / 1.5, 0.0, 1.0 ) )
-          : mix( 2.0, 6.2, clamp( ( 4.8 - aMag ) / 6.0, 0.0, 1.0 ) );
-        gl_PointSize = clamp( baseSize * uPixelRatio, 1.5, 9.5 );
+          ? mix( 1.55, 2.35, clamp( ( 6.2 - aMag ) / 1.5, 0.0, 1.0 ) )
+          : mix( 1.85, 4.9, clamp( ( 4.8 - aMag ) / 5.6, 0.0, 1.0 ) ) + vJewel * 3.2;
+        gl_PointSize = clamp( baseSize * uPixelRatio, 1.5, 9.0 );
       }
     `,
     fragmentShader: /* glsl */ `
       varying vec3 vColor;
       varying float vAlpha;
+      varying float vJewel;
 
       void main() {
         if ( vAlpha <= 0.004 ) discard;
         vec2 c = gl_PointCoord - 0.5;
         float r2 = dot( c, c );
         if ( r2 > 0.25 ) discard;
-        // Crisp Airy-disc core + delicate diffraction halo (zero textures)
-        float core = exp( -r2 * 18.0 );
-        float halo = exp( -r2 * 6.5 ) * 0.42;
-        float energy = ( core + halo ) * vAlpha;
-        // Slightly whiten the very center of bright stars for realistic photographic read
-        vec3 col = mix( vColor, vec3( 1.0 ), core * 0.45 );
+
+        // Razor-sharp diamond Airy-disc core (34.0 falloff -> crisp sparkle with full constellation readability)
+        float core = exp( -r2 * 34.0 );
+        float halo = exp( -r2 * 12.0 ) * ( 0.28 + 0.24 * vJewel );
+
+        // Delicate photographic 4-point optical diffraction spikes ONLY on 1st-mag jewels
+        float spikes = 0.0;
+        if ( vJewel > 0.01 ) {
+          float sx = exp( -abs( c.y ) * 36.0 ) * exp( -abs( c.x ) * 7.5 );
+          float sy = exp( -abs( c.x ) * 36.0 ) * exp( -abs( c.y ) * 7.5 );
+          spikes = ( sx + sy ) * 0.42 * vJewel;
+        }
+
+        float energy = ( core * 1.35 + halo + spikes ) * vAlpha;
+        // Pure white incandescent pinpoint center with vivid blackbody colored halo/spikes
+        vec3 col = mix( vColor, vec3( 1.0 ), clamp( core * 0.68, 0.0, 1.0 ) );
         gl_FragColor = vec4( col * energy, clamp( energy, 0.0, 1.0 ) );
       }
     `,
@@ -1486,6 +1926,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
 
       bag.uSkyExposure.value = expVal;
       bag.uNightFactor.value = state.nightFactor;
+      bag.uSunElevDeg.value = solar.elevationDeg;
       bag.uMoonDirection.value.copy(state.moonDir);
       bag.uMoonIllum.value = state.moonIllumination;
       bag.uLightPollution.value = lpSample.level;
@@ -1493,6 +1934,8 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
       bag.uHorizonGlowStrength.value = lpSample.horizonGlowStrength;
       bag.uGoldenDust.value = atm.goldenDust;
       bag.uOvercast.value = atm.overcast;
+      bag.uKiteMode.value = atmosphereMode === "kite_festival" ? 1.0 : 0.0;
+      bag.uHorizonFogColor.value.copy(state.fogColor);
       bag.uCelestialInv.value.copy(celestialInv);
     }
 

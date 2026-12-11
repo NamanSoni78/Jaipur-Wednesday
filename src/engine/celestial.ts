@@ -646,8 +646,8 @@ export interface StarfieldBuffers {
  *    Cygnus/Sagittarius/Orion-arm density modulation and dark dust-rift carving
  */
 export function buildStarfieldBuffers(): StarfieldBuffers {
-  const FIELD_COUNT = 2600;
-  const MW_COUNT = 3600;
+  const FIELD_COUNT = 4500;
+  const MW_COUNT = 6800;
   const total = BRIGHT_STARS.length + FIELD_COUNT + MW_COUNT;
 
   const positions = new Float32Array(total * 3);
@@ -719,16 +719,17 @@ export function buildStarfieldBuffers(): StarfieldBuffers {
     guard++;
     // Galactic longitude l in [0, 2pi)
     const l = rand() * Math.PI * 2;
-    // Gaussian-ish galactic latitude b concentrated within ±12° (wider near bulge l~0)
+    // Gaussian-ish galactic latitude b concentrated within ±11° (wider near Sagittarius bulge)
     const bulge = 0.5 + 0.5 * Math.cos(l);
-    const spreadDeg = 6.5 + bulge * 7.5;
-    const g1 = (rand() + rand() + rand() - 1.5) * 1.15;
+    const spreadDeg = 5.8 + bulge * 7.2;
+    const g1 = (rand() + rand() + rand() - 1.5) * 1.1;
     const bDeg = g1 * spreadDeg;
 
-    // Carve the Great Rift dark dust lane near b ~ 0° for l in [0°, 90°] (Aquila -> Cygnus)
-    const riftLon = Math.exp(-Math.pow((l - 0.85) / 0.9, 2));
-    const riftLat = Math.exp(-Math.pow((bDeg - 0.5) / 2.2, 2));
-    if (rand() < riftLon * riftLat * 0.72) continue;
+    // Carve the Great Rift & dark dust lanes along the Galactic equator
+    const riftWave = Math.sin(l * 3.1 + 0.4) * 1.1 + Math.sin(l * 7.3) * 0.55;
+    const riftLon = 0.35 + 0.65 * Math.exp(-Math.pow((l - 0.85) / 1.1, 2));
+    const riftLat = Math.exp(-Math.pow((bDeg - riftWave) / 1.95, 2));
+    if (rand() < riftLon * riftLat * 0.78) continue;
 
     // Density modulation: brighter in Sagittarius (l~0), Cygnus (l~75°), Orion/Perseus spur (l~180-210°)
     const armDensity =
