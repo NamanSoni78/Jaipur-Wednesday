@@ -1,0 +1,230 @@
+{
+  "id": "decor.lamp.table.bamboo_drum",
+  "label": "Woven Bamboo Drum Table Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "table_lamp",
+    "bamboo",
+    "craft",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.3393,
+    0.22
+  ],
+  "materials": [
+    {
+      "color": "#d6b177",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/bamboo_chick_a",
+      "emissive": "#ffbd5c",
+      "emissiveIntensity": 0.75,
+      "side": "double"
+    },
+    {
+      "color": "#5c3a21",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#fff4d6",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffcf70",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_bamboo",
+      "partColors": [
+        "#d6b177",
+        "#5c3a21",
+        null
+      ]
+    },
+    {
+      "name": "honey_cane",
+      "partColors": [
+        "#c89652",
+        "#4a2c18",
+        null
+      ]
+    },
+    {
+      "name": "smoked_bamboo",
+      "partColors": [
+        "#8c6844",
+        "#362014",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.07
+      ],
+      "pos": [
+        -0.07,
+        0.0373,
+        0.04
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        8,
+        0,
+        -10
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.0373,
+        -0.075
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.0723,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.2023,
+        0
+      ],
+      "mat": 0,
+      "seg": 14,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.106,
+        0.106,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.3273,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.028
+      ],
+      "pos": [
+        0,
+        0.1923,
+        0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.0323,
+        0
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.2023,
+        0
+      ],
+      "mat": 0,
+      "seg": 10,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.1823,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.1923,
+      0.0
+    ]
+  },
+  "notes": "Handwoven bamboo-strip drum lantern table lamp (~34 cm tall) on low wooden tripod base with warm ambient diffuser glow."
+}

@@ -1,0 +1,204 @@
+{
+  "id": "decor.lamp.floor.pleated_cylinder",
+  "label": "Pleated Fabric Cylinder Floor Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "floor_lamp",
+    "ambient",
+    "fabric",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.264,
+    1.272,
+    0.264
+  ],
+  "materials": [
+    {
+      "color": "#f6efe2",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "tex": "decor/lampshade_linen_a",
+      "emissive": "#ffd48a",
+      "emissiveIntensity": 0.95,
+      "side": "double"
+    },
+    {
+      "color": "#42464a",
+      "roughness": 0.45,
+      "metalness": 0.7,
+      "tex": "samples/steel_brush_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#f6efe2",
+        "#42464a"
+      ]
+    },
+    {
+      "name": "saffron_glow",
+      "partColors": [
+        "#f0c47a",
+        "#42464a"
+      ]
+    },
+    {
+      "name": "jaipur_blush",
+      "partColors": [
+        "#f2ced6",
+        "#5a4648"
+      ]
+    },
+    {
+      "name": "sand_linen",
+      "partColors": [
+        "#e3d2b5",
+        "#3a3632"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.14
+      ],
+      "pos": [
+        -0.11,
+        0.07,
+        0.06
+      ],
+      "mat": 1,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.07,
+        -0.12
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.125,
+        1.12
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "mat": 0,
+      "seg": 14,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.128,
+        0.128,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.128,
+        0.128,
+        0.012
+      ],
+      "pos": [
+        0,
+        1.26,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.125,
+        1.12
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "mat": 0,
+      "seg": 10,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.125,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.125,
+        1.26
+      ],
+      "pos": [
+        0,
+        0.63,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.7,
+      0.0
+    ]
+  },
+  "notes": "Tall pleated fabric/rice-paper cylinder floor lamp (~1.27 m tall) on slender dark-metal tripod feet, popular in modern Jaipur apartments."
+}

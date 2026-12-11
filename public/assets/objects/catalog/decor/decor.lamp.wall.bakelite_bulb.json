@@ -1,0 +1,240 @@
+{
+  "id": "decor.lamp.wall.bakelite_bulb",
+  "label": "Bakelite Wall Bulb Holder & Incandescent Bulb",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "bulb",
+    "indian_home",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.124,
+    0.127,
+    0.262
+  ],
+  "materials": [
+    {
+      "color": "#6e4628",
+      "roughness": 0.75,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#262220",
+      "roughness": 0.4,
+      "metalness": 0.05,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#fff2cc",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffbf55",
+      "emissiveIntensity": 3.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_bakelite",
+      "partColors": [
+        "#6e4628",
+        "#262220",
+        null
+      ]
+    },
+    {
+      "name": "ivory_plastic",
+      "partColors": [
+        "#e5dfd2",
+        "#f0ece2",
+        null
+      ]
+    },
+    {
+      "name": "painted_board",
+      "partColors": [
+        "#d9c9b4",
+        "#262220",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.058,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.063,
+        0.009
+      ],
+      "mat": 0,
+      "seg": 12,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.032,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.063,
+        0.036
+      ],
+      "mat": 1,
+      "seg": 10,
+      "rot": [
+        62,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.051,
+        0.062
+      ],
+      "mat": 1,
+      "seg": 10,
+      "rot": [
+        62,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.032
+      ],
+      "pos": [
+        0,
+        0.033,
+        0.095
+      ],
+      "mat": 2,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.058,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.063,
+        0.009
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.028,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.055,
+        0.042
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        62,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.032
+      ],
+      "pos": [
+        0,
+        0.033,
+        0.095
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.063,
+        0.01
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.032
+      ],
+      "pos": [
+        0,
+        0.038,
+        0.085
+      ],
+      "mat": 2,
+      "seg": 4
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.033,
+      0.1
+    ]
+  },
+  "notes": "Ubiquitous Indian angled bakelite batten bulb holder mounted on round wooden wall patta (~12 cm projection) with warm 60W incandescent bulb."
+}

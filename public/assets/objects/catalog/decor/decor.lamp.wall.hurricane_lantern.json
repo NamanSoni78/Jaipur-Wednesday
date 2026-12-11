@@ -1,0 +1,425 @@
+{
+  "id": "decor.lamp.wall.hurricane_lantern",
+  "label": "Vintage Kerosene Hurricane Lantern",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "lantern",
+    "vintage",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.196,
+    0.355,
+    0.164
+  ],
+  "materials": [
+    {
+      "color": "#8c3b28",
+      "roughness": 0.72,
+      "metalness": 0.55,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#eef4f5",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.35,
+      "side": "double"
+    },
+    {
+      "color": "#ffe078",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9022",
+      "emissiveIntensity": 3.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusted_red",
+      "partColors": [
+        "#8c3b28",
+        "#eef4f5",
+        null
+      ]
+    },
+    {
+      "name": "weathered_blue",
+      "partColors": [
+        "#345e7d",
+        "#eef4f5",
+        null
+      ]
+    },
+    {
+      "name": "aged_tin",
+      "partColors": [
+        "#787672",
+        "#eef4f5",
+        null
+      ]
+    },
+    {
+      "name": "mustard_enamel",
+      "partColors": [
+        "#b5862a",
+        "#eef4f5",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.072,
+          0.0
+        ],
+        [
+          0.078,
+          0.015
+        ],
+        [
+          0.075,
+          0.048
+        ],
+        [
+          0.052,
+          0.068
+        ],
+        [
+          0.034,
+          0.075
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 14
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.066,
+          0.045,
+          0
+        ],
+        [
+          0.088,
+          0.09,
+          0
+        ],
+        [
+          0.088,
+          0.19,
+          0
+        ],
+        [
+          0.052,
+          0.245,
+          0
+        ],
+        [
+          0.032,
+          0.265,
+          0
+        ]
+      ],
+      "r": 0.006,
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.036,
+          0.0
+        ],
+        [
+          0.056,
+          0.038
+        ],
+        [
+          0.058,
+          0.075
+        ],
+        [
+          0.044,
+          0.115
+        ],
+        [
+          0.034,
+          0.135
+        ]
+      ],
+      "pos": [
+        0,
+        0.078,
+        0
+      ],
+      "mat": 1,
+      "seg": 14
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.048,
+          0.0
+        ],
+        [
+          0.042,
+          0.02
+        ],
+        [
+          0.034,
+          0.048
+        ],
+        [
+          0.022,
+          0.068
+        ],
+        [
+          0.01,
+          0.078
+        ]
+      ],
+      "pos": [
+        0,
+        0.215,
+        0
+      ],
+      "mat": 0,
+      "seg": 12
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.085,
+          0.21,
+          0
+        ],
+        [
+          -0.085,
+          0.3,
+          0
+        ],
+        [
+          0.0,
+          0.345,
+          0
+        ],
+        [
+          0.085,
+          0.3,
+          0
+        ],
+        [
+          0.085,
+          0.21,
+          0
+        ]
+      ],
+      "r": 0.004,
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.013,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.125,
+        0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        0,
+        0.108,
+        0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.075,
+          0.0
+        ],
+        [
+          0.075,
+          0.05
+        ],
+        [
+          0.038,
+          0.075
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.068,
+          0.048,
+          0
+        ],
+        [
+          0.086,
+          0.14,
+          0
+        ],
+        [
+          0.04,
+          0.255,
+          0
+        ]
+      ],
+      "r": 0.006,
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.036,
+          0.0
+        ],
+        [
+          0.058,
+          0.065
+        ],
+        [
+          0.034,
+          0.135
+        ]
+      ],
+      "pos": [
+        0,
+        0.078,
+        0
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.048,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.252,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.013,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.125,
+        0
+      ],
+      "mat": 2,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.075,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.0375,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.052,
+        0.135
+      ],
+      "pos": [
+        0,
+        0.145,
+        0
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.05,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.125,
+      0.0
+    ]
+  },
+  "notes": "Classic Indian 'lalten' kerosene hurricane lantern (~35 cm tall) with rusted painted fuel tank, twin air-draft side tubes, glass globe, and wire bail handle."
+}

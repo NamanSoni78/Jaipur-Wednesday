@@ -1,0 +1,194 @@
+{
+  "id": "decor.lamp.floor.bamboo_column",
+  "label": "Tall Woven Bamboo Column Floor Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "floor_lamp",
+    "bamboo",
+    "craft",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.258,
+    1.29,
+    0.258
+  ],
+  "materials": [
+    {
+      "color": "#d8b47c",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/bamboo_chick_a",
+      "emissive": "#ffc266",
+      "emissiveIntensity": 0.8,
+      "side": "double"
+    },
+    {
+      "color": "#5c3a21",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_bamboo",
+      "partColors": [
+        "#d8b47c",
+        "#5c3a21"
+      ]
+    },
+    {
+      "name": "honey_cane",
+      "partColors": [
+        "#c6924e",
+        "#4a2c18"
+      ]
+    },
+    {
+      "name": "bleached_straw",
+      "partColors": [
+        "#e8d8b5",
+        "#6e482b"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.035,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.125,
+        1.24
+      ],
+      "pos": [
+        0,
+        0.655,
+        0
+      ],
+      "mat": 0,
+      "seg": 14,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.12,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.118,
+        0.118,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.88,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.118,
+        0.118,
+        0.018
+      ],
+      "pos": [
+        0,
+        1.275,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.035,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.125,
+        1.24
+      ],
+      "pos": [
+        0,
+        0.655,
+        0
+      ],
+      "mat": 0,
+      "seg": 10,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.118,
+        0.125,
+        1.28
+      ],
+      "pos": [
+        0,
+        0.64,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.75,
+      0.0
+    ]
+  },
+  "notes": "Handcrafted Rajasthani/Assam woven bamboo column floor lantern (~1.30 m tall) on dark sheesham plinth with warm glowing inner column."
+}

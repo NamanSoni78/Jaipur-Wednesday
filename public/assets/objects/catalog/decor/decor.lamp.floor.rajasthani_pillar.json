@@ -1,0 +1,386 @@
+{
+  "id": "decor.lamp.floor.rajasthani_pillar",
+  "label": "Carved Rajasthani Pillar Floor Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "floor_lamp",
+    "heritage",
+    "rajasthani",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.448,
+    1.5985,
+    0.448
+  ],
+  "materials": [
+    {
+      "color": "#6b3f22",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#cfa340",
+      "roughness": 0.34,
+      "metalness": 0.86,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#f2e4cc",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "decor/fabric_sanganeri_a",
+      "emissive": "#ffca7a",
+      "emissiveIntensity": 0.6,
+      "side": "double"
+    },
+    {
+      "color": "#fff4d6",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffcf70",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham_sanganeri",
+      "partColors": [
+        "#6b3f22",
+        "#cfa340",
+        "#f2e4cc",
+        null
+      ]
+    },
+    {
+      "name": "teak_crimson",
+      "partColors": [
+        "#8c5832",
+        "#d4aa48",
+        "#e8a8a8",
+        null
+      ]
+    },
+    {
+      "name": "antique_indigo",
+      "partColors": [
+        "#54321c",
+        "#c69a38",
+        "#c8d6eb",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_ochre",
+      "partColors": [
+        "#6b3f22",
+        "#cfa340",
+        "#ebd088",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.21,
+        0.04,
+        0.21
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.09,
+          0.0
+        ],
+        [
+          0.075,
+          0.06
+        ],
+        [
+          0.055,
+          0.14
+        ],
+        [
+          0.072,
+          0.24
+        ],
+        [
+          0.052,
+          0.36
+        ],
+        [
+          0.048,
+          0.65
+        ],
+        [
+          0.068,
+          0.78
+        ],
+        [
+          0.045,
+          0.92
+        ],
+        [
+          0.062,
+          1.04
+        ],
+        [
+          0.036,
+          1.14
+        ]
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0,
+      "seg": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.074,
+        0.074,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.32,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.07,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.86,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.24,
+        0
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.22,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.4,
+        0
+      ],
+      "mat": 2,
+      "seg": 16,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.034
+      ],
+      "pos": [
+        0,
+        1.38,
+        0
+      ],
+      "mat": 3,
+      "seg": 8
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.018,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.57,
+        0
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.06,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.085,
+          0.0
+        ],
+        [
+          0.052,
+          0.35
+        ],
+        [
+          0.068,
+          0.78
+        ],
+        [
+          0.038,
+          1.14
+        ]
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.22,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.4,
+        0
+      ],
+      "mat": 2,
+      "seg": 10,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.032
+      ],
+      "pos": [
+        0,
+        1.38,
+        0
+      ],
+      "mat": 3,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.06,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.075,
+        1.16
+      ],
+      "pos": [
+        0,
+        0.64,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.22,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.4,
+        0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      1.38,
+      0.0
+    ]
+  },
+  "notes": "Turned Rajasthani haveli-pillar floor lamp (~1.60 m tall) carved from sheesham with hammered brass rings and Sanganeri block-printed shade."
+}

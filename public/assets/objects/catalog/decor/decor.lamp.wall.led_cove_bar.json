@@ -1,0 +1,157 @@
+{
+  "id": "decor.lamp.wall.led_cove_bar",
+  "label": "Warm LED Cove Light Strip Bar",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "led",
+    "modern",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.908,
+    0.04,
+    0.06
+  ],
+  "materials": [
+    {
+      "color": "#b8bec4",
+      "roughness": 0.35,
+      "metalness": 0.8,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#fff0cc",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffbe55",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_gold_led",
+      "partColors": [
+        "#b8bec4",
+        "#fff0cc"
+      ]
+    },
+    {
+      "name": "amber_cove",
+      "partColors": [
+        "#3a3c40",
+        "#ffa844"
+      ]
+    },
+    {
+      "name": "cool_white_led",
+      "partColors": [
+        "#cfd6dc",
+        "#e8f4ff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.012,
+        0.011
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.024,
+        0.026
+      ],
+      "pos": [
+        -0.4,
+        0.012,
+        0.013
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.012,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.022,
+        0.012
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.012,
+        0.011
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.012,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.022,
+        0.012
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.024,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.012,
+        0.012
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.032,
+      0.012
+    ]
+  },
+  "notes": "Linear 90 cm extruded aluminum LED cove-lighting strip bar used in false ceilings and Puja mandir alcoves."
+}

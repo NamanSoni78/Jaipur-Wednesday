@@ -1,0 +1,331 @@
+{
+  "id": "decor.lamp.floor.arched_chrome",
+  "label": "Arched Chrome Reading Floor Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "floor_lamp",
+    "modern",
+    "reading",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.358,
+    1.779,
+    0.998
+  ],
+  "materials": [
+    {
+      "color": "#f5f1e8",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "tex": "decor/marble_makrana_a"
+    },
+    {
+      "color": "#d4dce2",
+      "roughness": 0.2,
+      "metalness": 0.92,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#fff5dc",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffd27a",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "chrome_makrana",
+      "partColors": [
+        "#f5f1e8",
+        "#d4dce2",
+        null
+      ]
+    },
+    {
+      "name": "brass_black_marble",
+      "partColors": [
+        "#36383b",
+        "#d4aa48",
+        null
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#2e3034",
+        "#32353a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.165,
+        0.175,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.035,
+        -0.24
+      ],
+      "mat": 0,
+      "seg": 16
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.09,
+        -0.24
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.09,
+          -0.24
+        ],
+        [
+          0,
+          0.72,
+          -0.25
+        ],
+        [
+          0,
+          1.28,
+          -0.21
+        ],
+        [
+          0,
+          1.64,
+          -0.08
+        ],
+        [
+          0,
+          1.76,
+          0.12
+        ],
+        [
+          0,
+          1.68,
+          0.29
+        ],
+        [
+          0,
+          1.56,
+          0.34
+        ]
+      ],
+      "r": 0.013,
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.155,
+          0.0
+        ],
+        [
+          0.15,
+          0.055
+        ],
+        [
+          0.115,
+          0.12
+        ],
+        [
+          0.055,
+          0.165
+        ],
+        [
+          0.02,
+          0.18
+        ]
+      ],
+      "pos": [
+        0,
+        1.38,
+        0.34
+      ],
+      "mat": 1,
+      "seg": 16
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        0,
+        1.42,
+        0.34
+      ],
+      "mat": 2,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.165,
+        0.175,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.035,
+        -0.24
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.09,
+          -0.24
+        ],
+        [
+          0,
+          1.15,
+          -0.22
+        ],
+        [
+          0,
+          1.72,
+          0.04
+        ],
+        [
+          0,
+          1.56,
+          0.34
+        ]
+      ],
+      "r": 0.013,
+      "mat": 1,
+      "seg": 5
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.155,
+          0.0
+        ],
+        [
+          0.11,
+          0.12
+        ],
+        [
+          0.02,
+          0.18
+        ]
+      ],
+      "pos": [
+        0,
+        1.38,
+        0.34
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.035
+      ],
+      "pos": [
+        0,
+        1.42,
+        0.34
+      ],
+      "mat": 2,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.17,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.035,
+        -0.24
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.09,
+          -0.24
+        ],
+        [
+          0,
+          1.68,
+          -0.05
+        ],
+        [
+          0,
+          1.56,
+          0.34
+        ]
+      ],
+      "r": 0.014,
+      "mat": 1,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.155,
+        0.17
+      ],
+      "pos": [
+        0,
+        1.47,
+        0.34
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      1.37,
+      0.34
+    ]
+  },
+  "notes": "Modern arched reading floor lamp (~1.78 m tall) anchored by a heavy Makrana marble cylinder counterweight with sweeping chrome boom and dome shade."
+}

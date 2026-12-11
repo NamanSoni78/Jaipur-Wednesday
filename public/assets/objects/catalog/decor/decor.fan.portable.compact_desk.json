@@ -1,0 +1,375 @@
+{
+  "id": "decor.fan.portable.compact_desk",
+  "label": "Compact Plastic Desk Fan",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "fan",
+    "portable_fan",
+    "table_fan",
+    "desk",
+    "class:default"
+  ],
+  "bbox": [
+    0.298,
+    0.411,
+    0.198
+  ],
+  "materials": [
+    {
+      "color": "#eceae4",
+      "roughness": 0.48,
+      "metalness": 0.02,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#dcdfe2",
+      "roughness": 0.45,
+      "metalness": 0.6,
+      "tex": "decor/fan_grille_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#3c648c",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "decor/plastic_dark_elec"
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_blue",
+      "partColors": [
+        "#eceae4",
+        "#dcdfe2",
+        "#3c648c"
+      ]
+    },
+    {
+      "name": "pastel_pink",
+      "partColors": [
+        "#f0ced6",
+        "#e6dce0",
+        "#c26c82"
+      ]
+    },
+    {
+      "name": "matte_grey",
+      "partColors": [
+        "#484c52",
+        "#787e86",
+        "#2e3238"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.095,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.014,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.11,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.08,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0406,
+        0.0319,
+        0.0899
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.0222
+      ],
+      "mat": 0,
+      "seg": 10,
+      "rot": [
+        90.0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.05
+      ],
+      "mat": 0,
+      "seg": 10,
+      "rot": [
+        90.0,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.29,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.076
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.29,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.026
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0261,
+        0.0261,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.052
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0493,
+        0.1044,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.3267,
+        0.048
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        12,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0493,
+        0.1044,
+        0.005
+      ],
+      "pos": [
+        0.0578,
+        0.2267,
+        0.048
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        12,
+        -120.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0493,
+        0.1044,
+        0.005
+      ],
+      "pos": [
+        -0.0578,
+        0.2266,
+        0.048
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        12,
+        -240.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.095,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.014,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.11,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.08,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0362,
+        0.0319,
+        0.0798
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.0164
+      ],
+      "mat": 0,
+      "seg": 6,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.05
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.29,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.074
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.095,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.05
+      ],
+      "mat": 1,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "notes": "Lightweight 300 mm molded-plastic study/office desk fan (~41 cm tall) with compact circular base and snap-on front guard."
+}

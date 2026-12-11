@@ -1,0 +1,243 @@
+{
+  "id": "decor.lamp.table.terracotta_pot",
+  "label": "Terracotta Matka Pot Table Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "table_lamp",
+    "terracotta",
+    "craft",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.318,
+    0.476,
+    0.318
+  ],
+  "materials": [
+    {
+      "color": "#c66943",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "decor/terracotta_a"
+    },
+    {
+      "color": "#ede0c8",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "emissive": "#ffca78",
+      "emissiveIntensity": 0.55,
+      "side": "double"
+    },
+    {
+      "color": "#fff4d6",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffcf70",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_mitti",
+      "partColors": [
+        "#c66943",
+        "#ede0c8",
+        null
+      ]
+    },
+    {
+      "name": "geru_ochre",
+      "partColors": [
+        "#b04f2d",
+        "#f2e5ce",
+        null
+      ]
+    },
+    {
+      "name": "smoked_clay",
+      "partColors": [
+        "#7b5a4a",
+        "#e8d6b8",
+        null
+      ]
+    },
+    {
+      "name": "marigold_khadi",
+      "partColors": [
+        "#c66943",
+        "#e6b252",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.098,
+          0.06
+        ],
+        [
+          0.108,
+          0.125
+        ],
+        [
+          0.085,
+          0.19
+        ],
+        [
+          0.044,
+          0.235
+        ],
+        [
+          0.05,
+          0.255
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.28,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.155,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 1,
+      "seg": 12,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.058,
+          0.0
+        ],
+        [
+          0.105,
+          0.12
+        ],
+        [
+          0.048,
+          0.25
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.155,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.095,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.125,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.155,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.35,
+      0.0
+    ]
+  },
+  "notes": "Hand-thrown Rajasthani terracotta matka base table lamp (~47 cm tall) paired with coarse handloom khadi shade."
+}

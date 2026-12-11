@@ -1,0 +1,319 @@
+{
+  "id": "decor.lamp.wall.veranda_bulkhead",
+  "label": "Glass-Dome Veranda Bulkhead Wall Light",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "veranda",
+    "industrial",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.212,
+    0.213,
+    0.262
+  ],
+  "materials": [
+    {
+      "color": "#464a4c",
+      "roughness": 0.72,
+      "metalness": 0.6,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffcb72",
+      "emissiveIntensity": 2.4,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#464a4c",
+        "#fff4dc"
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#784630",
+        "#ffedc8"
+      ]
+    },
+    {
+      "name": "veranda_green",
+      "partColors": [
+        "#3a5a46",
+        "#fff4dc"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#d8d4ca",
+        "#fff6e2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.102,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.105,
+        0.014
+      ],
+      "mat": 0,
+      "seg": 14,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.078,
+          0.0
+        ],
+        [
+          0.074,
+          0.032
+        ],
+        [
+          0.058,
+          0.062
+        ],
+        [
+          0.026,
+          0.078
+        ],
+        [
+          0.005,
+          0.084
+        ]
+      ],
+      "pos": [
+        0,
+        0.105,
+        0.028
+      ],
+      "mat": 1,
+      "seg": 14,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.088,
+          0.105,
+          0.028
+        ],
+        [
+          -0.065,
+          0.105,
+          0.095
+        ],
+        [
+          0.0,
+          0.105,
+          0.122
+        ],
+        [
+          0.065,
+          0.105,
+          0.095
+        ],
+        [
+          0.088,
+          0.105,
+          0.028
+        ]
+      ],
+      "r": 0.005,
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.017,
+          0.028
+        ],
+        [
+          0,
+          0.04,
+          0.095
+        ],
+        [
+          0,
+          0.105,
+          0.122
+        ],
+        [
+          0,
+          0.17,
+          0.095
+        ],
+        [
+          0,
+          0.193,
+          0.028
+        ]
+      ],
+      "r": 0.005,
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.084,
+        0.084,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.105,
+        0.032
+      ],
+      "mat": 0,
+      "seg": 14,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.098,
+        0.102,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.105,
+        0.014
+      ],
+      "mat": 0,
+      "seg": 10,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.078,
+          0.0
+        ],
+        [
+          0.062,
+          0.055
+        ],
+        [
+          0.008,
+          0.084
+        ]
+      ],
+      "pos": [
+        0,
+        0.105,
+        0.028
+      ],
+      "mat": 1,
+      "seg": 10,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.105,
+        0.118
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.1,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.105,
+        0.015
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.072
+      ],
+      "pos": [
+        0,
+        0.105,
+        0.055
+      ],
+      "mat": 1,
+      "seg": 5
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.105,
+      0.12
+    ]
+  },
+  "notes": "Sturdy cast-iron veranda/stairwell bulkhead wall light (~20 cm diameter) with frosted glass dome and protective cross-wire cage."
+}

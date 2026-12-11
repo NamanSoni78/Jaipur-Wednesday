@@ -1,0 +1,172 @@
+{
+  "id": "decor.fan.portable.exhaust_bath_louver",
+  "label": "Square Plastic Louver Bathroom Exhaust Fan",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "fan",
+    "portable_fan",
+    "exhaust_fan",
+    "bathroom",
+    "indian_home",
+    "class:default"
+  ],
+  "bbox": [
+    0.258,
+    0.256,
+    0.148
+  ],
+  "materials": [
+    {
+      "color": "#efede6",
+      "roughness": 0.48,
+      "metalness": 0.02,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#e6e4dc",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "decor/ac_louver_front"
+    }
+  ],
+  "variants": [
+    {
+      "name": "bathroom_white",
+      "partColors": [
+        "#efede6",
+        "#e6e4dc"
+      ]
+    },
+    {
+      "name": "aged_ivory",
+      "partColors": [
+        "#dfd6c2",
+        "#d6ccb8"
+      ]
+    },
+    {
+      "name": "matte_grey",
+      "partColors": [
+        "#b8bcc0",
+        "#aeb2b6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.25,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.125,
+        0.052
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.125,
+        0.07
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.082,
+        0.048
+      ],
+      "pos": [
+        0,
+        0.125,
+        0.024
+      ],
+      "mat": 0,
+      "seg": 12,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.25,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.125,
+        0.052
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.125,
+        0.07
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.08,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.125,
+        0.024
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.25,
+        0.068
+      ],
+      "pos": [
+        0,
+        0.125,
+        0.034
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Standard 250 mm (10 in) Indian square white-plastic bathroom ventilation exhaust fan with shutter louver face and rear duct collar."
+}

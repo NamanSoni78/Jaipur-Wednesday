@@ -1,0 +1,184 @@
+{
+  "id": "decor.lamp.floor.led_corner_bar",
+  "label": "Slim LED Corner Bar Floor Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "floor_lamp",
+    "modern",
+    "led",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.628,
+    1.436,
+    0.628
+  ],
+  "materials": [
+    {
+      "color": "#25272b",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffc86b",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_amber_black",
+      "partColors": [
+        "#25272b",
+        "#ffcf7a"
+      ]
+    },
+    {
+      "name": "cool_daylight_silver",
+      "partColors": [
+        "#a8b0b8",
+        "#e0f0ff"
+      ]
+    },
+    {
+      "name": "jaipur_sunset_coral",
+      "partColors": [
+        "#25272b",
+        "#ff8466"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.018,
+        0.028
+      ],
+      "pos": [
+        0.15,
+        0.009,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.018,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.009,
+        0.15
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        1.42,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.72,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        1.38,
+        0.016
+      ],
+      "pos": [
+        0.01,
+        0.72,
+        0.01
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.018,
+        0.028
+      ],
+      "pos": [
+        0.15,
+        0.009,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.018,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.009,
+        0.15
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        1.42,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.72,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.42,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.71,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.02,
+      0.75,
+      0.02
+    ]
+  },
+  "notes": "Minimalist L-base corner vertical LED bar floor lamp (~1.44 m tall) casting warm indirect ambient wash into room corners."
+}

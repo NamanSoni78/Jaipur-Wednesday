@@ -1,0 +1,157 @@
+{
+  "id": "decor.lamp.wall.tubelight_2ft",
+  "label": "2ft Compact LED Batten Tube",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "tubelight",
+    "led",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.618,
+    0.04,
+    0.098
+  ],
+  "materials": [
+    {
+      "color": "#f0efe9",
+      "roughness": 0.48,
+      "metalness": 0.02,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#fafcff",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#edf5ff",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "cool_white",
+      "partColors": [
+        "#f0efe9",
+        "#fafcff"
+      ]
+    },
+    {
+      "name": "warm_white",
+      "partColors": [
+        "#ede8dc",
+        "#fff2d6"
+      ]
+    },
+    {
+      "name": "neutral_daylight",
+      "partColors": [
+        "#e4e4e0",
+        "#f8f9f4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.61,
+        0.026,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.018,
+        0.011
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.032,
+        0.036
+      ],
+      "pos": [
+        -0.296,
+        0.018,
+        0.018
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.575,
+        0.022,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.018,
+        0.028
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.61,
+        0.026,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.018,
+        0.011
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.022,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.018,
+        0.028
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.61,
+        0.03,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.018,
+        0.018
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.018,
+      0.045
+    ]
+  },
+  "notes": "Compact 2-foot (61 cm) Indian LED batten tube light for bathrooms, kitchens, and study nooks."
+}
