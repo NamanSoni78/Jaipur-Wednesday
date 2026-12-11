@@ -1,0 +1,281 @@
+{
+  "id": "decor.curtain.pelmet_valance",
+  "label": "Teak Pelmet Box & Pleated Curtain Set",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "textiles",
+    "curtain",
+    "class:detail"
+  ],
+  "bbox": [
+    1.7,
+    2.2,
+    0.2
+  ],
+  "materials": [
+    {
+      "color": "#c9973a",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.85,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#684226",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e294a4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a6896",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        "#e09a38",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_natural",
+      "partColors": [
+        "#efe8d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4c8c90",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.62
+      ],
+      "pos": [
+        0,
+        2.16,
+        0.01
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        -0.82,
+        2.16,
+        0.01
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.035,
+        0.08
+      ],
+      "pos": [
+        -0.714,
+        2.16,
+        -0.025
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.68,
+        0.14,
+        0.14
+      ],
+      "pos": [
+        0,
+        2.13,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1895,
+        2.14
+      ],
+      "pos": [
+        -0.6897,
+        1.08,
+        0.028
+      ],
+      "rot": [
+        0,
+        15,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1895,
+        2.14
+      ],
+      "pos": [
+        -0.5291,
+        1.08,
+        -0.002
+      ],
+      "rot": [
+        0,
+        -15,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1895,
+        2.14
+      ],
+      "pos": [
+        -0.3685,
+        1.08,
+        0.028
+      ],
+      "rot": [
+        0,
+        15,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1895,
+        2.14
+      ],
+      "pos": [
+        -0.2079,
+        1.08,
+        -0.002
+      ],
+      "rot": [
+        0,
+        -15,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.025,
+        0.025
+      ],
+      "pos": [
+        0,
+        2.16,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6424,
+        2.14
+      ],
+      "pos": [
+        -0.4488,
+        1.08,
+        0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        2.16,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.496,
+        2.14
+      ],
+      "pos": [
+        0,
+        1.08,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Traditional Indian wooden pelmet box concealing curtain track over pleated drapes."
+}

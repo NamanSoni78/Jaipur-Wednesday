@@ -1,0 +1,157 @@
+{
+  "id": "decor.hanging.macrame_wall",
+  "label": "Woven Cotton Macrame Wall Hanging",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "textiles",
+    "hanging",
+    "class:default"
+  ],
+  "bbox": [
+    0.59,
+    0.8,
+    0.06
+  ],
+  "materials": [
+    {
+      "color": "#efe8d6",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#684226",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#d9a521",
+      "roughness": 0.35,
+      "metalness": 0.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#efe8d6",
+        "#684226",
+        "#d9a521"
+      ]
+    },
+    {
+      "name": "warm_tint",
+      "partColors": [
+        "#f5e2c6",
+        "#5a3820",
+        "#d9a521"
+      ]
+    },
+    {
+      "name": "indigo_tint",
+      "partColors": [
+        "#c6d4e8",
+        "#3a281c",
+        "#c8ccd0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.53
+      ],
+      "pos": [
+        0,
+        0.76,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.02
+      ],
+      "pos": [
+        -0.265,
+        0.76,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.45,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.4,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.025,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.008
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.45,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.39,
+        0.008
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.45,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.39,
+        0.008
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Hand-knotted ivory cotton macrame wall hanging on natural wooden branch."
+}

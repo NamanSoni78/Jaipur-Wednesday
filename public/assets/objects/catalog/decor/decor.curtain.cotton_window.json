@@ -1,0 +1,267 @@
+{
+  "id": "decor.curtain.cotton_window",
+  "label": "Cotton Pleated Window Curtain Pair (1.5m)",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "textiles",
+    "curtain",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    1.65,
+    0.16
+  ],
+  "materials": [
+    {
+      "color": "#ebe2cc",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.85,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#684226",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e294a4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a6896",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        "#e09a38",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_natural",
+      "partColors": [
+        "#efe8d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4c8c90",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.42
+      ],
+      "pos": [
+        0,
+        1.61,
+        0.01
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        -0.72,
+        1.61,
+        0.01
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.035,
+        0.08
+      ],
+      "pos": [
+        -0.63,
+        1.61,
+        -0.025
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1635,
+        1.59
+      ],
+      "pos": [
+        -0.6007,
+        0.805,
+        0.028
+      ],
+      "rot": [
+        0,
+        15,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1635,
+        1.59
+      ],
+      "pos": [
+        -0.4621,
+        0.805,
+        -0.002
+      ],
+      "rot": [
+        0,
+        -15,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1635,
+        1.59
+      ],
+      "pos": [
+        -0.3235,
+        0.805,
+        0.028
+      ],
+      "rot": [
+        0,
+        15,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1635,
+        1.59
+      ],
+      "pos": [
+        -0.1849,
+        0.805,
+        -0.002
+      ],
+      "rot": [
+        0,
+        -15,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.025,
+        0.025
+      ],
+      "pos": [
+        0,
+        1.61,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5544,
+        1.59
+      ],
+      "pos": [
+        -0.3928,
+        0.805,
+        0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.61,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.32,
+        1.59
+      ],
+      "pos": [
+        0,
+        0.805,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Standard Indian home cotton window drapes on brass rod with finials (1.5x1.65m)."
+}

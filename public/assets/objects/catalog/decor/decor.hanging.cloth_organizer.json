@@ -1,0 +1,157 @@
+{
+  "id": "decor.hanging.cloth_organizer",
+  "label": "Wall-Mounted Cloth Pocket Organizer",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "textiles",
+    "hanging",
+    "class:default"
+  ],
+  "bbox": [
+    0.5,
+    0.76,
+    0.06
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "decor/fabric_sanganeri_a",
+      "side": "double"
+    },
+    {
+      "color": "#684226",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#d9a521",
+      "roughness": 0.35,
+      "metalness": 0.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#ffffff",
+        "#684226",
+        "#d9a521"
+      ]
+    },
+    {
+      "name": "warm_tint",
+      "partColors": [
+        "#f5e2c6",
+        "#5a3820",
+        "#d9a521"
+      ]
+    },
+    {
+      "name": "indigo_tint",
+      "partColors": [
+        "#c6d4e8",
+        "#3a281c",
+        "#c8ccd0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.72,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.02
+      ],
+      "pos": [
+        -0.22,
+        0.72,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.38,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.025,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.008
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.37,
+        0.008
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.37,
+        0.008
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Hanging Sanganeri cotton wall pocket organizer for bills, keys, and spectacles."
+}
