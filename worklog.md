@@ -4,6 +4,26 @@
 
 ---
 
+## [V0.18.0] 2026-12-11 — Session 9: PART 2 SCAFFOLD + DISPATCH (35-agent city remake)
+
+**Goal:** build the Part-2 contract + runtime so 30 zone agents + 5 polish agents can remake the city handmade.
+
+### What was built
+- **30-zone partition** (machine-verified: 400/400 chunks, 0 overlaps, 105,953 procedural buildings as coverage base): real-neighborhood zones from Nahargarh wilderness to Sanganer, each with landmarks from the 83-landmark dataset, neighbor stitching, and an orchestrator-handwritten craft brief per zone (`fleet/part2/part2-zones.json`).
+- **docs/PART2-WORLD-SPEC.md** — the locked placement contract: zone.json/chunks/cX_Y.json schemas, the handmade law (scripts may compile, never author), dossier discipline (per-placement reasoning = proof of authorship), 6 hard gates, edge-stitching rules, PR protocol.
+- **Runtime (verified end-to-end by subagent):** `src/game/objects/part2Loader.ts` (instanced placements batched per recipe×variant, ring-LOD, procedural suppression per replaces flags, dispose discipline) + minimal chunkStreamer hook + `tools/part2/build_zones_index.py` (npm run zones:index). Sample zone rendered a handmade street row in-game (108 meshes, JOHRI BAZAR sign at street level) with ZERO console errors; A/B flag test showed 34% pixel diff vs procedural. Committed on part2/loader (e63b75c) → merged.
+- **qa_zones.py** (G0-G6 hard gate: schema, catalog-only, coverage ≥90%, physical AABB/ground-snap/scale, roads ≥95%, dossier template-detection, handmade heuristics): 12/16 bad-fixtures caught as errors (exit 1), 4 heuristic cases correctly warn. npm run zones:qa.
+- **35 work orders** (`fleet/part2/part2-work1..35.md`): works 1-30 zones (each: mandate, identity+PAT+Pollinations key, zone data, orchestrator craft brief, research phase, workflow, quality bar, out-of-scope, report) + works 31-35 polish (optimization, theme/grade, sun/moon/stars, lighting/night, water/vibes) + dispatch guide.
+- Zone agents CANNOT break the engine: exclusive folders, catalog-first (may extend via handmade_<zone> category, same gates), gates before PR, orchestrator merges.
+
+### Decisions (locked)
+1. Part-2 architecture = exclusive zone folders + loader + regenerated zones.json (same zero-conflict recipe as Part 1).
+2. The catalog is open for zone extensions (handmade_<zone> category) — gated like everything else.
+3. Dispatch: works 1-30 parallel now; 31-35 after ~10 zones merged.
+4. Review protocol: gates + 25-placement dossier sampling + street-walk captures per zone, merge z01→z30.
+
+---
+
 ## [V0.17] 2026-12-11 — Session 8: PART 1 FLEET MERGE + INTEGRATION (22 PRs -> 5,889-object catalog)
 
 **Goal:** merge all 22 part1 PRs, run deep-quality improvement rounds, ship V0.17. (Note: all 22 works were ultimately delivered by Gemini agents — user re-assigned works 1-10 from GLM to Gemini for quality reasons.)

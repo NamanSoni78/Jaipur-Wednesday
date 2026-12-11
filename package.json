@@ -13,7 +13,9 @@
     "tex:qa": "python3 tools/textures/qa_textures.py",
     "objects:index": "python3 tools/objects/build_index.py",
     "objects:qa": "python3 tools/objects/qa_objects.py",
-    "objects:lods": "python3 tools/objects/build_lods.py"
+    "objects:lods": "python3 tools/objects/build_lods.py",
+    "zones:qa": "python3 tools/part2/qa_zones.py --all",
+    "zones:index": "python3 tools/part2/build_zones_index.py"
   },
   "dependencies": {
     "next": "16.5.1",

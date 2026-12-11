@@ -151,3 +151,10 @@ jaipur-wednesday/
 - `tools/objects/qa_objects.py` — hardened: dim-emissive warning for glow-labelled objects (BUG-0055 class)
 - V0.17 merge commits: `MERGE P1-W1..W22` + regenerated index (see worklog)
 
+
+## Added in V0.18 (Part 2 scaffold + dispatch)
+- `docs/PART2-WORLD-SPEC.md` — the Part-2 placement contract (schemas, handmade law, gates G0-G6)
+- `src/game/objects/part2Loader.ts` — handmade placements runtime (instanced batches, ring-LOD, procedural suppression)
+- `tools/part2/` — `qa_zones.py` (hard gate), `build_zones_index.py` (npm run zones:index/qa), `_qa_test_gen.py` (test fixtures only)
+- `fleet/part2/` — part2-work1..35.md (30 zone orders + 5 polish orders) + part2-zones.json (zone table) + README (dispatch guide)
+- `research/qa/part2-loader-sample/` — loader end-to-end verification (sample zone + captures)
