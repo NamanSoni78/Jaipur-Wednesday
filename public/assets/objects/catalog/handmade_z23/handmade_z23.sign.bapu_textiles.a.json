@@ -1,0 +1,485 @@
+{
+  "id": "handmade_z23.sign.bapu_textiles.a",
+  "label": "Bapu Bazaar Textile & Mojri Showroom Signboard",
+  "category": "handmade_z23",
+  "tags": [
+    "handmade_z23",
+    "signage",
+    "shop",
+    "bapu_bazaar",
+    "textiles",
+    "mojri",
+    "heritage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.0,
+    1.25,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "signage/shop_textiles_a",
+      "color": "#ffffff",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d47482",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/lime_plaster_aged_a",
+      "color": "#f4ece2",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "soft_cloth/awning_stripe_a",
+      "color": "#e8d8c8",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "soft_cloth/awning_scallop_cutout",
+      "color": "#c95448",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c79a42",
+      "roughness": 0.38,
+      "metalness": 0.82
+    }
+  ],
+  "variants": [
+    {
+      "name": "bapu_jaipur_pink",
+      "partColors": [
+        null,
+        "#d47482",
+        "#f4ece2",
+        "#e8d8c8",
+        "#c95448",
+        null
+      ]
+    },
+    {
+      "name": "sanganeri_indigo",
+      "partColors": [
+        null,
+        "#c96b76",
+        "#f2ece4",
+        "#d9e2ea",
+        "#2e4c73",
+        null
+      ]
+    },
+    {
+      "name": "marigold_saffron",
+      "partColors": [
+        null,
+        "#cc7062",
+        "#f5ede0",
+        "#f2e2be",
+        "#d98b24",
+        null
+      ]
+    },
+    {
+      "name": "bandhani_crimson",
+      "partColors": [
+        null,
+        "#be626e",
+        "#eee6dc",
+        "#ebd2d2",
+        "#8f2432",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.88,
+        0.84,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.48,
+        -0.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.03,
+        -0.155
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.93,
+        -0.155
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.96,
+        0.1
+      ],
+      "pos": [
+        -1.45,
+        0.48,
+        -0.155
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.78,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.48,
+        -0.118
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.92,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0,
+        1.08,
+        0.04
+      ],
+      "rot": [
+        20,
+        0,
+        0
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.09,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.18,
+        -0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.94
+      ],
+      "pos": [
+        0,
+        1.0,
+        0.24
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        -1.474,
+        1.0,
+        0.24
+      ],
+      "seg": 8,
+      "mat": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.9,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.9,
+        0.242
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.4
+      ],
+      "pos": [
+        -1.36,
+        0.93,
+        0.06
+      ],
+      "rot": [
+        72,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.4
+      ],
+      "pos": [
+        -0.46,
+        0.93,
+        0.06
+      ],
+      "rot": [
+        72,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        -1.36,
+        0.86,
+        -0.12
+      ],
+      "mat": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.16,
+        0.07
+      ],
+      "pos": [
+        -1.05,
+        0.48,
+        -0.235
+      ],
+      "mat": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.96,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.48,
+        -0.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.78,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.48,
+        -0.112
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.92,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0,
+        1.08,
+        0.04
+      ],
+      "rot": [
+        20,
+        0,
+        0
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.94
+      ],
+      "pos": [
+        0,
+        1.0,
+        0.24
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.9,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.9,
+        0.242
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.96,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.48,
+        -0.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.78,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.48,
+        -0.112
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.92,
+        0.05,
+        0.42
+      ],
+      "pos": [
+        0,
+        1.08,
+        0.04
+      ],
+      "rot": [
+        20,
+        0,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Zone Z23 Bapu Bazaar textile & mojri showroom signboard (3.0x1.25m) with Jaipur pink plaster housing, chuna white frame, striped cloth sun canopy, brass rail with finial knobs, and scalloped valance cutout."
+}
