@@ -1,0 +1,200 @@
+{
+  "id": "rooftop.structure.utility.store_room",
+  "label": "Small Plastered Rooftop Store Room (Barsati)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "structure",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    2.444,
+    2.372,
+    2.244
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#e496a4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/brick_raw_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#c49a6c",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c4beb4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3d6a78",
+      "roughness": 0.55,
+      "metalness": 0.25
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e496a4",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ebe5d8",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_sand",
+      "partColors": [
+        "#d8a856",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_pink",
+      "partColors": [
+        "#d67c8a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_blue",
+      "partColors": [
+        "#6c89a6",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        2.25,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        1.125,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.44,
+        0.12,
+        2.24
+      ],
+      "pos": [
+        0.0,
+        2.31,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        1.85,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.925,
+        1.02
+      ],
+      "mat": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        2.25,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        1.125,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        2.25,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        1.125,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur rooftop utility/pet structure (store). Reference: residential terraces across Jaipur."
+}

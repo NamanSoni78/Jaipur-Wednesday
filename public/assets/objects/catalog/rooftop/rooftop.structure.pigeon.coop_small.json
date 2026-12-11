@@ -1,0 +1,260 @@
+{
+  "id": "rooftop.structure.pigeon.coop_small",
+  "label": "Small Wooden Slatted Pigeon Coop on Stilts",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "structure",
+    "pigeon",
+    "kabootar",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    1.154,
+    1.637,
+    0.93
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/wood_slats_a",
+      "color": "#a87b50",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "rooftop/wire_mesh_cutout",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/terracotta_pot_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/bamboo_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3d787c",
+      "roughness": 0.55,
+      "metalness": 0.25
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_wood",
+      "partColors": [
+        "#a87b50",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal_coop",
+      "partColors": [
+        "#4a8488",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo_coop",
+      "partColors": [
+        "#465e84",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold_coop",
+      "partColors": [
+        "#d89c36",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.75,
+        0.06
+      ],
+      "pos": [
+        -0.418,
+        0.375,
+        -0.2949
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.75,
+        0.06
+      ],
+      "pos": [
+        -0.418,
+        0.375,
+        0.2511
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.75,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        1.125,
+        -0.0219
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.035,
+        0.89
+      ],
+      "pos": [
+        0.0,
+        1.54,
+        -0.0219
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.874,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.3831
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.798,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        1.14,
+        0.3091
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.75,
+        0.06
+      ],
+      "pos": [
+        -0.418,
+        0.375,
+        -0.2949
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.75,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        1.125,
+        -0.0219
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.75,
+        0.06
+      ],
+      "pos": [
+        -0.418,
+        0.375,
+        -0.2949
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.75,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        1.125,
+        -0.0219
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur old-city pigeon-keeping structure (stilt). Kabootar-baazi (pigeon fancying) is an iconic rooftop tradition across Walled City Jaipur."
+}

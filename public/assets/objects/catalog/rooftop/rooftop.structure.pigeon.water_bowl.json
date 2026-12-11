@@ -1,0 +1,157 @@
+{
+  "id": "rooftop.structure.pigeon.water_bowl",
+  "label": "Terracotta Rooftop Bird-Water Bowl & Grain Dish",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "structure",
+    "pigeon",
+    "kabootar",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.664,
+    0.102,
+    0.404
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/wood_slats_a",
+      "color": "#a87b50",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "rooftop/wire_mesh_cutout",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/terracotta_pot_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/bamboo_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3d787c",
+      "roughness": 0.55,
+      "metalness": 0.25
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        -0.15,
+        0.05,
+        -0.02
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.1,
+        0.07
+      ],
+      "pos": [
+        0.19,
+        0.035,
+        0.06
+      ],
+      "seg": 8,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        -0.15,
+        0.05,
+        -0.02
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.1,
+        0.07
+      ],
+      "pos": [
+        0.19,
+        0.035,
+        0.06
+      ],
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        -0.15,
+        0.05,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.1,
+        0.07
+      ],
+      "pos": [
+        0.19,
+        0.035,
+        0.06
+      ],
+      "seg": 4,
+      "mat": 3,
+      "capped": false
+    }
+  ],
+  "notes": "Jaipur old-city pigeon-keeping structure (bowl). Kabootar-baazi (pigeon fancying) is an iconic rooftop tradition across Walled City Jaipur."
+}

@@ -1,0 +1,161 @@
+{
+  "id": "rooftop.structure.utility.watchman_cabin",
+  "label": "Corrugated Metal Rooftop Watchman Cabin",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "structure",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    2.104,
+    2.387,
+    2.098
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#e496a4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/brick_raw_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#c49a6c",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c4beb4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3d6a78",
+      "roughness": 0.55,
+      "metalness": 0.25
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        2.2,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        0.05,
+        2.1
+      ],
+      "pos": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        1.88,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.94
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.45
+      ],
+      "pos": [
+        0.93,
+        1.35,
+        0.0
+      ],
+      "mat": 5,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        2.2,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        2.2,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Jaipur rooftop utility/pet structure (cabin). Reference: residential terraces across Jaipur."
+}
