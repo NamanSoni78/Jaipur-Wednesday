@@ -1,0 +1,456 @@
+{
+  "id": "furniture.sofa.1seat_cane_verandah",
+  "label": "1-Seater Cane-Side Verandah Lounge Chair",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "sofa",
+    "armchair",
+    "seating",
+    "verandah",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.84,
+    0.88,
+    0.86
+  ],
+  "materials": [
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e8e2d0",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#7a5230",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/cane_webbing_cutout",
+      "color": "#cbb07a",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e8e2d0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sage",
+      "partColors": [
+        "#6f7a58",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard",
+      "partColors": [
+        "#c9973a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.016,
+        0.2
+      ],
+      "pos": [
+        -0.33,
+        0.1,
+        0.32
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.016,
+        0.2
+      ],
+      "pos": [
+        -0.33,
+        0.1,
+        -0.32
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.11,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.255,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.104,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        0.362,
+        0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5704,
+        0.036,
+        0.6072
+      ],
+      "pos": [
+        0.0,
+        0.432,
+        0.055
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.66,
+        0.055
+      ],
+      "pos": [
+        -0.36,
+        0.53,
+        -0.36
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.07,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.83,
+        -0.36
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.055,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        -0.36
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.66,
+        0.43
+      ],
+      "pos": [
+        0.0,
+        0.565,
+        -0.36
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.3978,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.625,
+        -0.27
+      ],
+      "mat": 0,
+      "rot": [
+        -9.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.3,
+        0.055
+      ],
+      "pos": [
+        -0.355,
+        0.46,
+        0.32
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.082,
+        0.045,
+        0.76
+      ],
+      "pos": [
+        -0.355,
+        0.62,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.24
+      ],
+      "pos": [
+        -0.355,
+        0.46,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.2,
+        0.048
+      ],
+      "pos": [
+        -0.33,
+        0.1,
+        0.32
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.2,
+        0.048
+      ],
+      "pos": [
+        -0.33,
+        0.1,
+        -0.32
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.11,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.255,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.14,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.51,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.565,
+        -0.32
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.3978,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.625,
+        -0.27
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.3,
+        0.76
+      ],
+      "pos": [
+        -0.355,
+        0.46,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.15,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.14,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.51,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.565,
+        -0.32
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.3,
+        0.76
+      ],
+      "pos": [
+        -0.355,
+        0.46,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Jaipur haveli courtyard & verandah cane-side lounge chair (0.84m W x 0.88m H x 0.86m D) with teak frame, airy woven cane-webbing cutout inserts, and tie-on cotton cushions."
+}
