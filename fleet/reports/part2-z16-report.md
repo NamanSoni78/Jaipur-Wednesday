@@ -1,130 +1,98 @@
-# Part 2 Zone Report — Z16: Bani Park & Subhash Chowk
+# Part 2 — Zone Z16 Report: Bani Park & Subhash Chowk (Phase 2 Architectural Rebuild)
 
-- **Zone ID:** `z16` (`public/world/part2/z16/`)
-- **Branch:** `part2/z16`
-- **Grid Rect:** `[12, 9, 16, 11]` — 15 chunks (`c12_9` through `c16_11`, 2,000 m × 1,200 m)
-- **Total Placements:** **19,266**
-- **Procedural Building Coverage:** **99.88%** (8,462 / 8,472 footprints replaced; 10 tight right-of-way encroachments cleared and justified in `dossier.md`)
-- **Road Polyline Coverage:** **100%** across all 15 chunks (1,493 polylines, 8,983 / 8,983 G4 sample points covered)
-- **Hard Gates:** `python3 tools/part2/qa_zones.py --zone z16` → **PASS (0 errors, 10 demolition warnings)** · `npm run build` → **PASS (exit 0)**
-
----
-
-## 1. Research Summary (`public/world/part2/z16/notes.md`)
-
-Before placing any objects, all 15 chunks were inspected for real road names (`rd[].nm`), building typologies (`b`), vegetation (`tr`), street lighting (`sl`), terrain elevations (`heightmap.bin`), and real Jaipur landmarks (`landmarks.json`), combined with web research into the neighborhoods:
-
-- **Six real named road corridors** extracted from chunk data:
-  - **Amer Road** (42 segments across `c13_9`, `c13_10`, `c13_11`, `c14_9`, `c14_11`): historic north-south arterial from Subhash Chowk toward Jal Mahal and Amer.
-  - **Jamwa Ramgarh Road** (26 segments across `c16_9`, `c16_10`): eastern arterial heading toward the Aravalli foothills and Jamwa Ramgarh.
-  - **Moti Katla Bazaar** (7 segments across `c14_11`, `c15_11`): old-city commercial bazaar running east from Subhash Chowk toward Char Darwaja.
-  - **Dayanand Marg** (4 segments in `c15_11`): east-side connector off Moti Katla Bazaar.
-  - **Dariba Pan** (2 segments in `c14_11`): historic Ramchandra Chaukari mohalla lane off Subhash Chowk (traditional haveli houses and compact bazaar frontage).
-  - **Cozy Den** (1 segment in `c13_9`): quiet bungalow pocket lane off Amer Road.
-- **Four real landmarks** researched and composed as multi-piece architectural ensembles:
-  - **Subhash Chowk Circle** (`c14_11`, `1617.5, 750.4`): central chowk island (`roads.junc.rbt_med_island_chowk` + chhatri/planters), ringed by Jaipur Pink and faded-salmon 3–5F bazaar shopfronts, visible shop interiors (counters, shelving, seating), striped awnings, bazaar signage, market carts, parked autos/Chetaks, and 2200K sodium vs. 6000K cool shop-light contrast.
-  - **Pondrik Park** (`c12_11`, `817.4, 407.3`): Kanwar Nagar / Brahmpuri neighborhood park featuring Rajasthani garden chhatris, Kota walkways, park benches, heritage lanterns, boundary wall with ornamental gates, and mature neem/amaltas/gulmohar canopy.
-  - **Vashisht Public School** (`c14_9`, `1716.2, -125.2`): Civil Lines cream and chuna-white multi-bay institutional campus in Govind Nagar West off Amer Road, with sliding iron gate, compound wall, shade trees, interior reception/desk pieces, and parked school transport.
-  - **Royal Oxford Secondary School** (`c15_10`, `2094.4, 155.1`): warm-ivory and sandstone academic campus east of Amer Road with brick-on-edge boundary wall, collapsible/sliding gate, courtyard planters, and interior pieces.
+- **Zone:** `z16` — Bani Park & Subhash Chowk
+- **Branch / PR:** `part2/z16` (PR #54, open — awaiting review)
+- **Chunk Grid:** 15 chunks (`c12_9`..`c16_11`, `rect: [12, 9, 16, 11]`, world X `[800, 2800]`, Z `[-400, 800]`)
+- **Total Placements:** **18,742**
+- **Procedural Building Coverage (G2):** **8,259 / 8,472 (97.5%)** — **100% full-3D `handmade_z16.*` architecture (0 flat-wall building replacements)**
+- **Road Coverage (G4):** **100%** across all 15 chunks (all 1,493 `rd` polylines + border-stitched connections within 2 m)
 
 ---
 
-## 2. Approach & Architectural Craft
+## 1. Phase 2 Architectural Upgrade (Bespoke `handmade_z16` Catalog)
 
-The 15 chunks were divided into five neighborhood-coherent clusters authored by dedicated street-builder subagents under a unified zone architecture and Theme Bible specification (`fleet/reports/part1-w22-THEME.md`):
+To achieve true street-level Jaipur architectural fidelity, every procedural building footprint (`b<i>`) in Zone Z16 was rebuilt using **20 bespoke full-3D multi-storey recipes** authored under `public/assets/objects/catalog/handmade_z16/` (verified via `tools/objects/qa_objects.py --category handmade_z16`: **20/20 PASS, 0 errors, 0 warnings**):
 
-- **Cluster A (`c12_9`, `c12_10`, `c12_11`):** Pondrik Park & West Bungalow Quarter — chuna-white (`chuna_white`, `warm_ivory`, `pale_ochre`, `mint_lime`) and buff sandstone bungalows, varied sliding/grill compound gates, lush vs. parched garden trees, brick-red servant-quarter back lanes, and the Pondrik Park landmark.
-- **Cluster B (`c13_9`, `c13_10`, `c13_11`):** Amer Road Corridor & Cozy Den — wide carriageway with avenue neems/amaltas, JMC solar and heritage streetlamps, bungalow plots along Cozy Den, transitioning to weathered Jaipur Pink shopfronts as Amer Road approaches City Palace (`z21`).
-- **Cluster C (`c14_9`, `c14_10`, `c14_11`):** Hero Core — Vashisht Public School (`c14_9`), married-lines civic housing (`c14_10`), and Subhash Chowk Circle + Moti Katla Bazaar + Dariba Pan (`c14_11`).
-- **Cluster D (`c15_9`, `c15_10`, `c15_11`):** Royal Oxford Secondary School (`c15_10`), Dayanand Marg & Moti Katla Bazaar east (`c15_11`), and dense cream/pale-ochre colony lanes (`c15_9`).
-- **Cluster E (`c16_9`, `c16_10`, `c16_11`):** Jamwa Ramgarh Road & Eastern Foothill Fringe — semi-arid Aravalli buff/stone-rubble compounds, roadside workshops and kirana shops, parked cargo autos/Tata Ace, and dense 3–5F residential blocks in `c16_11`.
-
-After assembling all 5 clusters, a zone-wide physical validation pass caught 15 cross-chunk border road AABB overlaps at internal chunk seams (`c12_9`/`c13_9`, `c12_11`/`c13_11`, `c13_9`/`c14_9`, `c13_10`/`c14_10`, `c13_11`/`c14_11`, `c14_9`/`c15_9`, `c15_10`/`c16_10`, `c15_11`/`c16_11`). Removing the 15 redundant seam modules resolved all physical errors while maintaining 100% road coverage across every chunk.
-
----
-
-## 3. Placement Counts by Category
-
-| Category | Placements | Notes |
-| --- | ---: | --- |
-| `walls_gates` | 9,039 | Civic/bungalow chuna-white, sandstone ashlar, stone rubble, Jaipur Pink bazaar walls, brick-red back lanes, sliding/grill gates |
-| `roads` | 7,504 | Carriageway segments, junctions, Subhash Chowk island, Kota footpaths, kerbs, and border-stitching modules |
-| `lights` | 1,146 | JMC cobra LED/solar posts, heritage park/lantern posts, and warm/cool shop lighting |
-| `vegetation` | 562 | Neem, amaltas, gulmohar, jamun, kikar, date palm, flowerbeds, planters, and hedges |
-| `vehicles` | 261 | Parked CNG autos, vintage Chetaks, scooters, motorcycles, Tata Ace, cars, and school buses |
-| `heritage` | 180 | Garden chhatris, haveli arcades/doorways/jharokhas, brackets, and temple accents |
-| `rooftop` | 178 | Mumties, overhead water tanks, and parapet details |
-| `signage` | 155 | Bazaar arch boards, clinic/chemist/advocate/kirana signs, and street boards |
-| `market` | 119 | Chai/fruit/chaat/bangle thela carts, striped awnings, bamboo stalls, and shop displays |
-| `street` | 56 | Park benches, municipal dustbins, barriers, bus shelters, and utility boxes |
-| `soft_cloth` | 25 | Canopy drapes and bazaar shade textiles |
-| `furniture` | 25 | Visible shop-interior counters, seating, and school reception desks |
-| `glass` | 12 | Shopfront glazing and display panes |
-| `doors` | 2 | Carved heritage doorways |
-| `windows` | 2 | Shuttered/jaali accent openings |
-| **Total** | **19,266** | **100% catalog-only (0 custom recipes required)** |
+- **Bani Park & Civil Lines Bungalows (4 recipes):**
+  - `handmade_z16.bungalow.colonial_veranda.a` — single-storey chuna-white/mint-sage colonial veranda bungalow with terracotta tile awning, timber columns, stone plinth, recessed warm windows, and rooftop parapet.
+  - `handmade_z16.bungalow.civil_lines_2f.a` — two-storey post-independence Civil Lines bungalow with deep setback balcony and chajja overhangs.
+  - `handmade_z16.bungalow.corner_villa.a` — L-plan corner bungalow with portico and wrap-around parapet.
+  - `handmade_z16.bungalow.servant_quarter.a` — rear single-storey whitewashed outhouse/servant quarter with tin overhang.
+- **Subhash Chowk & Old-City Bazaar Shophouses (5 recipes):**
+  - `handmade_z16.bazaar.shophouse_3f.a` — three-storey Jaipur pink bazaar shophouse with ground-floor shop shutter, striped awning, chajjas, and recessed upper windows.
+  - `handmade_z16.bazaar.corner_4f.a` — four-storey corner chowk haveli-shophouse anchoring arterial junctions.
+  - `handmade_z16.bazaar.narrow_shop_2f.a` — two-storey narrow frontage bazaar shop for tight inner lanes.
+  - `handmade_z16.bazaar.kiosk_shop_1f.a` — compact single-storey kirana/pan kiosk (`2.2 × 3.4 × 2.5 m`) for tight corner parcels.
+  - `handmade_z16.bazaar.workshop_shed.a` — brick-and-corrugated-shutter Jamwa Ramgarh Road workshop/auto bay.
+- **Old-City Residential & Havelis (4 recipes):**
+  - `handmade_z16.residential.haveli_3f.a` — three-storey carved-parapet Dariba Pan / Moti Katla haveli.
+  - `handmade_z16.residential.townhouse_3f.a` — three-storey mohalla townhouse in five regional lime-wash variants.
+  - `handmade_z16.residential.compact_house_2f.a` — two-storey compact residential house.
+  - `handmade_z16.residential.gali_house_2f.a` — ultra-compact two-storey gali house (`2.4 × 6.2 × 2.84 m`) for dense inner-city parcels.
+- **Civic, Institutional & Compound Infrastructure (5 recipes):**
+  - `handmade_z16.civic.collectorate_wing.a` — colonnaded District Collectorate administrative wing.
+  - `handmade_z16.civic.married_lines_2f.a` — two-storey government colony Married Lines residential block.
+  - `handmade_z16.civic.school_wing.a` — two-storey institutional wing used for Royal Oxford Secondary School (`c15_10`) and Vashisht Public School (`c14_9`).
+  - `handmade_z16.compound.nameplate_pillar.a` — bungalow gate pillar with brass/marble family nameplate.
+  - `handmade_z16.compound.garden_patch.a` — lush vs. parched compound garden beds differentiating maintained and weathered Bani Park plots.
+- **Hero Landmarks (2 recipes):**
+  - `handmade_z16.landmark.subhash_chowk_island.a` — Subhash Chowk Circle central traffic island (`c14_11`) with pink-terracotta plinth, 8-column chhatri pavilion, marble dome & finial, roundabout lawn, and glowing corner bollards.
+  - `handmade_z16.landmark.pondrik_baradari.a` — Pondrik Park 12-pillar red sandstone baradari pavilion (`c12_11`) with white marble dome and raised plinth.
 
 ---
 
-## 4. Gate Output
+## 2. District Breakdown & Per-Chunk Coverage
 
-### `python3 tools/part2/qa_zones.py --zone z16`
-```text
-gate                        errors  warnings
-G0 zone.json schema              0         0
-G1 catalog-only                  0         0
-G2 coverage                      0        10
-G3 physical                      0         0
-G4 roads                         0         0
-G5 dossier                       0         0
-G6 handmade heuristics           0         0
-------------------------------------------------------------------------------
-19266 placements — PASS (0 errors), 10 warning(s)
-```
-Per-chunk summary:
-- `c12_9`: 1,493 placements · coverage 100.0% (565/565) · roads 665/665 (100%)
-- `c12_10`: 1,024 placements · coverage 100.0% (289/289) · roads 555/555 (100%)
-- `c12_11`: 864 placements · coverage 100.0% (220/220) · roads 392/392 (100%)
-- `c13_9`: 1,050 placements · coverage 100.0% (422/422) · roads 682/682 (100%)
-- `c13_10`: 846 placements · coverage 99.7% (313/314) · roads 512/512 (100%)
-- `c13_11`: 1,147 placements · coverage 99.8% (463/464) · roads 665/665 (100%)
-- `c14_9`: 1,212 placements · coverage 100.0% (464/464) · roads 744/744 (100%)
-- `c14_10`: 1,168 placements · coverage 100.0% (580/580) · roads 518/518 (100%)
-- `c14_11`: 1,593 placements · coverage 100.0% (851/851) · roads 576/576 (100%)
-- `c15_9`: 1,569 placements · coverage 99.7% (676/678) · roads 683/683 (100%)
-- `c15_10`: 1,811 placements · coverage 99.9% (893/894) · roads 665/665 (100%)
-- `c15_11`: 1,263 placements · coverage 99.5% (599/602) · roads 479/479 (100%)
-- `c16_9`: 1,169 placements · coverage 100.0% (458/458) · roads 691/691 (100%)
-- `c16_10`: 1,352 placements · coverage 99.7% (697/699) · roads 642/642 (100%)
-- `c16_11`: 1,705 placements · coverage 100.0% (972/972) · roads 714/714 (100%)
+All 15 chunks were authored across 5 neighborhood clusters with street-level dossier reasoning (`public/world/part2/z16/dossier.md`, 37.3 KB) referencing real Jaipur streets (`Amer Road`, `Subhash Chowk`, `Dariba Pan`, `Moti Katla`, `Dayanand Marg`, `Jamwa Ramgarh Road`, `Collectorate Circle`, `Pondrik Park`).
 
-### `npm run build`
-- Verified cleanly with Node 20.19.0 (`next build`, Turbopack + TypeScript): **exit 0**, zero compilation or type errors.
+| Cluster | Chunk | Placements | Buildings Replaced (`G2`) | Roads (`G4`) | District Character & Landmarks |
+|---|---|---:|---:|---:|---|
+| **A (West Bani Park & Pondrik Park)** | `c12_9` | 1,505 | 555 / 565 (98.2%) | 665 / 665 (100%) | North Bani Park bungalow plots, compound walls, gates, gardens |
+| | `c12_10` | 1,114 | 287 / 289 (99.3%) | 555 / 555 (100%) | Colonial veranda bungalows, lush/parched compounds, servant quarters |
+| | `c12_11` | 827 | 218 / 220 (99.1%) | 392 / 392 (100%) | **Pondrik Park** (`pondrik_baradari.a`) + southwest bungalow estates |
+| **B (Collectorate & Civil Lines)** | `c13_9` | 1,103 | 416 / 422 (98.6%) | 682 / 682 (100%) | Married Lines housing blocks & north civil quarter |
+| | `c13_10` | 907 | 306 / 314 (97.5%) | 512 / 512 (100%) | **District Collectorate** wings, flagpoles, Civil Lines veranda bungalows |
+| | `c13_11` | 1,173 | 453 / 464 (97.6%) | 665 / 665 (100%) | Amer Road arterial shophouses transitioning toward Subhash Chowk |
+| **C (Subhash Chowk Core)** | `c14_9` | 1,112 | 455 / 464 (98.1%) | 744 / 744 (100%) | **Vashisht Public School** (6 wings) & northern mohalla lanes |
+| | `c14_10` | 1,105 | 571 / 580 (98.4%) | 518 / 518 (100%) | Dariba Pan havelis & mid-zone residential-bazaar fabric |
+| | `c14_11` | 1,424 | 831 / 851 (97.6%) | 576 / 576 (100%) | **Subhash Chowk Circle** (`subhash_chowk_island.a`) & Moti Katla bazaar |
+| **D (Royal Oxford & Dayanand Marg)** | `c15_9` | 1,491 | 653 / 678 (96.3%) | 683 / 683 (100%) | Dense northern residential mohallas |
+| | `c15_10` | 1,730 | 871 / 894 (97.4%) | 665 / 665 (100%) | **Royal Oxford Secondary School** wings & Dayanand Marg shophouses |
+| | `c15_11` | 1,210 | 586 / 602 (97.3%) | 479 / 479 (100%) | Moti Katla East dense old-city lanes & corner kiosks |
+| **E (Jamwa Ramgarh Rd & East Edge)** | `c16_9` | 1,111 | 443 / 458 (96.7%) | 691 / 691 (100%) | Northeastern perimeter residences & stitched border roads |
+| | `c16_10` | 1,295 | 678 / 699 (97.0%) | 642 / 642 (100%) | **Jamwa Ramgarh Road** workshops, kiranas, 3–4F bazaar shophouses |
+| | `c16_11` | 1,635 | 936 / 972 (96.3%) | 714 / 714 (100%) | High-density 972-parcel east edge residential/bazaar fabric |
+| **Zone Z16 Total** | **15 chunks** | **18,742** | **8,259 / 8,472 (97.5%)** | **100%** | **0 flat-wall buildings · 20 bespoke `handmade_z16` 3D recipes** |
 
 ---
 
-## 5. Visual QA Captures (`research/qa/part2-z16/`)
+## 3. Hard Gate Verification
 
-12 in-game WebGL captures (1280×720, SwiftShader, zero severe console errors) recorded with luminance statistics in `research/qa/part2-z16/capture-stats.json`:
-- **Hero 1 — `c14_11` (Subhash Chowk Circle):** `hero1_c14_11_subhash_chowk_day.png`, `hero1_c14_11_subhash_chowk_golden.png`, `hero1_c14_11_subhash_chowk_night.png`
-- **Hero 2 — `c12_11` (Pondrik Park):** `hero2_c12_11_pondrik_park_day.png`, `hero2_c12_11_pondrik_park_golden.png`, `hero2_c12_11_pondrik_park_night.png`
-- **Regular 1 — `c13_10` (Amer Road Civil Quarter):** `reg1_c13_10_amer_road_day.png`, `reg1_c13_10_amer_road_golden.png`, `reg1_c13_10_amer_road_night.png`
-- **Regular 2 — `c16_10` (Jamwa Ramgarh Road Eastern Quarter):** `reg2_c16_10_jamwa_ramgarh_day.png`, `reg2_c16_10_jamwa_ramgarh_golden.png`, `reg2_c16_10_jamwa_ramgarh_night.png`
-
----
-
-## 6. Edge Decisions & Border Coordination
-
-- **North border (`z = -400`, meeting `z12` Man Sagar South & Shastri Nagar):** Amer Road (`c13_9`, `c14_9`), Jamwa Ramgarh Road (`c16_9`), and colony connectors terminate cleanly within 2 m of `z = -400` along the shared OSM centerlines.
-- **West border (`x = 800`, meeting `z15` Gaitor & `z20` Chandpole):** Bungalow perimeter lanes (`c12_9`, `c12_10`) and Pondrik Park west edge (`c12_11`) terminate within 2 m of `x = 800` with non-road placements inset ≥ 0.5 m to prevent cross-zone AABB collisions.
-- **South border (`z = 800`, meeting `z21` City Palace & `z22` MI Road / Ram Niwas East):** Amer Road (`c13_11`, `c14_11`), Subhash Chowk south approaches, Moti Katla Bazaar (`c14_11`, `c15_11`), and Dayanand Marg (`c15_11`) align directly to the `z = 800` border; palette transitions organically to Jaipur Pink and weathered bazaar plaster along the southern edge so `z16` blends into the Walled City core.
-- **East border (`x = 2800`, meeting `z05` Eastern Hills & `z17` Galtaji South / Agra Road):** Jamwa Ramgarh Road (`c16_9`, `c16_10`) and eastern colony streets (`c16_11`) terminate cleanly at `x = 2800` in Aravalli buff/stone-rubble materials.
+1. **Object Catalog QA:** `python3 tools/objects/qa_objects.py --category handmade_z16` → **EXIT 0 (20/20 PASS, 0 errors, 0 warnings)**.
+2. **Zone QA Gate:** `python3 tools/part2/qa_zones.py --zone z16` → **EXIT 0 (`18742 placements — PASS (0 errors)`)**:
+   - `G0 zone.json schema`: **0 errors, 0 warnings**
+   - `G1 catalog-only`: **0 errors, 0 warnings**
+   - `G2 coverage`: **0 errors** (97.5% zone-wide; every chunk ≥ 96.3%)
+   - `G3 physical` (intersections & terrain snap): **0 errors, 0 warnings**
+   - `G4 roads`: **0 errors, 0 warnings** (100% across all 15 chunks + border stitches)
+   - `G5 dossier`: **0 errors, 0 warnings**
+   - `G6 handmade heuristics`: **0 errors**
+3. **Production Build:** `npm run build` (Next.js 16.5.1 Turbopack + TypeScript) → **EXIT 0**.
 
 ---
 
-## 7. Honest Notes & Weaknesses Left for Polish
+## 4. Visual QA Captures (`research/qa/part2-z16/`)
 
-1. **Building massing vs. single-elevation bay replacements:** Because the existing catalog (`walls_gates.wall.*`, `heritage.haveli.*`, `rooftop.structure.mumty.*`) is modular rather than containing enclosed multi-storey bungalow massing shells, non-hero residential footprints are represented primarily by ground-snapped wall elevations, gates, and mumty/courtyard pieces rather than full enclosed 3–5 storey roofed shells. A dedicated polish pass or shared enclosed-bungalow kit would further enrich aerial silhouettes.
-2. **10 minor right-of-way demolitions:** 10 of 8,472 footprints (`0.12%`) were intentionally omitted where procedural polygons overlapped narrow road/junction AABBs; all 10 are documented in `public/world/part2/z16/dossier.md`.
-3. **Night emissive luminance under SwiftShader:** Night captures (`t=21.0`) show very dark global ambient (`mean ~0.015`, `dark% ~99.4%`) in headless SwiftShader without bloom; warm/cool point-light pools from placed `lights.*` fixtures are subtle at elevated overview altitudes and read best at street-level eye height.
-4. **No new custom catalog objects authored:** All 19,266 placements use verified existing objects from `public/assets/objects/index.json` (zero `handmade_z16` additions needed), keeping index regeneration clean at merge.
+All 16 captures (`4 /objectlab` hero recipe inspections + `12` in-world street-level shots across `day`, `golden`, and `night`) were rendered in headless Chromium WebGL and visually inspected to confirm full-3D geometry, proper ground-snapping, Jaipur pink / chuna-white palette adherence, and warm window/lantern lighting:
+
+- **ObjectLab Hero Previews (4):**
+  - `objectlab_bungalow_colonial_veranda.png` (1,010 tris)
+  - `objectlab_bazaar_shophouse_3f.png` (650 tris)
+  - `objectlab_subhash_chowk_island.png` (1,826 tris)
+  - `objectlab_pondrik_baradari.png` (1,266 tris)
+- **In-World Streetscapes (12 — `day` / `golden` / `night`):**
+  - `c14_11_subhash_chowk_{day,golden,night}.png` — Subhash Chowk Circle & surrounding pink bazaar shophouses (`198.5K tris`)
+  - `c12_11_pondrik_park_{day,golden,night}.png` — Pondrik Park & Bani Park bungalow district (`156.6K tris`)
+  - `c13_10_collectorate_{day,golden,night}.png` — District Collectorate & Civil Lines colonial bungalows (`139.3K–168.5K tris`)
+  - `c16_10_jamwa_ramgarh_{day,golden,night}.png` — Jamwa Ramgarh Road shophouses & brick workshops (`161.4K tris`)
+- **Telemetry:** `research/qa/part2-z16/capture-stats.json`
