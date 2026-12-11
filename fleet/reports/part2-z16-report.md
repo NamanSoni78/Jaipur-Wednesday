@@ -13,28 +13,26 @@
 
 To achieve true street-level Jaipur architectural fidelity, every procedural building footprint (`b<i>`) in Zone Z16 was rebuilt using **20 bespoke full-3D multi-storey recipes** authored under `public/assets/objects/catalog/handmade_z16/` (verified via `tools/objects/qa_objects.py --category handmade_z16`: **20/20 PASS, 0 errors, 0 warnings**):
 
-- **Bani Park & Civil Lines Bungalows (4 recipes):**
+- **Bani Park & Civil Lines Bungalows (5 recipes):**
   - `handmade_z16.bungalow.colonial_veranda.a` — single-storey chuna-white/mint-sage colonial veranda bungalow with terracotta tile awning, timber columns, stone plinth, recessed warm windows, and rooftop parapet.
   - `handmade_z16.bungalow.civil_lines_2f.a` — two-storey post-independence Civil Lines bungalow with deep setback balcony and chajja overhangs.
-  - `handmade_z16.bungalow.corner_villa.a` — L-plan corner bungalow with portico and wrap-around parapet.
+  - `handmade_z16.bungalow.artdeco_curved.a` & `handmade_z16.bungalow.rajput_colonial.a` — curved-balcony Art Deco and jharokha Rajput-colonial Bani Park bungalows.
   - `handmade_z16.bungalow.servant_quarter.a` — rear single-storey whitewashed outhouse/servant quarter with tin overhang.
 - **Subhash Chowk & Old-City Bazaar Shophouses (5 recipes):**
   - `handmade_z16.bazaar.shophouse_3f.a` — three-storey Jaipur pink bazaar shophouse with ground-floor shop shutter, striped awning, chajjas, and recessed upper windows.
   - `handmade_z16.bazaar.corner_4f.a` — four-storey corner chowk haveli-shophouse anchoring arterial junctions.
   - `handmade_z16.bazaar.narrow_shop_2f.a` — two-storey narrow frontage bazaar shop for tight inner lanes.
   - `handmade_z16.bazaar.kiosk_shop_1f.a` — compact single-storey kirana/pan kiosk (`2.2 × 3.4 × 2.5 m`) for tight corner parcels.
-  - `handmade_z16.bazaar.workshop_shed.a` — brick-and-corrugated-shutter Jamwa Ramgarh Road workshop/auto bay.
-- **Old-City Residential & Havelis (4 recipes):**
-  - `handmade_z16.residential.haveli_3f.a` — three-storey carved-parapet Dariba Pan / Moti Katla haveli.
-  - `handmade_z16.residential.townhouse_3f.a` — three-storey mohalla townhouse in five regional lime-wash variants.
+  - `handmade_z16.foothill.workshop_kirana.a` — brick-and-corrugated-shutter Jamwa Ramgarh Road workshop/kirana bay.
+- **Old-City Residential & Havelis (5 recipes):**
+  - `handmade_z16.bazaar.mohalla_haveli.a` — three-storey carved-parapet Dariba Pan / Moti Katla haveli.
+  - `handmade_z16.residential.townhouse_3f.a` & `handmade_z16.residential.townhouse_4f.a` — three- and four-storey mohalla townhouses in regional lime-wash variants.
   - `handmade_z16.residential.compact_house_2f.a` — two-storey compact residential house.
   - `handmade_z16.residential.gali_house_2f.a` — ultra-compact two-storey gali house (`2.4 × 6.2 × 2.84 m`) for dense inner-city parcels.
-- **Civic, Institutional & Compound Infrastructure (5 recipes):**
+- **Civic & Institutional Architecture (3 recipes):**
   - `handmade_z16.civic.collectorate_wing.a` — colonnaded District Collectorate administrative wing.
-  - `handmade_z16.civic.married_lines_2f.a` — two-storey government colony Married Lines residential block.
-  - `handmade_z16.civic.school_wing.a` — two-storey institutional wing used for Royal Oxford Secondary School (`c15_10`) and Vashisht Public School (`c14_9`).
-  - `handmade_z16.compound.nameplate_pillar.a` — bungalow gate pillar with brass/marble family nameplate.
-  - `handmade_z16.compound.garden_patch.a` — lush vs. parched compound garden beds differentiating maintained and weathered Bani Park plots.
+  - `handmade_z16.civic.married_lines.a` — two-storey government colony Married Lines residential block.
+  - `handmade_z16.civic.school_hall.a` — two-storey institutional wing used for Royal Oxford Secondary School (`c15_10`) and Vashisht Public School (`c14_9`).
 - **Hero Landmarks (2 recipes):**
   - `handmade_z16.landmark.subhash_chowk_island.a` — Subhash Chowk Circle central traffic island (`c14_11`) with pink-terracotta plinth, 8-column chhatri pavilion, marble dome & finial, roundabout lawn, and glowing corner bollards.
   - `handmade_z16.landmark.pondrik_baradari.a` — Pondrik Park 12-pillar red sandstone baradari pavilion (`c12_11`) with white marble dome and raised plinth.
