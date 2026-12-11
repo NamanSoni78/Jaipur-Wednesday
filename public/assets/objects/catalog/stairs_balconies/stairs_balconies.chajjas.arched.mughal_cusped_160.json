@@ -1,0 +1,233 @@
+{
+  "id": "stairs_balconies.chajjas.arched.mughal_cusped_160",
+  "label": "Mughal Pointed-Arch Window Chajja (1.6m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "chajjas",
+    "arched",
+    "heritage",
+    "window",
+    "jaipur",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.6,
+    0.64,
+    0.62
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d97b8f",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/sandstone_buff_a",
+      "color": "#d8be92",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#f0e8da",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d8be92",
+        "#f0e8da"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#c27858",
+        "#d8b892",
+        "#efe4d0"
+      ]
+    },
+    {
+      "name": "buff_dholpur",
+      "partColors": [
+        "#d6bc90",
+        "#be9e72",
+        "#f0e8da"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.8,
+          0.06
+        ],
+        [
+          0.8,
+          0.06
+        ],
+        [
+          0.8,
+          0.22
+        ],
+        [
+          0.544,
+          0.3968
+        ],
+        [
+          0.224,
+          0.5504
+        ],
+        [
+          0.0,
+          0.64
+        ],
+        [
+          -0.224,
+          0.5504
+        ],
+        [
+          -0.544,
+          0.3968
+        ],
+        [
+          -0.8,
+          0.22
+        ]
+      ],
+      "depth": 0.62,
+      "pos": [
+        0.0,
+        0.0,
+        -0.31
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.24,
+        0.4464
+      ],
+      "pos": [
+        -0.73,
+        0.12,
+        -0.0868
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.28
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.8,
+          0.06
+        ],
+        [
+          0.8,
+          0.06
+        ],
+        [
+          0.8,
+          0.22
+        ],
+        [
+          0.544,
+          0.3968
+        ],
+        [
+          0.224,
+          0.5504
+        ],
+        [
+          0.0,
+          0.64
+        ],
+        [
+          -0.224,
+          0.5504
+        ],
+        [
+          -0.544,
+          0.3968
+        ],
+        [
+          -0.8,
+          0.22
+        ]
+      ],
+      "depth": 0.62,
+      "pos": [
+        0.0,
+        0.0,
+        -0.31
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.2,
+        0.372
+      ],
+      "pos": [
+        -0.73,
+        0.1,
+        -0.124
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.48,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.288,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.1,
+      -0.31
+    ]
+  },
+  "notes": "Ref: Pointed Mughal-arch carved plaster & sandstone window sunshade hood, 1.6m."
+}

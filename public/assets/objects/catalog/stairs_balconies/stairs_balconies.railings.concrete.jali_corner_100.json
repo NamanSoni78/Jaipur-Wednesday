@@ -1,0 +1,323 @@
+{
+  "id": "stairs_balconies.railings.concrete.jali_corner_100",
+  "label": "Precast Jali Balustrade 90-Deg Corner (1.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "railings",
+    "jali",
+    "concrete",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.98,
+    1.0
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#e2d8c8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/grill_jali_oct_a_cutout",
+      "color": "#e4d8c4",
+      "roughness": 0.86,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b8b2a8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e2d8c8",
+        "#e8decb",
+        "#c6beb0"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#e8a8b5",
+        "#e8ded0"
+      ]
+    },
+    {
+      "name": "ochre_sandstone",
+      "partColors": [
+        "#d2a462",
+        "#e2be84",
+        "#b88a4c"
+      ]
+    },
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#b4b0a8",
+        "#c4c0b8",
+        "#98948c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.98,
+        0.18
+      ],
+      "pos": [
+        -0.41,
+        0.49,
+        -0.41
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.24,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        -0.41
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.24,
+        1.0
+      ],
+      "pos": [
+        -0.41,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -0.41
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.08,
+        1.0
+      ],
+      "pos": [
+        -0.41,
+        0.94,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.66
+      ],
+      "pos": [
+        0.09,
+        0.57,
+        -0.41
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.66
+      ],
+      "pos": [
+        -0.41,
+        0.57,
+        0.09
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.98,
+        0.18
+      ],
+      "pos": [
+        -0.41,
+        0.49,
+        -0.41
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.24,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        -0.41
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.24,
+        1.0
+      ],
+      "pos": [
+        -0.41,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -0.41
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.08,
+        1.0
+      ],
+      "pos": [
+        -0.41,
+        0.94,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.66
+      ],
+      "pos": [
+        0.09,
+        0.57,
+        -0.41
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.98,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.49,
+        -0.41
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.98,
+        1.0
+      ],
+      "pos": [
+        -0.41,
+        0.49,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "start": [
+      -0.5,
+      0.0,
+      0.0
+    ],
+    "end": [
+      0.5,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: 90-degree corner return for precast concrete jali terrace/balcony balustrade (1.0m x 1.0m)."
+}

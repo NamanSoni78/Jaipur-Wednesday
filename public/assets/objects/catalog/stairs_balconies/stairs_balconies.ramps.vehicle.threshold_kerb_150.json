@@ -1,0 +1,266 @@
+{
+  "id": "stairs_balconies.ramps.vehicle.threshold_kerb_150",
+  "label": "Heavy Rubber/Concrete Threshold Kerb Ramp (1.5m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "vehicle",
+    "kerb",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    0.16,
+    0.55
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/granite_black_a",
+      "color": "#363a40",
+      "roughness": 0.28,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d4a428",
+      "roughness": 0.52,
+      "metalness": 0.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_yellow_stripes",
+      "partColors": [
+        "#363a40",
+        "#d4a428"
+      ]
+    },
+    {
+      "name": "all_concrete",
+      "partColors": [
+        "#a8a49c",
+        "#8c8880"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.275,
+          0.0
+        ],
+        [
+          0.275,
+          0.0
+        ],
+        [
+          0.275,
+          0.14
+        ],
+        [
+          -0.275,
+          0.04
+        ]
+      ],
+      "depth": 1.5,
+      "pos": [
+        -0.75,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.091,
+        0.484
+      ],
+      "pos": [
+        -0.7,
+        0.0455,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.11
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.11
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        -0.22
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.275,
+          0.0
+        ],
+        [
+          0.275,
+          0.0
+        ],
+        [
+          0.275,
+          0.14
+        ],
+        [
+          -0.275,
+          0.04
+        ]
+      ],
+      "depth": 1.5,
+      "pos": [
+        -0.75,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.091,
+        0.484
+      ],
+      "pos": [
+        -0.7,
+        0.0455,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.275,
+          0.0
+        ],
+        [
+          0.275,
+          0.0
+        ],
+        [
+          0.275,
+          0.14
+        ],
+        [
+          -0.275,
+          0.04
+        ]
+      ],
+      "depth": 1.5,
+      "pos": [
+        -0.75,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "roadEdge": [
+      0.0,
+      0.0,
+      0.275
+    ],
+    "plinthEdge": [
+      0.0,
+      0.14,
+      -0.275
+    ]
+  },
+  "notes": "Ref: Low 14cm heavy-duty kerb threshold ramp with safety-yellow traction strips for shops and parking bays."
+}

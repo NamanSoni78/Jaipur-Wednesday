@@ -1,0 +1,239 @@
+{
+  "id": "stairs_balconies.ramps.steel.portable_pair_200",
+  "label": "Portable Twin-Channel Steel Truck Ramp Pair (2.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "steel",
+    "industrial",
+    "loading",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.4,
+    0.72,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#485058",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "stairs_balconies/grill_steel_tread_cutout",
+      "color": "#6c747c",
+      "roughness": 0.45,
+      "metalness": 0.8,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d4a428",
+      "roughness": 0.52,
+      "metalness": 0.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "industrial_yellow_curb",
+      "partColors": [
+        "#485058",
+        "#6c747c",
+        "#d4a428"
+      ]
+    },
+    {
+      "name": "oxide_red",
+      "partColors": [
+        "#783c32",
+        "#684842",
+        "#d4a428"
+      ]
+    },
+    {
+      "name": "rusted_steel",
+      "partColors": [
+        "#6c4c3a",
+        "#7e5842",
+        "#a88238"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.05,
+        1.8793
+      ],
+      "pos": [
+        -0.52,
+        0.32,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        16.6992,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.09,
+        1.8793
+      ],
+      "pos": [
+        -0.67,
+        0.34,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        16.6992,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.09,
+        1.8793
+      ],
+      "pos": [
+        -0.37,
+        0.34,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        16.6992,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.05,
+        1.8793
+      ],
+      "pos": [
+        0.52,
+        0.32,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        16.6992,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.09,
+        1.8793
+      ],
+      "pos": [
+        0.37,
+        0.34,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        16.6992,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.09,
+        1.8793
+      ],
+      "pos": [
+        0.67,
+        0.34,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        16.6992,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.07,
+        1.8375
+      ],
+      "pos": [
+        -0.52,
+        0.32,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        16.6992,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.07,
+        1.8375
+      ],
+      "pos": [
+        -0.52,
+        0.32,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        16.6992,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "bottomEntry": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "topExit": [
+      0.0,
+      0.6,
+      -1.0
+    ]
+  },
+  "notes": "Ref: Pair of portable welded steel loading tracks for tempos & pickup trucks (60cm rise over 2.0m)."
+}

@@ -1,0 +1,309 @@
+{
+  "id": "stairs_balconies.balconies.cantilever.ss_glass_240",
+  "label": "Cantilevered RCC Balcony — SS & Glass (2.4m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "cantilever",
+    "modern",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    1.2,
+    1.15
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#bab6ae",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e2e6ea",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "color": "#9cc4d6",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.36,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/granite_black_a",
+      "color": "#34383e",
+      "roughness": 0.28,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_ss_clear",
+      "partColors": [
+        "#bab6ae",
+        "#e2e6ea",
+        "#9cc4d6",
+        "#34383e"
+      ]
+    },
+    {
+      "name": "white_black_smoke",
+      "partColors": [
+        "#e6e0d4",
+        "#32383e",
+        "#586874",
+        "#2a2e34"
+      ]
+    },
+    {
+      "name": "warm_sand_gold",
+      "partColors": [
+        "#d6c6ac",
+        "#d6be86",
+        "#9ec4cc",
+        "#4a3e34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.16,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.555
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.1775,
+        0.545
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.045,
+        1.15
+      ],
+      "pos": [
+        -1.17,
+        1.1775,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.04,
+        0.04
+      ],
+      "pos": [
+        -1.17,
+        0.68,
+        0.545
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.04,
+        0.04
+      ],
+      "pos": [
+        -1.17,
+        0.68,
+        -0.545
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.28,
+        0.9,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.545
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.9,
+        1.03
+      ],
+      "pos": [
+        -1.17,
+        0.67,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.16,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.1775,
+        0.545
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.32,
+        0.94,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.545
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.94,
+        1.07
+      ],
+      "pos": [
+        -1.17,
+        0.68,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.16,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        1.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.545
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.04,
+        1.15
+      ],
+      "pos": [
+        -1.17,
+        0.68,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "wallMountCenter": [
+      0.0,
+      0.16,
+      -0.575
+    ],
+    "deckCenter": [
+      0.0,
+      0.16,
+      0.0
+    ]
+  },
+  "notes": "Ref: Clean cantilevered RCC apartment balcony (no underside brackets) with SS 304 & toughened glass balustrade, 2.4m."
+}

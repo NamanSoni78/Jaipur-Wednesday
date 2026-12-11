@@ -1,0 +1,542 @@
+{
+  "id": "stairs_balconies.balconies.livedin.festival_diya_300",
+  "label": "Heritage Festival Balcony — Brass Lanterns & Diwali Diyas (3.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "lived_in",
+    "heritage",
+    "lighting",
+    "jaipur",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.0,
+    2.25,
+    1.2
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d97b8f",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/sandstone_buff_a",
+      "color": "#d8be92",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/jaali_lattice_cutout",
+      "color": "#efe4d0",
+      "roughness": 0.86,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4ab3e",
+      "roughness": 0.3,
+      "metalness": 0.9
+    },
+    {
+      "color": "#fff2cc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffbe68",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "tex": "stairs_balconies/terracotta_pot_a",
+      "color": "#c46842",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/creeper_vine_cutout",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "diwali_jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d8be92",
+        "#efe4d0",
+        "#d4ab3e",
+        "#fff2cc",
+        "#c46842",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "ochre_haveli_festive",
+      "partColors": [
+        "#d2a058",
+        "#c27856",
+        "#efe4d0",
+        "#d4ab3e",
+        "#fff2cc",
+        "#c46842",
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        1.0,
+        0.16
+      ],
+      "pos": [
+        -1.4,
+        0.64,
+        0.52
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.24,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.53
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.51
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.6,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.53
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.08,
+        0.06
+      ],
+      "pos": [
+        -1.36,
+        1.68,
+        0.47
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.07,
+        0.24
+      ],
+      "pos": [
+        -1.36,
+        2.07,
+        0.47
+      ],
+      "mat": 4,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.12,
+        0.09
+      ],
+      "pos": [
+        -1.36,
+        2.205,
+        0.47
+      ],
+      "mat": 3,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        -0.9,
+        1.155,
+        0.51
+      ],
+      "mat": 5,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        -0.9,
+        1.18,
+        0.51
+      ],
+      "mat": 4,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        -0.45,
+        1.155,
+        0.51
+      ],
+      "mat": 5,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        -0.45,
+        1.18,
+        0.51
+      ],
+      "mat": 4,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.155,
+        0.51
+      ],
+      "mat": 5,
+      "seg": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        0.0,
+        1.18,
+        0.51
+      ],
+      "mat": 4,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.11,
+        0.26
+      ],
+      "pos": [
+        -1.14,
+        0.27,
+        0.1
+      ],
+      "mat": 5,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.48
+      ],
+      "pos": [
+        -1.14,
+        0.62,
+        0.1
+      ],
+      "mat": 6,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        1.0,
+        0.16
+      ],
+      "pos": [
+        -1.4,
+        0.64,
+        0.52
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.51
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.6,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.53
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.08,
+        0.06
+      ],
+      "pos": [
+        -1.36,
+        1.68,
+        0.47
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.07,
+        0.24
+      ],
+      "pos": [
+        -1.36,
+        2.07,
+        0.47
+      ],
+      "mat": 4,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.12,
+        0.09
+      ],
+      "pos": [
+        -1.36,
+        2.205,
+        0.47
+      ],
+      "mat": 3,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        0.0,
+        1.18,
+        0.51
+      ],
+      "mat": 4,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.51
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.6,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.53
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.07,
+        0.24
+      ],
+      "pos": [
+        -1.36,
+        2.07,
+        0.47
+      ],
+      "mat": 4,
+      "seg": 6,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "wallMountCenter": [
+      0.0,
+      0.14,
+      -0.6
+    ],
+    "lightLeft": [
+      -1.36,
+      2.07,
+      0.47
+    ],
+    "lightRight": [
+      1.4,
+      2.07,
+      0.52
+    ]
+  },
+  "notes": "Ref: Festive Walled-City Jaipur heritage balcony lit with corner brass lanterns and glowing clay diyas along the sandstone parapet (emissive night pop)."
+}

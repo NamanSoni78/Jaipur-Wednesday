@@ -1,0 +1,495 @@
+{
+  "id": "stairs_balconies.balconies.proj.std_240_sunburst",
+  "label": "Projecting Residential Balcony — Sunburst Grill (2.4m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "residential",
+    "grill",
+    "jaipur",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    1.38,
+    1.1
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#e2d8c8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#a8a298",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/grill_sunburst_a_cutout",
+      "color": "#2e343b",
+      "roughness": 0.52,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#262b30",
+      "roughness": 0.55,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_black_iron",
+      "partColors": [
+        "#e2d8c8",
+        "#a8a298",
+        "#2e343b",
+        "#262b30"
+      ]
+    },
+    {
+      "name": "jaipur_pink_teal",
+      "partColors": [
+        "#d97b8f",
+        "#c26c7e",
+        "#2f6b72",
+        "#26585e"
+      ]
+    },
+    {
+      "name": "ochre_maroon",
+      "partColors": [
+        "#d4a65c",
+        "#b88a46",
+        "#6e2e2e",
+        "#562222"
+      ]
+    },
+    {
+      "name": "mint_heritage_green",
+      "partColors": [
+        "#b4c8be",
+        "#94a89e",
+        "#2d4e3e",
+        "#223b2f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.14,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.06,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.53
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.51
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.16,
+        1.02
+      ],
+      "pos": [
+        -1.16,
+        0.46,
+        -0.04
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.36,
+        0.515
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.04,
+        1.1
+      ],
+      "pos": [
+        -1.165,
+        1.36,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.04
+      ],
+      "pos": [
+        -1.165,
+        0.88,
+        0.515
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.04
+      ],
+      "pos": [
+        -1.165,
+        0.88,
+        -0.515
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.28,
+        0.8
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.515
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.98,
+        0.8
+      ],
+      "pos": [
+        -1.165,
+        0.94,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.24,
+        0.792
+      ],
+      "pos": [
+        -0.96,
+        0.12,
+        -0.154
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.06,
+        0.935
+      ],
+      "pos": [
+        -0.96,
+        0.21,
+        -0.0825
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.24,
+        0.792
+      ],
+      "pos": [
+        0.96,
+        0.12,
+        -0.154
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.06,
+        0.935
+      ],
+      "pos": [
+        0.96,
+        0.21,
+        -0.0825
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.14,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.51
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.36,
+        0.515
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.04
+      ],
+      "pos": [
+        -1.165,
+        0.88,
+        0.515
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.3,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.95,
+        0.515
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        0.82
+      ],
+      "pos": [
+        -1.165,
+        0.95,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.24,
+        0.792
+      ],
+      "pos": [
+        -0.912,
+        0.12,
+        -0.154
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.26,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.355,
+        0.515
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.515
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.94
+      ],
+      "pos": [
+        -1.165,
+        0.88,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "wallMountCenter": [
+      0.0,
+      0.38,
+      -0.55
+    ],
+    "deckCenter": [
+      0.0,
+      0.38,
+      0.0
+    ]
+  },
+  "notes": "Ref: 1980s Jaipur middle-class 2.4m balcony with radial sunburst grill and concrete corbel beams."
+}

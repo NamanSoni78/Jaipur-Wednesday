@@ -1,0 +1,278 @@
+{
+  "id": "stairs_balconies.ramps.steel.dock_plate_240",
+  "label": "Chequered-Plate Steel Loading Dock Ramp (2.4m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "steel",
+    "industrial",
+    "loading",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.6,
+    0.57,
+    2.4
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#485058",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "stairs_balconies/grill_steel_tread_cutout",
+      "color": "#6c747c",
+      "roughness": 0.45,
+      "metalness": 0.8,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d4a428",
+      "roughness": 0.52,
+      "metalness": 0.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "industrial_yellow_curb",
+      "partColors": [
+        "#485058",
+        "#6c747c",
+        "#d4a428"
+      ]
+    },
+    {
+      "name": "oxide_red",
+      "partColors": [
+        "#783c32",
+        "#684842",
+        "#d4a428"
+      ]
+    },
+    {
+      "name": "rusted_steel",
+      "partColors": [
+        "#6c4c3a",
+        "#7e5842",
+        "#a88238"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.45
+        ],
+        [
+          -1.2,
+          0.04
+        ]
+      ],
+      "depth": 1.48,
+      "pos": [
+        -0.74,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.55
+        ],
+        [
+          -1.2,
+          0.1
+        ]
+      ],
+      "depth": 0.06,
+      "pos": [
+        -0.8,
+        0.0,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.55
+        ],
+        [
+          -1.2,
+          0.1
+        ]
+      ],
+      "depth": 0.06,
+      "pos": [
+        0.74,
+        0.0,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.03,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        -1.11
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.45
+        ],
+        [
+          -1.2,
+          0.04
+        ]
+      ],
+      "depth": 1.6,
+      "pos": [
+        -0.8,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.03,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        -1.11
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.45
+        ],
+        [
+          -1.2,
+          0.04
+        ]
+      ],
+      "depth": 1.6,
+      "pos": [
+        -0.8,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "bottomEntry": [
+      0.0,
+      0.0,
+      1.2
+    ],
+    "topExit": [
+      0.0,
+      0.45,
+      -1.2
+    ]
+  },
+  "notes": "Ref: Godown / VKI Jaipur industrial loading dock steel ramp with safety-yellow side curbs (45cm rise over 2.4m)."
+}

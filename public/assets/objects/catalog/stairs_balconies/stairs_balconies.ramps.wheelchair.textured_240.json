@@ -1,0 +1,404 @@
+{
+  "id": "stairs_balconies.ramps.wheelchair.textured_240",
+  "label": "Anti-Skid Concrete Wheelchair Ramp (2.4m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "wheelchair",
+    "accessibility",
+    "concrete",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.25,
+    1.16,
+    2.4
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b6b2aa",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e2e6ea",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "tex": "stairs_balconies/concrete_worn_a",
+      "color": "#98948c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_ss",
+      "partColors": [
+        "#b6b2aa",
+        "#e2e6ea",
+        "#98948c"
+      ]
+    },
+    {
+      "name": "kota_finish",
+      "partColors": [
+        "#869288",
+        "#e2e6ea",
+        "#6c766e"
+      ]
+    },
+    {
+      "name": "jaipur_pink_curb",
+      "partColors": [
+        "#b8b4ac",
+        "#e2e6ea",
+        "#d48696"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.24
+        ],
+        [
+          -1.2,
+          0.04
+        ]
+      ],
+      "depth": 1.13,
+      "pos": [
+        -0.565,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.32
+        ],
+        [
+          -1.2,
+          0.08
+        ]
+      ],
+      "depth": 0.06,
+      "pos": [
+        -0.625,
+        0.0,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.32
+        ],
+        [
+          -1.2,
+          0.08
+        ]
+      ],
+      "depth": 0.06,
+      "pos": [
+        0.565,
+        0.0,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        -0.595,
+        0.48,
+        1.12
+      ],
+      "mat": 1,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        -0.595,
+        0.58,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        -0.595,
+        0.68,
+        -1.12
+      ],
+      "mat": 1,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.595,
+          0.92,
+          1.12
+        ],
+        [
+          -0.595,
+          1.12,
+          -1.12
+        ]
+      ],
+      "r": 0.022,
+      "mat": 1,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.595,
+          0.612,
+          1.12
+        ],
+        [
+          -0.595,
+          0.812,
+          -1.12
+        ]
+      ],
+      "r": 0.016,
+      "mat": 1,
+      "seg": 4,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.24
+        ],
+        [
+          -1.2,
+          0.04
+        ]
+      ],
+      "depth": 1.25,
+      "pos": [
+        -0.625,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        -0.595,
+        0.48,
+        1.12
+      ],
+      "mat": 1,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        -0.595,
+        0.68,
+        -1.12
+      ],
+      "mat": 1,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.595,
+          0.92,
+          1.12
+        ],
+        [
+          -0.595,
+          1.12,
+          -1.12
+        ]
+      ],
+      "r": 0.024,
+      "mat": 1,
+      "seg": 4,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.24
+        ],
+        [
+          -1.2,
+          0.04
+        ]
+      ],
+      "depth": 1.25,
+      "pos": [
+        -0.625,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.595,
+          0.92,
+          1.12
+        ],
+        [
+          -0.595,
+          1.12,
+          -1.12
+        ]
+      ],
+      "r": 0.026,
+      "mat": 1,
+      "seg": 3,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "bottomEntry": [
+      0.0,
+      0.0,
+      1.2
+    ],
+    "topExit": [
+      0.0,
+      0.24,
+      -1.2
+    ]
+  },
+  "notes": "Ref: 2.4m 1:10 anti-skid concrete accessibility ramp with raised edge curbs and brushed SS grab rails."
+}

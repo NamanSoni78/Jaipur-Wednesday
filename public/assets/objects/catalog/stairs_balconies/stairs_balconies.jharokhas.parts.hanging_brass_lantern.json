@@ -1,0 +1,219 @@
+{
+  "id": "stairs_balconies.jharokhas.parts.hanging_brass_lantern",
+  "label": "Hanging Brass Jharokha Lantern (Emissive)",
+  "category": "stairs_balconies",
+  "tags": [
+    "jharokhas",
+    "lighting",
+    "brass",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.28,
+    0.7,
+    0.28
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4ab3e",
+      "roughness": 0.3,
+      "metalness": 0.9
+    },
+    {
+      "color": "#fff2cc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffbe68",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass_warm",
+      "partColors": [
+        "#d4ab3e",
+        "#fff2cc"
+      ]
+    },
+    {
+      "name": "wrought_iron_amber",
+      "partColors": [
+        "#32383e",
+        "#ffcf88"
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86242",
+        "#fff2cc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.13,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.04,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.13,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.08,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 5
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.13,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 5
+    }
+  ],
+  "anchors": {
+    "hangTop": [
+      0.0,
+      0.68,
+      0.0
+    ],
+    "lightEmit": [
+      0.0,
+      0.23,
+      0.0
+    ]
+  },
+  "notes": "Ref: Traditional hexagonal Rajasthani brass hanging lantern for jharokha eaves and haveli archways (emissive warm glow)."
+}

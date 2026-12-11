@@ -1,0 +1,467 @@
+{
+  "id": "stairs_balconies.balconies.planter.masonry_ledge_300",
+  "label": "Masonry Planter-Ledge Jali Balcony (3.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "planter",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.14,
+    1.25
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b4b0a8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#e2d8c8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/grill_jali_oct_a_cutout",
+      "color": "#e6dcc8",
+      "roughness": 0.86,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/terracotta_pot_a",
+      "color": "#c46842",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/creeper_vine_cutout",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta_bougainvillea",
+      "partColors": [
+        "#b4b0a8",
+        "#e2d8c8",
+        "#e6dcc8",
+        "#c46842",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "jaipur_pink_marigold",
+      "partColors": [
+        "#c8969e",
+        "#d97b8f",
+        "#efe4d0",
+        "#c86c44",
+        "#f0d48c"
+      ]
+    },
+    {
+      "name": "ochre_lush",
+      "partColors": [
+        "#c4b49c",
+        "#d4a458",
+        "#e8dcc4",
+        "#b85c3a",
+        "#e4f0e4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.115,
+        0.385
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0,
+        0.05
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        0.385
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        1.01
+      ],
+      "pos": [
+        -1.47,
+        1.115,
+        -0.12
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.9,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.385
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.97,
+        0.92
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        -0.12
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.84,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.515
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.26,
+        0.22
+      ],
+      "pos": [
+        -0.96,
+        0.28,
+        0.505
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.76,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.515
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.76,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.565
+      ],
+      "mat": 4,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.115,
+        0.385
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0,
+        0.05
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        0.385
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        1.01
+      ],
+      "pos": [
+        -1.47,
+        1.115,
+        -0.12
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.9,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.385
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.97,
+        0.92
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        -0.12
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.84,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.515
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.76,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.515
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.385
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.84,
+        0.26,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        0.515
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.8,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.515
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "wallMountCenter": [
+      0.0,
+      0.14,
+      -0.625
+    ],
+    "deckCenter": [
+      0.0,
+      0.14,
+      0.0
+    ]
+  },
+  "notes": "Ref: 3.0m plastered concrete jali balcony with integrated front masonry flower trough and flowering shrubs."
+}

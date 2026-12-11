@@ -1,0 +1,537 @@
+{
+  "id": "stairs_balconies.balconies.livedin.ac_bamboo_300",
+  "label": "Lived-In Balcony — Split AC Unit, Bamboo Chick & Plants (3.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "lived_in",
+    "ac",
+    "jaipur",
+    "residential",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.0,
+    2.2,
+    1.25
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b8b4ac",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/grill_sunburst_a_cutout",
+      "color": "#2e343b",
+      "roughness": 0.52,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#30363c",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#e8e4dc",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/terracotta_pot_a",
+      "color": "#c46842",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/creeper_vine_cutout",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/wood_teak_worn_a",
+      "color": "#b88e52",
+      "roughness": 0.78,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_ac_bamboo",
+      "partColors": [
+        "#b8b4ac",
+        "#2e343b",
+        "#30363c",
+        "#e8e4dc",
+        "#c46842",
+        "#ffffff",
+        "#b88e52"
+      ]
+    },
+    {
+      "name": "jaipur_pink_teal",
+      "partColors": [
+        "#d498a2",
+        "#2f6b72",
+        "#24545a",
+        "#e4e0d8",
+        "#c46842",
+        "#ffffff",
+        "#9e7642"
+      ]
+    },
+    {
+      "name": "cream_green",
+      "partColors": [
+        "#dcd4c4",
+        "#2d4e3e",
+        "#223b2f",
+        "#eae6de",
+        "#b85c3a",
+        "#e4f0e4",
+        "#a8824a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.595
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.04
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        0.595
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.595
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.17,
+        0.94
+      ],
+      "pos": [
+        -1.47,
+        0.64,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.56,
+        0.3
+      ],
+      "pos": [
+        0.96,
+        0.78,
+        -0.405
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.04
+      ],
+      "pos": [
+        0.84,
+        0.78,
+        -0.255
+      ],
+      "mat": 2,
+      "seg": 10,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.34,
+        0.34
+      ],
+      "pos": [
+        0.66,
+        0.54,
+        -0.425
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.34,
+        0.34
+      ],
+      "pos": [
+        1.26,
+        0.54,
+        -0.425
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.07,
+        2.84
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.525
+      ],
+      "mat": 6,
+      "seg": 8,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.04,
+        0.03
+      ],
+      "pos": [
+        -1.45,
+        1.66,
+        0.525
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.12,
+        0.3
+      ],
+      "pos": [
+        -1.14,
+        0.29,
+        0.22
+      ],
+      "mat": 4,
+      "seg": 8
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.65,
+        0.72
+      ],
+      "pos": [
+        -1.14,
+        0.78,
+        0.22
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.65,
+        0.72
+      ],
+      "pos": [
+        -1.14,
+        0.78,
+        0.22
+      ],
+      "mat": 5,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.595
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.595
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.56,
+        0.3
+      ],
+      "pos": [
+        0.96,
+        0.78,
+        -0.405
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.07,
+        2.84
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.525
+      ],
+      "mat": 6,
+      "seg": 8,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.12,
+        0.3
+      ],
+      "pos": [
+        -1.14,
+        0.29,
+        0.22
+      ],
+      "mat": 4,
+      "seg": 8
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.65,
+        0.72
+      ],
+      "pos": [
+        -1.14,
+        0.78,
+        0.22
+      ],
+      "mat": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.595
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.56,
+        0.3
+      ],
+      "pos": [
+        0.96,
+        0.78,
+        -0.405
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.07,
+        2.84
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.525
+      ],
+      "mat": 6,
+      "seg": 8,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.65,
+        0.72
+      ],
+      "pos": [
+        -1.14,
+        0.78,
+        0.22
+      ],
+      "mat": 5
+    }
+  ],
+  "anchors": {
+    "wallMountCenter": [
+      0.0,
+      0.14,
+      -0.625
+    ],
+    "deckCenter": [
+      0.0,
+      0.14,
+      0.0
+    ]
+  },
+  "notes": "Ref: Modern Jaipur apartment lived-in balcony with wall-bracketed split AC outdoor condenser, rolled bamboo sun-shade chick, and potted bougainvillea."
+}

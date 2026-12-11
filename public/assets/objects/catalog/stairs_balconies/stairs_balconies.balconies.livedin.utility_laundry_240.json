@@ -1,0 +1,452 @@
+{
+  "id": "stairs_balconies.balconies.livedin.utility_laundry_240",
+  "label": "Lived-In Utility Laundry Balcony — Buckets & Drying Rack (2.4m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "lived_in",
+    "utility",
+    "residential",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.4,
+    1.24,
+    1.1
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/kota_stone_a",
+      "color": "#828e84",
+      "roughness": 0.42,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/grill_mesh_wire_cutout",
+      "color": "#98a0a8",
+      "roughness": 0.52,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#363c42",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "stairs_balconies/wood_painted_a",
+      "color": "#d85c4a",
+      "roughness": 0.65,
+      "metalness": 0.05
+    },
+    {
+      "tex": "stairs_balconies/wood_painted_a",
+      "color": "#3e72a4",
+      "roughness": 0.65,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dce0e4",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "tex": "stairs_balconies/cloth_drying_a",
+      "color": "#e2b84a",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "kota_red_blue_buckets",
+      "partColors": [
+        "#828e84",
+        "#98a0a8",
+        "#363c42",
+        "#d85c4a",
+        "#3e72a4",
+        "#dce0e4",
+        "#e2b84a"
+      ]
+    },
+    {
+      "name": "concrete_green_buckets",
+      "partColors": [
+        "#a8a49c",
+        "#889098",
+        "#2e343a",
+        "#4a8a5c",
+        "#d87a38",
+        "#dce0e4",
+        "#e25464"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.14,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.52
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.0,
+        0.04
+      ],
+      "pos": [
+        -1.17,
+        0.64,
+        0.52
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.52
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        0.94
+      ],
+      "pos": [
+        -1.17,
+        0.64,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.19,
+        0.22
+      ],
+      "pos": [
+        -0.84,
+        0.25,
+        -0.05
+      ],
+      "mat": 3,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        -0.4,
+        0.31,
+        -0.1
+      ],
+      "mat": 4,
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.03,
+        0.44
+      ],
+      "pos": [
+        0.6,
+        0.96,
+        0.02
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.86,
+        0.025
+      ],
+      "pos": [
+        0.22,
+        0.55,
+        0.02
+      ],
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        -14.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.86,
+        0.025
+      ],
+      "pos": [
+        0.98,
+        0.55,
+        0.02
+      ],
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        14.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.56
+      ],
+      "pos": [
+        0.6,
+        0.68,
+        0.22
+      ],
+      "mat": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.14,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.52
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.52
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.19,
+        0.22
+      ],
+      "pos": [
+        -0.84,
+        0.25,
+        -0.05
+      ],
+      "mat": 3,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        -0.4,
+        0.31,
+        -0.1
+      ],
+      "mat": 4,
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.03,
+        0.44
+      ],
+      "pos": [
+        0.6,
+        0.96,
+        0.02
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.56
+      ],
+      "pos": [
+        0.6,
+        0.68,
+        0.22
+      ],
+      "mat": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.14,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.52
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.19,
+        0.22
+      ],
+      "pos": [
+        -0.84,
+        0.25,
+        -0.05
+      ],
+      "mat": 3,
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.03,
+        0.44
+      ],
+      "pos": [
+        0.6,
+        0.96,
+        0.02
+      ],
+      "mat": 5
+    }
+  ],
+  "anchors": {
+    "wallMountCenter": [
+      0.0,
+      0.14,
+      -0.55
+    ],
+    "deckCenter": [
+      0.0,
+      0.14,
+      0.0
+    ]
+  },
+  "notes": "Ref: Typical rear/utility Indian apartment balcony in Kota stone with plastic washing tub, bucket, and folding SS drying stand."
+}

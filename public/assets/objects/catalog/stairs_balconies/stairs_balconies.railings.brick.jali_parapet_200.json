@@ -1,0 +1,264 @@
+{
+  "id": "stairs_balconies.railings.brick.jali_parapet_200",
+  "label": "Exposed Brick & Precast Jali Parapet Run (2.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "railings",
+    "jali",
+    "concrete",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    1.0,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/brick_jali_band_a",
+      "color": "#c06850",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/grill_jali_clover_a_cutout",
+      "color": "#e4d8c4",
+      "roughness": 0.86,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b8b2a8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e2d8c8",
+        "#e8decb",
+        "#c6beb0"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#e8a8b5",
+        "#e8ded0"
+      ]
+    },
+    {
+      "name": "ochre_sandstone",
+      "partColors": [
+        "#d2a462",
+        "#e2be84",
+        "#b88a4c"
+      ]
+    },
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#b4b0a8",
+        "#c4c0b8",
+        "#98948c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.92,
+        0.22
+      ],
+      "pos": [
+        -0.92,
+        0.46,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.92,
+        0.22
+      ],
+      "pos": [
+        -0.92,
+        0.46,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.26,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.955,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.84,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "start": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "end": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: Unplastered red-brick masonry terrace parapet with inset precast concrete jali blocks and mortar coping, 2.0m."
+}

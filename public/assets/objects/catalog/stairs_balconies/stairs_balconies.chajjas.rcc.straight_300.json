@@ -1,0 +1,175 @@
+{
+  "id": "stairs_balconies.chajjas.rcc.straight_300",
+  "label": "Continuous RCC Balcony/Facade Chajja (3.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "chajjas",
+    "concrete",
+    "residential",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    0.22,
+    0.75
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#e2d8c8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b4aea4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#c6beb0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e2d8c8",
+        "#b4aea4",
+        "#c6beb0"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#c26c7e",
+        "#efe6d8"
+      ]
+    },
+    {
+      "name": "ochre_sandstone",
+      "partColors": [
+        "#d4a65c",
+        "#b88a46",
+        "#e6d4b2"
+      ]
+    },
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#b4b0a8",
+        "#98948c",
+        "#c8c4bc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.22,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.305
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.1,
+        0.63
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.06
+      ],
+      "mat": 1,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.35
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.22,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.305
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.1,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.05
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.16,
+        0.75
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.11,
+      -0.375
+    ]
+  },
+  "notes": "Ref: 3.0m continuous RCC sunshade band for Jaipur apartment facades and shopfronts."
+}

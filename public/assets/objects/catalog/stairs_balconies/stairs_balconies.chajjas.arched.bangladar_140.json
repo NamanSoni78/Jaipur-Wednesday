@@ -1,0 +1,217 @@
+{
+  "id": "stairs_balconies.chajjas.arched.bangladar_140",
+  "label": "Heritage Curved Bangladar Window Chajja (1.4m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "chajjas",
+    "arched",
+    "heritage",
+    "window",
+    "jaipur",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.4,
+    0.56,
+    0.58
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d97b8f",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/sandstone_buff_a",
+      "color": "#d8be92",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#f0e8da",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d8be92",
+        "#f0e8da"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#c27858",
+        "#d8b892",
+        "#efe4d0"
+      ]
+    },
+    {
+      "name": "buff_dholpur",
+      "partColors": [
+        "#d6bc90",
+        "#be9e72",
+        "#f0e8da"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.7,
+          0.08
+        ],
+        [
+          0.7,
+          0.08
+        ],
+        [
+          0.7,
+          0.16
+        ],
+        [
+          0.392,
+          0.4368
+        ],
+        [
+          0.0,
+          0.56
+        ],
+        [
+          -0.392,
+          0.4368
+        ],
+        [
+          -0.7,
+          0.16
+        ]
+      ],
+      "depth": 0.58,
+      "pos": [
+        0.0,
+        0.0,
+        -0.29
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.24,
+        0.4176
+      ],
+      "pos": [
+        -0.63,
+        0.12,
+        -0.0812
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.26
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.7,
+          0.08
+        ],
+        [
+          0.7,
+          0.08
+        ],
+        [
+          0.7,
+          0.16
+        ],
+        [
+          0.392,
+          0.4368
+        ],
+        [
+          0.0,
+          0.56
+        ],
+        [
+          -0.392,
+          0.4368
+        ],
+        [
+          -0.7,
+          0.16
+        ]
+      ],
+      "depth": 0.58,
+      "pos": [
+        0.0,
+        0.0,
+        -0.29
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.2,
+        0.348
+      ],
+      "pos": [
+        -0.63,
+        0.1,
+        -0.116
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.42,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.252,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.1,
+      -0.29
+    ]
+  },
+  "notes": "Ref: Signature Jaipur curved bangladar window hood over haveli & bazaar windows, 1.4m."
+}

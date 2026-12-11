@@ -1,0 +1,248 @@
+{
+  "id": "stairs_balconies.stairs.landing.marble_checker_150",
+  "label": "Chequered Makrana Marble Dog-Leg Landing (2.5m x 1.2m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "stairs",
+    "landing",
+    "marble",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    2.5,
+    1.5,
+    1.2
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/marble_checker_a",
+      "color": "#f2eee6",
+      "roughness": 0.32,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#dfd5c3",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_bw",
+      "partColors": [
+        "#f2eee6",
+        "#dfd5c3"
+      ]
+    },
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#ece4d4",
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "aged_patina",
+      "partColors": [
+        "#d8d0c0",
+        "#c2b6a2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.33,
+        0.57
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        1.08
+      ],
+      "pos": [
+        -1.22,
+        1.33,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.36,
+        0.14
+      ],
+      "pos": [
+        -1.18,
+        0.68,
+        -0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.36,
+        0.14
+      ],
+      "pos": [
+        -1.18,
+        0.68,
+        0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.22,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.31,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.36,
+        0.14
+      ],
+      "pos": [
+        -1.18,
+        0.68,
+        -0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.36,
+        0.14
+      ],
+      "pos": [
+        -1.18,
+        0.68,
+        0.53
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.25,
+        1.36,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.53
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "deckTop": [
+      0.0,
+      1.5,
+      0.0
+    ],
+    "edgeSouth": [
+      0.0,
+      1.5,
+      0.6
+    ],
+    "edgeNorth": [
+      0.0,
+      1.5,
+      -0.6
+    ],
+    "edgeEast": [
+      1.25,
+      1.5,
+      0.0
+    ],
+    "edgeWest": [
+      -1.25,
+      1.5,
+      0.0
+    ]
+  },
+  "notes": "Ref: Classic Jaipur bungalow & haveli chequered black-and-white Makrana marble stair landing, H=1.50m."
+}

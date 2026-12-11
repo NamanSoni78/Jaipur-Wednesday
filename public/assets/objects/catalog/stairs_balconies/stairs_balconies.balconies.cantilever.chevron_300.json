@@ -1,0 +1,318 @@
+{
+  "id": "stairs_balconies.balconies.cantilever.chevron_300",
+  "label": "Cantilevered RCC Balcony — Chevron Iron Grill (3.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "cantilever",
+    "modern",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.2,
+    1.15
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#bab6ae",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e2e6ea",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "tex": "stairs_balconies/grill_chevron_a_cutout",
+      "color": "#323840",
+      "roughness": 0.52,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/granite_black_a",
+      "color": "#34383e",
+      "roughness": 0.28,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_ss_clear",
+      "partColors": [
+        "#bab6ae",
+        "#e2e6ea",
+        "#323840",
+        "#34383e"
+      ]
+    },
+    {
+      "name": "white_black_smoke",
+      "partColors": [
+        "#e6e0d4",
+        "#32383e",
+        "#2a2e34",
+        "#2a2e34"
+      ]
+    },
+    {
+      "name": "warm_sand_gold",
+      "partColors": [
+        "#d6c6ac",
+        "#d6be86",
+        "#5c4632",
+        "#4a3e34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.16,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.555
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.1775,
+        0.545
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.045,
+        1.15
+      ],
+      "pos": [
+        -1.47,
+        1.1775,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.04,
+        0.04
+      ],
+      "pos": [
+        -1.47,
+        0.68,
+        0.545
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.04,
+        0.04
+      ],
+      "pos": [
+        -1.47,
+        0.68,
+        -0.545
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.88,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.545
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.03,
+        0.94
+      ],
+      "pos": [
+        -1.47,
+        0.68,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.16,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.1775,
+        0.545
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.92,
+        0.94,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.545
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.94,
+        1.07
+      ],
+      "pos": [
+        -1.47,
+        0.68,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.16,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.545
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.04,
+        1.15
+      ],
+      "pos": [
+        -1.47,
+        0.68,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "wallMountCenter": [
+      0.0,
+      0.16,
+      -0.575
+    ],
+    "deckCenter": [
+      0.0,
+      0.16,
+      0.0
+    ]
+  },
+  "notes": "Ref: 3.0m cantilevered concrete balcony with modern chevron MS flat-bar railing."
+}

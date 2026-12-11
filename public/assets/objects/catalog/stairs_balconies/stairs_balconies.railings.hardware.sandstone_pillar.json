@@ -1,0 +1,212 @@
+{
+  "id": "stairs_balconies.railings.hardware.sandstone_pillar",
+  "label": "Heritage Sandstone Balustrade Corner Pillar (1.28m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "railings",
+    "hardware",
+    "stone",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    1.3,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/sandstone_red_a",
+      "color": "#c27858",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/sandstone_buff_a",
+      "color": "#d8be92",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_karauli",
+      "partColors": [
+        "#c27858",
+        "#d8be92"
+      ]
+    },
+    {
+      "name": "buff_dholpur",
+      "partColors": [
+        "#d6bc90",
+        "#be9e72"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#ebe0cc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.82,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.1,
+          0.06
+        ],
+        [
+          0.13,
+          0.12
+        ],
+        [
+          0.06,
+          0.19
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.86,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.57,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.12,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        1.11,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.04,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.12,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        1.14,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 5
+    }
+  ],
+  "anchors": {
+    "topFinial": [
+      0.0,
+      1.28,
+      0.0
+    ]
+  },
+  "notes": "Ref: Carved Rajasthani sandstone balustrade end/corner pillar with lotus kalash cap, pairs with jali and iron parapet runs."
+}

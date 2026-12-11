@@ -1,0 +1,184 @@
+{
+  "id": "stairs_balconies.ramps.handrail.step_grabbar_120",
+  "label": "Compact Entry Step SS Grab-Bar Handrail (1.2m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "handrail",
+    "freestanding",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    0.88,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e2e6ea",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#b0aca4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "ss_concrete",
+      "partColors": [
+        "#e2e6ea",
+        "#b0aca4"
+      ]
+    },
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#d4a428",
+        "#a8a49c"
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6b72",
+        "#c8beaa"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.03,
+        0.14
+      ],
+      "pos": [
+        -0.52,
+        0.015,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.52,
+          0.03,
+          0.0
+        ],
+        [
+          -0.52,
+          0.8,
+          0.0
+        ],
+        [
+          -0.44,
+          0.855,
+          0.0
+        ],
+        [
+          0.44,
+          0.855,
+          0.0
+        ],
+        [
+          0.52,
+          0.8,
+          0.0
+        ],
+        [
+          0.52,
+          0.03,
+          0.0
+        ]
+      ],
+      "r": 0.022,
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.88,
+        0.04
+      ],
+      "pos": [
+        -0.52,
+        0.44,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.8575,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.88,
+        0.04
+      ],
+      "pos": [
+        -0.52,
+        0.44,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.8575,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "start": [
+      -0.6,
+      0.0,
+      0.0
+    ],
+    "end": [
+      0.6,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: Compact 1.2m floor-mounted SS 304 grab handrail for 2-4 step residential/shopfront thresholds."
+}

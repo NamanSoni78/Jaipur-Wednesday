@@ -1,0 +1,288 @@
+{
+  "id": "stairs_balconies.railings.hardware.wall_brackets_set",
+  "label": "Wall-Mount Handrail Bracket Set (3x SS/Brass)",
+  "category": "stairs_balconies",
+  "tags": [
+    "railings",
+    "hardware",
+    "bracket",
+    "detail",
+    "class:default"
+  ],
+  "bbox": [
+    0.5,
+    0.16,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dce0e4",
+      "roughness": 0.22,
+      "metalness": 0.94
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss",
+      "partColors": [
+        "#dce0e4",
+        "#c4cacf"
+      ]
+    },
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#c9a227",
+        "#a8841e"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#32383e",
+        "#282c32"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.014
+      ],
+      "pos": [
+        -0.2,
+        0.08,
+        -0.053
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.2,
+          0.08,
+          -0.048
+        ],
+        [
+          -0.2,
+          0.08,
+          0.025
+        ],
+        [
+          -0.2,
+          0.13,
+          0.025
+        ]
+      ],
+      "r": 0.009,
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.012,
+        0.032
+      ],
+      "pos": [
+        -0.2,
+        0.14,
+        0.025
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.053
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.08,
+          -0.048
+        ],
+        [
+          0.0,
+          0.08,
+          0.025
+        ],
+        [
+          0.0,
+          0.13,
+          0.025
+        ]
+      ],
+      "r": 0.009,
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.012,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.025
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.014
+      ],
+      "pos": [
+        0.2,
+        0.08,
+        -0.053
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.2,
+          0.08,
+          -0.048
+        ],
+        [
+          0.2,
+          0.08,
+          0.025
+        ],
+        [
+          0.2,
+          0.13,
+          0.025
+        ]
+      ],
+      "r": 0.009,
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.012,
+        0.032
+      ],
+      "pos": [
+        0.2,
+        0.14,
+        0.025
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        -0.2,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        0.2,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Set of 3 wall-mounted curved J-brackets with rosette base plates and saddles for stair handrails."
+}

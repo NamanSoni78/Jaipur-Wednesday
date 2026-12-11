@@ -1,0 +1,323 @@
+{
+  "id": "stairs_balconies.railings.wood.haveli_spindle_200",
+  "label": "Painted Haveli Turned-Spindle Wood Balustrade (2.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "railings",
+    "wood",
+    "heritage",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.96,
+    0.1
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/wood_painted_a",
+      "color": "#3f7f86",
+      "roughness": 0.65,
+      "metalness": 0.05
+    },
+    {
+      "tex": "stairs_balconies/wood_teak_worn_a",
+      "color": "#8e5e38",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#3f7f86",
+        "#8e5e38",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        "#33527a",
+        "#784e2e",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "maroon_haveli",
+      "partColors": [
+        "#7a2e2e",
+        "#684026",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        "#c89638",
+        "#825632",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.93,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.96,
+        0.08
+      ],
+      "pos": [
+        -0.96,
+        0.48,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        0.82
+      ],
+      "pos": [
+        -0.82,
+        0.49,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        0.82
+      ],
+      "pos": [
+        -0.5467,
+        0.49,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        0.82
+      ],
+      "pos": [
+        -0.2733,
+        0.49,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.49,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        0.82
+      ],
+      "pos": [
+        0.2733,
+        0.49,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        0.82
+      ],
+      "pos": [
+        0.5467,
+        0.49,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        0.82
+      ],
+      "pos": [
+        0.82,
+        0.49,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.045
+      ],
+      "pos": [
+        -0.96,
+        0.915,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.93,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.96,
+        0.08
+      ],
+      "pos": [
+        -0.96,
+        0.48,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.8,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.96,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.07,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.925,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "start": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "end": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: Traditional Rajasthani haveli courtyard upper-gallery wooden balustrade with painted spindles and brass finial caps."
+}

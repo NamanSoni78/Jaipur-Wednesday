@@ -1,0 +1,306 @@
+{
+  "id": "stairs_balconies.stairs.mumty.concrete_shell",
+  "label": "Concrete Terrace Stairhead Room Shell (Mumty)",
+  "category": "stairs_balconies",
+  "tags": [
+    "stairs",
+    "mumty",
+    "terrace",
+    "concrete",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    2.6,
+    2.7,
+    3.2
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#dcd4c6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#a8a49c",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#3a444c",
+      "roughness": 0.55,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd4c6",
+        "#a8a49c",
+        "#3a444c"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#b87a86",
+        "#3a444c"
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        "#d4a456",
+        "#a89878",
+        "#3e464e"
+      ]
+    },
+    {
+      "name": "mint_teal",
+      "partColors": [
+        "#9cb8b2",
+        "#8a9894",
+        "#364c4a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.6,
+        2.54,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        1.27,
+        -1.49
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        2.54,
+        2.98
+      ],
+      "pos": [
+        -1.19,
+        1.27,
+        0.11
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        2.54,
+        0.22
+      ],
+      "pos": [
+        -0.91,
+        1.27,
+        1.49
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.44,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        1.49
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.1,
+        0.22
+      ],
+      "pos": [
+        -0.52,
+        1.05,
+        1.49
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.06,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        1.49
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.6,
+        0.16,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        2.62,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        1.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.5,
+        0.5
+      ],
+      "pos": [
+        -1.27,
+        1.95,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.6,
+        2.54,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        1.27,
+        -1.49
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        2.54,
+        3.2
+      ],
+      "pos": [
+        -1.19,
+        1.27,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.6,
+        0.18,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        2.61,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.44,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        1.49
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.6,
+        2.7,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        1.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.6,
+        0.18,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        2.61,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "doorEntry": [
+      0.0,
+      0.0,
+      1.6
+    ],
+    "roofCenter": [
+      0.0,
+      2.7,
+      0.0
+    ]
+  },
+  "notes": "Ref: Standard Jaipur rooftop stairhead room (mumty) enclosing the top of a dog-leg staircase, 2.6m W x 2.7m H x 3.2m D, with 1.0x2.1m doorway opening and sunshade chajja."
+}

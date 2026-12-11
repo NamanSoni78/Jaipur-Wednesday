@@ -1,0 +1,282 @@
+{
+  "id": "stairs_balconies.ramps.ghat.stepped_stone_240",
+  "label": "Stepped Stone Ghat Ramp Combo (2.4m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "ghat",
+    "stone",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    0.75,
+    2.5
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/sandstone_buff_a",
+      "color": "#c8b088",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/sandstone_red_a",
+      "color": "#a86448",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/concrete_worn_a",
+      "color": "#7a7870",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "buff_red_ghat",
+      "partColors": [
+        "#c8b088",
+        "#b47052",
+        "#7a7870"
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#b49e7c",
+        "#9a644a",
+        "#6e6a62"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.25,
+          0.0
+        ],
+        [
+          1.25,
+          0.0
+        ],
+        [
+          1.25,
+          0.75
+        ],
+        [
+          -1.25,
+          0.04
+        ]
+      ],
+      "depth": 1.2,
+      "pos": [
+        -0.6,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.15,
+        0.5
+      ],
+      "pos": [
+        -0.9,
+        0.075,
+        1.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.3,
+        0.5
+      ],
+      "pos": [
+        -0.9,
+        0.15,
+        0.5
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.45,
+        0.5
+      ],
+      "pos": [
+        -0.9,
+        0.225,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.6,
+        0.5
+      ],
+      "pos": [
+        -0.9,
+        0.3,
+        -0.5
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.75,
+        0.5
+      ],
+      "pos": [
+        -0.9,
+        0.375,
+        -1.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.25,
+          0.0
+        ],
+        [
+          1.25,
+          0.0
+        ],
+        [
+          1.25,
+          0.75
+        ],
+        [
+          -1.25,
+          0.04
+        ]
+      ],
+      "depth": 1.2,
+      "pos": [
+        -0.6,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.25,
+          0.0
+        ],
+        [
+          1.25,
+          0.0
+        ],
+        [
+          1.25,
+          0.75
+        ],
+        [
+          -1.25,
+          0.04
+        ]
+      ],
+      "depth": 0.6,
+      "pos": [
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -1.25,
+          0.0
+        ],
+        [
+          1.25,
+          0.0
+        ],
+        [
+          1.25,
+          0.75
+        ],
+        [
+          -1.25,
+          0.04
+        ]
+      ],
+      "depth": 2.4,
+      "pos": [
+        -1.2,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "bottomEntry": [
+      0.0,
+      0.0,
+      1.25
+    ],
+    "topExit": [
+      0.0,
+      0.75,
+      -1.25
+    ]
+  },
+  "notes": "Ref: Traditional Indian ghat/kund stepped stone landing with a central smooth ramp flanked by 5 sandstone steps on each side."
+}

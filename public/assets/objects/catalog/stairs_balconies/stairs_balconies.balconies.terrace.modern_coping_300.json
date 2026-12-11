@@ -1,0 +1,231 @@
+{
+  "id": "stairs_balconies.balconies.terrace.modern_coping_300",
+  "label": "Modern RCC Terrace Parapet with Top SS Pipe (3.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "balconies",
+    "terrace",
+    "parapet",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.1,
+    0.22
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#dcd4c6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/concrete_cast_a",
+      "color": "#a8a49c",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dce0e4",
+      "roughness": 0.22,
+      "metalness": 0.94
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_grey",
+      "partColors": [
+        "#dcd4c6",
+        "#a8a49c",
+        "#dce0e4"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#c07a88",
+        "#dce0e4"
+      ]
+    },
+    {
+      "name": "warm_sand",
+      "partColors": [
+        "#d4c2a2",
+        "#b0a084",
+        "#c8beaa"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.88,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        1.078,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.18
+      ],
+      "pos": [
+        -1.38,
+        0.99,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.99,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.88,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.08,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.9,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.075,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "start": [
+      -1.5,
+      0.0,
+      0.0
+    ],
+    "end": [
+      1.5,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Ref: Contemporary Jaipur rooftop terrace parapet wall (88cm masonry + coping + raised SS handrail bar), 3.0m."
+}

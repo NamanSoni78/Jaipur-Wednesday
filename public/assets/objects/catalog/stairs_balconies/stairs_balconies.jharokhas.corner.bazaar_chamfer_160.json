@@ -1,0 +1,294 @@
+{
+  "id": "stairs_balconies.jharokhas.corner.bazaar_chamfer_160",
+  "label": "Corner Projecting Bazaar Jharokha (Hexagonal, 1.6m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "jharokhas",
+    "corner",
+    "bazaar",
+    "heritage",
+    "jaipur",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.6,
+    2.4,
+    1.6
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d97b8f",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/sandstone_buff_a",
+      "color": "#d8be92",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/jaali_lattice_cutout",
+      "color": "#efe4d0",
+      "roughness": 0.86,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/sandstone_red_a",
+      "color": "#c27858",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d8be92",
+        "#efe4d0",
+        "#c27858"
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d6bc90",
+        "#be9e72",
+        "#efe6d4",
+        "#a68458"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#c27858",
+        "#d6b892",
+        "#e8d8c0",
+        "#9e5c40"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.56,
+        0.28,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 6,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.58,
+        0.56,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.54,
+        0.54,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        1.46,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.56,
+        0.76,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.04,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 6,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.56,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        2.27,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.56,
+        0.28,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 6,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.58,
+        0.56,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.54,
+        0.54,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        1.46,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.56,
+        0.76,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.04,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 6,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.56,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        2.27,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.56,
+        0.36,
+        0.98
+      ],
+      "pos": [
+        0.0,
+        0.49,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 5,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.54,
+        0.54,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        1.46,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.64,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 5
+    }
+  ],
+  "anchors": {
+    "cornerAxis": [
+      0.0,
+      0.44,
+      0.0
+    ]
+  },
+  "notes": "Ref: Street-corner hexagonal projecting bazaar jharokha at Walled-City Jaipur chaupar/lane intersections."
+}

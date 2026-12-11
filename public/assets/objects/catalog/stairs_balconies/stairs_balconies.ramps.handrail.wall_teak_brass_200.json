@@ -1,0 +1,226 @@
+{
+  "id": "stairs_balconies.ramps.handrail.wall_teak_brass_200",
+  "label": "Heritage Teak & Brass Wall-Mounted Handrail (2.0m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "ramps",
+    "handrail",
+    "wall_mount",
+    "accessibility",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.16,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "stairs_balconies/wood_teak_worn_a",
+      "color": "#92623c",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4ab3e",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_brass",
+      "partColors": [
+        "#92623c",
+        "#d4ab3e"
+      ]
+    },
+    {
+      "name": "dark_wood_brass",
+      "partColors": [
+        "#623c24",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#3f7f86",
+        "#d4ab3e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.035
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.024,
+        0.09
+      ],
+      "pos": [
+        -0.8,
+        0.1,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.012
+      ],
+      "pos": [
+        -0.8,
+        0.1,
+        -0.054
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.024,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        -0.054
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.024,
+        0.09
+      ],
+      "pos": [
+        0.8,
+        0.1,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.012
+      ],
+      "pos": [
+        0.8,
+        0.1,
+        -0.054
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.035
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.03,
+        0.09
+      ],
+      "pos": [
+        -0.8,
+        0.1,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.035
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Haveli / heritage hotel turned teak wall handrail supported by antique brass brackets, 2.0m."
+}

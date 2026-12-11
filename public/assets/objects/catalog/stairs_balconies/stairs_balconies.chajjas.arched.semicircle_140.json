@@ -1,0 +1,217 @@
+{
+  "id": "stairs_balconies.chajjas.arched.semicircle_140",
+  "label": "Semi-Circular Arched Concrete Window Hood (1.4m)",
+  "category": "stairs_balconies",
+  "tags": [
+    "chajjas",
+    "arched",
+    "heritage",
+    "window",
+    "jaipur",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.4,
+    0.54,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d97b8f",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/sandstone_buff_a",
+      "color": "#d8be92",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "stairs_balconies/plaster_chuna_a",
+      "color": "#f0e8da",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d8be92",
+        "#f0e8da"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#c27858",
+        "#d8b892",
+        "#efe4d0"
+      ]
+    },
+    {
+      "name": "buff_dholpur",
+      "partColors": [
+        "#d6bc90",
+        "#be9e72",
+        "#f0e8da"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.7,
+          0.06
+        ],
+        [
+          0.7,
+          0.06
+        ],
+        [
+          0.63,
+          0.2592
+        ],
+        [
+          0.364,
+          0.4536
+        ],
+        [
+          0.0,
+          0.54
+        ],
+        [
+          -0.364,
+          0.4536
+        ],
+        [
+          -0.63,
+          0.2592
+        ]
+      ],
+      "depth": 0.56,
+      "pos": [
+        0.0,
+        0.0,
+        -0.28
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.24,
+        0.4032
+      ],
+      "pos": [
+        -0.63,
+        0.12,
+        -0.0784
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.25
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.7,
+          0.06
+        ],
+        [
+          0.7,
+          0.06
+        ],
+        [
+          0.63,
+          0.2592
+        ],
+        [
+          0.364,
+          0.4536
+        ],
+        [
+          0.0,
+          0.54
+        ],
+        [
+          -0.364,
+          0.4536
+        ],
+        [
+          -0.63,
+          0.2592
+        ]
+      ],
+      "depth": 0.56,
+      "pos": [
+        0.0,
+        0.0,
+        -0.28
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.2,
+        0.336
+      ],
+      "pos": [
+        -0.63,
+        0.1,
+        -0.112
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.405,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.243,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.1,
+      -0.28
+    ]
+  },
+  "notes": "Ref: 1960s-80s Jaipur bungalow semi-circular arched RCC window sunshade hood, 1.4m."
+}
