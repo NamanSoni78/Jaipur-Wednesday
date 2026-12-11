@@ -1,0 +1,226 @@
+{
+  "id": "rooftop.appliance.gen.fuel_jerrycan",
+  "label": "20L Diesel Jerrycan Pair beside Generator",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.622,
+    0.472,
+    0.253
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dee2",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#c8382a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_diesel",
+      "partColors": [
+        null,
+        "#c8382a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow_oil",
+      "partColors": [
+        null,
+        "#d8a428",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_hdpe",
+      "partColors": [
+        null,
+        "#2a5d9e",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.42,
+        0.18
+      ],
+      "pos": [
+        -0.179,
+        0.21,
+        -0.0344
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.06
+      ],
+      "pos": [
+        -0.119,
+        0.44,
+        -0.0344
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.42,
+        0.18
+      ],
+      "pos": [
+        0.161,
+        0.21,
+        0.0056
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        14.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.06
+      ],
+      "pos": [
+        0.221,
+        0.44,
+        0.0056
+      ],
+      "seg": 6,
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.42,
+        0.18
+      ],
+      "pos": [
+        -0.179,
+        0.21,
+        -0.0344
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.42,
+        0.18
+      ],
+      "pos": [
+        0.161,
+        0.21,
+        0.0056
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        14.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.42,
+        0.18
+      ],
+      "pos": [
+        -0.179,
+        0.21,
+        -0.0344
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.42,
+        0.18
+      ],
+      "pos": [
+        0.161,
+        0.21,
+        0.0056
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        14.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Indian rooftop utility appliance (jerry). Reference: Jaipur residential & commercial terraces."
+}

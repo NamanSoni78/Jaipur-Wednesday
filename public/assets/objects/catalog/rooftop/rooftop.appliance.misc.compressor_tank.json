@@ -1,0 +1,171 @@
+{
+  "id": "rooftop.appliance.misc.compressor_tank",
+  "label": "Small Workshop Air Compressor on Roof Landing",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.684,
+    0.602,
+    0.404
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dee2",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#b83428",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        -0.22,
+        0.08,
+        0.18
+      ],
+      "seg": 8,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.24,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.24,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Indian rooftop utility appliance (comp). Reference: Jaipur residential & commercial terraces."
+}

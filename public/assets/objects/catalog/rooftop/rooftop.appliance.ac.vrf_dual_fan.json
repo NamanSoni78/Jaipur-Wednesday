@@ -1,0 +1,237 @@
+{
+  "id": "rooftop.appliance.ac.vrf_dual_fan",
+  "label": "Commercial Dual-Fan Vertical VRF AC Unit",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "ac",
+    "hvac",
+    "class:detail"
+  ],
+  "bbox": [
+    0.984,
+    1.407,
+    0.484
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#dedbd0",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_grille_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "off_white",
+      "partColors": [
+        "#dedbd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_yellowed",
+      "partColors": [
+        "#cfc5ac",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b4b2aa",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_beige",
+      "partColors": [
+        "#c9bea8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        1.38,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.03,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.39,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.816,
+        1.1316
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        -0.214
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.48
+      ],
+      "pos": [
+        -0.3456,
+        0.02,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.48
+      ],
+      "pos": [
+        0.3456,
+        0.02,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.624,
+        0.5796
+      ],
+      "pos": [
+        -0.0768,
+        0.3864,
+        0.215
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.624,
+        0.5796
+      ],
+      "pos": [
+        -0.0768,
+        0.9936,
+        0.215
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        1.38,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        1.38,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian split/commercial AC outdoor condenser unit (vrf). Reference: Voltas/Daikin/LG rooftop installations across Jaipur."
+}

@@ -1,0 +1,259 @@
+{
+  "id": "rooftop.appliance.ac.stand_empty",
+  "label": "Empty Welded Steel AC Outdoor Unit Stand",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "ac",
+    "hvac",
+    "class:default"
+  ],
+  "bbox": [
+    0.864,
+    0.552,
+    0.386
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#dedbd0",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_grille_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "off_white",
+      "partColors": [
+        "#dedbd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_yellowed",
+      "partColors": [
+        "#cfc5ac",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b4b2aa",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_beige",
+      "partColors": [
+        "#c9bea8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.55,
+        0.04
+      ],
+      "pos": [
+        -0.387,
+        0.275,
+        -0.171
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.55,
+        0.04
+      ],
+      "pos": [
+        -0.387,
+        0.275,
+        0.171
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        -0.171
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.38
+      ],
+      "pos": [
+        -0.387,
+        0.53,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.55,
+        0.04
+      ],
+      "pos": [
+        -0.387,
+        0.275,
+        -0.171
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.55,
+        0.04
+      ],
+      "pos": [
+        -0.387,
+        0.275,
+        0.171
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        -0.171
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.38
+      ],
+      "pos": [
+        -0.387,
+        0.53,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.55,
+        0.04
+      ],
+      "pos": [
+        -0.387,
+        0.275,
+        0.171
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        -0.171
+      ],
+      "mat": 3,
+      "mirror": "z"
+    }
+  ],
+  "notes": "Indian split/commercial AC outdoor condenser unit (empty_stand). Reference: Voltas/Daikin/LG rooftop installations across Jaipur."
+}

@@ -1,0 +1,262 @@
+{
+  "id": "rooftop.appliance.gen.canopy_15kva",
+  "label": "15kVA Commercial Silent DG Generator Canopy",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "utility",
+    "class:detail"
+  ],
+  "bbox": [
+    1.954,
+    2.237,
+    1.004
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dee2",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2f6b42",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    }
+  ],
+  "variants": [
+    {
+      "name": "kirloskar_green",
+      "partColors": [
+        null,
+        "#2f6b42",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "caterpillar_yellow",
+      "partColors": [
+        null,
+        "#d9a224",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_blue",
+      "partColors": [
+        null,
+        "#345d8a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        null,
+        "#8c9094",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.95,
+        0.12,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        1.25,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.745,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.89,
+        0.05,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        1.39,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.777,
+        0.65
+      ],
+      "pos": [
+        -0.407,
+        0.77,
+        0.466
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.518,
+        0.6
+      ],
+      "pos": [
+        0.518,
+        0.77,
+        0.466
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.85
+      ],
+      "pos": [
+        -0.629,
+        1.81,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        0.35
+      ],
+      "pos": [
+        -0.629,
+        1.75,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.95,
+        0.12,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        1.25,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.745,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.95,
+        0.12,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        1.25,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.745,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Indian rooftop utility appliance (gen15). Reference: Jaipur residential & commercial terraces."
+}

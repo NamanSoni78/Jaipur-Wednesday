@@ -1,0 +1,181 @@
+{
+  "id": "rooftop.appliance.misc.washing_old",
+  "label": "Semi-Automatic Plastic Washing Machine (Terrace)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.784,
+    0.962,
+    0.464
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dee2",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_lg",
+      "partColors": [
+        null,
+        "#e4e2dc",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_samsung",
+      "partColors": [
+        null,
+        "#c4c6ca",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon_lid",
+      "partColors": [
+        null,
+        "#8a363c",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.84,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.12,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        -0.16
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        -0.18,
+        0.855,
+        0.05
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.18,
+        0.855,
+        0.05
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.84,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.84,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Indian rooftop utility appliance (washer). Reference: Jaipur residential & commercial terraces."
+}

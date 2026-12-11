@@ -1,0 +1,274 @@
+{
+  "id": "rooftop.appliance.gen.portable_2kva",
+  "label": "2kVA Open-Frame Portable Petrol Generator",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.574,
+    0.477,
+    0.434
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dee2",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#c43428",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    }
+  ],
+  "variants": [
+    {
+      "name": "honda_red",
+      "partColors": [
+        null,
+        "#c43428",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow",
+      "partColors": [
+        null,
+        "#d8a428",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue",
+      "partColors": [
+        null,
+        "#2f5d8c",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.08,
+        0.28
+      ],
+      "pos": [
+        -0.05,
+        0.24,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.44
+      ],
+      "pos": [
+        -0.27,
+        0.24,
+        -0.2
+      ],
+      "seg": 4,
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.44
+      ],
+      "pos": [
+        -0.27,
+        0.24,
+        0.2
+      ],
+      "seg": 4,
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        -0.2
+      ],
+      "seg": 4,
+      "mat": 4,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.08,
+        0.28
+      ],
+      "pos": [
+        -0.05,
+        0.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Indian rooftop utility appliance (gen2). Reference: Jaipur residential & commercial terraces."
+}
