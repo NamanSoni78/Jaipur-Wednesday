@@ -1,0 +1,364 @@
+{
+  "id": "handmade_z08.promenade.vendor.canopy.a",
+  "label": "Jal Mahal Sunset Promenade Heritage Vendor Canopy",
+  "category": "handmade_z08",
+  "tags": [
+    "handmade_z08",
+    "waterfront",
+    "promenade",
+    "market",
+    "canopy",
+    "class:detail"
+  ],
+  "bbox": [
+    3.46,
+    2.74,
+    2.46
+  ],
+  "materials": [
+    {
+      "tex": "heritage/wood_carved_haveli_a",
+      "color": "#6b482e",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/fabric_striped_marigold_pink",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "soft_cloth/awning_scallop_cutout",
+      "color": "#e09224",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#ffd28a",
+      "roughness": 0.25,
+      "metalness": 0.1,
+      "emissive": "#ffbb55",
+      "emissiveIntensity": 2.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "marigold_pink",
+      "partColors": [
+        "#6b482e",
+        "#f6e7d4",
+        "#e09224",
+        "#ffd28a"
+      ]
+    },
+    {
+      "name": "indigo_cream",
+      "partColors": [
+        "#5c3d28",
+        "#cfd9e8",
+        "#3b527a",
+        "#ffd28a"
+      ]
+    },
+    {
+      "name": "vermilion_gold",
+      "partColors": [
+        "#6b482e",
+        "#f2d8d0",
+        "#c43d2d",
+        "#ffaa44"
+      ]
+    },
+    {
+      "name": "bazaar_teal",
+      "partColors": [
+        "#5e432c",
+        "#d6e8e6",
+        "#468284",
+        "#ffd28a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.06,
+        2.38
+      ],
+      "pos": [
+        -1.58,
+        1.19,
+        1.08
+      ],
+      "mat": 0,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.06,
+        2.38
+      ],
+      "pos": [
+        -1.58,
+        1.19,
+        -1.08
+      ],
+      "mat": 0,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.34,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.36,
+        1.08
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.08,
+        2.24
+      ],
+      "pos": [
+        -1.58,
+        2.36,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.42,
+        0.06,
+        1.32
+      ],
+      "pos": [
+        0,
+        2.52,
+        0.6
+      ],
+      "rot": [
+        14,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.42,
+        0.06,
+        1.32
+      ],
+      "pos": [
+        0,
+        2.52,
+        -0.6
+      ],
+      "rot": [
+        -14,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.38,
+        0.34
+      ],
+      "pos": [
+        0,
+        2.2,
+        1.2
+      ],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        0.34
+      ],
+      "pos": [
+        -1.68,
+        2.2,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.11
+      ],
+      "pos": [
+        0,
+        2.18,
+        0
+      ],
+      "mat": 3,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.06,
+        2.38
+      ],
+      "pos": [
+        -1.58,
+        1.19,
+        1.08
+      ],
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.06,
+        2.38
+      ],
+      "pos": [
+        -1.58,
+        1.19,
+        -1.08
+      ],
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.42,
+        0.06,
+        1.32
+      ],
+      "pos": [
+        0,
+        2.52,
+        0.6
+      ],
+      "rot": [
+        14,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.42,
+        0.06,
+        1.32
+      ],
+      "pos": [
+        0,
+        2.52,
+        -0.6
+      ],
+      "rot": [
+        -14,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.06,
+        2.38
+      ],
+      "pos": [
+        -1.58,
+        1.19,
+        1.08
+      ],
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        3.42,
+        0.06,
+        1.32
+      ],
+      "pos": [
+        0,
+        2.52,
+        0.6
+      ],
+      "rot": [
+        14,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.42,
+        0.06,
+        1.32
+      ],
+      "pos": [
+        0,
+        2.52,
+        -0.6
+      ],
+      "rot": [
+        -14,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Custom Z08 recipe: open Rajasthani striped vendor canopy with scalloped valance and warm tungsten hanging bulb for the Jal Mahal sunset bazaar row."
+}

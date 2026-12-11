@@ -1,0 +1,171 @@
+{
+  "id": "handmade_z08.jalmahal.terrace.paving.a",
+  "label": "Jal Mahal Chameli Bagh Courtyard Terrace Paving",
+  "category": "handmade_z08",
+  "tags": [
+    "handmade_z08",
+    "waterfront",
+    "heritage",
+    "jalmahal",
+    "paving",
+    "class:default"
+  ],
+  "bbox": [
+    4.62,
+    0.24,
+    4.62
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_red_a",
+      "color": "#b45948",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/stone_marble_inlay_diamond",
+      "color": "#eee8dc",
+      "roughness": 0.42,
+      "metalness": 0.02
+    },
+    {
+      "tex": "heritage/sandstone_buff_a",
+      "color": "#cbb38f",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "chameli_inlay",
+      "partColors": [
+        "#b45948",
+        "#eee8dc",
+        "#cbb38f"
+      ]
+    },
+    {
+      "name": "makrana_courtyard",
+      "partColors": [
+        "#ce7c76",
+        "#f2ece0",
+        "#dfd3bc"
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#c7b08e",
+        "#e6dfd2",
+        "#9e4a3d"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        4.6,
+        0.18,
+        4.6
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        4.1,
+        0.05,
+        4.1
+      ],
+      "pos": [
+        0,
+        0.205,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.42,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.215,
+        2.15
+      ],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.03,
+        4.14
+      ],
+      "pos": [
+        -2.15,
+        0.215,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        4.6,
+        0.18,
+        4.6
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        4.1,
+        0.05,
+        4.1
+      ],
+      "pos": [
+        0,
+        0.205,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        4.6,
+        0.18,
+        4.6
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Custom Z08 recipe: 4.6x4.6 m Mughal red-sandstone and inlaid Makrana marble terrace paving module for the Jal Mahal Chameli Bagh rooftop courtyard."
+}
