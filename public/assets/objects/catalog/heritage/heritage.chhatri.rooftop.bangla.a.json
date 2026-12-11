@@ -1,0 +1,395 @@
+{
+  "id": "heritage.chhatri.rooftop.bangla.a",
+  "label": "Curved Bangladar Rooftop Pavilion",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "chhatri",
+    "rooftop",
+    "bangladar",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.2671,
+    2.28,
+    1.44
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_pink_a",
+      "color": "#e0909e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/lime_plaster_aged_a",
+      "color": "#efe8d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "heritage/jaali_rajput_cutout",
+      "color": "#e6c8ce",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#f0e6d6",
+        null,
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#ebe0cc",
+        null,
+        "#d4b483"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#d8b498",
+        null,
+        "#b55d47"
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#d6cfc0",
+        null,
+        "#ebe6dc"
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#e0cfa8",
+        null,
+        "#c99a52"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.22,
+        1.32
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        1.32
+      ],
+      "pos": [
+        -0.78,
+        0.88,
+        0.48
+      ],
+      "mat": 0,
+      "seg": 5,
+      "capped": false,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        1.32
+      ],
+      "pos": [
+        -0.78,
+        0.88,
+        -0.48
+      ],
+      "mat": 0,
+      "seg": 5,
+      "capped": false,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.48
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.28,
+        1.44
+      ],
+      "pos": [
+        0.0,
+        1.84,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.22,
+        1.44
+      ],
+      "pos": [
+        -0.74,
+        1.7,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        22.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.076,
+          0.0
+        ],
+        [
+          0.04,
+          0.042
+        ],
+        [
+          0.068,
+          0.096
+        ],
+        [
+          0.028,
+          0.144
+        ],
+        [
+          0.0464,
+          0.186
+        ],
+        [
+          0.0176,
+          0.228
+        ],
+        [
+          0.0056,
+          0.27
+        ],
+        [
+          0.0,
+          0.3
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.057,
+          0.0
+        ],
+        [
+          0.03,
+          0.0308
+        ],
+        [
+          0.051,
+          0.0704
+        ],
+        [
+          0.021,
+          0.1056
+        ],
+        [
+          0.0348,
+          0.1364
+        ],
+        [
+          0.0132,
+          0.1672
+        ],
+        [
+          0.0042,
+          0.198
+        ],
+        [
+          0.0,
+          0.22
+        ]
+      ],
+      "pos": [
+        -0.62,
+        1.86,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.22,
+        1.32
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.28,
+        1.44
+      ],
+      "pos": [
+        0.0,
+        1.84,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.22,
+        1.44
+      ],
+      "pos": [
+        -0.74,
+        1.7,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        22.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.22,
+        1.32
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.28,
+        1.44
+      ],
+      "pos": [
+        0.0,
+        1.84,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.22,
+        1.44
+      ],
+      "pos": [
+        -0.74,
+        1.7,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        22.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.088,
+        1.003,
+        0.691
+      ],
+      "pos": [
+        0,
+        0.684,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Hawa Mahal / City Palace signature curved Bangladar (bent Bengal-roof) rooftop pavilion (2.18m W x 2.28m H) with 3 brass finials."
+}

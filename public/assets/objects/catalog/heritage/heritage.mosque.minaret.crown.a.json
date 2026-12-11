@@ -1,0 +1,461 @@
+{
+  "id": "heritage.mosque.minaret.crown.a",
+  "label": "Minaret Summit Cupola Crown & Crescent",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "mosque",
+    "minaret",
+    "dome",
+    "modular",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.24,
+    3.3829,
+    2.24
+  ],
+  "materials": [
+    {
+      "tex": "heritage/marble_makrana_a",
+      "color": "#f2eee6",
+      "roughness": 0.36,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/dome_plaster_fluted_a",
+      "color": "#f2ede2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "heritage/sandstone_red_a",
+      "color": "#d0745c",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d97b8f",
+        null,
+        "#f0e6d6"
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#d4b483",
+        null,
+        "#ebe0cc"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#b55d47",
+        null,
+        "#d8b498"
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#ebe6dc",
+        null,
+        "#d6cfc0"
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#c99a52",
+        null,
+        "#e0cfa8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.96,
+        1.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        1.32
+      ],
+      "pos": [
+        -0.68,
+        0.9,
+        0.28
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        1.32
+      ],
+      "pos": [
+        -0.68,
+        0.9,
+        -0.28
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        1.32
+      ],
+      "pos": [
+        -0.28,
+        0.9,
+        0.68
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        1.32
+      ],
+      "pos": [
+        -0.28,
+        0.9,
+        -0.68
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.96,
+        1.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.64,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 8
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.7056,
+          0.0
+        ],
+        [
+          0.8904,
+          0.2256
+        ],
+        [
+          0.9072,
+          0.4136
+        ],
+        [
+          0.7728,
+          0.6016
+        ],
+        [
+          0.504,
+          0.752
+        ],
+        [
+          0.2184,
+          0.8648
+        ],
+        [
+          0.0672,
+          0.9212
+        ],
+        [
+          0.0,
+          0.94
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.72,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0197,
+        0.0295,
+        0.5904
+      ],
+      "pos": [
+        0.0,
+        2.9352,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0779
+      ],
+      "pos": [
+        0.0,
+        2.7712,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.059
+      ],
+      "pos": [
+        0.0,
+        2.9516,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.1476,
+          3.3616,
+          0.0
+        ],
+        [
+          -0.0984,
+          3.214,
+          0.0
+        ],
+        [
+          0.0,
+          3.1648,
+          0.0
+        ],
+        [
+          0.0984,
+          3.214,
+          0.0
+        ],
+        [
+          0.1476,
+          3.3616,
+          0.0
+        ]
+      ],
+      "r": 0.0213,
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.96,
+        1.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.96,
+        1.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.64,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.7056,
+          0.0
+        ],
+        [
+          0.8904,
+          0.2256
+        ],
+        [
+          0.9072,
+          0.4136
+        ],
+        [
+          0.7728,
+          0.6016
+        ],
+        [
+          0.504,
+          0.752
+        ],
+        [
+          0.2184,
+          0.8648
+        ],
+        [
+          0.0672,
+          0.9212
+        ],
+        [
+          0.0,
+          0.94
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.72,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.96,
+        1.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 4,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.96,
+        1.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.64,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 4,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.7056,
+          0.0
+        ],
+        [
+          0.8904,
+          0.2256
+        ],
+        [
+          0.9072,
+          0.4136
+        ],
+        [
+          0.7728,
+          0.6016
+        ],
+        [
+          0.504,
+          0.752
+        ],
+        [
+          0.2184,
+          0.8648
+        ],
+        [
+          0.0672,
+          0.9212
+        ],
+        [
+          0.0,
+          0.94
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.72,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "notes": "Ref: 8-post octagonal mosque minaret summit cupola pavilion (2.24m dia x 3.38m H) with marble onion dome and brass crescent moon finial."
+}

@@ -1,0 +1,351 @@
+{
+  "id": "heritage.chhatri.rooftop.small.a",
+  "label": "Rooftop Corner 4-Post Chhatri",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "chhatri",
+    "rooftop",
+    "dome",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.66,
+    2.67,
+    1.66
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_pink_a",
+      "color": "#e0909e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/dome_plaster_fluted_a",
+      "color": "#f2ede2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#d4b483",
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#b55d47",
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#ebe6dc",
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#c99a52",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.2,
+        1.56
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        1.24
+      ],
+      "pos": [
+        -0.56,
+        0.82,
+        0.56
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.09,
+        1.24
+      ],
+      "pos": [
+        -0.56,
+        0.82,
+        -0.56
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.12,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.6256,
+          0.0
+        ],
+        [
+          0.7072,
+          0.1716
+        ],
+        [
+          0.7208,
+          0.3276
+        ],
+        [
+          0.6392,
+          0.4836
+        ],
+        [
+          0.476,
+          0.6084
+        ],
+        [
+          0.2584,
+          0.702
+        ],
+        [
+          0.1088,
+          0.7566
+        ],
+        [
+          0.0,
+          0.78
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.56,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.095,
+          0.0
+        ],
+        [
+          0.05,
+          0.0476
+        ],
+        [
+          0.085,
+          0.1088
+        ],
+        [
+          0.035,
+          0.1632
+        ],
+        [
+          0.058,
+          0.2108
+        ],
+        [
+          0.022,
+          0.2584
+        ],
+        [
+          0.007,
+          0.306
+        ],
+        [
+          0.0,
+          0.34
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.33,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.2,
+        1.56
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.12,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.6256,
+          0.0
+        ],
+        [
+          0.7072,
+          0.1716
+        ],
+        [
+          0.7208,
+          0.3276
+        ],
+        [
+          0.6392,
+          0.4836
+        ],
+        [
+          0.476,
+          0.6084
+        ],
+        [
+          0.2584,
+          0.702
+        ],
+        [
+          0.1088,
+          0.7566
+        ],
+        [
+          0.0,
+          0.78
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.56,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.6256,
+          0.0
+        ],
+        [
+          0.7072,
+          0.1716
+        ],
+        [
+          0.7208,
+          0.3276
+        ],
+        [
+          0.6392,
+          0.4836
+        ],
+        [
+          0.476,
+          0.6084
+        ],
+        [
+          0.2584,
+          0.702
+        ],
+        [
+          0.1088,
+          0.7566
+        ],
+        [
+          0.0,
+          0.78
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.56,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "notes": "Ref: Johari Bazaar / Hawa Mahal rooftop skyline 4-post corner chhatri (1.66m x 2.67m H, coordinated to W4 rooftop scale)."
+}

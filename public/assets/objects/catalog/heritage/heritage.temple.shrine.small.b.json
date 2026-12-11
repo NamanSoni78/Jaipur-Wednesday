@@ -1,0 +1,467 @@
+{
+  "id": "heritage.temple.shrine.small.b",
+  "label": "Compact Marble Courtyard Domed Shrine",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "temple",
+    "shrine",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.48,
+    3.05,
+    1.48
+  ],
+  "materials": [
+    {
+      "tex": "heritage/marble_makrana_a",
+      "color": "#f2eee6",
+      "roughness": 0.36,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/marble_carved_a",
+      "color": "#efe9dc",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "color": "#ffdf9e",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9c38",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#f0e6d6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#ebe0cc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#d8b498",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#d6cfc0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#e0cfa8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.42,
+        1.48
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.18,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.09,
+        1.25
+      ],
+      "pos": [
+        -0.5,
+        1.22,
+        0.5
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.09,
+        1.25
+      ],
+      "pos": [
+        -0.5,
+        1.22,
+        -0.5
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.14,
+        1.42
+      ],
+      "pos": [
+        0.0,
+        1.91,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.5704,
+          0.0
+        ],
+        [
+          0.6448,
+          0.1584
+        ],
+        [
+          0.6572,
+          0.3024
+        ],
+        [
+          0.5828,
+          0.4464
+        ],
+        [
+          0.434,
+          0.5616
+        ],
+        [
+          0.2356,
+          0.648
+        ],
+        [
+          0.0992,
+          0.6984
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1045,
+          0.0
+        ],
+        [
+          0.055,
+          0.0504
+        ],
+        [
+          0.0935,
+          0.1152
+        ],
+        [
+          0.0385,
+          0.1728
+        ],
+        [
+          0.0638,
+          0.2232
+        ],
+        [
+          0.0242,
+          0.2736
+        ],
+        [
+          0.0077,
+          0.324
+        ],
+        [
+          0.0,
+          0.36
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.69,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.24,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.42,
+        1.48
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.18,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.14,
+        1.42
+      ],
+      "pos": [
+        0.0,
+        1.91,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.5704,
+          0.0
+        ],
+        [
+          0.6448,
+          0.1584
+        ],
+        [
+          0.6572,
+          0.3024
+        ],
+        [
+          0.5828,
+          0.4464
+        ],
+        [
+          0.434,
+          0.5616
+        ],
+        [
+          0.2356,
+          0.648
+        ],
+        [
+          0.0992,
+          0.6984
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.42,
+        1.48
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.18,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.14,
+        1.42
+      ],
+      "pos": [
+        0.0,
+        1.91,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.5704,
+          0.0
+        ],
+        [
+          0.6448,
+          0.1584
+        ],
+        [
+          0.6572,
+          0.3024
+        ],
+        [
+          0.5828,
+          0.4464
+        ],
+        [
+          0.434,
+          0.5616
+        ],
+        [
+          0.2356,
+          0.648
+        ],
+        [
+          0.0992,
+          0.6984
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "anchors": {
+    "diyaGlow": [
+      0,
+      0.98,
+      0
+    ]
+  },
+  "notes": "Ref: Makrana marble haveli courtyard Tulsi/Hanuman pavilion shrine (1.48m x 3.05m) with open 4-post sanctum, glowing diya, and bulbous marble dome."
+}

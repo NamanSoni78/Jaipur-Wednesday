@@ -1,0 +1,418 @@
+{
+  "id": "heritage.haveli.jharokha.twin.a",
+  "label": "Twin-Bay Linked Bazaar Facade Jharokha",
+  "category": "heritage",
+  "tags": [
+    "heritage",
+    "haveli",
+    "jharokha",
+    "bazaar",
+    "window",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.56,
+    2.9,
+    1.03
+  ],
+  "materials": [
+    {
+      "tex": "heritage/sandstone_pink_a",
+      "color": "#e0909e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/lime_plaster_aged_a",
+      "color": "#efe8d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/jaali_rajput_cutout",
+      "color": "#e8c4cc",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#1a1512",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#e8c352",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#f0e6d6",
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#d4b483",
+        "#ebe0cc",
+        "#d4b483",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b55d47",
+        "#d8b498",
+        "#b55d47",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#ebe6dc",
+        "#d6cfc0",
+        "#ebe6dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#c99a52",
+        "#e0cfa8",
+        "#c99a52",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.18,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.42,
+        0.72
+      ],
+      "pos": [
+        -1.46,
+        0.21,
+        -0.135
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.42,
+        0.72
+      ],
+      "pos": [
+        -0.48,
+        0.21,
+        -0.135
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.32,
+        0.56,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        -0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.08,
+        1.18
+      ],
+      "pos": [
+        -1.52,
+        1.66,
+        0.265
+      ],
+      "mat": 1,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.08,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        0.265
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.38,
+        1.08
+      ],
+      "pos": [
+        -0.76,
+        1.66,
+        0.245
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.04,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        -0.395
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.56,
+        0.12,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.42,
+        0.28,
+        0.86
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        -0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0665,
+          0.0
+        ],
+        [
+          0.035,
+          0.0336
+        ],
+        [
+          0.0595,
+          0.0768
+        ],
+        [
+          0.0245,
+          0.1152
+        ],
+        [
+          0.0406,
+          0.1488
+        ],
+        [
+          0.0154,
+          0.1824
+        ],
+        [
+          0.0049,
+          0.216
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "pos": [
+        -0.76,
+        2.66,
+        -0.035
+      ],
+      "mat": 4,
+      "seg": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.18,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.32,
+        0.56,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        -0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.56,
+        0.12,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.42,
+        0.28,
+        0.86
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        -0.075
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.18,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.32,
+        0.56,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        -0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.56,
+        0.12,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.42,
+        0.28,
+        0.86
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        -0.075
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Johari Bazaar / Tripolia Bazaar upper-floor twin-bay sandstone jharokha gallery (3.56m W x 2.9m H x 1.18m D)."
+}
