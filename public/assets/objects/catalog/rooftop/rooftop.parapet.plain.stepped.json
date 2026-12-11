@@ -1,0 +1,244 @@
+{
+  "id": "rooftop.parapet.plain.stepped",
+  "label": "Stepped-Height Plastered Parapet 3m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "parapet",
+    "wall",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    3.024,
+    1.422,
+    0.304
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#e496a4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bdb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e496a4",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ebe5d8",
+        null
+      ]
+    },
+    {
+      "name": "ochre_sand",
+      "partColors": [
+        "#d8a856",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_pink",
+      "partColors": [
+        "#d67c8a",
+        null
+      ]
+    },
+    {
+      "name": "faded_blue",
+      "partColors": [
+        "#6c89a6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.98,
+        0.16
+      ],
+      "pos": [
+        -0.75,
+        0.49,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        -0.75,
+        1.015,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        1.28,
+        0.16
+      ],
+      "pos": [
+        0.75,
+        0.64,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        0.75,
+        1.315,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        1.36,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.06,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.39,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.98,
+        0.16
+      ],
+      "pos": [
+        -0.75,
+        0.49,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        1.28,
+        0.16
+      ],
+      "pos": [
+        0.75,
+        0.64,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        1.36,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.98,
+        0.16
+      ],
+      "pos": [
+        -0.75,
+        0.49,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        1.28,
+        0.16
+      ],
+      "pos": [
+        0.75,
+        0.64,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        1.36,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur terrace parapet step module. Reference: Pink City & C-Scheme residential roofs."
+}

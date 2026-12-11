@@ -1,0 +1,167 @@
+{
+  "id": "rooftop.parapet.railing.rusted_2m",
+  "label": "Rusted Aged GI Pipe Railing 2m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "parapet",
+    "railing",
+    "metal",
+    "class:default"
+  ],
+  "bbox": [
+    2.004,
+    1.052,
+    0.164
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c4beb2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/metal_rust_heavy_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_rust",
+      "partColors": [
+        null,
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "faded_rust",
+      "partColors": [
+        null,
+        "#c8b2a2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.24,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.81
+      ],
+      "pos": [
+        -0.92,
+        0.645,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.81
+      ],
+      "pos": [
+        0.92,
+        0.645,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.645,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.24,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.24,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian terrace concrete curb with welded pipe2 metal railing (2.0m). Reference: Jaipur 1980s-2010s residential roofs."
+}
