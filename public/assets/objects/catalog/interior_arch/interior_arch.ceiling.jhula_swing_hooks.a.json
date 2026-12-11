@@ -1,0 +1,201 @@
+{
+  "id": "interior_arch.ceiling.jhula_swing_hooks.a",
+  "label": "Teak & Brass Jhula Swing Ceiling Hook Set",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "ceiling",
+    "hook",
+    "jhula",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    1.52,
+    0.2,
+    0.24
+  ],
+  "materials": [
+    {
+      "color": "#cfa43a",
+      "roughness": 0.28,
+      "metalness": 0.9
+    },
+    {
+      "tex": "interior_arch/teak_polished_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#2d2f33",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "burma_teak",
+      "partColors": [
+        null,
+        "#c9966b",
+        null
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        null,
+        "#7a4e32",
+        null
+      ]
+    },
+    {
+      "name": "honey_oak",
+      "partColors": [
+        null,
+        "#dfb585",
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        null,
+        "#528a8c",
+        null
+      ]
+    },
+    {
+      "name": "painted_ivory",
+      "partColors": [
+        null,
+        "#e8e0cf",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.06,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.12,
+        0.025
+      ],
+      "pos": [
+        -0.56,
+        0.13,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 10,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.06
+      ],
+      "pos": [
+        -0.56,
+        0.095,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.56,
+          0.09,
+          0.0
+        ],
+        [
+          -0.56,
+          0.035,
+          0.0
+        ],
+        [
+          -0.525,
+          0.02,
+          0.0
+        ],
+        [
+          -0.51,
+          0.05,
+          0.0
+        ]
+      ],
+      "r": 0.011,
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.06,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.06,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "hookL": [
+      -0.56,
+      0.02,
+      0.0
+    ],
+    "hookR": [
+      0.56,
+      0.02,
+      0.0
+    ]
+  },
+  "notes": "Traditional Rajasthani indoor jhula (swing) heavy-duty ceiling mount: 1.5m teak anchor beam with twin brass rosettes and forged iron hooks at 1.12m spacing."
+}

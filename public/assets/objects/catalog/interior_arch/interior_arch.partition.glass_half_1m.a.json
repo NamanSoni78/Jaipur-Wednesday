@@ -1,0 +1,244 @@
+{
+  "id": "interior_arch.partition.glass_half_1m.a",
+  "label": "Half-Wood Half-Glass Partition 1m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "partition",
+    "glass",
+    "commercial",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    3.0,
+    0.11
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/teak_polished_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c8dce6",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "double"
+    },
+    {
+      "tex": "interior_arch/plywood_raw_a",
+      "color": "#ffffff",
+      "roughness": 0.72,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "burma_teak",
+      "partColors": [
+        "#c9966b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#7a4e32",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "honey_oak",
+      "partColors": [
+        "#dfb585",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#528a8c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_ivory",
+      "partColors": [
+        "#e8e0cf",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.05,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.06,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        1.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.07,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.965,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.85,
+        0.09
+      ],
+      "pos": [
+        -0.47,
+        2.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.04,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.82
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.05,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.85,
+        0.09
+      ],
+      "pos": [
+        -0.47,
+        2.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.05,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "1m Indian clinic/bank/office partition: solid plywood wainscot to 1.08m with framed clear glass above."
+}

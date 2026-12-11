@@ -1,0 +1,213 @@
+{
+  "id": "interior_arch.ceiling.grid_led_panel_2m.a",
+  "label": "False Ceiling Grid with Recessed LED Panel 2m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "ceiling",
+    "grid",
+    "lighting",
+    "commercial",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.08,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/ceiling_grid_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4d8dc",
+      "roughness": 0.35,
+      "metalness": 0.82
+    },
+    {
+      "color": "#f4f8ff",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#f4f8ff",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver_anodized",
+      "partColors": [
+        null,
+        "#c4c9ce",
+        null
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        null,
+        "#34373b",
+        null
+      ]
+    },
+    {
+      "name": "bronze_anodized",
+      "partColors": [
+        null,
+        "#6e553e",
+        null
+      ]
+    },
+    {
+      "name": "champagne",
+      "partColors": [
+        null,
+        "#cbb998",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.985
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.025,
+        2.0
+      ],
+      "pos": [
+        0.985,
+        0.015,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.025,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.02,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "notes": "2m x 2m commercial T-bar false ceiling with central 600x600mm glowing cool-white LED panel light."
+}

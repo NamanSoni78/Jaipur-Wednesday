@@ -1,0 +1,143 @@
+{
+  "id": "interior_arch.ceiling.sheet_gi_3m.a",
+  "label": "Corrugated GI Tin Sheet Ceiling 3m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "ceiling",
+    "rustic",
+    "sheet",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    0.14,
+    3.0
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/sheet_gi_corrugated_a",
+      "color": "#ffffff",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#3d4044",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.03,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        1.35
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.09,
+        3.0
+      ],
+      "pos": [
+        1.42,
+        0.055,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.03,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          6
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.03,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          6
+        ]
+      }
+    }
+  ],
+  "notes": "3m x 3m rustic weathered galvanized iron corrugated sheet ceiling with iron purlin framing — common in rooftop rooms, workshops, and tea stalls."
+}

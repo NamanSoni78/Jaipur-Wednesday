@@ -1,0 +1,315 @@
+{
+  "id": "interior_arch.ceiling.pop_tray_cove_3m.a",
+  "label": "POP Recessed Tray Ceiling with Cove Light 3m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "ceiling",
+    "pop",
+    "lighting",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    0.2,
+    3.0
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/pop_plaster_a",
+      "color": "#f0ece3",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ffd490",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffd490",
+      "emissiveIntensity": 2.5
+    },
+    {
+      "tex": "interior_arch/teak_polished_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "color": "#fff2d6",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#fff2d6",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_white",
+      "partColors": [
+        "#f2eee6",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#e8dfc9",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_blush",
+      "partColors": [
+        "#ebd2d7",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_offwhite",
+      "partColors": [
+        "#dcd6c8",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.06,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        1.26
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.14,
+        2.04
+      ],
+      "pos": [
+        1.26,
+        0.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.08,
+        0.022,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        1.01
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.022,
+        2.08
+      ],
+      "pos": [
+        1.01,
+        0.125,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.015
+      ],
+      "pos": [
+        1.26,
+        0.008,
+        1.26
+      ],
+      "mat": 3,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.015
+      ],
+      "pos": [
+        1.26,
+        0.008,
+        -1.26
+      ],
+      "mat": 3,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.03,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        1.04
+      ],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.03,
+        2.04
+      ],
+      "pos": [
+        1.04,
+        0.015,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.06,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        1.26
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.14,
+        2.04
+      ],
+      "pos": [
+        1.26,
+        0.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.06,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        1.26
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.14,
+        2.04
+      ],
+      "pos": [
+        1.26,
+        0.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "3m x 3m modern Jaipur drawing-room POP tray ceiling with perimeter warm LED cove lighting and 4 recessed corner spot pucks."
+}

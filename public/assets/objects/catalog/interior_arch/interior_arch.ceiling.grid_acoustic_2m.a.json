@@ -1,0 +1,187 @@
+{
+  "id": "interior_arch.ceiling.grid_acoustic_2m.a",
+  "label": "2x2 Acoustic T-Bar False Ceiling Grid 2m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "ceiling",
+    "grid",
+    "commercial",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.08,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/ceiling_grid_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4d8dc",
+      "roughness": 0.35,
+      "metalness": 0.82
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_white",
+      "partColors": [
+        "#f2eee6",
+        null
+      ]
+    },
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#e8dfc9",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_blush",
+      "partColors": [
+        "#ebd2d7",
+        null
+      ]
+    },
+    {
+      "name": "aged_offwhite",
+      "partColors": [
+        "#dcd6c8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.985
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.025,
+        2.0
+      ],
+      "pos": [
+        0.985,
+        0.015,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.025,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "notes": "2m x 2m commercial office/clinic 600x600mm acoustic mineral-fiber tile false ceiling with aluminum T-bar runners."
+}

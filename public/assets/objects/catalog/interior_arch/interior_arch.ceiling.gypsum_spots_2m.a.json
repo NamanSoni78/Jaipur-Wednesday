@@ -1,0 +1,184 @@
+{
+  "id": "interior_arch.ceiling.gypsum_spots_2m.a",
+  "label": "Gypsum False Ceiling with 4 Recessed Spotlights 2m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "ceiling",
+    "pop",
+    "lighting",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.08,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/pop_plaster_a",
+      "color": "#f0ece3",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#33363a",
+      "roughness": 0.35,
+      "metalness": 0.82
+    },
+    {
+      "color": "#ffdf9e",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffdf9e",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_white",
+      "partColors": [
+        "#f2eee6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#e8dfc9",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_blush",
+      "partColors": [
+        "#ebd2d7",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_offwhite",
+      "partColors": [
+        "#dcd6c8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.02,
+        0.14
+      ],
+      "pos": [
+        -0.55,
+        0.01,
+        -0.55
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.02,
+        0.14
+      ],
+      "pos": [
+        -0.55,
+        0.01,
+        0.55
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.015
+      ],
+      "pos": [
+        -0.55,
+        0.008,
+        -0.55
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.015
+      ],
+      "pos": [
+        -0.55,
+        0.008,
+        0.55
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.06,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "2m x 2m flat gypsum false ceiling module with 4 black-bezel recessed warm LED downlights."
+}

@@ -1,0 +1,166 @@
+{
+  "id": "interior_arch.stair.landing_uturn_marble_2_4m.a",
+  "label": "U-Turn Stair Mid-Landing Slab 2.4m (Makrana Marble)",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "stair",
+    "landing",
+    "structural",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    2.42,
+    0.18,
+    1.22
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/marble_makrana_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/plaster_interior_a",
+      "color": "#ece6d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#cfa43a",
+      "roughness": 0.28,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_aged",
+      "partColors": [
+        "#e6dcc8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_worn",
+      "partColors": [
+        "#cfc9be",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.03,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.155,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.38,
+        0.008,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.172,
+        0.58
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.03,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.155,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "2.4m x 1.2m dog-leg U-turn stairwell mid-landing slab finished in marble. Connects twin 1.2m flights."
+}
