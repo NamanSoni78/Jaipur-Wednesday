@@ -1,0 +1,301 @@
+{
+  "id": "signage.poster.movie.display.a",
+  "label": "Raj Mandir Style Cinema Poster Glass Lightbox",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "movie",
+    "cinema",
+    "emissive",
+    "night",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.02,
+    1.38,
+    0.262
+  ],
+  "materials": [
+    {
+      "tex": "signage/art_movie_romance_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.0,
+      "emissive": "#ffdfaa",
+      "emissiveIntensity": 0.14
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#6e1a24",
+      "roughness": 0.45,
+      "metalness": 0.5
+    },
+    {
+      "color": "#e0f2ff",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.25
+    },
+    {
+      "color": "#fff4d0",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffcf70",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "maroon_gold",
+      "partColors": [
+        null,
+        "#6e1a24",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96a7c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "royal_blue",
+      "partColors": [
+        null,
+        "#1e3a6e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        1.38,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.69,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.06,
+        0.17
+      ],
+      "pos": [
+        0,
+        1.35,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.06,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.03,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.36,
+        0.17
+      ],
+      "pos": [
+        -0.48,
+        0.69,
+        0.01
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.69,
+        0.073
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        1.24
+      ],
+      "pos": [
+        0,
+        0.69,
+        0.086
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        -0.32,
+        1.35,
+        0.105
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        -0.11,
+        1.35,
+        0.105
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        1.38,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.69,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.06,
+        0.17
+      ],
+      "pos": [
+        0,
+        1.35,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.06,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.03,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.36,
+        0.17
+      ],
+      "pos": [
+        -0.48,
+        0.69,
+        0.01
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.69,
+        0.073
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        1.38,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.69,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.69,
+        0.073
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      0.69,
+      0.1
+    ]
+  },
+  "notes": "Reference: Jaipur single-screen cinema hall glass-fronted illuminated poster cabinet (0.96x1.38m) with marquee bulbs."
+}

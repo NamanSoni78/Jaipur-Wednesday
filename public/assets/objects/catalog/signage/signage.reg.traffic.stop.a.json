@@ -1,0 +1,376 @@
+{
+  "id": "signage.reg.traffic.stop.a",
+  "label": "IRC-67 Octagonal STOP Traffic Sign",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "traffic",
+    "irc67",
+    "road",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.6652,
+    2.6126,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_stop_a",
+      "color": "#ffffff",
+      "roughness": 0.38,
+      "metalness": 0.12
+    },
+    {
+      "color": "#f0eee6",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "color": "#1c1e22",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#6e747c",
+      "roughness": 0.62,
+      "metalness": 0.62
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_irc",
+      "partColors": [
+        "#ffffff",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_roadside",
+      "partColors": [
+        "#e5dfd2",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#d6cab8",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.16,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.435,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.985,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.55
+      ],
+      "pos": [
+        0,
+        1.535,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.55
+      ],
+      "pos": [
+        0,
+        2.085,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.04
+      ],
+      "pos": [
+        0,
+        2.38,
+        0
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.28,
+        0.02
+      ],
+      "mat": 4
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.3326,
+          0.1378
+        ],
+        [
+          0.1378,
+          0.3326
+        ],
+        [
+          -0.1378,
+          0.3326
+        ],
+        [
+          -0.3326,
+          0.1378
+        ],
+        [
+          -0.3326,
+          -0.1378
+        ],
+        [
+          -0.1378,
+          -0.3326
+        ],
+        [
+          0.1378,
+          -0.3326
+        ],
+        [
+          0.3326,
+          -0.1378
+        ]
+      ],
+      "depth": 0.016,
+      "pos": [
+        0,
+        2.28,
+        0.046
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.64,
+        0.64
+      ],
+      "pos": [
+        0,
+        2.28,
+        0.066
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.16,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        2.25
+      ],
+      "pos": [
+        0,
+        1.28,
+        0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.3326,
+          0.1378
+        ],
+        [
+          0.1378,
+          0.3326
+        ],
+        [
+          -0.1378,
+          0.3326
+        ],
+        [
+          -0.3326,
+          0.1378
+        ],
+        [
+          -0.3326,
+          -0.1378
+        ],
+        [
+          -0.1378,
+          -0.3326
+        ],
+        [
+          0.1378,
+          -0.3326
+        ],
+        [
+          0.3326,
+          -0.1378
+        ]
+      ],
+      "depth": 0.016,
+      "pos": [
+        0,
+        2.28,
+        0.046
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.64,
+        0.64
+      ],
+      "pos": [
+        0,
+        2.28,
+        0.066
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        2.25
+      ],
+      "pos": [
+        0,
+        1.28,
+        0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.62,
+        0.02
+      ],
+      "pos": [
+        0,
+        2.28,
+        0.054
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.64,
+        0.64
+      ],
+      "pos": [
+        0,
+        2.28,
+        0.066
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Indian IRC-67:2012 compliant roadside traffic sign (octagon) on black-and-white banded galvanized pole (2.4m) with concrete plinth. Artwork: signage/reg_stop_a."
+}

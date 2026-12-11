@@ -1,0 +1,221 @@
+{
+  "id": "signage.poster.sale.b",
+  "label": "Hanging Festival Discount Shop Pennant",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "sale",
+    "hanging",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.54,
+    0.764,
+    0.02
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_sale_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "color": "#e0d8c8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "yellow_red",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "pink_glow",
+      "partColors": [
+        "#ffd1e8",
+        null
+      ]
+    },
+    {
+      "name": "orange",
+      "partColors": [
+        "#ffe0b2",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0.6
+        ],
+        [
+          0.24,
+          0.6
+        ],
+        [
+          0.24,
+          0.16
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -0.24,
+          0.16
+        ]
+      ],
+      "depth": 0.008,
+      "pos": [
+        0,
+        0,
+        -0.004
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.54
+      ],
+      "pos": [
+        0,
+        0.61,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.24,
+          0.61,
+          0
+        ],
+        [
+          0,
+          0.76,
+          0
+        ],
+        [
+          0.24,
+          0.61,
+          0
+        ]
+      ],
+      "r": 0.004,
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0.6
+        ],
+        [
+          0.24,
+          0.6
+        ],
+        [
+          0.24,
+          0.16
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -0.24,
+          0.16
+        ]
+      ],
+      "depth": 0.008,
+      "pos": [
+        0,
+        0,
+        -0.004
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.54
+      ],
+      "pos": [
+        0,
+        0.61,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0.6
+        ],
+        [
+          0.24,
+          0.6
+        ],
+        [
+          0.24,
+          0.16
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          -0.24,
+          0.16
+        ]
+      ],
+      "depth": 0.008,
+      "pos": [
+        0,
+        0,
+        -0.004
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Hanging cardboard/vinyl festival sale pennant (0.48x0.76m) suspended outside bazaar shops."
+}

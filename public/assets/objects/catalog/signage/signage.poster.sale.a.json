@@ -1,0 +1,205 @@
+{
+  "id": "signage.poster.sale.a",
+  "label": "Fluorescent Mega Sale 50% Off Poster",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "decal",
+    "wall",
+    "exterior",
+    "class:default",
+    "sale",
+    "fluorescent"
+  ],
+  "bbox": [
+    0.6218,
+    0.8624,
+    0.022
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_sale_a",
+      "color": "#ffffff",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "signage/mat_tin_weathered_a",
+      "color": "#e8e0cf",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d8c79e",
+      "roughness": 0.55,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh",
+      "partColors": [
+        "#ffffff",
+        "#ece5d5",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#e5dcc8",
+        "#d6ccb8",
+        null
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#cfc2ab",
+        "#bfb19a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.84,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.4312,
+        0.003
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.59,
+        0.83
+      ],
+      "pos": [
+        0,
+        0.4312,
+        0.007
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.022,
+        0.004
+      ],
+      "pos": [
+        -0.28,
+        0.8362,
+        0.009
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.022,
+        0.004
+      ],
+      "pos": [
+        -0.28,
+        0.0262,
+        0.009
+      ],
+      "rot": [
+        0,
+        0,
+        -35
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.84,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.4312,
+        0.003
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.59,
+        0.83
+      ],
+      "pos": [
+        0,
+        0.4312,
+        0.007
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.59,
+        0.83
+      ],
+      "pos": [
+        0,
+        0.4312,
+        0.007
+      ],
+      "rot": [
+        0,
+        0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Jaipur street wall poster (0.6x0.84m) pasted on thin paper backing with corner tape/curl. Artwork: signage/poster_sale_a. Bright yellow/red discount sale poster (128px SVG)."
+}

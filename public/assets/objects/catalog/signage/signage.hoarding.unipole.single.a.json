@@ -1,0 +1,327 @@
+{
+  "id": "signage.hoarding.unipole.single.a",
+  "label": "Single-Face Arterial Unipole Billboard (Real Estate)",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "hoarding",
+    "unipole",
+    "billboard",
+    "highway",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    4.8,
+    7.265,
+    1.88
+  ],
+  "materials": [
+    {
+      "tex": "signage/hoard_realestate_a",
+      "color": "#ffffff",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#4d535c",
+      "roughness": 0.68,
+      "metalness": 0.58
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#fff5dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffda99",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite_steel",
+      "partColors": [
+        null,
+        "#43484f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_galv",
+      "partColors": [
+        null,
+        "#7f8790",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        null,
+        "#6e2a34",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.55,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.3,
+        5.0
+      ],
+      "pos": [
+        0,
+        2.95,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.744,
+        0.26,
+        0.48
+      ],
+      "pos": [
+        0,
+        4.78,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.512,
+        0.08,
+        0.65
+      ],
+      "pos": [
+        0,
+        4.54,
+        0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.8,
+        2.4,
+        0.22
+      ],
+      "pos": [
+        0,
+        6.02,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.66,
+        2.26
+      ],
+      "pos": [
+        0,
+        6.02,
+        0.24
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.75
+      ],
+      "pos": [
+        -1.44,
+        7.24,
+        0.5
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        -1.44,
+        7.2,
+        0.86
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.75
+      ],
+      "pos": [
+        1.44,
+        7.24,
+        0.5
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        1.44,
+        7.2,
+        0.86
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.55,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.3,
+        5.0
+      ],
+      "pos": [
+        0,
+        2.95,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.8,
+        2.4,
+        0.22
+      ],
+      "pos": [
+        0,
+        6.02,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.66,
+        2.26
+      ],
+      "pos": [
+        0,
+        6.02,
+        0.28
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.3,
+        5.0
+      ],
+      "pos": [
+        0,
+        2.95,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.8,
+        2.4,
+        0.26
+      ],
+      "pos": [
+        0,
+        6.02,
+        0.12
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.66,
+        2.26
+      ],
+      "pos": [
+        0,
+        6.02,
+        0.27
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      7.15,
+      0.9
+    ]
+  },
+  "notes": "Reference: Indian arterial single-column unipole billboard (4.8x2.4m board on 4.6m steel mast with concrete pedestal & maintenance deck). Artwork: signage/hoard_realestate_a at 128px (justified for text legibility). "
+}

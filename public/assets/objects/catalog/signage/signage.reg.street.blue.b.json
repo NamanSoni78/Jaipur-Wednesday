@@ -1,0 +1,184 @@
+{
+  "id": "signage.reg.street.blue.b",
+  "label": "Municipal Blue Wall-Mounted Colony Street Plate",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "exterior",
+    "class:default",
+    "street_name"
+  ],
+  "bbox": [
+    0.86,
+    0.32,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_street_blue_b",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#0d4a8a",
+      "roughness": 0.55,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#0d4a8a"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#e2d9c6",
+        "#5c5a55"
+      ]
+    },
+    {
+      "name": "rusted_edge",
+      "partColors": [
+        "#d6cab8",
+        "#6e4736"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.32,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.83,
+        0.29
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.4,
+        0.29,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.4,
+        0.03,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.32,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.83,
+        0.29
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.32,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.83,
+        0.29
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Jaipur Nagar Nigam white-on-blue wall street nameplate (0.86x0.32m)."
+}

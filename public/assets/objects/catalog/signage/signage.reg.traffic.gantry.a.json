@@ -1,0 +1,423 @@
+{
+  "id": "signage.reg.traffic.gantry.a",
+  "label": "Highway Overhead Directional Truss Gantry Sign",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "traffic",
+    "highway",
+    "gantry",
+    "lit",
+    "exterior",
+    "class:hero"
+  ],
+  "bbox": [
+    8.5,
+    6.79,
+    2.22
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_gantry_a",
+      "color": "#ffffff",
+      "roughness": 0.42,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#687078",
+      "roughness": 0.62,
+      "metalness": 0.62
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f5fbff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#d8ecff",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        null,
+        "#687078",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "nhai_blue",
+      "partColors": [
+        null,
+        "#264e78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        null,
+        "#6e5c4e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.5,
+        0.9
+      ],
+      "pos": [
+        -3.8,
+        0.25,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        6.2
+      ],
+      "pos": [
+        -3.8,
+        3.4,
+        0.22
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        6.2
+      ],
+      "pos": [
+        -3.8,
+        3.4,
+        -0.22
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.1,
+        0.48
+      ],
+      "pos": [
+        -3.8,
+        2.0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.1,
+        0.48
+      ],
+      "pos": [
+        -3.8,
+        4.0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        8.0,
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0,
+        6.35,
+        0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        8.0,
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0,
+        6.35,
+        -0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        8.0,
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0,
+        5.45,
+        0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        8.0,
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0,
+        5.45,
+        -0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        6.4,
+        1.55,
+        0.1
+      ],
+      "pos": [
+        0,
+        5.95,
+        0.34
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        6.2,
+        1.44
+      ],
+      "pos": [
+        0,
+        5.95,
+        0.398
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.78
+      ],
+      "pos": [
+        -2.0,
+        6.76,
+        0.65
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.1,
+        0.18
+      ],
+      "pos": [
+        -2.0,
+        6.72,
+        1.02
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.78
+      ],
+      "pos": [
+        0,
+        6.76,
+        0.65
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.1,
+        0.18
+      ],
+      "pos": [
+        0,
+        6.72,
+        1.02
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.5,
+        0.9
+      ],
+      "pos": [
+        -3.8,
+        0.25,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        6.2
+      ],
+      "pos": [
+        -3.8,
+        3.4,
+        0.22
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        8.0,
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0,
+        6.35,
+        0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        6.4,
+        1.55,
+        0.1
+      ],
+      "pos": [
+        0,
+        5.95,
+        0.34
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        6.2,
+        1.44
+      ],
+      "pos": [
+        0,
+        5.95,
+        0.398
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        6.2
+      ],
+      "pos": [
+        -3.8,
+        3.4,
+        0.22
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        6.4,
+        1.55,
+        0.1
+      ],
+      "pos": [
+        0,
+        5.95,
+        0.34
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        6.2,
+        1.44
+      ],
+      "pos": [
+        0,
+        5.95,
+        0.398
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      6.66,
+      1.02
+    ]
+  },
+  "notes": "Reference: NHAI / JDA arterial overhead steel truss directional gantry (8.0m span x 6.8m high) for Ajmer/Delhi/Tonk Road. class:hero justified: major road-spanning landmark with dual lattice towers & floodlights."
+}

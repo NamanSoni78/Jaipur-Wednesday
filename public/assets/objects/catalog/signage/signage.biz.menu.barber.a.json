@@ -1,0 +1,194 @@
+{
+  "id": "signage.biz.menu.barber.a",
+  "label": "Saloon Haircut & Shaving Rate List Wall Board",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "office",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.68,
+    0.84,
+    0.098
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_menu_barber_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#1a237e",
+      "roughness": 0.52,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464c",
+      "roughness": 0.4,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#ffffff",
+        "#1a237e",
+        null
+      ]
+    },
+    {
+      "name": "navy",
+      "partColors": [
+        "#ffffff",
+        "#1e3a5f",
+        null
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#e2d9c8",
+        "#5a544c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.84,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.42,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.035,
+        0.058
+      ],
+      "pos": [
+        0,
+        0.8225,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.035,
+        0.058
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.84,
+        0.058
+      ],
+      "pos": [
+        -0.32,
+        0.42,
+        0.02
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.59,
+        0.79
+      ],
+      "pos": [
+        0,
+        0.42,
+        0.044
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.84,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.42,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.59,
+        0.79
+      ],
+      "pos": [
+        0,
+        0.42,
+        0.044
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.84,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.42,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.59,
+        0.79
+      ],
+      "pos": [
+        0,
+        0.42,
+        0.044
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Neighborhood barber shop interior/exterior rate board (0.64x0.84m)."
+}

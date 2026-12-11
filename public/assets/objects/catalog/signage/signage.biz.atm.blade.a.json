@@ -1,0 +1,252 @@
+{
+  "id": "signage.biz.atm.blade.a",
+  "label": "Projecting Glowing 24x7 ATM Blade Sign",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "atm",
+    "blade",
+    "emissive",
+    "night",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.14,
+    0.68,
+    0.944
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_atm_blue_a",
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#66e0ff",
+      "emissiveIntensity": 0.14
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#0d47a1",
+      "roughness": 0.4,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "bank_blue",
+      "partColors": [
+        "#ffffff",
+        "#0d47a1"
+      ]
+    },
+    {
+      "name": "bank_red",
+      "partColors": [
+        "#ffd6d6",
+        "#b71c1c"
+      ]
+    },
+    {
+      "name": "bank_green",
+      "partColors": [
+        "#d6ffdf",
+        "#0b6e3f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.68,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.34,
+        -0.46
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.54,
+        -0.37
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.14,
+        -0.37
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.56,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.5
+      ],
+      "pos": [
+        0.054,
+        0.34,
+        0.04
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.5
+      ],
+      "pos": [
+        -0.054,
+        0.34,
+        0.04
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.56,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.5
+      ],
+      "pos": [
+        0.054,
+        0.34,
+        0.04
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.5
+      ],
+      "pos": [
+        -0.054,
+        0.34,
+        0.04
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.56,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.5
+      ],
+      "pos": [
+        0.054,
+        0.34,
+        0.04
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Double-sided glowing perpendicular ATM street blade sign (0.68m projection)."
+}

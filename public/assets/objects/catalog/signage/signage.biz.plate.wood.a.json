@@ -1,0 +1,194 @@
+{
+  "id": "signage.biz.plate.wood.a",
+  "label": "Carved Teak Wood Residence Nameplate",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "nameplate",
+    "exterior",
+    "class:default",
+    "wood",
+    "residential"
+  ],
+  "bbox": [
+    0.46,
+    0.24,
+    0.084
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_brass_a",
+      "color": "#ffffff",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_wood_frame_a",
+      "color": "#6b4022",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c9a028",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#6b4022",
+        null
+      ]
+    },
+    {
+      "name": "warm_patina",
+      "partColors": [
+        "#f2e6cf",
+        "#c4a878",
+        null
+      ]
+    },
+    {
+      "name": "dark_finish",
+      "partColors": [
+        "#e0d8cc",
+        "#4a423a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.435,
+        0.215
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.035
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.044
+      ],
+      "pos": [
+        -0.202,
+        0.212,
+        0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.044
+      ],
+      "pos": [
+        -0.202,
+        0.028,
+        0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.435,
+        0.215
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.035
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.435,
+        0.215
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.035
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Carved Indian teak wood residence nameplate with brass corner studs (46x24cm)."
+}

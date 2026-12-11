@@ -1,0 +1,214 @@
+{
+  "id": "signage.poster.torn.layer.a",
+  "label": "3-Layer Overlapping Torn Street Poster Cluster",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "torn",
+    "weathered",
+    "decal",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.9841,
+    0.8548,
+    0.024
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_torn_a_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "signage/poster_torn_b_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "signage/poster_torn_c_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "signage/art_movie_action_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_mix",
+      "partColors": [
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#e8dfc8"
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#e5dcc8",
+        "#dfd4bc",
+        "#e2d6be",
+        "#cfc3ad"
+      ]
+    },
+    {
+      "name": "monsoon_stained",
+      "partColors": [
+        "#c9bda6",
+        "#c4b89f",
+        "#bfb298",
+        "#b8aa90"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.76
+      ],
+      "pos": [
+        -0.18,
+        0.4385,
+        0.004
+      ],
+      "rot": [
+        0,
+        0,
+        -5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        0.72
+      ],
+      "pos": [
+        0.16,
+        0.4685,
+        0.008
+      ],
+      "rot": [
+        0,
+        0,
+        6
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.64
+      ],
+      "pos": [
+        0.02,
+        0.3285,
+        0.012
+      ],
+      "rot": [
+        0,
+        0,
+        -2
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.76
+      ],
+      "pos": [
+        -0.18,
+        0.4385,
+        0.004
+      ],
+      "rot": [
+        0,
+        0,
+        -5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        0.72
+      ],
+      "pos": [
+        0.16,
+        0.4685,
+        0.008
+      ],
+      "rot": [
+        0,
+        0,
+        6
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.76
+      ],
+      "pos": [
+        -0.18,
+        0.4385,
+        0.004
+      ],
+      "rot": [
+        0,
+        0,
+        -5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        0.72
+      ],
+      "pos": [
+        0.16,
+        0.4685,
+        0.008
+      ],
+      "rot": [
+        0,
+        0,
+        6
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Overlapping ragged torn poster buildup (0.92x0.88m) using alpha-cutout ragged paper layers offset in Z. 3 staggered torn paper sheets giving walls history."
+}

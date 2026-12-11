@@ -1,0 +1,185 @@
+{
+  "id": "signage.reg.noparking.gate.a",
+  "label": "Residential Gate Do Not Park Metal Plate",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "exterior",
+    "class:default",
+    "parking",
+    "residential"
+  ],
+  "bbox": [
+    0.48,
+    0.28,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_tow_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2c3e50",
+      "roughness": 0.55,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#2c3e50"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#e2d9c6",
+        "#5c5a55"
+      ]
+    },
+    {
+      "name": "rusted_edge",
+      "partColors": [
+        "#d6cab8",
+        "#6e4736"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.45,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.21,
+        0.25,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.21,
+        0.03,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.45,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.45,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Compact iron-gate 'No Parking' warning plate (0.48x0.28m)."
+}

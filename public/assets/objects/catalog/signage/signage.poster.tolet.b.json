@@ -1,0 +1,205 @@
+{
+  "id": "signage.poster.tolet.b",
+  "label": "Small Pole-Taped Rooms Available TO-LET Flyer",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "decal",
+    "wall",
+    "exterior",
+    "class:default",
+    "tolet",
+    "flyer"
+  ],
+  "bbox": [
+    0.3018,
+    0.4024,
+    0.022
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_tolet_a",
+      "color": "#ffffff",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "signage/mat_tin_weathered_a",
+      "color": "#e8e0cf",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d8c79e",
+      "roughness": 0.55,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh",
+      "partColors": [
+        "#ffffff",
+        "#ece5d5",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#e5dcc8",
+        "#d6ccb8",
+        null
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#cfc2ab",
+        "#bfb19a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.38,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.2012,
+        0.003
+      ],
+      "rot": [
+        0,
+        0,
+        2.5
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.37
+      ],
+      "pos": [
+        0,
+        0.2012,
+        0.007
+      ],
+      "rot": [
+        0,
+        0,
+        2.5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.022,
+        0.004
+      ],
+      "pos": [
+        -0.12,
+        0.3762,
+        0.009
+      ],
+      "rot": [
+        0,
+        0,
+        35
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.022,
+        0.004
+      ],
+      "pos": [
+        -0.12,
+        0.0262,
+        0.009
+      ],
+      "rot": [
+        0,
+        0,
+        -35
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.38,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.2012,
+        0.003
+      ],
+      "rot": [
+        0,
+        0,
+        2.5
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.37
+      ],
+      "pos": [
+        0,
+        0.2012,
+        0.007
+      ],
+      "rot": [
+        0,
+        0,
+        2.5
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.37
+      ],
+      "pos": [
+        0,
+        0.2012,
+        0.007
+      ],
+      "rot": [
+        0,
+        0,
+        2.5
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Jaipur street wall poster (0.28x0.38m) pasted on thin paper backing with corner tape/curl. Artwork: signage/poster_tolet_a. Compact A4-size TO-LET notice."
+}

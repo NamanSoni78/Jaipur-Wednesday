@@ -1,0 +1,185 @@
+{
+  "id": "signage.reg.noparking.tow.a",
+  "label": "Jaipur Traffic Police No Parking Tow-Away Plate",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "exterior",
+    "class:default",
+    "parking",
+    "warning"
+  ],
+  "bbox": [
+    0.72,
+    0.44,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_tow_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#9e1c1c",
+      "roughness": 0.55,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#9e1c1c"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#e2d9c6",
+        "#5c5a55"
+      ]
+    },
+    {
+      "name": "rusted_edge",
+      "partColors": [
+        "#d6cab8",
+        "#6e4736"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.44,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.22,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.69,
+        0.41
+      ],
+      "pos": [
+        0,
+        0.22,
+        0.025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.33,
+        0.41,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.33,
+        0.03,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.44,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.22,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.69,
+        0.41
+      ],
+      "pos": [
+        0,
+        0.22,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.44,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.22,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.69,
+        0.41
+      ],
+      "pos": [
+        0,
+        0.22,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Red/yellow Jaipur Traffic Police tow-away warning metal wall plate (0.72x0.44m). Artwork: signage/reg_tow_a at 128px."
+}

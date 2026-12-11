@@ -1,0 +1,185 @@
+{
+  "id": "signage.reg.houseno.a",
+  "label": "Enamel White-on-Blue House Number Plaque (B-42)",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "exterior",
+    "class:default",
+    "houseno",
+    "residential"
+  ],
+  "bbox": [
+    0.26,
+    0.18,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_houseno_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#0d4a8a",
+      "roughness": 0.55,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#0d4a8a"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#e2d9c6",
+        "#5c5a55"
+      ]
+    },
+    {
+      "name": "rusted_edge",
+      "partColors": [
+        "#d6cab8",
+        "#6e4736"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.18,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.23,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.1,
+        0.15,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.1,
+        0.03,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.18,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.23,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.18,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.23,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Standard Indian municipal enamel house number plate (26x18cm)."
+}

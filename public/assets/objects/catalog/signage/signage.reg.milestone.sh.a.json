@@ -1,0 +1,255 @@
+{
+  "id": "signage.reg.milestone.sh.a",
+  "label": "State Highway Green-Top Concrete Km Milestone (SH-12)",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "milestone",
+    "highway",
+    "road",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.64,
+    0.98,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_milestone_sh_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#e5e2da",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#1b6b34",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_paint",
+      "partColors": [
+        "#ffffff",
+        "#ece9e0",
+        "#1b6b34"
+      ]
+    },
+    {
+      "name": "dusty_highway",
+      "partColors": [
+        "#dfd6c2",
+        "#d4ccb8",
+        "#1b6b34"
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#cbc0a8",
+        "#bfb59e",
+        "#1b6b34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0
+        ],
+        [
+          0.24,
+          0
+        ],
+        [
+          0.24,
+          0.62
+        ],
+        [
+          0.18,
+          0.78
+        ],
+        [
+          0.08,
+          0.86
+        ],
+        [
+          -0.08,
+          0.86
+        ],
+        [
+          -0.18,
+          0.78
+        ],
+        [
+          -0.24,
+          0.62
+        ]
+      ],
+      "depth": 0.2,
+      "pos": [
+        0,
+        0.12,
+        -0.1
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.47,
+        0.24,
+        0.206
+      ],
+      "pos": [
+        0,
+        0.84,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.56,
+        0.106
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0
+        ],
+        [
+          0.24,
+          0
+        ],
+        [
+          0.24,
+          0.62
+        ],
+        [
+          0.18,
+          0.78
+        ],
+        [
+          0.08,
+          0.86
+        ],
+        [
+          -0.08,
+          0.86
+        ],
+        [
+          -0.18,
+          0.78
+        ],
+        [
+          -0.24,
+          0.62
+        ]
+      ],
+      "depth": 0.2,
+      "pos": [
+        0,
+        0.12,
+        -0.1
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.56,
+        0.106
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.96,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.56,
+        0.106
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Classic Indian IRC concrete highway kilometer milestone (0.48x0.98m) with color-coded crown. Artwork: signage/reg_milestone_sh_a."
+}

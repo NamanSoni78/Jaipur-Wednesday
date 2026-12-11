@@ -1,0 +1,222 @@
+{
+  "id": "signage.biz.plate.acrylic.b",
+  "label": "Backlit LED Acrylic Residence Nameplate",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "nameplate",
+    "exterior",
+    "class:default",
+    "acrylic",
+    "emissive",
+    "night",
+    "residential"
+  ],
+  "bbox": [
+    0.48,
+    0.26,
+    0.084
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_acrylic_a",
+      "color": "#ffffff",
+      "roughness": 0.2,
+      "metalness": 0.020000000000000004,
+      "emissive": "#ffdf9e",
+      "emissiveIntensity": 0.14
+    },
+    {
+      "color": "#1c2430",
+      "roughness": 0.2,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dde2",
+      "roughness": 0.4,
+      "metalness": 0.78
+    },
+    {
+      "color": "#ffdf9e",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffdf9e",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#1c2430",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_patina",
+      "partColors": [
+        "#f2e6cf",
+        "#c4a878",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_finish",
+      "partColors": [
+        "#e0d8cc",
+        "#4a423a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.26,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.025
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.455,
+        0.235
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.035
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.044
+      ],
+      "pos": [
+        -0.212,
+        0.232,
+        0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.044
+      ],
+      "pos": [
+        -0.212,
+        0.028,
+        0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.009
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.26,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.025
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.455,
+        0.235
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.035
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.26,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.025
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.455,
+        0.235
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.035
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Contemporary backlit LED halo acrylic house nameplate (48x26cm)."
+}

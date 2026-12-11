@@ -1,0 +1,184 @@
+{
+  "id": "signage.poster.political.banner.a",
+  "label": "Overhead Street Cloth Welcome Rally Banner",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "banner",
+    "political",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    4.216,
+    0.968,
+    0.044
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_political_lotus_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "signage/mat_wood_frame_a",
+      "color": "#6b4c32",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d4c39a",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "saffron",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue",
+      "partColors": [
+        "#c8dcff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "pink",
+      "partColors": [
+        "#ffd4e4",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.82,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.96
+      ],
+      "pos": [
+        -1.72,
+        0.48,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.72,
+          0.9,
+          0
+        ],
+        [
+          -2.1,
+          0.96,
+          0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.72,
+          0.08,
+          0
+        ],
+        [
+          -2.1,
+          0.04,
+          0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.82,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.96
+      ],
+      "pos": [
+        -1.72,
+        0.48,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.82,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Overhead bazaar street cloth/flex banner (3.4x0.82m) with bamboo end dowels & tie ropes."
+}

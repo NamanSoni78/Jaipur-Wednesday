@@ -1,0 +1,282 @@
+{
+  "id": "signage.poster.noticeboard.b",
+  "label": "Lockable Glass-Front RWA Notice Cabinet",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "noticeboard",
+    "civic",
+    "class:detail"
+  ],
+  "bbox": [
+    1.53,
+    1.015,
+    0.141
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_noticeboard_a",
+      "color": "#ffffff",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_wood_frame_a",
+      "color": "#6e472b",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_cork_board_a",
+      "color": "#a87e52",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d8ecff",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.24
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#4a5058",
+      "roughness": 0.62,
+      "metalness": 0.62
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_wood",
+      "partColors": [
+        null,
+        "#6e472b",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        null,
+        "#1e4b7a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green_rwa",
+      "partColors": [
+        null,
+        "#285938",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.45,
+        0.96,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.5075,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.53,
+        0.055,
+        0.085
+      ],
+      "pos": [
+        0,
+        0.9875,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.53,
+        0.055,
+        0.085
+      ],
+      "pos": [
+        0,
+        0.0275,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.96,
+        0.085
+      ],
+      "pos": [
+        -0.735,
+        0.5075,
+        0.01
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.39,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.5075,
+        0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.41,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.5075,
+        0.048
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.92,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.5075,
+        0.052
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.06,
+        0.025
+      ],
+      "pos": [
+        0.04,
+        0.5075,
+        0.058
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.45,
+        0.96,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.5075,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.53,
+        0.055,
+        0.085
+      ],
+      "pos": [
+        0,
+        0.9875,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.53,
+        0.055,
+        0.085
+      ],
+      "pos": [
+        0,
+        0.0275,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.39,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.5075,
+        0.032
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.45,
+        0.96,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.5075,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.39,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.5075,
+        0.032
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Indian society/college/municipal notice board (1.45x0.96m) packed with pinned notices. Artwork: signage/poster_noticeboard_a."
+}

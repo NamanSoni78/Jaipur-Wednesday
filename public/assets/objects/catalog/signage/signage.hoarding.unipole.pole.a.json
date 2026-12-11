@@ -1,0 +1,254 @@
+{
+  "id": "signage.hoarding.unipole.pole.a",
+  "label": "Bare Unipole Mast with Empty Top Frame",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "hoarding",
+    "unipole",
+    "billboard",
+    "highway",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    4.52,
+    6.82,
+    1.09
+  ],
+  "materials": [
+    {
+      "tex": "signage/hoard_realestate_a",
+      "color": "#ffffff",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#4d535c",
+      "roughness": 0.68,
+      "metalness": 0.58
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#fff5dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffda99",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite_steel",
+      "partColors": [
+        null,
+        "#43484f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_galv",
+      "partColors": [
+        null,
+        "#7f8790",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        null,
+        "#6e2a34",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.55,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.3,
+        4.8
+      ],
+      "pos": [
+        0,
+        2.85,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.432,
+        0.26,
+        0.48
+      ],
+      "pos": [
+        0,
+        4.58,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.136,
+        0.08,
+        0.65
+      ],
+      "pos": [
+        0,
+        4.34,
+        0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        0.12,
+        0.12
+      ],
+      "pos": [
+        0,
+        4.68,
+        0.15
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        0.12,
+        0.12
+      ],
+      "pos": [
+        0,
+        6.76,
+        0.15
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        2.2,
+        0.12
+      ],
+      "pos": [
+        -2.2,
+        5.72,
+        0.15
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.55,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.3,
+        4.8
+      ],
+      "pos": [
+        0,
+        2.85,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        2.2,
+        0.22
+      ],
+      "pos": [
+        0,
+        5.72,
+        0.12
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.3,
+        4.8
+      ],
+      "pos": [
+        0,
+        2.85,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        2.2,
+        0.26
+      ],
+      "pos": [
+        0,
+        5.72,
+        0.12
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Indian arterial single-column unipole billboard (4.4x2.2m board on 4.4m steel mast with concrete pedestal & maintenance deck). Artwork: signage/hoard_realestate_a at 128px (justified for text legibility). "
+}

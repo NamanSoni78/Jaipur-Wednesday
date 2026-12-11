@@ -1,0 +1,306 @@
+{
+  "id": "signage.reg.busstop.pole.a",
+  "label": "JCTSL Jaipur City Bus Stop Lollipop & Timetable Pole",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "transit",
+    "busstop",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.92,
+    3.135,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_busstop_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#0d4a8a",
+      "roughness": 0.62,
+      "metalness": 0.62
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f5c400",
+      "roughness": 0.45,
+      "metalness": 0.3
+    }
+  ],
+  "variants": [
+    {
+      "name": "jctsl_blue",
+      "partColors": [
+        null,
+        "#0d4a8a",
+        null,
+        "#f5c400"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96a7c",
+        null,
+        "#ffd54f"
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        null,
+        "#325270",
+        null,
+        "#c9a428"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.22,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.055,
+        2.85
+      ],
+      "pos": [
+        0,
+        1.62,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.52,
+        0.06
+      ],
+      "pos": [
+        0,
+        2.84,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        3.11,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.46
+      ],
+      "pos": [
+        0,
+        2.84,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.46
+      ],
+      "pos": [
+        0,
+        2.84,
+        -0.034
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.72,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.56,
+        0.05
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.66
+      ],
+      "pos": [
+        0,
+        1.56,
+        0.078
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.22,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.055,
+        2.85
+      ],
+      "pos": [
+        0,
+        1.62,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.52,
+        0.06
+      ],
+      "pos": [
+        0,
+        2.84,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.46
+      ],
+      "pos": [
+        0,
+        2.84,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.72,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.56,
+        0.05
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.055,
+        2.85
+      ],
+      "pos": [
+        0,
+        1.62,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.52,
+        0.06
+      ],
+      "pos": [
+        0,
+        2.84,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        0.46
+      ],
+      "pos": [
+        0,
+        2.84,
+        0.034
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: JCTSL Jaipur City Bus Stop double-sided lollipop sign & route timetable post (3.1m tall). Artwork: signage/reg_busstop_a at 128px."
+}

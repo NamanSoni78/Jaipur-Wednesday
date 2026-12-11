@@ -1,0 +1,194 @@
+{
+  "id": "signage.biz.cctv.shop.a",
+  "label": "Shop Counter Smile You Are On CCTV Plaque",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "nameplate",
+    "exterior",
+    "class:default",
+    "interior",
+    "security"
+  ],
+  "bbox": [
+    0.36,
+    0.22,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_cctv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.04000000000000001
+    },
+    {
+      "color": "#f5c400",
+      "roughness": 0.45,
+      "metalness": 0.1
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#30343a",
+      "roughness": 0.4,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#f5c400",
+        null
+      ]
+    },
+    {
+      "name": "warm_patina",
+      "partColors": [
+        "#f2e6cf",
+        "#c4a878",
+        null
+      ]
+    },
+    {
+      "name": "dark_finish",
+      "partColors": [
+        "#e0d8cc",
+        "#4a423a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.22,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.014
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.335,
+        0.195
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.032
+      ],
+      "pos": [
+        -0.152,
+        0.192,
+        0.014
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.032
+      ],
+      "pos": [
+        -0.152,
+        0.028,
+        0.014
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.22,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.014
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.335,
+        0.195
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.023
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.22,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.014
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.335,
+        0.195
+      ],
+      "pos": [
+        0,
+        0.11,
+        0.023
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Small yellow plastic shop counter CCTV warning plaque (36x22cm)."
+}

@@ -1,0 +1,336 @@
+{
+  "id": "signage.shop.dairy.a",
+  "label": "Saras Dairy & Milk Booth Signboard",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "shop",
+    "exterior",
+    "market",
+    "class:default",
+    "dairy"
+  ],
+  "bbox": [
+    1.8,
+    0.64,
+    0.495
+  ],
+  "materials": [
+    {
+      "tex": "signage/shop_dairy_a",
+      "color": "#ffffff",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#14428a",
+      "roughness": 0.62,
+      "metalness": 0.15
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#585c60",
+      "roughness": 0.68,
+      "metalness": 0.58
+    }
+  ],
+  "variants": [
+    {
+      "name": "deep_green",
+      "partColors": [
+        null,
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        null,
+        "#c98a2a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f82",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.56,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.32,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.055,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.0275,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.055,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.6125,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.56,
+        0.068
+      ],
+      "pos": [
+        -0.8775,
+        0.32,
+        0.21
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        0.53
+      ],
+      "pos": [
+        0,
+        0.32,
+        0.2415
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        0.53
+      ],
+      "pos": [
+        0,
+        0.32,
+        0.1805
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.36
+      ],
+      "pos": [
+        -0.612,
+        0.288,
+        -0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.14,
+        0.085
+      ],
+      "pos": [
+        -0.612,
+        0.288,
+        0.14
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        0.024
+      ],
+      "pos": [
+        -0.612,
+        0.288,
+        -0.205
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.56,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.32,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.055,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.0275,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.055,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.6125,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        0.53
+      ],
+      "pos": [
+        0,
+        0.32,
+        0.2415
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.36
+      ],
+      "pos": [
+        -0.612,
+        0.288,
+        -0.02
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.64,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.32,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        0.53
+      ],
+      "pos": [
+        0,
+        0.32,
+        0.2415
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.34
+      ],
+      "pos": [
+        -0.612,
+        0.288,
+        -0.01
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Reference: Jaipur bazaar hand-painted tin/wood shop signboard (1.8x0.64m) on twin 22mm steel wall-mount stubs with flanges. Artwork: signage/shop_dairy_a rasterized at 128px (justified for crisp legible shop lettering). Classic Rajasthan blue-and-white dairy booth board."
+}

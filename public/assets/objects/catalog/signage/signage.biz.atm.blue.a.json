@@ -1,0 +1,198 @@
+{
+  "id": "signage.biz.atm.blue.a",
+  "label": "24x7 ATM Glowing Blue Backlit Canopy Board",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "office",
+    "exterior",
+    "class:detail",
+    "emissive",
+    "night"
+  ],
+  "bbox": [
+    2.24,
+    0.68,
+    0.198
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_atm_blue_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.0,
+      "emissive": "#66d9ff",
+      "emissiveIntensity": 0.14
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#0d47a1",
+      "roughness": 0.52,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464c",
+      "roughness": 0.4,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#ffffff",
+        "#0d47a1",
+        null
+      ]
+    },
+    {
+      "name": "navy",
+      "partColors": [
+        "#ffffff",
+        "#1e3a5f",
+        null
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#e2d9c8",
+        "#5a544c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.68,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.045
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.24,
+        0.035,
+        0.108
+      ],
+      "pos": [
+        0,
+        0.6625,
+        0.045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.24,
+        0.035,
+        0.108
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0.045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.68,
+        0.108
+      ],
+      "pos": [
+        -1.1,
+        0.34,
+        0.045
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.15,
+        0.63
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.094
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.68,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.045
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.15,
+        0.63
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.094
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.68,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.045
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.15,
+        0.63
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.094
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Glowing blue bank ATM entrance canopy lightbox (2.20x0.68m). Artwork: signage/biz_atm_blue_a at 128px."
+}

@@ -1,0 +1,158 @@
+{
+  "id": "signage.poster.paan.b",
+  "label": "Paan-Splatter Wall Corner Decal & Peeling Sign",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "paan",
+    "decal",
+    "weathered",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.9577,
+    0.8685,
+    0.026
+  ],
+  "materials": [
+    {
+      "tex": "signage/paan_splatter_cutout",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "signage/poster_paan_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_stain",
+      "partColors": [
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dried_dark",
+      "partColors": [
+        "#7a3a30",
+        "#d6ccb8"
+      ]
+    },
+    {
+      "name": "heavy_grime",
+      "partColors": [
+        "#5c2a22",
+        "#bfb4a0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.68
+      ],
+      "pos": [
+        -0.14,
+        0.5112,
+        0.005
+      ],
+      "rot": [
+        0,
+        0,
+        -4
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.64,
+        0.58
+      ],
+      "pos": [
+        0.08,
+        0.3312,
+        0.011
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.42
+      ],
+      "pos": [
+        -0.22,
+        0.2512,
+        0.013
+      ],
+      "rot": [
+        0,
+        0,
+        12
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.68
+      ],
+      "pos": [
+        -0.14,
+        0.5112,
+        0.005
+      ],
+      "rot": [
+        0,
+        0,
+        -4
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.64,
+        0.58
+      ],
+      "pos": [
+        0.08,
+        0.3312,
+        0.011
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.64,
+        0.58
+      ],
+      "pos": [
+        0.08,
+        0.3312,
+        0.011
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Classic Jaipur street corner paan/gutkha spit splatter cutout decal overlapping a peeling 'No Spitting' notice."
+}

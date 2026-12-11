@@ -1,0 +1,185 @@
+{
+  "id": "signage.reg.cctv.a",
+  "label": "CCTV Surveillance Yellow-Black Warning Plate",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "regulatory",
+    "exterior",
+    "class:default",
+    "security",
+    "warning"
+  ],
+  "bbox": [
+    0.46,
+    0.3,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "signage/reg_cctv_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d4a800",
+      "roughness": 0.55,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        "#d4a800"
+      ]
+    },
+    {
+      "name": "dusty",
+      "partColors": [
+        "#e2d9c6",
+        "#5c5a55"
+      ]
+    },
+    {
+      "name": "rusted_edge",
+      "partColors": [
+        "#d6cab8",
+        "#6e4736"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.3,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.43,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.2,
+        0.27,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.2,
+        0.03,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.3,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.43,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.3,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.43,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.15,
+        0.025
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Yellow/black 'Under CCTV Surveillance' metal wall plate (46x30cm)."
+}

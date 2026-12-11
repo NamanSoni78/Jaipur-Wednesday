@@ -1,0 +1,194 @@
+{
+  "id": "signage.biz.money.a",
+  "label": "Money Transfer & Rail/Bus Tickets Yellow Board",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "business",
+    "office",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.64,
+    0.6,
+    0.098
+  ],
+  "materials": [
+    {
+      "tex": "signage/biz_xerox_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#c9a000",
+      "roughness": 0.52,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464c",
+      "roughness": 0.4,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#ffffff",
+        "#c9a000",
+        null
+      ]
+    },
+    {
+      "name": "navy",
+      "partColors": [
+        "#ffffff",
+        "#1e3a5f",
+        null
+      ]
+    },
+    {
+      "name": "weathered",
+      "partColors": [
+        "#e2d9c8",
+        "#5a544c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.6,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.035,
+        0.058
+      ],
+      "pos": [
+        0,
+        0.5825,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.035,
+        0.058
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.6,
+        0.058
+      ],
+      "pos": [
+        -0.8,
+        0.3,
+        0.02
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.55,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.044
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.6,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.55,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.044
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.6,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.55,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.044
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Yellow-and-black money transfer & ticketing shop board (1.60x0.60m)."
+}

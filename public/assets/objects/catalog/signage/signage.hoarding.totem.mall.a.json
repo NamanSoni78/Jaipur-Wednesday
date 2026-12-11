@@ -1,0 +1,272 @@
+{
+  "id": "signage.hoarding.totem.mall.a",
+  "label": "Commercial Plaza Backlit Pylon Totem Sign",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "hoarding",
+    "totem",
+    "modern",
+    "emissive",
+    "night",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.35,
+    3.91,
+    0.62
+  ],
+  "materials": [
+    {
+      "tex": "signage/hoard_jewellery_a",
+      "color": "#ffffff",
+      "roughness": 0.32,
+      "metalness": 0.0,
+      "emissive": "#ffdf9e",
+      "emissiveIntensity": 0.14
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#262b33",
+      "roughness": 0.35,
+      "metalness": 0.75
+    },
+    {
+      "tex": "signage/mat_concrete_base_a",
+      "color": "#a6a198",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "deep_green",
+      "partColors": [
+        null,
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        null,
+        "#c98a2a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f82",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.24,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        3.6,
+        0.34
+      ],
+      "pos": [
+        0,
+        2.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.1,
+        0.4
+      ],
+      "pos": [
+        0,
+        3.86,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        3.6,
+        0.38
+      ],
+      "pos": [
+        -0.54,
+        2.04,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        1.5
+      ],
+      "pos": [
+        0,
+        2.95,
+        0.175
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        1.5
+      ],
+      "pos": [
+        0,
+        1.25,
+        0.175
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        1.5
+      ],
+      "pos": [
+        0,
+        2.95,
+        -0.175
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.24,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        3.6,
+        0.34
+      ],
+      "pos": [
+        0,
+        2.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        1.5
+      ],
+      "pos": [
+        0,
+        2.95,
+        0.175
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        1.5
+      ],
+      "pos": [
+        0,
+        1.25,
+        0.175
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        3.6,
+        0.34
+      ],
+      "pos": [
+        0,
+        2.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        1.5
+      ],
+      "pos": [
+        0,
+        2.95,
+        0.175
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      2.4,
+      0.28
+    ]
+  },
+  "notes": "Reference: Modern MI Road / Malviya Nagar commercial plaza illuminated pylon totem (1.12x3.9m). Artwork: signage/hoard_jewellery_a at 128px."
+}

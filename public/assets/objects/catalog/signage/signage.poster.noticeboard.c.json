@@ -1,0 +1,371 @@
+{
+  "id": "signage.poster.noticeboard.c",
+  "label": "Outdoor Canopied Twin-Post Notice Board",
+  "category": "signage",
+  "tags": [
+    "signage",
+    "poster",
+    "noticeboard",
+    "civic",
+    "class:detail"
+  ],
+  "bbox": [
+    1.89,
+    2.2832,
+    0.6802
+  ],
+  "materials": [
+    {
+      "tex": "signage/poster_noticeboard_a",
+      "color": "#ffffff",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_wood_frame_a",
+      "color": "#6e472b",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "signage/mat_cork_board_a",
+      "color": "#a87e52",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d8ecff",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.24
+    },
+    {
+      "tex": "signage/mat_rust_truss_a",
+      "color": "#4a5058",
+      "roughness": 0.62,
+      "metalness": 0.62
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_wood",
+      "partColors": [
+        null,
+        "#6e472b",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        null,
+        "#1e4b7a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green_rwa",
+      "partColors": [
+        null,
+        "#285938",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        1.0,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.55,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.63,
+        0.055,
+        0.085
+      ],
+      "pos": [
+        0,
+        2.05,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.63,
+        0.055,
+        0.085
+      ],
+      "pos": [
+        0,
+        1.05,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.0,
+        0.085
+      ],
+      "pos": [
+        -0.785,
+        1.55,
+        0.01
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.49,
+        0.94
+      ],
+      "pos": [
+        0,
+        1.55,
+        0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.51,
+        0.96
+      ],
+      "pos": [
+        0,
+        1.55,
+        0.048
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.96,
+        0.02
+      ],
+      "pos": [
+        0,
+        1.55,
+        0.052
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.06,
+        0.025
+      ],
+      "pos": [
+        0.04,
+        1.55,
+        0.058
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        2.25
+      ],
+      "pos": [
+        -0.682,
+        1.125,
+        0
+      ],
+      "seg": 8,
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.89,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        0,
+        2.21,
+        0.06
+      ],
+      "rot": [
+        10,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        1.0,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.55,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.63,
+        0.055,
+        0.085
+      ],
+      "pos": [
+        0,
+        2.05,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.63,
+        0.055,
+        0.085
+      ],
+      "pos": [
+        0,
+        1.05,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.49,
+        0.94
+      ],
+      "pos": [
+        0,
+        1.55,
+        0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        2.25
+      ],
+      "pos": [
+        -0.682,
+        1.125,
+        0
+      ],
+      "seg": 8,
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.89,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        0,
+        2.21,
+        0.06
+      ],
+      "rot": [
+        10,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        1.0,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.55,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.49,
+        0.94
+      ],
+      "pos": [
+        0,
+        1.55,
+        0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.89,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        0,
+        2.21,
+        0.06
+      ],
+      "rot": [
+        10,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Indian society/college/municipal notice board (1.55x1.0m) packed with pinned notices. Artwork: signage/poster_noticeboard_a."
+}
