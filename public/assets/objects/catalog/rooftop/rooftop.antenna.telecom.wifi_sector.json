@@ -1,0 +1,188 @@
+{
+  "id": "rooftop.antenna.telecom.wifi_sector",
+  "label": "Rooftop Outdoor Wi-Fi Sectoral Repeater",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "antenna",
+    "telecom",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.184,
+    1.592,
+    0.209
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    },
+    {
+      "color": "#ff2a20",
+      "emissive": "#ff2a20",
+      "emissiveIntensity": 3.5,
+      "roughness": 0.3,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.0125
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.022,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        0.77,
+        -0.0125
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.42,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.0675
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.0125
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.022,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        0.77,
+        -0.0125
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.42,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.0675
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.0125
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.022,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        0.77,
+        -0.0125
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.42,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.0675
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Jaipur rooftop telecom/signal/safety mast (wifi). Reference: urban residential & commercial rooftops."
+}

@@ -1,0 +1,144 @@
+{
+  "id": "rooftop.antenna.tv.bamboo_bare",
+  "label": "Bare Tied Bamboo Antenna Pole on Parapet",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "antenna",
+    "tv",
+    "vintage",
+    "class:default"
+  ],
+  "bbox": [
+    0.989,
+    2.802,
+    1.14
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/bamboo_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dade",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        2.8
+      ],
+      "pos": [
+        -0.1625,
+        1.4,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.1625,
+          2.016,
+          0.0
+        ],
+        [
+          0.4875,
+          0.02,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.1625,
+          2.016,
+          0.0
+        ],
+        [
+          -0.4875,
+          0.02,
+          0.5629
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.1625,
+          2.016,
+          0.0
+        ],
+        [
+          -0.4875,
+          0.02,
+          -0.5629
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        2.8
+      ],
+      "pos": [
+        -0.1625,
+        1.4,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        2.8
+      ],
+      "pos": [
+        -0.1625,
+        1.4,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Indian rooftop bamboo TV antenna mast (2.8m H). Classic 1990s-2000s Doordarshan/cable silhouette still seen across Old Jaipur."
+}

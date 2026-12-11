@@ -1,0 +1,355 @@
+{
+  "id": "rooftop.antenna.dth.floor_tripod",
+  "label": "Floor-Stand DTH Dish on Tripod Base",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "antenna",
+    "dish",
+    "dth",
+    "class:default"
+  ],
+  "bbox": [
+    0.704,
+    1.119,
+    0.704
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#8a9096",
+      "roughness": 0.55,
+      "metalness": 0.25,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#242628",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bcb8ae",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "tata_grey",
+      "partColors": [
+        "#4a4f56",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "classic_white",
+      "partColors": [
+        "#e2dfd8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dish_orange",
+      "partColors": [
+        "#d46a2a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "airtel_red",
+      "partColors": [
+        "#b83630",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#9e9c96",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.4221,
+        -0.0917
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.48
+      ],
+      "pos": [
+        0.18,
+        0.2221,
+        -0.0917
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -26.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.48
+      ],
+      "pos": [
+        -0.09,
+        0.2221,
+        0.0642
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        22.5167,
+        0.0,
+        13.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.48
+      ],
+      "pos": [
+        -0.09,
+        0.2221,
+        -0.2476
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        -22.5167,
+        0.0,
+        13.0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.105,
+          0.0076
+        ],
+        [
+          0.217,
+          0.0302
+        ],
+        [
+          0.308,
+          0.0622
+        ],
+        [
+          0.35,
+          0.084
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.7821,
+        -0.0717
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.4025
+      ],
+      "pos": [
+        0.0,
+        0.7021,
+        0.1208
+      ],
+      "mat": 1,
+      "rot": [
+        -15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.026,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.8021,
+        0.2958
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        65.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.4221,
+        -0.0917
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.105,
+          0.0076
+        ],
+        [
+          0.217,
+          0.0302
+        ],
+        [
+          0.308,
+          0.0622
+        ],
+        [
+          0.35,
+          0.084
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.7821,
+        -0.0717
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.4221,
+        -0.0917
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.105,
+          0.0076
+        ],
+        [
+          0.217,
+          0.0302
+        ],
+        [
+          0.308,
+          0.0622
+        ],
+        [
+          0.35,
+          0.084
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.7821,
+        -0.0717
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Indian Ku-band offset DTH satellite dish (tripod, 70cm dia). Ubiquitous on every Jaipur terrace."
+}

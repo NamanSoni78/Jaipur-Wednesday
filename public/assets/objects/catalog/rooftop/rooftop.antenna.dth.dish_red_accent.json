@@ -1,0 +1,321 @@
+{
+  "id": "rooftop.antenna.dth.dish_red_accent",
+  "label": "Red-Accent Airtel-Style DTH Dish",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "antenna",
+    "dish",
+    "dth",
+    "class:default"
+  ],
+  "bbox": [
+    0.684,
+    1.227,
+    0.544
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#b83630",
+      "roughness": 0.55,
+      "metalness": 0.25,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#242628",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bcb8ae",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "tata_grey",
+      "partColors": [
+        "#4a4f56",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "classic_white",
+      "partColors": [
+        "#e2dfd8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dish_orange",
+      "partColors": [
+        "#d46a2a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "airtel_red",
+      "partColors": [
+        "#b83630",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#9e9c96",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.04,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.1616
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.475,
+        -0.1616
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.102,
+          0.0073
+        ],
+        [
+          0.2108,
+          0.0294
+        ],
+        [
+          0.2992,
+          0.0604
+        ],
+        [
+          0.34,
+          0.0816
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        -0.1416
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.391
+      ],
+      "pos": [
+        0.0,
+        0.82,
+        0.0454
+      ],
+      "mat": 1,
+      "rot": [
+        -15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.026,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.2154
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        65.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.04,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.1616
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.475,
+        -0.1616
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.102,
+          0.0073
+        ],
+        [
+          0.2108,
+          0.0294
+        ],
+        [
+          0.2992,
+          0.0604
+        ],
+        [
+          0.34,
+          0.0816
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        -0.1416
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.04,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.1616
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.102,
+          0.0073
+        ],
+        [
+          0.2108,
+          0.0294
+        ],
+        [
+          0.2992,
+          0.0604
+        ],
+        [
+          0.34,
+          0.0816
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        -0.1416
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Indian Ku-band offset DTH satellite dish (pole, 68cm dia). Ubiquitous on every Jaipur terrace."
+}
