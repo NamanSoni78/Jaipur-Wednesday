@@ -1,0 +1,298 @@
+{
+  "id": "furniture.charpai.verandah_low_small",
+  "label": "Low Verandah Small Single Charpai (Machia/Khatola)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "courtyard",
+    "charpai",
+    "verandah",
+    "low",
+    "rajasthani",
+    "class:default"
+  ],
+  "bbox": [
+    0.82,
+    0.34,
+    1.56
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mango_wood_a",
+      "color": "#885c36",
+      "roughness": 0.64,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/charpai_rope_a",
+      "color": "#c8ab7c",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_khatola",
+      "partColors": [
+        "#885c36",
+        "#c8ab7c"
+      ]
+    },
+    {
+      "name": "dark_wood_jute",
+      "partColors": [
+        "#644026",
+        "#bda070"
+      ]
+    },
+    {
+      "name": "weathered_verandah",
+      "partColors": [
+        "#947858",
+        "#d2be96"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.022,
+          0.0
+        ],
+        [
+          0.0158,
+          0.0792
+        ],
+        [
+          0.032,
+          0.165
+        ],
+        [
+          0.0172,
+          0.2442
+        ],
+        [
+          0.028,
+          0.33
+        ]
+      ],
+      "pos": [
+        -0.36,
+        0.0,
+        -0.73
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.022,
+          0.0
+        ],
+        [
+          0.0158,
+          0.0792
+        ],
+        [
+          0.032,
+          0.165
+        ],
+        [
+          0.0172,
+          0.2442
+        ],
+        [
+          0.028,
+          0.33
+        ]
+      ],
+      "pos": [
+        -0.36,
+        0.0,
+        0.73
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.5
+      ],
+      "pos": [
+        -0.36,
+        0.27,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.73
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.73
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.03,
+        1.42
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.5,
+          5.0
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.33,
+        0.05
+      ],
+      "pos": [
+        -0.36,
+        0.165,
+        -0.73
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.33,
+        0.05
+      ],
+      "pos": [
+        -0.36,
+        0.165,
+        0.73
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.05,
+        1.52
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.33,
+        0.05
+      ],
+      "pos": [
+        -0.36,
+        0.165,
+        -0.73
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.33,
+        0.05
+      ],
+      "pos": [
+        -0.36,
+        0.165,
+        0.73
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.05,
+        1.52
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Compact low-slung Rajasthani verandah khatola / small sitting charpai (0.82x0.34x1.56m) used for tea seating or child's nap."
+}

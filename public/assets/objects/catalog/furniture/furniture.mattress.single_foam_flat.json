@@ -1,0 +1,214 @@
+{
+  "id": "furniture.mattress.single_foam_flat",
+  "label": "Single Foam Mattress (Flat)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "mattress",
+    "single",
+    "foam",
+    "class:default"
+  ],
+  "bbox": [
+    0.95,
+    0.14,
+    1.95
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mattress_ticking_a",
+      "color": "#ebe3d5",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#4e647a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_navy_piping",
+      "partColors": [
+        "#ebe3d5",
+        "#4e647a"
+      ]
+    },
+    {
+      "name": "pale_blue_ticking",
+      "partColors": [
+        "#d4dfe6",
+        "#3d546c"
+      ]
+    },
+    {
+      "name": "warm_beige_maroon",
+      "partColors": [
+        "#e2d7c5",
+        "#8a383a"
+      ]
+    },
+    {
+      "name": "offwhite_grey",
+      "partColors": [
+        "#f0ece4",
+        "#70767c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.1,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.025,
+        1.91
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.015,
+        1.92
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        -0.97
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.97
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.015,
+        0.015,
+        1.95
+      ],
+      "pos": [
+        -0.47,
+        0.115,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.11,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.03,
+        1.91
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.14,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Standard Indian single PU-foam mattress (0.95x0.14x1.95m) with chamfered top crown and contrast edge tape piping."
+}

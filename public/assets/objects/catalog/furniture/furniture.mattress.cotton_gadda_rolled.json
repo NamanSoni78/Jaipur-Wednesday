@@ -1,0 +1,185 @@
+{
+  "id": "furniture.mattress.cotton_gadda_rolled",
+  "label": "Rolled Cotton Gadda Tied with Strap",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "mattress",
+    "gadda",
+    "rolled",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.92,
+    0.34,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#dfd4c0",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/jute_burlap_a",
+      "color": "#6e4e34",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blockprint_brown_strap",
+      "partColors": [
+        "#dfd4c0",
+        "#6e4e34"
+      ]
+    },
+    {
+      "name": "crimson_gadda_strap",
+      "partColors": [
+        "#b44846",
+        "#3e2e24"
+      ]
+    },
+    {
+      "name": "indigo_gadda_strap",
+      "partColors": [
+        "#3f587a",
+        "#8a6842"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.166,
+        0.166,
+        0.032
+      ],
+      "pos": [
+        -0.24,
+        0.16,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.02,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.166,
+        0.166,
+        0.035
+      ],
+      "pos": [
+        -0.24,
+        0.16,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Rolled-up traditional cotton gadda bound with twin cotton/jute straps and a connecting carry handle."
+}

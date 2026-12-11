@@ -1,0 +1,329 @@
+{
+  "id": "furniture.mattress.king_orthopedic_quilted",
+  "label": "King Orthopedic Quilted Thick Mattress",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "mattress",
+    "king",
+    "orthopedic",
+    "quilted",
+    "class:detail"
+  ],
+  "bbox": [
+    1.85,
+    0.22,
+    2.05
+  ],
+  "materials": [
+    {
+      "tex": "furniture/cushion_quilted_a",
+      "color": "#f2ece0",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/mattress_ticking_a",
+      "color": "#e4dccb",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#3d4e64",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#cfa74e",
+      "roughness": 0.35,
+      "metalness": 0.84
+    }
+  ],
+  "variants": [
+    {
+      "name": "sleepwell_ivory_navy",
+      "partColors": [
+        "#f2ece0",
+        "#e4dccb",
+        "#3d4e64",
+        "#cfa74e"
+      ]
+    },
+    {
+      "name": "kurlon_cream_maroon",
+      "partColors": [
+        "#f0e8da",
+        "#e0d6c4",
+        "#7c3238",
+        "#cfa74e"
+      ]
+    },
+    {
+      "name": "hotel_white_gold",
+      "partColors": [
+        "#f4f1ea",
+        "#e8e3d8",
+        "#b89448",
+        "#d4ae54"
+      ]
+    },
+    {
+      "name": "charcoal_side_ortho",
+      "partColors": [
+        "#efeae0",
+        "#54585e",
+        "#2f3338",
+        "#c8a048"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.155,
+        2.05
+      ],
+      "pos": [
+        0.0,
+        0.095,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.81,
+        0.045,
+        2.01
+      ],
+      "pos": [
+        0.0,
+        0.195,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.018,
+        2.02
+      ],
+      "pos": [
+        0.0,
+        0.009,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.172,
+        -1.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.172,
+        1.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.015,
+        0.015,
+        2.05
+      ],
+      "pos": [
+        -0.918,
+        0.172,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -1.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        1.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.015,
+        0.015,
+        2.05
+      ],
+      "pos": [
+        -0.918,
+        0.02,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.032,
+        0.18
+      ],
+      "pos": [
+        -0.926,
+        0.1,
+        -0.45
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.032,
+        0.18
+      ],
+      "pos": [
+        -0.926,
+        0.1,
+        0.45
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.01
+      ],
+      "pos": [
+        -0.926,
+        0.1,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.17,
+        2.05
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.81,
+        0.05,
+        2.01
+      ],
+      "pos": [
+        0.0,
+        0.195,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.22,
+        2.05
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Thick 22cm Indian king-size orthopedic Euro-top mattress (1.85x0.22x2.05m) with quilted pillow-top crown, double perimeter piping, side carry handles, and brass breather vents."
+}

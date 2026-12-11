@@ -1,0 +1,200 @@
+{
+  "id": "furniture.mattress.cotton_gadda_flat",
+  "label": "Traditional Thin Cotton Gadda Floor Mattress",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "mattress",
+    "gadda",
+    "cotton",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.92,
+    0.08,
+    1.86
+  ],
+  "materials": [
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#e4d8c4",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#9c3e3c",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sanganer_ivory",
+      "partColors": [
+        "#e4d8c4",
+        "#9c3e3c"
+      ]
+    },
+    {
+      "name": "bagru_indigo",
+      "partColors": [
+        "#d6dce4",
+        "#2e486c"
+      ]
+    },
+    {
+      "name": "red_ticking_gadda",
+      "partColors": [
+        "#c85a56",
+        "#e6d8c4"
+      ]
+    },
+    {
+      "name": "ochre_gadda",
+      "partColors": [
+        "#d8b46e",
+        "#7c3c34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.055,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.028,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.022,
+        1.78
+      ],
+      "pos": [
+        0.0,
+        0.066,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.008
+      ],
+      "pos": [
+        -0.22,
+        0.077,
+        -0.54
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.008
+      ],
+      "pos": [
+        -0.22,
+        0.077,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.008
+      ],
+      "pos": [
+        -0.22,
+        0.077,
+        0.54
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.06,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.02,
+        1.78
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.075,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.0375,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Hand-carded, hand-tacked Indian cotton gadda (floor/charpai mattress, 8cm thick) with traditional stitched tuft buttons."
+}

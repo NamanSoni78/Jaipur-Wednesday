@@ -1,0 +1,233 @@
+{
+  "id": "furniture.razai.wool_pair_on_mat",
+  "label": "Pair of Folded Wool Blankets on Mat",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "razai",
+    "blanket",
+    "wool",
+    "stack",
+    "class:default"
+  ],
+  "bbox": [
+    0.62,
+    0.24,
+    0.5
+  ],
+  "materials": [
+    {
+      "tex": "furniture/dhurrie_stripe_a",
+      "color": "#783a3c",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/dhurrie_stripe_a",
+      "color": "#3a4f66",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/jute_burlap_a",
+      "color": "#bfa47c",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "maroon_navy_jute",
+      "partColors": [
+        "#783a3c",
+        "#3a4f66",
+        "#bfa47c"
+      ]
+    },
+    {
+      "name": "camel_olive_jute",
+      "partColors": [
+        "#8c6b48",
+        "#4e5e46",
+        "#bfa47c"
+      ]
+    },
+    {
+      "name": "charcoal_rust_jute",
+      "partColors": [
+        "#4c5056",
+        "#8c4434",
+        "#c4aa82"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.016,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.09,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.062,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.51
+      ],
+      "pos": [
+        0.0,
+        0.062,
+        0.195
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.09,
+        0.38
+      ],
+      "pos": [
+        0.01,
+        0.155,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -4.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.47
+      ],
+      "pos": [
+        0.01,
+        0.155,
+        0.185
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        -4.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.018,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.009,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.095,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.095,
+        0.38
+      ],
+      "pos": [
+        0.01,
+        0.16,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.21,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Pair of folded heavy woollen blankets resting on a small woven jute mat for guest-room or verandah winter evenings."
+}

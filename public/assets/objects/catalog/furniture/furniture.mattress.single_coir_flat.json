@@ -1,0 +1,165 @@
+{
+  "id": "furniture.mattress.single_coir_flat",
+  "label": "Single Coir Mattress (Flat)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "mattress",
+    "single",
+    "coir",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.95,
+    0.12,
+    1.94
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mattress_ticking_a",
+      "color": "#e6dcc8",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/coir_fiber_a",
+      "color": "#9c7042",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_coir_cream",
+      "partColors": [
+        "#e6dcc8",
+        "#9c7042"
+      ]
+    },
+    {
+      "name": "blue_stripe_coir",
+      "partColors": [
+        "#ccd6df",
+        "#94683c"
+      ]
+    },
+    {
+      "name": "maroon_ticking_coir",
+      "partColors": [
+        "#d4b2ad",
+        "#8c6038"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.09,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.025,
+        1.93
+      ],
+      "pos": [
+        0.0,
+        0.107,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.012,
+        1.93
+      ],
+      "pos": [
+        0.0,
+        0.006,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.095,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.0475,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.025,
+        1.93
+      ],
+      "pos": [
+        0.0,
+        0.1075,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.12,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Traditional Indian firm rubberized-coir single mattress (0.95x0.12x1.94m) with visible natural coir_fiber_a side band and cotton ticking top."
+}

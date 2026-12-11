@@ -1,0 +1,179 @@
+{
+  "id": "furniture.bedsheet.fitted_single",
+  "label": "Fitted Single Bedsheet Cover",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "bedsheet",
+    "single",
+    "linen",
+    "class:default"
+  ],
+  "bbox": [
+    0.98,
+    0.18,
+    1.98
+  ],
+  "materials": [
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#dde2e8",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sky_cotton",
+      "partColors": [
+        "#dde2e8"
+      ]
+    },
+    {
+      "name": "sanganer_cream",
+      "partColors": [
+        "#e6dcc8"
+      ]
+    },
+    {
+      "name": "blush_cotton",
+      "partColors": [
+        "#e4c8cc"
+      ]
+    },
+    {
+      "name": "mint_cotton",
+      "partColors": [
+        "#cde0d2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.018,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        0.171,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.165,
+        1.98
+      ],
+      "pos": [
+        -0.481,
+        0.0825,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          0.5,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.944,
+        0.165,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.0825,
+        -0.981
+      ],
+      "mat": 0,
+      "mirror": "z",
+      "uv": {
+        "scale": [
+          1.5,
+          0.5
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.02,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.16,
+        1.98
+      ],
+      "pos": [
+        -0.48,
+        0.08,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.16,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.98
+      ],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.18,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Hollow fitted single cotton bedsheet cap (0.98x0.18x1.98m) designed to drop over single/hostel mattresses."
+}

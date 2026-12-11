@@ -1,0 +1,150 @@
+{
+  "id": "furniture.bolster.cotton_worn",
+  "label": "Worn Cotton-Ticking Everyday Bolster",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "courtyard",
+    "bolster",
+    "worn",
+    "lived_in",
+    "class:default"
+  ],
+  "bbox": [
+    0.72,
+    0.2,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mattress_ticking_a",
+      "color": "#dfd6c4",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#c8bca8",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "faded_ticking",
+      "partColors": [
+        "#dfd6c4",
+        "#c8bca8"
+      ]
+    },
+    {
+      "name": "washed_blue_stripe",
+      "partColors": [
+        "#c6d0d8",
+        "#aeb8c0"
+      ]
+    },
+    {
+      "name": "washed_rose_stripe",
+      "partColors": [
+        "#d6c2c2",
+        "#bfa8a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.092,
+        0.095,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.094,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.088,
+        0.04
+      ],
+      "pos": [
+        -0.34,
+        0.094,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.094,
+        0.094,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.094,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.094,
+        0.094,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.094,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Everyday well-worn cotton-ticking Indian household takia bolster for charpais, verandahs, and grandparents' beds."
+}

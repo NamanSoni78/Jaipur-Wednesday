@@ -1,0 +1,204 @@
+{
+  "id": "furniture.pillow.wedge_backrest",
+  "label": "Wedge Reading / Backrest Pillow",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "pillow",
+    "wedge",
+    "reading",
+    "class:default"
+  ],
+  "bbox": [
+    0.6,
+    0.36,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "furniture/tufted_fabric_a",
+      "color": "#5c6e7e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#3d4c5c",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_blue_wedge",
+      "partColors": [
+        "#5c6e7e",
+        "#3d4c5c"
+      ]
+    },
+    {
+      "name": "warm_grey_wedge",
+      "partColors": [
+        "#8c8882",
+        "#625e58"
+      ]
+    },
+    {
+      "name": "maroon_wedge",
+      "partColors": [
+        "#8a383c",
+        "#622428"
+      ]
+    },
+    {
+      "name": "beige_linen_wedge",
+      "partColors": [
+        "#c8bea8",
+        "#9e927c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.16,
+          0.0
+        ],
+        [
+          0.16,
+          0.0
+        ],
+        [
+          -0.16,
+          0.35
+        ],
+        [
+          -0.11,
+          0.35
+        ]
+      ],
+      "depth": 0.58,
+      "pos": [
+        0.29,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.012
+      ],
+      "pos": [
+        -0.15,
+        0.18,
+        0.01
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        42.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.01
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        42.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.015,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.352,
+        -0.13
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.16,
+          0.0
+        ],
+        [
+          0.16,
+          0.0
+        ],
+        [
+          -0.16,
+          0.35
+        ],
+        [
+          -0.11,
+          0.35
+        ]
+      ],
+      "depth": 0.58,
+      "pos": [
+        0.29,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Triangular foam backrest / reading wedge pillow for propped-up reading or TV watching in bed."
+}

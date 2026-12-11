@@ -1,0 +1,195 @@
+{
+  "id": "furniture.mattress.spare_single_stack",
+  "label": "Stacked Pair of Spare Single Mattresses",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "mattress",
+    "stack",
+    "spare",
+    "storage",
+    "class:default"
+  ],
+  "bbox": [
+    0.98,
+    0.3,
+    1.98
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mattress_ticking_a",
+      "color": "#e8dfd0",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#cfd8e0",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_and_blue",
+      "partColors": [
+        "#e8dfd0",
+        "#cfd8e0"
+      ]
+    },
+    {
+      "name": "cream_and_rose",
+      "partColors": [
+        "#e6ddd0",
+        "#dfb8bc"
+      ]
+    },
+    {
+      "name": "double_ticking",
+      "partColors": [
+        "#e4dac8",
+        "#dcd2c0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.12,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.025,
+        1.91
+      ],
+      "pos": [
+        0.0,
+        0.132,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.12,
+        1.95
+      ],
+      "pos": [
+        0.01,
+        0.205,
+        0.01
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.025,
+        1.91
+      ],
+      "pos": [
+        0.01,
+        0.278,
+        0.01
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2.0,
+          4.0
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.145,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.0725,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.145,
+        1.95
+      ],
+      "pos": [
+        0.01,
+        0.2175,
+        0.01
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.29,
+        1.96
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Pair of spare single mattresses stacked in a guest room or storeroom with slight natural offset."
+}

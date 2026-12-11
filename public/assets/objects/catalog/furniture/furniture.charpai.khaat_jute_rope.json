@@ -1,0 +1,325 @@
+{
+  "id": "furniture.charpai.khaat_jute_rope",
+  "label": "Classic Rajasthani Wooden Khaat (Jute Rope)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "courtyard",
+    "charpai",
+    "khaat",
+    "rajasthani",
+    "rustic",
+    "class:default"
+  ],
+  "bbox": [
+    0.96,
+    0.46,
+    1.88
+  ],
+  "materials": [
+    {
+      "tex": "furniture/sheesham_wood_b",
+      "color": "#7a5232",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/charpai_rope_a",
+      "color": "#c8a978",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_jute_sheesham",
+      "partColors": [
+        "#7a5232",
+        "#c8a978"
+      ]
+    },
+    {
+      "name": "sun_bleached_rope",
+      "partColors": [
+        "#92704e",
+        "#d4be96"
+      ]
+    },
+    {
+      "name": "dark_babul_hemp",
+      "partColors": [
+        "#5c3d26",
+        "#bda06e"
+      ]
+    },
+    {
+      "name": "aged_teak_coir",
+      "partColors": [
+        "#724b2c",
+        "#b08956"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.024,
+          0.0
+        ],
+        [
+          0.0173,
+          0.108
+        ],
+        [
+          0.036,
+          0.225
+        ],
+        [
+          0.0187,
+          0.333
+        ],
+        [
+          0.032,
+          0.45
+        ]
+      ],
+      "pos": [
+        -0.43,
+        0.0,
+        -0.89
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.024,
+          0.0
+        ],
+        [
+          0.0173,
+          0.108
+        ],
+        [
+          0.036,
+          0.225
+        ],
+        [
+          0.0187,
+          0.333
+        ],
+        [
+          0.032,
+          0.45
+        ]
+      ],
+      "pos": [
+        -0.43,
+        0.0,
+        0.89
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        1.82
+      ],
+      "pos": [
+        -0.43,
+        0.36,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        -0.89
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.89
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.035,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        0.365,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          6.0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.8
+      ],
+      "pos": [
+        0.0,
+        0.365,
+        0.82
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.45,
+        0.06
+      ],
+      "pos": [
+        -0.43,
+        0.225,
+        -0.89
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.45,
+        0.06
+      ],
+      "pos": [
+        -0.43,
+        0.225,
+        0.89
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.06,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.44,
+        0.06
+      ],
+      "pos": [
+        -0.43,
+        0.22,
+        -0.89
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.44,
+        0.06
+      ],
+      "pos": [
+        -0.43,
+        0.22,
+        0.89
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.06,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Iconic Rajasthani rural & old-Jaipur courtyard khaat / charpai (0.96x1.88m) with turned babul/sheesham paya legs, cylindrical baahi rails, and hand-woven moonj/jute rope mesh."
+}
