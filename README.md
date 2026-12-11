@@ -2,7 +2,7 @@
 
 An open-world game set in a 1:1 real-data Jaipur — Nahargarh hills, the Walled Pink City, Jal Mahal on Man Sagar Lake, Jaigarh Fort — running in a browser tab. GTA-class graphics target: golden-hour lighting, PBR materials, cascaded-style shadows, GTAO, bloom, a full day-night cycle.
 
-**Stack:** Next.js 16 (App Router) · TypeScript · Three.js 0.187 · (planned: Rapier physics, AI-driven NPCs via any OpenAI-compatible API)
+**Stack:** Next.js 16 (App Router) · TypeScript · Three.js 0.187 · (planned: Rapier physics, AI-driven NPCs via any OpenAI-compatible API).
 
 ## Quickstart
 
