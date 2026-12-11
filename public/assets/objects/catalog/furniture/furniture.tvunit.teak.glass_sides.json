@@ -1,0 +1,421 @@
+{
+  "id": "furniture.tvunit.teak.glass_sides",
+  "label": "Solid Teak TV Cabinet with Glass Side Doors",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "living",
+    "tvunit",
+    "teak",
+    "glass",
+    "class:detail"
+  ],
+  "bbox": [
+    1.56,
+    0.62,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#7d4f2b",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#5c371c",
+      "roughness": 0.54,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d4e6ec",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.32,
+      "side": "double"
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#c9a34e",
+      "roughness": 0.36,
+      "metalness": 0.84
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_teak",
+      "partColors": [
+        "#7d4f2b",
+        "#5c371c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "honey_sheesham",
+      "partColors": [
+        "#996a3d",
+        "#754d27",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_walnut",
+      "partColors": [
+        "#4e3320",
+        "#382214",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mahogany",
+      "partColors": [
+        "#6b3026",
+        "#4d2018",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.08,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.036,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.602,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.026,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.093,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.48,
+        0.43
+      ],
+      "pos": [
+        -0.755,
+        0.34,
+        -0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.48,
+        0.43
+      ],
+      "pos": [
+        -0.28,
+        0.34,
+        -0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.48,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.215
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.02,
+        0.39
+      ],
+      "pos": [
+        -0.52,
+        0.34,
+        -0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.022,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.18,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.212
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.23
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.46,
+        0.022
+      ],
+      "pos": [
+        -0.73,
+        0.34,
+        0.212
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.46,
+        0.022
+      ],
+      "pos": [
+        -0.31,
+        0.34,
+        0.212
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.04,
+        0.022
+      ],
+      "pos": [
+        -0.52,
+        0.55,
+        0.212
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.04,
+        0.022
+      ],
+      "pos": [
+        -0.52,
+        0.13,
+        0.212
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.38
+      ],
+      "pos": [
+        -0.52,
+        0.34,
+        0.212
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "pos": [
+        -0.33,
+        0.34,
+        0.232
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.08,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.5,
+        0.43
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.036,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.602,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.38
+      ],
+      "pos": [
+        -0.52,
+        0.34,
+        0.217
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.18,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.212
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.62,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.38
+      ],
+      "pos": [
+        -0.52,
+        0.34,
+        0.232
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Solid Indian teakwood living-room TV console with twin framed glass-door side compartments, open media bay, and center drawer."
+}

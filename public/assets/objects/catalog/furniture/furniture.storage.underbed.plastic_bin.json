@@ -1,0 +1,170 @@
+{
+  "id": "furniture.storage.underbed.plastic_bin",
+  "label": "Flat Lidded Plastic Under-Bed Storage Bin",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "bedroom",
+    "storage",
+    "underbed",
+    "plastic",
+    "class:default"
+  ],
+  "bbox": [
+    0.78,
+    0.19,
+    0.52
+  ],
+  "materials": [
+    {
+      "tex": "furniture/plastic_molded_a",
+      "color": "#d4dce0",
+      "roughness": 0.36,
+      "metalness": 0.02
+    },
+    {
+      "tex": "furniture/plastic_molded_a",
+      "color": "#3c7a96",
+      "roughness": 0.38,
+      "metalness": 0.02
+    }
+  ],
+  "variants": [
+    {
+      "name": "frost_blue",
+      "partColors": [
+        "#d4dce0",
+        "#3c7a96"
+      ]
+    },
+    {
+      "name": "frost_coral",
+      "partColors": [
+        "#dfd9d4",
+        "#cf6255"
+      ]
+    },
+    {
+      "name": "frost_green",
+      "partColors": [
+        "#d6ded6",
+        "#4d8a64"
+      ]
+    },
+    {
+      "name": "frost_yellow",
+      "partColors": [
+        "#e0ded4",
+        "#d4a438"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.15,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.035,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.168,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.055,
+        0.1
+      ],
+      "pos": [
+        -0.385,
+        0.145,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.01,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.188,
+        -0.12
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.15,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.038,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.168,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.19,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.095,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Flat translucent-style molded plastic under-bed storage box with colored snap-lock lid and clip latches."
+}

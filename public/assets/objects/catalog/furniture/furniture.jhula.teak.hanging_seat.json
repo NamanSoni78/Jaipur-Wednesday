@@ -1,0 +1,395 @@
+{
+  "id": "furniture.jhula.teak.hanging_seat",
+  "label": "Hanging Carved Teak Jhula Seat with Brass Chains",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "balcony",
+    "jhula",
+    "swing",
+    "teak",
+    "indian",
+    "class:detail"
+  ],
+  "bbox": [
+    1.42,
+    2.24,
+    0.68
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#754724",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#5c3518",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#cfa649",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "furniture/jaipur_razai_quilt_a",
+      "color": "#d66252",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_coral",
+      "partColors": [
+        "#754724",
+        "#5c3518",
+        null,
+        "#d66252"
+      ]
+    },
+    {
+      "name": "walnut_indigo",
+      "partColors": [
+        "#54341e",
+        "#3d2414",
+        null,
+        "#3b567a"
+      ]
+    },
+    {
+      "name": "honey_mustard",
+      "partColors": [
+        "#99693b",
+        "#7a5029",
+        null,
+        "#cf9f3c"
+      ]
+    },
+    {
+      "name": "sheesham_teal",
+      "partColors": [
+        "#784b2a",
+        "#59351b",
+        null,
+        "#2e6d74"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.075,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.34,
+        0.04,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.29
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.05,
+        0.6
+      ],
+      "pos": [
+        -0.65,
+        0.66,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.2
+      ],
+      "pos": [
+        -0.65,
+        0.56,
+        0.24
+      ],
+      "seg": 7,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.2
+      ],
+      "pos": [
+        -0.65,
+        0.56,
+        -0.24
+      ],
+      "seg": 7,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.08,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.02
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        0.46
+      ],
+      "pos": [
+        -0.53,
+        0.62,
+        0.02
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.62
+      ],
+      "pos": [
+        -0.65,
+        0.94,
+        0.13
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        22.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.62
+      ],
+      "pos": [
+        -0.65,
+        0.94,
+        -0.13
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.0
+      ],
+      "pos": [
+        -0.65,
+        1.72,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        -0.65,
+        1.22,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.03
+      ],
+      "pos": [
+        -0.65,
+        2.225,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.09,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.29
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.08,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        1.56,
+        0.024
+      ],
+      "pos": [
+        -0.65,
+        1.44,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.46,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        1.56,
+        0.028
+      ],
+      "pos": [
+        -0.65,
+        1.44,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Ceiling-hung carved teak veranda/living-room jhula bench suspended on Y-split solid brass chains with Jaipur razai cushion."
+}

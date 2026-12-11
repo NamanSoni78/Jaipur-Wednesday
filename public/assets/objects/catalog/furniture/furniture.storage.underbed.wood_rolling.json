@@ -1,0 +1,214 @@
+{
+  "id": "furniture.storage.underbed.wood_rolling",
+  "label": "Wooden Rolling Under-Bed Storage Box",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "bedroom",
+    "storage",
+    "underbed",
+    "wood",
+    "class:default"
+  ],
+  "bbox": [
+    0.86,
+    0.22,
+    0.58
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mango_wood_a",
+      "color": "#94683b",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/sheesham_wood_b",
+      "color": "#664022",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#2a2a2a",
+      "roughness": 0.58,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "mango",
+      "partColors": [
+        "#94683b",
+        "#664022",
+        null
+      ]
+    },
+    {
+      "name": "sheesham",
+      "partColors": [
+        "#784b2a",
+        "#59351b",
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#543622",
+        "#3b2415",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.016
+      ],
+      "pos": [
+        -0.36,
+        0.018,
+        0.22
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.016
+      ],
+      "pos": [
+        -0.36,
+        0.018,
+        -0.22
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.16,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.116,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.022,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.207,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.022,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.288
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.18,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        -0.36,
+        0.015,
+        0.22
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        -0.36,
+        0.015,
+        -0.22
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.22,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Low 22cm-tall rolling wooden under-bed drawer box on 4 caster wheels for blankets and seasonal linens."
+}

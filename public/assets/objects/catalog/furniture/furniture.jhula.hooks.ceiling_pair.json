@@ -1,0 +1,161 @@
+{
+  "id": "furniture.jhula.hooks.ceiling_pair",
+  "label": "Heavy Iron & Brass Jhula Ceiling Hook Pair",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "jhula",
+    "hardware",
+    "ceiling",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    1.24,
+    0.16,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#34383d",
+      "roughness": 0.5,
+      "metalness": 0.76
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#cfa649",
+      "roughness": 0.34,
+      "metalness": 0.86
+    }
+  ],
+  "variants": [
+    {
+      "name": "iron_brass",
+      "partColors": [
+        "#34383d",
+        "#cfa649"
+      ]
+    },
+    {
+      "name": "all_iron",
+      "partColors": [
+        "#34383d",
+        "#4a4f54"
+      ]
+    },
+    {
+      "name": "stainless_steel",
+      "partColors": [
+        "#c8cfd4",
+        "#dce2e6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.024
+      ],
+      "pos": [
+        -0.56,
+        0.148,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.09
+      ],
+      "pos": [
+        -0.56,
+        0.095,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.018
+      ],
+      "pos": [
+        -0.56,
+        0.032,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.025,
+        0.09
+      ],
+      "pos": [
+        -0.56,
+        0.145,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        -0.56,
+        0.07,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        -0.56,
+        0.08,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Pair of heavy-duty Indian RCC ceiling-embedded iron/brass jhula kadis (swing hook mounts) found in living rooms and balconies."
+}

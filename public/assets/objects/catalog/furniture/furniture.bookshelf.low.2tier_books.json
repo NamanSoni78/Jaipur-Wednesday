@@ -1,0 +1,328 @@
+{
+  "id": "furniture.bookshelf.low.2tier_books",
+  "label": "Low 2-Tier Bedside Bookshelf with Books",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "bedroom",
+    "kids",
+    "bookshelf",
+    "wood",
+    "books",
+    "class:default"
+  ],
+  "bbox": [
+    0.72,
+    0.78,
+    0.3
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mango_wood_a",
+      "color": "#9c6f40",
+      "roughness": 0.54,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/sheesham_wood_b",
+      "color": "#6e4726",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/books_row_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/books_row_b",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham",
+      "partColors": [
+        "#7a4d2b",
+        "#5c381d",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teak_honey",
+      "partColors": [
+        "#9c6d3e",
+        "#7a522a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_walnut",
+      "partColors": [
+        "#523522",
+        "#3b2415",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_wood",
+      "partColors": [
+        "#d6cebe",
+        "#bdb4a0",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.07,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.035,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.7625,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.68,
+        0.28
+      ],
+      "pos": [
+        -0.346,
+        0.41,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.68,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        -0.138
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.664,
+        0.022,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.25,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.216,
+        -0.01
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.664,
+        0.022,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.415,
+        0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.22,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.536,
+        -0.01
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.07,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.035,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.7625,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.68,
+        0.28
+      ],
+      "pos": [
+        -0.345,
+        0.41,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.68,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        -0.138
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.24,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        -0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.24,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.535,
+        -0.01
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.78,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.13
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Low 2-tier mango wood bedside or kids' study bookshelf filled with storybooks and notebooks."
+}
