@@ -1,0 +1,415 @@
+{
+  "id": "street.traffic.boom.d",
+  "label": "Automated Parking Ticket-Pillar & Boom Arm",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "boom",
+    "parking",
+    "barrier",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    4.454,
+    1.404,
+    0.784
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e5b94",
+      "roughness": 0.42,
+      "metalness": 0.72
+    },
+    {
+      "tex": "street/hazard_stripe_rw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#c8ced2",
+      "roughness": 0.52,
+      "metalness": 0.68
+    },
+    {
+      "color": "#22ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#11dd55",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#a4acb0",
+      "roughness": 0.32,
+      "metalness": 0.86
+    }
+  ],
+  "variants": [
+    {
+      "name": "mall_blue",
+      "partColors": [
+        null,
+        "#1e5b94",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "metro_orange",
+      "partColors": [
+        null,
+        "#d46a1e",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "airport_yellow",
+      "partColors": [
+        null,
+        "#d69e1e",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_graphite",
+      "partColors": [
+        null,
+        "#363c42",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.16,
+        0.78
+      ],
+      "pos": [
+        -1.425,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        1.06,
+        0.36
+      ],
+      "pos": [
+        -0.895,
+        0.69,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        -0.895,
+        1.26,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        3.05,
+        0.085,
+        0.04
+      ],
+      "pos": [
+        0.685,
+        0.96,
+        0.19
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0.685,
+        0.56,
+        0.19
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.38,
+        0.02
+      ],
+      "pos": [
+        -0.275,
+        0.76,
+        0.19
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.38,
+        0.02
+      ],
+      "pos": [
+        0.365,
+        0.76,
+        0.19
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.38,
+        0.02
+      ],
+      "pos": [
+        1.005,
+        0.76,
+        0.19
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.38,
+        0.02
+      ],
+      "pos": [
+        1.645,
+        0.76,
+        0.19
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        1.24,
+        0.38
+      ],
+      "pos": [
+        -1.795,
+        0.78,
+        0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.16,
+        0.02
+      ],
+      "pos": [
+        -1.795,
+        1.12,
+        0.235
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        -1.795,
+        0.92,
+        0.24
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        2.085,
+        0.06,
+        0.19
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.032,
+        0.84
+      ],
+      "pos": [
+        2.085,
+        0.54,
+        0.19
+      ],
+      "seg": 8,
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.16,
+        0.78
+      ],
+      "pos": [
+        -1.425,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        1.06,
+        0.36
+      ],
+      "pos": [
+        -0.895,
+        0.69,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        1.24,
+        0.38
+      ],
+      "pos": [
+        -1.795,
+        0.78,
+        0.04
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.16,
+        0.78
+      ],
+      "pos": [
+        -1.425,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        1.06,
+        0.36
+      ],
+      "pos": [
+        -0.895,
+        0.69,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        1.24,
+        0.38
+      ],
+      "pos": [
+        -1.795,
+        0.78,
+        0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.05,
+        0.085,
+        0.04
+      ],
+      "pos": [
+        0.685,
+        0.96,
+        0.19
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      -1.795,
+      1.12,
+      0.25
+    ]
+  },
+  "notes": "Jaipur mall/hospital/metro automated parking entry assembly (4.46x1.30x0.78m) on concrete island with LED-topped barrier cabinet, skirted striped boom arm, far-end rest post, and backlit ticket dispenser pillar."
+}

@@ -1,0 +1,272 @@
+{
+  "id": "street.traffic.parking.d",
+  "label": "Folding Triangular Metal Parking Lock",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "parking",
+    "class:default"
+  ],
+  "bbox": [
+    0.544,
+    0.52,
+    0.386
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2a8",
+      "roughness": 0.42,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#d99c1e",
+      "roughness": 0.48,
+      "metalness": 0.62
+    }
+  ],
+  "variants": [
+    {
+      "name": "hazard_yellow",
+      "partColors": [
+        null,
+        null,
+        "#d99c1e"
+      ]
+    },
+    {
+      "name": "warning_red",
+      "partColors": [
+        null,
+        null,
+        "#c2382b"
+      ]
+    },
+    {
+      "name": "steel_orange",
+      "partColors": [
+        null,
+        null,
+        "#d46a22"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.03,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0112
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.54
+      ],
+      "pos": [
+        -0.14,
+        0.26,
+        0.0712
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -24.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0712
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        0.0712
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        -0.0488
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.03,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0112
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.54
+      ],
+      "pos": [
+        -0.14,
+        0.26,
+        0.0712
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -24.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0712
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        0.0712
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        -0.0488
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.03,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0112
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.54
+      ],
+      "pos": [
+        -0.14,
+        0.26,
+        0.0712
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -24.0
+      ],
+      "mirror": "x",
+      "capped": false
+    }
+  ],
+  "notes": "Private Jaipur apartment/shopfront folding triangular steel parking space blocker (0.50x0.52x0.36m) bolted to asphalt with yellow-black A-frame and rear locking strut."
+}

@@ -1,0 +1,322 @@
+{
+  "id": "street.shelter.buspole.a",
+  "label": "JCTSL Blue Bus-Stop Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "transit",
+    "buspole",
+    "class:default"
+  ],
+  "bbox": [
+    0.564,
+    2.874,
+    0.384
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b2aca0",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e5b94",
+      "roughness": 0.48,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#aeb5ba",
+      "roughness": 0.35,
+      "metalness": 0.85
+    },
+    {
+      "tex": "street/bus_stop_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jctsl_blue",
+      "partColors": [
+        null,
+        "#1e5b94",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lowfloor_green",
+      "partColors": [
+        null,
+        "#256b45",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c46c64",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_grey",
+      "partColors": [
+        null,
+        "#586068",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.065,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.042,
+        2.55
+      ],
+      "pos": [
+        0.0,
+        1.56,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.85,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.04,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.04,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.66,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.44,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.078
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.042
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.16,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.055
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.042,
+        2.55
+      ],
+      "pos": [
+        0.0,
+        1.56,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.44,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.06
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.042,
+        2.55
+      ],
+      "pos": [
+        0.0,
+        1.56,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.44,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.06
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Standard Jaipur City Transport Services Ltd (JCTSL) curbside bus-stop pole (2.87m high) with 38cm concrete plinth, 80mm painted GI pipe, twin steel clamps, double-sided 56x44cm bus sign board, and route number sub-plate."
+}

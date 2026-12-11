@@ -1,0 +1,293 @@
+{
+  "id": "street.shelter.autostand.a",
+  "label": "Yellow-Black Auto Stand Sign Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "transit",
+    "autostand",
+    "class:default"
+  ],
+  "bbox": [
+    0.644,
+    2.744,
+    0.384
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#242628",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "street/auto_stand_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#d9a224",
+      "roughness": 0.52,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "auto_yellow_black",
+      "partColors": [
+        null,
+        null,
+        "#242628",
+        null,
+        "#d9a224"
+      ]
+    },
+    {
+      "name": "cng_green_yellow",
+      "partColors": [
+        null,
+        null,
+        "#225c3a",
+        null,
+        "#d9a224"
+      ]
+    },
+    {
+      "name": "police_navy",
+      "partColors": [
+        null,
+        null,
+        "#22385c",
+        null,
+        "#d49c2a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.044,
+        2.55
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.72,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.42,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        2.42,
+        0.055
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        2.42,
+        0.075
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        2.42,
+        0.035
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.24,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        0.05
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.044,
+        2.55
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.42,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        2.42,
+        0.055
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.24,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        0.05
+      ],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.044,
+        2.55
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.42,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        2.42,
+        0.055
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Standard Jaipur Traffic Police designated AUTO STAND pole (2.74m high) with yellow-black striped GI pipe, double-sided AUTO STAND sign board, and lower prepaid fare plaque."
+}

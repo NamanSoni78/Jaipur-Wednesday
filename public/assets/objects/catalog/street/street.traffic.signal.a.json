@@ -1,0 +1,479 @@
+{
+  "id": "street.traffic.signal.a",
+  "label": "Standard 3-Aspect Traffic Signal Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "signal",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.424,
+    4.329,
+    0.785
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_bw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#484f56",
+      "roughness": 0.5,
+      "metalness": 0.72
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e2022",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#ffaa11",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9900",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#22ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#11dd55",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_municipal_grey",
+      "partColors": [
+        null,
+        null,
+        "#484f56",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "traffic_yellow_pole",
+      "partColors": [
+        null,
+        null,
+        "#cfa024",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_pink_pole",
+      "partColors": [
+        null,
+        null,
+        "#c26c64",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "slate_black",
+      "partColors": [
+        null,
+        null,
+        "#2c3034",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.18,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.1804
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.072,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        0.93,
+        -0.1804
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.06,
+        2.6
+      ],
+      "pos": [
+        0.0,
+        2.98,
+        -0.1804
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        4.3,
+        -0.1804
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.1,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        3.68,
+        -0.0604
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.96,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        3.68,
+        -0.0004
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.68,
+        0.1196
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        3.95,
+        0.2446
+      ],
+      "seg": 10,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        4.045,
+        0.3096
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        3.68,
+        0.2446
+      ],
+      "seg": 10,
+      "mat": 5,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        3.775,
+        0.3096
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        3.41,
+        0.2446
+      ],
+      "seg": 10,
+      "mat": 6,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        3.505,
+        0.3096
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.18,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.1804
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.072,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        0.93,
+        -0.1804
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.06,
+        2.6
+      ],
+      "pos": [
+        0.0,
+        2.98,
+        -0.1804
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.96,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        3.68,
+        -0.0004
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.68,
+        0.1196
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.18,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.1804
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.072,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        0.93,
+        -0.1804
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.06,
+        2.6
+      ],
+      "pos": [
+        0.0,
+        2.98,
+        -0.1804
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.68,
+        0.1196
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      3.95,
+      0.2596
+    ]
+  },
+  "notes": "Standard Indian IRC-93 3-aspect vehicle traffic signal pole (4.33m high) on Jaipur intersections with black-white striped lower mast, backplate, visors, and emissive red/amber/green lenses."
+}

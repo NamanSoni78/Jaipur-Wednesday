@@ -1,0 +1,290 @@
+{
+  "id": "street.traffic.parking.a",
+  "label": "Kerb-Side Steel Parking Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "parking",
+    "bollard",
+    "class:default"
+  ],
+  "bbox": [
+    0.284,
+    1.04,
+    0.284
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2c343c",
+      "roughness": 0.48,
+      "metalness": 0.75
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#a8b0b5",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite_yellow",
+      "partColors": [
+        null,
+        "#2c343c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_bollard",
+      "partColors": [
+        null,
+        "#c26c62",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "police_blue",
+      "partColors": [
+        null,
+        "#224a78",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "safety_orange",
+      "partColors": [
+        null,
+        "#cc5a24",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.058,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.059,
+        0.059,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.056
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.02
+      ],
+      "pos": [
+        -0.075,
+        0.84,
+        0.0
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.08,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.06
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.058,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.059,
+        0.059,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.056
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.058,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.059,
+        0.059,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    }
+  ],
+  "notes": "Jaipur kerbside tubular steel parking bollard (1.04m high) with concrete collar, yellow-black reflective band, domed cap, cat-eye reflector, and twin chain eye-lugs."
+}

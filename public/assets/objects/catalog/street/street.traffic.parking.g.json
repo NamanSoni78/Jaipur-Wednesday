@@ -1,0 +1,279 @@
+{
+  "id": "street.traffic.parking.g",
+  "label": "Concrete-Filled Tire & Warden Podium Box",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "parking",
+    "police",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.804,
+    0.544,
+    0.804
+  ],
+  "materials": [
+    {
+      "tex": "street/rubber_tire_a",
+      "color": "#2b2c2e",
+      "roughness": 0.88,
+      "metalness": 0.05
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#244b7a",
+      "roughness": 0.58,
+      "metalness": 0.52
+    },
+    {
+      "tex": "street/hazard_stripe_rw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/wood_slat_weathered_a",
+      "color": "#85603e",
+      "roughness": 0.8,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "police_blue_box",
+      "partColors": [
+        null,
+        null,
+        "#244b7a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_box",
+      "partColors": [
+        null,
+        null,
+        "#c26c62",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "traffic_yellow_box",
+      "partColors": [
+        null,
+        null,
+        "#cfa024",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.36,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.26,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.06,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.04,
+        0.8
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.36,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.26,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.06,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.04,
+        0.8
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.36,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.26,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Improvised Jaipur chowk traffic-warden podium (0.80x0.54x0.80m): recycled truck tire filled with concrete supporting a painted timber-topped step box with red-white hazard trim."
+}

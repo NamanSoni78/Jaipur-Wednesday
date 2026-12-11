@@ -1,0 +1,450 @@
+{
+  "id": "street.shelter.queueshed.d",
+  "label": "Bank & ATM Entrance Waiting Shed",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "queueshed",
+    "commercial",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    3.044,
+    2.479,
+    1.604
+  ],
+  "materials": [
+    {
+      "tex": "street/stone_kota_wet_a",
+      "color": "#68726d",
+      "roughness": 0.38,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#243f6b",
+      "roughness": 0.42,
+      "metalness": 0.72
+    },
+    {
+      "color": "#9cc8d8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.42,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c2c8cc",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "color": "#eef6ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#c8e4ff",
+      "emissiveIntensity": 2.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "sbi_blue",
+      "partColors": [
+        null,
+        "#243f6b",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "pnb_maroon",
+      "partColors": [
+        null,
+        "#7a2434",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "hdfc_navy",
+      "partColors": [
+        null,
+        "#1a3356",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "icici_orange",
+      "partColors": [
+        null,
+        "#b84e22",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.12,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.36,
+        0.08
+      ],
+      "pos": [
+        -1.38,
+        1.24,
+        -0.68
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.18,
+        0.08
+      ],
+      "pos": [
+        -1.38,
+        1.15,
+        0.68
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        -0.68
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.68
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.14,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.74
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.04,
+        1.56
+      ],
+      "pos": [
+        0.0,
+        2.36,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        7.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.06,
+        1.5
+      ],
+      "pos": [
+        -0.68,
+        2.33,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        7.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.06,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        2.33,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        7.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.9
+      ],
+      "pos": [
+        -1.25,
+        0.56,
+        0.54
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.9
+      ],
+      "pos": [
+        0.35,
+        0.56,
+        0.54
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.64
+      ],
+      "pos": [
+        -0.45,
+        0.94,
+        0.54
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.24
+      ],
+      "pos": [
+        -1.25,
+        0.94,
+        -0.06
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.12,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.04,
+        1.56
+      ],
+      "pos": [
+        0.0,
+        2.36,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        7.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.36,
+        0.08
+      ],
+      "pos": [
+        -1.38,
+        1.24,
+        -0.68
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.18,
+        0.08
+      ],
+      "pos": [
+        -1.38,
+        1.15,
+        0.68
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.12,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.04,
+        1.56
+      ],
+      "pos": [
+        0.0,
+        2.36,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        7.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.36,
+        0.08
+      ],
+      "pos": [
+        -1.38,
+        1.24,
+        -0.68
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.18,
+        0.08
+      ],
+      "pos": [
+        -1.38,
+        1.15,
+        0.68
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      2.24,
+      0.76
+    ]
+  },
+  "notes": "Jaipur commercial-street bank/ATM waiting shed (3.04x2.48x1.60m) with kota-stone step, powder-coated steel frame, translucent polycarbonate canopy, emissive backlit header box, and brushed stainless queue rail."
+}

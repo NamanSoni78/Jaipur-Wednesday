@@ -1,0 +1,691 @@
+{
+  "id": "street.traffic.signal.b",
+  "label": "Cantilever Mast-Arm Overhead Signal",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "signal",
+    "arterial",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    3.764,
+    5.964,
+    0.935
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#a8a296",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_bw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#4a5258",
+      "roughness": 0.48,
+      "metalness": 0.75
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e2022",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#ffaa11",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9900",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#22ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#11dd55",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "arterial_galv_grey",
+      "partColors": [
+        null,
+        null,
+        "#4a5258",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "highway_yellow",
+      "partColors": [
+        null,
+        null,
+        "#cc9c24",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_arterial",
+      "partColors": [
+        null,
+        null,
+        "#c26c62",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_graphite",
+      "partColors": [
+        null,
+        null,
+        "#2e3338",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.38,
+        0.26
+      ],
+      "pos": [
+        -1.5,
+        0.13,
+        -0.0854
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.115,
+        1.6
+      ],
+      "pos": [
+        -1.5,
+        1.06,
+        -0.0854
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.092,
+        4.1
+      ],
+      "pos": [
+        -1.5,
+        3.91,
+        -0.0854
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.068,
+        3.4
+      ],
+      "pos": [
+        0.18,
+        5.55,
+        -0.0854
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        -0.92,
+        5.15,
+        -0.0854
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        28.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.24,
+        0.08
+      ],
+      "pos": [
+        1.45,
+        5.42,
+        -0.0854
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.1,
+        0.22
+      ],
+      "pos": [
+        -1.5,
+        3.45,
+        0.0346
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        1.45,
+        4.92,
+        -0.0254
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        1.45,
+        5.19,
+        0.0996
+      ],
+      "seg": 8,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        1.45,
+        5.285,
+        0.1646
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        1.45,
+        4.92,
+        0.0996
+      ],
+      "seg": 8,
+      "mat": 5,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        1.45,
+        5.015,
+        0.1646
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        1.45,
+        4.65,
+        0.0996
+      ],
+      "seg": 8,
+      "mat": 6,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        1.45,
+        4.745,
+        0.1646
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        -1.5,
+        3.45,
+        0.1946
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        -1.5,
+        3.72,
+        0.3196
+      ],
+      "seg": 8,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        -1.5,
+        3.815,
+        0.3846
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        -1.5,
+        3.45,
+        0.3196
+      ],
+      "seg": 8,
+      "mat": 5,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        -1.5,
+        3.545,
+        0.3846
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        -1.5,
+        3.18,
+        0.3196
+      ],
+      "seg": 8,
+      "mat": 6,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        -1.5,
+        3.275,
+        0.3846
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.38,
+        0.26
+      ],
+      "pos": [
+        -1.5,
+        0.13,
+        -0.0854
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.115,
+        1.6
+      ],
+      "pos": [
+        -1.5,
+        1.06,
+        -0.0854
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.092,
+        4.1
+      ],
+      "pos": [
+        -1.5,
+        3.91,
+        -0.0854
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.068,
+        3.4
+      ],
+      "pos": [
+        0.18,
+        5.55,
+        -0.0854
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        1.45,
+        4.92,
+        -0.0254
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        -1.5,
+        3.45,
+        0.1946
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.38,
+        0.26
+      ],
+      "pos": [
+        -1.5,
+        0.13,
+        -0.0854
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.115,
+        1.6
+      ],
+      "pos": [
+        -1.5,
+        1.06,
+        -0.0854
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.092,
+        4.1
+      ],
+      "pos": [
+        -1.5,
+        3.91,
+        -0.0854
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.068,
+        3.4
+      ],
+      "pos": [
+        0.18,
+        5.55,
+        -0.0854
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        1.45,
+        4.92,
+        -0.0254
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        -1.5,
+        3.45,
+        0.1946
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      1.45,
+      5.18,
+      0.1146
+    ]
+  },
+  "notes": "Jaipur arterial road (JLN Marg / Tonk Road) cantilever mast-arm traffic signal (5.96m high, 3.7m span) with overhead primary 3-aspect head and secondary pole-mounted repeater head."
+}

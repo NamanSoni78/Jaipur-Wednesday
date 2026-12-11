@@ -1,0 +1,369 @@
+{
+  "id": "street.traffic.signal.d",
+  "label": "Pedestrian Walk-Signal Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "signal",
+    "pedestrian",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.344,
+    2.889,
+    0.495
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_bw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#464e56",
+      "roughness": 0.5,
+      "metalness": 0.72
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e2022",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "color": "#22ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#11dd55",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#e0a61e",
+      "roughness": 0.5,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "municipal_grey",
+      "partColors": [
+        null,
+        null,
+        "#464e56",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        null,
+        "#c26c62",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_blue",
+      "partColors": [
+        null,
+        null,
+        "#24588a",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.0754
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.046,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -0.0754
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.042,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        2.01,
+        -0.0754
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.56,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.0446
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        2.65,
+        0.1496
+      ],
+      "seg": 8,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        2.39,
+        0.1496
+      ],
+      "seg": 8,
+      "mat": 5,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.02,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        2.74,
+        0.1846
+      ],
+      "mat": 3,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.02,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        2.48,
+        0.1846
+      ],
+      "mat": 3,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.22,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        1.15,
+        -0.0054
+      ],
+      "mat": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.0754
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.046,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -0.0754
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.042,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        2.01,
+        -0.0754
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.56,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.0446
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.0754
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.042,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        2.01,
+        -0.0754
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.56,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.0446
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      2.52,
+      0.1646
+    ]
+  },
+  "notes": "Jaipur zebra-crossing 2-aspect pedestrian signal pole (2.89m high) with red/green emissive walk lenses, visors, and yellow pelican-crossing push-button call box at 1.15m."
+}

@@ -1,0 +1,449 @@
+{
+  "id": "street.shelter.autostand.d",
+  "label": "E-Rickshaw Charging Bay Stand",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "transit",
+    "autostand",
+    "ev",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    4.084,
+    2.524,
+    2.299
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada89e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#227a4c",
+      "roughness": 0.44,
+      "metalness": 0.68
+    },
+    {
+      "tex": "street/corrugated_galv_a",
+      "color": "#bcc2c6",
+      "roughness": 0.46,
+      "metalness": 0.78,
+      "side": "double"
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#d0d4d6",
+      "roughness": 0.52,
+      "metalness": 0.68
+    },
+    {
+      "color": "#33ff77",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22ee66",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#222528",
+      "roughness": 0.72,
+      "metalness": 0.1
+    },
+    {
+      "tex": "street/auto_stand_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "ev_emerald",
+      "partColors": [
+        null,
+        "#227a4c",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_teal",
+      "partColors": [
+        null,
+        "#1e6e78",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jctsl_blue",
+      "partColors": [
+        null,
+        "#205a8e",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_ev",
+      "partColors": [
+        null,
+        "#c26c64",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.1,
+        2.24
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        2.38
+      ],
+      "pos": [
+        -1.86,
+        1.29,
+        -0.96
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        2.2
+      ],
+      "pos": [
+        -1.86,
+        1.2,
+        0.96
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.86,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        2.44,
+        -0.96
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.86,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        2.28,
+        0.96
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        4.08,
+        0.04,
+        2.3
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        1.12,
+        0.26
+      ],
+      "pos": [
+        -0.95,
+        0.66,
+        -0.84
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.06,
+        0.03
+      ],
+      "pos": [
+        -0.95,
+        1.06,
+        -0.7
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.74,
+          0.88,
+          -0.8
+        ],
+        [
+          -0.62,
+          0.66,
+          -0.72
+        ],
+        [
+          -0.68,
+          0.48,
+          -0.76
+        ],
+        [
+          -0.76,
+          0.64,
+          -0.8
+        ]
+      ],
+      "r": 0.016,
+      "seg": 4,
+      "mat": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.12,
+        0.18
+      ],
+      "pos": [
+        -0.95,
+        0.16,
+        -0.52
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.36,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        1.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        1.044
+      ],
+      "mat": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.1,
+        2.24
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        4.08,
+        0.04,
+        2.3
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        1.12,
+        0.26
+      ],
+      "pos": [
+        -0.95,
+        0.66,
+        -0.84
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.1,
+        2.24
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        4.08,
+        0.04,
+        2.3
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.084,
+        2.38,
+        0.084
+      ],
+      "pos": [
+        -1.86,
+        1.29,
+        -0.96
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.084,
+        2.2,
+        0.084
+      ],
+      "pos": [
+        -1.86,
+        1.2,
+        0.96
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        1.12,
+        0.26
+      ],
+      "pos": [
+        -0.95,
+        0.66,
+        -0.84
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      1.06,
+      -0.68
+    ]
+  },
+  "notes": "Jaipur e-rickshaw charging bay canopy (4.08x2.54x2.32m) with EV-green steel roof frame, twin charging pedestal cabinets with emissive green status LEDs, coiled cables, and concrete wheel stops."
+}

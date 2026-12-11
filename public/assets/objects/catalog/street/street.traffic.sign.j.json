@@ -1,0 +1,292 @@
+{
+  "id": "street.traffic.sign.j",
+  "label": "Cycle-Track Informatory Sign Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "sign",
+    "cycling",
+    "class:default"
+  ],
+  "bbox": [
+    0.544,
+    2.434,
+    0.324
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#24754b",
+      "roughness": 0.48,
+      "metalness": 0.65
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e6e8a",
+      "roughness": 0.45,
+      "metalness": 0.48
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#f0eee8",
+      "roughness": 0.48,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "jln_cycle_green",
+      "partColors": [
+        null,
+        "#24754b",
+        "#1e6e8a",
+        null
+      ]
+    },
+    {
+      "name": "smart_blue",
+      "partColors": [
+        null,
+        "#205a8c",
+        "#1d5894",
+        null
+      ]
+    },
+    {
+      "name": "eco_emerald",
+      "partColors": [
+        null,
+        "#226b46",
+        "#226b46",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.18
+      ],
+      "pos": [
+        0.0,
+        1.23,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.54,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.044
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.012
+      ],
+      "pos": [
+        -0.11,
+        2.08,
+        0.06
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.012
+      ],
+      "pos": [
+        0.11,
+        2.08,
+        0.06
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.03,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        2.2,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.78,
+        0.042
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.18
+      ],
+      "pos": [
+        0.0,
+        1.23,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.54,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.044
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.78,
+        0.042
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.18
+      ],
+      "pos": [
+        0.0,
+        1.23,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.54,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.044
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Jaipur Smart City JLN Marg / Central Park cycle-track informatory sign post (2.44m high) with green pole, blue square cycle pictogram plate, and white lane sub-plate."
+}

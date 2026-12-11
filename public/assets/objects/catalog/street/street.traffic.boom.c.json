@@ -1,0 +1,389 @@
+{
+  "id": "street.traffic.boom.c",
+  "label": "Counterweighted Steel Drop-Arm Gate",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "boom",
+    "barrier",
+    "class:default"
+  ],
+  "bbox": [
+    3.654,
+    1.204,
+    0.544
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#a8a296",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#3b444c",
+      "roughness": 0.56,
+      "metalness": 0.68
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#46423f",
+      "roughness": 0.68,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "colony_grey_yellow",
+      "partColors": [
+        null,
+        "#3b444c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "society_green",
+      "partColors": [
+        null,
+        "#2a5d42",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_gate",
+      "partColors": [
+        null,
+        "#754832",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.16,
+        0.54
+      ],
+      "pos": [
+        -1.285,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.04,
+        0.08
+      ],
+      "pos": [
+        -1.285,
+        0.68,
+        -0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.04,
+        0.08
+      ],
+      "pos": [
+        -1.285,
+        0.68,
+        0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.36
+      ],
+      "pos": [
+        -1.285,
+        0.98,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        3.4
+      ],
+      "pos": [
+        0.085,
+        0.98,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.34
+      ],
+      "pos": [
+        -1.655,
+        0.98,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.14,
+        0.28
+      ],
+      "pos": [
+        1.685,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.92,
+        0.07
+      ],
+      "pos": [
+        1.685,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.16,
+        0.54
+      ],
+      "pos": [
+        -1.285,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.04,
+        0.08
+      ],
+      "pos": [
+        -1.285,
+        0.68,
+        -0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.04,
+        0.08
+      ],
+      "pos": [
+        -1.285,
+        0.68,
+        0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        3.4
+      ],
+      "pos": [
+        0.085,
+        0.98,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.34
+      ],
+      "pos": [
+        -1.655,
+        0.98,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.14,
+        0.28
+      ],
+      "pos": [
+        1.685,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.92,
+        0.07
+      ],
+      "pos": [
+        1.685,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.16,
+        0.54
+      ],
+      "pos": [
+        -1.285,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        3.4
+      ],
+      "pos": [
+        0.085,
+        0.98,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.34
+      ],
+      "pos": [
+        -1.655,
+        0.98,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.14,
+        0.28
+      ],
+      "pos": [
+        1.685,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Jaipur residential-colony manual counterweighted steel pipe drop-arm barrier (3.68x1.22x0.54m) with twin stanchions, rear drum counterweight, and latch post."
+}

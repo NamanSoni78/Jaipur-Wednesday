@@ -1,0 +1,243 @@
+{
+  "id": "street.traffic.cabinet.b",
+  "label": "Concrete-Plinth Dual Controller Cabinet",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "cabinet",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    1.544,
+    1.473,
+    0.654
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#bec3c6",
+      "roughness": 0.52,
+      "metalness": 0.68
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#3d444a",
+      "roughness": 0.55,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#8f979c",
+      "roughness": 0.38,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_dual",
+      "partColors": [
+        null,
+        "#bec3c6",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_city_blue",
+      "partColors": [
+        null,
+        "#6a88a3",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_beige",
+      "partColors": [
+        null,
+        "#ccc2ae",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.22,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.305
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        1.16,
+        0.48
+      ],
+      "pos": [
+        -0.35,
+        0.8,
+        -0.005
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        1.41,
+        0.005
+      ],
+      "mat": 3,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.16,
+        0.04
+      ],
+      "pos": [
+        -0.1,
+        0.8,
+        0.25
+      ],
+      "mat": 4,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.22,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        1.16,
+        0.48
+      ],
+      "pos": [
+        -0.35,
+        0.8,
+        -0.005
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        1.41,
+        0.005
+      ],
+      "mat": 3,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.22,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        1.16,
+        0.48
+      ],
+      "pos": [
+        -0.35,
+        0.8,
+        -0.005
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Major Jaipur junction twin traffic-signal & CCTV controller cabinet (1.54x1.47x0.66m) on yellow-black striped concrete plinth with shared overhanging rain hood."
+}

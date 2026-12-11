@@ -1,0 +1,304 @@
+{
+  "id": "street.shelter.buspole.d",
+  "label": "Paan-Stained Concrete Plinth Bus Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "transit",
+    "buspole",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.564,
+    2.789,
+    0.564
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_paan_stained_a",
+      "color": "#a89e92",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#34638c",
+      "roughness": 0.62,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#7e4830",
+      "roughness": 0.82,
+      "metalness": 0.48
+    },
+    {
+      "tex": "street/bus_stop_sign_a",
+      "color": "#e8e2d8",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "faded_blue",
+      "partColors": [
+        null,
+        "#34638c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chipped_green",
+      "partColors": [
+        null,
+        "#3d664c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_pink",
+      "partColors": [
+        null,
+        "#b57268",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        null,
+        "#6a6e70",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.26,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.18,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.044,
+        2.35
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.4,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.055
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -2.5
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.072
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        -2.5
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.038
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        180.0,
+        2.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.18,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        2.14,
+        0.05
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.26,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.18,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.044,
+        2.35
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.26,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.18,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.044,
+        2.35
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "notes": "Lived-in Jaipur roadside bus pole (2.78m high) anchored in a heavy 2-tier paan-stained concrete plinth (56cm base) with rusted lower route plate and slightly skewed bus sign."
+}

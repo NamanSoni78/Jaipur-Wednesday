@@ -1,0 +1,327 @@
+{
+  "id": "street.traffic.parking.h",
+  "label": "Roadside Wheel-Clamp Storage Rack",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "parking",
+    "police",
+    "class:default"
+  ],
+  "bbox": [
+    1.184,
+    0.888,
+    0.564
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#343a40",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#e0a61c",
+      "roughness": 0.48,
+      "metalness": 0.62
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "police_yellow_clamps",
+      "partColors": [
+        null,
+        null,
+        "#e0a61c",
+        null
+      ]
+    },
+    {
+      "name": "tow_red_clamps",
+      "partColors": [
+        null,
+        null,
+        "#c2362a",
+        null
+      ]
+    },
+    {
+      "name": "safety_orange_clamps",
+      "partColors": [
+        null,
+        null,
+        "#d66820",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.08,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.82,
+        0.05
+      ],
+      "pos": [
+        -0.5,
+        0.48,
+        -0.14
+      ],
+      "mat": 1,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.82,
+        0.05
+      ],
+      "pos": [
+        -0.5,
+        0.48,
+        0.14
+      ],
+      "mat": 1,
+      "rot": [
+        -14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        0.84,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.48,
+        0.24
+      ],
+      "pos": [
+        -0.3,
+        0.56,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.18,
+        0.26
+      ],
+      "pos": [
+        -0.3,
+        0.48,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.48,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.18,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.08,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.48,
+        0.24
+      ],
+      "pos": [
+        -0.3,
+        0.56,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.18,
+        0.26
+      ],
+      "pos": [
+        -0.3,
+        0.48,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.48,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.18,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.08,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.48,
+        0.24
+      ],
+      "pos": [
+        -0.3,
+        0.56,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.48,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Jaipur Traffic Police no-parking enforcement roadside A-frame rack (1.18x0.88x0.56m) holding 3 bright yellow steel wheel clamps."
+}

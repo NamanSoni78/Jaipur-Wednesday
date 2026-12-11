@@ -1,0 +1,269 @@
+{
+  "id": "street.traffic.cabinet.f",
+  "label": "CCTV-Junction Tall Equipment Cabinet",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "cabinet",
+    "cctv",
+    "utility",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.764,
+    2.579,
+    0.624
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#bcc2c6",
+      "roughness": 0.52,
+      "metalness": 0.68
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2c3c4c",
+      "roughness": 0.48,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2a8",
+      "roughness": 0.38,
+      "metalness": 0.85
+    },
+    {
+      "color": "#22ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#11dd55",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "abhay_command_grey",
+      "partColors": [
+        null,
+        "#bcc2c6",
+        "#2c3c4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_city_blue",
+      "partColors": [
+        null,
+        "#8aa0b2",
+        "#1e4468",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_zone",
+      "partColors": [
+        null,
+        "#cca096",
+        "#8f4e44",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.18,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        1.68,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.14,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        1.93,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        1.54,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.255
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.18,
+        0.04
+      ],
+      "pos": [
+        0.22,
+        1.05,
+        0.28
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.07
+      ],
+      "pos": [
+        0.22,
+        2.03,
+        0.18
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        0.65
+      ],
+      "pos": [
+        -0.2,
+        2.25,
+        -0.18
+      ],
+      "seg": 6,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.18,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        1.68,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.14,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        1.93,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.18,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        1.68,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.22,
+      2.05,
+      0.18
+    ]
+  },
+  "notes": "Jaipur Abhay Command Centre smart-junction tall CCTV & fiber equipment cabinet (0.76x2.58x0.62m) with top fan-cooled hood, green status beacon, and rear camera conduit stub."
+}

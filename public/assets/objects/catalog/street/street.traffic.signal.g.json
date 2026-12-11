@@ -1,0 +1,480 @@
+{
+  "id": "street.traffic.signal.g",
+  "label": "Heritage Pink Junction Traffic Signal",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "signal",
+    "heritage",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.484,
+    4.264,
+    0.775
+  ],
+  "materials": [
+    {
+      "tex": "street/stone_sandstone_jaipur_a",
+      "color": "#c48866",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d47c6e",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#3e3a38",
+      "roughness": 0.68,
+      "metalness": 0.72
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#242220",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#ffaa11",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9900",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#22ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#11dd55",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d47c6e",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "geru_terracotta",
+      "partColors": [
+        null,
+        "#ba5e4a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sandstone_ochre",
+      "partColors": [
+        null,
+        "#c78e5a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.2,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        -0.1454
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.1454
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.088,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.61,
+        -0.1454
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.062,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        2.48,
+        -0.1454
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.0,
+        -0.1454
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.055,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        4.17,
+        -0.1454
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        3.55,
+        -0.0454
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.55,
+        0.1146
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        3.82,
+        0.2396
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        3.915,
+        0.3046
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        3.55,
+        0.2396
+      ],
+      "seg": 6,
+      "mat": 5,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        3.645,
+        0.3046
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        3.28,
+        0.2396
+      ],
+      "seg": 6,
+      "mat": 6,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        3.375,
+        0.3046
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.2,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        -0.1454
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.1454
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.088,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.61,
+        -0.1454
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.062,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        2.48,
+        -0.1454
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.55,
+        0.1146
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.2,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        -0.1454
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.1454
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.062,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        2.48,
+        -0.1454
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.55,
+        0.1146
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      3.82,
+      0.2546
+    ]
+  },
+  "notes": "Walled-City Jaipur (Badi/Choti Chaupar & MI Road) heritage pink-painted junction signal pole (4.26m high) with stepped sandstone plinth, cast-iron decorative collar, finial spire, and 3-aspect emissive head."
+}
