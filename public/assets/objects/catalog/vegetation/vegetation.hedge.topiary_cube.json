@@ -1,0 +1,154 @@
+{
+  "id": "vegetation.hedge.topiary_cube",
+  "label": "Clipped Boxwood Cube Topiary (0.75m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "topiary",
+    "garden",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.8,
+    0.8,
+    0.8
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        "#c7c496",
+        "#c7c496",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        "#9cc495",
+        "#9cc495",
+        null
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        "#b4d6a3",
+        "#b4d6a3",
+        null
+      ]
+    },
+    {
+      "name": "dry_summer",
+      "partColors": [
+        "#d4c38e",
+        "#d4c38e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "pos": [
+        0,
+        0.375,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.4,
+        0.39
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.78
+      ],
+      "pos": [
+        0.39,
+        0.4,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "pos": [
+        0,
+        0.375,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "pos": [
+        0,
+        0.375,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Neatly sheared cube topiary for Jaipur hotel and bungalow lawns."
+}

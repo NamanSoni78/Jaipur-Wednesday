@@ -1,0 +1,364 @@
+{
+  "id": "vegetation.potted.rose_ceramic",
+  "label": "Miniature Rose in Ceramic Pot",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.494,
+    0.759,
+    0.546
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/ceramic_glazed_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/rose_bush_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_blue",
+      "partColors": [
+        "#3a6ea5",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "turquoise_glaze",
+      "partColors": [
+        "#3f8f96",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_crackle",
+      "partColors": [
+        "#f0e8d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_glaze",
+      "partColors": [
+        "#d9a441",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_glaze",
+      "partColors": [
+        "#c46348",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.085,
+          0.002
+        ],
+        [
+          0.137,
+          0.115
+        ],
+        [
+          0.122,
+          0.221
+        ],
+        [
+          0.111,
+          0.24
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.112,
+        0.112,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.215,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.404,
+        0.427
+      ],
+      "pos": [
+        -0.013,
+        0.446,
+        0.026
+      ],
+      "rot": [
+        -7.636,
+        0,
+        6.197
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.397,
+        0.43
+      ],
+      "pos": [
+        -0.016,
+        0.458,
+        -0.016
+      ],
+      "rot": [
+        -12.259,
+        90,
+        -2.577
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.421,
+        0.472
+      ],
+      "pos": [
+        0.007,
+        0.441,
+        0.024
+      ],
+      "rot": [
+        6.949,
+        45,
+        -0.635
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.439,
+        0.435
+      ],
+      "pos": [
+        0.005,
+        0.459,
+        -0.016
+      ],
+      "rot": [
+        9.272,
+        135,
+        0.691
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.343,
+        0.343
+      ],
+      "pos": [
+        0.0,
+        0.565,
+        0.0
+      ],
+      "rot": [
+        78,
+        62,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.247,
+        0.314
+      ],
+      "pos": [
+        0.106,
+        0.491,
+        0.006
+      ],
+      "rot": [
+        14.7,
+        83,
+        9.652
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.091,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.404,
+        0.427
+      ],
+      "pos": [
+        -0.013,
+        0.446,
+        0.026
+      ],
+      "rot": [
+        -7.636,
+        0,
+        6.197
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.397,
+        0.43
+      ],
+      "pos": [
+        -0.016,
+        0.458,
+        -0.016
+      ],
+      "rot": [
+        -12.259,
+        90,
+        -2.577
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.421,
+        0.472
+      ],
+      "pos": [
+        0.007,
+        0.441,
+        0.024
+      ],
+      "rot": [
+        6.949,
+        45,
+        -0.635
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.091,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.437,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.422,
+        0.442
+      ],
+      "pos": [
+        0.0,
+        0.437,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Compact miniature rose in a glazed ceramic pot."
+}

@@ -1,0 +1,471 @@
+{
+  "id": "vegetation.tree.pruned.wire_notched_a",
+  "label": "Wire-Cleared U-Notched Street Tree (5.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "pruned",
+    "exterior",
+    "street",
+    "class:vegetation"
+  ],
+  "bbox": [
+    4.208,
+    5.014,
+    2.193
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        null,
+        "#a5c998",
+        "#a5c998"
+      ]
+    },
+    {
+      "name": "dusty_median",
+      "partColors": [
+        null,
+        "#c9c496",
+        "#c9c496"
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        null,
+        "#bad9a8",
+        "#bad9a8"
+      ]
+    },
+    {
+      "name": "summer_dry",
+      "partColors": [
+        null,
+        "#d4c38a",
+        "#d4c38a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.08,
+        1.3
+      ],
+      "pos": [
+        -0.45,
+        3.05,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        32
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.772,
+        1.624
+      ],
+      "pos": [
+        -1.176,
+        3.763,
+        0.074
+      ],
+      "rot": [
+        8.26,
+        0,
+        2.313
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.707,
+        1.673
+      ],
+      "pos": [
+        -1.195,
+        3.858,
+        0.099
+      ],
+      "rot": [
+        6.212,
+        90,
+        3.942
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.674,
+        1.568
+      ],
+      "pos": [
+        -1.026,
+        3.874,
+        0.101
+      ],
+      "rot": [
+        -6.149,
+        45,
+        -4.592
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.805,
+        1.723
+      ],
+      "pos": [
+        -1.043,
+        3.881,
+        0.059
+      ],
+      "rot": [
+        13.756,
+        135,
+        3.871
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.404,
+        1.404
+      ],
+      "pos": [
+        -1.1,
+        4.276,
+        0.0
+      ],
+      "rot": [
+        78,
+        58,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.708,
+        1.724
+      ],
+      "pos": [
+        1.14,
+        3.845,
+        0.011
+      ],
+      "rot": [
+        -9.648,
+        0,
+        5.765
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.654,
+        1.711
+      ],
+      "pos": [
+        1.186,
+        3.809,
+        0.029
+      ],
+      "rot": [
+        10.51,
+        90,
+        7.706
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.73,
+        1.653
+      ],
+      "pos": [
+        1.082,
+        3.852,
+        -0.056
+      ],
+      "rot": [
+        2.472,
+        45,
+        -6.506
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.737,
+        1.699
+      ],
+      "pos": [
+        1.163,
+        3.785,
+        0.077
+      ],
+      "rot": [
+        7.901,
+        135,
+        6.258
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.404,
+        1.404
+      ],
+      "pos": [
+        1.1,
+        4.276,
+        0.0
+      ],
+      "rot": [
+        78,
+        30,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.8,
+        1.7
+      ],
+      "pos": [
+        -1.1,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.728,
+        1.632
+      ],
+      "pos": [
+        -1.1,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.8,
+        1.7
+      ],
+      "pos": [
+        1.1,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.728,
+        1.632
+      ],
+      "pos": [
+        1.1,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        1.6
+      ],
+      "pos": [
+        -1.0,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.632,
+        1.536
+      ],
+      "pos": [
+        -1.0,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        1.6
+      ],
+      "pos": [
+        1.0,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.632,
+        1.536
+      ],
+      "pos": [
+        1.0,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Authentic Jaipur street tree pruned with a deep U-notch through the crown for overhead power lines!"
+}

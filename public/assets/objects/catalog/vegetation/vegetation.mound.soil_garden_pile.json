@@ -1,0 +1,144 @@
+{
+  "id": "vegetation.mound.soil_garden_pile",
+  "label": "Dark Garden Soil Pile (1.3m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "mound",
+    "sand",
+    "soil",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.32,
+    0.47,
+    1.32
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "rajasthan_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "riverbed_pale",
+      "partColors": [
+        "#e3d5ba"
+      ]
+    },
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#a89478"
+      ]
+    },
+    {
+      "name": "red_earth",
+      "partColors": [
+        "#c78566"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cone",
+      "size": [
+        0.65,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.423,
+        0.331
+      ],
+      "pos": [
+        0.208,
+        0.166,
+        0.117
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.358,
+        0.276
+      ],
+      "pos": [
+        -0.182,
+        0.138,
+        -0.143
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cone",
+      "size": [
+        0.65,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.423,
+        0.331
+      ],
+      "pos": [
+        0.208,
+        0.166,
+        0.117
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cone",
+      "size": [
+        0.65,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Fresh dark garden loam heap delivered for park planting."
+}

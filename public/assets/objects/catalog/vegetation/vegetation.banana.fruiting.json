@@ -1,0 +1,378 @@
+{
+  "id": "vegetation.banana.fruiting",
+  "label": "Fruiting Banana Plant (3.0m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "banana",
+    "tropical",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    2.195,
+    2.973,
+    2.669
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_bamboo_a",
+      "color": "#a8b87a",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/banana_leaf_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#6e283b",
+      "roughness": 0.7,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        null,
+        "#9ec79b",
+        null
+      ]
+    },
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        null,
+        "#cfc99b",
+        null
+      ]
+    },
+    {
+      "name": "fresh_green",
+      "partColors": [
+        null,
+        "#bad9a8",
+        null
+      ]
+    },
+    {
+      "name": "pre_monsoon_dry",
+      "partColors": [
+        null,
+        "#d8c78f",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.13,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        0.95,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.63
+      ],
+      "rot": [
+        38,
+        0.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        0.493,
+        1.86,
+        0.393
+      ],
+      "rot": [
+        65,
+        51.429,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        0.614,
+        2.12,
+        -0.14
+      ],
+      "rot": [
+        38,
+        102.857,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        0.273,
+        1.86,
+        -0.568
+      ],
+      "rot": [
+        65,
+        154.286,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        -0.273,
+        2.12,
+        -0.568
+      ],
+      "rot": [
+        38,
+        205.714,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        -0.614,
+        1.86,
+        -0.14
+      ],
+      "rot": [
+        65,
+        257.143,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        -0.493,
+        2.12,
+        0.393
+      ],
+      "rot": [
+        38,
+        308.571,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.11,
+        0.32
+      ],
+      "pos": [
+        0.22,
+        1.72,
+        0.0
+      ],
+      "rot": [
+        180,
+        0,
+        12
+      ],
+      "seg": 6,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.13,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        0.95,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.63
+      ],
+      "rot": [
+        38,
+        0.0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        0.614,
+        2.12,
+        -0.14
+      ],
+      "rot": [
+        38,
+        102.857,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        -0.273,
+        2.12,
+        -0.568
+      ],
+      "rot": [
+        38,
+        205.714,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.5
+      ],
+      "pos": [
+        -0.493,
+        2.12,
+        0.393
+      ],
+      "rot": [
+        38,
+        308.571,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.13,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        0.95,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.175,
+        1.35
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.088,
+        1.296
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Mature banana plant with hanging green fruit bunch & purple flower heart."
+}

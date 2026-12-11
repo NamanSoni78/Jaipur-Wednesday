@@ -1,0 +1,339 @@
+{
+  "id": "vegetation.flowerbed.rose_circle",
+  "label": "Circular Rose Island Bed (1.6m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "flowerbed",
+    "garden",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.68,
+    1.25,
+    1.68
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/sandstone_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/rose_bush_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "peak_bloom",
+      "partColors": [
+        "#ffffff",
+        null,
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "jaipur_pink_curb",
+      "partColors": [
+        "#d98a96",
+        null,
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "chuna_white_curb",
+      "partColors": [
+        "#ece6d8",
+        null,
+        "#f5e2b8"
+      ]
+    },
+    {
+      "name": "weathered_dust",
+      "partColors": [
+        "#c7b8a3",
+        null,
+        "#dfd2aa"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.8,
+        0.83,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.106,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.72,
+        0.72,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.176,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.477,
+        0.577
+      ],
+      "pos": [
+        0.038,
+        0.493,
+        -0.083
+      ],
+      "rot": [
+        1.938,
+        0,
+        -1.329
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.482,
+        0.573
+      ],
+      "pos": [
+        0.014,
+        0.493,
+        -0.046
+      ],
+      "rot": [
+        10.837,
+        90,
+        -7.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.358,
+        0.571
+      ],
+      "pos": [
+        0.024,
+        0.495,
+        -0.077
+      ],
+      "rot": [
+        -7.561,
+        45,
+        -1.586
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.355,
+        0.571
+      ],
+      "pos": [
+        0.006,
+        0.474,
+        0.07
+      ],
+      "rot": [
+        -13.016,
+        135,
+        -7.924
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.148,
+        1.148
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "rot": [
+        78,
+        63,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.816,
+        0.399
+      ],
+      "pos": [
+        0.4,
+        0.414,
+        0.24
+      ],
+      "rot": [
+        -3.299,
+        106,
+        1.916
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.8,
+        0.83,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.106,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.477,
+        0.577
+      ],
+      "pos": [
+        0.038,
+        0.493,
+        -0.083
+      ],
+      "rot": [
+        1.938,
+        0,
+        -1.329
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.482,
+        0.573
+      ],
+      "pos": [
+        0.014,
+        0.493,
+        -0.046
+      ],
+      "rot": [
+        10.837,
+        90,
+        -7.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.358,
+        0.571
+      ],
+      "pos": [
+        0.024,
+        0.495,
+        -0.077
+      ],
+      "rot": [
+        -7.561,
+        45,
+        -1.586
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.8,
+        0.83,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.106,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.472,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.446,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.413,
+        0.595
+      ],
+      "pos": [
+        0.0,
+        0.446,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Circular stone-edged rose garden island."
+}

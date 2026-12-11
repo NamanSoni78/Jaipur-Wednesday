@@ -1,0 +1,350 @@
+{
+  "id": "vegetation.treeguard.sandstone_jaali",
+  "label": "Carved Jaipur Sandstone Jaali Tree Guard (1.5m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "treeguard",
+    "heritage",
+    "jaipur",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.1,
+    1.51,
+    1.1
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/sandstone_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/jaali_lattice_cutout",
+      "color": "#e6a89c",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_raw",
+      "partColors": [
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#4f7d52",
+        "#4f7d52"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "rusted_aged",
+      "partColors": [
+        "#9e6548",
+        "#8f5b40"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e8e2d5",
+        "#e8e2d5"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        -0.48,
+        0.7,
+        -0.48
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.06
+      ],
+      "pos": [
+        -0.48,
+        1.44,
+        -0.48
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        -0.48,
+        0.7,
+        0.48
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.06
+      ],
+      "pos": [
+        -0.48,
+        1.44,
+        0.48
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        0.48,
+        0.7,
+        -0.48
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.06
+      ],
+      "pos": [
+        0.48,
+        1.44,
+        -0.48
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        0.48,
+        0.7,
+        0.48
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.06
+      ],
+      "pos": [
+        0.48,
+        1.44,
+        0.48
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.14,
+        1.08
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.15
+      ],
+      "pos": [
+        0,
+        0.72,
+        0.48
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.15
+      ],
+      "pos": [
+        0.48,
+        0.72,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.14,
+        1.08
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.15
+      ],
+      "pos": [
+        0,
+        0.72,
+        0.48
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.15
+      ],
+      "pos": [
+        0.48,
+        0.72,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        -0.48,
+        0.7,
+        -0.48
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        -0.48,
+        0.7,
+        0.48
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        0.48,
+        0.7,
+        -0.48
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.4,
+        0.12
+      ],
+      "pos": [
+        0.48,
+        0.7,
+        0.48
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        1.4,
+        1.04
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Heritage MI Road / Walled City carved pink sandstone tree guard with pierced jaali panels and corner finials."
+}

@@ -1,0 +1,156 @@
+{
+  "id": "vegetation.pot.terracotta_bowl",
+  "label": "Shallow Terracotta Lotus/Bonsai Bowl",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "terracotta",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.498,
+    0.19,
+    0.498
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.156,
+          0.002
+        ],
+        [
+          0.212,
+          0.151
+        ],
+        [
+          0.239,
+          0.158
+        ],
+        [
+          0.239,
+          0.178
+        ],
+        [
+          0.202,
+          0.18
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.198,
+        0.198,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.155,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.156,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.156,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Wide shallow earthen bowl for bonsai, succulents, or water lilies."
+}

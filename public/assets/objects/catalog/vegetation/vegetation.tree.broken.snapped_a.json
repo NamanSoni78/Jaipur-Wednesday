@@ -1,0 +1,302 @@
+{
+  "id": "vegetation.tree.broken.snapped_a",
+  "label": "Storm-Snapped Street Tree",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "dead",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    5.22,
+    2.772,
+    2.556
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/dry_twigs_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#ffffff",
+        "#d8d0c4"
+      ]
+    },
+    {
+      "name": "charred_grey",
+      "partColors": [
+        "#9e968e",
+        "#9e948a"
+      ]
+    },
+    {
+      "name": "dusty_brown",
+      "partColors": [
+        "#c7b299",
+        "#b8a088"
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#d4be96",
+        "#c2aa84"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.24,
+        2.2
+      ],
+      "pos": [
+        -0.8,
+        1.228,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.17,
+        0.45
+      ],
+      "pos": [
+        -0.8,
+        2.548,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -18
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.16,
+        2.8
+      ],
+      "pos": [
+        0.45,
+        1.078,
+        0.08
+      ],
+      "rot": [
+        0,
+        0,
+        -68
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.005,
+        1.329
+      ],
+      "pos": [
+        1.519,
+        0.914,
+        0.085
+      ],
+      "rot": [
+        -10.868,
+        0,
+        2.615
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.186,
+        1.344
+      ],
+      "pos": [
+        1.531,
+        0.961,
+        0.163
+      ],
+      "rot": [
+        -2.739,
+        90,
+        1.705
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.209,
+        1.379
+      ],
+      "pos": [
+        1.511,
+        0.954,
+        0.222
+      ],
+      "rot": [
+        12.299,
+        45,
+        7.071
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.078,
+        1.44
+      ],
+      "pos": [
+        1.601,
+        1.017,
+        0.177
+      ],
+      "rot": [
+        0.841,
+        135,
+        1.686
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.716,
+        1.716
+      ],
+      "pos": [
+        1.5,
+        1.37,
+        0.1
+      ],
+      "rot": [
+        78,
+        39,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.24,
+        2.2
+      ],
+      "pos": [
+        -0.8,
+        1.228,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.16,
+        2.8
+      ],
+      "pos": [
+        0.45,
+        1.078,
+        0.08
+      ],
+      "rot": [
+        0,
+        0,
+        -68
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        1.4
+      ],
+      "pos": [
+        1.5,
+        0.978,
+        0.1
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.24,
+        2.2
+      ],
+      "pos": [
+        -0.8,
+        1.228,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.16,
+        2.8
+      ],
+      "pos": [
+        0.45,
+        1.078,
+        0.08
+      ],
+      "rot": [
+        0,
+        0,
+        -68
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Monsoon storm-snapped trunk with broken upper half resting beside base."
+}

@@ -1,0 +1,409 @@
+{
+  "id": "vegetation.potted.money_plant_mosspole",
+  "label": "Money Plant on Moss Pole (Terracotta)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.675,
+    1.423,
+    0.678
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/fern_vine_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/bamboo_weave_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.116,
+          0.002
+        ],
+        [
+          0.156,
+          0.269
+        ],
+        [
+          0.177,
+          0.282
+        ],
+        [
+          0.177,
+          0.318
+        ],
+        [
+          0.15,
+          0.32
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.146,
+        0.146,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.295,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.83,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.494,
+        1.022
+      ],
+      "pos": [
+        -0.018,
+        0.88,
+        0.012
+      ],
+      "rot": [
+        -8.033,
+        0,
+        -7.23
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.523,
+        0.974
+      ],
+      "pos": [
+        -0.029,
+        0.822,
+        -0.005
+      ],
+      "rot": [
+        12.588,
+        90,
+        -7.465
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.492,
+        1.014
+      ],
+      "pos": [
+        -0.03,
+        0.834,
+        -0.022
+      ],
+      "rot": [
+        4.631,
+        45,
+        -2.516
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.498,
+        0.937
+      ],
+      "pos": [
+        0.015,
+        0.819,
+        0.026
+      ],
+      "rot": [
+        -2.177,
+        135,
+        2.619
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.406,
+        0.406
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.0
+      ],
+      "rot": [
+        78,
+        71,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.287,
+        0.68
+      ],
+      "pos": [
+        0.129,
+        0.677,
+        0.009
+      ],
+      "rot": [
+        17.023,
+        168,
+        4.663
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.116,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.83,
+        0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.494,
+        1.022
+      ],
+      "pos": [
+        -0.018,
+        0.88,
+        0.012
+      ],
+      "rot": [
+        -8.033,
+        0,
+        -7.23
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.523,
+        0.974
+      ],
+      "pos": [
+        -0.029,
+        0.822,
+        -0.005
+      ],
+      "rot": [
+        12.588,
+        90,
+        -7.465
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.492,
+        1.014
+      ],
+      "pos": [
+        -0.03,
+        0.834,
+        -0.022
+      ],
+      "rot": [
+        4.631,
+        45,
+        -2.516
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.116,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.997
+      ],
+      "pos": [
+        0.0,
+        0.851,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.499,
+        0.958
+      ],
+      "pos": [
+        0.0,
+        0.851,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Epipremnum aureum climbing a coir moss pole — staple of Indian verandas."
+}

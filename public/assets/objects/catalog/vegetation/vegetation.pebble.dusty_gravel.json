@@ -1,0 +1,119 @@
+{
+  "id": "vegetation.pebble.dusty_gravel",
+  "label": "Dusty Roadside Gravel Verge Patch (1.5m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pebble",
+    "ground",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.52,
+    0.066,
+    1.52
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/soil_dusty_a",
+      "color": "#d4c4a8",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b5ad"
+      ]
+    },
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#d9a29c"
+      ]
+    },
+    {
+      "name": "iron_brown",
+      "partColors": [
+        "#b58d72"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.69,
+        0.75,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.39,
+        0.51,
+        0.056
+      ],
+      "pos": [
+        0.21,
+        0.028,
+        -0.15
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.69,
+        0.75,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.69,
+        0.75,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Loose sandy gravel verge patch transitioning road to dirt."
+}

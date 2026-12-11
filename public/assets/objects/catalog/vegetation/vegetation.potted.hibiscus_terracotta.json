@@ -1,0 +1,368 @@
+{
+  "id": "vegetation.potted.hibiscus_terracotta",
+  "label": "Blooming Hibiscus in Terracotta Pot",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.994,
+    1.379,
+    0.967
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hibiscus_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.143,
+          0.002
+        ],
+        [
+          0.193,
+          0.319
+        ],
+        [
+          0.218,
+          0.334
+        ],
+        [
+          0.218,
+          0.378
+        ],
+        [
+          0.185,
+          0.38
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.181,
+        0.181,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.355,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.747,
+        0.855
+      ],
+      "pos": [
+        -0.017,
+        0.807,
+        0.036
+      ],
+      "rot": [
+        -0.066,
+        0,
+        -7.958
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.718,
+        0.889
+      ],
+      "pos": [
+        -0.031,
+        0.767,
+        0.024
+      ],
+      "rot": [
+        12.736,
+        90,
+        0.251
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.775,
+        0.82
+      ],
+      "pos": [
+        0.044,
+        0.808,
+        -0.035
+      ],
+      "rot": [
+        5.871,
+        45,
+        5.648
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.728,
+        0.884
+      ],
+      "pos": [
+        0.023,
+        0.756,
+        -0.028
+      ],
+      "rot": [
+        -13.121,
+        135,
+        2.562
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.608,
+        0.608
+      ],
+      "pos": [
+        0.0,
+        1.016,
+        0.0
+      ],
+      "rot": [
+        78,
+        77,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.555,
+        0.697
+      ],
+      "pos": [
+        0.205,
+        0.789,
+        0.047
+      ],
+      "rot": [
+        3.419,
+        161,
+        -3.526
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.143,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.747,
+        0.855
+      ],
+      "pos": [
+        -0.017,
+        0.807,
+        0.036
+      ],
+      "rot": [
+        -0.066,
+        0,
+        -7.958
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.718,
+        0.889
+      ],
+      "pos": [
+        -0.031,
+        0.767,
+        0.024
+      ],
+      "rot": [
+        12.736,
+        90,
+        0.251
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.775,
+        0.82
+      ],
+      "pos": [
+        0.044,
+        0.808,
+        -0.035
+      ],
+      "rot": [
+        5.871,
+        45,
+        5.648
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.143,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.77,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.749,
+        0.845
+      ],
+      "pos": [
+        0.0,
+        0.77,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Red Jaswandi hibiscus shrub in a large clay gamla."
+}

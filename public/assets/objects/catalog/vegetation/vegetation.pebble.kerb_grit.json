@@ -1,0 +1,119 @@
+{
+  "id": "vegetation.pebble.kerb_grit",
+  "label": "Kerbside Grit & Stone Scatter (1.2m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pebble",
+    "ground",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.22,
+    0.066,
+    1.22
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/rock_river_a",
+      "color": "#c4bab0",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b5ad"
+      ]
+    },
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#d9a29c"
+      ]
+    },
+    {
+      "name": "iron_brown",
+      "partColors": [
+        "#b58d72"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.552,
+        0.6,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.312,
+        0.408,
+        0.056
+      ],
+      "pos": [
+        0.168,
+        0.028,
+        -0.12
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.552,
+        0.6,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.552,
+        0.6,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Accumulated gravel and grit along roadside gutters."
+}

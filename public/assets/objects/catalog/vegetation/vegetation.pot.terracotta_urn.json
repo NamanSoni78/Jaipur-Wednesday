@@ -1,0 +1,156 @@
+{
+  "id": "vegetation.pot.terracotta_urn",
+  "label": "Tall Terracotta Amphora Urn (0.68m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "terracotta",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.44,
+    0.69,
+    0.44
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.116,
+          0.002
+        ],
+        [
+          0.088,
+          0.109
+        ],
+        [
+          0.21,
+          0.374
+        ],
+        [
+          0.151,
+          0.585
+        ],
+        [
+          0.185,
+          0.68
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.181,
+        0.181,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.655,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.189,
+        0.126,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.34,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.189,
+        0.126,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.34,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Sculpted Rajasthani terracotta garden urn for haveli niches."
+}

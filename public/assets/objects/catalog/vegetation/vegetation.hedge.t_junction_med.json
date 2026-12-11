@@ -1,0 +1,195 @@
+{
+  "id": "vegetation.hedge.t_junction_med",
+  "label": "Trimmed Hedge T-Junction (1.0m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.42,
+    1.01,
+    1.47
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        "#c7c496",
+        "#c7c496",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        "#9cc495",
+        "#9cc495",
+        null
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        "#b4d6a3",
+        "#b4d6a3",
+        null
+      ]
+    },
+    {
+      "name": "dry_summer",
+      "partColors": [
+        "#d4c38e",
+        "#d4c38e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        1.0,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.22
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        1.0,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.5,
+        0.25
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.3,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.52,
+        -0.46
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.9
+      ],
+      "pos": [
+        0.24,
+        0.52,
+        0.25
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        1.0,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.22
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        1.0,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.5,
+        0.25
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        1.0,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.5,
+        -0.22
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        1.0,
+        0.95
+      ],
+      "pos": [
+        0,
+        0.5,
+        0.25
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "T-junction modular hedge for formal Jaipur Bagh / park path intersections."
+}

@@ -1,0 +1,358 @@
+{
+  "id": "vegetation.potted.bamboo_potted",
+  "label": "Lucky/Dwarf Bamboo in Square Planter",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.808,
+    1.577,
+    0.939
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/ceramic_glazed_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/bamboo_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_blue",
+      "partColors": [
+        "#3a6ea5",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "turquoise_glaze",
+      "partColors": [
+        "#3f8f96",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_crackle",
+      "partColors": [
+        "#f0e8d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_glaze",
+      "partColors": [
+        "#d9a441",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_glaze",
+      "partColors": [
+        "#c46348",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.35,
+        0.352,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.176,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.056,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.372,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.163,
+        0.163,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.375,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.61,
+        1.128
+      ],
+      "pos": [
+        -0.006,
+        0.927,
+        0.035
+      ],
+      "rot": [
+        -8.741,
+        0,
+        5.282
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.61,
+        1.157
+      ],
+      "pos": [
+        0.026,
+        0.931,
+        -0.022
+      ],
+      "rot": [
+        8.655,
+        90,
+        5.523
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.569,
+        1.062
+      ],
+      "pos": [
+        -0.01,
+        0.939,
+        0.0
+      ],
+      "rot": [
+        -9.704,
+        45,
+        5.381
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.567,
+        1.192
+      ],
+      "pos": [
+        -0.013,
+        0.87,
+        -0.015
+      ],
+      "rot": [
+        -12.586,
+        135,
+        7.739
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.484,
+        0.484
+      ],
+      "pos": [
+        0.0,
+        1.236,
+        0.0
+      ],
+      "rot": [
+        78,
+        80,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.434,
+        0.794
+      ],
+      "pos": [
+        0.155,
+        0.645,
+        0.003
+      ],
+      "rot": [
+        16.142,
+        14,
+        4.317
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.4,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.61,
+        1.128
+      ],
+      "pos": [
+        -0.006,
+        0.927,
+        0.035
+      ],
+      "rot": [
+        -8.741,
+        0,
+        5.282
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.61,
+        1.157
+      ],
+      "pos": [
+        0.026,
+        0.931,
+        -0.022
+      ],
+      "rot": [
+        8.655,
+        90,
+        5.523
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.569,
+        1.062
+      ],
+      "pos": [
+        -0.01,
+        0.939,
+        0.0
+      ],
+      "rot": [
+        -9.704,
+        45,
+        5.381
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.4,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.914,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.595,
+        1.104
+      ],
+      "pos": [
+        0.0,
+        0.914,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Slender dwarf bamboo stalks in a square glazed lobby planter."
+}

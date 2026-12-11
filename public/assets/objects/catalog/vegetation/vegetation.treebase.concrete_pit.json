@@ -1,0 +1,171 @@
+{
+  "id": "vegetation.treebase.concrete_pit",
+  "label": "Concrete Kerb Square Sidewalk Tree Pit (1.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "treebase",
+    "street",
+    "ground",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.42,
+    0.13,
+    1.42
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/cement_planter_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_earth",
+      "partColors": [
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "damp_watered",
+      "partColors": [
+        "#a89680",
+        "#8a7866"
+      ]
+    },
+    {
+      "name": "chuna_brick",
+      "partColors": [
+        "#e6dfd1",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a96",
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        1.24
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.12,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.64
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        1.16
+      ],
+      "pos": [
+        0.64,
+        0.06,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        1.24
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.12,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.64
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        1.16
+      ],
+      "pos": [
+        0.64,
+        0.06,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.12,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Paved sidewalk square concrete tree pit framing urban street trees."
+}

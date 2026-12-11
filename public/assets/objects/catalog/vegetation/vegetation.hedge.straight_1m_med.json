@@ -1,0 +1,272 @@
+{
+  "id": "vegetation.hedge.straight_1m_med",
+  "label": "Trimmed Hedge 1M Med (1.0m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "modular",
+    "garden",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.29,
+    1.01,
+    0.53
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        "#c7c496",
+        "#c7c496",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        "#9cc495",
+        "#9cc495",
+        null
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        "#b4d6a3",
+        "#b4d6a3",
+        null
+      ]
+    },
+    {
+      "name": "dry_summer",
+      "partColors": [
+        "#d4c38e",
+        "#d4c38e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.51
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.88,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.49,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.08,
+        0.37
+      ],
+      "pos": [
+        0,
+        0.96,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.85
+      ],
+      "pos": [
+        -0.36,
+        0.52,
+        0.23
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.85
+      ],
+      "pos": [
+        -0.36,
+        0.52,
+        -0.23
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.23
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        -0.23
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.85
+      ],
+      "pos": [
+        0.36,
+        0.52,
+        0.23
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.85
+      ],
+      "pos": [
+        0.36,
+        0.52,
+        -0.23
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.95,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.525,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        0.85
+      ],
+      "pos": [
+        0,
+        0.52,
+        0.234
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.0,
+        0.45
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Modular 1.0m x 1.0m sheared Duranta/Ficus garden hedge common in Jaipur parks & bungalows; soil base + tapered shear top + alpha-leaf fringe."
+}

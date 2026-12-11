@@ -1,0 +1,187 @@
+{
+  "id": "vegetation.weed.crack_corner",
+  "label": "L-Shaped Kerb Crack Weeds",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "weed",
+    "ground",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.13,
+    0.512,
+    1.16
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/weed_crack_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        "#c4c28f"
+      ]
+    },
+    {
+      "name": "dry_straw",
+      "partColors": [
+        "#d9c68a"
+      ]
+    },
+    {
+      "name": "monsoon_green",
+      "partColors": [
+        "#94bd84"
+      ]
+    },
+    {
+      "name": "mixed_jaipur",
+      "partColors": [
+        "#b8c28c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.24
+      ],
+      "pos": [
+        0.18,
+        0.319,
+        -0.22
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.24
+      ],
+      "pos": [
+        -0.22,
+        0.319,
+        0.18
+      ],
+      "rot": [
+        -10,
+        90,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.45,
+        0.264
+      ],
+      "pos": [
+        -0.18,
+        0.193,
+        -0.18
+      ],
+      "rot": [
+        -10,
+        45,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.24
+      ],
+      "pos": [
+        0.18,
+        0.319,
+        -0.22
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.24
+      ],
+      "pos": [
+        -0.22,
+        0.319,
+        0.18
+      ],
+      "rot": [
+        -10,
+        90,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.24
+      ],
+      "pos": [
+        0.18,
+        0.319,
+        -0.22
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.24
+      ],
+      "pos": [
+        -0.22,
+        0.319,
+        0.18
+      ],
+      "rot": [
+        -10,
+        90,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Roadside weeds growing in the 90-degree joint between kerb and asphalt."
+}

@@ -1,0 +1,118 @@
+{
+  "id": "vegetation.litter.courtyard_mat",
+  "label": "Courtyard Fallen Leaves Mat (1.8m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "litter",
+    "ground",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.82,
+    0.052,
+    1.82
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/leaf_litter_a",
+      "color": "#e0cfa8",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "parched_brown",
+      "partColors": [
+        "#c7ab88"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#bfb8a8"
+      ]
+    },
+    {
+      "name": "autumn_gold",
+      "partColors": [
+        "#dec482"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.81,
+        0.9,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.504,
+        0.648,
+        0.042
+      ],
+      "pos": [
+        0.216,
+        0.021,
+        0.144
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.828,
+        0.9,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.828,
+        0.9,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Wide thin mat of blown dry leaves in an un-swept haveli corner."
+}

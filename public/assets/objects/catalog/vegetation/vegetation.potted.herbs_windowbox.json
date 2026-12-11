@@ -1,0 +1,321 @@
+{
+  "id": "vegetation.potted.herbs_windowbox",
+  "label": "Kitchen Herb Window Box (0.75m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.845,
+    0.545,
+    0.339
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/tulsi_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.705,
+        0.189,
+        0.235
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.033,
+        0.255
+      ],
+      "pos": [
+        0,
+        0.204,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.04,
+        0.209
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.315,
+        0.32
+      ],
+      "pos": [
+        -0.255,
+        0.354,
+        0
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.32
+      ],
+      "pos": [
+        -0.255,
+        0.354,
+        0
+      ],
+      "rot": [
+        -10,
+        82,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.315,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.354,
+        0
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.354,
+        0
+      ],
+      "rot": [
+        -10,
+        82,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.315,
+        0.32
+      ],
+      "pos": [
+        0.255,
+        0.354,
+        0
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.32
+      ],
+      "pos": [
+        0.255,
+        0.354,
+        0
+      ],
+      "rot": [
+        -10,
+        82,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.22,
+        0.255
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.72,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.354,
+        0
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.69,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.354,
+        0
+      ],
+      "rot": [
+        12,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.22,
+        0.255
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.72,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.354,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Coriander, mint, and basil kitchen herb box for sunny sills."
+}

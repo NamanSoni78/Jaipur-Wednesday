@@ -1,0 +1,118 @@
+{
+  "id": "vegetation.litter.peepal_drift",
+  "label": "Dense Peepal Leaf Drift (1.6m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "litter",
+    "ground",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.62,
+    0.094,
+    1.62
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/leaf_litter_a",
+      "color": "#d9c4a3",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "parched_brown",
+      "partColors": [
+        "#c7ab88"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#bfb8a8"
+      ]
+    },
+    {
+      "name": "autumn_gold",
+      "partColors": [
+        "#dec482"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.72,
+        0.8,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.448,
+        0.576,
+        0.084
+      ],
+      "pos": [
+        0.192,
+        0.042,
+        0.128
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.736,
+        0.8,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.736,
+        0.8,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Thick winter drift of crisp dried Peepal leaves."
+}

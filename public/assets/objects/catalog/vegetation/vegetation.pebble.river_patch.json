@@ -1,0 +1,119 @@
+{
+  "id": "vegetation.pebble.river_patch",
+  "label": "River-Pebble Garden Patch (1.1m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pebble",
+    "ground",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.12,
+    0.066,
+    1.12
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/rock_river_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b5ad"
+      ]
+    },
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#d9a29c"
+      ]
+    },
+    {
+      "name": "iron_brown",
+      "partColors": [
+        "#b58d72"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.506,
+        0.55,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.286,
+        0.374,
+        0.056
+      ],
+      "pos": [
+        0.154,
+        0.028,
+        -0.11
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.506,
+        0.55,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.506,
+        0.55,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Smooth rounded river-pebble ornamental patch for resort walkways."
+}

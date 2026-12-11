@@ -1,0 +1,190 @@
+{
+  "id": "vegetation.tree.broken.fallen_log_a",
+  "label": "Fallen Dead Tree Log",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "dead",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.434,
+    0.971,
+    0.852
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/dry_twigs_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#ffffff",
+        "#d8d0c4"
+      ]
+    },
+    {
+      "name": "charred_grey",
+      "partColors": [
+        "#9e968e",
+        "#9e948a"
+      ]
+    },
+    {
+      "name": "dusty_brown",
+      "partColors": [
+        "#c7b299",
+        "#b8a088"
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#d4be96",
+        "#c2aa84"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.23,
+        3.4
+      ],
+      "pos": [
+        0,
+        0.289,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        88
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.1,
+        0.85
+      ],
+      "pos": [
+        0.7,
+        0.619,
+        0.18
+      ],
+      "rot": [
+        28,
+        0,
+        -35
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.08,
+        0.7
+      ],
+      "pos": [
+        -0.6,
+        0.549,
+        -0.22
+      ],
+      "rot": [
+        -32,
+        0,
+        30
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.23,
+        3.4
+      ],
+      "pos": [
+        0,
+        0.289,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        88
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.1,
+        0.85
+      ],
+      "pos": [
+        0.7,
+        0.619,
+        0.18
+      ],
+      "rot": [
+        28,
+        0,
+        -35
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.23,
+        3.4
+      ],
+      "pos": [
+        0,
+        0.289,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        88
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Fallen sun-bleached timber log with two broken branch stubs."
+}

@@ -1,0 +1,364 @@
+{
+  "id": "vegetation.potted.ficus_bonsai",
+  "label": "Ficus Bonsai in Ceramic Dish",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.54,
+    0.685,
+    0.586
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/ceramic_glazed_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/peepal_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_blue",
+      "partColors": [
+        "#3a6ea5",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "turquoise_glaze",
+      "partColors": [
+        "#3f8f96",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_crackle",
+      "partColors": [
+        "#f0e8d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_glaze",
+      "partColors": [
+        "#d9a441",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_glaze",
+      "partColors": [
+        "#c46348",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.124,
+          0.002
+        ],
+        [
+          0.2,
+          0.067
+        ],
+        [
+          0.179,
+          0.129
+        ],
+        [
+          0.162,
+          0.14
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.163,
+        0.163,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.115,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.476,
+        0.528
+      ],
+      "pos": [
+        0.001,
+        0.358,
+        -0.005
+      ],
+      "rot": [
+        3.53,
+        0,
+        1.938
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.482,
+        0.548
+      ],
+      "pos": [
+        0.013,
+        0.349,
+        -0.004
+      ],
+      "rot": [
+        -2.21,
+        90,
+        1.043
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.497,
+        0.539
+      ],
+      "pos": [
+        0.011,
+        0.355,
+        0.016
+      ],
+      "rot": [
+        12.175,
+        45,
+        -3.505
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.504,
+        0.557
+      ],
+      "pos": [
+        0.025,
+        0.375,
+        0.022
+      ],
+      "rot": [
+        -1.676,
+        135,
+        -3.37
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.406,
+        0.406
+      ],
+      "pos": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "rot": [
+        78,
+        19,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.292,
+        0.365
+      ],
+      "pos": [
+        0.14,
+        0.262,
+        0.015
+      ],
+      "rot": [
+        11.112,
+        39,
+        1.954
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.133,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.476,
+        0.528
+      ],
+      "pos": [
+        0.001,
+        0.358,
+        -0.005
+      ],
+      "rot": [
+        3.53,
+        0,
+        1.938
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.482,
+        0.548
+      ],
+      "pos": [
+        0.013,
+        0.349,
+        -0.004
+      ],
+      "rot": [
+        -2.21,
+        90,
+        1.043
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.497,
+        0.539
+      ],
+      "pos": [
+        0.011,
+        0.355,
+        0.016
+      ],
+      "rot": [
+        12.175,
+        45,
+        -3.505
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.133,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.373,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.499,
+        0.518
+      ],
+      "pos": [
+        0.0,
+        0.373,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Sculpted miniature Ficus bonsai for reception desks & courtyards."
+}

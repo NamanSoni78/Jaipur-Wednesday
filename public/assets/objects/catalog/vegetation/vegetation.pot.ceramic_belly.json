@@ -1,0 +1,153 @@
+{
+  "id": "vegetation.pot.ceramic_belly",
+  "label": "Glazed Ceramic Belly Pot (0.38m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "ceramic",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    0.37,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/ceramic_glazed_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_blue",
+      "partColors": [
+        "#3a6ea5",
+        null
+      ]
+    },
+    {
+      "name": "turquoise_glaze",
+      "partColors": [
+        "#3f8f96",
+        null
+      ]
+    },
+    {
+      "name": "ivory_crackle",
+      "partColors": [
+        "#f0e8d8",
+        null
+      ]
+    },
+    {
+      "name": "mustard_glaze",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_glaze",
+      "partColors": [
+        "#c46348",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.124,
+          0.002
+        ],
+        [
+          0.2,
+          0.173
+        ],
+        [
+          0.179,
+          0.331
+        ],
+        [
+          0.162,
+          0.36
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.163,
+        0.163,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.335,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.133,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.133,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur blue-pottery inspired glazed ceramic rounded planter."
+}

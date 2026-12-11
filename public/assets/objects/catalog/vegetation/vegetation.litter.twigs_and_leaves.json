@@ -1,0 +1,118 @@
+{
+  "id": "vegetation.litter.twigs_and_leaves",
+  "label": "Mixed Twigs & Dry Leaves Patch (1.3m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "litter",
+    "ground",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.32,
+    0.122,
+    1.32
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/leaf_litter_a",
+      "color": "#cfc0a8",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "parched_brown",
+      "partColors": [
+        "#c7ab88"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#bfb8a8"
+      ]
+    },
+    {
+      "name": "autumn_gold",
+      "partColors": [
+        "#dec482"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.585,
+        0.65,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.364,
+        0.468,
+        0.112
+      ],
+      "pos": [
+        0.156,
+        0.056,
+        0.104
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.598,
+        0.65,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.598,
+        0.65,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Untidy patch of broken twigs and fallen dry leaves."
+}

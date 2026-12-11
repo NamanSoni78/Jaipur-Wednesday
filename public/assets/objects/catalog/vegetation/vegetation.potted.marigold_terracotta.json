@@ -1,0 +1,368 @@
+{
+  "id": "vegetation.potted.marigold_terracotta",
+  "label": "Festive Marigold in Terracotta Pot",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.557,
+    0.851,
+    0.557
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/marigold_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.102,
+          0.002
+        ],
+        [
+          0.138,
+          0.235
+        ],
+        [
+          0.156,
+          0.246
+        ],
+        [
+          0.156,
+          0.278
+        ],
+        [
+          0.132,
+          0.28
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.129,
+        0.129,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.255,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.466,
+        0.486
+      ],
+      "pos": [
+        -0.021,
+        0.482,
+        -0.027
+      ],
+      "rot": [
+        9.523,
+        0,
+        -3.564
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.452,
+        0.486
+      ],
+      "pos": [
+        -0.024,
+        0.465,
+        -0.002
+      ],
+      "rot": [
+        1.521,
+        90,
+        -5.683
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.501,
+        0.495
+      ],
+      "pos": [
+        0.008,
+        0.488,
+        0.025
+      ],
+      "rot": [
+        7.907,
+        45,
+        -6.711
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.455,
+        0.492
+      ],
+      "pos": [
+        -0.005,
+        0.485,
+        0.011
+      ],
+      "rot": [
+        3.614,
+        135,
+        -1.225
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.39,
+        0.39
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "rot": [
+        78,
+        71,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.322,
+        0.349
+      ],
+      "pos": [
+        0.123,
+        0.436,
+        0.009
+      ],
+      "rot": [
+        -8.252,
+        57,
+        5.228
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.102,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.466,
+        0.486
+      ],
+      "pos": [
+        -0.021,
+        0.482,
+        -0.027
+      ],
+      "rot": [
+        9.523,
+        0,
+        -3.564
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.452,
+        0.486
+      ],
+      "pos": [
+        -0.024,
+        0.465,
+        -0.002
+      ],
+      "rot": [
+        1.521,
+        90,
+        -5.683
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.501,
+        0.495
+      ],
+      "pos": [
+        0.008,
+        0.488,
+        0.025
+      ],
+      "rot": [
+        7.907,
+        45,
+        -6.711
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.102,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.486,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.48,
+        0.461
+      ],
+      "pos": [
+        0.0,
+        0.486,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Bright saffron-orange genda marigold pot for Jaipur doorways & festivals."
+}

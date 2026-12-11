@@ -1,0 +1,300 @@
+{
+  "id": "vegetation.tree.pruned.flat_top_park",
+  "label": "Park Umbrella Topiary Tree (4.0m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "pruned",
+    "exterior",
+    "street",
+    "class:vegetation"
+  ],
+  "bbox": [
+    2.751,
+    4.424,
+    2.793
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        null,
+        "#a5c998",
+        "#a5c998"
+      ]
+    },
+    {
+      "name": "dusty_median",
+      "partColors": [
+        null,
+        "#c9c496",
+        "#c9c496"
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        null,
+        "#bad9a8",
+        "#bad9a8"
+      ]
+    },
+    {
+      "name": "summer_dry",
+      "partColors": [
+        null,
+        "#d4c38a",
+        "#d4c38a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.1
+      ],
+      "pos": [
+        0,
+        1.05,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.1,
+        0.85,
+        1.224
+      ],
+      "pos": [
+        0,
+        2.814,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.476,
+        1.603
+      ],
+      "pos": [
+        -0.011,
+        2.866,
+        0.021
+      ],
+      "rot": [
+        -9.738,
+        0,
+        3.932
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.414,
+        1.625
+      ],
+      "pos": [
+        0.056,
+        2.896,
+        0.035
+      ],
+      "rot": [
+        -4.746,
+        90,
+        -7.475
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.294,
+        1.752
+      ],
+      "pos": [
+        0.092,
+        2.816,
+        -0.028
+      ],
+      "rot": [
+        -2.365,
+        45,
+        -7.094
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.451,
+        1.598
+      ],
+      "pos": [
+        0.068,
+        2.743,
+        0.078
+      ],
+      "rot": [
+        -8.122,
+        135,
+        6.751
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.95,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        3.29,
+        0.0
+      ],
+      "rot": [
+        78,
+        75,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.57,
+        1.177
+      ],
+      "pos": [
+        0.63,
+        2.981,
+        0.044
+      ],
+      "rot": [
+        5.48,
+        152,
+        -4.97
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.1
+      ],
+      "pos": [
+        0,
+        1.05,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.1,
+        0.85,
+        1.224
+      ],
+      "pos": [
+        0,
+        2.814,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        2.1
+      ],
+      "pos": [
+        0,
+        1.05,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.5,
+        1.7
+      ],
+      "pos": [
+        0.0,
+        2.814,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        1.632
+      ],
+      "pos": [
+        0.0,
+        2.814,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Parasol-trimmed ornamental garden tree in public parks."
+}

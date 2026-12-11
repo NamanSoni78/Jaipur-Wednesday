@@ -1,0 +1,339 @@
+{
+  "id": "vegetation.flowerbed.marigold_circle",
+  "label": "Circular Marigold Island Bed (1.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "flowerbed",
+    "garden",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.48,
+    1.154,
+    1.48
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/marigold_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "peak_bloom",
+      "partColors": [
+        "#ffffff",
+        null,
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "jaipur_pink_curb",
+      "partColors": [
+        "#d98a96",
+        null,
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "chuna_white_curb",
+      "partColors": [
+        "#ece6d8",
+        null,
+        "#f5e2b8"
+      ]
+    },
+    {
+      "name": "weathered_dust",
+      "partColors": [
+        "#c7b8a3",
+        null,
+        "#dfd2aa"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.7,
+        0.73,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.184,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.62,
+        0.62,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.254,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.199,
+        0.43
+      ],
+      "pos": [
+        0.049,
+        0.539,
+        -0.046
+      ],
+      "rot": [
+        7.407,
+        0,
+        3.427
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.201,
+        0.434
+      ],
+      "pos": [
+        0.012,
+        0.553,
+        -0.03
+      ],
+      "rot": [
+        -2.783,
+        90,
+        6.814
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.272,
+        0.452
+      ],
+      "pos": [
+        -0.004,
+        0.571,
+        0.002
+      ],
+      "rot": [
+        13.655,
+        45,
+        3.286
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.293,
+        0.424
+      ],
+      "pos": [
+        -0.04,
+        0.453,
+        -0.073
+      ],
+      "rot": [
+        0.204,
+        135,
+        -2.445
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.005,
+        1.005
+      ],
+      "pos": [
+        0.0,
+        0.572,
+        0.0
+      ],
+      "rot": [
+        78,
+        72,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.872,
+        0.301
+      ],
+      "pos": [
+        0.293,
+        0.405,
+        0.149
+      ],
+      "rot": [
+        10.408,
+        83,
+        -0.671
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.7,
+        0.73,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.184,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.199,
+        0.43
+      ],
+      "pos": [
+        0.049,
+        0.539,
+        -0.046
+      ],
+      "rot": [
+        7.407,
+        0,
+        3.427
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.201,
+        0.434
+      ],
+      "pos": [
+        0.012,
+        0.553,
+        -0.03
+      ],
+      "rot": [
+        -2.783,
+        90,
+        6.814
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.272,
+        0.452
+      ],
+      "pos": [
+        -0.004,
+        0.571,
+        0.002
+      ],
+      "rot": [
+        13.655,
+        45,
+        3.286
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.7,
+        0.73,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.184,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.288,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.449,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.236,
+        0.422
+      ],
+      "pos": [
+        0.0,
+        0.449,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Circular brick-bordered marigold bed for roundabouts and lawns."
+}

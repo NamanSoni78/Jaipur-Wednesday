@@ -1,0 +1,321 @@
+{
+  "id": "vegetation.potted.geranium_windowbox",
+  "label": "Red Geranium Balcony Box (0.80m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.9,
+    0.604,
+    0.363
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hibiscus_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.752,
+        0.206,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.103,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.036,
+        0.272
+      ],
+      "pos": [
+        0,
+        0.222,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.704,
+        0.04,
+        0.223
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.336,
+        0.36
+      ],
+      "pos": [
+        -0.272,
+        0.392,
+        0
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.288,
+        0.36
+      ],
+      "pos": [
+        -0.272,
+        0.392,
+        0
+      ],
+      "rot": [
+        -10,
+        82,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.336,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.392,
+        0
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.288,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.392,
+        0
+      ],
+      "rot": [
+        -10,
+        82,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.336,
+        0.36
+      ],
+      "pos": [
+        0.272,
+        0.392,
+        0
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.288,
+        0.36
+      ],
+      "pos": [
+        0.272,
+        0.392,
+        0
+      ],
+      "rot": [
+        -10,
+        82,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.24,
+        0.272
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.768,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.392,
+        0
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.736,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.392,
+        0
+      ],
+      "rot": [
+        12,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.24,
+        0.272
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.768,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.392,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Vibrant red geraniums in a terracotta window box."
+}

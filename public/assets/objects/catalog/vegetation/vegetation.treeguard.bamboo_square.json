@@ -1,0 +1,211 @@
+{
+  "id": "vegetation.treeguard.bamboo_square",
+  "label": "Square Bamboo Frame Tree Guard (1.6m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "treeguard",
+    "bamboo",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.912,
+    1.71,
+    0.912
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bamboo_lattice_cutout",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/bark_bamboo_a",
+      "color": "#c7b280",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_bamboo",
+      "partColors": [
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "aged_tan",
+      "partColors": [
+        "#d4c094",
+        "#c7b285"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#b5ad9c",
+        "#a8a090"
+      ]
+    },
+    {
+      "name": "green_fresh",
+      "partColors": [
+        "#b5c48a",
+        "#a8b87d"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.7
+      ],
+      "pos": [
+        -0.42,
+        0.85,
+        -0.42
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.7
+      ],
+      "pos": [
+        -0.42,
+        0.85,
+        0.42
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.7
+      ],
+      "pos": [
+        0.42,
+        0.85,
+        -0.42
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.7
+      ],
+      "pos": [
+        0.42,
+        0.85,
+        0.42
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.8,
+        0.42
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.44
+      ],
+      "pos": [
+        0.42,
+        0.8,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.8,
+        0.42
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        1.44
+      ],
+      "pos": [
+        0.42,
+        0.8,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.6,
+        0.84
+      ],
+      "pos": [
+        0,
+        0.8,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Four-post bamboo frame tree guard wrapped with split-bamboo lattice."
+}

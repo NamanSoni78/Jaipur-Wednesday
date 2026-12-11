@@ -1,0 +1,186 @@
+{
+  "id": "vegetation.hedge.topiary_sphere",
+  "label": "Clipped Sphere Garden Topiary (1.0m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "topiary",
+    "garden",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.94,
+    1.116,
+    1.111
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        "#c7c496",
+        "#c7c496",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        "#9cc495",
+        "#9cc495",
+        null
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        "#b4d6a3",
+        "#b4d6a3",
+        null
+      ]
+    },
+    {
+      "name": "dry_summer",
+      "partColors": [
+        "#d4c38e",
+        "#d4c38e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.08,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.125,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.44
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.92,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.92,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "rot": [
+        -12,
+        90,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.08,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.125,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.44
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.44
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Clipped ornamental spherical bush common in formal Jaipur gardens."
+}

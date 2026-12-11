@@ -1,0 +1,521 @@
+{
+  "id": "vegetation.tree.pruned.wire_notched_ww",
+  "label": "Whitewashed Wire-Cleared Street Tree (5.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "pruned",
+    "exterior",
+    "street",
+    "class:vegetation"
+  ],
+  "bbox": [
+    4.02,
+    5.089,
+    2.388
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#ebe5d8",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#b84a39",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        null,
+        "#a5c998",
+        "#a5c998",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_median",
+      "partColors": [
+        null,
+        "#c9c496",
+        "#c9c496",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        null,
+        "#bad9a8",
+        "#bad9a8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "summer_dry",
+      "partColors": [
+        null,
+        "#d4c38a",
+        "#d4c38a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        1.15
+      ],
+      "pos": [
+        0,
+        0.575,
+        0
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.12,
+        0.14
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.11,
+        1.45
+      ],
+      "pos": [
+        0,
+        1.875,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.08,
+        1.3
+      ],
+      "pos": [
+        -0.45,
+        3.05,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        32
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.71,
+        1.619
+      ],
+      "pos": [
+        -1.044,
+        3.78,
+        -0.002
+      ],
+      "rot": [
+        -7.393,
+        0,
+        0.399
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.827,
+        1.593
+      ],
+      "pos": [
+        -1.056,
+        3.787,
+        0.064
+      ],
+      "rot": [
+        13.879,
+        90,
+        4.75
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.776,
+        1.739
+      ],
+      "pos": [
+        -1.023,
+        3.821,
+        -0.08
+      ],
+      "rot": [
+        7.086,
+        45,
+        -7.519
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.795,
+        1.658
+      ],
+      "pos": [
+        -1.081,
+        3.866,
+        -0.084
+      ],
+      "rot": [
+        11.531,
+        135,
+        -6.459
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.404,
+        1.404
+      ],
+      "pos": [
+        -1.1,
+        4.276,
+        0.0
+      ],
+      "rot": [
+        78,
+        73,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.781,
+        1.607
+      ],
+      "pos": [
+        1.015,
+        3.756,
+        -0.082
+      ],
+      "rot": [
+        -6.291,
+        0,
+        5.518
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.686,
+        1.581
+      ],
+      "pos": [
+        1.02,
+        3.853,
+        0.013
+      ],
+      "rot": [
+        -11.918,
+        90,
+        4.879
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.81,
+        1.722
+      ],
+      "pos": [
+        1.081,
+        3.721,
+        -0.086
+      ],
+      "rot": [
+        13.683,
+        45,
+        1.846
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.639,
+        1.578
+      ],
+      "pos": [
+        1.163,
+        3.78,
+        0.021
+      ],
+      "rot": [
+        -11.906,
+        135,
+        -3.479
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.404,
+        1.404
+      ],
+      "pos": [
+        1.1,
+        4.276,
+        0.0
+      ],
+      "rot": [
+        78,
+        59,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.8,
+        1.7
+      ],
+      "pos": [
+        -1.1,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.728,
+        1.632
+      ],
+      "pos": [
+        -1.1,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.8,
+        1.7
+      ],
+      "pos": [
+        1.1,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.728,
+        1.632
+      ],
+      "pos": [
+        1.1,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        2.6
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        1.6
+      ],
+      "pos": [
+        -1.0,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.632,
+        1.536
+      ],
+      "pos": [
+        -1.0,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        1.6
+      ],
+      "pos": [
+        1.0,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.632,
+        1.536
+      ],
+      "pos": [
+        1.0,
+        3.8,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Whitewashed avenue tree carved around overhead electrical cables."
+}

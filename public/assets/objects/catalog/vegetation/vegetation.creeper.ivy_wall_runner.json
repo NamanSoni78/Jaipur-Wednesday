@@ -1,0 +1,169 @@
+{
+  "id": "vegetation.creeper.ivy_wall_runner",
+  "label": "Money-Plant / Ivy Wall-Base Runner (1.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "creeper",
+    "vine",
+    "ground",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.496,
+    0.864,
+    0.309
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/fern_vine_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_lush",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        "#ccc99e"
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#ded2a6"
+      ]
+    },
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        "#a3c79b"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.85
+      ],
+      "pos": [
+        -0.308,
+        0.425,
+        0
+      ],
+      "rot": [
+        -6,
+        8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.85
+      ],
+      "pos": [
+        0.308,
+        0.425,
+        0.04
+      ],
+      "rot": [
+        -6,
+        -8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.77,
+        0.722
+      ],
+      "pos": [
+        0,
+        0.391,
+        0.08
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.85
+      ],
+      "pos": [
+        -0.308,
+        0.425,
+        0
+      ],
+      "rot": [
+        -6,
+        8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.85
+      ],
+      "pos": [
+        0.308,
+        0.425,
+        0.04
+      ],
+      "rot": [
+        -6,
+        -8,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        0.85
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "rot": [
+        -8,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Climbing green vine runner hugging the lower course of a compound wall."
+}

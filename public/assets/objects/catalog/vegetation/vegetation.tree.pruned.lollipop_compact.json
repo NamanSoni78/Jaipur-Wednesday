@@ -1,0 +1,382 @@
+{
+  "id": "vegetation.tree.pruned.lollipop_compact",
+  "label": "Compact Divider Lollipop Tree (3.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "pruned",
+    "exterior",
+    "street",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.929,
+    3.56,
+    1.884
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#ebe5d8",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#b84a39",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        null,
+        "#a5c998",
+        "#a5c998",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_median",
+      "partColors": [
+        null,
+        "#c9c496",
+        "#c9c496",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        null,
+        "#bad9a8",
+        "#bad9a8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "summer_dry",
+      "partColors": [
+        null,
+        "#d4c38a",
+        "#d4c38a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.85
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.12,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.11,
+        0.85
+      ],
+      "pos": [
+        0,
+        1.275,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.714
+      ],
+      "pos": [
+        0,
+        2.372,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.695,
+        1.606
+      ],
+      "pos": [
+        0.001,
+        2.348,
+        -0.068
+      ],
+      "rot": [
+        -9.247,
+        0,
+        6.182
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.607,
+        1.487
+      ],
+      "pos": [
+        0.074,
+        2.395,
+        -0.094
+      ],
+      "rot": [
+        -5.067,
+        90,
+        2.321
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.578,
+        1.64
+      ],
+      "pos": [
+        -0.08,
+        2.402,
+        -0.036
+      ],
+      "rot": [
+        2.038,
+        45,
+        2.096
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.565,
+        1.573
+      ],
+      "pos": [
+        -0.094,
+        2.39,
+        -0.088
+      ],
+      "rot": [
+        11.105,
+        135,
+        1.465
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.326,
+        1.326
+      ],
+      "pos": [
+        0.0,
+        2.82,
+        0.0
+      ],
+      "rot": [
+        78,
+        66,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.94,
+        1.273
+      ],
+      "pos": [
+        0.421,
+        2.296,
+        0.044
+      ],
+      "rot": [
+        17.48,
+        12,
+        7.119
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        1.7
+      ],
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.714
+      ],
+      "pos": [
+        0,
+        2.372,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        2.372,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.632,
+        1.536
+      ],
+      "pos": [
+        0.0,
+        2.372,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        1.7
+      ],
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.7,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        2.372,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.632,
+        1.536
+      ],
+      "pos": [
+        0.0,
+        2.372,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Small trimmed divider tree for narrow urban medians."
+}

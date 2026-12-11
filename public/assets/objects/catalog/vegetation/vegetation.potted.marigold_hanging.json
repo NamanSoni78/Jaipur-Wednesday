@@ -1,0 +1,438 @@
+{
+  "id": "vegetation.potted.marigold_hanging",
+  "label": "Hanging Marigold Basket",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.58,
+    0.867,
+    0.528
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bamboo_weave_a",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/marigold_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#3a3d40",
+      "roughness": 0.55,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.084,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.42
+      ],
+      "pos": [
+        0.072,
+        0.59,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0,
+        -18.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.42
+      ],
+      "pos": [
+        -0.036,
+        0.59,
+        0.062
+      ],
+      "rot": [
+        15.588,
+        0,
+        9.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.42
+      ],
+      "pos": [
+        -0.036,
+        0.59,
+        -0.062
+      ],
+      "rot": [
+        -15.588,
+        0,
+        9.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.451,
+        0.434
+      ],
+      "pos": [
+        0.008,
+        0.595,
+        -0.026
+      ],
+      "rot": [
+        11.692,
+        0,
+        3.816
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.444,
+        0.419
+      ],
+      "pos": [
+        0.007,
+        0.583,
+        0.011
+      ],
+      "rot": [
+        -3.726,
+        90,
+        2.549
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.439,
+        0.404
+      ],
+      "pos": [
+        0.018,
+        0.58,
+        -0.005
+      ],
+      "rot": [
+        -0.832,
+        45,
+        -4.541
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.463,
+        0.414
+      ],
+      "pos": [
+        -0.013,
+        0.607,
+        -0.015
+      ],
+      "rot": [
+        0.179,
+        135,
+        7.992
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.374,
+        0.374
+      ],
+      "pos": [
+        0.0,
+        0.711,
+        0.0
+      ],
+      "rot": [
+        78,
+        36,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.312,
+        0.266
+      ],
+      "pos": [
+        0.133,
+        0.598,
+        0.028
+      ],
+      "rot": [
+        3.743,
+        157,
+        1.602
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.084,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.42
+      ],
+      "pos": [
+        0.072,
+        0.59,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0,
+        -18.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.451,
+        0.434
+      ],
+      "pos": [
+        0.008,
+        0.595,
+        -0.026
+      ],
+      "rot": [
+        11.692,
+        0,
+        3.816
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.444,
+        0.419
+      ],
+      "pos": [
+        0.007,
+        0.583,
+        0.011
+      ],
+      "rot": [
+        -3.726,
+        90,
+        2.549
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.439,
+        0.404
+      ],
+      "pos": [
+        0.018,
+        0.58,
+        -0.005
+      ],
+      "rot": [
+        -0.832,
+        45,
+        -4.541
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.084,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.48,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.593,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.461,
+        0.403
+      ],
+      "pos": [
+        0.0,
+        0.593,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Hanging coir/bamboo basket bursting with golden marigolds."
+}

@@ -1,0 +1,131 @@
+{
+  "id": "vegetation.straw.bonga_stack",
+  "label": "Rural Conical Hay / Bhusa Stack (2.0m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "straw",
+    "rural",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.98,
+    2.035,
+    1.98
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/straw_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "golden_wheat",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#e0d4b4"
+      ]
+    },
+    {
+      "name": "dusty_bajra",
+      "partColors": [
+        "#c7b28a"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#b5aa96"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.92,
+        0.85,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.98,
+        1.15
+      ],
+      "pos": [
+        0,
+        1.45,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.92,
+        0.85,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.98,
+        1.15
+      ],
+      "pos": [
+        0,
+        1.45,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cone",
+      "size": [
+        0.98,
+        2.0
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Traditional North Indian conical straw/bhusa storage stack (bonga/kupi) with peaked thatch roof."
+}

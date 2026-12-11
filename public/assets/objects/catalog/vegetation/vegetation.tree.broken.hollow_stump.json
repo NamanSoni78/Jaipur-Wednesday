@@ -1,0 +1,165 @@
+{
+  "id": "vegetation.tree.broken.hollow_stump",
+  "label": "Hollow Old Tree Stump",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "dead",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.17,
+    1.248,
+    1.14
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/dry_twigs_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#ffffff",
+        "#d8d0c4"
+      ]
+    },
+    {
+      "name": "charred_grey",
+      "partColors": [
+        "#9e968e",
+        "#9e948a"
+      ]
+    },
+    {
+      "name": "dusty_brown",
+      "partColors": [
+        "#c7b299",
+        "#b8a088"
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#d4be96",
+        "#c2aa84"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.32,
+        0.4,
+        1.15
+      ],
+      "pos": [
+        0,
+        0.575,
+        0
+      ],
+      "seg": 12,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.56,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.21,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.12,
+        0.65
+      ],
+      "pos": [
+        0.32,
+        0.95,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -40
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.32,
+        0.4,
+        1.15
+      ],
+      "pos": [
+        0,
+        0.575,
+        0
+      ],
+      "seg": 6,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.56,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.21,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.32,
+        0.42,
+        1.15
+      ],
+      "pos": [
+        0,
+        0.575,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Tall weathered hollow tree stump with remnant side stub."
+}

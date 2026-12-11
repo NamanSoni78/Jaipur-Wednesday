@@ -1,0 +1,179 @@
+{
+  "id": "vegetation.treeguard.bamboo_weathered",
+  "label": "Aged Weathered Bamboo Tree Cage (1.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "treeguard",
+    "bamboo",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.828,
+    1.51,
+    0.828
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bamboo_lattice_cutout",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/bark_bamboo_a",
+      "color": "#c7b280",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_bamboo",
+      "partColors": [
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "aged_tan",
+      "partColors": [
+        "#d4c094",
+        "#c7b285"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#b5ad9c",
+        "#a8a090"
+      ]
+    },
+    {
+      "name": "green_fresh",
+      "partColors": [
+        "#b5c48a",
+        "#a8b87d"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.38,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "seg": 9,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.024,
+        1.5
+      ],
+      "pos": [
+        0.38,
+        0.75,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.024,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.38
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.024,
+        1.5
+      ],
+      "pos": [
+        -0.38,
+        0.75,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.024,
+        1.5
+      ],
+      "pos": [
+        -0.0,
+        0.75,
+        -0.38
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.38,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "seg": 6,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.38,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.7,
+        0
+      ],
+      "seg": 4,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Sun-bleached older bamboo tree cage with slight lean."
+}

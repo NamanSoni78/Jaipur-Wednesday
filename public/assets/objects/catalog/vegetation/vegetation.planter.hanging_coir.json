@@ -1,0 +1,226 @@
+{
+  "id": "vegetation.planter.hanging_coir",
+  "label": "Coir-Lined Hanging Basket (Empty)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "planter",
+    "balcony",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.589,
+    0.38
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bamboo_weave_a",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#3a3d40",
+      "roughness": 0.55,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.1,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.44
+      ],
+      "pos": [
+        0.09,
+        0.37,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0,
+        -20.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.44
+      ],
+      "pos": [
+        -0.045,
+        0.37,
+        0.078
+      ],
+      "rot": [
+        17.321,
+        0,
+        10.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.44
+      ],
+      "pos": [
+        -0.045,
+        0.37,
+        -0.078
+      ],
+      "rot": [
+        -17.321,
+        0,
+        10.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.1,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.44
+      ],
+      "pos": [
+        0.09,
+        0.37,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0,
+        -20.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.1,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Metal-chain hanging planter basket lined with coconut coir."
+}

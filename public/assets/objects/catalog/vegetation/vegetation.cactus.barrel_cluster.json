@@ -1,0 +1,149 @@
+{
+  "id": "vegetation.cactus.barrel_cluster",
+  "label": "Barrel Cactus Rockery Cluster",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "cactus",
+    "rockery",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.76,
+    0.41,
+    0.52
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/cactus_skin_a",
+      "color": "#ffffff",
+      "roughness": 0.76,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_sage",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "desert_olive",
+      "partColors": [
+        "#c7c48e"
+      ]
+    },
+    {
+      "name": "blue_green",
+      "partColors": [
+        "#9ebfb0"
+      ]
+    },
+    {
+      "name": "sun_stressed",
+      "partColors": [
+        "#d4be8a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "sphere",
+      "size": [
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.13
+      ],
+      "pos": [
+        0.24,
+        0.136,
+        0.12
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.14
+      ],
+      "pos": [
+        -0.22,
+        0.145,
+        -0.1
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.13
+      ],
+      "pos": [
+        0.24,
+        0.136,
+        0.12
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.14
+      ],
+      "pos": [
+        -0.22,
+        0.145,
+        -0.1
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.2
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Three-head barrel cactus clump for desert garden beds."
+}

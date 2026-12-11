@@ -1,0 +1,115 @@
+{
+  "id": "vegetation.straw.fodder_heap",
+  "label": "Weathered Fodder / Dry Grass Heap (1.5m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "straw",
+    "rural",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.78,
+    0.73,
+    1.54
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/straw_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "golden_wheat",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#e0d4b4"
+      ]
+    },
+    {
+      "name": "dusty_bajra",
+      "partColors": [
+        "#c7b28a"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#b5aa96"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cone",
+      "size": [
+        0.76,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.54,
+        0.5
+      ],
+      "pos": [
+        0.34,
+        0.25,
+        0.14
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cone",
+      "size": [
+        0.76,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cone",
+      "size": [
+        0.76,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Irregular mounded dry fodder heap beside rural cattle sheds."
+}

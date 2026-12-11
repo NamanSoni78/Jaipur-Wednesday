@@ -1,0 +1,169 @@
+{
+  "id": "vegetation.creeper.dry_vine_tangle",
+  "label": "Dry Winter Creeper Tangle (1.2m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "creeper",
+    "vine",
+    "ground",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.285,
+    0.664,
+    0.276
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/dry_twigs_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_lush",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        "#ccc99e"
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#ded2a6"
+      ]
+    },
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        "#a3c79b"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.744,
+        0.65
+      ],
+      "pos": [
+        -0.264,
+        0.325,
+        0
+      ],
+      "rot": [
+        -6,
+        8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.744,
+        0.65
+      ],
+      "pos": [
+        0.264,
+        0.325,
+        0.04
+      ],
+      "rot": [
+        -6,
+        -8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.66,
+        0.552
+      ],
+      "pos": [
+        0,
+        0.299,
+        0.08
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.744,
+        0.65
+      ],
+      "pos": [
+        -0.264,
+        0.325,
+        0
+      ],
+      "rot": [
+        -6,
+        8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.744,
+        0.65
+      ],
+      "pos": [
+        0.264,
+        0.325,
+        0.04
+      ],
+      "rot": [
+        -6,
+        -8,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.152,
+        0.65
+      ],
+      "pos": [
+        0,
+        0.325,
+        0
+      ],
+      "rot": [
+        -8,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Withered dry vine tangle hanging on old masonry walls."
+}

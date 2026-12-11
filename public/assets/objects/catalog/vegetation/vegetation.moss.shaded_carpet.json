@@ -1,0 +1,119 @@
+{
+  "id": "vegetation.moss.shaded_carpet",
+  "label": "Circular Shaded Courtyard Moss Carpet (1.2m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "moss",
+    "ground",
+    "monsoon",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.22,
+    0.052,
+    1.22
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/moss_patch_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_olive",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "damp_dark",
+      "partColors": [
+        "#8fa37c"
+      ]
+    },
+    {
+      "name": "drying_yellow",
+      "partColors": [
+        "#c7c285"
+      ]
+    },
+    {
+      "name": "shaded_emerald",
+      "partColors": [
+        "#94b888"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.576,
+        0.6,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.336,
+        0.408,
+        0.042
+      ],
+      "pos": [
+        0.168,
+        0.021,
+        -0.12
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.576,
+        0.6,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.576,
+        0.6,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Circular damp moss mat beneath shady Peepal/Neem trees."
+}

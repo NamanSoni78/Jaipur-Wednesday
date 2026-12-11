@@ -1,0 +1,156 @@
+{
+  "id": "vegetation.treeguard.oil_drum",
+  "label": "Repurposed Metal Oil-Drum Tree Guard (0.92m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "treeguard",
+    "street",
+    "authentic",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.64,
+    0.93,
+    0.64
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#4e788f",
+      "roughness": 0.65,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_raw",
+      "partColors": [
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#4f7d52",
+        "#4f7d52"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "rusted_aged",
+      "partColors": [
+        "#9e6548",
+        "#8f5b40"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e8e2d5",
+        "#e8e2d5"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "seg": 12,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.31,
+        0.31,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "seg": 12,
+      "capped": false,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.31,
+        0.31,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.62,
+        0
+      ],
+      "seg": 12,
+      "capped": false,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "seg": 7,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "seg": 5,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Open-ended repurposed steel oil drum used by Jaipur shopkeepers to guard saplings."
+}

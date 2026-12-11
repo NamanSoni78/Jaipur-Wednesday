@@ -1,0 +1,138 @@
+{
+  "id": "vegetation.planter.cement_trough",
+  "label": "Long Cement Street Planter Trough (1.2m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "planter",
+    "cement",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.22,
+    0.471,
+    0.428
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/cement_planter_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_raw",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a96",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e8e2d5",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_paint",
+      "partColors": [
+        "#c77355",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.128,
+        0.396,
+        0.375
+      ],
+      "pos": [
+        0,
+        0.198,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.069,
+        0.408
+      ],
+      "pos": [
+        0,
+        0.426,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.056,
+        0.04,
+        0.335
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.46,
+        0.408
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.46,
+        0.408
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.2m modular municipal concrete street planter for dividers and sidewalks."
+}

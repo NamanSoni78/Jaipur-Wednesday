@@ -1,0 +1,155 @@
+{
+  "id": "vegetation.pot.ceramic_hex",
+  "label": "Hexagonal Glazed Ceramic Pot (0.36m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "ceramic",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.408,
+    0.35,
+    0.408
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/ceramic_glazed_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_blue",
+      "partColors": [
+        "#3a6ea5",
+        null
+      ]
+    },
+    {
+      "name": "turquoise_glaze",
+      "partColors": [
+        "#3f8f96",
+        null
+      ]
+    },
+    {
+      "name": "ivory_crackle",
+      "partColors": [
+        "#f0e8d8",
+        null
+      ]
+    },
+    {
+      "name": "mustard_glaze",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_glaze",
+      "partColors": [
+        "#c46348",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.153,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "seg": 6,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.194,
+        0.194,
+        0.048
+      ],
+      "pos": [
+        0,
+        0.316,
+        0
+      ],
+      "seg": 6,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.155,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.315,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.153,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "seg": 6,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.153,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "seg": 5,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Six-sided glazed ceramic pot with crackle finish."
+}
