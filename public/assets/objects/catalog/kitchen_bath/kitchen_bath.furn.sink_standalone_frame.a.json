@@ -1,0 +1,366 @@
+{
+  "id": "kitchen_bath.furn.sink_standalone_frame.a",
+  "label": "Freestanding Utility Steel Sink",
+  "category": "kitchen_bath",
+  "tags": [
+    "kitchen",
+    "dhaba",
+    "utility",
+    "sink",
+    "standalone",
+    "class:default"
+  ],
+  "bbox": [
+    0.706,
+    0.984,
+    0.526
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dadd",
+      "roughness": 0.32,
+      "metalness": 0.85
+    },
+    {
+      "tex": "kitchen_bath/granite_black_a",
+      "color": "#181a1c",
+      "roughness": 0.85,
+      "metalness": 0.15
+    },
+    {
+      "tex": "kitchen_bath/drain_grate_cutout",
+      "color": "#dce0e4",
+      "roughness": 0.25,
+      "metalness": 0.9,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8c6854",
+      "roughness": 0.82,
+      "metalness": 0.45
+    },
+    {
+      "tex": "kitchen_bath/chrome_worn_a",
+      "color": "#eef2f5",
+      "roughness": 0.18,
+      "metalness": 0.95
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#c8c6be",
+      "roughness": 0.48,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#8c6854",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dhaba_blue",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#3b6588",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "oxide_red",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#8c3c34",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#6c7276",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.022,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.829,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.008,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.837,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.842,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.22,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.14,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.91,
+        -0.252
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.82,
+        0.032
+      ],
+      "pos": [
+        0.32,
+        0.41,
+        0.23
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.82,
+        0.032
+      ],
+      "pos": [
+        0.32,
+        0.41,
+        -0.23
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.026,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.23
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.026,
+        0.48
+      ],
+      "pos": [
+        0.32,
+        0.22,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.93,
+        -0.205
+      ],
+      "mat": 4,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.915,
+        -0.165
+      ],
+      "mat": 4,
+      "seg": 6
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.61,
+          0.0
+        ],
+        [
+          0.0,
+          0.34,
+          0.0
+        ],
+        [
+          0.0,
+          0.26,
+          -0.06
+        ],
+        [
+          0.0,
+          0.24,
+          -0.22
+        ]
+      ],
+      "r": 0.02,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 5,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.022,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.829,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.22,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.022,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.829,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.22,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "0.7m freestanding dhaba/utility stainless steel sink mounted on weathered angle-iron legs with PVC waste drain pipe and bib tap."
+}

@@ -1,0 +1,275 @@
+{
+  "id": "kitchen_bath.gas.sigri_coal.a",
+  "label": "Rajasthani Sheet-Iron Coal Sigri / Angithi",
+  "category": "kitchen_bath",
+  "tags": [
+    "kitchen",
+    "gas",
+    "sigri",
+    "hearth",
+    "coal",
+    "rajasthani",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.312,
+    0.424,
+    0.296
+  ],
+  "materials": [
+    {
+      "tex": "kitchen_bath/steel_soot_a",
+      "color": "#4c4a48",
+      "roughness": 0.78,
+      "metalness": 0.62
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8c5234",
+      "roughness": 0.82,
+      "metalness": 0.45
+    },
+    {
+      "tex": "kitchen_bath/wood_ash_a",
+      "color": "#c8c6c0",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff4810",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff4810",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "tex": "kitchen_bath/cast_iron_tawa_a",
+      "color": "#2c2d2f",
+      "roughness": 0.72,
+      "metalness": 0.55
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.125,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.145,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.128,
+        0.132,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.012,
+        0
+      ],
+      "seg": 10,
+      "capped": false,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.088,
+        0.065,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.075,
+        0.128
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.132,
+        0.132,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.262,
+        0
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.105,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.028,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.282,
+        -0.132
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.028,
+        0.024
+      ],
+      "pos": [
+        0.115,
+        0.282,
+        0.068
+      ],
+      "mirror": "x",
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.148,
+          0.24,
+          0.0
+        ],
+        [
+          -0.145,
+          0.34,
+          0.0
+        ],
+        [
+          -0.075,
+          0.4,
+          0.0
+        ],
+        [
+          0.0,
+          0.415,
+          0.0
+        ],
+        [
+          0.075,
+          0.4,
+          0.0
+        ],
+        [
+          0.145,
+          0.34,
+          0.0
+        ],
+        [
+          0.148,
+          0.24,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.125,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.145,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.128,
+        0.132,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.012,
+        0
+      ],
+      "seg": 5,
+      "capped": false,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.132,
+        0.132,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.262,
+        0
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.125,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.145,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.29,
+      0.0
+    ]
+  },
+  "notes": "Portable sheet-iron Rajasthani sigri/angithi charcoal brazier with draft door, glowing coal ember & ash bed (wood_ash_a), pot lugs, and wire bail handle."
+}

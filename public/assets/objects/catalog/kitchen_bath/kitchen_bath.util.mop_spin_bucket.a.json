@@ -1,0 +1,380 @@
+{
+  "id": "kitchen_bath.util.mop_spin_bucket.a",
+  "label": "Dual-Chamber Spin Mop & Wheeled Bucket",
+  "category": "kitchen_bath",
+  "tags": [
+    "util",
+    "mop",
+    "spin_mop",
+    "bucket",
+    "cleaning",
+    "indian",
+    "class:detail"
+  ],
+  "bbox": [
+    0.54,
+    1.314,
+    0.296
+  ],
+  "materials": [
+    {
+      "tex": "kitchen_bath/plastic_bucket_a",
+      "color": "#2e7d74",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "tex": "kitchen_bath/plastic_bucket_a",
+      "color": "#dedad0",
+      "roughness": 0.4,
+      "metalness": 0.0
+    },
+    {
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#e2e5e8",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#202124",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "kitchen_bath/towel_terry_a",
+      "color": "#f0eee8",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "sky_blue",
+      "partColors": [
+        "#3578b8",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d66882",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_oxide",
+      "partColors": [
+        "#b8352e",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#2d827a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        "#d99226",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "forest_green",
+      "partColors": [
+        "#367848",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.026,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.262,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        0.18,
+        0.024,
+        0.1
+      ],
+      "mat": 3,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        0.18,
+        0.024,
+        -0.1
+      ],
+      "mat": 3,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.02,
+        0.14
+      ],
+      "pos": [
+        -0.255,
+        0.23,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.095,
+        0.12
+      ],
+      "pos": [
+        0.11,
+        0.22,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 12
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.055,
+        0.27
+      ],
+      "pos": [
+        0.11,
+        0.285,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.105,
+        0.045
+      ],
+      "pos": [
+        -0.11,
+        0.2,
+        0.0
+      ],
+      "mat": 4,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.082,
+        0.02
+      ],
+      "pos": [
+        -0.11,
+        0.23,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.02
+      ],
+      "pos": [
+        -0.11,
+        0.74,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.016,
+        0.14
+      ],
+      "pos": [
+        -0.11,
+        1.24,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.06
+      ],
+      "pos": [
+        -0.11,
+        0.62,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.026,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.262,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.095,
+        0.12
+      ],
+      "pos": [
+        0.11,
+        0.22,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.055,
+        0.27
+      ],
+      "pos": [
+        0.11,
+        0.285,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.24,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Gala/Scotch-Brite style dual-chamber wheeled spin mop bucket with stainless steel wringer basket and upright microfiber spin mop."
+}

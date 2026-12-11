@@ -1,0 +1,194 @@
+{
+  "id": "kitchen_bath.gas.trolley_steel.a",
+  "label": "Round Stainless Steel LPG Cylinder Trolley",
+  "category": "kitchen_bath",
+  "tags": [
+    "kitchen",
+    "gas",
+    "trolley",
+    "lpg",
+    "prop",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.342,
+    0.072,
+    0.342
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d6dade",
+      "roughness": 0.32,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#1f2022",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#b8bcc0",
+      "roughness": 0.28,
+      "metalness": 0.88
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.168,
+        0.168,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "seg": 12,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3259,
+        0.008,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.046,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.008,
+        0.3259
+      ],
+      "pos": [
+        0,
+        0.046,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.022,
+        0.016
+      ],
+      "pos": [
+        0.0808,
+        0.032,
+        -0.0808
+      ],
+      "mirror": "x",
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0.0808,
+        0.018,
+        -0.0808
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mirror": "x",
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.022,
+        0.016
+      ],
+      "pos": [
+        0.0808,
+        0.032,
+        0.0808
+      ],
+      "mirror": "x",
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0.0808,
+        0.018,
+        0.0808
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mirror": "x",
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.168,
+        0.168,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "seg": 6,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.168,
+        0.168,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "seg": 4,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Standalone round stainless steel LPG cylinder trolley (336mm dia) with cross-strap deck and 4 rubber caster wheels."
+}
