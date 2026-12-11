@@ -1,0 +1,327 @@
+{
+  "id": "furniture.table.folding_steel_plastic",
+  "label": "Steel-Leg Plastic-Top Folding Utility Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "exterior",
+    "folding",
+    "table",
+    "plastic",
+    "class:default"
+  ],
+  "bbox": [
+    0.92,
+    0.72,
+    0.6
+  ],
+  "materials": [
+    {
+      "tex": "furniture/plastic_molded_a",
+      "color": "#dcd6c8",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#bfc5cb",
+      "roughness": 0.3,
+      "metalness": 0.86
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "ivory_cream",
+      "partColors": [
+        "#dfd9cb",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "slate_grey",
+      "partColors": [
+        "#7b8288",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#b5614a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "peacock_blue",
+      "partColors": [
+        "#3f7488",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.034,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.703,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.022,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.25
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.67
+      ],
+      "pos": [
+        -0.39,
+        0.351,
+        0.23
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.67
+      ],
+      "pos": [
+        -0.39,
+        0.351,
+        -0.23
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -5.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.016
+      ],
+      "pos": [
+        -0.42,
+        0.008,
+        0.23
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.016
+      ],
+      "pos": [
+        -0.42,
+        0.008,
+        -0.23
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.46
+      ],
+      "pos": [
+        -0.4,
+        0.24,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        -0.24,
+        0.48,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.036,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.702,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.684,
+        0.024
+      ],
+      "pos": [
+        -0.4,
+        0.342,
+        0.23
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.684,
+        0.024
+      ],
+      "pos": [
+        -0.4,
+        0.342,
+        -0.23
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.02,
+        0.46
+      ],
+      "pos": [
+        -0.4,
+        0.24,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.045,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.6975,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.675,
+        0.026
+      ],
+      "pos": [
+        -0.4,
+        0.3375,
+        0.23
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.675,
+        0.026
+      ],
+      "pos": [
+        -0.4,
+        0.3375,
+        -0.23
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Ubiquitous Indian blow-molded plastic folding utility table with tubular steel folding legs and diagonal locking braces."
+}

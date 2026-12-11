@@ -1,0 +1,330 @@
+{
+  "id": "furniture.table.side_glass_lamp",
+  "label": "Square Glass-Top Metal-Frame Lamp Side Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "living",
+    "side_table",
+    "glass",
+    "class:default"
+  ],
+  "bbox": [
+    0.484,
+    0.58,
+    0.484
+  ],
+  "materials": [
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#c99e44",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#d6eef0",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c99e44",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#2a2d32",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#c8cdd3",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "antique_copper",
+      "partColors": [
+        "#a36544",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.012,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.57,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.012,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.022,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.565,
+        0.23
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.022,
+        0.48
+      ],
+      "pos": [
+        -0.23,
+        0.565,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.155,
+        0.23
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.02,
+        0.48
+      ],
+      "pos": [
+        -0.23,
+        0.155,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.01,
+        0.024
+      ],
+      "pos": [
+        -0.23,
+        0.005,
+        0.23
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.01,
+        0.024
+      ],
+      "pos": [
+        -0.23,
+        0.005,
+        -0.23
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.566,
+        0.02
+      ],
+      "pos": [
+        -0.23,
+        0.293,
+        0.23
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.566,
+        0.02
+      ],
+      "pos": [
+        -0.23,
+        0.293,
+        -0.23
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.024,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.568,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.02,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.155,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.556,
+        0.022
+      ],
+      "pos": [
+        -0.23,
+        0.278,
+        0.23
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.556,
+        0.022
+      ],
+      "pos": [
+        -0.23,
+        0.278,
+        -0.23
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.028,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.566,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.552,
+        0.026
+      ],
+      "pos": [
+        -0.23,
+        0.276,
+        0.23
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.552,
+        0.026
+      ],
+      "pos": [
+        -0.23,
+        0.276,
+        -0.23
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Square tempered-glass lamp side table in a slim metal frame with lower glass display shelf."
+}

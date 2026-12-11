@@ -1,0 +1,348 @@
+{
+  "id": "furniture.table.tea_glass_teak",
+  "label": "Glass-Top Teak Center Tea Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "living",
+    "tea_table",
+    "coffee_table",
+    "glass",
+    "class:default"
+  ],
+  "bbox": [
+    1.06,
+    0.44,
+    0.58
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#825332",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d4ecee",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "honey_sheesham",
+      "partColors": [
+        "#9e6b3e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut_dark",
+      "partColors": [
+        "#543723",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#8d623b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mahogany",
+      "partColors": [
+        "#6a3426",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.014,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.433,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.012
+      ],
+      "pos": [
+        -0.44,
+        0.42,
+        0.21
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.012
+      ],
+      "pos": [
+        -0.44,
+        0.42,
+        -0.21
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.055,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.3865,
+        0.21
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.055,
+        0.42
+      ],
+      "pos": [
+        -0.44,
+        0.3865,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.056,
+        0.01,
+        0.056
+      ],
+      "pos": [
+        -0.45,
+        0.005,
+        0.22
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.056,
+        0.01,
+        0.056
+      ],
+      "pos": [
+        -0.45,
+        0.005,
+        -0.22
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.404,
+        0.052
+      ],
+      "pos": [
+        -0.45,
+        0.212,
+        0.22
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.404,
+        0.052
+      ],
+      "pos": [
+        -0.45,
+        0.212,
+        -0.22
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.022,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.016,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.432,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.055,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.388,
+        0.21
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.42,
+        0.052
+      ],
+      "pos": [
+        -0.45,
+        0.21,
+        0.22
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.42,
+        0.052
+      ],
+      "pos": [
+        -0.45,
+        0.21,
+        -0.22
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.022,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.02,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.42,
+        0.055
+      ],
+      "pos": [
+        -0.45,
+        0.21,
+        0.22
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.42,
+        0.055
+      ],
+      "pos": [
+        -0.45,
+        0.21,
+        -0.22
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Classic Indian living-room glass-top teak center tea table with rubber spacer pads and lower magazine shelf."
+}

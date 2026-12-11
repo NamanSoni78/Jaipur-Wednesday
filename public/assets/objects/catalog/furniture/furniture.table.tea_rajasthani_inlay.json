@@ -1,0 +1,489 @@
+{
+  "id": "furniture.table.tea_rajasthani_inlay",
+  "label": "Carved Rajasthani Brass-Inlay Center Tea Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "living",
+    "tea_table",
+    "heritage",
+    "rajasthani",
+    "class:detail"
+  ],
+  "bbox": [
+    1.12,
+    0.441,
+    0.64
+  ],
+  "materials": [
+    {
+      "tex": "furniture/sheesham_wood_a",
+      "color": "#724324",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#663a1e",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/jaali_wood_cutout",
+      "color": "#6c3e20",
+      "roughness": 0.62,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#cfa344",
+      "roughness": 0.28,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "honey_sheesham",
+      "partColors": [
+        "#9e6b3e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut_dark",
+      "partColors": [
+        "#543723",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#8d623b",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mahogany",
+      "partColors": [
+        "#6a3426",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.038,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.421,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.004,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.439,
+        0.22
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.004,
+        0.46
+      ],
+      "pos": [
+        -0.45,
+        0.439,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.004
+      ],
+      "pos": [
+        0.0,
+        0.439,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.09,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.357,
+        0.25
+      ],
+      "mat": 1,
+      "mirror": "z",
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.14
+      ],
+      "pos": [
+        -0.47,
+        0.24,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0198,
+          0.0
+        ],
+        [
+          0.0302,
+          0.0198
+        ],
+        [
+          0.022,
+          0.0475
+        ],
+        [
+          0.037,
+          0.1386
+        ],
+        [
+          0.0231,
+          0.2218
+        ],
+        [
+          0.042,
+          0.2772
+        ],
+        [
+          0.0253,
+          0.3089
+        ],
+        [
+          0.0399,
+          0.3326
+        ],
+        [
+          0.0399,
+          0.396
+        ]
+      ],
+      "pos": [
+        -0.47,
+        0.0,
+        0.25
+      ],
+      "seg": 10,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0198,
+          0.0
+        ],
+        [
+          0.0302,
+          0.0198
+        ],
+        [
+          0.022,
+          0.0475
+        ],
+        [
+          0.037,
+          0.1386
+        ],
+        [
+          0.0231,
+          0.2218
+        ],
+        [
+          0.042,
+          0.2772
+        ],
+        [
+          0.0253,
+          0.3089
+        ],
+        [
+          0.0399,
+          0.3326
+        ],
+        [
+          0.0399,
+          0.396
+        ]
+      ],
+      "pos": [
+        -0.47,
+        0.0,
+        -0.25
+      ],
+      "seg": 10,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.028,
+        0.035
+      ],
+      "pos": [
+        -0.47,
+        0.0175,
+        0.25
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.028,
+        0.035
+      ],
+      "pos": [
+        -0.47,
+        0.0175,
+        -0.25
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.022,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.04,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.439,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.09,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.358,
+        0.25
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.028,
+        0.396
+      ],
+      "pos": [
+        -0.47,
+        0.198,
+        0.25
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.028,
+        0.396
+      ],
+      "pos": [
+        -0.47,
+        0.198,
+        -0.25
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.022,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.05,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.415,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.39,
+        0.07
+      ],
+      "pos": [
+        -0.47,
+        0.195,
+        0.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.39,
+        0.07
+      ],
+      "pos": [
+        -0.47,
+        0.195,
+        -0.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.025,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur heritage sheesham tea table featuring brass medallion & border inlay, carved relief aprons, jaali cutout ends, and turned legs."
+}

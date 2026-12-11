@@ -1,0 +1,337 @@
+{
+  "id": "furniture.table.trestle_ironing_linen",
+  "label": "Wooden Folding Ironing & Linen Trestle Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "utility",
+    "trestle",
+    "folding",
+    "linen",
+    "class:default"
+  ],
+  "bbox": [
+    1.18,
+    0.82,
+    0.38
+  ],
+  "materials": [
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#e0d6c6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/mango_wood_a",
+      "color": "#986a3e",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8bfc5",
+      "roughness": 0.36,
+      "metalness": 0.82
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_blockprint",
+      "partColors": [
+        "#e0d6c6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo_print",
+      "partColors": [
+        "#566c8a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold_cotton",
+      "partColors": [
+        "#d6a44e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rose_cotton",
+      "partColors": [
+        "#cf8a90",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.024,
+        0.36
+      ],
+      "pos": [
+        -0.07,
+        0.796,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.99,
+        0.016,
+        0.38
+      ],
+      "pos": [
+        -0.07,
+        0.812,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.018,
+        0.28
+      ],
+      "pos": [
+        0.5,
+        0.802,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.028,
+        0.04
+      ],
+      "pos": [
+        -0.1,
+        0.77,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.865,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.402,
+        0.13
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        25.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.865,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.402,
+        0.13
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -25.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.028,
+        0.32
+      ],
+      "pos": [
+        -0.18,
+        0.014,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.036,
+        0.38
+      ],
+      "pos": [
+        -0.07,
+        0.802,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.02,
+        0.28
+      ],
+      "pos": [
+        0.5,
+        0.802,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.86,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.13
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        25.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.86,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.13
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -25.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.042,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.799,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.84,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        25.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.84,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -25.0
+      ]
+    }
+  ],
+  "notes": "Traditional Indian household wooden folding ironing & linen trestle table with Jaipur cotton blockprint pad and metal iron rest."
+}
