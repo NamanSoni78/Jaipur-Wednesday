@@ -1,11 +1,12 @@
 {
   "id": "handmade_z13.bazaar.godown_timber_mart",
-  "label": "Sikar Road Timber & Hardware Godown",
+  "label": "Industrial Timber Mart & Hardware Godown",
   "category": "handmade_z13",
   "tags": [
     "class:detail",
-    "industrial",
     "bazaar",
+    "industrial",
+    "godown",
     "z13"
   ],
   "bbox": [
@@ -15,77 +16,108 @@
   ],
   "materials": [
     {
-      "tex": "theme/brick_cement_block_stained",
-      "color": "#ffffff",
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#c2bbb0",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#d8cec0",
       "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "tex": "theme/concrete_raw_streaked",
-      "color": "#ffffff",
-      "roughness": 0.84,
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#8c4a38",
+      "roughness": 0.65,
+      "metalness": 0.58,
+      "side": "double"
+    },
+    {
+      "tex": "walls_gates/shutter_slats_a",
+      "color": "#3b5874",
+      "roughness": 0.58,
+      "metalness": 0.55
+    },
+    {
+      "tex": "doors/barn_planks_a",
+      "color": "#c89b62",
+      "roughness": 0.75,
       "metalness": 0.0
     },
     {
-      "tex": "theme/roof_tin_rusted",
-      "color": "#ffffff",
-      "roughness": 0.68,
-      "metalness": 0.58
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#2d3136",
+      "roughness": 0.55,
+      "metalness": 0.72
     },
     {
-      "tex": "theme/metal_tin_fading_red",
+      "tex": "signage/biz_marble_a",
       "color": "#ffffff",
-      "roughness": 0.58,
-      "metalness": 0.65
-    },
-    {
-      "color": "#f4e4be",
       "roughness": 0.45,
-      "metalness": 0.1,
-      "emissive": "#ffaa44",
-      "emissiveIntensity": 1.2,
-      "tex": "signage/biz_acrylic_a"
+      "metalness": 0.05,
+      "emissive": "#ffdf9e",
+      "emissiveIntensity": 1.0
+    },
+    {
+      "tex": "walls_gates/brick_red_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.84,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "cement_rusted_red",
       "partColors": [
-        "#9e9b94",
-        "#86827a",
-        "#9c5636",
-        "#9a3b30",
-        "#f4e4be"
+        "#c2bbb0",
+        "#d8cec0",
+        "#8c4a38",
+        "#3b5874",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "kiln_brick_galv",
       "partColors": [
-        "#a34c3a",
-        "#7e7870",
-        "#aeb4b9",
-        "#3b527a",
-        "#f4e4be"
+        "#b86c54",
+        "#d8cec0",
+        "#8c969e",
+        "#3d6a54",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "ochre_plaster_green",
       "partColors": [
-        "#cbb084",
-        "#827c72",
-        "#9e8a78",
-        "#2e7356",
-        "#f4e4be"
+        "#cfa668",
+        "#d8cec0",
+        "#466e58",
+        "#6e3832",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "raw_rcc_blue",
       "partColors": [
-        "#96928b",
-        "#7a7670",
-        "#a6acb2",
-        "#43688a",
-        "#f4e4be"
+        "#b4b2aa",
+        "#d8cec0",
+        "#466280",
+        "#4e565e",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     }
   ],
@@ -93,189 +125,290 @@
     {
       "op": "box",
       "size": [
-        10.04,
+        9.8,
         0.36,
-        7.6
+        7.4
       ],
       "pos": [
-        0,
+        0.0,
         0.18,
-        -0.22
+        -0.3
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        9.96,
+        9.7,
         3.85,
-        7.48
+        7.0
       ],
       "pos": [
-        0,
-        2.285,
-        -0.22
+        0.0,
+        2.28,
+        -0.45
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3,
-          2
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        10.12,
-        0.14,
-        4.298
+        10.1,
+        0.12,
+        4.1
       ],
       "pos": [
-        0,
-        4.75,
-        -1.968
+        0.0,
+        4.72,
+        -1.804
       ],
       "mat": 2,
       "rot": [
-        -12,
-        0,
-        0
+        -12.0,
+        0.0,
+        0.0
       ]
     },
     {
       "op": "box",
       "size": [
-        10.12,
-        0.14,
-        4.298
+        10.1,
+        0.12,
+        4.1
       ],
       "pos": [
-        0,
-        4.75,
-        1.64
+        0.0,
+        4.72,
+        1.804
       ],
       "mat": 2,
       "rot": [
-        12,
-        0,
-        0
+        12.0,
+        0.0,
+        0.0
       ]
     },
     {
       "op": "box",
       "size": [
-        3.6,
-        2.95,
-        0.12
+        10.1,
+        0.18,
+        0.24
       ],
       "pos": [
-        -2.2,
-        1.84,
-        3.54
+        0.0,
+        5.26,
+        -0.02
       ],
-      "mat": 3
+      "mat": 5
     },
     {
       "op": "box",
       "size": [
-        3.6,
-        2.95,
-        0.12
-      ],
-      "pos": [
-        2.2,
-        1.84,
-        3.54
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        7.2,
-        0.64,
+        3.4,
+        3.1,
         0.14
       ],
       "pos": [
-        0,
-        3.72,
-        3.64
+        -2.2,
+        1.9,
+        3.08
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        3.1,
+        0.14
+      ],
+      "pos": [
+        2.2,
+        1.9,
+        3.08
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        8.4,
+        0.08,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        3.68,
+        3.52
+      ],
+      "mat": 2,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        6.3,
+        0.78,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        4.1,
+        3.15
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        6.2,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        4.1,
+        3.225
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        2.8,
+        0.62,
+        0.66
+      ],
+      "pos": [
+        -3.1,
+        0.31,
+        3.62
       ],
       "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.44,
+        0.58
+      ],
+      "pos": [
+        3.1,
+        0.22,
+        3.62
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        3.9,
+        0.28
+      ],
+      "pos": [
+        -4.88,
+        2.25,
+        -2.7
+      ],
+      "mat": 7,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        3.9,
+        0.28
+      ],
+      "pos": [
+        -4.88,
+        2.25,
+        -0.3
+      ],
+      "mat": 7,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        3.9,
+        0.28
+      ],
+      "pos": [
+        -4.88,
+        2.25,
+        2.1
+      ],
+      "mat": 7,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        10.04,
+        9.8,
         0.36,
-        7.6
+        7.4
       ],
       "pos": [
-        0,
+        0.0,
         0.18,
-        -0.22
+        -0.3
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        9.96,
+        9.7,
         3.85,
-        7.48
+        7.0
       ],
       "pos": [
-        0,
-        2.285,
-        -0.22
+        0.0,
+        2.28,
+        -0.45
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        10.04,
+        9.8,
         0.36,
-        7.6
+        7.4
       ],
       "pos": [
-        0,
+        0.0,
         0.18,
-        -0.22
+        -0.3
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        9.96,
+        9.7,
         3.85,
-        7.48
+        7.0
       ],
       "pos": [
-        0,
-        2.285,
-        -0.22
+        0.0,
+        2.28,
+        -0.45
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "Large-footprint Sikar Road / RPA Road timber mart and hardware godown with pitched GI roof and twin sliding shutters."
+  "notes": "GTA-6 Sikar Road industrial-fringe timber & steel godown with pitched corrugated roof, twin cargo shutters, stacked lumber & loading canopy."
 }

@@ -1,11 +1,12 @@
 {
   "id": "handmade_z13.bazaar.shophouse_2f_autoparts",
-  "label": "RPA Road 2F Auto-Parts & Battery Shop",
+  "label": "2F Auto-Parts & Tyre Shop Shophouse",
   "category": "handmade_z13",
   "tags": [
     "class:detail",
     "bazaar",
-    "industrial",
+    "commercial",
+    "autoparts",
     "z13"
   ],
   "bbox": [
@@ -15,130 +16,142 @@
   ],
   "materials": [
     {
-      "tex": "theme/concrete_plastered_patchy",
-      "color": "#ffffff",
-      "roughness": 0.9,
+      "tex": "walls_gates/mixed_brick_plaster_a",
+      "color": "#c7c1b5",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
-      "tex": "theme/concrete_raw_streaked",
-      "color": "#ffffff",
-      "roughness": 0.84,
-      "metalness": 0.0
-    },
-    {
-      "tex": "theme/metal_gi_corrugated_rusted",
-      "color": "#ffffff",
-      "roughness": 0.68,
-      "metalness": 0.6
-    },
-    {
-      "tex": "theme/roof_tar_gravel_weathered",
-      "color": "#ffffff",
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#d8cec0",
       "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "tex": "theme/plaster_chuna_flaking",
+      "tex": "walls_gates/shutter_slats_a",
+      "color": "#3b5e82",
+      "roughness": 0.58,
+      "metalness": 0.55
+    },
+    {
+      "tex": "theme/fabric_striped_indigo_cream",
       "color": "#ffffff",
-      "roughness": 0.9,
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "signage/biz_open_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "emissive": "#ffe19e",
+      "emissiveIntensity": 1.15
+    },
+    {
+      "tex": "windows/glass_tinted_dusty_a",
+      "color": "#b8d0dc",
+      "roughness": 0.22,
+      "metalness": 0.15,
+      "emissive": "#ffcf86",
+      "emissiveIntensity": 0.45
+    },
+    {
+      "tex": "stairs_balconies/grill_diamond_a_cutout",
+      "color": "#262b30",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.45,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c9c0b2",
+      "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "color": "#6a7d8a",
-      "roughness": 0.12,
-      "metalness": 0.05,
-      "transparent": true,
-      "opacity": 0.45,
-      "emissive": "#ffd28a",
-      "emissiveIntensity": 0.5
+      "tex": "rooftop/sintex_ribbed_a",
+      "color": "#181b1f",
+      "roughness": 0.52,
+      "metalness": 0.05
     },
     {
-      "tex": "theme/metal_gi_corrugated_blue",
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#2c3035",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "walls_gates/brick_red_jaipur_a",
       "color": "#ffffff",
-      "roughness": 0.58,
-      "metalness": 0.65
-    },
-    {
-      "color": "#d8e6f4",
-      "roughness": 0.45,
-      "metalness": 0.1,
-      "emissive": "#ffaa44",
-      "emissiveIntensity": 1.4,
-      "tex": "signage/biz_cyber_a"
-    },
-    {
-      "tex": "theme/concrete_precast_clean",
-      "color": "#202428",
-      "roughness": 0.5,
-      "metalness": 0.1
-    },
-    {
-      "tex": "theme/metal_rust_stage2_pitted",
-      "color": "#6e4228",
-      "roughness": 0.72,
-      "metalness": 0.55
+      "roughness": 0.84,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "rcc_blue_shutter",
       "partColors": [
-        "#a49e94",
-        "#7e7a72",
-        "#4a6d8c",
+        "#c4beb2",
+        "#d8cec0",
+        "#3a6088",
         "#ffffff",
         "#ffffff",
-        "#6a7d8a",
         "#ffffff",
-        "#d8e6f4",
-        "#202428",
-        "#6e4228"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "weathered_ochre_rust",
       "partColors": [
-        "#c8a678",
-        "#7a746c",
-        "#8f4421",
+        "#caa062",
+        "#d8cec0",
+        "#7c4836",
         "#ffffff",
         "#ffffff",
-        "#6a7d8a",
         "#ffffff",
-        "#d8e6f4",
-        "#202428",
-        "#6e4228"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "faded_white_red",
       "partColors": [
-        "#dad3c4",
-        "#76726a",
-        "#9c3e32",
+        "#dfd9cd",
+        "#d8cec0",
+        "#8e3434",
         "#ffffff",
         "#ffffff",
-        "#6a7d8a",
         "#ffffff",
-        "#d8e6f4",
-        "#202428",
-        "#6e4228"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "brick_teal",
       "partColors": [
-        "#b86858",
-        "#6e6862",
-        "#468284",
+        "#b86c58",
+        "#d8cec0",
+        "#34726e",
         "#ffffff",
         "#ffffff",
-        "#6a7d8a",
         "#ffffff",
-        "#d8e6f4",
-        "#202428",
-        "#6e4228"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     }
   ],
@@ -146,337 +159,84 @@
     {
       "op": "box",
       "size": [
-        5.32,
-        0.35,
-        5.07
+        5.04,
+        0.36,
+        4.85
       ],
       "pos": [
-        0,
-        0.175,
-        -0.305
+        0.0,
+        0.18,
+        -0.45
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        5.24,
-        4.25,
-        4.95
+        5.04,
+        5.35,
+        4.85
       ],
       "pos": [
-        0,
-        2.475,
-        -0.345
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        5.34,
-        0.16,
-        5.05
-      ],
-      "pos": [
-        0,
-        4.68,
-        -0.345
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        5.24,
-        0.69,
-        0.18
-      ],
-      "pos": [
-        0,
-        5.105,
-        2.04
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        5.24,
-        0.69,
-        0.18
-      ],
-      "pos": [
-        0,
-        5.105,
-        -2.73
+        0.0,
+        3.03,
+        -0.45
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.18,
-        0.69,
-        4.59
-      ],
-      "pos": [
-        -2.53,
-        5.105,
-        -0.345
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        1.945,
-        1.705,
-        0.09
-      ],
-      "pos": [
-        -1.197,
-        1.203,
-        2.17
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        2.045,
-        0.24,
-        0.22
-      ],
-      "pos": [
-        -1.197,
-        2.175,
-        2.23
-      ],
-      "mat": 9
-    },
-    {
-      "op": "box",
-      "size": [
-        1.945,
-        1.705,
-        0.09
-      ],
-      "pos": [
-        1.197,
-        1.203,
-        2.17
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        2.045,
-        0.24,
-        0.22
-      ],
-      "pos": [
-        1.197,
-        2.175,
-        2.23
-      ],
-      "mat": 9
-    },
-    {
-      "op": "box",
-      "size": [
-        3.773,
-        0.52,
+        3.1,
+        2.48,
         0.12
       ],
       "pos": [
-        0,
-        2.535,
-        2.23
+        -0.55,
+        1.6,
+        2.0
       ],
-      "mat": 7
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        5.06,
-        0.08,
-        0.72
+        0.85,
+        2.05,
+        0.12
       ],
       "pos": [
-        0,
-        2.105,
-        2.49
-      ],
-      "mat": 6,
-      "rot": [
-        18,
-        0,
-        0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.06,
-        0.06,
-        0.65
-      ],
-      "pos": [
-        -2.32,
-        1.985,
-        2.45
-      ],
-      "mat": 9,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        4.506,
-        0.12,
-        0.73
-      ],
-      "pos": [
-        0,
-        2.535,
-        2.495
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        4.506,
-        0.07,
-        0.07
-      ],
-      "pos": [
-        0,
-        3.395,
-        2.82
+        1.65,
+        1.38,
+        2.0
       ],
       "mat": 9
     },
     {
       "op": "box",
       "size": [
-        4.506,
-        0.42,
-        0.1
+        4.45,
+        0.26,
+        0.24
       ],
       "pos": [
-        0,
-        2.805,
-        2.81
+        0.0,
+        2.9,
+        2.05
       ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.07,
-        0.85,
-        0.07
-      ],
-      "pos": [
-        -2.203,
-        2.975,
-        2.82
-      ],
-      "mat": 9,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.07,
-        0.85,
-        0.07
-      ],
-      "pos": [
-        -1.127,
-        2.975,
-        2.82
-      ],
-      "mat": 9,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.95,
-        1.15,
-        0.08
-      ],
-      "pos": [
-        -1.677,
-        3.58,
-        2.16
-      ],
-      "mat": 5
-    },
-    {
-      "op": "box",
-      "size": [
-        1.18,
-        0.1,
-        0.34
-      ],
-      "pos": [
-        -1.677,
-        4.21,
-        2.3
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.95,
-        1.15,
-        0.08
-      ],
-      "pos": [
-        1.677,
-        3.58,
-        2.16
-      ],
-      "mat": 5
-    },
-    {
-      "op": "box",
-      "size": [
-        1.18,
-        0.1,
-        0.34
-      ],
-      "pos": [
-        1.677,
-        4.21,
-        2.3
-      ],
-      "mat": 4
+      "mat": 9
     },
     {
       "op": "cyl",
       "size": [
-        0.46,
-        0.48,
-        1.15
+        0.28,
+        0.28,
+        0.18
       ],
       "pos": [
-        1.77,
-        5.335,
-        -1.87
+        1.85,
+        0.1,
+        2.34
       ],
       "mat": 8,
       "seg": 10
@@ -484,90 +244,584 @@
     {
       "op": "cyl",
       "size": [
-        0.22,
-        0.24,
+        0.28,
+        0.28,
+        0.18
+      ],
+      "pos": [
+        1.85,
+        0.28,
+        2.34
+      ],
+      "mat": 8,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.18
+      ],
+      "pos": [
+        1.85,
+        0.46,
+        2.34
+      ],
+      "mat": 8,
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        0.72,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        3.42,
+        2.07
+      ],
+      "mat": 9
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.3,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        3.42,
+        2.145
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        4.6,
+        0.05,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        2.84,
+        2.42
+      ],
+      "mat": 3,
+      "rot": [
+        20.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.6,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        2.64,
+        2.8
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.798
+      ],
+      "pos": [
+        -2.18,
+        2.62,
+        2.378
+      ],
+      "mat": 9,
+      "seg": 6,
+      "rot": [
+        62.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.798
+      ],
+      "pos": [
+        2.18,
+        2.62,
+        2.378
+      ],
+      "mat": 9,
+      "seg": 6,
+      "rot": [
+        62.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.14,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        3.92,
+        2.36
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.92,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        4.44,
+        2.71
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        4.9,
+        2.71
+      ],
+      "mat": 9
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.92
+      ],
+      "pos": [
+        -1.97,
+        4.44,
+        2.36
+      ],
+      "mat": 6,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.7,
+        0.92
+      ],
+      "pos": [
+        1.97,
+        4.44,
+        2.36
+      ],
+      "mat": 6,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.0,
         0.08
       ],
       "pos": [
-        1.77,
-        5.95,
-        -1.87
+        -1.96,
+        4.44,
+        2.7
       ],
-      "mat": 9,
-      "seg": 8
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.0,
+        0.08
+      ],
+      "pos": [
+        1.96,
+        4.44,
+        2.7
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        4.12,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        3.82,
+        2.68
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        1.26,
+        0.08
+      ],
+      "pos": [
+        -1.05,
+        4.82,
+        2.0
+      ],
+      "mat": 9
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.92,
+        1.1
+      ],
+      "pos": [
+        -1.05,
+        4.82,
+        2.045
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.06
+      ],
+      "pos": [
+        -1.05,
+        4.82,
+        2.055
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        -1.05,
+        5.48,
+        2.13
+      ],
+      "mat": 10,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        -1.05,
+        4.19,
+        2.05
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        1.26,
+        0.08
+      ],
+      "pos": [
+        1.05,
+        4.82,
+        2.0
+      ],
+      "mat": 9
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.92,
+        1.1
+      ],
+      "pos": [
+        1.05,
+        4.82,
+        2.045
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.06
+      ],
+      "pos": [
+        1.05,
+        4.82,
+        2.055
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        1.05,
+        5.48,
+        2.13
+      ],
+      "mat": 10,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        1.05,
+        4.19,
+        2.05
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        4.88,
+        0.14,
+        4.69
+      ],
+      "pos": [
+        0.0,
+        5.77,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        5.04,
+        0.72,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        6.14,
+        2.335
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        5.04,
+        0.72,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        6.14,
+        -2.335
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.72,
+        4.49
+      ],
+      "pos": [
+        -2.43,
+        6.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.72,
+        4.49
+      ],
+      "pos": [
+        2.43,
+        6.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        5.08,
+        0.1,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        6.53,
+        2.335
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.85,
+        1.282
+      ],
+      "pos": [
+        -1.395,
+        6.265,
+        -1.334
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.51,
+        0.1,
+        1.442
+      ],
+      "pos": [
+        -1.395,
+        6.74,
+        -1.334
+      ],
+      "mat": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.4,
+        0.84
+      ],
+      "pos": [
+        1.45,
+        6.24,
+        -1.65
+      ],
+      "mat": 8,
+      "seg": 10
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        5.32,
-        0.35,
-        5.07
+        5.04,
+        0.36,
+        4.85
       ],
       "pos": [
-        0,
-        0.175,
-        -0.305
+        0.0,
+        0.18,
+        -0.45
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        5.24,
-        4.25,
-        4.95
+        5.04,
+        5.35,
+        4.85
       ],
       "pos": [
-        0,
-        2.475,
-        -0.345
+        0.0,
+        3.03,
+        -0.45
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        5.32,
-        0.35,
-        5.07
+        5.04,
+        0.36,
+        4.85
       ],
       "pos": [
-        0,
-        0.175,
-        -0.305
+        0.0,
+        0.18,
+        -0.45
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        5.24,
-        4.25,
-        4.95
+        5.04,
+        5.35,
+        4.85
       ],
       "pos": [
-        0,
-        2.475,
-        -0.345
+        0.0,
+        3.03,
+        -0.45
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "2-storey RPA Road auto-parts and battery shop with corrugated GI overhang, weathered concrete plaster, and 1F residence."
+  "notes": "GTA-6 2F auto-parts shophouse with rolling garage bay, stacked spare tyres, striped canvas awning, fascia board & 2F residential balcony."
 }

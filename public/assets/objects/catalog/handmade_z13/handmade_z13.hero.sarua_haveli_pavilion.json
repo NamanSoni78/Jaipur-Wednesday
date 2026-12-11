@@ -1,11 +1,12 @@
 {
   "id": "handmade_z13.hero.sarua_haveli_pavilion",
-  "label": "Sarua Haveli Baradari Courtyard Pavilion",
+  "label": "Sarua Haveli Central Makrana Baradari Pavilion",
   "category": "handmade_z13",
   "tags": [
     "class:hero",
     "heritage",
-    "haveli",
+    "hero",
+    "sarua_haveli",
     "z13"
   ],
   "bbox": [
@@ -15,73 +16,67 @@
   ],
   "materials": [
     {
-      "tex": "theme/plaster_jaipur_pink_fresh",
-      "color": "#ffffff",
-      "roughness": 0.9,
+      "tex": "heritage/marble_makrana_a",
+      "color": "#f6efe4",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "heritage/sandstone_pink_a",
+      "color": "#da8e7e",
+      "roughness": 0.8,
       "metalness": 0.0
     },
     {
-      "tex": "theme/stone_kota_green_polished",
-      "color": "#ffffff",
-      "roughness": 0.35,
+      "tex": "heritage/dome_plaster_fluted_a",
+      "color": "#f8f1e6",
+      "roughness": 0.74,
       "metalness": 0.0
     },
     {
-      "tex": "theme/stone_sandstone_pink_carved",
-      "color": "#ffffff",
-      "roughness": 0.84,
-      "metalness": 0.0
-    },
-    {
-      "tex": "theme/stone_marble_white_honed",
-      "color": "#ffffff",
+      "tex": "heritage/brass_gilded_a",
+      "color": "#f2cb5c",
       "roughness": 0.28,
-      "metalness": 0.0
+      "metalness": 0.86
     },
     {
-      "tex": "theme/metal_brass_aged",
-      "color": "#c9a227",
-      "roughness": 0.25,
-      "metalness": 0.9
-    },
-    {
-      "tex": "theme/fabric_striped_marigold_pink",
-      "color": "#ffffff",
-      "roughness": 0.94,
+      "tex": "heritage/jaali_floral_cutout",
+      "color": "#f2e6d8",
+      "roughness": 0.82,
       "metalness": 0.0,
+      "alphaTest": 0.45,
       "side": "double"
     },
     {
-      "color": "#ffe29a",
-      "roughness": 0.45,
-      "metalness": 0.1,
-      "emissive": "#ffaa44",
-      "emissiveIntensity": 2.6
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#ffd68c",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "emissive": "#ffcf82",
+      "emissiveIntensity": 1.35
     }
   ],
   "variants": [
     {
       "name": "makrana_pink",
       "partColors": [
-        "#df8b9b",
-        "#5e6f63",
-        "#ce7c76",
-        "#eee8dc",
-        "#c9a227",
+        "#f6efe4",
+        "#da8e7e",
         "#ffffff",
-        "#ffe29a"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "sandstone_ochre",
       "partColors": [
-        "#c7b08e",
-        "#87715d",
-        "#9e4a3d",
-        "#ece5d5",
-        "#c9a227",
+        "#efe2cc",
+        "#d4a664",
         "#ffffff",
-        "#ffe29a"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     }
   ],
@@ -89,328 +84,428 @@
     {
       "op": "box",
       "size": [
-        6.68,
-        0.55,
-        6.68
+        6.4,
+        0.3,
+        6.4
       ],
       "pos": [
-        0,
-        0.275,
-        0
+        0.0,
+        0.15,
+        0.0
       ],
       "mat": 1
     },
     {
-      "op": "cyl",
-      "size": [
-        0.14,
-        0.16,
-        3.1
-      ],
-      "pos": [
-        -2.7,
-        2.1,
-        -2.7
-      ],
-      "mat": 2,
-      "seg": 8
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.14,
-        0.16,
-        3.1
-      ],
-      "pos": [
-        -2.7,
-        2.1,
-        2.7
-      ],
-      "mat": 2,
-      "seg": 8
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.14,
-        0.16,
-        3.1
-      ],
-      "pos": [
-        0.0,
-        2.1,
-        -2.7
-      ],
-      "mat": 2,
-      "seg": 8
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.14,
-        0.16,
-        3.1
-      ],
-      "pos": [
-        0.0,
-        2.1,
-        2.7
-      ],
-      "mat": 2,
-      "seg": 8
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.14,
-        0.16,
-        3.1
-      ],
-      "pos": [
-        2.7,
-        2.1,
-        -2.7
-      ],
-      "mat": 2,
-      "seg": 8
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.14,
-        0.16,
-        3.1
-      ],
-      "pos": [
-        2.7,
-        2.1,
-        2.7
-      ],
-      "mat": 2,
-      "seg": 8
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.14,
-        0.16,
-        3.1
-      ],
-      "pos": [
-        -2.7,
-        2.1,
-        0.0
-      ],
-      "mat": 2,
-      "seg": 8,
-      "mirror": "x"
-    },
-    {
       "op": "box",
       "size": [
-        6.56,
-        0.45,
-        6.56
+        5.6,
+        0.3,
+        5.6
       ],
       "pos": [
-        0,
-        3.88,
-        0
+        0.0,
+        0.45,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        6.72,
-        0.14,
-        6.72
+        0.15,
+        0.18,
+        2.75
       ],
       "pos": [
-        0,
-        4.18,
-        0
+        -2.3,
+        1.98,
+        -2.3
       ],
-      "mat": 2
+      "mat": 0,
+      "seg": 10
     },
     {
       "op": "cyl",
       "size": [
-        0.35,
-        2.1,
-        1.55
+        0.15,
+        0.18,
+        2.75
       ],
       "pos": [
-        0,
-        5.02,
-        0
+        0.0,
+        1.98,
+        -2.3
       ],
-      "mat": 3,
-      "seg": 14
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.18,
+        2.75
+      ],
+      "pos": [
+        2.3,
+        1.98,
+        -2.3
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.18,
+        2.75
+      ],
+      "pos": [
+        -2.3,
+        1.98,
+        2.3
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.18,
+        2.75
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        2.3
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.18,
+        2.75
+      ],
+      "pos": [
+        2.3,
+        1.98,
+        2.3
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.18,
+        2.75
+      ],
+      "pos": [
+        -2.3,
+        1.98,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.18,
+        2.75
+      ],
+      "pos": [
+        2.3,
+        1.98,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        6.2,
+        0.24,
+        6.2
+      ],
+      "pos": [
+        0.0,
+        3.45,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.0,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        3.78,
+        2.55
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.0,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        3.78,
+        -2.55
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.16,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        2.85,
+        0.0
+      ],
+      "mat": 5,
+      "seg": 10
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          2.15,
+          0.0
+        ],
+        [
+          2.25,
+          0.45
+        ],
+        [
+          2.0,
+          1.05
+        ],
+        [
+          1.42,
+          1.6
+        ],
+        [
+          0.65,
+          2.02
+        ],
+        [
+          0.18,
+          2.22
+        ],
+        [
+          0.02,
+          2.28
+        ]
+      ],
+      "pos": [
+        0.0,
+        3.58,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 16
     },
     {
       "op": "cone",
       "size": [
-        0.18,
-        0.48
+        0.16,
+        0.5
       ],
       "pos": [
-        0,
-        6.04,
-        0
+        0.0,
+        6.1,
+        0.0
       ],
-      "mat": 4,
-      "seg": 8
-    },
-    {
-      "op": "box",
-      "size": [
-        2.2,
-        0.28,
-        1.8
-      ],
-      "pos": [
-        0,
-        0.69,
-        0
-      ],
-      "mat": 5
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.14,
-        0.14,
-        0.36
-      ],
-      "pos": [
-        0,
-        3.45,
-        0
-      ],
-      "mat": 6,
-      "seg": 8
+      "mat": 3,
+      "seg": 10
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        6.68,
-        0.55,
-        6.68
+        6.4,
+        0.3,
+        6.4
       ],
       "pos": [
-        0,
-        0.275,
-        0
+        0.0,
+        0.15,
+        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        6.56,
-        0.45,
-        6.56
+        5.6,
+        0.3,
+        5.6
       ],
       "pos": [
-        0,
-        3.88,
-        0
+        0.0,
+        0.45,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        6.72,
-        0.14,
-        6.72
+        6.2,
+        0.24,
+        6.2
       ],
       "pos": [
-        0,
-        4.18,
-        0
+        0.0,
+        3.45,
+        0.0
       ],
-      "mat": 2
+      "mat": 1
     },
     {
-      "op": "cyl",
-      "size": [
-        0.35,
-        2.1,
-        1.55
+      "op": "lathe",
+      "profile": [
+        [
+          2.15,
+          0.0
+        ],
+        [
+          2.25,
+          0.45
+        ],
+        [
+          2.0,
+          1.05
+        ],
+        [
+          1.42,
+          1.6
+        ],
+        [
+          0.65,
+          2.02
+        ],
+        [
+          0.18,
+          2.22
+        ],
+        [
+          0.02,
+          2.28
+        ]
       ],
       "pos": [
-        0,
-        5.02,
-        0
+        0.0,
+        3.58,
+        0.0
       ],
-      "mat": 3,
-      "seg": 7
+      "mat": 2,
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        6.68,
-        0.55,
-        6.68
+        6.4,
+        0.3,
+        6.4
       ],
       "pos": [
-        0,
-        0.275,
-        0
+        0.0,
+        0.15,
+        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        6.56,
-        0.45,
-        6.56
+        5.6,
+        0.3,
+        5.6
       ],
       "pos": [
-        0,
-        3.88,
-        0
+        0.0,
+        0.45,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        6.72,
-        0.14,
-        6.72
+        6.2,
+        0.24,
+        6.2
       ],
       "pos": [
-        0,
-        4.18,
-        0
+        0.0,
+        3.45,
+        0.0
       ],
-      "mat": 2
+      "mat": 1
     },
     {
-      "op": "cyl",
-      "size": [
-        0.35,
-        2.1,
-        1.55
+      "op": "lathe",
+      "profile": [
+        [
+          2.15,
+          0.0
+        ],
+        [
+          2.25,
+          0.45
+        ],
+        [
+          2.0,
+          1.05
+        ],
+        [
+          1.42,
+          1.6
+        ],
+        [
+          0.65,
+          2.02
+        ],
+        [
+          0.18,
+          2.22
+        ],
+        [
+          0.02,
+          2.28
+        ]
       ],
       "pos": [
-        0,
-        5.02,
-        0
+        0.0,
+        3.58,
+        0.0
       ],
-      "mat": 3,
-      "seg": 4,
-      "capped": false
+      "mat": 2,
+      "seg": 4
     }
   ],
-  "notes": "Central baradari pavilion inside Sarua Haveli courtyard with Kota stone plinth, Mughal colonnade, Makrana dome, baithak, and glowing lantern."
+  "notes": "Hero Landmark #1 (Sarua Haveli): Open 12-column Makrana-marble courtyard baradari pavilion with hanging lantern, floral jaali parapet, fluted dome & gilded kalash."
 }

@@ -1,11 +1,12 @@
 {
   "id": "handmade_z13.bazaar.shophouse_1f_std_booth",
-  "label": "Sikar Road 1F STD / Photocopy / Kirana Booth",
+  "label": "1F STD/Photocopy & e-Mitra Kiosk",
   "category": "handmade_z13",
   "tags": [
     "class:detail",
     "bazaar",
     "commercial",
+    "std",
     "z13"
   ],
   "bbox": [
@@ -15,131 +16,134 @@
   ],
   "materials": [
     {
-      "tex": "theme/plaster_teal_faded",
-      "color": "#ffffff",
-      "roughness": 0.9,
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#e5d7be",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
-      "tex": "theme/stone_kota_brown_matte",
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#d8cec0",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#dff4ff",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "emissive": "#ffcf82",
+      "emissiveIntensity": 1.25
+    },
+    {
+      "tex": "signage/biz_std_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "emissive": "#ffe28a",
+      "emissiveIntensity": 1.6
+    },
+    {
+      "tex": "signage/biz_emitra_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "emissive": "#b8ecff",
+      "emissiveIntensity": 1.1
+    },
+    {
+      "tex": "theme/fabric_striped_green_white",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#2f373f",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c9c0b2",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/wall_band_jaipur_a",
       "color": "#ffffff",
       "roughness": 0.84,
       "metalness": 0.0
     },
     {
-      "tex": "theme/metal_tin_fading_blue",
+      "tex": "market/hanging_sachets_cutout",
       "color": "#ffffff",
-      "roughness": 0.52,
-      "metalness": 0.68
-    },
-    {
-      "tex": "theme/roof_lime_terrace_cracked",
-      "color": "#ffffff",
-      "roughness": 0.92,
-      "metalness": 0.0
-    },
-    {
-      "tex": "theme/plaster_chuna_aged",
-      "color": "#ffffff",
-      "roughness": 0.9,
-      "metalness": 0.0
-    },
-    {
-      "color": "#9ed4ee",
-      "roughness": 0.12,
-      "metalness": 0.05,
-      "transparent": true,
-      "opacity": 0.5,
-      "emissive": "#d6ecff",
-      "emissiveIntensity": 1.5
-    },
-    {
-      "tex": "theme/fabric_tarp_blue_worn",
-      "color": "#ffffff",
-      "roughness": 0.94,
+      "roughness": 0.7,
       "metalness": 0.0,
+      "alphaTest": 0.45,
       "side": "double"
-    },
-    {
-      "color": "#ffe878",
-      "roughness": 0.45,
-      "metalness": 0.1,
-      "emissive": "#ffaa22",
-      "emissiveIntensity": 2.0,
-      "tex": "signage/biz_emitra_a"
-    },
-    {
-      "tex": "theme/concrete_precast_clean",
-      "color": "#265a88",
-      "roughness": 0.45,
-      "metalness": 0.1
-    },
-    {
-      "tex": "theme/metal_rust_stage1_light",
-      "color": "#55504a",
-      "roughness": 0.65,
-      "metalness": 0.6
     }
   ],
   "variants": [
     {
       "name": "teal_emitra",
       "partColors": [
-        "#589094",
-        "#7e6b58",
-        "#3b527a",
+        "#d2e3df",
+        "#d8cec0",
+        "#dff4ff",
         "#ffffff",
         "#ffffff",
-        "#9ed4ee",
         "#ffffff",
-        "#ffe878",
-        "#265a88",
-        "#55504a"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "jaipur_pink_kirana",
       "partColors": [
-        "#df8b9b",
-        "#7e6b58",
-        "#2e7356",
+        "#da9080",
+        "#d8cec0",
+        "#fff0d0",
         "#ffffff",
         "#ffffff",
-        "#9ed4ee",
         "#ffffff",
-        "#ffe878",
-        "#265a88",
-        "#55504a"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "ochre_photocopy",
       "partColors": [
-        "#d4a04e",
-        "#746454",
-        "#752d2d",
+        "#e2be78",
+        "#d8cec0",
+        "#fff5d8",
         "#ffffff",
         "#ffffff",
-        "#9ed4ee",
         "#ffffff",
-        "#ffe878",
-        "#265a88",
-        "#55504a"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "cream_std",
       "partColors": [
-        "#e2d6c0",
-        "#706860",
-        "#468284",
+        "#e6decb",
+        "#d8cec0",
+        "#dff4ff",
         "#ffffff",
         "#ffffff",
-        "#9ed4ee",
         "#ffffff",
-        "#ffe878",
-        "#265a88",
-        "#55504a"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     }
   ],
@@ -147,272 +151,318 @@
     {
       "op": "box",
       "size": [
-        4.12,
-        0.35,
-        3.77
+        3.9,
+        0.3,
+        3.6
       ],
       "pos": [
-        0,
-        0.175,
-        -0.305
+        0.0,
+        0.15,
+        -0.4
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        4.04,
-        1.35,
-        3.65
+        3.9,
+        2.7,
+        3.0
       ],
       "pos": [
-        0,
-        1.025,
-        -0.345
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          1
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        4.14,
-        0.16,
-        3.75
-      ],
-      "pos": [
-        0,
-        1.78,
-        -0.345
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        4.04,
-        0.69,
-        0.18
-      ],
-      "pos": [
-        0,
-        2.205,
-        1.39
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        4.04,
-        0.69,
-        0.18
-      ],
-      "pos": [
-        0,
-        2.205,
-        -2.08
+        0.0,
+        1.65,
+        -0.7
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.18,
-        0.69,
-        3.29
+        0.45,
+        2.7,
+        0.65
       ],
       "pos": [
-        -1.93,
-        2.205,
-        -0.345
+        -1.72,
+        1.65,
+        1.1
       ],
       "mat": 0,
       "mirror": "x"
     },
     {
-      "op": "box",
+      "op": "plane",
       "size": [
-        3.14,
-        0.93,
-        0.08
+        3.0,
+        2.35
       ],
       "pos": [
         0.0,
-        0.815,
-        1.51
+        1.55,
+        0.81
       ],
-      "mat": 5
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        3.26,
-        0.1,
+        2.2,
+        0.92,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        1.29
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        1.35
+      ],
+      "pos": [
+        -1.18,
+        1.75,
+        1.41
+      ],
+      "mat": 9
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        1.35
+      ],
+      "pos": [
+        1.18,
+        1.75,
+        1.41
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        3.5,
+        0.74,
         0.14
       ],
       "pos": [
         0.0,
-        1.33,
-        1.53
+        3.22,
+        1.47
       ],
-      "mat": 4
+      "mat": 6
     },
     {
-      "op": "box",
+      "op": "plane",
       "size": [
-        3.86,
-        0.08,
-        0.72
+        3.4,
+        0.64
       ],
       "pos": [
-        0,
-        1.33,
-        1.84
+        0.0,
+        3.22,
+        1.545
       ],
-      "mat": 6,
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.35
+      ],
+      "pos": [
+        1.96,
+        1.75,
+        -0.3
+      ],
+      "mat": 4,
       "rot": [
-        18,
-        0,
-        0
+        0.0,
+        90.0,
+        0.0
       ]
     },
     {
       "op": "box",
       "size": [
-        0.06,
-        0.06,
-        0.65
+        3.6,
+        0.05,
+        0.8
       ],
       "pos": [
-        -1.72,
-        1.21,
+        0.0,
+        2.72,
         1.8
       ],
-      "mat": 9,
-      "mirror": "x"
+      "mat": 5,
+      "rot": [
+        20.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        2.16
+      ],
+      "mat": 5
     },
     {
       "op": "cyl",
       "size": [
-        0.46,
-        0.48,
-        1.15
+        0.025,
+        0.025,
+        0.76
       ],
       "pos": [
-        1.17,
-        2.435,
-        -1.22
+        -1.68,
+        2.5,
+        1.76
       ],
-      "mat": 8,
-      "seg": 10
+      "mat": 6,
+      "seg": 6,
+      "rot": [
+        62.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "op": "cyl",
       "size": [
-        0.22,
-        0.24,
-        0.08
+        0.025,
+        0.025,
+        0.76
       ],
       "pos": [
-        1.17,
-        3.05,
-        -1.22
+        1.68,
+        2.5,
+        1.76
       ],
-      "mat": 9,
-      "seg": 8
+      "mat": 6,
+      "seg": 6,
+      "rot": [
+        62.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.9,
+        0.14,
+        3.6
+      ],
+      "pos": [
+        0.0,
+        3.06,
+        -0.4
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.45,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        3.35,
+        1.33
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.45,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        3.35,
+        -2.11
+      ],
+      "mat": 0
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        4.12,
-        0.35,
-        3.77
+        3.9,
+        0.3,
+        3.6
       ],
       "pos": [
-        0,
-        0.175,
-        -0.305
+        0.0,
+        0.15,
+        -0.4
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        4.04,
-        1.35,
-        3.65
+        3.9,
+        2.7,
+        3.0
       ],
       "pos": [
-        0,
-        1.025,
-        -0.345
+        0.0,
+        1.65,
+        -0.7
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          1
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        4.14,
-        0.16,
-        3.75
-      ],
-      "pos": [
-        0,
-        1.78,
-        -0.345
-      ],
-      "mat": 3
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        4.12,
-        0.35,
-        3.77
+        3.9,
+        0.3,
+        3.6
       ],
       "pos": [
-        0,
-        0.175,
-        -0.305
+        0.0,
+        0.15,
+        -0.4
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        4.04,
-        1.35,
-        3.65
+        3.9,
+        2.7,
+        3.0
       ],
       "pos": [
-        0,
-        1.025,
-        -0.345
+        0.0,
+        1.65,
+        -0.7
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          1
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "Compact 1-storey STD/photocopy/e-Mitra/kirana booth with glowing display window, bright flex fascia, and worn tarpaulin awning."
+  "notes": "GTA-6 1F Sikar Road STD/photocopy & e-Mitra kiosk with glowing interior counter, hanging snack sachets, striped awning & yellow STD fascia sign."
 }

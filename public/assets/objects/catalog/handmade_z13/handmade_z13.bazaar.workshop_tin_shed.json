@@ -1,11 +1,12 @@
 {
   "id": "handmade_z13.bazaar.workshop_tin_shed",
-  "label": "RPA Road Corrugated GI Workshop Shed",
+  "label": "Auto/Welding Workshop Tin Shed",
   "category": "handmade_z13",
   "tags": [
     "class:detail",
-    "industrial",
     "bazaar",
+    "industrial",
+    "workshop",
     "z13"
   ],
   "bbox": [
@@ -15,77 +16,100 @@
   ],
   "materials": [
     {
-      "tex": "theme/brick_red_weathered",
-      "color": "#ffffff",
-      "roughness": 0.91,
+      "tex": "walls_gates/brick_red_jaipur_a",
+      "color": "#b86b54",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
-      "tex": "theme/concrete_raw_weathered",
-      "color": "#ffffff",
-      "roughness": 0.84,
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#d8cec0",
+      "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "tex": "theme/metal_gi_corrugated_weathered",
-      "color": "#ffffff",
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#7b848c",
+      "roughness": 0.62,
+      "metalness": 0.62,
+      "side": "double"
+    },
+    {
+      "tex": "walls_gates/shutter_slats_a",
+      "color": "#3b5e7c",
       "roughness": 0.58,
+      "metalness": 0.55
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#2d3138",
+      "roughness": 0.55,
       "metalness": 0.72
     },
     {
-      "tex": "theme/metal_gi_corrugated_blue",
+      "tex": "signage/biz_open_a",
       "color": "#ffffff",
-      "roughness": 0.56,
-      "metalness": 0.68
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "emissive": "#ffe2a2",
+      "emissiveIntensity": 1.1
     },
     {
-      "color": "#e8ecf0",
-      "roughness": 0.45,
-      "metalness": 0.1,
-      "emissive": "#ffaa44",
-      "emissiveIntensity": 1.1,
-      "tex": "signage/biz_cyber_a"
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#ffebcc",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "emissive": "#ffcf82",
+      "emissiveIntensity": 0.9
     }
   ],
   "variants": [
     {
       "name": "brick_zinc_blue",
       "partColors": [
-        "#a85644",
-        "#8e8a82",
-        "#aeb4b9",
-        "#466c8e",
-        "#e8ecf0"
+        "#b86b54",
+        "#d8cec0",
+        "#7b848c",
+        "#3b5e7c",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "rcc_rusted_red",
       "partColors": [
-        "#96928b",
-        "#807c76",
-        "#9c5634",
-        "#9e3c30",
-        "#e8ecf0"
+        "#bab4a8",
+        "#d8cec0",
+        "#8e4838",
+        "#4c545c",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "cement_block_green",
       "partColors": [
-        "#9e9b94",
-        "#827e78",
-        "#a4aab0",
-        "#3a6e54",
-        "#e8ecf0"
+        "#b5b2aa",
+        "#d8cec0",
+        "#466c54",
+        "#3d6a54",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "painted_white_rust",
       "partColors": [
         "#dcd5c8",
-        "#88847c",
-        "#8f4421",
-        "#3b527a",
-        "#e8ecf0"
+        "#d8cec0",
+        "#884e3c",
+        "#52687e",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     }
   ],
@@ -93,189 +117,209 @@
     {
       "op": "box",
       "size": [
-        8.24,
-        0.3,
-        6.7
+        8.0,
+        0.32,
+        6.4
       ],
       "pos": [
-        0,
-        0.15,
-        -0.2
+        0.0,
+        0.16,
+        -0.3
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        8.16,
-        3.1,
-        6.55
+        7.9,
+        3.25,
+        5.9
       ],
       "pos": [
-        0,
-        1.85,
-        -0.2
+        0.0,
+        1.94,
+        -0.5
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        8.32,
-        0.12,
-        3.78
+        8.3,
+        0.1,
+        7.1
       ],
       "pos": [
-        0,
-        3.85,
-        -1.728
+        0.0,
+        4.05,
+        0.0
       ],
       "mat": 2,
       "rot": [
-        -14,
-        0,
-        0
+        8.0,
+        0.0,
+        0.0
       ]
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        8.32,
-        0.12,
-        3.78
+        0.06,
+        0.07,
+        3.65
       ],
       "pos": [
-        0,
-        3.85,
-        1.44
+        -3.6,
+        1.82,
+        3.25
       ],
-      "mat": 2,
-      "rot": [
-        14,
-        0,
-        0
-      ]
+      "mat": 4,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.07,
+        3.65
+      ],
+      "pos": [
+        0.0,
+        1.82,
+        3.25
+      ],
+      "mat": 4,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.07,
+        3.65
+      ],
+      "pos": [
+        3.6,
+        1.82,
+        3.25
+      ],
+      "mat": 4,
+      "seg": 8
     },
     {
       "op": "box",
       "size": [
-        2.8,
-        2.55,
-        0.1
-      ],
-      "pos": [
-        -1.7,
-        1.58,
-        3.1
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        2.8,
-        2.55,
-        0.1
-      ],
-      "pos": [
-        1.7,
-        1.58,
-        3.1
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        5.4,
-        0.58,
+        3.0,
+        2.75,
         0.12
       ],
       "pos": [
-        0,
-        3.12,
-        3.18
+        -1.9,
+        1.7,
+        2.48
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.9,
+        2.65
+      ],
+      "pos": [
+        1.85,
+        1.65,
+        2.48
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        4.9,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        3.55,
+        3.35
       ],
       "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.8,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        3.55,
+        3.425
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        8.24,
-        0.3,
-        6.7
+        8.0,
+        0.32,
+        6.4
       ],
       "pos": [
-        0,
-        0.15,
-        -0.2
+        0.0,
+        0.16,
+        -0.3
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        8.16,
-        3.1,
-        6.55
+        7.9,
+        3.25,
+        5.9
       ],
       "pos": [
-        0,
-        1.85,
-        -0.2
+        0.0,
+        1.94,
+        -0.5
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        8.24,
-        0.3,
-        6.7
+        8.0,
+        0.32,
+        6.4
       ],
       "pos": [
-        0,
-        0.15,
-        -0.2
+        0.0,
+        0.16,
+        -0.3
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        8.16,
-        3.1,
-        6.55
+        7.9,
+        3.25,
+        5.9
       ],
       "pos": [
-        0,
-        1.85,
-        -0.2
+        0.0,
+        1.94,
+        -0.5
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "RPA Road industrial-fringe corrugated GI workshop shed for auto garages, welding bays, and timber/hardware stock."
+  "notes": "GTA-6 Sikar Road welding/auto workshop tin shed with sloped corrugated sheet roof, steel canopy posts, half-open lit bay & signboard."
 }

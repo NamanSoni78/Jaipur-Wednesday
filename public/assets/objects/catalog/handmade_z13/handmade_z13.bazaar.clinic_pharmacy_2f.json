@@ -1,11 +1,12 @@
 {
   "id": "handmade_z13.bazaar.clinic_pharmacy_2f",
-  "label": "Shastri Nagar 2F Pharmacy & Doctor Clinic",
+  "label": "2F Medical Clinic & Chemist Pharmacy",
   "category": "handmade_z13",
   "tags": [
     "class:detail",
     "bazaar",
-    "civic",
+    "medical",
+    "pharmacy",
     "z13"
   ],
   "bbox": [
@@ -15,131 +16,166 @@
   ],
   "materials": [
     {
-      "tex": "theme/plaster_lime_white_fresh",
-      "color": "#ffffff",
-      "roughness": 0.9,
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#e8ece8",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
-      "tex": "theme/stone_kota_green_polished",
-      "color": "#ffffff",
-      "roughness": 0.38,
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#d8cec0",
+      "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "tex": "theme/metal_tin_fading_green",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.7
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#e0f8f4",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "emissive": "#ffcf82",
+      "emissiveIntensity": 1.35
     },
     {
-      "tex": "theme/roof_tar_gravel_fresh",
+      "tex": "signage/biz_doctor_a",
       "color": "#ffffff",
-      "roughness": 0.86,
-      "metalness": 0.0
-    },
-    {
-      "tex": "theme/plaster_mint_civil",
-      "color": "#ffffff",
-      "roughness": 0.9,
-      "metalness": 0.0
-    },
-    {
-      "color": "#c0ecff",
-      "roughness": 0.12,
+      "roughness": 0.45,
       "metalness": 0.05,
-      "transparent": true,
-      "opacity": 0.52,
-      "emissive": "#d6ecff",
-      "emissiveIntensity": 2.0
+      "emissive": "#c8fff0",
+      "emissiveIntensity": 1.45
+    },
+    {
+      "tex": "signage/biz_lab_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "emissive": "#d8f0ff",
+      "emissiveIntensity": 1.25
     },
     {
       "tex": "theme/fabric_striped_green_white",
       "color": "#ffffff",
-      "roughness": 0.94,
+      "roughness": 0.85,
       "metalness": 0.0,
       "side": "double"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.45,
-      "metalness": 0.1,
-      "emissive": "#d6ecff",
-      "emissiveIntensity": 2.4,
-      "tex": "signage/biz_doctor_a"
+      "tex": "windows/glass_tinted_dusty_a",
+      "color": "#b8d0dc",
+      "roughness": 0.22,
+      "metalness": 0.15,
+      "emissive": "#ffcf86",
+      "emissiveIntensity": 0.45
     },
     {
-      "tex": "theme/concrete_precast_clean",
-      "color": "#202830",
-      "roughness": 0.42,
-      "metalness": 0.1
+      "tex": "stairs_balconies/grill_arcs_a_cutout",
+      "color": "#2e4844",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.45,
+      "side": "double"
     },
     {
-      "tex": "theme/metal_ss_brushed_clean",
-      "color": "#c8d0d6",
-      "roughness": 0.25,
-      "metalness": 0.88
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c9c0b2",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/sintex_ribbed_a",
+      "color": "#1b2b38",
+      "roughness": 0.52,
+      "metalness": 0.05
+    },
+    {
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#2d4743",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "windows/ac_casing_aged_a",
+      "color": "#e5e0d4",
+      "roughness": 0.65,
+      "metalness": 0.25
+    },
+    {
+      "tex": "windows/ac_front_louver_a",
+      "color": "#d4d0c8",
+      "roughness": 0.65,
+      "metalness": 0.3
     }
   ],
   "variants": [
     {
       "name": "chuna_medical_green",
       "partColors": [
-        "#ece5d5",
-        "#5e6f63",
-        "#2e7356",
+        "#e8eee8",
+        "#d8cec0",
+        "#e0f8f4",
         "#ffffff",
         "#ffffff",
-        "#c0ecff",
         "#ffffff",
         "#ffffff",
-        "#202830",
-        "#c8d0d6"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "civil_cream_blue",
       "partColors": [
-        "#dfd3bc",
-        "#5e6f63",
-        "#3b527a",
+        "#ece6d8",
+        "#d8cec0",
+        "#dff0ff",
         "#ffffff",
         "#ffffff",
-        "#c0ecff",
         "#ffffff",
         "#ffffff",
-        "#202830",
-        "#c8d0d6"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "mint_sage_teal",
       "partColors": [
-        "#b5c2b2",
-        "#5e6f63",
-        "#468284",
+        "#d2e4dc",
+        "#d8cec0",
+        "#e0f8f4",
         "#ffffff",
         "#ffffff",
-        "#c0ecff",
         "#ffffff",
         "#ffffff",
-        "#202830",
-        "#c8d0d6"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "jaipur_pink_chemist",
       "partColors": [
-        "#e2a4ae",
-        "#5e6f63",
-        "#2e7356",
+        "#dfb2a4",
+        "#d8cec0",
+        "#e8faf2",
         "#ffffff",
         "#ffffff",
-        "#c0ecff",
         "#ffffff",
         "#ffffff",
-        "#202830",
-        "#c8d0d6"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     }
   ],
@@ -147,76 +183,535 @@
     {
       "op": "box",
       "size": [
-        6.12,
-        0.35,
-        5.47
+        5.8,
+        0.36,
+        5.2
       ],
       "pos": [
-        0,
-        0.175,
-        -0.305
+        0.0,
+        0.18,
+        -0.45
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        6.04,
-        4.45,
-        5.35
+        5.8,
+        2.72,
+        4.4
       ],
       "pos": [
-        0,
-        2.575,
-        -0.345
+        0.0,
+        1.72,
+        -0.85
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        6.14,
-        0.16,
-        5.45
+        0.5,
+        2.72,
+        0.85
       ],
       "pos": [
-        0,
-        4.88,
-        -0.345
+        -2.65,
+        1.72,
+        1.75
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.7,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        1.65,
+        1.36
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.96,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.84,
+        1.95
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        3.3,
+        0.36,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        1.48,
+        1.95
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        5.8,
+        2.88,
+        5.2
+      ],
+      "pos": [
+        0.0,
+        4.52,
+        -0.45
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        4.9,
+        0.82,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        3.48,
+        2.25
+      ],
+      "mat": 10
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.8,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        3.48,
+        2.325
       ],
       "mat": 3
     },
     {
       "op": "box",
       "size": [
-        6.04,
-        0.69,
-        0.18
+        5.2,
+        0.05,
+        0.86
       ],
       "pos": [
-        0,
-        5.305,
-        2.24
+        0.0,
+        2.9,
+        2.61
       ],
-      "mat": 4
+      "mat": 5,
+      "rot": [
+        20.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.2,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        2.7,
+        3.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.817
+      ],
+      "pos": [
+        -2.48,
+        2.68,
+        2.567
+      ],
+      "mat": 10,
+      "seg": 6,
+      "rot": [
+        62.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.817
+      ],
+      "pos": [
+        2.48,
+        2.68,
+        2.567
+      ],
+      "mat": 10,
+      "seg": 6,
+      "rot": [
+        62.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.3,
+        1.1
+      ],
+      "pos": [
+        2.92,
+        4.75,
+        -0.4
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
     },
     {
       "op": "box",
       "size": [
-        6.04,
-        0.69,
+        4.6,
+        0.14,
+        0.8
+      ],
+      "pos": [
+        0.0,
+        4.02,
+        2.55
+      ],
+      "mat": 8
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.52,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        4.54,
+        2.92
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        4.6,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        5.0,
+        2.92
+      ],
+      "mat": 10
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.92
+      ],
+      "pos": [
+        -2.27,
+        4.54,
+        2.55
+      ],
+      "mat": 7,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.92
+      ],
+      "pos": [
+        2.27,
+        4.54,
+        2.55
+      ],
+      "mat": 7,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.0,
+        0.08
+      ],
+      "pos": [
+        -2.26,
+        4.54,
+        2.91
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.0,
+        0.08
+      ],
+      "pos": [
+        2.26,
+        4.54,
+        2.91
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        1.21,
+        1.34,
+        0.08
+      ],
+      "pos": [
+        -1.25,
+        4.92,
+        2.17
+      ],
+      "mat": 10
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        1.18
+      ],
+      "pos": [
+        -1.25,
+        4.92,
+        2.215
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.01,
+        1.14
+      ],
+      "pos": [
+        -1.25,
+        4.92,
+        2.225
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        1.39,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        -1.25,
+        5.62,
+        2.3
+      ],
+      "mat": 8,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.29,
+        0.08,
         0.18
       ],
       "pos": [
-        0,
-        5.305,
-        -2.93
+        -1.25,
+        4.25,
+        2.22
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.21,
+        1.34,
+        0.08
+      ],
+      "pos": [
+        1.25,
+        4.92,
+        2.17
+      ],
+      "mat": 10
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        1.18
+      ],
+      "pos": [
+        1.25,
+        4.92,
+        2.215
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.01,
+        1.14
+      ],
+      "pos": [
+        1.25,
+        4.92,
+        2.225
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        1.39,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        1.25,
+        5.62,
+        2.3
+      ],
+      "mat": 8,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.29,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        1.25,
+        4.25,
+        2.22
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.52,
+        0.28
+      ],
+      "pos": [
+        2.25,
+        5.15,
+        2.3
+      ],
+      "mat": 11
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        0.44
+      ],
+      "pos": [
+        2.25,
+        5.15,
+        2.445
+      ],
+      "mat": 12
+    },
+    {
+      "op": "box",
+      "size": [
+        5.64,
+        0.14,
+        5.04
+      ],
+      "pos": [
+        0.0,
+        6.02,
+        0.0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        5.8,
+        0.72,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        6.39,
+        2.51
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        5.8,
+        0.72,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        6.39,
+        -2.51
       ],
       "mat": 0
     },
@@ -224,379 +719,175 @@
       "op": "box",
       "size": [
         0.18,
-        0.69,
-        4.99
+        0.72,
+        4.84
       ],
       "pos": [
-        -2.93,
-        5.305,
-        -0.345
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        2.345,
-        1.805,
-        0.08
-      ],
-      "pos": [
-        -1.397,
-        1.253,
-        2.36
-      ],
-      "mat": 5
-    },
-    {
-      "op": "box",
-      "size": [
-        2.465,
-        0.1,
-        0.14
-      ],
-      "pos": [
-        -1.397,
-        2.205,
-        2.38
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        2.345,
-        1.805,
-        0.09
-      ],
-      "pos": [
-        1.397,
-        1.253,
-        2.37
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        2.445,
-        0.24,
-        0.22
-      ],
-      "pos": [
-        1.397,
-        2.275,
-        2.43
-      ],
-      "mat": 9
-    },
-    {
-      "op": "box",
-      "size": [
-        4.953,
-        0.52,
-        0.12
-      ],
-      "pos": [
-        0,
-        2.635,
-        2.43
-      ],
-      "mat": 7
-    },
-    {
-      "op": "box",
-      "size": [
-        5.86,
-        0.08,
-        0.72
-      ],
-      "pos": [
-        0,
-        2.205,
-        2.69
-      ],
-      "mat": 6,
-      "rot": [
-        18,
-        0,
-        0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.06,
-        0.06,
-        0.65
-      ],
-      "pos": [
-        -2.72,
-        2.085,
-        2.65
-      ],
-      "mat": 9,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        5.194,
-        0.12,
-        0.73
-      ],
-      "pos": [
-        0,
-        2.635,
-        2.695
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        5.194,
-        0.07,
-        0.07
-      ],
-      "pos": [
-        0,
-        3.495,
-        3.02
-      ],
-      "mat": 9
-    },
-    {
-      "op": "box",
-      "size": [
-        5.194,
-        0.42,
-        0.1
-      ],
-      "pos": [
-        0,
-        2.905,
-        3.01
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.07,
-        0.85,
-        0.07
-      ],
-      "pos": [
-        -2.547,
-        3.075,
-        3.02
-      ],
-      "mat": 9,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.07,
-        0.85,
-        0.07
-      ],
-      "pos": [
-        -1.299,
-        3.075,
-        3.02
-      ],
-      "mat": 9,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.95,
-        1.15,
-        0.08
-      ],
-      "pos": [
-        -1.933,
-        3.732,
-        2.36
-      ],
-      "mat": 5
-    },
-    {
-      "op": "box",
-      "size": [
-        1.18,
-        0.1,
-        0.34
-      ],
-      "pos": [
-        -1.933,
-        4.362,
-        2.5
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.95,
-        1.15,
-        0.08
-      ],
-      "pos": [
-        1.933,
-        3.732,
-        2.36
-      ],
-      "mat": 5
-    },
-    {
-      "op": "box",
-      "size": [
-        1.18,
-        0.1,
-        0.34
-      ],
-      "pos": [
-        1.933,
-        4.362,
-        2.5
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        2.1,
-        1.25,
-        1.819
-      ],
-      "pos": [
-        -1.62,
-        5.585,
-        -1.76
+        -2.81,
+        6.39,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        2.26,
+        0.18,
+        0.72,
+        4.84
+      ],
+      "pos": [
+        2.81,
+        6.39,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        5.84,
         0.1,
-        1.979
+        0.24
       ],
       "pos": [
-        -1.62,
-        6.26,
-        -1.76
+        0.0,
+        6.78,
+        2.51
       ],
-      "mat": 4
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.72,
+        1.33
+      ],
+      "pos": [
+        -1.75,
+        6.45,
+        -1.485
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.1,
+        1.49
+      ],
+      "pos": [
+        -1.75,
+        6.86,
+        -1.485
+      ],
+      "mat": 10
     },
     {
       "op": "cyl",
       "size": [
-        0.46,
-        0.48,
-        1.15
+        0.38,
+        0.4,
+        0.82
       ],
       "pos": [
-        2.17,
-        5.535,
-        -2.07
-      ],
-      "mat": 8,
-      "seg": 10
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.22,
-        0.24,
-        0.08
-      ],
-      "pos": [
-        2.17,
-        6.15,
-        -2.07
+        1.75,
+        6.48,
+        -1.8
       ],
       "mat": 9,
-      "seg": 8
+      "seg": 10
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        6.12,
-        0.35,
-        5.47
+        5.8,
+        0.36,
+        5.2
       ],
       "pos": [
-        0,
-        0.175,
-        -0.305
+        0.0,
+        0.18,
+        -0.45
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        6.04,
-        4.45,
-        5.35
+        5.8,
+        2.72,
+        4.4
       ],
       "pos": [
-        0,
-        2.575,
-        -0.345
+        0.0,
+        1.72,
+        -0.85
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        5.8,
+        2.88,
+        5.2
+      ],
+      "pos": [
+        0.0,
+        4.52,
+        -0.45
+      ],
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        6.12,
-        0.35,
-        5.47
+        5.8,
+        0.36,
+        5.2
       ],
       "pos": [
-        0,
-        0.175,
-        -0.305
+        0.0,
+        0.18,
+        -0.45
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        6.04,
-        4.45,
-        5.35
+        5.8,
+        2.72,
+        4.4
       ],
       "pos": [
-        0,
-        2.575,
-        -0.345
+        0.0,
+        1.72,
+        -0.85
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        5.8,
+        2.88,
+        5.2
+      ],
+      "pos": [
+        0.0,
+        4.52,
+        -0.45
+      ],
+      "mat": 0
     }
   ],
-  "notes": "2-storey Shastri Nagar / Kanwatia Circle pharmacy and clinic with cool 6000K backlit storefront, medical signbox, and 1F doctor chamber."
+  "notes": "GTA-6 2F medical clinic & 24x7 chemist pharmacy near Imperial Hospital with glowing dispensary counter, green-white awning & doctor fascia."
 }

@@ -1,11 +1,12 @@
 {
   "id": "handmade_z13.hero.sarua_haveli_gatehouse",
-  "label": "Sarua Haveli Grand Pol Gatehouse",
+  "label": "Sarua Haveli Grand Rajasthani Pol Gatehouse",
   "category": "handmade_z13",
   "tags": [
     "class:hero",
     "heritage",
-    "haveli",
+    "hero",
+    "sarua_haveli",
     "z13"
   ],
   "bbox": [
@@ -15,86 +16,115 @@
   ],
   "materials": [
     {
-      "tex": "theme/plaster_jaipur_pink_fresh",
-      "color": "#ffffff",
-      "roughness": 0.9,
+      "tex": "walls_gates/sandstone_pink_carved_a",
+      "color": "#d88476",
+      "roughness": 0.84,
       "metalness": 0.0
     },
     {
-      "tex": "theme/stone_sandstone_pink_carved",
+      "tex": "heritage/wall_band_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/fresco_shekhawati_a",
       "color": "#ffffff",
       "roughness": 0.84,
       "metalness": 0.0
     },
     {
-      "tex": "theme/stone_sandstone_red_carved",
+      "tex": "heritage/door_ornate_brass_a",
       "color": "#ffffff",
-      "roughness": 0.84,
+      "roughness": 0.65,
+      "metalness": 0.35
+    },
+    {
+      "tex": "heritage/dome_plaster_fluted_a",
+      "color": "#f4eadc",
+      "roughness": 0.78,
       "metalness": 0.0
     },
     {
-      "tex": "theme/wood_teak_carved",
-      "color": "#ffffff",
-      "roughness": 0.76,
+      "tex": "heritage/brass_gilded_a",
+      "color": "#f0c858",
+      "roughness": 0.3,
+      "metalness": 0.85
+    },
+    {
+      "tex": "heritage/jaali_rajput_cutout",
+      "color": "#e8c2ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "alphaTest": 0.45,
+      "side": "double"
+    },
+    {
+      "tex": "heritage/merlon_slit_a",
+      "color": "#d88476",
+      "roughness": 0.85,
       "metalness": 0.0
     },
     {
-      "tex": "theme/plaster_chuna_fresh",
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#ffcf82",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "emissive": "#ffcf82",
+      "emissiveIntensity": 1.3
+    },
+    {
+      "tex": "doors/toran_marigold_a",
       "color": "#ffffff",
-      "roughness": 0.9,
-      "metalness": 0.0
-    },
-    {
-      "color": "#ffd28a",
-      "roughness": 0.12,
-      "metalness": 0.05,
-      "transparent": true,
-      "opacity": 0.55,
-      "emissive": "#ffaa44",
-      "emissiveIntensity": 1.5
-    },
-    {
-      "tex": "theme/metal_brass_aged",
-      "color": "#c9a227",
-      "roughness": 0.28,
-      "metalness": 0.9
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double"
     }
   ],
   "variants": [
     {
       "name": "jaipur_pink_royal",
       "partColors": [
-        "#df8b9b",
-        "#ce7c76",
-        "#9e4a3d",
+        "#d88476",
         "#ffffff",
         "#ffffff",
-        "#ffd28a",
-        "#c9a227"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "geru_sandstone",
       "partColors": [
-        "#c66b5e",
-        "#ce7c76",
-        "#9e4a3d",
+        "#c26b54",
         "#ffffff",
         "#ffffff",
-        "#ffd28a",
-        "#c9a227"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "aged_rose_haveli",
       "partColors": [
-        "#deb1ab",
-        "#c7b08e",
-        "#9e4a3d",
+        "#cf8f82",
         "#ffffff",
         "#ffffff",
-        "#ffd28a",
-        "#c9a227"
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
       ]
     }
   ],
@@ -102,49 +132,43 @@
     {
       "op": "box",
       "size": [
-        11.9,
-        0.5,
-        5.4
+        11.6,
+        0.55,
+        5.25
       ],
       "pos": [
-        0,
-        0.25,
-        -0.2
+        0.0,
+        0.28,
+        -0.35
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        4.1,
-        6.6,
-        5.2
+        3.85,
+        6.65,
+        5.15
       ],
       "pos": [
         -3.85,
-        3.8,
-        -0.2
+        3.85,
+        -0.35
       ],
       "mat": 0,
-      "mirror": "x",
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        3.6,
-        2.7,
-        5.2
+        4.2,
+        2.75,
+        5.15
       ],
       "pos": [
-        0,
-        5.75,
-        -0.2
+        0.0,
+        5.8,
+        -0.35
       ],
       "mat": 0
     },
@@ -152,180 +176,708 @@
       "op": "box",
       "size": [
         3.6,
-        0.55,
-        0.45
+        3.85,
+        0.24
       ],
       "pos": [
-        0,
-        4.45,
-        2.45
+        0.0,
+        2.48,
+        -0.55
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.4,
+        3.6
+      ],
+      "pos": [
+        0.0,
+        2.48,
+        -0.4
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        4.2,
+        0.42,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        4.35,
+        2.175
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        4.02,
+        2.275
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        11.8,
+        0.58,
+        5.33
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        -0.35
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.45,
-        3.9,
-        0.45
+        11.9,
+        0.28,
+        5.43
       ],
       "pos": [
-        -1.62,
-        2.45,
-        2.45
+        0.0,
+        7.22,
+        -0.35
       ],
-      "mat": 2,
-      "mirror": "x"
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        2.8,
-        3.6,
-        0.14
+        11.8,
+        0.62,
+        0.22
       ],
       "pos": [
-        0,
-        2.3,
-        2.28
+        0.0,
+        7.64,
+        2.205
       ],
-      "mat": 3
+      "mat": 7
     },
     {
       "op": "box",
       "size": [
-        1.8,
-        2.1,
-        0.72
+        11.8,
+        0.62,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        7.64,
+        -2.875
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.36,
+        0.612
+      ],
+      "pos": [
+        -4.516,
+        4.845,
+        2.491
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.36,
+        0.612
+      ],
+      "pos": [
+        -3.184,
+        4.845,
+        2.491
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.97,
+        0.14,
+        0.74
       ],
       "pos": [
         -3.85,
-        5.15,
-        2.72
+        5.095,
+        2.545
       ],
-      "mat": 2,
-      "mirror": "x"
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.75,
+        1.29
+      ],
+      "pos": [
+        -3.85,
+        5.89,
+        2.865
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        1.29
+      ],
+      "pos": [
+        -4.755,
+        5.89,
+        2.545
+      ],
+      "mat": 6,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        1.29
+      ],
+      "pos": [
+        -2.945,
+        5.89,
+        2.545
+      ],
+      "mat": 6,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.07,
+        1.43
+      ],
+      "pos": [
+        -4.715,
+        5.87,
+        2.825
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.07,
+        1.43
+      ],
+      "pos": [
+        -2.985,
+        5.87,
+        2.825
+      ],
+      "mat": 0,
+      "seg": 6
     },
     {
       "op": "box",
       "size": [
-        2.1,
-        0.22,
-        0.9
+        2.13,
+        0.18,
+        0.88
       ],
       "pos": [
         -3.85,
-        6.28,
-        2.74
+        6.725,
+        2.585
       ],
       "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        1.2,
-        1.2,
-        0.1
-      ],
-      "pos": [
-        -3.85,
-        5.15,
-        3.08
-      ],
-      "mat": 5,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        11.94,
-        0.18,
-        0.68
-      ],
-      "pos": [
-        0,
-        7.15,
-        2.72
-      ],
-      "mat": 2,
       "rot": [
-        14,
-        0,
-        0
+        8.0,
+        0.0,
+        0.0
       ]
     },
     {
       "op": "box",
       "size": [
-        11.88,
-        0.68,
-        0.22
+        0.16,
+        0.36,
+        0.612
       ],
       "pos": [
-        0,
-        7.5,
-        2.32
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        3.0,
-        0.26,
-        3.0
-      ],
-      "pos": [
-        0,
-        7.25,
-        -0.2
+        -0.81,
+        4.895,
+        2.491
       ],
       "mat": 1
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.11,
-        0.13,
-        1.45
+        0.16,
+        0.36,
+        0.612
       ],
       "pos": [
-        -1.15,
-        8.1,
-        0.95
+        0.81,
+        4.895,
+        2.491
       ],
-      "mat": 2,
-      "seg": 8,
-      "mirror": "x"
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.37,
+        0.14,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        5.145,
+        2.545
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.15,
+        1.39
+      ],
+      "pos": [
+        0.0,
+        5.99,
+        2.865
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        1.39
+      ],
+      "pos": [
+        -1.105,
+        5.99,
+        2.545
+      ],
+      "mat": 6,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        1.39
+      ],
+      "pos": [
+        1.105,
+        5.99,
+        2.545
+      ],
+      "mat": 6,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
     },
     {
       "op": "cyl",
       "size": [
-        0.11,
-        0.13,
-        1.45
+        0.06,
+        0.07,
+        1.53
       ],
       "pos": [
-        -1.15,
-        8.1,
-        -1.35
+        -1.065,
+        5.97,
+        2.825
       ],
-      "mat": 2,
-      "seg": 8,
-      "mirror": "x"
+      "mat": 0,
+      "seg": 6
     },
     {
       "op": "cyl",
       "size": [
-        0.25,
+        0.06,
+        0.07,
+        1.53
+      ],
+      "pos": [
+        1.065,
+        5.97,
+        2.825
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        2.53,
+        0.18,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        6.875,
+        2.585
+      ],
+      "mat": 1,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.36,
+        0.612
+      ],
+      "pos": [
+        3.184,
+        4.845,
+        2.491
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.36,
+        0.612
+      ],
+      "pos": [
+        4.516,
+        4.845,
+        2.491
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.97,
+        0.14,
+        0.74
+      ],
+      "pos": [
+        3.85,
+        5.095,
+        2.545
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.75,
+        1.29
+      ],
+      "pos": [
+        3.85,
+        5.89,
+        2.865
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        1.29
+      ],
+      "pos": [
+        2.945,
+        5.89,
+        2.545
+      ],
+      "mat": 6,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        1.29
+      ],
+      "pos": [
+        4.755,
+        5.89,
+        2.545
+      ],
+      "mat": 6,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.07,
+        1.43
+      ],
+      "pos": [
+        2.985,
+        5.87,
+        2.825
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.07,
+        1.43
+      ],
+      "pos": [
+        4.715,
+        5.87,
+        2.825
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        2.13,
+        0.18,
+        0.88
+      ],
+      "pos": [
+        3.85,
+        6.725,
+        2.585
+      ],
+      "mat": 1,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
         1.35,
+        1.55
+      ],
+      "pos": [
+        -3.85,
+        2.35,
+        2.245
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.1,
+        0.42
+      ],
+      "pos": [
+        -2.079,
+        3.15,
+        2.425
+      ],
+      "mat": 8,
+      "seg": 8
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.35,
+        1.55
+      ],
+      "pos": [
+        3.85,
+        2.35,
+        2.245
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.1,
+        0.42
+      ],
+      "pos": [
+        2.079,
+        3.15,
+        2.425
+      ],
+      "mat": 8,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.722,
+        0.22,
+        1.722
+      ],
+      "pos": [
+        -3.85,
+        7.29,
+        -0.35
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
         0.78
       ],
       "pos": [
-        0,
-        9.18,
-        -0.2
+        -4.44,
+        7.79,
+        -0.94
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.78
+      ],
+      "pos": [
+        -4.44,
+        7.79,
+        0.24
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.78
+      ],
+      "pos": [
+        -3.26,
+        7.79,
+        -0.94
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.78
+      ],
+      "pos": [
+        -3.26,
+        7.79,
+        0.24
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.927,
+        0.16,
+        1.927
+      ],
+      "pos": [
+        -3.85,
+        8.26,
+        -0.35
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.722,
+          0.0
+        ],
+        [
+          0.779,
+          0.23
+        ],
+        [
+          0.672,
+          0.508
+        ],
+        [
+          0.426,
+          0.754
+        ],
+        [
+          0.148,
+          0.918
+        ],
+        [
+          0.02,
+          0.968
+        ]
+      ],
+      "pos": [
+        -3.85,
+        8.34,
+        -0.35
       ],
       "mat": 4,
       "seg": 12
@@ -333,15 +885,153 @@
     {
       "op": "cone",
       "size": [
-        0.14,
-        0.22
+        0.11,
+        0.42
       ],
       "pos": [
-        0,
-        9.66,
-        -0.2
+        -3.85,
+        9.518,
+        -0.35
       ],
-      "mat": 6,
+      "mat": 5,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.722,
+        0.22,
+        1.722
+      ],
+      "pos": [
+        3.85,
+        7.29,
+        -0.35
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.78
+      ],
+      "pos": [
+        3.26,
+        7.79,
+        -0.94
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.78
+      ],
+      "pos": [
+        3.26,
+        7.79,
+        0.24
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.78
+      ],
+      "pos": [
+        4.44,
+        7.79,
+        -0.94
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.78
+      ],
+      "pos": [
+        4.44,
+        7.79,
+        0.24
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.927,
+        0.16,
+        1.927
+      ],
+      "pos": [
+        3.85,
+        8.26,
+        -0.35
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.722,
+          0.0
+        ],
+        [
+          0.779,
+          0.23
+        ],
+        [
+          0.672,
+          0.508
+        ],
+        [
+          0.426,
+          0.754
+        ],
+        [
+          0.148,
+          0.918
+        ],
+        [
+          0.02,
+          0.968
+        ]
+      ],
+      "pos": [
+        3.85,
+        8.34,
+        -0.35
+      ],
+      "mat": 4,
+      "seg": 12
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.11,
+        0.42
+      ],
+      "pos": [
+        3.85,
+        9.518,
+        -0.35
+      ],
+      "mat": 5,
       "seg": 8
     }
   ],
@@ -349,103 +1039,133 @@
     {
       "op": "box",
       "size": [
-        11.9,
-        0.5,
-        5.4
+        11.6,
+        0.55,
+        5.25
       ],
       "pos": [
-        0,
-        0.25,
-        -0.2
+        0.0,
+        0.28,
+        -0.35
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        4.1,
-        6.6,
-        5.2
+        3.85,
+        6.65,
+        5.15
       ],
       "pos": [
         -3.85,
-        3.8,
-        -0.2
+        3.85,
+        -0.35
       ],
       "mat": 0,
-      "mirror": "x",
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        3.6,
-        2.7,
-        5.2
+        4.2,
+        2.75,
+        5.15
       ],
       "pos": [
-        0,
-        5.75,
-        -0.2
+        0.0,
+        5.8,
+        -0.35
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        11.8,
+        0.58,
+        5.33
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        -0.35
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        11.9,
+        0.28,
+        5.43
+      ],
+      "pos": [
+        0.0,
+        7.22,
+        -0.35
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        11.9,
-        0.5,
-        5.4
+        11.6,
+        0.55,
+        5.25
       ],
       "pos": [
-        0,
-        0.25,
-        -0.2
+        0.0,
+        0.28,
+        -0.35
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        4.1,
-        6.6,
-        5.2
+        3.85,
+        6.65,
+        5.15
       ],
       "pos": [
         -3.85,
-        3.8,
-        -0.2
+        3.85,
+        -0.35
       ],
       "mat": 0,
-      "mirror": "x",
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        3.6,
-        2.7,
-        5.2
+        4.2,
+        2.75,
+        5.15
       ],
       "pos": [
-        0,
-        5.75,
-        -0.2
+        0.0,
+        5.8,
+        -0.35
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        11.8,
+        0.58,
+        5.33
+      ],
+      "pos": [
+        0.0,
+        4.65,
+        -0.35
+      ],
+      "mat": 2
     }
   ],
-  "notes": "Hero landmark gatehouse for Sarua Haveli (c0_10) featuring central pol archway, twin sandstone jharokhas, chhajja eaves, and domed rooftop chhatri."
+  "notes": "Hero Landmark #1 (Sarua Haveli, c0_10): Grand Jaipur-pink carved sandstone pol gatehouse with brass-studded gates, 3 projecting Rajput jharokhas, Shekhawati fresco band, kangura parapet & twin fluted rooftop chhatri domes."
 }

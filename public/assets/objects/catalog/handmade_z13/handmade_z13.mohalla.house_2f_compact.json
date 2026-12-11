@@ -1,11 +1,12 @@
 {
   "id": "handmade_z13.mohalla.house_2f_compact",
-  "label": "Nahari Ka Naka Compact 2F Mohalla House",
+  "label": "2F Compact Mohalla Gali House",
   "category": "handmade_z13",
   "tags": [
     "class:detail",
-    "residential",
     "mohalla",
+    "residential",
+    "2f",
     "z13"
   ],
   "bbox": [
@@ -15,144 +16,133 @@
   ],
   "materials": [
     {
-      "tex": "theme/plaster_chuna_aged",
-      "color": "#ffffff",
-      "roughness": 0.9,
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#e5dac8",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
-      "tex": "theme/brick_red_damp",
-      "color": "#ffffff",
-      "roughness": 0.84,
-      "metalness": 0.0
-    },
-    {
-      "tex": "theme/wood_painted_indigo_chip",
-      "color": "#ffffff",
-      "roughness": 0.76,
-      "metalness": 0.0
-    },
-    {
-      "tex": "theme/roof_lime_terrace_cracked",
-      "color": "#ffffff",
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#d8cec0",
       "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "tex": "theme/plaster_lime_white_weathered",
+      "tex": "doors/teak_dark_a",
       "color": "#ffffff",
-      "roughness": 0.9,
+      "roughness": 0.75,
       "metalness": 0.0
     },
     {
-      "color": "#607a8a",
-      "roughness": 0.12,
-      "metalness": 0.05,
-      "transparent": true,
-      "opacity": 0.45,
-      "emissive": "#ffd28a",
-      "emissiveIntensity": 0.6
+      "tex": "windows/glass_tinted_dusty_a",
+      "color": "#b8d0dc",
+      "roughness": 0.22,
+      "metalness": 0.15,
+      "emissive": "#ffcf86",
+      "emissiveIntensity": 0.45
     },
     {
-      "tex": "theme/fabric_canvas_faded",
-      "color": "#ffffff",
-      "roughness": 0.94,
-      "metalness": 0.0,
+      "tex": "stairs_balconies/grill_scroll_a_cutout",
+      "color": "#282c32",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.45,
       "side": "double"
     },
     {
-      "tex": "theme/plaster_jaipur_pink_faded",
-      "color": "#ffffff",
-      "roughness": 0.9,
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c9c0b2",
+      "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "tex": "theme/concrete_precast_clean",
-      "color": "#1d2226",
-      "roughness": 0.48,
-      "metalness": 0.1
+      "tex": "rooftop/sintex_ribbed_a",
+      "color": "#181c20",
+      "roughness": 0.52,
+      "metalness": 0.05
     },
     {
-      "tex": "theme/metal_rust_stage1_light",
-      "color": "#484440",
-      "roughness": 0.65,
-      "metalness": 0.62
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#30353d",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "heritage/wall_band_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.84,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "chuna_indigo_door",
       "partColors": [
-        "#e8dfd0",
-        "#9e4f3e",
-        "#3b527a",
+        "#e5dac8",
+        "#d8cec0",
+        "#3a4e7a",
         "#ffffff",
         "#ffffff",
-        "#607a8a",
         "#ffffff",
         "#ffffff",
-        "#1d2226",
-        "#484440"
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "faded_pink_teal",
       "partColors": [
-        "#deb1ab",
-        "#9e4f3e",
-        "#468284",
+        "#d89282",
+        "#d8cec0",
+        "#367470",
         "#ffffff",
         "#ffffff",
-        "#607a8a",
         "#ffffff",
         "#ffffff",
-        "#1d2226",
-        "#484440"
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "ochre_maroon",
       "partColors": [
-        "#d6b27c",
-        "#8c5240",
-        "#752d2d",
+        "#d8ac62",
+        "#d8cec0",
+        "#7c3234",
         "#ffffff",
         "#ffffff",
-        "#607a8a",
         "#ffffff",
         "#ffffff",
-        "#1d2226",
-        "#484440"
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "mint_sage_wood",
       "partColors": [
-        "#b5c2b2",
-        "#8a6854",
-        "#6b482e",
+        "#cde0d4",
+        "#d8cec0",
+        "#724e34",
         "#ffffff",
         "#ffffff",
-        "#607a8a",
         "#ffffff",
         "#ffffff",
-        "#1d2226",
-        "#484440"
+        "#ffffff",
+        "#ffffff"
       ]
     },
     {
       "name": "peeling_geru",
       "partColors": [
-        "#c66b5e",
-        "#8a4838",
-        "#3b527a",
+        "#be6e56",
+        "#d8cec0",
+        "#583c2c",
         "#ffffff",
         "#ffffff",
-        "#607a8a",
         "#ffffff",
         "#ffffff",
-        "#1d2226",
-        "#484440"
+        "#ffffff",
+        "#ffffff"
       ]
     }
   ],
@@ -160,76 +150,349 @@
     {
       "op": "box",
       "size": [
-        3.72,
-        0.35,
-        4.02
+        3.52,
+        0.32,
+        3.75
       ],
       "pos": [
-        0,
-        0.175,
-        -0.03
+        0.0,
+        0.16,
+        -0.35
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        3.64,
-        3.65,
-        3.9
+        3.52,
+        4.95,
+        3.75
       ],
       "pos": [
-        0,
-        2.175,
-        -0.07
+        0.0,
+        2.8,
+        -0.35
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          2
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        3.74,
-        0.16,
-        4.0
+        1.02,
+        2.02,
+        0.1
       ],
       "pos": [
-        0,
-        4.08,
-        -0.07
+        -0.82,
+        1.32,
+        1.55
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.01,
+        1.21,
+        0.08
+      ],
+      "pos": [
+        0.78,
+        1.68,
+        1.55
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.85,
+        1.05
+      ],
+      "pos": [
+        0.78,
+        1.68,
+        1.595
       ],
       "mat": 3
     },
     {
-      "op": "box",
+      "op": "plane",
       "size": [
-        3.64,
-        0.69,
-        0.18
+        0.81,
+        1.01
       ],
       "pos": [
-        0,
-        4.505,
-        1.79
+        0.78,
+        1.68,
+        1.605
       ],
       "mat": 4
     },
     {
       "op": "box",
       "size": [
-        3.64,
-        0.69,
+        1.19,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        0.78,
+        2.315,
+        1.68
+      ],
+      "mat": 8,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.09,
+        0.08,
         0.18
       ],
       "pos": [
-        0,
-        4.505,
-        -1.93
+        0.78,
+        1.075,
+        1.6
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        3.1,
+        0.14,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        3.05,
+        1.84
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.02,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        3.57,
+        2.12
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        3.1,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        4.03,
+        2.12
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.92
+      ],
+      "pos": [
+        -1.52,
+        3.57,
+        1.84
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.92
+      ],
+      "pos": [
+        1.52,
+        3.57,
+        1.84
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.0,
+        0.08
+      ],
+      "pos": [
+        -1.51,
+        3.57,
+        2.11
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.0,
+        0.08
+      ],
+      "pos": [
+        1.51,
+        3.57,
+        2.11
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        3.22,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.95,
+        2.09
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.21,
+        1.31,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        4.18,
+        1.55
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        4.18,
+        1.595
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.01,
+        1.11
+      ],
+      "pos": [
+        0.0,
+        4.18,
+        1.605
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.39,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        4.865,
+        1.68
+      ],
+      "mat": 8,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.29,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        3.525,
+        1.6
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        3.36,
+        0.14,
+        3.59
+      ],
+      "pos": [
+        0.0,
+        5.33,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        3.52,
+        0.72,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        5.7,
+        1.785
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.52,
+        0.72,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        5.7,
+        -1.785
       ],
       "mat": 0
     },
@@ -237,115 +500,57 @@
       "op": "box",
       "size": [
         0.18,
-        0.69,
-        3.54
+        0.72,
+        3.39
       ],
       "pos": [
-        -1.73,
-        4.505,
-        -0.07
+        -1.67,
+        5.7,
+        0.0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        2.74,
-        1.405,
-        0.09
+        0.18,
+        0.72,
+        3.39
       ],
       "pos": [
-        0.0,
-        1.053,
-        1.92
+        1.67,
+        5.7,
+        0.0
       ],
-      "mat": 2
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        2.84,
-        0.24,
-        0.22
-      ],
-      "pos": [
-        0.0,
-        1.875,
-        1.98
-      ],
-      "mat": 9
-    },
-    {
-      "op": "box",
-      "size": [
-        2.002,
-        0.52,
-        0.12
-      ],
-      "pos": [
-        0,
-        2.235,
-        1.98
-      ],
-      "mat": 7
-    },
-    {
-      "op": "box",
-      "size": [
-        0.95,
-        1.15,
-        0.08
-      ],
-      "pos": [
-        -1.165,
-        3.124,
-        1.91
-      ],
-      "mat": 5
-    },
-    {
-      "op": "box",
-      "size": [
-        1.18,
+        3.56,
         0.1,
-        0.34
+        0.24
       ],
       "pos": [
-        -1.165,
-        3.754,
-        2.05
+        0.0,
+        6.09,
+        1.785
       ],
-      "mat": 4
+      "mat": 8
     },
     {
       "op": "cyl",
       "size": [
-        0.46,
-        0.48,
-        1.15
+        0.32,
+        0.34,
+        0.72
       ],
       "pos": [
-        0.97,
-        4.735,
-        -1.07
+        0.95,
+        5.74,
+        -1.25
       ],
-      "mat": 8,
-      "seg": 10
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.22,
-        0.24,
-        0.08
-      ],
-      "pos": [
-        0.97,
-        5.35,
-        -1.07
-      ],
-      "mat": 9,
+      "mat": 6,
       "seg": 8
     }
   ],
@@ -353,73 +558,61 @@
     {
       "op": "box",
       "size": [
-        3.72,
-        0.35,
-        4.02
+        3.52,
+        0.32,
+        3.75
       ],
       "pos": [
-        0,
-        0.175,
-        -0.03
+        0.0,
+        0.16,
+        -0.35
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        3.64,
-        3.65,
-        3.9
+        3.52,
+        4.95,
+        3.75
       ],
       "pos": [
-        0,
-        2.175,
-        -0.07
+        0.0,
+        2.8,
+        -0.35
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        3.72,
-        0.35,
-        4.02
+        3.52,
+        0.32,
+        3.75
       ],
       "pos": [
-        0,
-        0.175,
-        -0.03
+        0.0,
+        0.16,
+        -0.35
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        3.64,
-        3.65,
-        3.9
+        3.52,
+        4.95,
+        3.75
       ],
       "pos": [
-        0,
-        2.175,
-        -0.07
+        0.0,
+        2.8,
+        -0.35
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "Compact 2-storey mohalla house sized for dense 83m2 Nahari Ka Naka and Bhatta Basti plots, with painted wood door, chhajja, and Sintex tank."
+  "notes": "GTA-6 narrow 2F Jaipur mohalla gali house with dark teak door, cantilevered wrought-iron balcony, chhajja windows & Sintex tank."
 }

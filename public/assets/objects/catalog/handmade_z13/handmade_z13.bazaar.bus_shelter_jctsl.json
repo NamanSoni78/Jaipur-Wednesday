@@ -1,11 +1,12 @@
 {
   "id": "handmade_z13.bazaar.bus_shelter_jctsl",
-  "label": "JCTSL Sikar Road Bus Shelter & Route Board",
+  "label": "JCTSL City Bus Shelter with Route Board",
   "category": "handmade_z13",
   "tags": [
     "class:detail",
-    "street",
     "bazaar",
+    "transit",
+    "bus_shelter",
     "z13"
   ],
   "bbox": [
@@ -15,67 +16,78 @@
   ],
   "materials": [
     {
-      "tex": "theme/metal_gi_corrugated_blue",
-      "color": "#ffffff",
-      "roughness": 0.45,
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#27568a",
+      "roughness": 0.55,
       "metalness": 0.72
     },
     {
-      "tex": "theme/stone_kota_brown_matte",
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#d4d8dc",
+      "roughness": 0.48,
+      "metalness": 0.65,
+      "side": "double"
+    },
+    {
+      "tex": "signage/biz_timings_a",
       "color": "#ffffff",
-      "roughness": 0.84,
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "emissive": "#fff0c4",
+      "emissiveIntensity": 1.25
+    },
+    {
+      "tex": "signage/art_street_mural_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "emissive": "#ffe8b8",
+      "emissiveIntensity": 0.9
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c9c0b2",
+      "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "tex": "theme/metal_ss_brushed_clean",
-      "color": "#8a929a",
-      "roughness": 0.4,
-      "metalness": 0.8
-    },
-    {
-      "color": "#f4e8d4",
-      "roughness": 0.45,
-      "metalness": 0.1,
-      "emissive": "#ffaa44",
-      "emissiveIntensity": 1.5,
-      "tex": "signage/biz_acrylic_a"
-    },
-    {
-      "color": "#ffffff",
-      "roughness": 0.45,
-      "metalness": 0.1,
-      "emissive": "#d6ecff",
-      "emissiveIntensity": 2.4
+      "tex": "stairs_balconies/iron_forged_a",
+      "color": "#545b64",
+      "roughness": 0.55,
+      "metalness": 0.72
     }
   ],
   "variants": [
     {
       "name": "jctsl_blue_jaipur",
       "partColors": [
-        "#3b6ca8",
-        "#87715d",
-        "#8a929a",
-        "#f4e8d4",
+        "#27568a",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
         "#ffffff"
       ]
     },
     {
       "name": "jaipur_pink_shelter",
       "partColors": [
-        "#df8b9b",
-        "#87715d",
-        "#8a929a",
-        "#f4e8d4",
+        "#c45e54",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
         "#ffffff"
       ]
     },
     {
       "name": "lowfloor_green",
       "partColors": [
-        "#2e7356",
-        "#87715d",
-        "#8a929a",
-        "#f4e8d4",
+        "#2d7458",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
         "#ffffff"
       ]
     }
@@ -85,108 +97,204 @@
       "op": "box",
       "size": [
         5.1,
-        0.14,
+        0.16,
         2.0
       ],
       "pos": [
-        0,
-        0.07,
-        0
+        0.0,
+        0.08,
+        0.0
       ],
-      "mat": 1
+      "mat": 4
     },
     {
       "op": "cyl",
       "size": [
+        0.055,
         0.06,
-        0.06,
-        2.5
+        2.48
       ],
       "pos": [
-        -2.35,
-        1.32,
+        -2.3,
+        1.38,
         -0.78
       ],
-      "mat": 2,
-      "seg": 8,
-      "mirror": "x"
+      "mat": 0,
+      "seg": 8
     },
     {
       "op": "cyl",
       "size": [
+        0.055,
         0.06,
-        0.06,
-        2.5
+        2.48
       ],
       "pos": [
-        -2.35,
-        1.32,
-        0.78
-      ],
-      "mat": 2,
-      "seg": 8,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        5.12,
-        0.1,
-        2.04
-      ],
-      "pos": [
-        0,
-        2.66,
-        0
+        -0.75,
+        1.38,
+        -0.78
       ],
       "mat": 0,
-      "rot": [
-        6,
-        0,
-        0
-      ]
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.06,
+        2.48
+      ],
+      "pos": [
+        0.75,
+        1.38,
+        -0.78
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.06,
+        2.48
+      ],
+      "pos": [
+        2.3,
+        1.38,
+        -0.78
+      ],
+      "mat": 0,
+      "seg": 8
     },
     {
       "op": "box",
       "size": [
-        4.5,
-        1.45,
+        4.65,
+        1.65,
         0.08
       ],
       "pos": [
-        0,
-        1.5,
-        -0.82
+        0.0,
+        1.32,
+        -0.74
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.1,
+        1.38
+      ],
+      "pos": [
+        -1.15,
+        1.35,
+        -0.69
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.1,
+        1.38
+      ],
+      "pos": [
+        1.15,
+        1.35,
+        -0.69
       ],
       "mat": 3
     },
     {
       "op": "box",
       "size": [
-        3.8,
-        0.44,
-        0.42
+        5.12,
+        0.08,
+        1.98
       ],
       "pos": [
-        0,
-        0.52,
-        -0.35
+        0.0,
+        2.62,
+        0.0
       ],
-      "mat": 2
+      "mat": 1,
+      "rot": [
+        -6.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "op": "box",
       "size": [
-        2.2,
-        0.08,
+        5.1,
+        0.28,
         0.1
       ],
       "pos": [
-        0,
-        2.5,
-        0.0
+        0.0,
+        2.66,
+        0.93
       ],
-      "mat": 4
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.08,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        -0.32
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.44,
+        0.36
+      ],
+      "pos": [
+        -1.4,
+        0.3,
+        -0.32
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.44,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        -0.32
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.44,
+        0.36
+      ],
+      "pos": [
+        1.4,
+        0.3,
+        -0.32
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -194,62 +302,76 @@
       "op": "box",
       "size": [
         5.1,
-        0.14,
+        0.16,
         2.0
       ],
       "pos": [
-        0,
-        0.07,
-        0
+        0.0,
+        0.08,
+        0.0
       ],
-      "mat": 1
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        4.65,
+        1.65,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        -0.74
+      ],
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         5.12,
-        0.1,
-        2.04
+        0.08,
+        1.98
       ],
       "pos": [
-        0,
-        2.66,
-        0
+        0.0,
+        2.62,
+        0.0
       ],
-      "mat": 0,
+      "mat": 1,
       "rot": [
-        6,
-        0,
-        0
+        -6.0,
+        0.0,
+        0.0
       ]
     },
     {
       "op": "box",
       "size": [
-        4.5,
-        1.45,
-        0.08
+        5.1,
+        0.28,
+        0.1
       ],
       "pos": [
-        0,
-        1.5,
-        -0.82
+        0.0,
+        2.66,
+        0.93
       ],
-      "mat": 3
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        3.8,
-        0.44,
-        0.42
+        3.6,
+        0.08,
+        0.46
       ],
       "pos": [
-        0,
+        0.0,
         0.52,
-        -0.35
+        -0.32
       ],
-      "mat": 2
+      "mat": 5
     }
   ],
   "lod2": [
@@ -257,63 +379,49 @@
       "op": "box",
       "size": [
         5.1,
-        0.14,
+        0.16,
         2.0
       ],
       "pos": [
-        0,
-        0.07,
-        0
+        0.0,
+        0.08,
+        0.0
       ],
-      "mat": 1
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        4.65,
+        1.65,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        -0.74
+      ],
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         5.12,
-        0.1,
-        2.04
+        0.08,
+        1.98
       ],
       "pos": [
-        0,
-        2.66,
-        0
+        0.0,
+        2.62,
+        0.0
       ],
-      "mat": 0,
+      "mat": 1,
       "rot": [
-        6,
-        0,
-        0
+        -6.0,
+        0.0,
+        0.0
       ]
-    },
-    {
-      "op": "box",
-      "size": [
-        4.5,
-        1.45,
-        0.08
-      ],
-      "pos": [
-        0,
-        1.5,
-        -0.82
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        3.8,
-        0.44,
-        0.42
-      ],
-      "pos": [
-        0,
-        0.52,
-        -0.35
-      ],
-      "mat": 2
     }
   ],
-  "notes": "Jaipur JCTSL bus shelter with route board, steel bench, corrugated roof, and cool LED tubelight for Vidyadhar Nagar Rd & Kanwatia Circle."
+  "notes": "GTA-6 JCTSL Sikar Road bus shelter with cantilevered metal roof, illuminated route timetable & Jaipur mural ad panel, steel bench & kerb pad."
 }
