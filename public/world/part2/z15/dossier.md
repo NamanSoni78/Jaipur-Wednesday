@@ -1,190 +1,266 @@
-# Z15 Handmade Placement Dossier — Gaitor Chhatris & North Bank
+# Zone Z15 Dossier — Gaitor Chhatris & North Bank (1:1 GTA-6 Craft Upgrade)
 
-> **Zone:** `z15` (Gaitor Chhatris & North Bank) · **Chunks:** `c10_8`, `c10_9`, `c10_10`, `c11_8`, `c11_9`, `c11_10`
-> **Theme Bible District:** Walled-City Pink Heritage (Worn Pink Core + Purani Basti Aging Ladder)
-> **Real Landmarks & Arterials:** Gaitor Ki Chhatriyan (Royal Gaitor), Garh Ganesh Ridge Spur, Mangala Road (Pipal Avenue), New Rambah Road, Brahmpuri Road, Tanaji Marg (Shivaji Nagar), Chandpol Ghati Lanes.
+Every placement in Zone `z15` (`c10_8`, `c10_9`, `c10_10`, `c11_8`, `c11_9`, `c11_10`) is an intentional architectural, road-engineering, or street-life decision grounded in `public/world/part2/z15/notes.md`, `docs/PART2-WORLD-SPEC.md`, and `fleet/reports/part1-w22-THEME.md`.
 
-## Research & Zone-Wide Craft Strategy
+## Architectural & Urban Design Principles (Upgrade Pass)
+- **True 3D Multi-Bay, Multi-Storey Buildings (2F–3F):** Every building footprint (`1,692 / 1,692`) is composed from ground-floor 4-wall perimeter shells, stacked 2nd/3rd-floor walls (`G3a is_declared_stack`, `G3b sits_on`), carved Shekhawati-indigo/antique-teak doors, upper-floor carved sandstone *jharokhas* and cusped Rajasthani arches, and lived-in rooftop terraces (clotheslines, sandstone *chhatri* mumties, 1000L RCC water tanks, tulsi pots, and DTH dishes).
+- **Continuous Zero-Gap Road Network (`1,793 / 1,793` road samples):** Real corridors (`New Rambah Road`, `Brahmpuri Road`, `Tanaji Marg`, `Mangala Road` / Pipal Avenue, and Brahmapuri stone-carver *gallis*) are laid at `5.0 m` module spacing with Kota sandstone infill on tight bends, eliminating all 5m gaps and stitching cleanly to neighbor zones `z11`, `z12`, `z16`, and `z20`.
+- **Heritage Without Museum-Staleness:** Around the 6 existing Gaitor Ki Chhatriyan hero GLBs (`Great Chhatri`, `Chhatri A–E`), ashlar sandstone compound walls, a cusped entry gate, Makrana marble benches, Pipal Avenue, marigold flower-seller carts, priests' quarters with visible marble mandirs, and Garh Ganesh ridge-spur temple shikhara frame the monument while Activa/Chetak scooters, CNG autos, chai tapris, and overhead power drops anchor daily Jaipur life.
+- **Brahmapuri *Murtikar* Stone-Carver Quarter:** Along `Brahmpuri Road` and `New Rambah Road` in `c11_9` and `c11_10`, outdoor marble display counters, white Makrana marble chip piles, cargo autos, striped bazaar awnings, and corner Hanuman-Shiva shrines establish the living sculptor quarter.
 
-Grounded in Jaipur's real north-bank Brahmapuri fabric and the Royal Gaitor cremation precinct (see `notes.md`). The six existing Gaitor chhatri hero GLBs (`a4_gaitor_big.glb` and `a4_gaitor_chhatri_a..e.glb`) are preserved intact and framed with Dholpur-pink and Karauli-red ashlar courtyard walls, a shaded Pipal Avenue, marigold flower-seller carts, and priests' quarters with visible interiors. Southward across Brahmapuri, 2–4 storey worn pink-core residences alternate weathered plaster, peeling lime mortar, chuna-white washes, upper-floor carved jharokhas, and blue-green/indigo wooden doors alongside Brahmapuri's traditional marble sculptor (*murtikar*) lanes (marble display counters, white Makrana chip piles, stone slabs) and lived-in heritage details (laundry lines, parked Activa/Chetak scooters, chai tapris, tulsi planters, and neighborhood shrines).
+## Chunk Placement Summary
+| Chunk | Placements | Buildings Covered | Road Samples Covered | Primary Character |
+| --- | ---: | ---: | ---: | --- |
+| `c10_8` | 504 | 34 | 11 | Gaitor West Courtyards, Priests' Quarter & Nahargarh Foothill |
+| `c10_9` | 1,560 | 129 | 4 | Nahargarh Eastern Foothill Escarpment & Upper Terrace Cottages |
+| `c10_10` | 4,328 | 458 | 34 | New Rambah Road West Foothill Strip & North Bank Transition |
+| `c11_8` | 838 | 36 | 17 | Gaitor Main Courtyard, Pipal Avenue, Marigold Gate & Garh Ganesh Spur |
+| `c11_9` | 6,555 | 555 | 111 | Brahmapuri Core, New Rambah Road & Brahmapuri Road Murtikar Quarter |
+| `c11_10` | 6,136 | 480 | 101 | Brahmapuri South Fabric, Tanaji Marg & Chandpole Ghati Approach |
 
+## Per-Chunk Architectural & Placement Reasoning
+### Chunk `c10_8` (504 placements)
+- **Category Mix:** `walls_gates` (323), `roads` (97), `rooftop` (27), `doors` (26), `vegetation` (13), `heritage` (4), `lights` (4), `street` (3), `vehicles` (2), `decor` (1)
+  - `roads.footpath.kota_1_5x5m` at `[393.16, 62.76, -489.65]` (`rd0`): Gaitor priests' quarter stone lane continuous module 1 along rd0
+  - `roads.footpath.kota_1_5x5m` at `[386.26, 63.85, -512.5]` (`rd1`): Gaitor priests' quarter stone lane continuous module 1 along rd1
+  - `roads.footpath.kota_1_5x5m` at `[377.42, 63.6, -524.97]` (`rd2`): Gaitor priests' quarter stone lane continuous module 1 along rd2
+  - `roads.footpath.kota_1_5x5m` at `[379.21, 63.7, -492.84]` (`rd3`): Gaitor priests' quarter stone lane continuous module 1 along rd3
+  - `roads.footpath.kota_2x5m` at `[387.01, 61.12, -446.8]` (`rd4`): Gaitor west courtyard sandstone walkway continuous module 1 along rd4
+  - `roads.footpath.kota_2x5m` at `[400.0, 61.9, -481.79]` (`rd5`): Gaitor west courtyard sandstone walkway continuous module 1 along rd5
+  - `roads.footpath.kota_2x5m` at `[400.0, 60.09, -425.2]` (`rd7`): Gaitor west courtyard sandstone walkway continuous module 1 along rd7
+  - `roads.footpath.kota_1_5x5m` at `[370.2, 64.14, -497.23]` (`rd8`): Gaitor priests' quarter stone lane continuous module 2 along rd8
+  - `roads.footpath.kota_2x2m` at `[357.12, 63.96, -494.86]` (`rd9`): Kota stone infill closing bend along Gaitor priests' quarter stone lane rd9
+  - `roads.footpath.kota_2x5m` at `[400.0, 60.13, -418.71]` (`rd11`): Gaitor west courtyard sandstone walkway continuous module 1 along rd11
+  - `roads.seg.1l_5m_plain` at `[400.0, 67.77, -530.16]` (`rd12`): Nahargarh eastern foothill winding road continuous module 1 along rd12
+  - `walls_gates.wall.stone_rubble.h220_w3` at `[135.96, 86.71, -792.86]` (`b0`): Aravalli rubble-stone foothill dwelling (front facade, 2F) for footprint b0
+  - `walls_gates.wall.lime_white.h220_w3` at `[227.82, 76.93, -696.45]` (`b1`): Chuna-lime whitewashed caretaker house (front facade, 2F) for footprint b1
+  - `walls_gates.wall.pink_peeling.h250_w3` at `[231.25, 77.76, -701.13]` (`b2`): 25-year peeling-plaster Brahmapuri foothill residence (rear courtyard wall, 3F) for footprint b2
+  - `walls_gates.wall.stone_rubble.h220_w3` at `[222.51, 80.09, -709.3]` (`b3`): Aravalli rubble-stone foothill dwelling (front facade, 2F) for footprint b3
+  - `walls_gates.wall.lime_white.h220_w3` at `[226.11, 82.09, -715.35]` (`b4`): Chuna-lime whitewashed caretaker house (front facade, 3F) for footprint b4
+  - `walls_gates.wall.pink_peeling.h250_w3` at `[340.17, 84.77, -720.87]` (`b5`): 25-year peeling-plaster Brahmapuri foothill residence (front facade, 2F) for footprint b5
+  - `walls_gates.wall.stone_rubble.h220_w3` at `[341.84, 82.0, -705.91]` (`b6`): Aravalli rubble-stone foothill dwelling (front facade, 2F) for footprint b6
+  - `walls_gates.wall.lime_white.h220_w3` at `[348.1, 87.81, -726.34]` (`b7`): Chuna-lime whitewashed caretaker house (front facade, 3F) for footprint b7
+  - `walls_gates.wall.pink_peeling.h250_w3` at `[370.26, 84.01, -692.02]` (`b8`): 25-year peeling-plaster Brahmapuri foothill residence (front facade, 3F) for footprint b8
+  - `walls_gates.wall.stone_rubble.h220_w3` at `[366.43, 83.0, -690.89]` (`b9`): Aravalli rubble-stone foothill dwelling (rear courtyard wall, 2F) for footprint b9
+  - `walls_gates.wall.lime_white.h220_w3` at `[349.62, 81.53, -698.76]` (`b10`): Chuna-lime whitewashed caretaker house (front facade, 3F) for footprint b10
+  - `walls_gates.wall.pink_weathered.h250_w3` at `[398.73, 66.59, -525.16]` (`b11`): Gaitor priests' quarter weathered Jaipur-pink haveli (rear courtyard wall, 2F) for footprint b11
+  - `walls_gates.wall.sandstone_ashlar.h250_w3` at `[384.66, 65.55, -537.5]` (`b12`): Gaitor dharamshala sandstone arcade (rear courtyard wall, 2F) for footprint b12
+  - `heritage.temple.shrine.small.a` at `[380.95, 65.08, -540.65]` (`b13`): Foothill Shiva-Ganesh neighborhood temple shrine on the priests' lane (b13)
+  - `walls_gates.wall.pink_weathered.h250_w3` at `[369.56, 63.5, -512.96]` (`b14`): Gaitor priests' quarter weathered Jaipur-pink haveli (front facade, 2F) for footprint b14
+  - `walls_gates.wall.pink_weathered.h250_w3` at `[374.96, 63.83, -507.72]` (`b15`): Gaitor priests' quarter weathered Jaipur-pink haveli (west side wall, 3F) for footprint b15
+  - `walls_gates.wall.pink_weathered.h250_w3` at `[377.28, 63.3, -479.13]` (`b16`): Gaitor priests' quarter weathered Jaipur-pink haveli (front facade, 3F) for footprint b16
+  - `heritage.arch.cusped.single.a` at `[379.5, 61.7, -445.0]` (`new`): Cusped sandstone archway linking Gaitor west courtyard to Chhatri D terrace
+  - `heritage.chhatri.garden.bench.a` at `[377.5, 62.02, -412.0]` (`new`): Makrana-marble memorial garden bench pavilion in Gaitor west court
+  - `street.bench.stone.slab.a` at `[381.0, 61.52, -426.5]` (`new`): Dholpur sandstone reflection bench facing Sawai Jai Singh II's cenotaph
+  - `street.bench.stone.slab.d` at `[385.5, 61.84, -457.5]` (`new`): Buff-sandstone bench in the shaded north-west Chhatri D courtyard
+  - `vegetation.flowerbed.marigold_2m` at `[383.0, 61.54, -411.0]` (`new`): Marigold offering bed beside the west Gaitor walkway
+  - `vegetation.tulsi.jaipur_sandstone_hero` at `[387.5, 61.88, -461.0]` (`new`): Sacred sandstone tulsi planter maintained by Gaitor priests
+  - `lights.post.heritage.chhatri.a` at `[378.5, 61.7, -430.0]` (`new`): Heritage chhatri lamp post illuminating the west Gaitor path
 
+### Chunk `c11_8` (838 placements)
+- **Category Mix:** `walls_gates` (467), `roads` (292), `doors` (20), `rooftop` (16), `vegetation` (15), `heritage` (6), `lights` (6), `market` (4), `soft_cloth` (3), `street` (3)
+  - `roads.footpath.kota_2x5m` at `[400.0, 62.94, -494.03]` (`rd0`): Gaitor Ki Chhatriyan main courtyard walkway continuous module 1 along rd0
+  - `roads.footpath.kota_1_5x5m` at `[510.75, 75.52, -444.01]` (`rd1`): Garh Ganesh ridge sandstone trail continuous module 1 along rd1
+  - `roads.footpath.kota_1_5x5m` at `[461.47, 56.66, -400.0]` (`rd2`): Garh Ganesh ridge sandstone trail continuous module 1 along rd2
+  - `roads.footpath.kota_2x5m` at `[404.13, 60.53, -457.62]` (`rd4`): Gaitor Ki Chhatriyan main courtyard walkway continuous module 2 along rd4
+  - `roads.footpath.kota_2x5m` at `[419.02, 58.75, -408.9]` (`rd6`): Gaitor Ki Chhatriyan main courtyard walkway continuous module 1 along rd6
+  - `roads.footpath.kota_2x5m` at `[402.5, 59.62, -405.21]` (`rd7`): Gaitor Ki Chhatriyan main courtyard walkway continuous module 2 along rd7
+  - `roads.footpath.kota_2x5m` at `[427.88, 57.94, -403.97]` (`rd8`): Gaitor Ki Chhatriyan main courtyard walkway continuous module 1 along rd8
+  - `roads.footpath.kota_2x5m` at `[415.74, 58.39, -400.0]` (`rd9`): Gaitor Ki Chhatriyan main courtyard walkway continuous module 1 along rd9
+  - `roads.seg.service_5m_5m` at `[461.69, 57.4, -409.41]` (`rd11`): Mangala Road / Gaitor Pipal Avenue continuous module 3 along rd11
+  - `roads.seg.2l_7m_5m_dashed` at `[800.0, 43.36, -464.15]` (`rd12`): New Rambah Road 2-lane arterial continuous module 1 along rd12
+  - `roads.seg.walled_4m_5m` at `[780.55, 44.93, -400.0]` (`rd13`): Krishna Nagar / Bada Akhada connector lane continuous module 1 along rd13
+  - `roads.footpath.kota_1_5x5m` at `[488.01, 144.22, -726.94]` (`rd14`): Garh Ganesh ridge sandstone trail continuous module 2 along rd14
+  - `roads.footpath.kota_1_5x5m` at `[521.15, 155.06, -710.76]` (`rd15`): Garh Ganesh ridge sandstone trail continuous module 2 along rd15
+  - `roads.seg.2l_7m_5m_dashed` at `[740.37, 45.69, -453.6]` (`rd16`): New Rambah Road 2-lane arterial continuous module 1 along rd16
+  - `roads.seg.2l_7m_5m_dashed` at `[764.05, 44.66, -457.79]` (`rd17`): New Rambah Road 2-lane arterial continuous module 2 along rd17
+  - `roads.seg.walled_4m_5m` at `[756.12, 44.79, -400.0]` (`rd18`): Krishna Nagar / Bada Akhada connector lane continuous module 1 along rd18
+  - `roads.footpath.kota_1_5x5m` at `[551.2, 159.57, -716.64]` (`rd19`): Garh Ganesh ridge sandstone trail continuous module 2 along rd19
+  - `walls_gates.wall.sandstone_ashlar.h250_w3` at `[404.66, 63.15, -495.42]` (`b0`): Gaitor dharamshala sandstone arcade (rear courtyard wall, 2F) for footprint b0
+  - `walls_gates.wall.pink_weathered.h250_w3` at `[429.28, 58.36, -412.89]` (`b1`): Gaitor priests' quarter weathered Jaipur-pink haveli (front facade, 4F) for footprint b1
+  - `walls_gates.wall.pink_weathered.h250_w3` at `[434.01, 58.8, -431.14]` (`b2`): Gaitor priests' quarter weathered Jaipur-pink haveli (front facade, 3F) for footprint b2
+  - `walls_gates.wall.lime_white.h220_w3` at `[435.2, 58.6, -424.45]` (`b3`): Chuna-lime whitewashed caretaker house (front facade, 2F) for footprint b3
+  - `walls_gates.wall.pink_weathered.h250_w3` at `[451.15, 57.46, -413.74]` (`b4`): Gaitor priests' quarter weathered Jaipur-pink haveli (front facade, 3F) for footprint b4
+  - `walls_gates.wall.pink_fresh.h250_w3` at `[727.99, 45.94, -446.06]` (`b5`): Brahmapuri Jaipur-pink commercial shop-house (front facade, 4F) for footprint b5
+  - `walls_gates.wall.precast_rcc.h250_w3` at `[721.88, 45.89, -432.58]` (`b6`): Multi-storey New Rambah Road stone & marble showroom (front facade, 5F) for footprint b6
+  - `walls_gates.wall.sandstone_ashlar.h250_w3` at `[724.11, 45.74, -429.33]` (`b7`): Gaitor dharamshala sandstone arcade (front facade, 3F) for footprint b7
+  - `walls_gates.wall.pink_peeling.h250_w3` at `[732.92, 45.09, -418.13]` (`b8`): 25-year peeling-plaster Brahmapuri foothill residence (rear courtyard wall, 2F) for footprint b8
+  - `walls_gates.wall.lime_white.h220_w3` at `[724.36, 45.61, -419.67]` (`b9`): Chuna-lime whitewashed caretaker house (front facade, 3F) for footprint b9
+  - `walls_gates.wall.pink_weathered.h250_w3` at `[706.86, 47.53, -422.44]` (`b10`): Gaitor priests' quarter weathered Jaipur-pink haveli (front facade, 2F) for footprint b10
+  - `heritage.fort.gate.frame.b` at `[425.0, 58.19, -405.5]` (`new`): Royal Gaitor arched Jaipur-pink entry gate onto the main cenotaph court
+  - `walls_gates.wall.pink_weathered.h220_w3` at `[411.57, 59.03, -405.75]` (`new`): South Gaitor compound wall framing the approach to Chhatri C
+  - `heritage.temple.deep.stambh.b` at `[404.0, 59.89, -412.5]` (`new`): Makrana marble lamp pillar beside Sawai Jai Singh II's Great Chhatri
+  - `heritage.chhatri.lantern.hang.a` at `[423.5, 58.45, -408.5]` (`new`): Brass heritage lantern inside the Gaitor entry gate
+  - `street.bench.stone.slab.b` at `[422.5, 59.09, -424.0]` (`new`): Kota-stone reflection bench facing Sawai Jai Singh II's dome
+  - `street.bench.stone.slab.c` at `[404.0, 59.99, -444.0]` (`new`): Chuna-stone courtyard bench between Great Chhatri and north terrace
+  - `market.shop.counter.marble.a` at `[435.5, 57.59, -404.5]` (`new`): Gaitor ticket & donation marble counter inside gatehouse b1
 
-## c10_8 — Gaitor Ki Chhatriyan West Courtyards, Priests' Quarter & Nahargarh Foothill
+### Chunk `c11_9` (6,555 placements)
+- **Category Mix:** `walls_gates` (4762), `roads` (855), `rooftop` (469), `doors` (349), `lights` (88), `market` (12), `vehicles` (12), `vegetation` (3), `soft_cloth` (3), `street` (2)
+  - `roads.footpath.kota_2x5m` at `[590.52, 50.13, -56.93]` (`rd0`): Brahmapuri stone-carver galli continuous module 1 along rd0
+  - `roads.footpath.kota_1_5x5m` at `[569.29, 51.88, -135.69]` (`rd1`): Brahmapuri stone-carver galli continuous module 1 along rd1
+  - `roads.footpath.kota_2x5m` at `[585.33, 50.06, -90.4]` (`rd2`): Brahmapuri stone-carver galli continuous module 1 along rd2
+  - `roads.footpath.kota_1_5x5m` at `[586.1, 50.0, -85.46]` (`rd3`): Brahmapuri stone-carver galli continuous module 2 along rd3
+  - `roads.footpath.kota_2x5m` at `[570.16, 51.68, -130.77]` (`rd4`): Brahmapuri stone-carver galli continuous module 2 along rd4
+  - `roads.footpath.kota_1_5x5m` at `[561.3, 50.34, -50.68]` (`rd5`): Brahmapuri stone-carver galli continuous module 1 along rd5
+  - `roads.footpath.kota_2x5m` at `[572.98, 50.45, -86.54]` (`rd6`): Brahmapuri stone-carver galli continuous module 2 along rd6
+  - `roads.seg.2l_7m_5m_dashed` at `[519.07, 54.75, -240.3]` (`rd7`): New Rambah Road arterial continuous module 1 along rd7
+  - `roads.footpath.kota_2x2m` at `[509.07, 54.89, -240.08]` (`rd8`): Kota stone infill closing bend along Brahmapuri stone-carver galli rd8
+  - `roads.footpath.kota_1_5x5m` at `[504.94, 54.72, -295.66]` (`rd9`): Brahmapuri stone-carver galli continuous module 1 along rd9
+  - `roads.footpath.kota_2x5m` at `[437.9, 56.73, -377.61]` (`rd10`): Brahmapuri stone-carver galli continuous module 1 along rd10
+  - `roads.footpath.kota_1_5x5m` at `[453.65, 57.01, -331.43]` (`rd11`): Brahmapuri stone-carver galli continuous module 1 along rd11
+  - `roads.footpath.kota_2x5m` at `[440.82, 56.69, -363.2]` (`rd12`): Brahmapuri stone-carver galli continuous module 1 along rd12
+  - `roads.footpath.kota_2x2m` at `[451.87, 56.57, -395.08]` (`rd13`): Kota stone infill closing bend along Brahmapuri stone-carver galli rd13
+  - `roads.seg.service_5m_5m` at `[470.42, 57.26, -336.05]` (`rd14`): Brahmapuri mohalla connector lane continuous module 2 along rd14
+  - `roads.footpath.kota_1_5x5m` at `[577.46, 52.85, -205.87]` (`rd15`): Brahmapuri stone-carver galli continuous module 1 along rd15
+  - `roads.seg.2l_7m_5m_dashed` at `[619.89, 50.5, -96.13]` (`rd16`): Brahmpuri Road arterial continuous module 1 along rd16
+  - `roads.footpath.kota_1_5x5m` at `[608.43, 51.35, -140.7]` (`rd17`): Brahmapuri stone-carver galli continuous module 2 along rd17
+  - `roads.seg.2l_7m_5m_dashed` at `[623.97, 50.01, -59.3]` (`rd18`): Brahmpuri Road arterial continuous module 1 along rd18
+  - `roads.footpath.kota_1_5x5m` at `[587.46, 52.12, -143.05]` (`rd19`): Brahmapuri stone-carver galli continuous module 2 along rd19
+  - `roads.footpath.kota_2x5m` at `[572.51, 53.19, -205.18]` (`rd20`): Brahmapuri stone-carver galli continuous module 2 along rd20
+  - `roads.footpath.kota_1_5x5m` at `[559.82, 53.93, -208.46]` (`rd21`): Brahmapuri stone-carver galli continuous module 2 along rd21
+  - `roads.seg.2l_7m_5m_dashed` at `[563.05, 54.15, -258.97]` (`rd22`): New Rambah Road arterial continuous module 2 along rd22
+  - `roads.footpath.kota_1_5x5m` at `[555.89, 53.85, -202.87]` (`rd23`): Brahmapuri stone-carver galli continuous module 2 along rd23
+  - `roads.seg.service_5m_5m` at `[562.44, 52.31, -173.66]` (`rd24`): Brahmapuri mohalla connector lane continuous module 1 along rd24
+  - `roads.footpath.kota_1_5x5m` at `[583.29, 52.04, -137.48]` (`rd25`): Brahmapuri stone-carver galli continuous module 2 along rd25
+  - `roads.footpath.kota_2x2m` at `[563.33, 52.27, -168.74]` (`rd26`): Kota stone infill closing bend along Brahmapuri stone-carver galli rd26
+  - `roads.footpath.kota_2x2m` at `[614.53, 50.58, -94.89]` (`rd27`): Kota stone infill closing bend along Brahmapuri stone-carver galli rd27
+  - `market.shop.counter.marble.a` at `[594.32, 50.14, -54.43]` (`new`): Murtikar marble idol & slab display counter near rd0 (Brahmapuri lane)
+  - `vegetation.pebble.white_marble_chips` at `[589.13, 50.04, -87.9]` (`new`): White Makrana marble carving chips outside stone-carver workshop near rd3 (Brahmapuri lane)
+  - `vehicles.scooter.activa.dusty.a` at `[581.55, 50.06, -85.53]` (`new`): Dusty Activa scooter parked against weathered haveli wall near rd6 (Brahmapuri lane)
+  - `vehicles.scooter.chetak.rusty.a` at `[509.16, 54.48, -292.74]` (`new`): Vintage Chetak scooter leaning beside Brahmapuri stone lane near rd9 (Brahmapuri lane)
+  - `vehicles.auto.cng.dusty.a` at `[445.22, 56.6, -360.7]` (`new`): Jaipur green-yellow CNG auto-rickshaw along arterial corridor near rd12 (Brahmapuri lane)
+  - `vehicles.auto.cargo.open.a` at `[581.26, 52.56, -203.37]` (`new`): Open cargo auto loading carved marble slabs near rd15 (Brahmapuri lane)
+  - `market.cart.chai.tapri.a` at `[629.77, 49.83, -56.8]` (`new`): Morning chai tapri serving stone carvers and commuters near rd18 (Brahmpuri Road)
 
-**Street Character:** The western half of Royal Gaitor sits tucked into the wooded hollow at the foot of Nahargarh's eastern escarpment (`elev 59.7–194.9 m`). Quiet Dholpur-pink and Jodhpur-buff sandstone enclosure walls frame the existing `Chhatri A`, `Chhatri D`, and `Chhatri E` hero GLBs without crowding their open-sky silhouette, while immediately north-west a tight, lived-in priests' quarter (`b11–b30`) mixes carved sandstone dharamshala arcades with weathered Jaipur-pink plaster, indigo wooden doors, bamboo laundry lines, and dusty scooters leaning against centuries-old masonry. Higher up the Aravalli slope (`b0–b10`, `b31`), stone-rubble and lime-washed foothill cottages cling to the winding track (`rd12`) amid dry kikar scrub and gnarled neem trees.
+### Chunk `c11_10` (6,136 placements)
+- **Category Mix:** `walls_gates` (4378), `roads` (882), `rooftop` (438), `doors` (326), `lights` (82), `vehicles` (10), `market` (8), `vegetation` (5), `signage` (2), `street` (2)
+  - `roads.footpath.kota_2x5m` at `[400.0, 49.8, 262.28]` (`rd0`): Brahmapuri stone-carver galli continuous module 1 along rd0
+  - `roads.seg.2l_7m_5m_dashed` at `[414.7, 56.62, 86.06]` (`rd1`): New Rambah Road arterial continuous module 1 along rd1
+  - `roads.footpath.kota_2x5m` at `[415.09, 52.62, 179.18]` (`rd2`): Brahmapuri stone-carver galli continuous module 1 along rd2
+  - `roads.seg.walled_4m_5m` at `[447.0, 49.49, 242.99]` (`rd3`): Brahmapuri mohalla connector lane continuous module 1 along rd3
+  - `roads.seg.service_5m_5m` at `[416.46, 55.39, 139.84]` (`rd4`): Brahmapuri mohalla connector lane continuous module 1 along rd4
+  - `roads.footpath.kota_2x2m` at `[451.88, 49.49, 240.52]` (`rd5`): Kota stone infill closing bend along Brahmapuri mohalla connector lane rd5
+  - `roads.footpath.kota_2x5m` at `[420.57, 56.26, 5.44]` (`rd6`): Brahmapuri stone-carver galli continuous module 1 along rd6
+  - `roads.seg.2l_7m_5m_dashed` at `[420.3, 56.31, 10.43]` (`rd7`): New Rambah Road arterial continuous module 2 along rd7
+  - `roads.seg.service_5m_5m` at `[419.24, 56.15, 88.16]` (`rd8`): Brahmapuri mohalla connector lane continuous module 2 along rd8
+  - `roads.footpath.kota_1_5x5m` at `[441.66, 50.91, 169.5]` (`rd9`): Brahmapuri stone-carver galli continuous module 2 along rd9
+  - `roads.seg.service_5m_5m` at `[472.81, 45.22, 334.09]` (`rd10`): Brahmapuri mohalla connector lane continuous module 1 along rd10
+  - `roads.footpath.kota_1_5x5m` at `[518.63, 45.49, 376.32]` (`rd11`): Brahmapuri stone-carver galli continuous module 1 along rd11
+  - `roads.footpath.kota_2x5m` at `[581.4, 45.07, 331.66]` (`rd12`): Brahmapuri stone-carver galli continuous module 1 along rd12
+  - `roads.seg.walled_4m_5m` at `[570.24, 44.77, 284.91]` (`rd13`): Brahmapuri mohalla connector lane continuous module 1 along rd13
+  - `roads.footpath.kota_2x5m` at `[476.78, 47.92, 239.71]` (`rd14`): Brahmapuri stone-carver galli continuous module 1 along rd14
+  - `roads.footpath.kota_1_5x5m` at `[521.3, 45.24, 400.0]` (`rd15`): Brahmapuri stone-carver galli continuous module 1 along rd15
+  - `roads.footpath.kota_2x5m` at `[477.15, 45.42, 378.61]` (`rd16`): Brahmapuri stone-carver galli continuous module 1 along rd16
+  - `roads.footpath.kota_1_5x5m` at `[431.79, 48.73, 257.62]` (`rd17`): Brahmapuri stone-carver galli continuous module 2 along rd17
+  - `roads.footpath.kota_2x5m` at `[476.66, 45.32, 373.63]` (`rd18`): Brahmapuri stone-carver galli continuous module 2 along rd18
+  - `roads.footpath.kota_1_5x5m` at `[478.05, 46.01, 400.0]` (`rd19`): Brahmapuri stone-carver galli continuous module 1 along rd19
+  - `roads.footpath.kota_2x2m` at `[427.89, 47.95, 286.36]` (`rd20`): Kota stone infill closing bend along Brahmapuri stone-carver galli rd20
+  - `roads.footpath.kota_2x2m` at `[431.36, 48.02, 279.19]` (`rd21`): Kota stone infill closing bend along Brahmapuri mohalla connector lane rd21
+  - `roads.footpath.kota_2x5m` at `[421.37, 47.81, 295.4]` (`rd22`): Brahmapuri stone-carver galli continuous module 1 along rd22
+  - `roads.seg.walled_4m_5m` at `[411.98, 48.03, 400.0]` (`rd23`): Brahmapuri mohalla connector lane continuous module 1 along rd23
+  - `roads.seg.service_5m_5m` at `[400.0, 47.86, 297.31]` (`rd24`): Brahmapuri mohalla connector lane continuous module 1 along rd24
+  - `roads.footpath.kota_1_5x5m` at `[563.73, 46.02, 400.0]` (`rd25`): Brahmapuri stone-carver galli continuous module 1 along rd25
+  - `roads.seg.service_5m_5m` at `[517.72, 47.06, 272.44]` (`rd26`): Brahmapuri mohalla connector lane continuous module 2 along rd26
+  - `roads.footpath.kota_1_5x5m` at `[565.78, 45.08, 369.75]` (`rd27`): Brahmapuri stone-carver galli continuous module 2 along rd27
+  - `market.shop.counter.marble.a` at `[404.65, 49.31, 265.63]` (`new`): Murtikar marble idol & slab display counter near rd0 (Brahmapuri lane)
+  - `vegetation.pebble.white_marble_chips` at `[450.8, 49.18, 245.49]` (`new`): White Makrana marble carving chips outside stone-carver workshop near rd3 (Brahmapuri lane)
+  - `vehicles.scooter.activa.dusty.a` at `[425.57, 55.98, 7.94]` (`new`): Dusty Activa scooter parked against weathered haveli wall near rd6 (Brahmapuri lane)
+  - `vehicles.scooter.chetak.rusty.a` at `[442.13, 50.92, 171.83]` (`new`): Vintage Chetak scooter leaning beside Brahmapuri stone lane near rd9 (Brahmapuri lane)
+  - `vehicles.auto.cng.dusty.a` at `[585.2, 45.27, 334.16]` (`new`): Jaipur green-yellow CNG auto-rickshaw along arterial corridor near rd12 (Brahmapuri lane)
+  - `vehicles.auto.cargo.open.a` at `[525.1, 45.41, 402.5]` (`new`): Open cargo auto loading carved marble slabs near rd15 (Brahmapuri lane)
+  - `market.cart.chai.tapri.a` at `[480.95, 45.5, 381.11]` (`new`): Morning chai tapri serving stone carvers and commuters near rd18 (Brahmapuri lane)
 
-**Edge Decisions:**
-- **East seam (`x = 400 m` → `c11_8`):** The Gaitor courtyard stone walkways (`rd00`, `rd04`, `rd05`, `rd07`, `rd11`) and northern approach lane (`rd12`) terminate within 2 m of `x = 400 m` to meet `c11_8`'s main courtyard and Pipal Avenue seamlessly.
-- **West (`x = 0 m` → `z10`) & North (`z = -800 m` → `z11`):** Steep uninhabited Aravalli ridge escarpment with zero road crossings; held as natural dry kikar scrub.
+## Subagent Dossier — `c10_9`
+# Chunk Dossier — `c10_9` (Nahargarh Foothill Terraces, Zone Z15)
 
-### Placement Groups & Reasoning
-- **West Gaitor Enclosure & Chhatri Framing (`b32`, `b33` + courtyard props):** Replaced the procedural courtyard footprints with perimeter ashlar sandstone (`walls_gates.wall.sandstone_ashlar.h220_w3` in `dholpur_pink`, `karauli_red`, `jodhpur_buff`) and south-edge faded pink walls (`walls_gates.wall.pink_weathered.h220_w3`), leaving generous clearance around hero GLBs `Chhatri A` (`386, -436`), `Chhatri D` (`397, -452`), and `Chhatri E` (`390, -418`). Added a cusped sandstone archway (`heritage.arch.cusped.single.a`) linking the main and inner terraces, a Makrana marble bench pavilion, Dholpur sandstone seating, marigold offering beds, a sacred sandstone tulsi planter, and a heritage `vegetation.tree.peepal.sacred_hero` with fallen dry ochre leaf drift.
-- **Head Priest's Haveli, Dharamshala & Foothill Shrine (`b11–b16`, `b27`):** Authored `b11` as a Jaipur-pink `heritage.haveli.court.arcade.a` with a visible interior Makrana marble mandir (`decor.mandir.marble_makrana`) and carved teak puja bajot (`furniture.bajot.teak.carved`); `b12` as a buff-sandstone dharamshala wing; `b13` (tagged `mohalla-rooftop-shrine`) as a red-sandstone neighborhood Shiva-Ganesh temple (`heritage.temple.shrine.small.a`) flanked by a roadside Shivling chabutra, saffron dhwaja flag, and courtyard peepal; `b14` as a recessed pol gateway with an indigo brass-studded temple door; and `b15` with an upper-floor bangladar jharokha overlooking the stone lane.
-- **Caretaker Lanes & Lived-In Heritage (`b17–b26`, `b28–b30`):** Alternated chuna-white (`lime_white`), 25-year peeling pink and teal (`pink_peeling`), dusty-rose (`pink_weathered`), burnt-terracotta brick (`brick_red`), and Dholpur sandstone so no two adjacent foothill houses match. Anchored the lived-in feel with a morning chai tapri (`market.cart.chai.tapri.a`) at the priests' lane bend, a dusty white Activa and rusty blue Chetak parked against the old compound wall, a bamboo laundry line (`rooftop.life.clothesline.bamboo_span`), bougainvillea wall-climbers, and a heritage wood power drop.
-- **Upper Nahargarh Foothill Hamlet (`b0–b10`, `b31`) & Track (`rd12`):** Laid dusty single-lane asphalt (`roads.seg.1l_5m_plain`) along `rd12` with 2200K sodium streetlamps at the bends (`sl0`, `sl1`). Built the scattered hillside cottages in Aravalli buff stone rubble (`b0`), warm-ivory lime (`b1`), sun-ochre weathered pink (`b2`), repatched pink-and-stone (`b5`), and Jodhpur buff ashlar (`b10`) surrounded by gnarled neem and dry Aravalli kikar.
+- **Bounds:** `x ∈ [0, 400] m`, `z ∈ [-400, 0] m` · **Elevation:** `57.6–208.3 m` (steep Aravalli / Nahargarh eastern escarpment dropping into west Brahmapuri)
+- **Ground Truth:** `129` procedural building footprints (`69` two-storey, `60` three-storey; `b0..b128`), `4` foothill lanes (`rd0..rd3`, `14` G4 samples)
+- **Upgrade Pass Totals:** **`1,569` placements** · **Building Coverage:** `100.0% (129/129)` (min `3`, median `11`, max `15` composed parts per building) · **Road Coverage:** `100% (14/14)` · **QA Gate (`tools/part2/qa_zones.py`):** `0` errors (`G0/G1/G2/G3a/G3b/G3c/G3d/G4`), `0` warnings (`G6a/G6b/G6c`)
 
-## c11_8 — Gaitor Main Courtyard, Pipal Avenue, New Rambah Road & Garh Ganesh Spur
+---
 
-**Street Character:** The eastern hero chunk holds the iconic heart of **Gaitor Ki Chhatriyan** — Sawai Jai Singh II's 20-pillared white marble `Gaitor Great Chhatri` plus `Chhatri B` and `Chhatri C` — approached along a shaded **Pipal Avenue** (`rd11`, Mangala Road) lined with marigold flower-sellers, a ticket gatehouse, and morning chai stalls. Eastward across Krishna Nagar and Bada Akhada, the quiet royal memorial gives way to the bustling two-lane arterial **New Rambah Road** (`rd12`, `rd16`, `rd17`), where 3–5 storey Jaipur-pink stone emporiums, marble chip yards, striped awnings, and parked cargo autos signal the start of Brahmapuri's sculptor quarter. Rising steeply to the north (`elev 146–171 m`), a stepped sandstone trail (`rd01`, `rd02`, `rd14`, `rd19`) climbs toward the **Garh Ganesh ridge-spur temple** (`b29`).
+## 1. Architectural & Topographic Character
 
-**Edge Decisions:**
-- **West seam (`x = 400 m` → `c10_8`):** Courtyard paths (`rd00`, `rd04–rd07`) and Mangala Road (`rd11`) meet `c10_8` cleanly within 2 m of `x = 400 m`.
-- **North border (`z = -800 m` → `z11` Kishan Bagh):** Stepped sandstone ridge trails (`rd14`, `rd19`) terminate within 2 m of `z = -800 m`.
-- **East border (`x = 800 m` → `z12` Man Sagar South):** `New Rambah Road` (`rd12`) terminates flush at `x = 800 m` for seamless arterial handoff to `z12`.
-- **South seam (`z = -400 m` → `c11_9`):** `New Rambah Road` (`rd16`), `Mangala Road` (`rd11`), and Krishna Nagar connector lanes (`rd13`, `rd18`) continue straight into Brahmapuri core `c11_9`.
+Chunk `c10_9` forms the dramatic vertical wall between the rocky western Nahargarh ridge (`x < 260 m`, rising above `140–208 m`) and the tight residential terraces of west Brahmapuri along the eastern seam (`x ∈ [300, 400] m`, `58–85 m`). Rather than treating foothill houses as flat single-panel facades, this upgrade pass composes all `129` footprints as multi-part 3D stepped terrace structures anchored to the real heightfield:
 
-### Placement Groups & Reasoning
-- **Gaitor Main Courtyard, Entry Gate & Gatehouse Interior (`b34`, `b35`, `b0–b4`):** Framed the existing hero GLBs (`Gaitor Great Chhatri`, `Chhatri B`, `Chhatri C`) with Dholpur-pink and Karauli-red ashlar perimeter walls (`b34`, `b35`), a grand Jaipur-pink arched entry gateway (`heritage.fort.gate.frame.b`), a carved Makrana marble lamp pillar (`heritage.temple.deep.stambh.b`), brass hanging lantern, and Kota-olive reflection benches. Authored `b1` as the main ticket & caretaker gatehouse pol with a visible interior marble counter (`market.shop.counter.marble.a`), steel register almirah, and brass Ganesh murti; flanked it with sun-ochre vestry (`b2`), chuna-white incense storehouse (`b3`), and north buff-sandstone dharamshala arcade (`b0`).
-- **Pipal Avenue & Marigold Flower-Sellers (Mangala Road `rd11`):** Anchored the approach with five varied pipal trees (`peepal.sacred_hero`, `mature`, `courtyard`, `young`) and an avenue neem, underscored by fallen ochre peepal leaf drift. Placed two marigold garland carts (`market.cart.flower.garland.a`), Jaipur-pink curbed marigold flowerbeds, terracotta marigold pots, festive marigold bunting, a visitor chai tapri, a maroon Activa, and a waiting Jaipur CNG auto-rickshaw.
-- **New Rambah Road / Krishna Nagar Commercial Strip (`b5–b26`):** Re-laid `New Rambah Road` in dusty two-lane dashed asphalt (`roads.seg.2l_7m_5m_dashed`) with sodium and 3000K cobra streetlights (`sl2–sl5`). Varied every facade along the strip: Jaipur-pink bazaar arcades (`b5`, `b26`), a 5-storey RCC stone showroom (`b6`), red-sandstone commercial frontage (`b11`), a long Jaipur-pink marble emporium (`b22`) with an outdoor marble display counter, hand-painted terracotta arch sign, and parked stone-delivery cargo auto, plus peeling-pink/ochre/terracotta Brahmapuri houses (`b8–b25`) accented with white Makrana marble chip piles (`vegetation.pebble.white_marble_chips`), upper-floor bazaar jharokha, indigo carved door, striped awning, laundry line, and a corner pink-domed shrine (`street.misc.shrine.a`).
-- **Garh Ganesh Ridge-Spur Outpost (`b27–b33`):** Crowned the 171.5 m summit footprint (`b29`) with a grand Jaipur-pink temple shikhara (`heritage.temple.shikhara.grand.a`), pillared sandstone mandapa, and saffron temple flag; placed a buff-sandstone 4-pillar chhatri rest-pavilion (`b30`) and stone-rubble pilgrim shelter (`b31`) along the stepped Kota-stone ridge trail climbing toward `z11`.
+- **Elevation-driven material stratification:** Upper-slope houses (`elev ≥ 85 m`, climbing the Aravalli quartzite ledges) prioritize `stone_rubble` (`139` bays: `aravalli_buff`, `grey_quartzite`, `warm_ochre_stone`) and `sandstone_ashlar` (`88` bays: `jodhpur_buff`, `dholpur_pink`, `karauli_red`) on their ground-floor retaining plinths, stepping up into `lime_white` (`103` bays) and `pink_weathered` (`109` bays) upper storeys. Lower-slope mohallas (`elev < 85 m`, NE cluster `z ∈ [-350, -200]` and SE ghati cluster `z ∈ [-100, 0]`) blend `pink_weathered`, `pink_peeling` (`85`), `brick_painted` (`115`), `brick_red` (`121`), `pink_fresh` (`131`), and `mixed_patch` (`86`) following the Walled-City Pink Heritage aging ladder.
+- **True 2F and 3F volumetric stacking (`977` total wall bays):** Ground-floor perimeter enclosures (`525` bays in L-shape, U-shape, and 3–4 sided plans aligned to each footprint's real `W × D` and `rotY`) support `342` stacked 2nd-floor bays (`is_declared_stack` and `sits_on` registered cleanly to 1F wall tops) and `110` stepped-back 3rd-floor terrace walls on the `60` three-storey footprints, giving the foothill mohallas an authentic stepped Jaipur roofline from both Brahmapuri below and Nahargarh Fort above.
+- **Thresholds, 2F projections, and lived-in rooftops:**
+  - **`109` ground-floor doors** (`87` carved teak/sheesham/indigo haveli panels via `doors.panel.carved.*` + `22` weathered painted flush doors via `doors.flush.painted.*`) offset cleanly along each main facade's outward normal (`0.30–0.70 m`) with zero AABB overlap.
+  - **`103` upper-floor 2F openings** (`95` arched Rajasthani/Mughal/cusped windows via `windows.arch.*` + `8` projecting bazaar and haveli jharokhas via `stairs_balconies.jharokhas.*`) seated on the 1F wall top (`sits_on` valid) without clipping 2F masonry.
+  - **`172` rooftop terrace fixtures** seated atop the upper walls: `103` bamboo/t-post clotheslines and sacred tulsi planters (`rooftop.life.*`), `26` elevated 500 L / 1000 L water tank stands (`rooftop.tank.stand.*`), `22` stair-head mumties (`rooftop.structure.mumty.*`), and `21` lived-in terrace bundles (`rooftop.bundle.*`).
 
-## c10_9 — Nahargarh Foothill Terraces & Upper North Bank
+---
 
-### Street Character Summary
-Chunk `c10_9` (`x ∈ [0..400]`, `z ∈ [-400..0]`, elevation `57.6–208.3 m`) sits directly on the steep rocky eastern apron of the Nahargarh / Aravalli ridge where arid kikar-and-neem slopes drop abruptly into the historic Brahmapuri north-bank mohallas of Jaipur. Almost all 129 buildings hug the eastern terraced strip (`x ≈ 330–398 m`, `58–85 m` elevation) in dense NE and SE hillside clusters overlooking `c11_9` (Brahmapuri Core), while a single stone watchman outpost (`b0`) perches high on the rocky spur at `189.7 m`. Following the Walled-City Pink Heritage theme bible and Purani Basti aging ladder, the residential fabric mixes stepped Aravalli stone-rubble retaining plinths, weathered and peeling Jaipur-pink lime plaster (`faded_jaipur`, `dusty_rose`, `peeling_pink`, `peeling_ochre`), and chuna-cream masonry (`chuna_white`, `warm_ivory`), punctuated by chipped Jaipur-teal and Shekhawati-indigo wooden doors, bougainvillea spilling over compound walls, rooftop bamboo clotheslines and Sintex water tanks, corner shrines, chai tapris, and parked Activa/Chetak scooters.
+## 2. Continuous Foothill Road Network (`45` placements, `rd0..rd3`)
 
-### Real-World Grounding & Material Decisions
-- **Brahmapuri–Nahargarh Transition:** South of the Gaitor Ki Chhatriyan hollow (`c10_8`), Brahmapuri's western residential lanes climb straight onto the Aravalli talus. Rather than uniform urban blocks, houses step vertically in 2–3 storey terraces braced by dry-laid quartzite and buff-sandstone rubble walls (`walls_gates.wall.stone_rubble.stepped_up` / `stepped_down` / `sloped_site`).
-- **75 / 15 / ≤10 Palette Discipline:** Warm mineral walls (weathered pink, peeling ochre, chuna cream, Dholpur/Karauli sandstone, Aravalli buff stone) carry the visual mass; weathered teak, Kota stone benches, dusty sun-bleached asphalt (`dusty_dry`, `sun_bleached`), and creosote/PCC power poles anchor the neutrals; jewel accents are tightly budgeted to indigo/teal doorways (`jaipur_teal`, `indigo_blue`, `shekhawati_indigo`), magenta/crimson bougainvillea, marigold shrine borders, and saffron temple flags.
-- **Anti-Museum Lived-In Layer:** 18 selected 3-storey foothill houses carry stacked second-storey wall courses (`walls_gates.*`), 9 of which are crowned with rooftop bamboo clotheslines, T-post laundry lines, 500L/1000L water tanks, and pink rooftop tulsi planters. Street corners receive practical Brahmapuri details: a gali utility wall bundle, overhead timber/PCC service drops, parked scooters and a dusty CNG auto, and morning chai tapris at the `rd0` and `rd2` lane entries.
+All four procedural slope lanes are laid continuously at `~5.4 m` carriageway steps using `roads.seg.1l_5m_plain` (`10`), `roads.seg.service_5m_5m` (`6`), and `roads.seg.walled_4m_5m` (`4`), bridged on tight switchback curves by `roads.footpath.kota_2x2m` infill (`18`) and flanked along longer climbs (`rd0`, `rd2`) by `roads.footpath.kota_1_5x5m` shoulders (`7`):
 
-### Edge Decisions & Border Stitching
-- **South Border (`z = 0`, meeting `c10_10` Ghati Road & West Brahmapuri):** The winding SE foothill lane `rd0` crosses `z = 0` at `(385.98, 0.0)`. Its southernmost `roads.seg.walled_4m_5m` module (`dusty_dry`) is placed at `(385.50, -1.60)` (center `1.67 m` from the border, south edge extending across the seam) so `c10_10`'s ghati descent connects cleanly without AABB collision.
-- **East Border (`x = 400`, meeting `c11_9` Brahmapuri Core & Stone-Carver Quarter):** Three foothill spur lanes enter `c10_9` from Brahmapuri:
-  - `rd1` at `(400.0, -319.06)` — stitched with `roads.seg.1l_5m_plain` (`dusty_dry`) at `(398.45, -319.85)` (`1.74 m` from border).
-  - `rd2` at `(400.0, -348.69)` — stitched with `roads.seg.walled_4m_5m` (`sun_bleached`) at `(398.40, -348.20)` (`1.67 m` from border).
-  - `rd3` at `(400.0, -63.09)` — stitched with `roads.seg.1l_5m_plain` (`jaipur_pink_kerb`) at `(398.10, -63.26)` (`1.91 m` from border).
-  - Lower-terrace haveli frontages (`b59`, `b60`, `b118`, `b52`) sit inside `x ≤ 398.1 m` facing east into Brahmapuri without protruding over the seam.
-- **North Border (`z = -400`, meeting `c10_8` Gaitor West) & West Border (`x = 0`, meeting `z10`/`z14` Nahargarh Fort Ridge):** Zero road crossings; northern terraces (`b119`, `b120` at `z ≈ -384..-374`) step down into moss-streaked rubble walls and wild Aravalli kikar/neem scrub, maintaining a natural green buffer below Gaitor hollow and along the steep western ridge.
+- **`rd0` (SE foothill ghati switchback, `36.1 m`, `z ∈ [-18.6, 0.0]`):** Enters cleanly from `c10_10` at `(386.0, 0.0)` without colliding with `c10_10`'s border segment, curves northwest past the SE mohalla (`b1..b5`, `b48`) with `kota_2x2m` bend infill and uphill/downhill Kota shoulders, and terminates at the upper terrace steps (`elev 64.6 m`).
+- **`rd1` (NE upper terrace spur, `7.2 m`, `z ≈ -320`):** Connects west from `c11_9`'s `(400.0, -319.1)` approach into the tight NE residential pocket.
+- **`rd2` (NE foothill slope approach, `38.7 m`, `z ∈ [-348.7, -339.4]`):** Climbs steadily from `(400.0, -348.7)` (`elev 60.6 m`, meeting `c11_9`) up to `(362.5, -339.4)` (`elev 70.3 m`) with continuous carriageway modules and flanking Kota footpath strips.
+- **`rd3` (East mohalla entry spur, `8.0 m`, `z ≈ -63.5`):** Links `c11_9` at `(400.0, -63.1)` into the southern foothill residential cluster.
 
-### Per-Cluster Architectural & Street Reasoning
+---
 
-- **Cluster A — High Nahargarh Escarpment Outpost (`b0`, elev `189.7 m`):**
-  - `b0` sits isolated at `(169.7, -251.6)` high above Brahmapuri on the eastern Nahargarh spur. Rather than plastering it in urban pink, it is composed as a rugged hilltop watchman/hermit post: an `aravalli_buff` stone-rubble ground plinth (`walls_gates.wall.stone_rubble.h250_w3`), a stacked weathered sandstone upper course (`walls_gates.wall.sandstone_ashlar.h220_w3`), and a small buff-sandstone rooftop chhatri lookout (`heritage.chhatri.rooftop.small.b`) framed by crooked kikar and thorny scrub along the cliff shoulder.
+## 3. Dense Foothill Life & Micro-Storytelling (`163` `src="new"` placements)
 
-- **Cluster B — NE Upper Foothill Terraces & `rd1`/`rd2` Spur (`b82–b86`, `b89–b96`, `b110–b128`, 32 buildings, `z ∈ [-390, -300]`, elev `61.2–85.2 m`):**
-  - Stepping up from Brahmapuri (`x = 400`) toward the southern rim of Gaitor hollow, this cluster blends rugged upper-slope masonry (`stone_rubble.stepped_up`, `lime_white.sloped_site`, `pink_peeling.repaired_patch`) on the western ridge (`b119–b124`, `b82–b85`) with weathered pink and chuna-white 2–3 storey homes along `rd2` (`b125–b128`, `b113–b118`) and `rd1` (`b110–b112`, `b86`, `b90–b96`).
-  - Neighbors deliberately alternate plaster age and wall silhouette—for instance pairing `peeling_pink` plaster next to `chuna_white` sloped walls and `jodhpur_buff` sandstone ashlar—so the hillside reads as organically added family rooms rather than a uniform tract.
-  - Street life anchors the climb: an open sandstone Shiva lingam chabutra (`street.misc.shrine.g`) with a Jaipur-pink curbed marigold bed near the upper head of `rd2`, a teal chai tapri (`market.cart.chai.tapri.b`) and weathered municipal-green streetlight (`sl1`) near the `x = 400` entry, a pink heritage chhatri lamp post hinting at nearby Gaitor, magenta bougainvillea draping the retaining wall, a faded teal wooden double gate (`b124` terrace), and parked Activa/Vespa scooters along `rd1` and `rd2`.
+- **Aravalli Slope Ecology (`116` vegetation placements):** `62` native trees (`vegetation.tree.kikar.*`, `neem.*`, `peepal.*`, `amaltas.young`, `jamun.young`) and `34` dry thorny scrub bushes (`ber_thorny`, `thorny_scrub`, `lantana.*`, `dry_winter`) anchor the steep uninhabited western escarpment (`x ∈ [15, 295]`) and tuck into mohalla clearings, complemented by `20` magenta/crimson/coral `vegetation.bougainvillea.*` wall drapes spilling beside weathered compound masonry.
+- **Lived-In Mohalla Mobility & Street Social Nodes (`32` placements):** `22` parked resident Activa/Chetak/Vespa scooters and gents/ladies/milk-delivery bicycles tucked beside lower-terrace facades (`elev < 82 m`); `5` roadside and hillside devta/Hanuman shrines (`heritage.temple.shrine.small.a/b`, `wallniche.a`) marking the `rd0` switchback, `rd1`/`rd2`/`rd3` entries, and an upper ridge overlook trail (`295, -270`); `4` sandstone, Kota, and teak resting benches; and `1` morning chai tapri (`market.cart.chai.tapri.a`) at the lower `rd0` entry.
+- **Foothill Utilities & Night Lighting (`15` placements):** `11` sodium and heritage streetlights (`lights.post.sodium.*`, `heritage.lantern.hex.a`, `solar.rural.a`) illuminating the four lanes and stepped mohalla walkways, paired with `4` overhead wood-heritage/PCC power drops and feeder pillars (`power_infra.*`).
 
-- **Cluster C — Mid-North Brahmapuri Hillside Mohalla (`b12–b30`, `b55`, `b57–b81`, `b87–b88`, `b97–b109`, 60 buildings, `z ∈ [-300, -200]`, elev `61.7–79.2 m`):**
-  - The densest terraced neighborhood in `c10_9`, organized across three distinct elevation bands:
-    - *Upper Ridge Tier (`x ≈ 342–358`, `b12–b19`, `b27–b30`, `b79–b81`):* Braced against the steep slope by sloped quartzite and stepped buff-rubble retaining walls (`walls_gates.wall.stone_rubble.sloped_site` / `stepped_up`), using weathered rose, peeling ochre, and exposed dusty-clay brick facades topped with purple bougainvillea and terracotta tulsi pots.
-    - *Middle Terrace Lane (`x ≈ 360–378`, `b20–b26`, `b64`, `b68–b78`, `b87–b88`, `b100–b102`):* Tightly packed Purani-Basti residential row (including the stepped `b20–b23` terrace) alternating faded pink, patched lime plaster, painted brick, and compact `w1` stair-bay infills where footprints narrow, accented by a Jaipur-teal jaali wooden door, a courtyard bamboo clothesline, a chuna-and-pink neighborhood shrine (`street.misc.shrine.b`) with a saffron flag near `b25`, and a parked matte-grey Activa.
-    - *Lower Brahmapuri Haveli Edge (`x ≈ 380–398`, `b55`, `b57–b63`, `b65–b67`, `b97–b99`, `b103–b109`):* Larger north-bank courtyard footprints (`b66` `22×11.7 m`, `b67` `15.5×18.1 m`, `b99` `8.5×10.2 m`) transition into Brahmapuri's heritage street language via carved haveli facade panels (`heritage.haveli.facade.panel.a` / `b`), cusped arches, pol doorways, Shekhawati-indigo and indigo-blue doors, paper-white bougainvillea, a Kota-stone sitting slab, a short Jaipur-pink pedestrian streetlight, and a vintage silver Chetak parked in the wall shade.
+---
 
-- **Cluster D — Central-East Foothill Courtyard Enclave (`b31–b37`, `b41`, `b53–b54`, `b56`, 11 buildings, `z ∈ [-200, -100]`, elev `63.9–69.0 m`):**
-  - Larger, quieter multi-family compounds (`b56`, `b41`, `b37`, `b36`) bridge the mid-north mohalla and the southern ghati. These footprints use carved buff-sandstone and Jaipur-pink haveli facades paired with Karauli red-sandstone ashlar plinths and stacked upper-storey plaster courses. A Karauli red-sandstone bench, carved Jaipur-pink sandstone tulsi planter, sprawling peach-coral bougainvillea, leaned black gents bicycle, and stepped ochre retaining wall behind `b31`/`b41` give this mid-slope enclave a settled domestic atmosphere.
+## 4. Border Stitching & QA Verification
 
-- **Cluster E — SE Ghati Slope Mohalla & Winding Foothill Lane `rd0`/`rd3` (`b1–b11`, `b38–b52`, 25 buildings, `z ∈ [-100, 0]`, elev `58.0–71.5 m`):**
-  - Anchored at the north end by the `rd3` Brahmapuri spur and the large `25.2×42.3 m` courtyard compound `b43`: because procedural footprints `b40` and `b42` sit inside/adjacent to `b43`'s bounding box, `b43`'s main cusped-arch pink courtyard wing (`heritage.haveli.court.arcade.a`) is deliberately sited on the west courtyard edge `(382.6, -73.8)` while `b40` and `b42` occupy their own footprints cleanly with zero AABB overlap, fronted by a painted-indigo arched wooden double gate, crimson bougainvillea drape, vermilion Hanuman niche, and a maroon basket Activa at `rd3`.
-  - To the south, `rd0` winds northwest from `c10_10` (`z = 0`) past `b50`, `b48`, `b1`, and `b2–b11`. A Makrana-and-saffron Ganesh shrine (`street.misc.shrine.a`) with a marigold border marks the south climb, followed by a blue-crate chai tapri cart (`market.cart.chai.tapri.a`), Dholpur-pink stone slab bench, dusty Jaipur CNG auto, stepped rubble retaining wall draped in Jaipur-magenta bougainvillea, weathered cobra streetlight at `sl0`, chipped Jaipur-teal arched doorway, chuna-brick tulsi planter, parked Activa and vintage Chetak scooters, and a creosote timber electric service drop.
+- **East seam (`x = 400 m` → `c11_9`) & South seam (`z = 0 m` → `c10_10`):** Every road and building placement near the chunk borders was collision-checked against all sibling chunks in `z15`, yielding `0` cross-chunk `G3a` overlaps while keeping `rd0..rd3` continuous across borders.
+- **West (`x = 0 m`) & North (`z = -400 m` → `c10_8`):** Uninhabited Aravalli ridge escarpment transitions organically with native kikar/neem trees and thorny scrub.
+- **Validation (`tools/part2/qa_zones.py`):** `0` `G0/G1/G2/G3a/G3b/G3c/G3d/G4` errors and `0` `G6a/G6b/G6c` warnings across all `1,569` placements in `c10_9`.
 
-- **Aravalli Slope & Courtyard Vegetation (83 vegetation placements total, including 64 anchored to real `tr` coordinates):**
-  - Across the steep western Nahargarh slopes (`x = 10–335 m`) and rocky talus behind the mohallas, real procedural `tr` spots are populated with crooked and dry-scrub kikar (`vegetation.tree.kikar.crooked`, `dry_scrub`, `umbrella`, `roadside_low`, `sapling`), sparse and gnarled neem (`vegetation.tree.neem.dry_sparse`, `gnarled`, `young`, `whitewashed`), juvenile wall-hugging peepal (`vegetation.tree.peepal.wall_juvenile`), thorny ber, Aravalli scrub, and lantana in desaturated dusty-olive and pre-monsoon dry palettes matching the semi-arid Aravalli backdrop.
+## Subagent Dossier — `c10_10`
+# Z15 Chunk Dossier — `c10_10` (Chandpol Ghati Road & West Brahmapuri)
 
-## c10_10 — Ghati Road to Chandpol & West Brahmapuri
+**Zone:** `z15` — Gaitor Chhatris & North Bank  
+**Chunk Bounds:** `x ∈ [0..400] m`, `z ∈ [0..400] m` · **Terrain Elevation:** `44.2–169.9 m`  
+**Upgrade Pass:** GTA-6 1:1 Multi-Part Composed 3D Streetscape  
+**Total Placements:** `4,328` · **Building Coverage:** `100.0%` (`458 / 458`, `455` multi-part) · **Road Coverage (G4):** `100.0%` (`272 / 272` samples) · **QA Gate:** `0 errors`, `0 warnings`
 
-### Street Character Summary
-Chunk `c10_10` (`x ∈ [0..400]`, `z ∈ [0..400]`, terrain elevation `44.2–169.9 m`) marks the dramatic urban-to-escarpment hinge where the rocky eastern flank of Nahargarh ridge drops into the dense Purani Basti mohallas of West Brahmapuri and funnels south toward **Chandpol Gate (`z20`)**. Two contrasting spines organize the chunk: **New Rambah Road** (`rd31 → rd19 → rd14 → rd13 → rd3`), an 8.5 m commercial-residential arterial flanked by 3–5 storey worn Jaipur-pink and chuna-cream shop-houses with open street-level merchant bays, and the steep winding **Chandpol ghati road** (`rd17 → rd0`), descending past Aravalli stone-rubble terrace walls, peeling lime facades, and thorny kikar scrub. Following the Theme Bible's Worn Pink Core & Purani Basti aging ladder, 75% of wall area sits in sun-faded Jaipur pink (`faded_jaipur`, `dusty_rose`, `peeling_pink`), chuna cream, and Aravalli buff/red sandstone, grounded by dusty weathered asphalt and punctuated by indigo/teal wooden doors, marigold shrine beds, striped shop awnings, chai tapris, and rooftop laundry lines.
+---
 
-### Edge Decisions & Border Stitching
-- **South Border (`z = 400`, `z20` Chandpole & West Walled City):** All 8 real-data road crossings are stitched cleanly within `0.80 m` of `z = 400`: the Chandpol ghati descent `rd0` (`x = 101.5`), foothill spurs `rd1` (`x = 116.7`) and `rd2` (`x = 154.5`), the **New Rambah Road** arterial exit `rd3` (`x = 188.6`), and four south Brahmapuri collector lanes `rd12` (`x = 226.6`), `rd10` (`x = 263.3`), `rd8` (`x = 326.9`), and `rd4` (`x = 348.7`). Residential facades along `z = 350–398` shift toward denser Purani Basti pink-plaster and frescoed arch bays to transition seamlessly into Chandpol Bazaar.
-- **East Border (`x = 400`, `c11_10` South Brahmapuri & Tanaji Marg):** All 4 east-crossing roads are stitched within `0.80 m` of `x = 400`: **New Rambah Road** entering at `rd31` (`z = 123.0`), the NE corner spur `rd32` (`z = 4.4`), and residential east-west collectors `rd30` (`z = 262.3`) and `rd33` (`z = 297.3`) leading toward Tanaji Marg. East-seam houses incorporate dressed sandstone plinths and white marble-chip drifts echoing the adjoining Brahmapuri stone-carver quarter.
-- **North Border (`z = 0`, `c10_9` Foothill Terraces) & West Border (`x = 0`, `z10`/`z14` Nahargarh Ridge):** The sole north road crossing `rd32` (`x = 386.0, z = 0.0`) is stitched at `0.80 m`. West of `x = 75`, where no procedural buildings or roads exist, the steep escarpment is left open with gnarled `kikar`, `ber`, thorny scrub, and wild lantana matching the Aravalli ridge edge.
+## 1. Geographic & Architectural Character
 
-### Per-Cluster Placement Reasoning
+Chunk `c10_10` captures the dramatic escarpment-to-mohalla hinge where the rocky eastern flank of the **Nahargarh / Aravalli ridge** drops down into the historic **West Brahmapuri / Purani Basti** residential fabric and channels traffic south toward **Chandpol Gate (`z20`)**:
 
-- **Cluster 1 — New Rambah Road Arterial Corridor (`rd31`, `rd19`, `rd14`, `rd13`, `rd3`; 3–5 storey commercial blocks e.g. `b56`, `b57`, `b62`–`b64`, `b114`–`b118`, `b225`, `b227`):**
-  - *Roadway & Rhythm:* Laid with `roads.seg.2l_7m_5m_dashed` and `roads.seg.2l_7m_5m_solid_yellow` alternating `dusty_dry`, `sun_bleached`, and `fresh_blacktop` to avoid sterile uniformity while maintaining 100% coverage and zero rotated-AABB clashes.
-  - *Architecture & Neighbor Contrast:* Multi-storey footprints alternate `heritage.haveli.court.arcade.a`, `heritage.haveli.doorway.pol.a`, `heritage.haveli.fresco.arch.a`, `walls_gates.wall.pink_weathered.h250_w3`, `walls_gates.wall.sandstone_ashlar.h250_w3`, `walls_gates.wall.lime_white.h250_w3`, and half-open merchant shutters (`walls_gates.gate.rolling_shutter_small.half_open_220`) so no two neighboring bays share the same shell or plaster stage. Upper levels carry stacked `stairs_balconies.jharokhas.haveli.bangladar_dome_240` and `stairs_balconies.balconies.jharokha_parapet.pink_240`.
-  - *Shop Interiors & Street Life:* 32 street-level interior pieces—marble and teak counters (`market.shop.counter.marble.a`, `market.shop.counter.wood.a`, `market.shop.counter.steel.a`), spice tiers, brass tables, garment/book racks, steel almirahs, and Makrana shopkeeper mandirs—sit inside storefront bays beneath striped awnings (`soft_cloth.awning.striped_shop_200.a`) and hand-painted boards (`signage.shop.kirana.a`, `signage.shop.hardware.a`, `signage.shop.sweets.a`). Grounded by roadside chai tapris, a paan kiosk, parked Jaipur CNG autos, 2200K sodium bazaar lamps, and 11kV/LT feeder poles.
+- **New Rambah Road Commercial Corridor (`rd31 → rd19 → rd14 → rd13 → rd3`, `cl=4`, `w=8.5 m`):** Flanked by 67 commercial-residential plots built up to 3 storeys (`1F + 2F + 3F`) in weathered Jaipur pink, peeling lime plaster, chuna cream, and Dholpur/Karauli sandstone ashlar. Ground floors alternate carved/painted wooden portals and rolling shutters with **31 open street-level shopfronts** exposing marble/teak/steel counters, Godrej steel almirahs, painted chairs, and shop mandirs beneath **27 striped bazaar awnings and commercial signboards**.
+- **West Brahmapuri Mohalla Core (`elev < 64 m`):** Dense 2–3 storey residential lanes (`rd5, rd6, rd8–rd12, rd15, rd16, rd18, rd21–rd25, rd27, rd29, rd30, rd33`) composed from multi-bay perimeter masonry, carved haveli facade panels (`heritage.haveli.facade.panel.a/b`), indigo/teal/teak entry doors, upper-floor jharokhas, cusped arched windows, and dentil/sandstone chajjas, topped with lived-in rooftop mumties, Syntex water tank stands, bamboo/T-post clotheslines, and tulsi pots.
+- **Chandpol Ghati & Foothill Slopes (`elev ≥ 64 m`, `rd0, rd1, rd2, rd17, rd26, rd28, rd32`):** Steep winding hillside lanes descending past Aravalli `stone_rubble` and `sandstone_ashlar` terraced homes, peeling plaster walls draped in Jaipur-magenta bougainvillea, thorny kikar scrub, and roadside Hanuman/Shiva corner shrines.
 
-- **Cluster 2 — Chandpol Ghati Descent & Western Escarpment (`rd17`, `rd0`, `rd1`, `rd2`; `x = 75..195, z = 80..400`):**
-  - *Roadway & Slope Engineering:* Narrow winding carriageway built with `roads.seg.walled_4m_5m` and `roads.seg.1l_5m_plain` stepping down the hillside from `rd17` `(184.6, 84.5)` through the `rd0` switchback to Chandpol at `(101.5, 400.0)`.
-  - *Architecture & Texture:* Anchored by Aravalli stone-rubble terrace walls (`walls_gates.wall.stone_rubble.sloped_site`, `stepped_down`, `h220_w3` in `aravalli_buff` and `grey_quartzite`) alternating with sloped weathered-pink plaster, peeling ochre walls, and stepped kiln-brick bays. Paired with blue-green/indigo timber doors (`doors.panel.four.brass_kickplate`, `walls_gates.gate.wood_double.arched_haveli_300` in `painted_indigo`/`painted_teal`), bougainvillea wall drapes, a ghati junction shrine at `(182, 192)`, a foot-of-slope shrine near `(114, 388)`, and a hillside chai stall with sandstone slab seating.
+---
 
-- **Cluster 3 — Upper Nahargarh Foothill Terraces (`rd28`, `rd26`, `rd29`, `rd24`, `rd25`, `rd27`; high-elevation pocket `70–93 m`, e.g. `b161`, `b184`–`b193`):**
-  - *Character:* Tight stepped residential clusters clinging to the northern slope below `c10_9`. Built from `walls_gates.wall.stone_rubble.h250_w3`, `stepped_up`, `brick_red`, `pink_peeling`, and `lime_white` with varied scales and organic footprint angles.
-  - *Rooftop & Lane Life:* Crowned with `rooftop.life.clothesline.bamboo_span`, `tpost_3m`, weathered stair mumties (`rooftop.structure.mumty.peeling_old`, `compact_old`), brick-stand 1000L tanks, and a hilltop corner shrine along `rd26` paired with a marigold offering bed and saffron dhwaja flag.
+## 2. Placement Breakdown (4,328 Total)
 
-- **Cluster 4 — Northeast Brahmapuri Gateway (`rd32` & north flank of `rd31`; `x = 305..400, z = 0..155`):**
-  - *Character:* Quieter priestly transition from Gaitor hollow toward `c11_10`. Alternates `lime_white` chuna-cream walls, faded salmon plaster, `sandstone_ashlar`, and `heritage.arch.cusped.double.a` verandas, shaded by mature neem and peepal canopies and marked by a NE gateway shrine at `(380, 128)`.
+| Layer | Count | Composition & Key Assets |
+|---|---:|---|
+| **Continuous Roads (`rd0..rd33`)** | **406** | `roads.seg.2l_7m_5m_dashed` (New Rambah Road), `roads.seg.service_5m_5m` (West Brahmapuri collectors), `roads.seg.walled_4m_5m` (Chandpol ghati & inner alleys), plus `roads.footpath.kota_2x2m` infill on tight bends and junctions. |
+| **Multi-Part Buildings (`b0..b457`)** | **3,620** | `458 / 458` footprints covered (`455` multi-part, `99.3%`): perimeter 1F wall bays + `693` stacked 2F walls + `225` stacked 3F walls (`is_declared_stack` / `sits_on`), `303` street-level doors & shutters, `404` 2F jharokhas/arched windows/chajjas, `27` striped bazaar awnings & shop signs, `61` visible shop interior counters/props, and `272` rooftop mumties/water tanks/clotheslines/tulsi pots. |
+| **Ghati Street Life (`new`, `tr*`, `sl*`)** | **302** | `70` neem/peepal/kikar trees, `34` bougainvillea drapes/climbers, `46` parked Activa/Chetak/Vespa scooters, `20` CNG auto-rickshaws, `24` chai tapris/paan/garland/chaat carts, `14` corner shrines with marigold beds, `24` JVVNL overhead power drops & feeder pillars, `46` 2200K sodium & 3000K cobra streetlights, and `20` gali utility/nali micro-details. |
 
-- **Cluster 5 — Central West-Brahmapuri Mohalla Lanes (`rd15`, `rd16`, `rd18`, `rd20`–`rd23`; `x = 190..310, z = 155..312`):**
-  - *Character:* Classic tight Purani Basti residential fabric immediately east of New Rambah Road. Worn pink-core walls (`pink_weathered`, `pink_peeling`) alternate with `lime_white`, `brick_painted` (`indigo_wash`, `marigold_wash`), and `heritage.haveli.facade.mirror.a` so each gali reads as generations of incremental repainting.
-  - *Lived-in Detail:* Upper floors carry narrow bazaar jharokhas (`stairs_balconies.jharokhas.bazaar.narrow_120`), drying saree balconies (`stairs_balconies.balconies.drying.saree_line_240`), and iron planter troughs; street level features Activa and vintage Chetak scooters parked against old walls, `micro_details.bundle.gali_utility_wall.a`, monsoon downpipes, tulsi planters, an evening golgappa chaat cart at the `rd15`/`rd16` fork, and overhead PCC alley power webs.
+---
 
-- **Cluster 6 — East Seam Collector Lanes toward `c11_10` (`rd30`, `rd33`; `x = 310..400, z = 155..312`, e.g. `b205`, `b212`, `b213`):**
-  - *Character:* Bridges West Brahmapuri into South Brahmapuri / Tanaji Marg (`c11_10`) with 2–4 storey courtyard houses combining `sandstone_ashlar`, `pink_weathered`, `lime_white`, and carved `heritage.haveli.doorway.pol.a` entries. Accented with advocate/clinic nameplates (`signage.biz.advocate.a`, `signage.biz.clinic.timings.a`), white marble-chip drifts (`vegetation.pebble.white_marble_chips`), a marigold garland cart near `(378, 265)`, and a corner shrine at `(316, 305)`.
+## 3. Border Stitching & Neighbor Clearance
 
-- **Cluster 7 — South Chandpol-Border Mohallas (`rd4`–`rd12`; `x = 185..400, z = 312..400`):**
-  - *Character:* Dense walled-city approach feeding into `z20` Chandpol Gate. Alternates weathered pink, peeling heritage plaster, freshly geru-washed facades, frescoed arches, and indigo-trimmed brick walls, punctuated by a chowk corner shrine at `(236, 340)`, hot jalebi and roasted-chana carts, sandstone elders' benches under peepal/neem shade, and parked scooters/bicycles.
+- **South Border (`z = 400`, meeting `z20` Chandpol & West Walled City):** All 8 south-crossing roads (`rd0` at `x=101.5`, `rd1` at `116.7`, `rd2` at `154.5`, `rd3` New Rambah Road at `188.6`, `rd12` at `226.6`, `rd10` at `263.3`, `rd8` at `326.9`, `rd4` at `348.7`) stitch cleanly within `1.0–1.5 m` of `z = 400` along their exit tangents with zero AABB overlaps.
+- **East Border (`x = 400`, meeting `c11_10`):** `rd31` (New Rambah Road at `z=123.0`), `rd30` (`z=262.3`), `rd33` (`z=297.3`), and `rd32` (`z=4.4`) align seamlessly with `c11_10` with zero cross-chunk AABB collisions.
+- **North Border (`z = 0`, meeting `c10_9`):** Foothill lane `rd32` (`x=386.0`) connects cleanly into `c10_9`'s `rd0` without overlap.
 
-### QA Verification Summary
-- **Total placements:** `1,187` (`118` unique catalog recipes, `149` unique variants across `17` families)
-- **G1 Catalog & variants:** `0` errors
-- **G2 Building coverage:** `458 / 458` (`100.0%`, min `93%`)
-- **G3a AABB overlaps:** `0` overlaps (`> 0.02 m` across all placement pairs)
-- **G3b Ground snap & stacks:** `0` errors
-- **G3c Scale & G3d Bounds:** `0` errors
-- **G4 Road coverage:** `272 / 272` (`100.0%`, min `96%`), all 8 south `z20` crossings and all 4 east `c11_10` crossings stitched within `0.80 m`
-- **G6 Handmade heuristics:** `0` warnings
+---
 
-## c11_9 — Brahmapuri Core & Stone-Carver Quarter
+## 4. QA Validation Summary (`tools/part2/qa_zones.py`)
 
-### Street Character Summary
-Directly south of Gaitor Ki Chhatriyan (`c11_8`), chunk `c11_9` (`x ∈ [400..800]`, `z ∈ [-400..0]`, elevation `44.1–68.3 m`) captures the living heart of old Brahmapuri and Jaipur's traditional *murtikar* (marble and sandstone sculptor) lanes. Two major named arterials anchor the geometry: **New Rambah Road** sweeping southwest from the Gaitor threshold `(699.7, -400.0)` across `z ≈ -260` down to `(420.9, 0.0)`, and **Brahmpuri Road** branching south-southeast from the `(594.7, -258.6)` T-junction to `(633.2, 0.0)`. Between and around these corridors, 2–5 storey north-bank houses follow the Walled-City Pink Heritage aging ladder—75% weathered Jaipur pink (`faded_jaipur`, `dusty_rose`), peeling lime plaster (`peeling_pink`, `peeling_ochre`), chuna cream, and Aravalli/Dholpur sandstone; 15% aged teak, Kota stone, and dusty asphalt; and ≤10% jewel accents in blue-green/indigo doors, marigold garlands, and striped bazaar awnings.
-
-### Edge Decisions & Seam Stitching
-- **East Border (`x = 800`, Zone `z16` Bani Park & Subhash Chowk):** All **17/17** east-edge road crossings (`rd92`, `rd93`, `rd95`, `rd103`, `rd104`, `rd106`, `rd107`, `rd108`, `rd109`, `rd111`, `rd115`, `rd117` spanning `z = -398.6` to `z = -11.0`) are stitched with `roads.*` modules terminating within `≤ 2.0 m` of `x = 800`, matching centerline bearings and `cl=5/6` lane widths so `z16` connects seamlessly.
-- **North Seam (`z = -400`, Chunk `c11_8` Gaitor East):** **New Rambah Road** (`rd96`) enters at `(699.7, -400.0)` and its flanking north-edge residential lanes are stitched within `2 m` of `z = -400`; the open north-central ground (`x ∈ [600..700], z ∈ [-400..-300]`) stays quiet and tree-shaded with peepal/neem canopy and sandstone walls to cushion the royal cenotaph precinct directly north.
-- **South Seam (`z = 0`, Chunk `c11_10` South Brahmapuri & Tanaji Marg):** Both **New Rambah Road** (`rd91` exiting at `x = 420.9, z = 0.0`) and **Brahmpuri Road** (`rd28` exiting at `x = 633.2, z = 0.0`), along with seven parallel south-running mohalla lanes, terminate cleanly at `z = 0` to hand off directly to `c11_10`.
-- **West Seam (`x = 400`, Chunk `c10_9` Nahargarh Foothill Terraces):** Terrain climbs sharply to `68.3 m` toward the Aravalli escarpment; western mohalla buildings transition into sloped-site weathered pink plaster and `stone_rubble` Aravalli retaining walls (`stepped_up` / `sloped_site`) with kikar and neem shade.
-
-### Per-Cluster Reasoning (1408 Total Placements; 555/555 Buildings = 100.0%; 639/639 Road Samples = 100.0%)
-
-- **New Rambah Road Commercial & Stone-Merchant Spine (95 footprints):** Covering `rd96`, `rd53`, `rd36`, `rd33`, `rd22`, `rd7`, `rd76`, `rd81`, and `rd91` (`w = 8.5 m`, `cl = 4`), this arterial is paved with alternating `dusty_dry`, `sun_bleached`, and `jaipur_pink_kerb` `2l_7m_5m` carriageway segments spaced to avoid rotated-AABB collisions. Fronting 3–5 storey footprints alternate between `walls_gates.wall.pink_fresh.h250_w3`, `sandstone_ashlar.h250_w3`, `heritage.arch.cusped.wide.a`, `heritage.haveli.court.arcade.a`, and half-open rolling shutters (`rolling_shutter_small.half_open_220`) rather than repeating uniform bays. Street-level life includes hardware/stone-supply signboards, stainless-steel and teak shop counters visible inside storefronts, weathered bazaar awnings, parked Jaipur CNG auto-rickshaws, Tata Ace flatbeds for marble slab hauling, and 2200K sodium streetlamps.
-- **Brahmpuri Road Historic Haveli & Bazaar Spine (25 footprints):** Running SSE along `rd37`, `rd35`, `rd31`, `rd16`, `rd18`, and `rd28` from the New Rambah Road junction (`594.7, -258.6`), this historic priestly corridor pairs `heritage.haveli.facade.panel.a/b`, `heritage.haveli.fresco.arch.a`, `heritage.haveli.doorway.pol.a`, `heritage.arch.cusped.single.a`, and `walls_gates.wall.pink_weathered.h250_w3` with stacked upper-floor jharokhas (`stairs_balconies.jharokhas.bazaar.*`, `jharokhas.haveli.bangladar_dome_240`, `heritage.haveli.jharokha.wood.a`). Neighbors deliberately break rhythm with brassware/puja-supply shop displays, striped cloth awnings, corner Hanuman and Shivling shrines (`street.misc.shrine.a/b/g`), marigold garland carts, morning kulhad chai tapris, and heritage chhatri-top streetlamps.
-- **Brahmapuri Murtikar (Stone-Carver) Quarter (124 footprints, 78 sculptor-lane props):** Tucked into the tight collector lanes (`cl = 5/6/9`) between New Rambah Road and Brahmpuri Road (`x ∈ [490..705], z ∈ [-265..-5]`), workshop frontages emphasize heavy aging—`pink_peeling.h250_w3`, `pink_peeling.repaired_patch`, `lime_white.h220_w3`, `sandstone_ashlar.h220_w3`, and `wood_double.arched_haveli_300` portals in `painted_teal`, `painted_indigo`, and `aged_teak`. Outside studio thresholds, handmade craft vignettes pair `market.shop.counter.marble.a` carving benches, `vegetation.pebble.white_marble_chips` dust-and-chip piles, `street.bench.stone.slab.a/b/d` dressed stone stacks, carved Makrana marble home mandirs (`decor.mandir.marble_makrana`, `haveli_grand_hero`, `marble_chowki`), fluted octagonal marble columns (`interior_arch.column.octagonal_marble_3m.a`), heavy timber sculptor trestles, and engraved marble artisan nameplates.
-- **West Foothill Mohalla — Nahargarh Slope Transition (149 footprints):** West of New Rambah Road (`x ∈ [400..495]`), the terrain rises steadily toward `c10_9`. Dense 2–3 storey mohalla footprints use `walls_gates.wall.stone_rubble.h220_w3` and `stepped_up` Aravalli buff plinths alongside `pink_weathered.sloped_site`, `lime_white.sloped_site`, exposed `brick_red.h220_w3`, and `mixed_patch.repaired_patch` facades. Blue-green and indigo doors (`doors.panel.four.jaipur_painted`, `oldcity_peeling`, `arched.jaipur_painted_oldcity`), parked Activa and dusty Chetak scooters, tulsi planters, and stacked rooftop bamboo clotheslines (`rooftop.life.clothesline.bamboo_span`) and drying saree balconies (`balconies.drying.saree_line_240`) anchor the anti-museum Purani Basti feel.
-- **East Brahmapuri Finishing & Residential Lanes (117 footprints):** Approaching the `x = 800` border with `z16`, residential blocks transition between worn Jaipur pink, chuna-white lime plaster, painted brick, and sandstone-plinth finishing yards, punctuated by JVVNL feeder pillars, gali utility bundles, parked bicycles, neem/kikar shade trees, and corner marble shrines.
-- **North Gaitor Threshold (45 footprints):** Directly south of Gaitor Ki Chhatriyan (`z < -290, x ≥ 560`), lower-density caretaker quarters and dharamshala walls in Dholpur sandstone, chuna white, and weathered pink frame the entry to New Rambah Road, softened by courtyard peepal and neem trees (`tr*`), marigold flowerbeds, and small rooftop chhatris.
-- **Omitted footprints (0 of 555):** Full 100% footprint coverage achieved with zero carriageway encroachment.
-
-## c11_10 — South Brahmapuri, Tanaji Marg & Chandpol North Bank
-
-### Street Character Summary
-Chunk `c11_10` (`x ∈ [400..800] m`, `z ∈ [0..400] m`, terrain `42.2–57.9 m`) captures the lived-in north-bank transition where historic Brahmapuri and Shivaji Nagar step southward toward Chandpol Gate (`z20`) and eastward toward Subhash Chowk (`z16`). Three real Jaipur corridors anchor its 480 building footprints and 103 road polylines: **Brahmpuri Road** (`cl=4`, `8.5 m`) running north–south through 2–4 storey worn Jaipur-pink shop-houses, priestly havelis, and a mid-chunk chowk loop (`z ≈ 122–153 m`); **New Rambah Road** (`cl=4`, `8.5 m`) curving across the northwest corner (`x ≈ 400–421 m, z ≈ 0–123 m`) with spillover *murtikar* marble and sandstone workshops from `c11_9`; and **Tanaji Marg** (`cl=5`, `6.0 m`) branching southeast from Brahmpuri Road at `(685.3, 386.9)` into neem-shaded Shivaji Nagar residential lanes lined with advocate chambers, neighborhood clinics, and chuna-cream family homes.
-
-### Edge Decisions (Zone Borders & Internal Seams)
-- **South Border (`z = 400`, `z20` Chandpol Gate & West Walled City):** All 9 real road crossings are stitched with carriageway segments centered at `z = 399.2 m` (`0.8 m` from the border line, well inside the `2.0 m` tolerance): **Brahmpuri Road** (`rd32` at `x = 672.3 m`, bearing `-44.9°`), **Tanaji Marg** (`rd33` at `x = 689.1 m`, bearing `16.4°`), and seven south-bound residential collector/gali crossings (`rd23` at `x = 412.0 m`, `rd19` at `x = 478.1 m`, `rd15` at `x = 521.3 m`, `rd25` at `x = 563.7 m`, `rd28` at `x = 596.3 m`, `rd38` at `x = 708.3 m`, and `rd52` at `x = 723.0 m`). Facade finishes along the southern band shift gently toward Walled-City Pink Core tones (`faded_jaipur`, `peeling_pink`, `johari_terracotta` bazaar arch signage) to anticipate Chandpol Bazaar.
-- **East Border (`x = 800`, `z16` Subhash Chowk & Bani Park):** All 5 east-running residential lanes crossing `x = 800` (`rd44` at `z = 122.7 m`, `rd48` at `z = 228.9 m`, `rd51` at `z = 277.8 m`, `rd62` at `z = 310.8 m`, and `rd61` at `z = 350.2 m`) terminate with road modules centered at `x = 799.2 m` (`0.8 m` from the border seam), aligned to each polyline's true heading (`61.8°–99.4°`).
-- **Internal Z15 Seams (`z = 0` north to `c11_9`, `x = 400` west to `c10_10`):** **New Rambah Road** stitches cleanly at both `(420.9, 0.0)` into `c11_9` and `(400.0, 123.0)` into `c10_10`, while **Brahmpuri Road** stitches north at `(633.2, 0.0)` into the `c11_9` Brahmapuri core.
-
-### Grouped Per-Cluster Reasoning (1,395 Placements · 100% Building & Road Coverage)
-
-- **Cluster 1 — Brahmpuri Road Historic Spine & Chowk (`x ≈ 610–715 m`, `z ≈ 0–400 m`; `rd32, rd37, rd39, rd41, rd43, rd63–66, rd68–72`):**
-  - *Architecture & Rhythm:* Replaced every procedural shop-house and haveli footprint along Brahmpuri Road using alternating `walls_gates.wall.pink_weathered.h250_w3` (`faded_jaipur`, `dusty_rose`, `sun_ochre`), `walls_gates.wall.pink_peeling.h250_w3` (`peeling_pink`, `peeling_ochre`), `walls_gates.wall.lime_white.h250_w3` (`chuna_white`, `warm_ivory`), and punctuated heritage frontages (`heritage.haveli.doorway.pol.a`, `heritage.haveli.court.arcade.a`, `heritage.arch.cusped.double.a`, `heritage.haveli.fresco.arch.a`, `heritage.haveli.facade.mirror.a`). Every second prominent shop-house carries a zero-overlap vertical stack (`y = base_hi`) of upper-storey plaster bays, `stairs_balconies.jharokhas.haveli.bangladar_dome_240`, `stairs_balconies.balconies.jharokha_parapet.pink_240`, or `walls_gates.coping.crenellated_jaipur.3m` so the skyline reads as genuine 2–4 storey north-bank fabric rather than single-storey walls.
-  - *Street-Level Interiors, Stalls & Shrines:* Open shop bays feature visible ground-floor interiors (`market.shop.counter.wood.a`, `market.shop.counter.steel.a`, `furniture.almirah.steel.3door`, `furniture.bench.dhaba_plank_worn`) paired with hand-painted bazaar signage (`signage.shop.kirana.a`, `sweets.a`, `chai.a`, `dairy.a`, `medical.a`, `tailor.a`, `arch.bazaar.a`) and striped canvas awnings (`soft_cloth.awning.striped_shop_200.a`). Corner shrines (`street.misc.shrine.a`, `street.misc.shrine.b`, `heritage.temple.shrine.small.a`, `soft_cloth.flag.temple_pole_tall.a`) anchor the mid-road chowk (`z ≈ 125–155 m`) and south Tanaji Marg junction, flanked by marigold garland carts (`market.cart.flower.garland.a`), `vegetation.flowerbed.marigold_2m`, morning chai tapris (`market.cart.chai.tapri.a`), jalebi/paan kiosks, parked CNG autos (`vehicles.auto.cng.closed.a`, `vehicles.auto.decorated.a`), Activa scooters, and 2200K sodium/chhatri heritage streetlamps (`lights.post.sodium.bazaar.a`, `lights.post.heritage.chhatri.a`).
-
-- **Cluster 2 — New Rambah Road Stone-Carver Spillover Quarter (`x ≈ 400–495 m`, `z ≈ 0–165 m`; `rd97, rd7, rd1`):**
-  - *Architecture & Materiality:* Grounded in Brahmapuri's *murtikar* spillover from `c11_9`, buildings flanking New Rambah Road alternate `walls_gates.wall.sandstone_ashlar.h250_w3` (`dholpur_pink`, `jodhpur_buff`, `karauli_red`), `walls_gates.wall.stone_rubble.h250_w3` (`aravalli_buff`, `warm_ochre_stone`), `walls_gates.wall.mixed_patch.h250_w3`, weathered rolling shutters (`walls_gates.gate.rolling_shutter_small.weathered_240` in `jaipur_blue` and `galvanized_grey`), and dusted pink plaster to distinguish working stone yards from Brahmpuri Road's priestly havelis.
-  - *Artisan Thresholds & Transport:* Workshop aprons are dressed with marble carving counters (`market.shop.counter.marble.a`), swept white marble chip heaps (`vegetation.pebble.white_marble_chips`), dressed Dholpur/Karauli stone slab stacks (`street.bench.stone.slab.a`, `street.bench.stone.slab.d`), finished Makrana home mandirs (`decor.mandir.marble_makrana`), turned octagonal marble columns (`interior_arch.column.octagonal_marble_3m.a`), hardware boards (`signage.shop.hardware.a`), a local Shiva shrine (`street.misc.shrine.g`), and parked cargo autos / flatbed Tata Aces (`vehicles.auto.cargo.cage.a`, `vehicles.ace.flatbed.a`) under sparse dry-olive neem and kikar shade.
-
-- **Cluster 3 — Tanaji Marg & Shivaji Nagar Residential Lanes (`x ≈ 685–800 m`, `z ≈ 175–400 m` & Subhash Chowk east flank `x ≈ 695–800 m`, `z ≈ 0–175 m`; `rd33, rd38, rd44, rd48, rd51, rd61, rd62`):**
-  - *Architecture & Palette:* Deliberately calmer and lighter than the bazaar spine, alternating `walls_gates.wall.lime_white.h220_w3`/`h250_w3` (`chuna_white`, `warm_ivory`, `mint_lime`, `soft_jaipur`) with `walls_gates.wall.pink_weathered.h220_w3` (`faded_jaipur`, `stained_cream`) and `walls_gates.wall.brick_painted.h220_w3` (`whitewash_worn`, `indigo_wash`), accented by blue-green/indigo teak doorways (`doors.panel.four.brass_kickplate`, `walls_gates.gate.wood_double.arched_haveli_300`).
-  - *Residential Character & Shade:* Expresses Shivaji Nagar's professional-residential identity through advocate and clinic nameplates (`signage.biz.advocate.a`, `signage.biz.clinic.timings.a`, `signage.biz.doctor.a`, `signage.biz.plate.marble.a`, `signage.biz.emitra.a`), neem/jamun/amaltas shade trees (`vegetation.tree.neem.young`, `neem.whitewashed`, `jamun.young`, `amaltas.young` in `dusty_olive` and `monsoon_deep`), sandstone and octagonal tulsi planters (`vegetation.tulsi.jaipur_sandstone_hero`, `octagonal_painted`), bougainvillea wall climbers, parked Activa/Chetak scooters and bicycles, teak lane benches, and warm 3000K cobra/solar lamps.
-
-- **Cluster 4 — South Brahmapuri & Chandpol North-Bank Mohallas (`x ≈ 400–610 m`, `z ≈ 165–400 m` & north-central `x ≈ 495–610 m`, `z ≈ 0–165 m`):**
-  - *Architecture & Aging Ladder:* Dense 2–3 storey inner-mohalla dwellings following the Purani Basti 25-year aging ladder (`walls_gates.wall.pink_peeling.h220_w3`, `pink_peeling.repaired_patch`, `pink_weathered.stepped_up`, `brick_red.repaired_patch`, `mixed_patch.h220_w3`, and `corner90_h220` returns), ensuring neighboring footprints vary in both recipe and plaster state.
-  - *Lived-in Rooftops & Gali Details:* Rooftop stacks (`rooftop.life.clothesline.bamboo_span`, `tpost_3m`, `rooftop.bundle.oldcity_haveli.a`, `rooftop.structure.mumty.compact_old`/`peeling_old`, `rooftop.tank.stand.1000l_brick`/`500l_brick`) break the flat roofline with drying laundry and domestic water tanks. Street corners hold JVVNL feeder pillars (`power_infra.ground.feeder_pillar.4way.a`), gali utility/meter clusters (`micro_details.bundle.gali_utility_wall.a`, `bazaar_entrance_fixtures.a`), compact sindoor/marble shrines (`street.misc.shrine.c`, `shrine.e`), Kota stone slab benches, gali chai tapris, fruit thelas, and parked scooters.
-
-- **Cluster 5 — Real Road Network (`rd0..rd102`, 447 road modules covering 617/617 samples):**
-  - **Brahmpuri Road** and **New Rambah Road** (`cl=4`) use `roads.seg.2l_7m_5m_dashed` and `roads.seg.2l_7m_5m_solid_yellow`; **Tanaji Marg** and collector lanes (`cl=5`) use `roads.seg.service_5m_5m` and `roads.seg.walled_4m_5m`; narrow galis (`cl=6/9`) use `roads.seg.1l_5m_plain`, with compact `roads.footpath.kota_2x2m` / `paver_2x2m` / `drain_covered_slab_2m` inlays closing tight intersections so every rotated AABB clears its neighbor with zero overlap while maintaining `100.0%` coverage within `8.0 m` and alternating `dusty_dry` / `sun_bleached` / `fresh_blacktop` variants.
-
-### QA Verification & Demolition Note
-- **Zero demolitions:** `480/480` (`100.0%`) procedural building footprints in `c11_10` are covered (`src="b0".."b479"`).
-- **Zero physical or catalog errors:** Verified directly against `tools/part2/qa_zones.py` (`G1=0`, `G2=100.0%`, `G3a=0 overlaps`, `G3b=0 ground-snap errors`, `G3c/G3d=0`, `G4=617/617 = 100.0%`, `G6=0 warnings`).
+- **G0 Schema:** `0 errors`, `0 warnings`
+- **G1 Catalog-only:** `0 errors` (100% verified refs & variant names)
+- **G2 Coverage:** `100.0%` (`458 / 458` footprints covered, `0` demolitions)
+- **G3 Physical (a/b/c/d):** `0` AABB overlaps (`is_declared_stack` + `sits_on` verified across all 2F/3F walls, upper-floor jharokhas/windows, signs, and rooftops), `0` floating/buried items, `0` scale/bounds violations
+- **G4 Roads:** `100.0%` (`272 / 272` canonical 10 m polyline samples within 8 m)
+- **G6 Handmade Heuristics:** `0 warnings` (0 G6a uniform repetition clusters, 0 G6b variant runs, 0 G6c grid-snap flags)
