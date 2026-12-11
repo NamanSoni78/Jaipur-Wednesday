@@ -14,7 +14,7 @@ Cluster 1 covers the crown of Nahargarh Fort along the eastern Aravalli ridge (`
 Pass 2 replaces Pass 1's sparse centroid markers with **2,616 catalog-verified placements** (including **844 multi-tier stacked elements** using `y = A_top_y + 0.01` registration), achieving **100.0% G2 building coverage**, **100% G4 road coverage**, **0 G3a overlaps**, **0 G3b ground-snap errors**, **0 G6 handmade warnings**, and **2,616 / 2,616 unique bespoke `why` justifications**.
 
 | Chunk | Total Placements | Roads | Non-Road | Stacked Elements | G2 Coverage | G4 Roads | Min Non-Road X (vs `-400`) |
-|---|---:|---:|---:|---:|---|---|---|
+|---|---|---|---|---|---|---|---|
 | `c9_9` | 456 | 46 | 410 | 120 | 100.0% (31/31) | 46/46 (100%) | `-389.81` (+10.19 m) |
 | `c9_10` | 872 | 159 | 713 | 233 | 100.0% (80/80) | 180/180 (100%) | `-388.41` (+11.59 m) |
 | `c9_11` | 1,288 | 128 | 1,160 | 491 | 100.0% (184/184) | 171/171 (100%) | `-394.15` (+5.85 m) |
@@ -226,3 +226,179 @@ Covering the southern institutional gateway (`Z = 400..800`, elevation `73.7 m` 
 - **South & West Gateway Stitching:** Carries the 11 m and 8.5 m carriageways flush to `z18` (`x = -2000`) and `z19` (`z = 800`), keeping every non-road placement west of `-1603.36` along the `c6_11` border.
 
 
+---
+
+## Pass 3 — GTA-6 Full 22-Category Micro-Realism & 100% Coverage Upgrade
+
+# Zone Z14 — Cluster 1 Pass-3 GTA-6 Detail Upgrade (`c9_9`, `c9_10`, `c9_11`)
+
+## Overview & Placement Counts
+Upgraded `public/world/part2/z14/chunks/c9_9.json`, `c9_10.json`, and `c9_11.json` in-place from V2 to Pass-3 architectural, interior, and micro-detail fidelity while preserving 100% of existing V2 placements.
+
+| Chunk | Landmarks | Before (V2) | Added (Pass-3) | After (V3) | QA Errors / G6 Warnings |
+|---|---|---|---|---|---|
+| `c9_9` | Nahargarh North Fort Rampart Loop, NE Corner Citadel, NW Cliff Ramparts, Northern Ridge Viewpoints | 456 | +869 | 1,325 | 0 / 0 |
+| `c9_10` | Jaipur Wax Museum / Vishram Griha, Sheesh Mahal Mirror-Work Gallery, Tadigate North Gatehouse, Jal Mahal Overlook | 872 | +1,085 | 1,957 | 0 / 0 |
+| `c9_11` | Madhavendra Bhawan (West & East Zenana Suites), Padao Open-Air RTDC Cafe, Rang De Basanti Baori, Tadigate Plaza, Sunset Point | 1,288 | +1,269 | 2,557 | 0 / 0 |
+| **Total** | **Z14 Cluster 1** | **2,616** | **+3,223** | **5,839** | **0 / 0** |
+
+## Mandatory Catalog Expansion (New Pass-3 Placements)
+- **`theme` (+944)**: Courtyard Makrana marble, green-veined Bidasar marble, brown/green Kota stone, sandstone cobble paving, and monsoon-aged patina overlays (`theme.overlay.moss.corner`, `theme.overlay.damp.rising`, `theme.overlay.demo.chuna_moss`).
+- **`lights` (+357)**: Chhatri heritage lamp posts (`lights.post.heritage.chhatri.a`), stone bollards, pierced-brass hanging lanterns (`lights.festive.lantern.brass.a`), brass diyas (`lights.festive.diya.brass.a`), and overhead bazaar fairy lights (`lights.festive.fairy.bazaar.a`) across Padao and museum forecourts.
+- **`micro_details` (+315)**: Carved Makara & lion gargoyle roof spouts (`micro_details.plumbing.spout.*`), sandstone parnala troughs, heritage downpipes, CCTV cameras (`micro_details.fixture.cctv.*`) at museum/Tadigate entries, corner wheel-guards, and iron drain grates.
+- **`windows` (+290)**: Cusped Rajasthani arches (`windows.arch.cusped_rajasthani.a`), Mughal pointed & stained-glass jaalis (`windows.arch.mughal_pointed_jaali.a`, `windows.jaali.stone.*`), semicircular sandstone embrasures, and weathered teak batten shutters (`windows.shutter.batten.*`).
+- **`furniture` (+265)**: Zenana bridal & four-poster beds, royal masnad diwans, embossed brass & teak bajots, museum velvet/teak gallery benches, console tables, and Padao open-air dining tables and verandah chairs.
+- **`glass` (+261)**: Sheesh Mahal antique arched & framed mirrors (`glass.mirror.antique.arch.a`, `glass.mirror.framed.*`), stained-glass jaalis (`glass.func.stained.jaali.arch.a`), museum ticket/display showcases, cutting-chai glass carriers (`glass.func.chai.glasses.a`), and cylinder/hex lamp diffusers.
+- **`heritage` (+260)**: Rajput elephant & peacock brackets (`heritage.bracket.elephant.a`, `heritage.bracket.peacock.a`), fluted Rajput pillars, inlaid Sheesh Mahal mirror panels, jharokhas, chhatri pavilions, and Rang De Basanti Baori stepwell masonry.
+- **`doors` (+208)**: Cusped sandstone portals (`doors.frame.stone.cusped_arch`), Makrana marble & carved teak corbel chaukhats (`doors.frame.wood.carved_corbel`), and elephant-head/lion brass knockers (`doors.hw.knocker.elephant_brass`).
+- **`decor` (+146)**: Brass wall sconces, blue-pottery & brass table lamps, Pichwai/Nahargarh Sunset/Mughal miniature paintings, Persian rugs, brass ceiling chandelier fans, and pedestal/oscillating fans for Padao.
+- **`interior_arch` (+109)**: Mughal cusped interior archways, carved teak ceiling beams, sandstone/marble haveli columns, brass jaali partitions, and lit aala wall niches.
+- **`kitchen_bath` (+68)**: Padao RTDC cafe 19kg LPG cylinders (`kitchen_bath.gas.cylinder_19kg.regulator`), 2-burner steel stoves (`kitchen_bath.gas.stove_2b_steel.a`), Kota/granite prep counters, tapri chai kettles, commercial tawas, and dhaba steel basins.
+
+## Verification (`tools/part2/qa_zones.py`)
+- **G1 (Catalog & Variants)**: 0 errors
+- **G3a (3D AABB Overlap > 2 cm)**: 0 errors (all new placements enforced >= 4.5 cm clearance or clean `base_top_y + 0.01 m` stacking)
+- **G3b (Ground Snap / Floating / Sinking)**: 0 errors (exact `Heightfield.heightAt(x, z)` snapping and verified `sits_on` stacks)
+- **G3c / G3d (Scale & Chunk Bounds)**: 0 errors
+- **G6 (Handmade Heuristics — G6a/G6b/G6c)**: 0 warnings
+
+# Zone Z14 — Cluster 2 Pass-3 Craft Summary (`c8_9`, `c8_10`, `c8_11`)
+
+**Scope:** Sunset Point, Kali Burj, Nahargarh Fort Approach Hairpins, Sanjay Nagar / Bhatta Basti / Nahri Ka Naka Escarpment, and North Aravalli Slope  
+**Upgrade:** V2 (`2,345` placements) → Pass-3 GTA-6 Detail (`5,211` placements, **+2,866** handcrafted, non-overlapping placements; 100% of V2 placements preserved verbatim)  
+**QA Gate (`tools/part2/qa_zones.py --zone z14`):** `c8_9`, `c8_10`, and `c8_11` all **OK** — **0 G0/G1 errors, 0 G3a overlaps, 0 G3b ground-snap errors, 0 G3c/G3d errors, 0 G6a/G6b/G6c warnings**, 100.0% G2 building coverage (`526/526`), 100% G4 road coverage (`237/237`), max consecutive variant run = `2`.
+
+## Placement Counts (Before → After)
+
+| Chunk | Area | V2 Before | Pass-3 Added | Pass-3 After |
+|---|---|---:|---:|---:|
+| `c8_9` | Wild Aravalli North Slope & Watch-Chowki Ridge | 375 | +444 | 819 |
+| `c8_10` | Fort Approach Slope & Sanjay Nagar / Nahri Ka Naka Fringe | 564 | +829 | 1,393 |
+| `c8_11` | Sunset Point / Kali Burj, Ridge Havelis & Bhatta Basti Foothills | 1,406 | +1,593 | 2,999 |
+| **Cluster 2 Total** | **`c8_9` + `c8_10` + `c8_11`** | **2,345** | **+2,866** | **5,211** |
+
+## Pass-3 Craft Highlights by Chunk
+
+### `c8_11` — Sunset Point / Kali Burj, Ridge Havelis & Bhatta Basti Foothills (+1,593 → 2,999)
+- **Sunset Point / Kali Burj Evening Vendor Promenade:** Expanded the 6 existing V2 carts with 24 additional bhutta (`market.cart.corn.bhutta.a`), chai tapri (`chai.tapri.a/b`), golgappa/chaat (`chaat.golgappa.a`), kulfi (`kulfi.a/b`), ice cream (`icecream.a/b`), peanut/chana (`peanut.chana.a`), sugarcane, pav-bhaji, jalebi, and balloon carts—each paired with real cooking and serving micro-props (`kitchen_bath.gas.cylinder_14kg.*`, `kitchen_bath.gas.stove_2b_steel.*`, `kitchen_bath.gas.bhatti_*`, `kitchen_bath.bath.bucket_steel_balti.a`, `glass.func.chai.glasses.a`, `glass.func.bottle.row.sharbat.a`).
+- **Terrace Paving, Crowd Control & Lighting:** Laid sandstone cobble terrace paving (`theme.floor.cobble.sandstone`) across the Kali Burj viewing court, lined the overlook with stone and cast-iron viewing benches (`street.bench.*`), staged Jaipur Police crowd barricades (`street.barrier.police.*`), installed heritage chhatri lamp posts (`lights.post.heritage.chhatri.a`), strung festive bazaar fairy lights and brass lanterns (`lights.festive.fairy.bazaar.a`, `lights.festive.lantern.brass.a`), and parked 29 sunset crowd scooters, Royal Enfields, SUVs, Thars, Innovas, and CNG autos along the ridge shoulders.
+- **Ridge Havelis & Bhatta Basti Mohalla Outfitting:** Dressed ridge and foothill facades with stone jaali and sandstone arch windows, iron grills, batten shutters, window ACs (`windows.*`), carved wood and painted doors with Ganesh/Om threshold decals (`doors.*`), stacked jharokhas and chhajja corbels (`heritage.haveli.jharokha.*`, `heritage.bracket.chhajja.*`), utility walls, monsoon downpipes, rooftop sky clutter, CCTV cameras (`micro_details.*`), and monsoon moss/damp weathering (`theme.overlay.*`).
+- **Open-Bay Ridge Cafes & Foothill Corner Shops:** Furnished open verandas with bistro/cafe tables, wooden/rexine stools, framed brass/teak mirrors, wall lamps, ceiling fans (stacked on roofs), pedestal fans, and tabletop glassware.
+
+### `c8_10` — Fort Approach Slope & Sanjay Nagar / Nahri Ka Naka Fringe (+829 → 1,393)
+- **Foothill & Talhati Architecture:** Outfitted the 116 Sanjay Nagar / Nahri Ka Naka dwellings with carved/painted doors, threshold medallions, stone jaalis, iron window grills, batten shutters, window ACs, rooftop sky clutter, gali utility walls, monsoon downpipes, CCTV mounts, and rising damp/moss overlays.
+- **Winding Road Corridor & Open-Bay Corner Shops:** Added pull-off sandstone viewing benches, roadside shrines (`street.misc.shrine.*`), heritage wooden drop power poles (`power_infra.bundle.wood_heritage_drop.a`), steep-curve warning signs (`street.traffic.sign.*`), pavement drain decay (`micro_details.bundle.pavement_drain_decay.a`), evening roadside carts, parked vehicles, and furnished open-bay corner shop interiors.
+- **Aravalli Western Slope Micro-Detail:** Layered dry cracked earth (`theme.floor.earth.dry_cracked`), dry laterite shelves (`theme.floor.laterite.dry`), agave, aloe, prickly-pear and thor cacti, dry savannah grass, and angular scree rubble across the 92–163 m slope.
+
+### `c8_9` — Wild Aravalli North Slope & Watch-Chowki Ridge (+444 → 819)
+- **Hilltop Forest Beat Watch-Chowki (`-650.2, -314.5`):** Added a sandstone cobble court, carved timber lintel, sandstone jaali wind-screen, guard stool/table, steel balti, moss/damp patina, ridge viewing benches, and traditional brass oil lanterns/diyas while strictly preserving **0 urban streetlamps** in the wilderness zone.
+- **North Slope & Seasonal Nalla:** Placed trailhead stone benches, hillside wayside shrines, steep-escarpment caution signs, southern-edge heritage wooden drop power poles bordering `c8_10`, dry nalla culvert decay and stepping paths, and 307 layered Aravalli flora, cairn, dry cracked earth, and laterite rock micro-details.
+
+## Added Placements by Category (Cluster 2 Total: +2,866)
+
+`vegetation`: +669 | `doors`: +518 | `windows`: +401 | `theme`: +364 | `street`: +167 | `furniture`: +132 | `micro_details`: +124 | `decor`: +103 | `kitchen_bath`: +102 | `glass`: +101 | `lights`: +95 | `vehicles`: +38 | `market`: +30 | `heritage`: +14 | `power_infra`: +8
+
+# Zone Z14 — Cluster 3 Pass-3 GTA-6 Detail Dossier (`c7_9`, `c7_10`, `c7_11`)
+
+## Executive Summary
+Cluster 3 (`c7_9`: Foothill Mohallas / Upper Sanjay Nagar Fringe, `c7_10`: Bhatta Basti East & Sanjay Nagar Cascade, `c7_11`: Nahri Ka Naka, Ram Nagar & Shastri Nagar East; `X ∈ [-1200, -800]`, `Z ∈ [-400, 800]`) has been upgraded in-place from **6,440** V2 placements to **12,326** catalog-verified placements (**+5,886 new handcrafted placements**, +91.4% density) while eliminating **all 21 remaining G2 demolition warnings** to achieve **100.0% building footprint coverage** across every chunk.
+
+### Verification Summary (`tools/part2/qa_zones.py --zone z14`)
+- **G0 Schema & Provenance**: 0 errors, 0 warnings across `c7_9`, `c7_10`, `c7_11`.
+- **G1 Catalog-Only**: 100% of refs and variant names verified against `public/assets/objects/index.json` and per-object recipes (0 errors).
+- **G2 Building Coverage**: **100.0% (2,016 / 2,016 footprints)** — `c7_9`: 222/222 (100.0%), `c7_10`: 814/814 (100.0%), `c7_11`: 980/980 (100.0%); **0 demolition warnings**.
+- **G3 Physical Integrity**: **0 G3a AABB overlaps** (verified against all neighboring `z14` chunks with `>= 0.04 m` clearance), **0 G3b terrain/stacking errors** (exact `Heightfield.load()` snapping and `y = parent_top_y + 0.01` `sits_on` stacks), **0 G3c scale errors**, **0 G3d bounds errors**.
+- **G4 Road Coverage**: **100%** (`83/83` in `c7_9`, `482/482` in `c7_10`, `733/733` in `c7_11`).
+- **G6 Handmade Heuristics**: **0 warnings** across `c7_9`, `c7_10`, `c7_11` (organic rotation variance, non-repeating variant chains, and de-clustered X/Z coordinates).
+
+## Priority 1 — 100.0% G2 Coverage Restoration (21 / 21 Footprints)
+- **`c7_9` (5 restored: `b5, b16, b78, b82, b88`)**: Placed compact ground-snapped `rooftop.structure.mumty.compact_old` (`b5, b16, b78, b88`) and `rooftop.structure.utility.meter_room` (`b82`) inside clear pockets of each footprint along the Upper Sanjay Nagar western lanes without encroaching on carriageway or `c6_9` seam AABBs.
+- **`c7_10` (13 restored: `b9, b277, b452, b487, b489, b555, b586, b610, b622, b700, b789, b808, b809`)**: Restored with `rooftop.structure.mumty.compact_old` (`b452, b487, b555, b586, b622, b700, b789, b808, b809`), `rooftop.structure.utility.meter_room` (`b9, b489, b610`), and a sandstone `heritage.arch.cusped.small.a` (`b277`) tucked cleanly along the Bhatta Basti East and Sanjay Nagar foothill road edges.
+- **`c7_11` (3 restored: `b129, b660, b847`)**: Restored with `rooftop.structure.mumty.compact_old` (`b129, b847`) and `rooftop.structure.utility.meter_room` (`b660`) in the tight Nahri Ka Naka / Ram Nagar / Shastri Nagar East intersection pockets.
+
+## Priority 2 — GTA-6 Catalog Expansion (+5,865 Micro-Realism Placements)
+- **`windows` (+1,620)**: Ground-floor and terrace-level Jaipur residential fenestration (`windows.grill.bars.*`, `windows.grill.geo.*`, `windows.jaali.concrete.*`, `windows.jaali.wood.*`, `windows.shutter.batten.*`) plus exterior window-AC units (`windows.ac.standard.15ton`, `windows.ac.cage.grill`, `windows.ac.sunhood.galv`, `windows.ac.aged.yellowed`, `windows.ac.drip.*`).
+- **`micro_details` (+1,105)**: Lived-in Jaipur gali street grit (`gali_utility_wall.a`, `jugaad_electric_corner.a`, `leaking_ac.a`, `monsoon_downpipe_base.a`, `overflow_tank_wall.a`, `pavement_drain_decay.a`, `rooftop_sky_clutter.a`, `chulha_kitchen_wall.a`, `bazaar_entrance_fixtures.a`, `stairwell_corner_wear.a`) plus lintel-mounted house numbers (`fixture.door_number.*`), doorbells (`fixture.doorbell.*`), and CCTV cameras (`fixture.cctv.*`).
+- **`doors` (+620) & `glass` (+465)**: Painted and laminate residential flush doors, carved corbel & haveli Ganesh timber frames, aluminum/shopfront glass doors, dusty/cracked/fluted window panes, and lintel-mounted auspicious emblems (`doors.indian.decal.ganesh_om_medallion`, `shubh_labh_pair`, `nimbu_mirchi`, `kalash_emblem`).
+- **`power_infra` (+170)**: Dense narrow-lane overhead LT power webs (`alley_pcc_web.a`, `corner_junction.a`, `wood_heritage_drop.a`, `dual_pole_feeder.a`) and pole-mounted 100kVA/63kVA/25kVA distribution transformers.
+- **`kitchen_bath` (+385), `decor` (+345), `furniture` (+310)**: Ground-level kirana, chai-stall, and courtyard furnishings — 14 kg LPG cylinders, brick/mud chulhas, bhattis, 20 L/25 L buckets and steel baltis, steel almirahs, carved/painted bajots, 43" LED TVs, ceiling fans, and wall/floor/table lamps.
+- **`theme` (+380), `lights` (+345), `street` (+120)**: Kota stone and interlock paver thresholds, rising damp/salt efflorescence/hairline crack wall overlays, neighborhood handpumps, roadside water taps, wayside shrines, bazaar fairy lights, torans, and brass/clay/row diyas.
+
+## Per-Chunk Totals
+| Chunk | Locality | V2 Count | Pass-3 Count | Delta | G2 Coverage |
+|---|---|---:|---:|---:|---:|
+| `c7_9` | Upper Sanjay Nagar Fringe & Aravalli Toe-Slope | 878 | 2,043 | +1,165 | 100.0% (222/222) |
+| `c7_10` | Bhatta Basti East & Sanjay Nagar Cascade | 2,542 | 4,785 | +2,243 | 100.0% (814/814) |
+| `c7_11` | Nahri Ka Naka, Ram Nagar & Shastri Nagar East | 3,020 | 5,498 | +2,478 | 100.0% (980/980) |
+| **Total** | **Cluster 3** | **6,440** | **12,326** | **+5,886** | **100.0% (2,016/2,016)** |
+
+# Zone Z14 — Cluster 4 Pass-3 Craft Summary (`c6_9`, `c6_10`, `c6_11`)
+
+## Overview
+Cluster 4 spans the commercial core of **90 Feet Road Bazaar & Bilal Masjid** (`c6_9`), **Central Shastri Nagar** (`c6_10`), and **South Shastri Nagar & Headgevar Circle Approach** (`c6_11`). Pass-3 upgraded all three chunks in-place from V2 (**8,778** placements) to V3 (**14,034** placements, **+5,256** handcrafted non-overlapping placements) and eliminated all 6 remaining G2 demolition warnings to achieve **100.0% building coverage** across the cluster.
+
+## Before / After Placement & Coverage Counts
+| Chunk | Corridor / District | V2 Count | V3 Count | Net Added | Building Coverage | Road Coverage |
+|---|---|---|---|---|---|---|
+| `c6_9` | 90 Feet Road Bazaar, Bilal Masjid & Bhatta Basti | 3,077 | 4,921 | +1,844 | 100.0% (716/716) | 100% (1005/1005) |
+| `c6_10` | Central Shastri Nagar & Hanuman Mandir Block | 2,868 | 4,589 | +1,721 | 100.0% (700/700) | 100% (883/883) |
+| `c6_11` | South Shastri Nagar, Nahri Ka Naka Spur & Headgevar Circle Approach | 2,833 | 4,524 | +1,691 | 100.0% (598/598) | 100% (775/775) |
+| **Cluster 4 Total** | | **8,778** | **14,034** | **+5,256** | **100.0% (2014/2014)** | **100% (2663/2663)** |
+
+## Priority 1 — G2 Demolition Elimination (6/6 Resolved)
+- **`c6_9`**:
+  - `b48` (`-1241.83, 101.16, -85.57`): `rooftop.structure.mumty.compact_old` infill masonry shell tucked beside the Shri Lal Bahadur Shastri Bhatta Basti gali verge.
+  - `b561` (`-1319.91, 105.62, -328.02`): `rooftop.structure.mumty.compact_old` infill volume along the 90 Feet Road north workshop lane.
+  - `b688` (`-1202.54, 100.32, -124.84`): `rooftop.structure.mumty.compact_old` infill house shell along the eastern Bhatta Basti mohalla edge.
+- **`c6_10`**:
+  - `b72` (`-1203.17, 85.76, 276.02`): `rooftop.structure.mumty.compact_old` infill house volume at the east Shastri Nagar block boundary.
+  - `b238` (`-1474.48, 85.44, 349.43`): `rooftop.structure.mumty.compact_old` residential infill near the diagonal collector gali.
+  - `b438` (`-1341.83, 87.03, 250.15`): `walls_gates.wall.pink_weathered.h250_w3` Jaipur pink weathered masonry frontage clearing the adjacent gali and municipal handpump.
+
+## Priority 2 — Architectural & Streetscape Craft Highlights
+- **Bilal Masjid Architectural Elevation (`c6_9`)**: Framed the existing Makrana-white pishtaq and onion dome with flanking `heritage.mosque.minaret.full.a` and corner `minaret.base.a` plinths, `heritage.arch.pointed.tall.a` and `heritage.arch.pointed.a` cloister bays, recessed `heritage.mosque.mihrab.niche.a`, `guldasta.a` pinnacles, `windows.arch.mughal_pointed_jaali.a`, `glass.func.stained.jaali.arch.a`, green-veined & Makrana diamond-inlay marble courtyard paving (`theme.floor.marble.green_veined`), and `lights.festive.arch.gate.a` + `kandil.cluster.a` + `fairy.bazaar.a` welcoming worshippers from 90 Feet Road.
+- **90 Feet Road Bazaar & Open-Bay Shop/Dhaba Interiors (`c6_9`–`c6_11`)**: Populated commercial thresholds with glazed shopfronts (`glass.door.shop.front.a`, `aluminum.hinged.a`, `frameless.double.a`), painted flush doors (`doors.flush.painted.*`), entrance fixture bundles & CCTV cameras (`micro_details.bundle.bazaar_entrance_fixtures.a`, `fixture.cctv.bullet.weathered`), open-bay shop/dhaba interiors (`decor.fan.ceiling.*`, `decor.tv.led43.*`, `decor.lamp.wall.*`, `decor.appliance.electric_kettle`, `decor.av.bt_speaker`, `furniture.almirah.steel.*`, `kitchen_bath.bath.basin_steel_dhaba.a`, `gas.cylinder_19kg.*`, `gas.stove_2b_steel.*`, `glass.func.bottle.row.sharbat.a`, `chai.glasses.a`), JVVNL 11kV/LT power bundles & 100kVA pole DTs, and Jaipur street-food pushcarts (`sweet.jalebi.a`, `paan.kiosk.b`, `sugarcane.a`, `bangle.a`, `chaat.golgappa.a`, `flower.garland.a`).
+- **Shastri Nagar Residential Blocks & Headgevar Circle Approach (`c6_10`, `c6_11`)**: Dressed residential facades and rooftops with Jaipur pink arched windows, bar & geometric window grills, concrete jaali breeze blocks, batten shutters, 1.5-ton ACs with cages/drip hoses/galvanized sunhoods, residential micro-detail bundles (`gali_utility_wall.a`, `leaking_ac.a`, `monsoon_downpipe_base.a`, `overflow_tank_wall.a`, `jugaad_electric_corner.a`, `rooftop_sky_clutter.a`, `pavement_drain_decay.a`), Kota stone & terrazzo courtyard paving, rising damp & salt efflorescence overlays, and municipal benches & Jaipur Police barriers approaching Headgevar Circle.
+
+## New Placements by Category (+5,256 Total)
+- `micro_details`: +1,009
+- `windows`: +963
+- `theme`: +806
+- `lights`: +542
+- `decor`: +443
+- `glass`: +361
+- `doors`: +307
+- `street`: +239
+- `market`: +174
+- `power_infra`: +148
+- `kitchen_bath`: +140
+- `furniture`: +105
+- `heritage`: +13
+- `rooftop`: +5
+- `walls_gates`: +1
+
+## QA Verification
+Verified against `tools/part2/qa_zones.py --zone z14`: **0 G0/G1/G3a/G3b/G3c/G3d/G4 errors**, **0 G2 demolition warnings** (100.0% building coverage across `c6_9`, `c6_10`, `c6_11`), and **0 G6 handmade heuristic warnings** across Cluster 4.
+
+# Zone Z14 — Cluster 5 (`c5_9`, `c5_10`, `c5_11`) — Pass-3 GTA-6 Detail Upgrade Summary
+
+Cluster 5 (`X ∈ [-2000, -1600]`, `Z ∈ [-400, 800]`) spans **Firdaus Masjid Road**, **Sanjay Nagar**, **Vidyadhar Nagar Road**, and the **Science Park / Jhotwara East border**. Pass 3 upgraded all three chunks in-place from **8,806** to **15,409** placements (**+6,603** new catalog-verified, non-overlapping placements) while preserving **100.0% building coverage** (1,443/1,443 footprints), **100.0% road coverage** (2,280/2,280 samples), **0 G1/G3a/G3b/G3c/G3d errors**, and **0 G6 warnings**.
+
+## Before / After Counts
+
+| Chunk | Corridor / District | Pass-2 (V2) | Pass-3 (V3) | Added | Building Coverage | Road Coverage | QA Status |
+|---|---|---|---|---|---|---|---|
+| `c5_9` | Firdaus Masjid Road & Sanjay Nagar | 3,422 | 5,836 | +2,414 | 100.0% (595/595) | 100% (791/791) | OK (0 E / 0 W) |
+| `c5_10` | Vidyadhar Nagar Road Mid-Corridor & Jhotwara East | 2,817 | 5,044 | +2,227 | 100.0% (462/462) | 100% (733/733) | OK (0 E / 0 W) |
+| `c5_11` | Vidyadhar Nagar Road SW & Science Park Border | 2,567 | 4,529 | +1,962 | 100.0% (386/386) | 100% (756/756) | OK (0 E / 0 W) |
+| **Total** | **Cluster 5 (Western Spine of Z14)** | **8,806** | **15,409** | **+6,603** | **100.0% (1,443/1,443)** | **100% (2,280/2,280)** | **PASS (0 E / 0 W)** |
+
+## Craft & Catalog Expansion Highlights
+
+- **Firdaus Masjid Compound & Sanjay Nagar (`c5_9`):** Expanded `b135` (`(-1762.6, -106.0)`) with stacked 4-tier minarets (`heritage.mosque.minaret.base/shaft/balcony/crown.a`), outer corner `minaret.full.a` spires, green-veined Makrana marble courtyard slabs (`theme.floor.marble.green_veined`), pointed Mughal archways (`heritage.arch.pointed.a/tall.a`), Mughal pointed jaali & stained-glass arch windows (`windows.arch.mughal_pointed_jaali.a`, `glass.func.stained.jaali.arch.a`), festive pierced-brass kandil clusters (`lights.festive.kandil.cluster.a`), and illuminated entry arch gates (`lights.festive.arch.gate.a`). Sanjay Nagar lanes gained paan kiosks, bread bicycles, flower garland carts, chai tapris, community handpumps (`street.utility.handpump.*`), alley PCC power webs (`power_infra.bundle.alley_pcc_web.a`), gali utility walls, jugaad electric corners, leaking AC bundles, and parapet/doorway CCTV cameras.
+- **Vidyadhar Nagar Road Commercial-Residential Arterial (`c5_10`, `c5_11`):** Fitted ground-floor shopfronts and showrooms with frameless double glass doors, aluminum hinged doors, office steel frames, laminate flush doors (`doors.flush.laminate.*`), and bazaar entrance fixtures. Furnished open-front shops and dhabas on Kota/paver aprons with Godrej/steel almirahs, stainless dhaba washbasins, 19kg LPG cylinders, and cleanly stacked (`base_top + 0.01 m`) 2-burner steel stoves, mixer-grinders, chai glass sets, sharbat bottle rows, 43-inch LED TVs, wall lamps, and ceiling fans. Upgraded the arterial streetscape with JVVNL 11kV/LT poles, street spans, compact CSS distribution transformers, commercial hoardings with stacked floodlight arms (`lights.head.hoarding.arm.a`), traffic signs, shelter benches, and bazaar fairy lights.
+- **Jhotwara East Residential Facades & Weathering (`c5_9`, `c5_10`, `c5_11`):** Dressed multi-storey rooflines and residential elevations with 1,678 windows and ACs (Jaipur-pink arched trim, wrought-iron bar & geometric grills, concrete breeze-block jaalis, timber batten shutters, 1.5-ton/caged/sunhood/dual-stacked ACs), paired with monsoon downpipe bases, overflow tank walls, rooftop sky clutter, pavement drain decay, ceramic/enamel/brass door numbers, Kota stone & interlock paver aprons, and rising damp / salt efflorescence / hairline crack plinth overlays.
+
+## Added Placements by Catalog Family (+6,603)
+
+`windows`: 1,678 · `micro_details`: 1,227 · `theme`: 970 · `decor`: 563 · `street`: 517 · `doors`: 467 · `kitchen_bath`: 418 · `glass`: 238 · `furniture`: 219 · `lights`: 194 · `market`: 67 · `power_infra`: 26 · `heritage`: 19.
