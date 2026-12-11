@@ -1,0 +1,636 @@
+{
+  "id": "handmade_z13.hero.imperial_hospital_main",
+  "label": "Imperial Hospital and Research Center Main Block",
+  "category": "handmade_z13",
+  "tags": [
+    "class:hero",
+    "medical",
+    "hero",
+    "imperial_hospital",
+    "z13"
+  ],
+  "bbox": [
+    13.8,
+    11.4,
+    9.0
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#f0eee6",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#5ca89a",
+      "roughness": 0.7,
+      "metalness": 0.05
+    },
+    {
+      "tex": "windows/glass_tinted_dusty_a",
+      "color": "#88c2d8",
+      "roughness": 0.18,
+      "metalness": 0.25,
+      "emissive": "#c8f0ff",
+      "emissiveIntensity": 0.65
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#c8d0d8",
+      "roughness": 0.38,
+      "metalness": 0.75
+    },
+    {
+      "color": "#d82828",
+      "roughness": 0.4,
+      "metalness": 0.05,
+      "emissive": "#ff3838",
+      "emissiveIntensity": 1.8
+    },
+    {
+      "tex": "signage/biz_doctor_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "emissive": "#d8fff4",
+      "emissiveIntensity": 1.55
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c9c0b2",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#e6fff8",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "emissive": "#ffcf82",
+      "emissiveIntensity": 1.5
+    },
+    {
+      "tex": "windows/ac_casing_aged_a",
+      "color": "#e5e0d4",
+      "roughness": 0.65,
+      "metalness": 0.25
+    },
+    {
+      "tex": "windows/ac_front_louver_a",
+      "color": "#d4d0c8",
+      "roughness": 0.65,
+      "metalness": 0.3
+    }
+  ],
+  "variants": [
+    {
+      "name": "imperial_cream_mint",
+      "partColors": [
+        "#f0eee6",
+        "#5ca89a",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "shastri_white_teal",
+      "partColors": [
+        "#f4f6f8",
+        "#3b8886",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        13.3,
+        9.45,
+        6.8
+      ],
+      "pos": [
+        0.0,
+        4.72,
+        -1.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        9.55,
+        0.45
+      ],
+      "pos": [
+        -6.2,
+        4.78,
+        2.45
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        9.55,
+        0.45
+      ],
+      "pos": [
+        -3.1,
+        4.78,
+        2.45
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        9.55,
+        0.45
+      ],
+      "pos": [
+        3.1,
+        4.78,
+        2.45
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        9.55,
+        0.45
+      ],
+      "pos": [
+        6.2,
+        4.78,
+        2.45
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        13.5,
+        0.36,
+        7.0
+      ],
+      "pos": [
+        0.0,
+        3.3,
+        -1.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        13.5,
+        0.36,
+        7.0
+      ],
+      "pos": [
+        0.0,
+        6.35,
+        -1.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        13.5,
+        0.36,
+        7.0
+      ],
+      "pos": [
+        0.0,
+        9.4,
+        -1.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        6.6,
+        0.42,
+        2.35
+      ],
+      "pos": [
+        0.0,
+        3.45,
+        3.25
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.26,
+        3.35
+      ],
+      "pos": [
+        -2.95,
+        1.68,
+        4.15
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.26,
+        3.35
+      ],
+      "pos": [
+        2.95,
+        1.68,
+        4.15
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "plane",
+      "size": [
+        5.2,
+        2.95
+      ],
+      "pos": [
+        0.0,
+        1.55,
+        2.42
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        5.4,
+        0.14,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        3.15
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        1.15,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        10.35,
+        2.48
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.32,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        10.35,
+        2.48
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.72,
+        0.12
+      ],
+      "pos": [
+        -2.4,
+        3.65,
+        4.44
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.22,
+        0.12
+      ],
+      "pos": [
+        -2.4,
+        3.65,
+        4.44
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        4.1,
+        0.75,
+        0.14
+      ],
+      "pos": [
+        0.4,
+        3.65,
+        4.39
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        4.0,
+        0.65
+      ],
+      "pos": [
+        0.4,
+        3.65,
+        4.465
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        1.72,
+        0.14
+      ],
+      "pos": [
+        -4.65,
+        4.85,
+        2.44
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.56
+      ],
+      "pos": [
+        -4.65,
+        4.85,
+        2.52
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        1.72,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        4.85,
+        2.44
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.56
+      ],
+      "pos": [
+        0.0,
+        4.85,
+        2.52
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        1.72,
+        0.14
+      ],
+      "pos": [
+        4.65,
+        4.85,
+        2.44
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.56
+      ],
+      "pos": [
+        4.65,
+        4.85,
+        2.52
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        1.72,
+        0.14
+      ],
+      "pos": [
+        -4.65,
+        7.9,
+        2.44
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.56
+      ],
+      "pos": [
+        -4.65,
+        7.9,
+        2.52
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        1.72,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        7.9,
+        2.44
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.56
+      ],
+      "pos": [
+        0.0,
+        7.9,
+        2.52
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        1.72,
+        0.14
+      ],
+      "pos": [
+        4.65,
+        7.9,
+        2.44
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.56
+      ],
+      "pos": [
+        4.65,
+        7.9,
+        2.52
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        13.4,
+        0.85,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        9.95,
+        2.35
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        4.4,
+        1.45,
+        3.2
+      ],
+      "pos": [
+        -2.8,
+        10.22,
+        -1.8
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.6,
+        1.15,
+        1.8
+      ],
+      "pos": [
+        3.4,
+        10.08,
+        -1.6
+      ],
+      "mat": 8
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.4,
+        0.95
+      ],
+      "pos": [
+        3.4,
+        10.08,
+        -0.68
+      ],
+      "mat": 9
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        13.3,
+        9.45,
+        6.8
+      ],
+      "pos": [
+        0.0,
+        4.72,
+        -1.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        13.3,
+        9.45,
+        6.8
+      ],
+      "pos": [
+        0.0,
+        4.72,
+        -1.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Hero Landmark #2 (Imperial Hospital, c4_10): 3-storey cream-mint medical center with drive-through ambulance portico, glowing reception atrium, illuminated red-cross emblems, curtain-wall wards & rooftop HVAC plant."
+}

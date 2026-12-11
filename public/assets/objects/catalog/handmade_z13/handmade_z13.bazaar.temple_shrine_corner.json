@@ -1,0 +1,511 @@
+{
+  "id": "handmade_z13.bazaar.temple_shrine_corner",
+  "label": "Neighborhood Corner Mandir Shrine",
+  "category": "handmade_z13",
+  "tags": [
+    "class:detail",
+    "bazaar",
+    "heritage",
+    "temple",
+    "z13"
+  ],
+  "bbox": [
+    3.2,
+    4.8,
+    3.2
+  ],
+  "materials": [
+    {
+      "tex": "heritage/marble_makrana_a",
+      "color": "#f6f0e4",
+      "roughness": 0.45,
+      "metalness": 0.05
+    },
+    {
+      "tex": "heritage/shikhara_stone_a",
+      "color": "#e88856",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "heritage/brass_gilded_a",
+      "color": "#f0c858",
+      "roughness": 0.32,
+      "metalness": 0.82
+    },
+    {
+      "tex": "heritage/fabric_saffron_a",
+      "color": "#ff7828",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#ffcf78",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "emissive": "#ffcf82",
+      "emissiveIntensity": 1.6
+    },
+    {
+      "tex": "doors/toran_marigold_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "sindoor_marble",
+      "partColors": [
+        "#f6f0e4",
+        "#e87846",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "jaipur_pink_mandir",
+      "partColors": [
+        "#f2e6dc",
+        "#d67a6c",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "saffron_shrine",
+      "partColors": [
+        "#f8efe2",
+        "#e89a42",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.24,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.24,
+        2.5
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        1.85,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        -0.38
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.85
+      ],
+      "pos": [
+        -0.88,
+        1.4,
+        0.86
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        1.85
+      ],
+      "pos": [
+        0.88,
+        1.4,
+        0.86
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.35,
+        1.45
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.26
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.65,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.88
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.1,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        0.72
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        2.35,
+        0.18,
+        2.35
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.98,
+          0.0
+        ],
+        [
+          0.92,
+          0.35
+        ],
+        [
+          0.8,
+          0.72
+        ],
+        [
+          0.62,
+          1.1
+        ],
+        [
+          0.42,
+          1.42
+        ],
+        [
+          0.22,
+          1.66
+        ],
+        [
+          0.3,
+          1.76
+        ],
+        [
+          0.12,
+          1.86
+        ],
+        [
+          0.02,
+          1.92
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.49,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.1,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        4.58,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.9
+      ],
+      "pos": [
+        0.42,
+        4.18,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.32
+      ],
+      "pos": [
+        0.7,
+        4.44,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.24,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.24,
+        2.5
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        1.85,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        -0.38
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.35,
+        0.18,
+        2.35
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.98,
+          0.0
+        ],
+        [
+          0.92,
+          0.35
+        ],
+        [
+          0.8,
+          0.72
+        ],
+        [
+          0.62,
+          1.1
+        ],
+        [
+          0.42,
+          1.42
+        ],
+        [
+          0.22,
+          1.66
+        ],
+        [
+          0.3,
+          1.76
+        ],
+        [
+          0.12,
+          1.86
+        ],
+        [
+          0.02,
+          1.92
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.49,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.24,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.24,
+        2.5
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        1.85,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        -0.38
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.98,
+          0.0
+        ],
+        [
+          0.92,
+          0.35
+        ],
+        [
+          0.8,
+          0.72
+        ],
+        [
+          0.62,
+          1.1
+        ],
+        [
+          0.42,
+          1.42
+        ],
+        [
+          0.22,
+          1.66
+        ],
+        [
+          0.3,
+          1.76
+        ],
+        [
+          0.12,
+          1.86
+        ],
+        [
+          0.02,
+          1.92
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.49,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "notes": "GTA-6 Jaipur corner mandir shrine with Makrana marble platform, glowing diya sanctum, brass bell, Nagara lathe shikhara spire, kalash & saffron flag."
+}
