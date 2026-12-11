@@ -1,0 +1,489 @@
+{
+  "id": "market.cart.bicycle.veg.a",
+  "label": "Tricycle Vegetable Vendor Cart",
+  "category": "market",
+  "tags": [
+    "market",
+    "cart",
+    "bicycle",
+    "vegetable",
+    "vendor",
+    "class:detail"
+  ],
+  "bbox": [
+    0.965,
+    1.059,
+    2.084
+  ],
+  "materials": [
+    {
+      "color": "#2c2e32",
+      "roughness": 0.58,
+      "metalness": 0.65,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#9c7246",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "market/produce_tomato_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "market/produce_greens_a"
+    },
+    {
+      "color": "#1e1e20",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "samples/paint_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_atlas",
+      "partColors": [
+        "#222428",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon",
+      "partColors": [
+        "#7a2e2e",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cobalt",
+      "partColors": [
+        "#265999",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.32,
+        0.32,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        -0.72
+      ],
+      "seg": 10,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        -0.72
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.32,
+          -0.72
+        ],
+        [
+          0.0,
+          0.82,
+          -0.38
+        ],
+        [
+          0.0,
+          0.86,
+          0.1
+        ],
+        [
+          0.0,
+          0.42,
+          -0.29
+        ],
+        [
+          0.0,
+          0.32,
+          -0.72
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.06,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        -0.4
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.1
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.1
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.58
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.045
+      ],
+      "pos": [
+        -0.44,
+        0.28,
+        0.58
+      ],
+      "seg": 10,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false,
+      "smooth": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0308,
+        0.5264,
+        0.0308
+      ],
+      "pos": [
+        -0.44,
+        0.28,
+        0.58
+      ],
+      "mat": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0308,
+        0.5264,
+        0.0308
+      ],
+      "pos": [
+        -0.44,
+        0.28,
+        0.58
+      ],
+      "mat": 5,
+      "rot": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0308,
+        0.5264,
+        0.0308
+      ],
+      "pos": [
+        -0.44,
+        0.28,
+        0.58
+      ],
+      "mat": 5,
+      "rot": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0392,
+        0.0392,
+        0.081
+      ],
+      "pos": [
+        -0.44,
+        0.28,
+        0.58
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.34,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.58
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.19,
+        0.18
+      ],
+      "pos": [
+        -0.18,
+        0.82,
+        0.58
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0798
+      ],
+      "pos": [
+        -0.18,
+        0.8596,
+        0.58
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.19,
+        0.17
+      ],
+      "pos": [
+        0.18,
+        0.815,
+        0.58
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0798
+      ],
+      "pos": [
+        0.18,
+        0.8524,
+        0.58
+      ],
+      "seg": 5,
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.32,
+        0.32,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        -0.72
+      ],
+      "seg": 5,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.34,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.58
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.32,
+        0.32,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        -0.72
+      ],
+      "seg": 4,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.34,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.58
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Indian front-box cargo tricycle (cycle-thela) ~2.1m long with twin front wheels, wooden produce bin, tomatoes and leafy greens. Reference: Jaipur neighborhood colony vegetable hawkers."
+}

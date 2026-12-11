@@ -1,0 +1,222 @@
+{
+  "id": "market.service.puncture.compressor.a",
+  "label": "Roadside Puncture Air Compressor Tank",
+  "category": "market",
+  "tags": [
+    "market",
+    "service",
+    "repair",
+    "puncture",
+    "prop",
+    "class:default"
+  ],
+  "bbox": [
+    0.684,
+    0.674,
+    0.324
+  ],
+  "materials": [
+    {
+      "color": "#1e5ca8",
+      "roughness": 0.42,
+      "metalness": 0.55,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#202226",
+      "roughness": 0.88,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue",
+      "partColors": [
+        "#1e5ca8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red",
+      "partColors": [
+        "#c82a2a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow",
+      "partColors": [
+        "#d9a622",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 9,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.04
+      ],
+      "pos": [
+        -0.22,
+        0.09,
+        0.14
+      ],
+      "seg": 7,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.18,
+        0.26
+      ],
+      "pos": [
+        0.22,
+        0.09,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.22,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.03
+      ],
+      "pos": [
+        0.2,
+        0.52,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.22,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Wheeled horizontal air compressor tank with piston motor and brass pressure gauge for tire puncture shops."
+}

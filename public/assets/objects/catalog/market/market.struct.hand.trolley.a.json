@@ -1,0 +1,364 @@
+{
+  "id": "market.struct.hand.trolley.a",
+  "label": "Two-Wheeled Iron Sack Hand-Truck (Mandi Trolley)",
+  "category": "market",
+  "tags": [
+    "market",
+    "struct",
+    "trolley",
+    "mandi",
+    "prop",
+    "class:default"
+  ],
+  "bbox": [
+    0.594,
+    1.294,
+    0.554
+  ],
+  "materials": [
+    {
+      "color": "#b82a2a",
+      "roughness": 0.5,
+      "metalness": 0.65,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#202226",
+      "roughness": 0.88,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_iron",
+      "partColors": [
+        "#b82a2a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_iron",
+      "partColors": [
+        "#1e5498",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow_iron",
+      "partColors": [
+        "#d4a020",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.24
+      ],
+      "pos": [
+        -0.22,
+        0.68,
+        -0.065
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0064
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.065
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.1364
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.02,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.135
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.11,
+        0.05
+      ],
+      "pos": [
+        -0.27,
+        0.11,
+        -0.165
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.165
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.24
+      ],
+      "pos": [
+        -0.22,
+        0.68,
+        -0.065
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0064
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.065
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.1364
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.02,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.135
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.11,
+        0.05
+      ],
+      "pos": [
+        -0.27,
+        0.11,
+        -0.165
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.165
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.24
+      ],
+      "pos": [
+        -0.22,
+        0.68,
+        -0.065
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.02,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.135
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.11,
+        0.05
+      ],
+      "pos": [
+        -0.27,
+        0.11,
+        -0.165
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "notes": "Heavy-duty red tubular iron 2-wheel sack hand-truck used by hammals (porters) to haul 50kg grain boris and oil tins."
+}

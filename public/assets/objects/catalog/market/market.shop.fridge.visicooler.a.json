@@ -1,0 +1,437 @@
+{
+  "id": "market.shop.fridge.visicooler.a",
+  "label": "Glass-Door Cold-Drink Visi-Cooler Fridge",
+  "category": "market",
+  "tags": [
+    "market",
+    "shop",
+    "fridge",
+    "colddrink",
+    "night",
+    "emissive",
+    "class:detail"
+  ],
+  "bbox": [
+    0.684,
+    1.884,
+    0.696
+  ],
+  "materials": [
+    {
+      "color": "#d42a2a",
+      "roughness": 0.38,
+      "metalness": 0.3,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#e4e8ec",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#d4eef4",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.3,
+      "side": "double"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffeedd",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "color": "#d42a2a",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#289042",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#f0a820",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "tex": "samples/plastic_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "coca_red",
+      "partColors": [
+        "#d42a2a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "pepsi_blue",
+      "partColors": [
+        "#1a4ea0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sprite_green",
+      "partColors": [
+        "#227a3a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "white_dairy",
+      "partColors": [
+        "#e8e6e0",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        1.88,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -0.026
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.24,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.72,
+        0.299
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        1.24,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.299
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.42
+      ],
+      "pos": [
+        0.26,
+        0.98,
+        0.334
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.02,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.014
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        -0.18,
+        0.58,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        -0.06,
+        0.58,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        0.06,
+        0.58,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        0.18,
+        0.58,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.02,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.84,
+        0.014
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        -0.18,
+        0.96,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        -0.06,
+        0.96,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        0.06,
+        0.96,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        0.18,
+        0.96,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.02,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        1.22,
+        0.014
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        -0.18,
+        1.34,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        -0.06,
+        1.34,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        0.06,
+        1.34,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.22
+      ],
+      "pos": [
+        0.18,
+        1.34,
+        0.154
+      ],
+      "seg": 5,
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        1.88,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -0.026
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        1.88,
+        0.64
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -0.026
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      1.72,
+      0.334
+    ]
+  },
+  "notes": "Tall 1.88m red/blue shopfront glass-door cold-drink visi-cooler with glowing header marquee and stocked soda bottles visible inside."
+}

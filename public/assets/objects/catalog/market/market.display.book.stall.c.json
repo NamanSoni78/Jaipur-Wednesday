@@ -1,0 +1,344 @@
+{
+  "id": "market.display.book.stall.c",
+  "label": "Folding Street Book Table with Paperback Stacks",
+  "category": "market",
+  "tags": [
+    "market",
+    "display",
+    "books",
+    "table",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    1.304,
+    1.004,
+    0.684
+  ],
+  "materials": [
+    {
+      "color": "#8f643a",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    },
+    {
+      "color": "#d8cfc0",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#b52a2a",
+      "roughness": 0.58,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#265999",
+      "roughness": 0.58,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#e69d2c",
+      "roughness": 0.58,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_cloth",
+      "partColors": [
+        null,
+        "#d8cfc0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo_cloth",
+      "partColors": [
+        null,
+        "#33527a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon_cloth",
+      "partColors": [
+        null,
+        "#7a2e2e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.72,
+        0.04
+      ],
+      "pos": [
+        -0.58,
+        0.36,
+        -0.28
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.72,
+        0.04
+      ],
+      "pos": [
+        -0.58,
+        0.36,
+        0.28
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.04,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.18,
+        0.16
+      ],
+      "pos": [
+        -0.42,
+        0.85,
+        -0.1
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -9.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.24,
+        0.16
+      ],
+      "pos": [
+        -0.14,
+        0.88,
+        0.06
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        -3.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0.14,
+        0.84,
+        -0.08
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.22,
+        0.16
+      ],
+      "pos": [
+        0.42,
+        0.87,
+        0.08
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        9.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.72,
+        0.04
+      ],
+      "pos": [
+        -0.58,
+        0.36,
+        -0.28
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.04,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.18,
+        0.16
+      ],
+      "pos": [
+        -0.42,
+        0.85,
+        -0.1
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -9.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.24,
+        0.16
+      ],
+      "pos": [
+        -0.14,
+        0.88,
+        0.06
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        -3.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.16,
+        0.16
+      ],
+      "pos": [
+        0.14,
+        0.84,
+        -0.08
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.22,
+        0.16
+      ],
+      "pos": [
+        0.42,
+        0.87,
+        0.08
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        9.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.72,
+        0.04
+      ],
+      "pos": [
+        -0.58,
+        0.36,
+        -0.28
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.04,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Chaura Rasta secondhand book vendor table stacked with neat piles of colorful paperbacks and textbooks."
+}

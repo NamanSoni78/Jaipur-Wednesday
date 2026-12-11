@@ -1,0 +1,242 @@
+{
+  "id": "market.service.weighbridge.house.a",
+  "label": "Mandi Weighbridge (Dharam-Kanta) Operator House",
+  "category": "market",
+  "tags": [
+    "market",
+    "service",
+    "kiosk",
+    "mandi",
+    "weighbridge",
+    "class:detail"
+  ],
+  "bbox": [
+    2.364,
+    2.814,
+    1.983
+  ],
+  "materials": [
+    {
+      "color": "#e8e2d0",
+      "roughness": 0.58,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#3e4a56",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#cde6f0",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "double"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "market/scale_dial_a"
+    },
+    {
+      "color": "#c82e2a",
+      "roughness": 0.58,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e8e2d0",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard",
+      "partColors": [
+        "#c9973a",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        1.02,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        -0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        1.24,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.64,
+        -0.865
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.24,
+        1.65
+      ],
+      "pos": [
+        -1.01,
+        1.64,
+        -0.08
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.08,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.94,
+        0.96,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.54,
+        0.72
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.46,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.58,
+        0.76
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.12,
+        0.14,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.75
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        1.02,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        -0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.08,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        1.02,
+        1.65
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        -0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Compact 2.1x1.65m wholesale grain-mandi weighbridge operator cabin with wide viewing window, corrugated roof, and circular 100KG scale rooftop sign."
+}

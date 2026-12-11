@@ -1,0 +1,154 @@
+{
+  "id": "market.shop.tubelight.box.b",
+  "label": "Protruding Vertical Shopfront Backlit Sign Box",
+  "category": "market",
+  "tags": [
+    "market",
+    "shop",
+    "sign",
+    "night",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    0.168,
+    1.244,
+    0.754
+  ],
+  "materials": [
+    {
+      "color": "#38424c",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#fffaf0",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "tex": "market/rate_board_xerox_a",
+      "emissive": "#ffe4a8",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        1.24,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        1.16
+      ],
+      "pos": [
+        0.082,
+        0.62,
+        0.095
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        1.16
+      ],
+      "pos": [
+        -0.082,
+        0.62,
+        0.095
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        -0.245
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        -0.245
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        1.24,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.095
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        1.24,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.095
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.62,
+      0.095
+    ]
+  },
+  "notes": "Double-sided perpendicular glowing shopfront blade sign box mounted on twin wall brackets."
+}

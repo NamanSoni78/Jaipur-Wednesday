@@ -1,0 +1,593 @@
+{
+  "id": "market.service.rickshaw.repair.a",
+  "label": "Roadside Auto-Rickshaw & Puncture Repair Stand",
+  "category": "market",
+  "tags": [
+    "market",
+    "service",
+    "repair",
+    "puncture",
+    "bundle",
+    "street",
+    "class:detail"
+  ],
+  "bbox": [
+    1.724,
+    0.958,
+    0.934
+  ],
+  "materials": [
+    {
+      "color": "#202226",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#1e5ca8",
+      "roughness": 0.45,
+      "metalness": 0.5,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#c82a2a",
+      "roughness": 0.45,
+      "metalness": 0.5,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#8c623a",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "samples/teak_panel_b"
+    }
+  ],
+  "variants": [
+    {
+      "name": "compressor_blue",
+      "partColors": [
+        null,
+        "#1e5ca8",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "compressor_red",
+      "partColors": [
+        null,
+        "#c82a2a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "compressor_green",
+      "partColors": [
+        null,
+        "#267a3e",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        -0.36,
+        0.7285,
+        -0.185
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.7,
+        0.05
+      ],
+      "pos": [
+        -0.77,
+        0.3585,
+        -0.425
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.7,
+        0.05
+      ],
+      "pos": [
+        0.05,
+        0.3585,
+        -0.425
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.7,
+        0.05
+      ],
+      "pos": [
+        -0.77,
+        0.3585,
+        0.055
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.7,
+        0.05
+      ],
+      "pos": [
+        0.05,
+        0.3585,
+        0.055
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.2,
+        0.22
+      ],
+      "pos": [
+        -0.51,
+        0.8535,
+        -0.185
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        -0.11,
+        0.7685,
+        -0.125
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        28.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.62
+      ],
+      "pos": [
+        0.55,
+        0.3085,
+        -0.225
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.04
+      ],
+      "pos": [
+        0.33,
+        0.0985,
+        -0.225
+      ],
+      "seg": 7,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.04
+      ],
+      "pos": [
+        0.77,
+        0.0985,
+        -0.225
+      ],
+      "seg": 7,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.18,
+        0.16
+      ],
+      "pos": [
+        0.55,
+        0.5485,
+        -0.225
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.14
+      ],
+      "pos": [
+        0.41,
+        0.0885,
+        0.235
+      ],
+      "seg": 9,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.14
+      ],
+      "pos": [
+        0.41,
+        0.2485,
+        0.235
+      ],
+      "seg": 9,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.14
+      ],
+      "pos": [
+        0.41,
+        0.4085,
+        0.235
+      ],
+      "seg": 9,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.13
+      ],
+      "pos": [
+        -0.63,
+        0.2385,
+        0.235
+      ],
+      "seg": 9,
+      "mat": 0,
+      "rot": [
+        78.0,
+        12.0,
+        0.0
+      ],
+      "capped": false
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        -0.36,
+        0.7285,
+        -0.185
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.2,
+        0.22
+      ],
+      "pos": [
+        -0.51,
+        0.8535,
+        -0.185
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.62
+      ],
+      "pos": [
+        0.55,
+        0.3085,
+        -0.225
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.18,
+        0.16
+      ],
+      "pos": [
+        0.55,
+        0.5485,
+        -0.225
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.14
+      ],
+      "pos": [
+        0.41,
+        0.0885,
+        0.235
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.14
+      ],
+      "pos": [
+        0.41,
+        0.2485,
+        0.235
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.14
+      ],
+      "pos": [
+        0.41,
+        0.4085,
+        0.235
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.13
+      ],
+      "pos": [
+        -0.63,
+        0.2385,
+        0.235
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        78.0,
+        12.0,
+        0.0
+      ],
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        -0.36,
+        0.7285,
+        -0.185
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.2,
+        0.22
+      ],
+      "pos": [
+        -0.51,
+        0.8535,
+        -0.185
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.62
+      ],
+      "pos": [
+        0.55,
+        0.3085,
+        -0.225
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.14
+      ],
+      "pos": [
+        0.41,
+        0.0885,
+        0.235
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.14
+      ],
+      "pos": [
+        0.41,
+        0.2485,
+        0.235
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.14
+      ],
+      "pos": [
+        0.41,
+        0.4085,
+        0.235
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.23,
+        0.13
+      ],
+      "pos": [
+        -0.63,
+        0.2385,
+        0.235
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        78.0,
+        12.0,
+        0.0
+      ],
+      "capped": false
+    }
+  ],
+  "notes": "Complete Jaipur roadside puncture/auto-rickshaw repair setup: iron-legged workbench, red mechanic toolbox, wheeled blue air compressor tank, and 4 spare auto tires."
+}

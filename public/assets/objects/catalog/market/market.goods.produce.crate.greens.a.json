@@ -1,0 +1,238 @@
+{
+  "id": "market.goods.produce.crate.greens.a",
+  "label": "Mesh Vegetable Crate of Leafy Coriander & Spinach",
+  "category": "market",
+  "tags": [
+    "market",
+    "goods",
+    "crate",
+    "vegetable",
+    "greens",
+    "class:default"
+  ],
+  "bbox": [
+    0.524,
+    0.359,
+    0.404
+  ],
+  "materials": [
+    {
+      "color": "#26823e",
+      "roughness": 0.48,
+      "metalness": 0.0,
+      "tex": "market/crate_mesh_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#26823e",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "market/produce_greens_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "coca_red",
+      "partColors": [
+        "#c82a2a",
+        "#c82a2a",
+        null
+      ]
+    },
+    {
+      "name": "pepsi_blue",
+      "partColors": [
+        "#1e58a8",
+        "#1e58a8",
+        null
+      ]
+    },
+    {
+      "name": "sprite_green",
+      "partColors": [
+        "#26823e",
+        "#26823e",
+        null
+      ]
+    },
+    {
+      "name": "mango_yellow",
+      "partColors": [
+        "#e0a624",
+        "#e0a624",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.03,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.18
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        -0.18
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.36,
+        0.24
+      ],
+      "pos": [
+        -0.26,
+        0.14,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.16,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.2,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.03,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.16,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.2,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.03,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.16,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Perforated green plastic mandi crate overflowing with fresh leafy coriander, palak, and methi greens."
+}

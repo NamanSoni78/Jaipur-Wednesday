@@ -1,0 +1,191 @@
+{
+  "id": "market.struct.string.lights.arch.a",
+  "label": "Bazaar Festoon String-Light Arch (5 Warm Bulbs)",
+  "category": "market",
+  "tags": [
+    "market",
+    "struct",
+    "lights",
+    "night",
+    "emissive",
+    "festival",
+    "class:default"
+  ],
+  "bbox": [
+    3.108,
+    2.764,
+    0.1
+  ],
+  "materials": [
+    {
+      "color": "#d6ba78",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "market/bamboo_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#24262a",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#fff2c8",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffbb44",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        2.76
+      ],
+      "pos": [
+        -1.52,
+        1.38,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.52,
+          2.7,
+          0.0
+        ],
+        [
+          0.0,
+          2.38,
+          0.0
+        ],
+        [
+          1.52,
+          2.7,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.048
+      ],
+      "pos": [
+        -1.0133,
+        2.4522,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.048
+      ],
+      "pos": [
+        -0.5067,
+        2.3456,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.048
+      ],
+      "pos": [
+        0.0,
+        2.31,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.048
+      ],
+      "pos": [
+        0.5067,
+        2.3456,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.048
+      ],
+      "pos": [
+        1.0133,
+        2.4522,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        2.76
+      ],
+      "pos": [
+        -1.52,
+        1.38,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        2.76
+      ],
+      "pos": [
+        -1.52,
+        1.38,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      2.3,
+      0.0
+    ]
+  },
+  "notes": "3.04m overhead bazaar festoon string-light wire between twin bamboo posts carrying 5 warm tungsten bulbs for evening Jaipur markets."
+}

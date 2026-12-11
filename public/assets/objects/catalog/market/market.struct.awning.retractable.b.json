@@ -1,0 +1,225 @@
+{
+  "id": "market.struct.awning.retractable.b",
+  "label": "Retractable Shopfront Awning (Rolled / Closed)",
+  "category": "market",
+  "tags": [
+    "market",
+    "struct",
+    "awning",
+    "shopfront",
+    "modern",
+    "class:default"
+  ],
+  "bbox": [
+    2.964,
+    0.434,
+    0.184
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "market/awning_stripe_a",
+      "side": "double"
+    },
+    {
+      "color": "#cfd4da",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_cream",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal_stripe",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        "#e69d2c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        2.86
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "seg": 9,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.9,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.16,
+        0.16
+      ],
+      "pos": [
+        -1.45,
+        0.31,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.82,
+        0.22,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        2.86
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.9,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.82,
+        0.22,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        2.86
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.9,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Rolled-up 2.86m retractable shopfront awning with protective hood and hanging valance for morning/evening facades."
+}

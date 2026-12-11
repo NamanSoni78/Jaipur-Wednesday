@@ -1,0 +1,419 @@
+{
+  "id": "market.service.juice.press.shop.a",
+  "label": "Sidewalk Orange & Mousambi Juice Press Stall",
+  "category": "market",
+  "tags": [
+    "market",
+    "service",
+    "juice",
+    "fruit",
+    "bundle",
+    "class:detail"
+  ],
+  "bbox": [
+    1.524,
+    1.498,
+    0.739
+  ],
+  "materials": [
+    {
+      "color": "#2e5e3a",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#e69d2c",
+      "roughness": 0.58,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#e8781e",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "color": "#98b832",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f5d89a",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.42,
+      "side": "double"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "market/rate_board_juice_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "juice_green",
+      "partColors": [
+        "#2e5e3a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        "#e69d2c",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.84,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.0075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.04,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.86,
+        -0.0075
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.22
+      ],
+      "pos": [
+        -0.48,
+        0.9,
+        0.0525
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.38
+      ],
+      "pos": [
+        -0.48,
+        1.1,
+        -0.0275
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.055,
+        0.12
+      ],
+      "pos": [
+        -0.48,
+        1.06,
+        0.0725
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.3
+      ],
+      "pos": [
+        -0.48,
+        1.36,
+        0.0725
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.22
+      ],
+      "pos": [
+        -0.18,
+        0.9,
+        0.0525
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.38
+      ],
+      "pos": [
+        -0.18,
+        1.1,
+        -0.0275
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.055,
+        0.12
+      ],
+      "pos": [
+        -0.18,
+        1.06,
+        0.0725
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.3
+      ],
+      "pos": [
+        -0.18,
+        1.36,
+        0.0725
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.22,
+        0.22
+      ],
+      "pos": [
+        0.24,
+        0.99,
+        -0.1075
+      ],
+      "seg": 7,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0924
+      ],
+      "pos": [
+        0.24,
+        1.0384,
+        -0.1075
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.19,
+        0.19
+      ],
+      "pos": [
+        0.56,
+        0.975,
+        -0.1075
+      ],
+      "seg": 7,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0798
+      ],
+      "pos": [
+        0.56,
+        1.0168,
+        -0.1075
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.028,
+        0.13
+      ],
+      "pos": [
+        0.14,
+        0.945,
+        0.2325
+      ],
+      "seg": 6,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.028,
+        0.13
+      ],
+      "pos": [
+        0.28,
+        0.945,
+        0.2325
+      ],
+      "seg": 6,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.028,
+        0.13
+      ],
+      "pos": [
+        0.42,
+        0.945,
+        0.2325
+      ],
+      "seg": 6,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.028,
+        0.13
+      ],
+      "pos": [
+        0.56,
+        0.945,
+        0.2325
+      ],
+      "seg": 6,
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.54,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.3525
+      ],
+      "mat": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.84,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.0075
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.84,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.0075
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur fresh-juice corner counter with twin heavy hand-lever citrus presses, pyramids of oranges and mousambi, glass tumblers, and Ganna/Juice rate board."
+}

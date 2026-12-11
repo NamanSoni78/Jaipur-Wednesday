@@ -1,0 +1,634 @@
+{
+  "id": "market.cart.icecream.a",
+  "label": "Indian Push Ice-Cream Cart with Brass Bell",
+  "category": "market",
+  "tags": [
+    "market",
+    "cart",
+    "icecream",
+    "vendor",
+    "street",
+    "class:detail"
+  ],
+  "bbox": [
+    1.539,
+    2.213,
+    1.982
+  ],
+  "materials": [
+    {
+      "color": "#f0ece4",
+      "roughness": 0.4,
+      "metalness": 0.35,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#d43238",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#d4d8dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#3a3c40",
+      "roughness": 0.62,
+      "metalness": 0.7,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.9
+    },
+    {
+      "color": "#202024",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#d43238",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_kwality",
+      "partColors": [
+        null,
+        "#d43238",
+        null,
+        null,
+        null,
+        null,
+        "#d43238"
+      ]
+    },
+    {
+      "name": "blue_amul",
+      "partColors": [
+        null,
+        "#1e5ca8",
+        null,
+        null,
+        null,
+        null,
+        "#1e5ca8"
+      ]
+    },
+    {
+      "name": "orange_mango",
+      "partColors": [
+        null,
+        "#e67e22",
+        null,
+        null,
+        null,
+        null,
+        "#e67e22"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d97b8f",
+        null,
+        null,
+        null,
+        null,
+        "#d97b8f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.045
+      ],
+      "pos": [
+        -0.48,
+        0.3,
+        0.2188
+      ],
+      "seg": 10,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false,
+      "smooth": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.033,
+        0.564,
+        0.033
+      ],
+      "pos": [
+        -0.48,
+        0.3,
+        0.2188
+      ],
+      "mat": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.033,
+        0.564,
+        0.033
+      ],
+      "pos": [
+        -0.48,
+        0.3,
+        0.2188
+      ],
+      "mat": 5,
+      "rot": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.033,
+        0.564,
+        0.033
+      ],
+      "pos": [
+        -0.48,
+        0.3,
+        0.2188
+      ],
+      "mat": 5,
+      "rot": [
+        120.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.081
+      ],
+      "pos": [
+        -0.48,
+        0.3,
+        0.2188
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.2188
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.11,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.2412
+      ],
+      "seg": 8,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.24,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.2412
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.56,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.2188
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.2,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.2188
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.05,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        0.925,
+        0.2188
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.03,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.965,
+        -0.0012
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.03,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.965,
+        0.4388
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.34
+      ],
+      "pos": [
+        -0.34,
+        0.98,
+        0.8388
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.9388
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0.34,
+        1.18,
+        0.9388
+      ],
+      "seg": 7,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        1.515,
+        -0.2212
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.76,
+        0.2584
+      ],
+      "pos": [
+        0.0,
+        2.0292,
+        -0.2212
+      ],
+      "seg": 8,
+      "mat": 6,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.76,
+        0.7676,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        -0.2212
+      ],
+      "seg": 8,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.035
+      ],
+      "pos": [
+        0.0,
+        2.1736,
+        -0.2212
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.045
+      ],
+      "pos": [
+        -0.48,
+        0.3,
+        0.2188
+      ],
+      "seg": 5,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false,
+      "smooth": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.56,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.2188
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.2,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.2188
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.05,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        0.925,
+        0.2188
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.76,
+        0.2584
+      ],
+      "pos": [
+        0.0,
+        2.0292,
+        -0.2212
+      ],
+      "seg": 4,
+      "mat": 6,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.76,
+        0.7676,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        -0.2212
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.045
+      ],
+      "pos": [
+        -0.48,
+        0.3,
+        0.2188
+      ],
+      "seg": 4,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false,
+      "smooth": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.56,
+        1.06
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.2188
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.2,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.2188
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.76,
+        0.2584
+      ],
+      "pos": [
+        0.0,
+        2.0292,
+        -0.2212
+      ],
+      "seg": 4,
+      "mat": 6,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.76,
+        0.7676,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        -0.2212
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "notes": "Classic Indian push ice-cream cart (Vadilal/Kwality style, 0.96x1.25m footprint): insulated painted steel chest, stainless double-lid top, spoked wheels, tubular push-bar, brass vendor bell, and shade parasol."
+}
