@@ -1,139 +1,85 @@
-# Z06 — Nahargarh Upper Ridge Forest: Placement Dossier
+# Zone Z06 — Nahargarh Upper Ridge Forest — Master Build Dossier
 
-> **Zone:** `z06` (`c5_3` through `c9_5`, 15 chunks, 2.4 km²) · **District Palette:** Aravalli Forts & Lake (Theme Bible §3, District 5)
-> **Real-World Grounding:** Nahargarh Wildlife Sanctuary western catchment forest (`26.954°N–26.971°N, 75.806°E–75.829°E`) — the **Hathni Kund / Vidyadhar Nagar–Charan Mandir** forest trekking corridor, Beed Papad leopard-safari fringe, Hathuneshwar Mahadev valley basin, and the crenellated red-sandstone **Ridge Watchtower** (`c8_5 b0`).
+**Zone:** `z06` — Nahargarh Upper Ridge Forest (15 chunks: `c5_3`–`c9_5`, 2.0 km × 1.2 km Aravalli ridge, valley gorge, and catchment forest west of Nahargarh Fort road)
+**Total Placements:** **5,776** hand-authored, heightfield-snapped, catalog-verified placements (**5.5×** v1 density; **100%** real `b0` building coverage across all 5 procedural buildings; **336/336 = 100%** `rd` road polyline coverage across all 6 road-bearing chunks; **0 errors, 0 warnings** on `qa_zones.py --zone z06`).
+**Grounding & Real Geography:** Grounded in `public/world/part2/z06/notes.md` — Hathni Kund Trail & Dry Waterfall (`c5_4`→`c6_4`→`c7_4`→`c8_4`→`c8_5`→`c9_5`), Beed Papad West Forest Chowki (`c5_4 b0`), Hathni Kund Valley Ashram & Hathuneshwar Mahadev (`c6_3 b0`), Wayside Sadhu Shrine Clearing (`c7_4`), Sikaar Oudi Rajput Hunting Pavilion (`c8_3 b0`), Fortified Nahargarh West Ridge Watchtower (`c8_5 b0`), Charan-Approach Forest Rest Hut & 172 m Trail-Fork Shrine Plaza (`c9_5 b0`), Kishan Bagh sandy catchment (`c5_5`, `c6_5`), and the Aravalli quartzite escarpments visible directly from Nahargarh Fort's western ramparts.
 
-## Research Summary & Architectural Grounding
-- Grounded in real-world Jaipur geography (`notes.md`): Nahargarh Wildlife Sanctuary's climax Aravalli **Dhok** (*Anogeissus pendula*) and **Kikar** (*Acacia nilotica*) dry deciduous woodland, seasonal dry monsoon nallas, exposed ochre/iron-brown quartzite crags, and ridge fire-lines visible directly from Nahargarh Fort's western ramparts.
-- Every one of the 5 procedural buildings (`c5_4 b0`, `c6_3 b0`, `c8_3 b0`, `c8_5 b0`, `c9_5 b0`) is replaced 1:1 with a bespoke, multi-piece Aravalli structure using District 5 sandstone/rubble/chuna/red-sandstone variants.
-- All 7 `rd` pedestrian polylines (3.25 km, 336 G4 samples) are rebuilt with alternating gravel-shoulder tracks on the flat valley floor and Kota/red-oxide sandstone footpath slabs on the steep escarpment switchbacks, reinforced by dry-laid stone embankment pitching, culverts, and guard stones.
+## Per-Chunk Inventory
 
-## Edge & Border Stitching Decisions (SPEC §8)
-- **West border (`z01` Nahargarh West Wilds, `x = -2000`):** `c5_4 rd0` terminates `0.05 m` inside `x = -2000` at `(-1999.95, -2216.2)` so `z01` connects seamlessly.
-- **South border (`z11` Kishan Bagh & Brahmapuri West, `z = -1600`):** `c9_5 rd0` (Charan Mandir approach) terminates `1.5 m` north of `z = -1600` at `(-75.8, -1601.5)`.
-- **East border (`z07` Khazana Valley & Lake North, `x = 0`):** `c9_5 rd1` (Khazana Valley branch) terminates `1.5 m` west of `x = 0` at `(-1.5, -1910.8)`.
-- **North border (`z02` Upper Ridge Forest & `z03` Jaigarh Fort Crown, `z = -2800`):** No `rd` polylines cross `z = -2800`; ridge fire-lines and sanctuary boundary cairns in `c5_3`, `c7_3`, `c8_3`, and `c9_3` align visually with the upper ridge crests.
+| Chunk | Total | Trees (`tr`/snags) | Understory & Grass | Quartzite & Nalla Rocks | Trail Modules (`rd`) | Architecture, Shrines & Props |
+|---|---:|---:|---:|---:|---:|---:|
+| `c5_3` | **373** | 241 | 76 | 56 | 0 | 0 |
+| `c5_4` | **432** | 222 | 67 | 45 | 43 | 55 |
+| `c5_5` | **369** | 237 | 78 | 54 | 0 | 0 |
+| `c6_3` | **411** | 233 | 73 | 63 | 0 | 42 |
+| `c6_4` | **395** | 230 | 66 | 50 | 47 | 2 |
+| `c6_5` | **369** | 228 | 80 | 61 | 0 | 0 |
+| `c7_3` | **363** | 237 | 75 | 51 | 0 | 0 |
+| `c7_4` | **391** | 232 | 68 | 49 | 32 | 10 |
+| `c7_5` | **365** | 235 | 79 | 51 | 0 | 0 |
+| `c8_3` | **370** | 227 | 75 | 51 | 0 | 17 |
+| `c8_4` | **371** | 227 | 71 | 47 | 24 | 2 |
+| `c8_5` | **408** | 225 | 78 | 49 | 40 | 16 |
+| `c9_3` | **361** | 229 | 81 | 51 | 0 | 0 |
+| `c9_4` | **360** | 228 | 78 | 50 | 0 | 4 |
+| `c9_5` | **438** | 218 | 76 | 45 | 73 | 26 |
+| **Total** | **5,776** | **3,449** | **1,121** | **773** | **259** | **174** |
 
-# Z06 Cluster A — Build Dossier (`c5_3`, `c5_4`, `c5_5`)
+## Cluster A — Western Escarpment, Beed Papad Forest Chowki & SW Catchment (`c5_3`, `c5_4`, `c5_5` — 1,174 placements)
 
-Western corridor of Nahargarh Upper Ridge Forest (Zone Z06), spanning the northwestern Aravalli quartzite escarpment (`c5_3`), the Hathni Kund trailhead and Beed Papad West Forest Chowki (`c5_4`), and the arid southwestern catchment bordering Kishan Bagh (`c5_5`). All 214 placements are hand-authored, heightfield-snapped, catalog-verified, and cleared of AABB collisions and G6 repetition warnings.
+### `c5_3` — Northwestern Aravalli Escarpment (`373` placements)
+- Rises 148 m from the southern colluvial wash (`68.2 m`) up steep mid-slope Dhok–Kikar contour benches to the wind-scoured northern quartzite fire-line brow (`216.3 m`).
+- Populated with `241` real `tr<i>` canopy trees and ridge snags ecologically stratified by elevation (riverine Arjuna, Jamun, Peepal, Amaltas, Date Palm, and old-spreading Neem in the southern wash; crooked/umbrella Kikar and gnarled Neem on mid-slopes; dry-scrub Kikar and lightning-struck skeletal deadwood on the upper ridge brow), knitted with `76` understory plants and `56` quartzite crags and nalla boulders.
 
-## c5_3
+### `c5_4` — Beed Papad West Forest Chowki & Hathni Kund Western Trailhead (`432` placements; `b0` 1/1 = 100%, `rd0` 48/48 = 100%)
+- **Hero Compound (`b0`):** Two-storey dressed sandstone ashlar and stone-rubble Forest Department beat outpost enclosed by a 23×18 m dry-stone perimeter wall (varied rubble, ashlar, and crumbled-top runs with an aged-teak double timber vehicle gate). Features an interior beat-guard office (weathered dhaba plank duty desk, square and three-legged wooden stools, antique brass kalash), forecourt life (army-olive open patrol jeep, atlas-green ranger bicycle, Forest Dept noticeboard, rural charpai, stone slab bench, kerosene lantern, olive handpump, long sandstone water trough, marigold border, stepping-stone apron), and an off-grid solar pump and green water-storage tank utility pad in the northeast yard corner.
+- **Hathni Kund Western Trailhead (`rd0`):** 100% road coverage (`48/48` G4 samples) stitched directly to `z01` on the west and `c6_4` on the east, with the Nahargarh Wildlife Sanctuary map board, sandstone culvert mouth at the 69 m nalla dip, and granite guard stones, framed by `222` real trees, `67` understory clusters, and `45` monsoon wash rocks.
 
-- **Topographic Identity:** Pure Aravalli escarpment wilderness rising 150 m from the flat southern alluvial basin (`68.5–85 m` along `z = -2415..-2485`) across mid-slope Dhok/Kikar benches (`90–160 m`) to a jagged `202–219 m` quartzite ridge crest in the north (`z = -2710..-2790`).
-- **Upper Quartzite Crags & Ridge Fire-Line (23 placements):** Massive `boulder_large_aravalli`, `boulder_crag_3m`, `boulder_hillock`, and `boulder_split_pair` outcrops in `aravalli_ochre`, `dusty_grey`, and `iron_brown` crown the `163–216 m` cliff brow. Along the `153–196 m` ridge saddle, a cut fire-break clearing hosts lightning-struck `dead.skeletal_a/b` and `dead.snag_a` trunks (`sun_bleached`, `charred_grey`, `weathered_ochre`), fallen logs (`broken.fallen_log_a`, `broken.snapped_a`), sparse thor/prickly-pear cactus and agave, and a beat-guard ridge patrol cairn (`stacked_cairn` at `(-1752.4, -2746.8)`).
-- **Mid-Slope Contour Woodland (18 placements):** Contour-hugging `kikar.crooked`, `kikar.dry_scrub`, `kikar.umbrella`, `neem.dry_sparse`, `neem.gnarled`, and `sheesham.crooked` trees (`dusty_olive` and `pre_monsoon_dry`) track natural talus shelves between `88 m` and `151 m`, broken by `boulder_retaining` / `boulder_angular` blocks and spiny Ber / winter scrub.
-- **Southern Valley-Foot Pockets (21 placements):** Denser valley-floor groves of mature Neem, broad Jamun (`jamun.broad`, `jamun.courtyard`, including sheltered `monsoon_deep` specimens at `69–71 m`), wide Kikar, and spreading Sheesham anchor the colluvial fans above `c5_4`, accented by water-worn nalla cobbles and dry wild grass.
-- **Placement Count & QA:** `62` placements, `0` procedural buildings/roads, `0` AABB overlaps, `0` ground-snap errors, `0` G6 warnings, all items `>= 4 m` inside chunk bounds.
+### `c5_5` — Southwestern Kishan Bagh Catchment (`369` placements)
+- Arid sandy-colluvial slopes (`73.4–109.8 m`) descending toward Kishan Bagh Sand Dune Park (`z11`) and Jhotwara village fringe (`z10`), layered with `237` real `tr<i>` trees (wide/umbrella Kikar, Neem, Sheesham, Amaltas), `78` thorny Ber, lantana, Thor cactus, agave, and dry savanna grass clusters, and `54` weathered sandstone and quartzite outcrops.
 
-## c5_4
+## Cluster B — Hathni Kund Valley Ashram, Dry Waterfall Gorge & Mid-Valley (`c6_3`, `c6_4`, `c6_5` — 1,175 placements)
 
-- **Hero Landmark — Beed Papad West Forest Chowki (`b0`, 19 shell pieces + 8 forecourt props):** Replaces procedural footprint `b0` (`(-1942.16, 70.34, -2122.32)`, `5.5 x 5.6 m`, 2F) with a two-storey Rajasthan Forest Department beat-guard outpost built from dressed `sandstone_ashlar` (`jodhpur_buff`, `weathered_stone`) and `stone_rubble` (`aravalli_buff`, `warm_ochre_stone`, `grey_quartzite`) walls, a weathered `aged_teak` double timber door (`walls_gates.gate.wood_double.weathered_280`), stacked 2F masonry, and `buff_sandstone` / `red_sandstone` jaali parapets and slab coping. The forecourt compound adds the green Forest Dept noticeboard (`signage.poster.noticeboard.c`), parked open `army_olive` patrol jeep (`vehicles.car.jeep.open.a`), ochre stone slab bench, weathered `dusty_babul` rural charpai, `aged_brass` kerosene lantern, faded-olive beat handpump with buff sandstone water trough, and a broad shade Neem overhanging the western apron.
-- **Hathni Kund Western Trailhead (`rd0`, 40 road modules + 5 trailside props):** Covers 100% (`48/48` G4 samples within `6.58 m`, well under the `7.5 m` target) of the `461.7 m` trekking corridor from `(-2000.0, -2216.2)` to `(-1600.0, -2364.5)` by alternating `roads.seg.1l_10m_gravel_shoulder` (`dusty_dry`, `sun_bleached`) with `roads.footpath.kota_2x5m` and `roads.footpath.red_oxide_2x5m` (`warm_sandstone`, `dusty_jaipur`, `aged_grey`). The westernmost Kota slab reaches `x = -1999.95` (`0.05 m` from `z01`), while the easternmost slab stops at `x = -1603.41` (`3.41 m` inside `x = -1600`) for a clean handoff to `c6_4`. Trailside accents include the weathered Nahargarh Wildlife Sanctuary map board (`signage.wallart.map.park.a`) near the western entry, a `jaipur_sandstone` pipe culvert mouth at the `69 m` dry monsoon nalla dip (`(-1835.4, -2337.2)`), and three lime-washed / natural granite guard stones at key bends.
-- **Valley Woodland & Dry Nalla Wash (22 placements):** Water-rounded ochre boulders, sandstone blocks, and ferruginous cobbles trace the seasonal drainage through the culvert; two quartzite crags cap the `107–109 m` southeastern spur; and ten Neem, Kikar, and Sheesham trees plus six thorny Ber and dry wild grass clumps frame the chowki and valley floor.
-- **Placement Count & QA:** `94` placements, `100%` (`1/1`) `b0` coverage, `100%` (`48/48`) G4 road coverage, `0` AABB overlaps, `0` ground-snap errors, `0` G6 warnings.
+### `c6_3` — Hathni Kund Valley Ashram, Hathuneshwar Mahadev & Dry Waterfall (`411` placements; `b0` 1/1 = 100%)
+- **Hero Sanctuary (`b0`):** Two-storey sandstone ashlar and lime-washed rubble ashram compound paired with a complete temple courtyard: Jaipur-pink carved torana archway, carved sandstone Nandi mandap pavilion, brass-finial dhwaja stambha, aged-ochre deep stambh oil-lamp pillar, temple bell frame, saffron flag, sacred peepal hero canopy, stone benches, prayer asan, and verandah devotional interior (teak-honey carved wood mandir, burnished copper kalash, geru-ochre diya lamp, marigold offering bed).
+- **Hathni Kund Dry Waterfall Cascade:** Terraced sandstone jagati steps descend north from the shrine plaza onto a pink sandstone stepping-stone trail entering the dry monsoon waterfall plunge pool, framed by mossy cascade boulders, water-smoothed scour boulders, and a massive Aravalli quartzite headwall, surrounded by `233` gorge-to-ridge trees.
 
-## c5_5
+### `c6_4` — Hathni Kund Mid-Valley Corridor (`395` placements; `rd0` 45/45 = 100%)
+- Carries the mid-valley pedestrian trail (`rd0`, 45/45 G4 samples) stitched between `c5_4` and `c7_4` across the `68.6–118.4 m` alluvial floor, surrounded by `230` riverine-to-slope trees, `66` lantana banks and understory thickets, and `50` dry nalla boulders.
 
-- **Catchment & Dune-Fringe Character:** Undulating arid valley catchment (`73.2–109.5 m`) bridging the southern foothills of Z06 to the wind-blown sand dunes of Kishan Bagh (`z10`/`z11`).
-- **Low 73–79 m Hollow & Wild Date Palms (8 placements):** Six wild desert date palms (`five date_palm.wild_short` and one `date_palm.single` in `dusty_green` and `sun_parched`) cluster inside the low `73.5–76.5 m` west-central seepage hollow (`x = -1968..-1906, z = -1879..-1816`), flanked by a gnarled Neem on the western bank and a broad Kikar downstream.
-- **Winding Dry Seasonal Stream Bed (9 placements):** Nine water-worn `boulder_rounded`, `boulder_sandstone`, `boulder_twin`, and `stone_cluster` formations (`aravalli_ochre`, `dusty_grey`, `iron_brown`) trace the sinuous dry monsoon channel from the northern rise (`z = -1937`) through the palm hollow and south toward the `z10` border (`z = -1655`).
-- **Shepherd's Overlook Cairn & Northern Spur (8 placements):** A stacked ochre stone cairn (`stacked_cairn` at `(-1818.4, -1862.6)`), flat sitting boulder (`boulder_flat_sit`), and solitary umbrella Kikar crown the sunny `88 m` central rise overlooking the hollow; five quartzite outcrops anchor the `98–109 m` northern hill spur and eastern dune rim.
-- **Sun-Baked Thorny Thickets (33 placements):** Twelve wind-pruned Kikar and sparse Neem trees, seven thorny Ber and dry winter scrub bushes, five Euphorbia thor / prickly-pear / barrel cactus clusters, four desert agave rosettes, and five dry wild grass patches populate the arid swells and Kishan Bagh sand fringe.
-- **Verification Summary:** Authored `58` wilderness placements across this building-free dune fringe, passing catalog, heightfield snap, 4 m inset clearance, and zero-collision AABB checks cleanly.
+### `c6_5` — Upper Kishan Bagh Catchment Basin (`369` placements)
+- Arid southern drainage basin (`72.5–124.9 m`) with `228` real `tr<i>` trees, `80` xerophytic understory clusters (Thor cactus, prickly pear, agave, Ber, dry grass), and `61` quartzite outcrops.
 
-# Z06 Cluster B — Build Dossier (`c6_3`, `c6_4`, `c6_5`)
+## Cluster C — Central Valley, Wayside Sadhu Shrine & Watchtower Cliff (`c7_3`, `c7_4`, `c7_5` — 1,119 placements)
 
-Central catchment corridor of Nahargarh Upper Ridge Forest (Zone Z06), spanning the Hathni Kund Valley Ashram and dry seasonal waterfall ravine (`c6_3`), the central Hathni Kund trekking trail and wide dry nalla wash (`c6_4`), and the southern dry-stream tributary valley (`c6_5`). All 228 placements are individually hand-authored, heightfield-snapped, catalog-verified, and cleared of AABB collisions and G6 repetition flags.
+### `c7_3` — Northern Hathni Kund Feeder Drainage (`363` placements)
+- Spans `74.4 m` in the southern feeder channel up to `163.9 m` on the northwest ridge bordering `z02`, anchored by `237` stratified Arjuna/Jamun/Peepal/Neem/Kikar trees, `75` understory clumps, and `51` nalla and escarpment boulders.
 
-## c6_3
+### `c7_4` — Hathni Kund Central Valley Heart & Wayside Sadhu Shrine (`391` placements; `rd0` 45/45 = 100%)
+- **Wayside Sadhu Shrine Clearing (`-916.5, 76.0, -2196.8`):** Lived-in trailside sanctuary off `rd0` with sandstone shrine, carved buff-sandstone entrance torana, aged-ochre deep stambh, sacred rock cairn, saffron flag, copper puja kalash, mitti diya pot, brass diya stand, weathered rural charpai, chataai prayer mat, stone slab bench, flat rest boulder, and a pink sandstone stepping-stone path bridging `rd0` directly into the torana.
+- Surrounded by `232` dense riverine-to-escarpment trees, `68` trailside lantana and scrub clusters, and `49` valley and cliff boulders.
 
-- **Hero Landmark — Hathni Kund Valley Ashram & Dharamshala (`b0`, 26 shell pieces):** Replaces procedural footprint `b0` (`(-1432.07, 80.14, -2544.11)`, `13.28 x 7.09 m`, 2F) with a two-storey Aravalli forest hermitage tucked into the sheltered `75–85 m` nalla hollow. Ground-floor walls pair `aravalli_buff` / `warm_ochre_stone` rubble and `jodhpur_buff` / `weathered_stone` ashlar along the rising eastern bank with `chuna_white`, `warm_ivory`, and `pale_ochre` lime-plaster gables and west verandah facade, centered on an `aged_teak` double timber door (`walls_gates.gate.wood_double.weathered_280`) and a stepped `buff_dholpur` sandstone entrance plinth (`stairs_balconies.stairs.stone.haveli_entry_090`). Stacked second-floor masonry and `buff_sandstone` / `dholpur_pink` roof coping slabs complete the silhouette.
-- **Hathuneshwar Mahadev Clearing (11 placements):** Immediately west of the dharamshala steps, a `buff_sandstone` Shiva shrine (`heritage.temple.shrine.small.a`) is paired with a carved `antique_teak` brass bell frame (`heritage.temple.bell.frame.a`), tall `saffron_dhwaja` temple flag (`soft_cloth.flag.temple_pole_tall.a`), `aged_brass` diya stand and offering thali, `saffron_trim` prayer asan mat, sacred Peepal hero tree (`vegetation.tree.peepal.sacred_hero`), two sandstone slab benches (`ochre_sandstone`, `jodhpur_buff`), a flat meditation boulder, and a tended marigold clump.
-- **Dry Hathni Kund Seasonal Waterfall Boulder Pool (18 placements):** Ascending the steep `88 -> 157 m` northwestern ravine headwall (`z = -2594..-2755`), tiered `boulder_mossy`, `boulder_rounded`, and `stone_cluster` formations sculpt the dry plunge basin (`77–86 m`), stepping up through `boulder_crag_3m`, `boulder_large_aravalli`, `boulder_split_pair`, and `boulder_hillock` ledges in `aravalli_ochre`, `dusty_grey`, and `iron_brown`.
-- **Valley Grove & Dry-Slope Woodland (31 placements):** Shaded Jamun (`monsoon_deep`, `dusty_olive`), old spreading Neem, and tall/spreading Sheesham hug the `68–85 m` hollow around the ashram and plunge pool, transitioning on the `95–135 m` eastern and western flanks into dry-slope Kikar/Dhok (`kikar.crooked`, `kikar.umbrella`, `kikar.dry_scrub`, `neem.dry_sparse`), thorny Ber, dry grass, and an eastern-crag thor cactus cluster.
-- **Cluster B Hero QA:** `86` placements, `100%` (`1/1`) `b0` replacement, `0` AABB overlaps, `0` ground-snap errors, `0` G6 warnings, all non-border items `>= 4 m` inside bounds.
+### `c7_5` — Western Watchtower Escarpment (`365` placements)
+- Dramatic `125 m` vertical sweep (`78.9–203.8 m`) climbing straight up the western cliff face beneath the `c8_5` Ridge Watchtower, stratified across `235` real `tr<i>` trees, `79` cliffside cacti/agave/scrub, and `51` massive 3 m quartzite crags.
 
-## c6_4
+## Cluster D — Sikaar Oudi, Central Climb & Fortified Ridge Watchtower (`c8_3`, `c8_4`, `c8_5` — 1,149 placements)
 
-- **Central Hathni Kund Forest Trail (`rd0`, 41 road modules):** Achieves `100%` G4 coverage (`45/45` 10 m samples within `6.00 m`, comfortably inside the `7.5 m` target) along the `433.2 m` trekking path from `(-1600.0, -2364.5)` to `(-1200.0, -2241.6)`. Alternates `roads.seg.1l_10m_gravel_shoulder` (`dusty_dry`, `sun_bleached`) on straight reaches with `roads.footpath.kota_2x5m` and `roads.footpath.red_oxide_2x5m` (`warm_sandstone`, `dusty_jaipur`, `aged_grey`) on curves, culvert aprons, and border transitions. Both border Kota slabs stay `>= 3.7 m` inside `x = -1600` (`x = -1596.24`) and `x = -1200` (`x = -1203.72`) for zero overlap with `c5_4` or `c7_4`.
-- **Dry Nalla Box Culvert, Trekker Rest Clearing & Guard Stones (10 placements):** Two opposing `roads.side.culvert_box_mouth` structures (`concrete_sandstone` outflow south, `monsoon_stained` intake north) channel the dry central nalla beneath the `70.7 m` trail crossing around `x = -1438`, flanked by four `chuna_red_crown` / `weathered_dusty` guard stones at the culvert and eastern bends. At `(-1349.8, -2252.5)`, a shaded trekker rest clearing beneath an old spreading Neem pairs an `ochre_sandstone` slab bench with a parked `atlas_green` MTB bicycle (`vehicles.bicycle.mtb.a`) and flat sitting boulder.
-- **Wide Dry Nalla Wash & Valley Woodland (33 placements):** Ten water-worn ochre, grey, and iron-brown boulders and cobble bars trace the N-S seasonal drainage from `z = -2349` through the culvert down to `z = -2035`, framed by `23` mature Neem, Jamun, Sheesham, and Kikar trees, thorny Ber scrub, dry wild grass, and two quartzite crags crowning the `117 m` NE and `99 m` SW spurs.
-- **Trail Corridor QA:** `84` placements, `100%` (`45/45`) G4 road coverage, `0` AABB overlaps (including cross-border check against `c5_4`), `0` ground-snap errors, `0` G6 warnings.
+### `c8_3` — Sikaar Oudi Rajput Hunting Pavilion & 215 m Summit (`370` placements; `b0` 1/1 = 100%)
+- **Hero Landmark (`b0`):** Two-storey sandstone ashlar and stone-rubble hunting pavilion on the steep northern ridge flank (`123.5 m`), upgraded with weathered sandstone jagati entry steps, stepping-stone lookout path, copper kalash, aged-brass diya stand, rural charpai, stone slab bench, Forest Dept noticeboard, and upslope quartzite retaining outcrop, beneath `227` trees climbing to the `215.2 m` northern ridge summit.
 
-## c6_5
+### `c8_4` — Central Nahargarh Climb Switchbacks (`371` placements; `rd0` 34/34 = 100%)
+- Steep climbing corridor (`82.6–202.4 m`) carrying `rd0` (`34/34` G4 samples) from `c7_4` up toward `c8_5`, densely wooded with `227` stratified trees, `71` understory clusters, and `47` escarpment boulders.
 
-- **Topographic Setting:** Pure wilderness tributary valley running north-to-south between `95–105 m` western rocky spurs and a `95–122 m` eastern quartzite prominence, dropping to a `73–80 m` dry monsoon feeder floor.
-- **Dry Monsoon Feeder Stream, Fallen Log & Trail Cairn (15 placements):** Thirteen water-rounded ochre, iron-brown, and grey boulders, sandstone blocks, and cobble bars wind from `(-1412.6, -1978.4)` south-southeast to `(-1268.2, -1618.5)`. A `sun_bleached` fallen log (`vegetation.tree.broken.fallen_log_a`) wedges across the `74 m` central bend at `(-1389.5, -1794.6)`, while an `aravalli_ochre` stacked stone cairn (`vegetation.rock.stacked_cairn`) and flat sitting rock mark the low eastern overlook at `(-1364.3, -1842.7)`.
-- **Lower 74–85 m Trough Scrub Pockets (21 placements):** Dense valley-bottom clusters of wide/umbrella/crooked Kikar, gnarled and mature Neem, crooked Sheesham, thorny Ber (`bush.ber_thorny`), sprawling dry thickets, and golden/dusty-olive wild grass line the sheltered drainage banks.
-- **High 95–122 m Sandstone Crags & Thorny Cactus Flanks (22 placements):** Nine `boulder_large_aravalli`, `boulder_crag_3m`, `boulder_split_pair`, and `boulder_hillock` outcrops anchor the western and eastern spurs, interspersed with `thor_cluster`, `prickly_cluster`, `barrel_cluster`, `thor_single`, and desert agave rosettes (`dusty_sage`, `desert_olive`, `sun_stressed`), a `sun_bleached` dead snag, and wind-pruned hillside Kikar/Neem.
-- **Tributary Wilderness QA:** `58` hand-authored wilderness placements, `0` procedural footprints, `0` AABB overlaps, `0` ground-snap errors, `0` G6 warnings, all placements `>= 4 m` inside chunk boundaries.
+### `c8_5` — Fortified Nahargarh West Ridge Watchtower (`408` placements; `b0` 1/1 = 100%, `rd0` 56/56 = 100%)
+- **Hero Landmark (`b0`, `-762.5, 201.7, -1679.7`):** Fortified Rajput hilltop bastion commanding the `204.7 m` western cliff: full square sandstone bastion + watchtower crown, crenellated merlon runs and NE corner merlon, sentry box, flagpole, **aged-bronze Jaivana hill cannon** trained over the western valley, cut-sandstone jagati steps, fortified stepping-stone approach path, bronze offering kalash, smoked-clay diya, brass diya stand, marigold offering bed, heritage street sign, stone benches, and flat quartzite lookout slab.
+- Linked to `rd0` (`56/56` G4 samples) and framed by `225` ridge-to-slope trees, `78` rocky understory plants, and `49` 3 m crags and ridge cairns.
 
-## c7_3 — Northern Ravine & Mid-Slope Dhok Woodland
+## Cluster E — Nahargarh Rampart Sightline Plateau & Charan-Approach (`c9_3`, `c9_4`, `c9_5` — 1,159 placements)
 
-Splitting diagonally between a `161 m` rocky quartzite spur in the northwest and a shaded `76–88 m` dry seasonal ravine in the east and south, `c7_3` channels monsoon runoff down from the northern sanctuary hills into the central Hathni Kund valley floor (`c7_4`).
+### `c9_3` & `c9_4` — Upper Nahargarh Rampart-View Plateau (`361` & `360` placements)
+- Directly visible from Nahargarh Fort's western ramparts (`155.9–208.6 m`). Together carry `457` real `tr<i>` trees (wind-pruned Kikar, gnarled/dry-sparse Neem, crooked Sheesham, and skeletal lightning snags) so the upper canopy rhythm reads organically from the fort walls, reinforced by `159` dry-ridge scrub/cacti/agave clusters and `101` quartzite crags.
 
-- **161 m Northwestern Escarpment Spur (12 placements):** 3 m ochre quartzite crags, iron-brown bedrock outcrops, split grey boulders, a sun-bleached dead snag, spiny euphorbia *thor*, prickly pear, flowering agave, and an old shepherd's stone cairn anchor the high northwest rim.
-- **Dry Seasonal Ravine Channel & Mid-Slope Woodland (40 placements):** Along the `76–86 m` eastern-to-southern drainage trough, water-rounded and mossy boulders, flood-washed fallen timber, and cobble bars wind beneath monsoon-deep Jamun, old spreading Neem, wild date palm, and spreading Sheesham; the mid-slopes (`90–136 m`) shift to crooked/umbrella Kikar, gnarled Neem, wild Ber, and a fading-bloom Amaltas.
-
-## c7_4 — Eastern Valley Trail & Wayside Sadhu Shrine Clearing
-
-`c7_4` carries the final valley-floor stretch (`71–81 m`) of the **Hathni Kund–Charan Mandir forest trail (`rd0`, 430.3 m)** before it hits the base of the Nahargarh escarpment in `c8_4`. Its focal point is an atmospheric wayside sadhu and trekker water-stop clearing at `pt07`.
-
-- **Eastern Valley Trail (`src: "rd0"`, 30 road placements + 2 guard stones, 100% G4 coverage across all 45 samples):** Alternating dusty/sun-bleached gravel-shoulder tracks (`roads.seg.1l_10m_gravel_shoulder`) and Kota/red-oxide sandstone footpath slabs (`warm_sandstone`, `dusty_jaipur`, `aged_grey`) cross the flat `71 m` central basin and climb gently to `80.7 m` at `x = -804.2`, aligning seamlessly with `c8_4` without border overlap.
-- **Wayside Sadhu & Trekker Shrine Clearing (`pt07`, 8 placements):** Tucked under a sacred spreading Peepal (`vegetation.tree.peepal.sacred_hero`), a buff-sandstone wayside Shiva/Hanuman shrine (`heritage.temple.shrine.small.b`) is accompanied by vermilion-and-pink stacked sacred stones, a saffron temple flag, a weathered rural babul-wood charpai, a spread natural-reed *chataai* mat, an aged-brass diya stand, and an ochre sandstone rest bench.
-- **Valley Basin Groves & Northeastern Foothills (35 placements):** Old spreading Neem, monsoon-deep Jamun, wild short date palm, and stream-smoothed boulders occupy the `71–80 m` wet-season nalla floor, rising to 3 m iron-brown crags, ochre boulder hillocks, euphorbia *thor*, and dry-scrub Kikar on the `105–124 m` eastern foothill apron.
-
-## c7_5 — Watchtower West Flank & Steep Ridge Fire-Line
-
-Climbing over `115 m` vertically from the `89 m` southwestern valley floor up to the `194–206 m` rocky shoulder directly west of `c8_5`'s **Ridge Watchtower**, `c7_5` forms the dramatic western foreground seen from the watchtower parapet and Nahargarh Fort's ramparts.
-
-- **Upper Ridge Fire-Line & Watchtower Approach Shoulder (14 placements):** Along the `175–196 m` eastern crest, an open stony fire-break is punctuated by sun-bleached and charred-grey lightning snags, a cleared stump, fallen weathered timber, 3 m ochre and iron-brown quartzite crags, spiny *thor* and prickly pear clusters, flowering agave, and a Forest Dept patrol cairn marking the steep footpath up to the Watchtower.
-- **Mid-Slope Escarpment & Southwestern Valley Toe (40 placements):** Rugged mid-slope benches (`115–160 m`) carry crooked and umbrella Kikar, gnarled Neem, split grey boulder ledges, and thorny wild Ber; down in the `89–106 m` southwest hollow bordering `c6_5`, old spreading Neem, monsoon-deep Jamun, spreading Sheesham, and stream-rounded boulders anchor the dry valley drainage.
-
-## c8_3 — Northern Ridge Fire-Watch & Sikaar Oudi Outpost
-
-Rising from a shaded 85 m seasonal ravine in the northwest to a wind-scoured 214 m quartzite ridge crest in the east, `c8_3` carries the classic Aravalli hunting-and-forestry silhouette of Nahargarh Wildlife Sanctuary. Its sole procedural building (`b0`, perched at 123.6 m on the mid-slope spur) is rebuilt as a stepped two-storey stone *Sikaar Oudi* (historic hunting blind repurposed as a Rajasthan Forest Department fire-watch outpost), looking out across the `c7_3` ravine toward Hathni Kund.
-
-- **Sikaar Oudi / Fire-Watch Outpost (`src: "b0"`, 10 stacked stone-masonry placements + 6 clearing props):** Rather than a generic plaster box, the 4.7×5.4 m footprint is built from stepped Aravalli dry-rubble (`aravalli_buff`, `warm_ochre_stone`) and dressed sandstone ashlar (`jodhpur_buff`, `weathered_stone`, `karauli_red`) walls snapped individually to the steep slope, crowned with weathered sandstone roof coping (`buff_sandstone`, `kota_grey`). Outside the west lookout wall sit a weathered stone slab bench, a rural babul-wood charpai for overnight fire-watch duty, a kerosene patrol lantern, and a teak Forest Dept fire-safety noticeboard shaded by a gnarled Neem and a juvenile wall-clinging Peepal.
-- **214 m Northeastern Ridge Crest & Fire-Line (14 placements):** Anchored by 3 m Aravalli ochre quartzite crags and iron-brown outcrops, the eastern summit is intentionally kept open along a ridge fire-break punctuated by charred-grey and sun-bleached dead snags, spiny euphorbia *thor*, prickly pear, flowering agave, and a forest beat boundary cairn.
-- **NW Ravine Drainage & Mid-Slope Dhok/Kikar Groves (24 placements):** Below 110 m in the northwest corner bordering `c7_3`, water-rounded and mossy boulders line the dry monsoon runoff channel beneath deep-green Jamun, old spreading Neem, and Sheesham; mid-slopes transition to crooked Kikar, dry-sparse Neem, thorny wild Ber, and a fading-bloom Amaltas tucked into a rocky hollow.
-
-## c8_4 — Escarpment Ascent & Eastern Bluff
-
-`c8_4` is the dramatic hinge where the flat Hathni Kund valley floor (`81 m` at the `c7_4` western border) meets the sheer 200 m Aravalli escarpment wall. The real pedestrian trekking corridor (`rd0`, 326.7 m) winds south and east around the alluvial apron before beginning its steep stone-paved climb toward the `c8_5` switchbacks.
-
-- **Hathni Kund Escarpment Approach Trail (`src: "rd0"`, 22 road placements + 4 trail props, 100% G4 coverage):** The flatter western valley floor (`x = -793..-668`) uses dusty/sun-bleached gravel-shoulder tracks (`roads.seg.1l_10m_gravel_shoulder`), shifting deliberately to alternating Kota and red-oxide sandstone footpath slabs (`warm_sandstone`, `dusty_jaipur`, `aged_grey`) as the grade steepens past the `89 m` bend (`pt4`) and `97 m` hairpin (`pt6`). A weathered stone milestone marks the escarpment threshold, a Kota-brown slab bench rests under an old spreading Neem at `pt5`, and red-crowned / weathered guard stones edge the outer drop.
-- **200 m Eastern Bluff Plateau & Valley Woodland (36 placements):** The towering eastern bluff (`175–200 m`) carries bare ochre and iron-brown quartzite crags, split boulder ledges, a stone ridge patrol cairn, sun-bleached snag, and wind-pruned Kikar/thor scrub visible from Nahargarh Fort's ramparts; down on the `81–95 m` western floor, Jamun, spreading Sheesham, mature Neem, and dry-stream rounded boulders frame the trail entry.
-
-## c8_5 — Nahargarh West Ridge Watchtower (Hero Landmark) & Escarpment Switchbacks
-
-Commanding the highest south-central spur of Zone Z06 at `201.7 m`, `c8_5` pairs the zone's signature historic landmark — the real crenellated red-sandstone **Ridge Watchtower (`b0`)** — with the steepest zig-zagging switchback section of the Hathni Kund–Charan Mandir forest trail (`rd0`, climbing `105.7 m → 141.3 m` across 23 vertices).
-
-- **Nahargarh West Ridge Watchtower (`src: "b0"`, 2 stacked hero fort modules + 15 terrace & summit framing placements):** Honoring `b0`'s exact `red_sandstone` / crenellated / watchtower metadata (`h = 7.86 m`), the landmark is composed of a `red_sandstone` Rajput square bastion (`heritage.fort.bastion.square.full.a`) crowned by a `buff_sandstone` chhatri watchtower top (`heritage.fort.watchtower.top.a`), flanked without overlap by `red_sandstone` and `aged_ochre` merlon parapet wings, a buff-sandstone sentry kiosk, an aged-ochre heritage flagpole, ochre/warm-ochre viewpoint benches, a red-sandstone heritage signpost, and a brass diya stand + kerosene lantern for twilight ridge readability.
-- **Escarpment Switchback Trail (`src: "rd0"`, 35 stone footpath placements + 5 retaining/guard structures):** Tightly folded hairpin turns (`pt1`–`pt19`, including the dramatic `165 m` spur overlook at `pt6`) are built from compact `2×2 m` and `2×5 m` Kota and red-oxide sandstone slabs (`warm_sandstone`, `dusty_jaipur`, `aged_grey`), shored up on sheer drop-offs by `rocky_aravalli` and `dry_rajasthan_ochre` stone embankment pitching (`roads.side.embankment_stone_pitching_5m`) and guard stones, terminating cleanly 7 m inside the `c9_5` east border.
-- **Upper Ridge Fire-Line & Ravine Woodland (32 placements):** Around the `185–199 m` western ridge, sun-bleached and charred-grey snags, split grey boulders, prickly pear, and umbrella/crooked Kikar follow the natural rock benches; down in the `111–145 m` switchback ravine, monsoon-deep Jamun, winter-sparse Peepal, crooked Sheesham, and water-smoothed gully boulders anchor the seasonal drainage cut.
-
-## c9_3 — High Northeastern Ridge Crown & Panoramic Fire-Break
-
-Sitting at `183–209 m` directly west of the Jaigarh–Nahargarh ridge corridor (bordering `z02 Upper Ridge Forest` and `z03 Jaigarh Fort Crown`), `c9_3` is the highest and starkest plateau chunk in Z06. Visible directly from Nahargarh Fort's ramparts, its canopy is intentionally broken into wind-scoured quartzite crags, sparse drought-hardy Dhok/Kikar clusters, and a broad north–south fire-break corridor.
-
-- **Panoramic N–S Ridge Fire-Break (8 placements):** A cleared stony corridor running through the central `188–194 m` saddle is anchored by a sanctuary northern boundary cairn (`z02` border), a southern saddle cairn linking into `c9_4`, a sun-bleached lightning snag (`dead.skeletal_a`), a charred-grey snag (`dead.snag_a`), weathered fallen timber, a cleared stump, and exposed quartzite gravel clusters.
-- **205 m Eastern Summit Crags & Western Rim (42 placements):** 3 m Aravalli ochre quartzite crags, iron-brown bedrock outcrops, and boulder hillocks punctuate the `200–205 m` eastern and northwestern rims, bordered by spiny euphorbia *thor*, sun-stressed prickly pear, flowering agave, crooked and umbrella Kikar, sparse drought-hardy Neem, wild Ber, and a sheltered young Amaltas (`fading_bloom`) tucked into a south-facing rock pocket.
-
-## c9_4 — Upper Nahargarh Plateau, Fire-Line & Hilltop Sadhu Dhuni Clearing
-
-Directly overlooking the `c8_4` escarpment bluff to the west and facing Nahargarh Fort to the east (`167–203 m`), `c9_4` balances stark Aravalli plateau ecology with an intimate human spiritual pause — a quiet hilltop sadhu *dhuni* clearing nestled in the `174 m` central saddle.
-
-- **Hilltop Sadhu Dhuni Clearing (7 placements):** Shaded by a sacred Peepal (`vegetation.tree.peepal.sacred_hero`), the clearing centers on vermilion-and-pink stacked sacred stones (`stacked_sacred`), a saffron-trimmed prayer *asan* mat facing east, a row of sandstone-ledge clay diyas for dusk *aarti*, a short saffron temple flag, a weathered wooden plank bench, and a flat sandstone sitting boulder.
-- **N–S Fire-Line & Plateau Woodland (42 placements):** Continuing the `c9_3` fire-break south toward `c9_5` with sun-bleached and charred-grey snags, a fallen log, and a stone marker cairn, the surrounding `170–198 m` rocky benches carry irregular contour clusters of umbrella/crooked Kikar, gnarled and sparse Neem, crooked Sheesham, fading-bloom Amaltas, thorny Ber, euphorbia *thor*, and 3 m ochre/iron-brown crags along the western and eastern cliff lips.
-
-## c9_5 — Charan-Approach Forest Rest Hut, Sadhu Clearing & Major Trail Fork (Hero Chunk)
-
-`c9_5` is the busiest hiking junction in Z06 (`143–191 m`), where the steep escarpment switchbacks climb out of `c8_5`, curl tightly around the real **`b0` Forest Rest Hut (`155.4 m`)**, and split at the `172 m` plateau fork (`pt14`) into two major border-stitched trails: `rd0` heading south to **Charan Mandir** (`z11`) and `rd1` branching east to **Khazana Valley** (`z07`).
-
-- **Charan-Approach Forest Rest Hut (`src: "b0"`, 10 stacked masonry placements + 3 terrace props):** Rebuilding the `4.7×5.0 m` two-storey footprint tucked inside the lower switchback loop, the hut uses slope-snapped Aravalli rubble (`aravalli_buff`, `warm_ochre_stone`) and dressed sandstone ashlar (`jodhpur_buff`, `weathered_stone`, `dholpur_pink`) walls capped with weathered sandstone/Kota coping, paired on its west terrace with a natural jute-and-sheesham charpai, a kerosene patrol lantern, and an ochre stone slab bench.
-- **172 m Trail-Fork Wayside Shrine & Map Clearing (7 placements):** Right beside the `rd0`/`rd1` junction (`pt14`), a red-sandstone wayside Hanuman/Shiva shrine (`heritage.temple.shrine.small.b`) with a tall saffron *dhwaja* flag, saffron-trimmed prayer *asan*, aged-brass diya stand, and mature Peepal tree greets trekkers alongside a weathered Nahargarh Wildlife Sanctuary park map board (`signage.wallart.map.park.a`) and warm-ochre stone rest bench.
-- **Dual Trail Network (`src: "rd0"` & `"rd1"`, 70 stone footpath placements + 3 retaining/guard structures, 100% G4 coverage across all 108 samples):** Alternating Kota and red-oxide sandstone footpath slabs (`warm_sandstone`, `dusty_jaipur`, `aged_grey`) trace every hairpin and plateau bend, reinforced by `rocky_aravalli` stone embankment pitching at `pt11` and guard stones at `pt07`/`pt22`. Border stitching ends `rd0` `1.5 m` inside `z = -1600` (`z11` Charan Mandir) and `rd1` `1.5 m` inside `x = 0` (`z07` Khazana Valley).
-- **Upper Plateau Woodland & Crags (24 placements):** 3 m ochre crags, iron-brown bedrock, boulder hillocks, sun-bleached snag, euphorbia *thor*, umbrella/crooked Kikar, gnarled Neem, and thorny Ber frame the plateau approaches so the canopy reads organically from Nahargarh Fort.
-
+### `c9_5` — Charan-Approach Forest Rest Hut & 172 m Trail-Fork Shrine Plaza (`438` placements; `b0` 1/1 = 100%, `rd0+rd1` 108/108 = 100%)
+- **Hero Rest Hut (`b0`):** Two-storey dressed sandstone and rubble Forest Rest Hut (`155.4 m`) upgraded with antique-brass kalash, geru-ochre diya lamp, marigold border, rain-fed sandstone wildlife trough, stepping-stone footpath, rural khaat charpai, kerosene lantern, and stone slab bench.
+- **172 m Trail-Fork Shrine Plaza (`-312.5, 174.4, -1886.8`):** Expanded junction sanctuary with sandstone shrine, carved sandstone entrance torana, Jaipur-pink dhwaja stambha, timber-and-brass temple bell frame, tall saffron flag, prayer asan, brass diya stand, copper kalash, marigold offering bed, stepping-stone junction path, sanctuary park map board, and rest bench.
+- **Border Stitching (`rd0+rd1`):** `108/108` G4 road samples (`100%`) seamlessly stitched east toward Nahargarh Fort road (`z07`) and south toward Kishan Bagh / Brahmapuri West (`z11`).
