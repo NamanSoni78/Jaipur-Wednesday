@@ -1,0 +1,171 @@
+{
+  "id": "walls_gates.pillar.pilaster_wall.plain_180",
+  "label": "Engaged Wall Pilaster (1.8m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "pillar",
+    "pilaster",
+    "wall_pier",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    1.8,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_pink_fresh_a",
+      "color": "#f2c6ce",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#b0a89c",
+      "roughness": 0.93,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#d4cec2",
+      "roughness": 0.87,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e89aa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ece6d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_sand",
+      "partColors": [
+        "#d6a44e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dholpur_stone",
+      "partColors": [
+        "#c88e72",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal_trim",
+      "partColors": [
+        "#4e8a8b",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.22,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        1.5,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.97,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.08,
+        0.42
+      ],
+      "pos": [
+        0,
+        1.76,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        1.72,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.86,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.08,
+        0.42
+      ],
+      "pos": [
+        0,
+        1.76,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        1.8,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Structural engaged boundary-wall pilaster (1.8m H x 34cm pier) placed every 3-6m along Jaipur compound walls to stiffen 230mm brickwork."
+}

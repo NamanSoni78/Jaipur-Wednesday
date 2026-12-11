@@ -1,0 +1,287 @@
+{
+  "id": "walls_gates.pillar.with_lamp.sandstone_lantern_250",
+  "label": "Sandstone Pillar with Glowing Lantern (2.5m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "pillar",
+    "lamp",
+    "lighting",
+    "emissive",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.62,
+    2.5,
+    0.62
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/sandstone_pink_carved_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#d0cabd",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "color": "#2a2e32",
+      "roughness": 0.48,
+      "metalness": 0.85
+    },
+    {
+      "color": "#fff5d8",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffca78",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e89aa8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ece6d8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sandstone",
+      "partColors": [
+        "#cf9274",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre",
+      "partColors": [
+        "#d6a44e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.2,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        1.8,
+        0.52
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.08,
+        0.62
+      ],
+      "pos": [
+        0,
+        2.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.1,
+        0.09
+      ],
+      "pos": [
+        0,
+        2.125,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.22,
+        0.2
+      ],
+      "pos": [
+        0,
+        2.28,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.24,
+        0.03
+      ],
+      "pos": [
+        -0.1,
+        2.28,
+        0.1
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.24,
+        0.03
+      ],
+      "pos": [
+        -0.1,
+        2.28,
+        -0.1
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.19,
+        0.11
+      ],
+      "pos": [
+        0,
+        2.445,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        2.08,
+        0.52
+      ],
+      "pos": [
+        0,
+        1.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.08,
+        0.62
+      ],
+      "pos": [
+        0,
+        2.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.24,
+        0.22
+      ],
+      "pos": [
+        0,
+        2.28,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        2.08,
+        0.52
+      ],
+      "pos": [
+        0,
+        1.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.24,
+        0.22
+      ],
+      "pos": [
+        0,
+        2.26,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      2.3,
+      0.0
+    ]
+  },
+  "notes": "Jaipur compound gate pillar topped with a warm emissive lantern gate lamp (2.5m H). Includes lightEmit anchor for Part-2 night street lighting."
+}

@@ -1,0 +1,296 @@
+{
+  "id": "walls_gates.pillar.sandstone_carved.pyramid_220",
+  "label": "Carved Sandstone Pyramid-Cap Pillar (2.2m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "pillar",
+    "sandstone",
+    "heritage",
+    "carved",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.66,
+    2.2,
+    0.66
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/sandstone_pink_carved_a",
+      "color": "#ffffff",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_buff_a",
+      "color": "#e4c49e",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a89886",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dholpur_pink",
+      "partColors": [
+        "#ffffff",
+        "#e6c4a8",
+        null
+      ]
+    },
+    {
+      "name": "jodhpur_buff",
+      "partColors": [
+        "#e8caa0",
+        "#d4b282",
+        null
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#c87e6a",
+        "#b46e5a",
+        null
+      ]
+    },
+    {
+      "name": "aged_patina",
+      "partColors": [
+        "#bfa894",
+        "#a8927e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.16,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.12,
+        0.58
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        1.5,
+        0.5
+      ],
+      "pos": [
+        0,
+        1.03,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        1.42,
+        0.07
+      ],
+      "pos": [
+        -0.23,
+        1.03,
+        0.23
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        1.42,
+        0.07
+      ],
+      "pos": [
+        -0.23,
+        1.03,
+        -0.23
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.07,
+        0.58
+      ],
+      "pos": [
+        0,
+        1.815,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.09,
+        0.66
+      ],
+      "pos": [
+        0,
+        1.895,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.3168,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.07,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.22,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        1.56,
+        0.5
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.12,
+        0.66
+      ],
+      "pos": [
+        0,
+        1.86,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.225,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.07,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        1.9,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.95,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.225,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.07,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "capTop": [
+      0.0,
+      2.2,
+      0.0
+    ]
+  },
+  "notes": "Carved Dholpur/Karauli sandstone heritage gate pillar (2.2m H) with stepped plinth, chamfered ribs, corbel cornice, and pyramid finial. Reference: Civil Lines & Rambagh Road heritage bungalows."
+}
