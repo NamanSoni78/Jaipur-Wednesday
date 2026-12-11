@@ -1,14 +1,8 @@
 /**
  * materials.ts — atlas-driven SHARED materials (one instance per layer,
- * SPEC-ENGINE §6). Per-building / per-road tile UV offsets are baked by the
- * worker, so a single material serves every chunk.
- *
- * Look-dev note: every tunable intensity lives here or in sky.ts presets so
- * the orchestrator can re-grade the game from one place.
- *
- * Deviation (documented in work/report-C.md): roofs get their OWN material
- * bound to the roof atlas — the engine spec's material list never assigned a
- * material to the roof caps, and a single facade texture cannot serve both.
+ * SPEC-ENGINE §6 + W32 V2 GTA-6 Tactile Terrain & Asphalt Overhaul).
+ * Per-building / per-road tile UV offsets are baked by the worker, so a single
+ * material serves every chunk.
  */
 
 import * as THREE from "three";
@@ -33,7 +27,77 @@ export interface MaterialLibrary {
   dispose: () => void;
 }
 
-const BULB_BASE = 1.6;
+const BULB_BASE = 1.85;
+
+/**
+ * W32 V2: Zero-extra-draw-call procedural world-space micro-detail for terrain
+ * and roads. Breaks up flat muddy ground blankets into Aravalli ochre sand,
+ * dry Rajasthan scrub patches, and steep-slope weathered quartzite-granite
+ * strata; adds sun-worn asphalt aggregate + wheel-track wear to roads.
+ */
+function attachTerrainMicroDetail(
+  mat: THREE.MeshStandardMaterial,
+  isRoad: boolean,
+): void {
+  mat.customProgramCacheKey = () => (isRoad ? "w32-road-micro-v2" : "w32-ground-micro-v2");
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      `varying vec3 vW32Pos;\nvarying vec3 vW32Norm;\n` +
+      shader.vertexShader.replace(
+        "#include <worldpos_vertex>",
+        `#include <worldpos_vertex>
+         vW32Pos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+         vW32Norm = normalize(mat3(modelMatrix) * objectNormal);`,
+      );
+
+    const fragPatch = isRoad
+      ? `#include <color_fragment>
+         {
+           // Sun-worn Jaipur asphalt aggregate grain + dual wheel-track tonal wear
+           vec2 p = vW32Pos.xz;
+           float macroW = sin(p.x * 0.14 + p.y * 0.11) * cos(p.x * 0.09 - p.y * 0.17);
+           float agg1   = sin(p.x * 4.7 + p.y * 5.3) * cos(p.x * 6.1 - p.y * 4.3);
+           float agg2   = sin(p.x * 13.7 - p.y * 11.3) * cos(p.x * 15.1 + p.y * 12.9);
+           float grit   = macroW * 0.055 + agg1 * 0.042 + agg2 * 0.028;
+           diffuseColor.rgb *= (1.0 + grit);
+           // Sun-faded asphalt floor guard (Bible c29: never pure #111111 black)
+           float lum = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+           if (lum < 0.055) {
+             vec3 sunWorn = vec3(0.068, 0.064, 0.059) * (1.0 + grit * 1.4);
+             diffuseColor.rgb = mix(diffuseColor.rgb, max(diffuseColor.rgb, sunWorn), 0.72);
+           }
+         }`
+      : `#include <color_fragment>
+         {
+           // Aravalli multi-scale mineral grit, dry scrub mottling & steep-slope quartzite rock
+           vec2 p = vW32Pos.xz;
+           float macroS = sin(p.x * 0.022 + p.y * 0.019) * cos(p.x * 0.015 - p.y * 0.026);
+           float medS   = sin(p.x * 0.13 - p.y * 0.11 + macroS * 2.0) * cos(p.x * 0.17 + p.y * 0.09);
+           float fineG  = sin(p.x * 2.9 + p.y * 3.7) * cos(p.x * 4.1 - p.y * 2.3);
+           float microG = sin(p.x * 9.3 - p.y * 8.1) * cos(p.x * 10.7 + p.y * 9.9);
+
+           // Warm Aravalli ochre sand vs dry olive-sage Rajasthan scrub variation
+           vec3 ochreSand = vec3(0.46, 0.34, 0.21);
+           vec3 dryScrub  = vec3(0.18, 0.22, 0.12);
+           float scrubMask = smoothstep(0.15, 0.72, macroS * 0.65 + medS * 0.35);
+           diffuseColor.rgb = mix(diffuseColor.rgb, mix(ochreSand, dryScrub, scrubMask), 0.24);
+
+           // Steep-slope weathered Aravalli quartzite-granite strata (Nahargarh / Jaigarh hills)
+           float slope = 1.0 - clamp(abs(vW32Norm.y), 0.0, 1.0);
+           float rockMask = smoothstep(0.12, 0.42, slope);
+           float strata = 0.84 + 0.22 * sin(vW32Pos.y * 0.85 + macroS * 3.2) + 0.10 * fineG;
+           vec3 quartzite = vec3(0.32, 0.26, 0.21) * strata;
+           diffuseColor.rgb = mix(diffuseColor.rgb, quartzite, rockMask * 0.68);
+
+           // Tactile mineral micro-grit
+           diffuseColor.rgb *= (1.0 + medS * 0.065 + fineG * 0.055 + microG * 0.035);
+         }`;
+
+    shader.fragmentShader =
+      `varying vec3 vW32Pos;\nvarying vec3 vW32Norm;\n` +
+      shader.fragmentShader.replace("#include <color_fragment>", fragPatch);
+  };
+}
 
 function loadTexture(
   url: string,
@@ -48,8 +112,6 @@ function loadTexture(
       url,
       (tex) => {
         tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-        // Atlas UVs are wrapped into single tiles by the worker -> clamp;
-        // standalone tileable maps (waterNormal) use RepeatWrapping.
         const wrap = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
         tex.wrapS = wrap;
         tex.wrapT = wrap;
@@ -104,12 +166,12 @@ export async function createMaterialLibrary(
     roughnessMap: facadeRough ?? undefined,
     emissiveMap: facadeEmissive ?? undefined,
     emissive: new THREE.Color(0xffffff),
-    emissiveIntensity: 0.45, // golden-hour default; driven by sky anchors
+    emissiveIntensity: 0.45,
     vertexColors: true,
     roughness: 1.0,
     metalness: 0.0,
   });
-  if (buildings.normalMap) buildings.normalScale.set(1.35, 1.35);
+  if (buildings.normalMap) buildings.normalScale.set(1.45, 1.45);
 
   const roofs = new THREE.MeshStandardMaterial({
     name: "roofs",
@@ -119,30 +181,32 @@ export async function createMaterialLibrary(
     roughness: 0.95,
     metalness: 0.0,
   });
-  if (roofs.normalMap) roofs.normalScale.set(1.0, 1.0);
+  if (roofs.normalMap) roofs.normalScale.set(1.1, 1.1);
 
   const roads = new THREE.MeshStandardMaterial({
     name: "roads",
     map: roadAlbedo ?? undefined,
     normalMap: roadNormal ?? undefined,
     vertexColors: true,
-    roughness: 0.89,
+    roughness: 0.86,
     metalness: 0.0,
     polygonOffset: true,
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2,
   });
-  if (roads.normalMap) roads.normalScale.set(1.1, 1.1);
+  if (roads.normalMap) roads.normalScale.set(1.2, 1.2);
+  attachTerrainMicroDetail(roads, true);
 
   const ground = new THREE.MeshStandardMaterial({
     name: "ground",
     map: groundAlbedo ?? undefined,
     normalMap: groundNormal ?? undefined,
     vertexColors: true,
-    roughness: 1.0,
+    roughness: 0.98,
     metalness: 0.0,
   });
-  if (ground.normalMap) ground.normalScale.set(0.9, 0.9);
+  if (ground.normalMap) ground.normalScale.set(1.05, 1.05);
+  attachTerrainMicroDetail(ground, false);
 
   const treeTrunk = new THREE.MeshStandardMaterial({
     name: "treeTrunk",
@@ -152,7 +216,7 @@ export async function createMaterialLibrary(
   });
   const treeCanopy = new THREE.MeshStandardMaterial({
     name: "treeCanopy",
-    color: 0x4b6339, // W32 Bible c35 Neem Canopy Olive // arid-green canopy tint (matches golden-hour grade)
+    color: 0x4b6339, // W32 Bible c35 Neem Canopy Olive
     roughness: 0.9,
     metalness: 0,
   });
@@ -164,20 +228,20 @@ export async function createMaterialLibrary(
   });
   const bulb = new THREE.MeshStandardMaterial({
     name: "bulb",
-    color: 0xffd9a0,
-    emissive: new THREE.Color(0xffaa44),
-    emissiveIntensity: BULB_BASE, // sky adds anchor lightsI on top
-    roughness: 0.4,
+    color: 0xffd596,
+    emissive: new THREE.Color(0xff9f38), // Warm Jaipur 2200K sodium-vapor lamp glow
+    emissiveIntensity: BULB_BASE,
+    roughness: 0.35,
   });
   const tank = new THREE.MeshStandardMaterial({
     name: "tank",
-    color: 0x14161a, // black Sintex rooftop tank
+    color: 0x14161a,
     roughness: 0.55,
     metalness: 0.1,
   });
   const chhatri = new THREE.MeshStandardMaterial({
     name: "chhatri",
-    color: 0xc98d6d, // sandstone dome
+    color: 0xc98d6d,
     roughness: 0.85,
     metalness: 0,
   });

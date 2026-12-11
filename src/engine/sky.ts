@@ -359,29 +359,28 @@ function sampleHorizonFogColor(
   const compress = (v: number) => v / (1 + v * 0.55);
   out.setRGB(compress(r), compress(g), compress(b), THREE.LinearSRGBColorSpace);
 
-  // W32: Daytime Aravalli atmospheric perspective — subtle cool azure-ochre
-  // aerial scatter so 4-8 km hills layer cleanly against the sky without stark edges
-  const dayWeight = smoothstep(14, 34, elevationDeg);
+  // W32 V2: Daytime Aravalli atmospheric perspective — luminous cerulean-azure
+  // aerial scatter so 4-8 km Nahargarh/Aravalli ridges layer cleanly without murk
+  const dayWeight = smoothstep(16, 36, elevationDeg);
   if (dayWeight > 0.001) {
-    const aravalliDay = new THREE.Color(0xaec4d8);
-    out.lerp(aravalliDay, dayWeight * 0.28);
+    const aravalliDay = new THREE.Color(0x8bb9de);
+    out.lerp(aravalliDay, dayWeight * 0.56);
   }
 
-  // W32: Golden-hour / dawn Aravalli rose-apricot dust haze (0..22 deg)
-  const lowSunWeight = (1 - smoothstep(5, 24, elevationDeg)) * smoothstep(-3, 4, elevationDeg);
+  // W32 V2: GTA-6 Golden-hour / dawn coral-apricot & dusty-rose haze (0..22 deg)
+  const lowSunWeight = (1 - smoothstep(6, 24, elevationDeg)) * smoothstep(-3, 4, elevationDeg);
   if (lowSunWeight > 0.001) {
-    const warmHorizon = new THREE.Color(0xe2ad86);
-    out.lerp(warmHorizon, lowSunWeight * 0.52);
+    const warmHorizon = new THREE.Color(0xe8976a);
+    out.lerp(warmHorizon, lowSunWeight * 0.62);
   }
 
-  // Smooth blend into deep night indigo below the horizon
+  // Smooth blend into deep midnight-indigo + whisper of warm Jaipur city haze
   const nightBlend = 1 - smoothstep(-6, 3, elevationDeg);
   if (nightBlend > 0.001) {
-    const nightCol = new THREE.Color(nightFogHex);
+    const nightCol = new THREE.Color(0x070d1c);
     out.lerp(nightCol, nightBlend);
-    // Warm Jaipur sodium-vapor city dome glow along the night horizon
-    const cityGlow = new THREE.Color(0x7c502b);
-    out.lerp(cityGlow, nightBlend * 0.19);
+    const cityGlow = new THREE.Color(0x1f1718);
+    out.lerp(cityGlow, nightBlend * 0.16);
   }
   return out;
 }
@@ -579,18 +578,89 @@ export function skySunDirection(hours: number, out: THREE.Vector3): { elevationD
  * so the dome's physical output stays in a clean ACES/bloom range at game
  * exposures (~1.05..1.12) without clipping the sky into white soup.
  */
-function attachSkyExposureUniform(skyMesh: Sky, initialExposure: number): { value: number } {
-  const uniform = { value: initialExposure };
+interface SkySculptUniforms {
+  exposure: { value: number };
+  dayFactor: { value: number };
+  goldenFactor: { value: number };
+  nightFactor: { value: number };
+}
+
+function attachSkyExposureUniform(skyMesh: Sky, initialExposure: number): SkySculptUniforms {
+  const exposure = { value: initialExposure };
+  const dayFactor = { value: 0.0 };
+  const goldenFactor = { value: 1.0 };
+  const nightFactor = { value: 0.0 };
   const mat = skyMesh.material as THREE.ShaderMaterial;
-  mat.uniforms.uSkyExposure = uniform;
+  mat.uniforms.uSkyExposure = exposure;
+  mat.uniforms.uDayFactor = dayFactor;
+  mat.uniforms.uGoldenFactor = goldenFactor;
+  mat.uniforms.uNightFactor = nightFactor;
+
+  const skySculptSnippet = `
+    vec3 w32Sky = texColor * uSkyExposure;
+    // Softly compress blown-out solar disc / Mie halo so golden hour never clips to a yellow blob
+    w32Sky = w32Sky / (vec3(1.0) + max(w32Sky - vec3(1.6), vec3(0.0)) * 0.42);
+
+    float w32Elev = clamp(direction.y, 0.0, 1.0);
+    float w32SunDot = max(dot(direction, vSunDirection), 0.0);
+
+    // 1. Crisp Rajasthan Day Sky: deep cerulean-cobalt zenith -> luminous azure horizon (no milky white seam)
+    if (uDayFactor > 0.001) {
+      vec3 dayHoriz  = vec3(0.32, 0.54, 0.80);
+      vec3 dayMid    = vec3(0.13, 0.36, 0.72);
+      vec3 dayZenith = vec3(0.035, 0.14, 0.40);
+      vec3 dayGrad = mix(dayHoriz, dayMid, smoothstep(0.0, 0.26, w32Elev));
+      dayGrad = mix(dayGrad, dayZenith, smoothstep(0.20, 0.85, w32Elev));
+      w32Sky = mix(w32Sky, dayGrad, uDayFactor * 0.72);
+    }
+
+    // 2. GTA-6 Signature Golden Hour Sky: coral-apricot horizon -> dusty rose -> twilight cobalt
+    if (uGoldenFactor > 0.001) {
+      vec3 goldHoriz  = vec3(1.10, 0.45, 0.21);
+      vec3 goldRose   = vec3(0.54, 0.24, 0.34);
+      vec3 goldMid    = vec3(0.16, 0.21, 0.44);
+      vec3 goldZenith = vec3(0.04, 0.09, 0.25);
+      vec3 goldGrad = mix(goldHoriz, goldRose, smoothstep(0.0, 0.17, w32Elev));
+      goldGrad = mix(goldGrad, goldMid, smoothstep(0.13, 0.40, w32Elev));
+      goldGrad = mix(goldGrad, goldZenith, smoothstep(0.32, 0.82, w32Elev));
+      // Warm directional sunset Mie glow near the solar azimuth without blinding blow-out
+      float sunBand = pow(w32SunDot, 4.0) * (1.0 - smoothstep(0.0, 0.42, w32Elev));
+      float sunCore = pow(w32SunDot, 42.0) * (1.0 - smoothstep(0.0, 0.28, w32Elev));
+      goldGrad += vec3(1.12, 0.50, 0.18) * sunBand * 0.45 + vec3(1.35, 0.80, 0.42) * sunCore * 0.50;
+      w32Sky = mix(w32Sky, goldGrad, uGoldenFactor * 0.76);
+    }
+
+    // 3. Deep Midnight-Indigo Night Sky + tight low-altitude 2200K Jaipur city-dome ribbon
+    if (uNightFactor > 0.001) {
+      vec3 nightBelow  = vec3(0.004, 0.008, 0.018); // deep velvet midnight below horizon
+      vec3 nightHoriz  = vec3(0.015, 0.020, 0.042); // dark slate-indigo horizon base
+      vec3 nightMid    = vec3(0.008, 0.018, 0.056); // royal twilight navy
+      vec3 nightZenith = vec3(0.002, 0.005, 0.018); // deep midnight indigo
+      vec3 nightGrad = mix(nightHoriz, nightMid, smoothstep(0.0, 0.18, w32Elev));
+      nightGrad = mix(nightGrad, nightZenith, smoothstep(0.14, 0.58, w32Elev));
+      // Subtle, low-altitude warm Jaipur sodium light dome tightly hugging the horizon (0..5 deg)
+      float cityRibbon = exp(-abs(direction.y - 0.012) * 32.0) * smoothstep(-0.03, 0.005, direction.y);
+      nightGrad += vec3(0.062, 0.030, 0.012) * cityRibbon;
+      // Keep below-horizon dark so distant silhouettes never float over a bright floor
+      nightGrad = mix(nightBelow, nightGrad, smoothstep(-0.04, 0.01, direction.y));
+      w32Sky = mix(w32Sky, nightGrad, uNightFactor * 0.96);
+    }
+
+    gl_FragColor = vec4( w32Sky, 1.0 );
+  `;
+
   mat.fragmentShader =
-    `uniform float uSkyExposure;\n` +
+    `uniform float uSkyExposure;
+uniform float uDayFactor;
+uniform float uGoldenFactor;
+uniform float uNightFactor;
+` +
     mat.fragmentShader.replace(
       "gl_FragColor = vec4( texColor, 1.0 );",
-      "gl_FragColor = vec4( texColor * uSkyExposure, 1.0 );",
+      skySculptSnippet,
     );
   mat.needsUpdate = true;
-  return uniform;
+  return { exposure, dayFactor, goldenFactor, nightFactor };
 }
 
 export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3): SkySystem {
@@ -635,27 +705,86 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   const hemi = new THREE.HemisphereLight(0xffe2be, 0x3b2c22, 0.62);
   group.add(hemi);
 
-  // --- stars (2000 pts, radius 3500 dome, opacity = night factor) ---
+  // --- W32 V2 Pinpoint Blackbody Starfield (1350 stars, circular Gaussian, horizon extinction) ---
+  const STAR_COUNT = 1350;
   const starGeo = new THREE.BufferGeometry();
-  const starPos = new Float32Array(2000 * 3);
-  for (let i = 0; i < 2000; i++) {
-    const u = Math.random();
-    const v = Math.random() * 0.9 + 0.05; // keep above horizon-ish
-    const theta = u * Math.PI * 2;
-    const phi = Math.acos(2 * v - 1);
-    const r = 3500;
-    starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    starPos[i * 3 + 1] = Math.abs(r * Math.cos(phi)) + 60;
-    starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+  const starPos = new Float32Array(STAR_COUNT * 3);
+  const starSize = new Float32Array(STAR_COUNT);
+  const starCol = new Float32Array(STAR_COUNT * 3);
+  // Deterministic PRNG so night captures are 100% consistent
+  let seed = 133742;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  for (let i = 0; i < STAR_COUNT; i++) {
+    const u = rand();
+    // Uniform over upper hemisphere above ~8 deg elevation
+    const sinElev = 0.14 + rand() * 0.86;
+    const cosElev = Math.sqrt(Math.max(0, 1 - sinElev * sinElev));
+    const az = u * Math.PI * 2;
+    const r = 4200;
+    starPos[i * 3] = r * cosElev * Math.cos(az);
+    starPos[i * 3 + 1] = r * sinElev;
+    starPos[i * 3 + 2] = r * cosElev * Math.sin(az);
+
+    // Power-law magnitude distribution: mostly delicate pinpoints, few bright stars
+    const mag = Math.pow(rand(), 3.2);
+    starSize[i] = 1.25 + mag * 2.55;
+    const bright = 0.34 + mag * 0.66;
+
+    // Realistic stellar blackbody tints (O/B blue-white, A/F white, G/K warm amber)
+    const temp = rand();
+    let cr = 1.0, cg = 0.98, cb = 0.95;
+    if (temp < 0.28) {
+      cr = 0.78; cg = 0.88; cb = 1.0;
+    } else if (temp > 0.76) {
+      cr = 1.0; cg = 0.86; cb = 0.68;
+    }
+    starCol[i * 3] = cr * bright;
+    starCol[i * 3 + 1] = cg * bright;
+    starCol[i * 3 + 2] = cb * bright;
   }
   starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-  const starMat = new THREE.PointsMaterial({
-    color: 0xdfe8ff,
-    size: 1.55,
-    sizeAttenuation: false,
+  starGeo.setAttribute("aSize", new THREE.BufferAttribute(starSize, 1));
+  starGeo.setAttribute("aColor", new THREE.BufferAttribute(starCol, 3));
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uOpacity: { value: 0 },
+    },
+    vertexShader: /* glsl */ `
+      attribute float aSize;
+      attribute vec3 aColor;
+      varying vec3 vColor;
+      varying float vHorizFade;
+      void main() {
+        vec3 dir = normalize(position);
+        // Smooth atmospheric extinction into Jaipur's warm night horizon glow
+        vHorizFade = smoothstep(0.10, 0.36, dir.y);
+        vColor = aColor;
+        // Anchor star dome to camera position so stars sit at optical infinity
+        vec4 mvPos = modelViewMatrix * vec4(position + cameraPosition, 1.0);
+        gl_Position = projectionMatrix * mvPos;
+        gl_PointSize = aSize;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uOpacity;
+      varying vec3 vColor;
+      varying float vHorizFade;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float r2 = dot(c, c) * 4.0;
+        if (r2 > 1.0) discard;
+        // Crisp circular Gaussian pinpoint core (ZERO square confetti)
+        float alpha = exp(-r2 * 4.8) * (1.0 - r2) * uOpacity * vHorizFade;
+        if (alpha < 0.01) discard;
+        gl_FragColor = vec4(vColor, alpha);
+      }
+    `,
     transparent: true,
-    opacity: 0,
     depthWrite: false,
+    blending: THREE.AdditiveBlending,
     fog: false,
   });
   const stars = new THREE.Points(starGeo, starMat);
@@ -750,12 +879,21 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
       lastWrittenFog = userFogBase * currentFogScale;
       scene.fog.density = lastWrittenFog;
     }
-    starMat.opacity = state.nightFactor * 0.9;
+    starMat.uniforms.uOpacity.value = state.nightFactor * 0.88;
 
-    skyExpUniform.value = skyExposure;
-    // Keep PMREM environment slightly brighter than the visual dome so IBL
-    // reflections on buildings/water remain natural.
-    envSkyExpUniform.value = Math.min(1.0, skyExposure * 1.65);
+    const dayFactor = smoothstep(16, 36, realSun.elevationDeg);
+    const goldenFactor =
+      (1 - smoothstep(8, 26, realSun.elevationDeg)) * smoothstep(-4, 4, realSun.elevationDeg);
+
+    skyExpUniform.exposure.value = skyExposure;
+    skyExpUniform.dayFactor.value = dayFactor;
+    skyExpUniform.goldenFactor.value = goldenFactor;
+    skyExpUniform.nightFactor.value = state.nightFactor;
+
+    envSkyExpUniform.exposure.value = Math.min(1.0, skyExposure * 1.65);
+    envSkyExpUniform.dayFactor.value = dayFactor;
+    envSkyExpUniform.goldenFactor.value = goldenFactor;
+    envSkyExpUniform.nightFactor.value = state.nightFactor;
 
     for (const s of [sky, envSky]) {
       const u = s.material.uniforms;

@@ -851,10 +851,11 @@ varying float vW32InstSeed;
              diffuseColor.rgb = mix(diffuseColor.rgb, max(diffuseColor.rgb, wornTarmac), asphaltT * 0.85);
            }
 
-           // 3. Bible §4.1 Height-of-Dust & Ground-Contact AO seam (0..1.35 m)
+           // 3. Bible §4.1 Height-of-Dust, Architectural Contact AO (0..0.52 m) & Sky-Bounce
            float wallVert = 1.0 - abs(vW32WorldNormal.y);
-           float contactAO = mix(0.80, 1.0, smoothstep(0.0, 0.42, vW32LocalPos.y));
-           diffuseColor.rgb *= mix(1.0, contactAO, wallVert * 0.85);
+           float contactAO = mix(0.68, 1.0, smoothstep(0.0, 0.52, vW32LocalPos.y));
+           float skyBounce = mix(0.92, 1.05, vW32WorldNormal.y * 0.5 + 0.5);
+           diffuseColor.rgb *= mix(1.0, contactAO, wallVert * 0.90) * skyBounce;
 
            float plinthDust = (1.0 - smoothstep(0.0, 1.35, vW32LocalPos.y)) * 0.12 * wallVert;
            float ledgeDust = smoothstep(0.68, 0.96, vW32WorldNormal.y) * 0.07;

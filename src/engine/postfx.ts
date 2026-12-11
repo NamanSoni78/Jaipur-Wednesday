@@ -1,21 +1,12 @@
 /**
- * postfx.ts — EffectComposer stack (SPEC-ENGINE §5, W14 + W32 GTA-6 Grade):
+ * postfx.ts — EffectComposer stack (SPEC-ENGINE §5, W14 + W32 V2 GTA-6 Grade):
  * RenderPass -> GTAOPass (try/catch, silently skippable)
  *   -> UnrealBloomPass (Jimenez soft-knee excess-only + HDR firefly clamp)
  *   -> SMAAPass (linear-srgb, pre-OutputPass per Three.js contract)
  *   -> OutputPass (ACESFilmic tone mapping + sRGB transfer, single pass)
- *   -> ColorGradePass (W32 LUT-like filmic grade: shadow recovery, shoulder
- *      rolloff, split-tone lift/mid/gain, Bible pink & green harmonizers)
- *
- * BUG-0021 root cause & fix:
- * Three.js UnrealBloomPass uses LuminosityHighPassShader which passes 100% of
- * pixel energy through a hard 0.01-wide step at threshold=0.9 with no upper
- * clamp. Three.js Sky outputs 2.0-6.0 linear HDR radiance across the sky dome
- * and up to ~60,800 on the solar disc, so threshold=0.9 bled the entire sky
- * and sun disc across all 5 Gaussian blur mips, drowning daytime city views in
- * a solid milk-white wash. Replacing the high-pass filter with a soft-knee,
- * excess-only, firefly-clamped extractor + dynamic sun-elevation threshold
- * eliminates sky wash while keeping night windows and streetlamps crisp.
+ *   -> ColorGradePass (W32 V2 GTA-6 Filmic LUT: smart vibrance, shadow detail
+ *      recovery, Kodak-style S-curve & highlight shoulder, split-tone 3-way
+ *      lift/mid/gain, surgical Bible pink & green harmonizers, 35mm micro-grain)
  */
 
 import * as THREE from "three";
@@ -49,6 +40,8 @@ export interface ColorGradeParams {
   pinkGuard?: number;
   greenTame?: number;
   warmth?: number;
+  vibrance?: number;
+  grain?: number;
 }
 
 export interface PostFXSystem {
@@ -93,7 +86,6 @@ const SoftKneeHighPassShader = {
 
     void main() {
       vec3 c = texture2D(tDiffuse, vUv).rgb;
-      // Guard NaN/Inf and clamp extreme HDR fireflies (e.g. solar disc ~60,800)
       c = clamp(c, vec3(0.0), vec3(maxInput));
       float br = max(c.r, max(c.g, c.b));
       float knee = max(0.001, softKnee);
@@ -106,22 +98,24 @@ const SoftKneeHighPassShader = {
   `,
 };
 
-/* ---------------- Final sRGB Color Grade pass (W32 GTA-6 Filmic LUT) ---------------- */
+/* ---------------- Final sRGB Color Grade pass (W32 V2 GTA-6 Filmic LUT) ---------------- */
 
 const ColorGradeShader = {
   uniforms: {
     tDiffuse: { value: null as THREE.Texture | null },
-    uContrast: { value: 1.05 },
-    uSaturation: { value: 0.98 },
-    uLift: { value: new THREE.Vector3(0.01, 0.008, 0.016) },
-    uMidTint: { value: new THREE.Vector3(1.0, 1.0, 1.0) },
-    uGain: { value: new THREE.Vector3(1.05, 1.01, 0.92) },
-    uVignette: { value: 0.14 },
-    uShadowRecover: { value: 0.14 },
-    uShoulder: { value: 0.18 },
-    uPinkGuard: { value: 0.22 },
-    uGreenTame: { value: 0.22 },
-    uWarmth: { value: 0.04 },
+    uContrast: { value: 1.18 },
+    uSaturation: { value: 1.14 },
+    uVibrance: { value: 0.24 },
+    uGrain: { value: 0.014 },
+    uLift: { value: new THREE.Vector3(-0.006, -0.006, 0.008) },
+    uMidTint: { value: new THREE.Vector3(1.02, 1.0, 0.97) },
+    uGain: { value: new THREE.Vector3(1.10, 1.01, 0.87) },
+    uVignette: { value: 0.16 },
+    uShadowRecover: { value: 0.08 },
+    uShoulder: { value: 0.14 },
+    uPinkGuard: { value: 0.18 },
+    uGreenTame: { value: 0.24 },
+    uWarmth: { value: 0.06 },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -134,6 +128,8 @@ const ColorGradeShader = {
     uniform sampler2D tDiffuse;
     uniform float uContrast;
     uniform float uSaturation;
+    uniform float uVibrance;
+    uniform float uGrain;
     uniform vec3 uLift;
     uniform vec3 uMidTint;
     uniform vec3 uGain;
@@ -147,6 +143,12 @@ const ColorGradeShader = {
 
     const vec3 LUMA_W = vec3(0.2126, 0.7152, 0.0722);
 
+    float hash12(vec2 p) {
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 33.33);
+      return fract((p3.x + p3.y) * p3.z);
+    }
+
     void main() {
       vec4 tex = texture2D(tDiffuse, vUv);
       vec3 c = max(tex.rgb, vec3(0.0));
@@ -156,47 +158,55 @@ const ColorGradeShader = {
       //    skies and true darks rich instead of lifting them to grey milk.
       float luma0 = dot(c, LUMA_W);
       float darkBand = smoothstep(0.035, 0.12, luma0) * (1.0 - smoothstep(0.18, 0.42, luma0));
-      c *= (1.0 + uShadowRecover * darkBand * 0.95);
+      c *= (1.0 + uShadowRecover * darkBand * 0.85);
 
-      // 2. Filmic S-curve contrast around mid-grey pivot (0.44),
+      // 2. Kodak-style Filmic S-curve contrast around mid-grey pivot (0.43),
       //    protected near 0 so night silhouettes retain subtle relief.
       float luma1 = dot(c, LUMA_W);
-      float contrastMask = smoothstep(0.02, 0.18, luma1);
-      vec3 contrasted = max((c - 0.44) * uContrast + 0.44, vec3(0.0));
+      float contrastMask = smoothstep(0.015, 0.14, luma1);
+      vec3 contrasted = max((c - 0.43) * uContrast + 0.43, vec3(0.0));
       c = mix(c, contrasted, contrastMask);
 
-      // 3. Soft filmic highlight shoulder rolloff above 0.80 so sunlit chuna
-      //    plaster and golden sun glow compress smoothly without flattening midtones.
-      vec3 over = max(c - vec3(0.80), vec3(0.0));
-      vec3 rolled = vec3(0.80) + over / (vec3(1.0) + over * (1.4 + uShoulder * 2.8));
-      c = mix(c, rolled, clamp(uShoulder * 1.8, 0.0, 1.0));
+      // 3. Soft filmic highlight shoulder rolloff above 0.82 so sunlit chuna
+      //    plaster and golden sun glow compress smoothly without clipping.
+      vec3 over = max(c - vec3(0.82), vec3(0.0));
+      vec3 rolled = vec3(0.82) + over / (vec3(1.0) + over * (1.35 + uShoulder * 2.6));
+      c = mix(c, rolled, clamp(uShoulder * 1.7, 0.0, 1.0));
 
-      // 4. Split-tone 3-way grade: shadow lift + midtone tint + highlight gain
+      // 4. Split-tone 3-way grade: cool shadow lift + warm midtone tint + sunlit gain
       float luma2 = dot(c, LUMA_W);
-      float shadowMask = clamp(1.0 - smoothstep(0.0, 0.48, luma2), 0.0, 1.0);
+      float shadowMask = clamp(1.0 - smoothstep(0.0, 0.46, luma2), 0.0, 1.0);
       float midMask = 4.0 * luma2 * (1.0 - luma2);
-      float hiMask = smoothstep(0.32, 0.88, luma2);
-      c = c * mix(vec3(1.0), uMidTint, midMask * 0.65);
-      c = c * mix(vec3(1.0), uGain, 0.45 + 0.55 * hiMask) + uLift * shadowMask;
+      float hiMask = smoothstep(0.30, 0.88, luma2);
+      c = c * mix(vec3(1.0), uMidTint, midMask * 0.72);
+      c = c * mix(vec3(1.0), uGain, 0.42 + 0.58 * hiMask) + uLift * shadowMask;
+      c = max(c, vec3(0.0));
 
-      // Subtle atmospheric golden warmth shift (positive = warm golden-hour sun)
-      c.r *= (1.0 + uWarmth * 0.35);
-      c.g *= (1.0 + uWarmth * 0.08);
+      // Subtle atmospheric golden warmth shift
+      c.r *= (1.0 + uWarmth * 0.36);
+      c.g *= (1.0 + uWarmth * 0.07);
       c.b *= (1.0 - uWarmth * 0.28);
 
-      // 5. Selective Hue Harmonizer (Theme Bible Law — anti-San-Andreas):
-      //    a) Rich-but-not-saturated Pink/Red Guard: tames hot cherry/candy-red
-      //       walls toward velvety Jaipur terracotta-pink (#df8b9b / #ce7c76).
+      // 5. Smart Vibrance: lifts muted sandstone, sky, and shadow tones without
+      //    over-driving already saturated reds or sunset highlights.
+      float maxV = max(c.r, max(c.g, c.b));
+      float minV = min(c.r, min(c.g, c.b));
+      float satV = (maxV - minV) / max(maxV, 1e-4);
+      float vibBoost = 1.0 + uVibrance * (1.0 - satV) * (1.0 - satV * 0.45);
+      float lumaV = dot(c, LUMA_W);
+      c = mix(vec3(lumaV), c, vibBoost);
+
+      // 6. Surgical Selective Hue Harmonizer (Theme Bible Law — anti-San-Andreas):
+      //    a) Only tames neon/cherry-red clipping (>0.34 chroma) into velvety Jaipur rose
       float maxC = max(c.r, max(c.g, c.b));
       float minC = min(c.r, min(c.g, c.b));
       float chroma = maxC - minC;
       float redDom = clamp((c.r - max(c.g, c.b)) / max(maxC, 1e-4), 0.0, 1.0);
-      float pinkHot = smoothstep(0.24, 0.62, redDom) * smoothstep(0.14, 0.38, chroma);
+      float pinkHot = smoothstep(0.34, 0.70, redDom) * smoothstep(0.24, 0.48, chroma);
       if (pinkHot > 0.001 && uPinkGuard > 0.001) {
         float lP = dot(c, LUMA_W);
-        // Desaturate excess crimson slightly & add warm ochre-rose mineral softness
-        vec3 mineralRose = mix(vec3(lP), c, 1.0 - uPinkGuard * 0.85);
-        mineralRose += vec3(0.004, 0.008, 0.005) * uPinkGuard * pinkHot;
+        vec3 mineralRose = mix(vec3(lP), c, 1.0 - uPinkGuard * 0.65);
+        mineralRose += vec3(0.003, 0.006, 0.004) * uPinkGuard * pinkHot;
         c = mix(c, mineralRose, pinkHot);
       }
 
@@ -206,21 +216,27 @@ const ColorGradeShader = {
       float greenHot = smoothstep(0.10, 0.42, greenDom) * smoothstep(0.10, 0.30, chroma);
       if (greenHot > 0.001 && uGreenTame > 0.001) {
         float lG = dot(c, LUMA_W);
-        vec3 oliveShift = mix(vec3(lG), c, 1.0 - uGreenTame * 0.90);
-        // Warm neon green slightly toward arid olive (tiny +R, -B)
-        oliveShift.r += 0.022 * uGreenTame * greenHot;
-        oliveShift.b -= 0.014 * uGreenTame * greenHot;
+        vec3 oliveShift = mix(vec3(lG), c, 1.0 - uGreenTame * 0.85);
+        oliveShift.r += 0.024 * uGreenTame * greenHot;
+        oliveShift.b -= 0.015 * uGreenTame * greenHot;
         c = mix(c, oliveShift, greenHot);
       }
 
-      // 6. Luma-preserving global saturation
+      // 7. Luma-preserving global saturation
       float luma3 = dot(c, LUMA_W);
       c = mix(vec3(luma3), c, uSaturation);
 
-      // 7. Subtle optical vignette (wider, gentler cinema falloff)
+      // 8. Subtle 35mm cinema micro-grain (midtone-weighted, zero in deep black/white)
+      if (uGrain > 0.0005) {
+        float gMask = 4.0 * clamp(luma3, 0.0, 1.0) * (1.0 - clamp(luma3, 0.0, 1.0));
+        float noise = (hash12(gl_FragCoord.xy) - 0.5) * 2.0;
+        c += vec3(noise) * uGrain * gMask;
+      }
+
+      // 9. Subtle optical cinema vignette
       vec2 d = vUv - 0.5;
       float vig = 1.0 - dot(d, d) * uVignette * 1.55;
-      c *= clamp(vig, 0.76, 1.0);
+      c *= clamp(vig, 0.74, 1.0);
 
       gl_FragColor = vec4(clamp(c, 0.0, 1.0), tex.a);
     }
@@ -240,7 +256,7 @@ export function createPostFX(
     Math.max(2, Math.floor(height * pixelRatio)),
     {
       type: THREE.HalfFloatType,
-      samples: 0, // SMAA handles edges; MSAA would double the cost
+      samples: 0,
       depthBuffer: true,
     },
   );
@@ -250,7 +266,6 @@ export function createPostFX(
 
   composer.addPass(new RenderPass(scene, camera));
 
-  // GTAO — wrapped per spec: if it throws on this GPU, skip AO, don't crash
   let gtao: GTAOPass | null = null;
   try {
     gtao = new GTAOPass(scene, camera, width, height);
@@ -259,7 +274,7 @@ export function createPostFX(
       distanceExponent: LOOK_PRESETS.gtao.distanceExponent,
       thickness: LOOK_PRESETS.gtao.thickness,
     });
-    gtao.blendIntensity = 0.55;
+    gtao.blendIntensity = 0.72;
     composer.addPass(gtao);
   } catch (err) {
     console.warn("[postfx] GTAOPass unavailable, AO skipped:", (err as Error).message);
@@ -272,8 +287,6 @@ export function createPostFX(
     0.45,
     2.1,
   );
-  // Swap Three.js's hard-step LuminosityHighPassShader for our soft-knee
-  // excess-only + firefly-clamped high-pass extractor (fixes BUG-0021).
   const softKneeUniforms = THREE.UniformsUtils.clone(SoftKneeHighPassShader.uniforms);
   const oldHighPass = bloom.materialHighPassFilter;
   bloom.highPassUniforms = softKneeUniforms;
@@ -285,14 +298,11 @@ export function createPostFX(
   oldHighPass.dispose();
   composer.addPass(bloom);
 
-  // SMAAPass operates in linear-srgb before OutputPass (Three.js contract)
   composer.addPass(new SMAAPass());
 
-  // Single ACESFilmic tone mapping + sRGB conversion
   const output = new OutputPass();
   composer.addPass(output);
 
-  // Final lightweight per-hour cinematic color grade in sRGB space
   const gradePass = new ShaderPass(ColorGradeShader);
   gradePass.enabled = true;
   composer.addPass(gradePass);
@@ -309,7 +319,6 @@ export function createPostFX(
       try {
         composer.render();
       } catch (err) {
-        // spec: if GTAO explodes on this GPU mid-render, skip AO, don't crash
         if (gtao && gtao.enabled) {
           console.warn("[postfx] GTAO render failed, disabling AO:", (err as Error).message);
           gtao.enabled = false;
@@ -349,15 +358,17 @@ export function createPostFX(
       const u = gradePass.uniforms;
       u.uContrast.value = params.contrast;
       u.uSaturation.value = params.saturation;
+      u.uVibrance.value = params.vibrance ?? 0.22;
+      u.uGrain.value = params.grain ?? 0.012;
       (u.uLift.value as THREE.Vector3).set(params.lift[0], params.lift[1], params.lift[2]);
       (u.uGain.value as THREE.Vector3).set(params.gain[0], params.gain[1], params.gain[2]);
       u.uVignette.value = params.vignette;
       const mid = params.midTint ?? [1, 1, 1];
       (u.uMidTint.value as THREE.Vector3).set(mid[0], mid[1], mid[2]);
-      u.uShadowRecover.value = params.shadowRecover ?? 0.14;
-      u.uShoulder.value = params.shoulder ?? 0.18;
-      u.uPinkGuard.value = params.pinkGuard ?? 0.22;
-      u.uGreenTame.value = params.greenTame ?? 0.22;
+      u.uShadowRecover.value = params.shadowRecover ?? 0.08;
+      u.uShoulder.value = params.shoulder ?? 0.14;
+      u.uPinkGuard.value = params.pinkGuard ?? 0.18;
+      u.uGreenTame.value = params.greenTame ?? 0.24;
       u.uWarmth.value = params.warmth ?? 0.0;
     },
     setGradeEnabled(on: boolean) {

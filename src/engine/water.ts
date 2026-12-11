@@ -1,13 +1,15 @@
 /**
- * water.ts — Water Pass 2 animated lake shader (W11 + W32 Anti-Plastic Overhaul):
- * - Uses Three.js built-in `cameraPosition` so Fresnel, specular, and distance
- *   fog work at all camera positions (BUG-0028).
- * - W32: Rotates 3 normal-map octaves by non-collinear angles (0, 37, 73 deg)
- *   + adds world-space capillary micro-ripples to eliminate parallel
- *   corrugated-plastic specular banding across Man Sagar Lake.
- * - Authentic Man Sagar turbid olive-teal depth gradient (Theme Bible c36
- *   #5e7562 shallow -> #1e2e28 deep) with subtle organic turbidity variation.
- * - Balanced Schlick Fresnel + dual-lobe organic sun/moon glitter.
+ * water.ts — GTA-6 Procedural Anti-Aliased Lake Shader (W32 V2 Overhaul):
+ * - Pure analytical 5-octave domain-warped wave field in world XZ space
+ *   (ZERO tiled normal map sampling -> completely eliminates repeating
+ *   waffle/moiré grid patterns across Man Sagar Lake at any altitude).
+ * - Distance-aware frequency anti-aliasing so distant water transitions
+ *   smoothly into a silky glass mirror without pixel shimmer.
+ * - Physical vertical + sun-directional sky-gradient Fresnel reflections
+ *   (cerulean day, coral-apricot/rose/cobalt golden hour, deep midnight
+ *   indigo + warm Jaipur city glow at night).
+ * - Dual-lobe GGX-style sun/moon glitter path + authentic Man Sagar
+ *   turbid olive-teal depth gradient (Theme Bible c36) & lapping shore rim.
  */
 
 import * as THREE from "three";
@@ -20,33 +22,7 @@ export interface WaterSystem {
   dispose: () => void;
 }
 
-function fallbackNormalTexture(): THREE.Texture {
-  const size = 16;
-  const data = new Uint8Array(size * size * 4);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const i = (y * size + x) * 4;
-      const a = (x / size) * Math.PI * 2;
-      const b = (y / size) * Math.PI * 2;
-      data[i] = Math.round(128 + 20 * Math.sin(a) * Math.cos(b));
-      data[i + 1] = Math.round(128 + 20 * Math.cos(a + b));
-      data[i + 2] = 255;
-      data[i + 3] = 255;
-    }
-  }
-  const tex = new THREE.DataTexture(data, size, size);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.needsUpdate = true;
-  return tex;
-}
-
-export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSystem {
-  const tex = normalTexture ?? fallbackNormalTexture();
-  const ownsTexture = !normalTexture;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-
+export function createWaterSystem(_normalTexture: THREE.Texture | null): WaterSystem {
   const material = new THREE.ShaderMaterial({
     name: "water",
     transparent: true,
@@ -54,14 +30,14 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
     side: THREE.DoubleSide,
     uniforms: {
       uTime: { value: 0 },
-      uNormalMap: { value: tex },
       uSunDir: { value: new THREE.Vector3(0.5, 0.6, 0.5).normalize() },
       uSunColor: { value: new THREE.Color(0xffcb96) },
       uSkyColor: { value: new THREE.Color(0xdca078) },
-      uShallowColor: { value: new THREE.Color(0x5e7562) },
-      uDeepColor: { value: new THREE.Color(0x1e2e28) },
+      uShallowColor: { value: new THREE.Color(0x5a7460) },
+      uDeepColor: { value: new THREE.Color(0x162624) },
       uShoreColor: { value: new THREE.Color(0x8d8064) },
       uNightFactor: { value: 0 },
+      uGoldenFactor: { value: 0 },
       fogColor: { value: new THREE.Color(0xdca078) },
       fogDensity: { value: 0.000175 },
     },
@@ -69,23 +45,20 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
       uniform float uTime;
       attribute vec3 color;
       varying vec3 vWorldPos;
-      varying vec2 vUv;
       varying float vDepth;
       void main() {
-        vUv = uv;
         vDepth = color.r;
         vec3 p = position;
-        // Damp gentle multi-directional surface swells near shore
-        float swellMask = smoothstep(0.0, 1.0, vDepth);
-        float w1 = sin(p.x * 0.43 + p.z * 0.29 + uTime * 0.80);
-        float w2 = sin(-p.x * 0.27 + p.z * 0.61 + uTime * 1.08);
-        p.y += swellMask * (0.028 * w1 + 0.022 * w2);
+        // Gentle non-harmonic surface swells damped smoothly at the shoreline
+        float swellMask = smoothstep(0.0, 1.2, vDepth);
+        float w1 = sin(p.x * 0.19 + p.z * 0.13 + uTime * 0.72);
+        float w2 = sin(-p.x * 0.11 + p.z * 0.23 + uTime * 0.94);
+        p.y += swellMask * (0.024 * w1 + 0.018 * w2);
         vWorldPos = p;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
       }
     `,
     fragmentShader: /* glsl */ `
-      uniform sampler2D uNormalMap;
       uniform float uTime;
       uniform vec3 uSunDir;
       uniform vec3 uSunColor;
@@ -94,94 +67,169 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
       uniform vec3 uDeepColor;
       uniform vec3 uShoreColor;
       uniform float uNightFactor;
+      uniform float uGoldenFactor;
       uniform vec3 fogColor;
       uniform float fogDensity;
       varying vec3 vWorldPos;
-      varying vec2 vUv;
       varying float vDepth;
 
-      // Non-collinear 2D rotation matrices (37 deg & 73 deg) break up
-      // parallel tiling stripes in the normal map
-      const mat2 ROT37 = mat2(0.7986, -0.6018, 0.6018, 0.7986);
-      const mat2 ROT73 = mat2(0.2924, -0.9563, 0.9563, 0.2924);
+      // Smooth 2D value noise + analytic gradient for organic domain-warped ripples
+      vec2 hash22(vec2 p) {
+        p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+        return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+      }
+
+      // Returns vec3(value, dVal/dx, dVal/dy) — C2 quintic gradient noise
+      vec3 noised(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+        vec2 du = 30.0 * f * f * (f * (f - 2.0) + 1.0);
+
+        vec2 ga = hash22(i + vec2(0.0, 0.0));
+        vec2 gb = hash22(i + vec2(1.0, 0.0));
+        vec2 gc = hash22(i + vec2(0.0, 1.0));
+        vec2 gd = hash22(i + vec2(1.0, 1.0));
+
+        float va = dot(ga, f - vec2(0.0, 0.0));
+        float vb = dot(gb, f - vec2(1.0, 0.0));
+        float vc = dot(gc, f - vec2(0.0, 1.0));
+        float vd = dot(gd, f - vec2(1.0, 1.0));
+
+        float val = va + u.x * (vb - va) + u.y * (vc - va) + u.x * u.y * (va - vb - vc + vd);
+        vec2 grad = ga + u.x * (gb - ga) + u.y * (gc - ga) + u.x * u.y * (ga - gb - gc + gd)
+                  + du * (u.yx * (va - vb - vc + vd) + vec2(vb - va, vc - va));
+        return vec3(val, grad);
+      }
+
+      const mat2 OCT_ROT = mat2(0.80, -0.60, 0.60, 0.80);
+
+      // Analytical sky gradient reflection matching GTA-6 Day / Golden / Night sky dome
+      vec3 evalSkyReflection(vec3 reflDir, vec3 sunDir) {
+        float elev = clamp(reflDir.y, 0.0, 1.0);
+        float sunDot = max(dot(reflDir, sunDir), 0.0);
+
+        // Day sky: cerulean zenith -> warm azure-cream horizon
+        vec3 dayZenith = vec3(0.06, 0.19, 0.44);
+        vec3 dayMid    = vec3(0.20, 0.42, 0.72);
+        vec3 dayHoriz  = vec3(0.56, 0.70, 0.84);
+        vec3 daySky = mix(dayHoriz, dayMid, smoothstep(0.0, 0.28, elev));
+        daySky = mix(daySky, dayZenith, smoothstep(0.22, 0.82, elev));
+
+        // Golden hour sky: glowing apricot-coral horizon -> dusty rose -> twilight cobalt
+        vec3 goldZenith = vec3(0.05, 0.10, 0.28);
+        vec3 goldMid    = vec3(0.46, 0.24, 0.30);
+        vec3 goldHoriz  = vec3(0.95, 0.44, 0.22);
+        vec3 goldSky = mix(goldHoriz, goldMid, smoothstep(0.0, 0.22, elev));
+        goldSky = mix(goldSky, goldZenith, smoothstep(0.18, 0.68, elev));
+        goldSky += vec3(1.0, 0.56, 0.24) * pow(sunDot, 5.0) * (1.0 - smoothstep(0.0, 0.45, elev)) * 0.65;
+
+        // Night sky: deep midnight-indigo zenith -> royal navy -> warm Jaipur sodium horizon
+        vec3 nightZenith = vec3(0.010, 0.018, 0.052);
+        vec3 nightMid    = vec3(0.024, 0.044, 0.110);
+        vec3 nightHoriz  = vec3(0.125, 0.078, 0.056);
+        vec3 nightSky = mix(nightHoriz, nightMid, smoothstep(0.0, 0.20, elev));
+        nightSky = mix(nightSky, nightZenith, smoothstep(0.16, 0.65, elev));
+
+        vec3 sky = mix(daySky, goldSky, uGoldenFactor);
+        sky = mix(sky, nightSky, uNightFactor);
+        // Gently blend with engine sky tint so dawn/dusk transitions remain coherent
+        sky = mix(sky, uSkyColor * mix(0.85, 0.45, uNightFactor), 0.20);
+        return sky;
+      }
 
       void main() {
-        // World-space UV prevents mesh-seam stretching and keeps wave scale uniform
-        vec2 wUv = vWorldPos.xz * 0.055;
-        vec2 uv1 = wUv * 0.72 + vec2(uTime * 0.015, uTime * 0.010);
-        vec2 uv2 = (ROT37 * wUv) * 1.65 + vec2(-uTime * 0.018, uTime * 0.014);
-        vec2 uv3 = (ROT73 * wUv) * 3.45 + vec2(uTime * 0.011, -uTime * 0.021);
-
-        vec3 n1 = texture2D(uNormalMap, uv1).rgb * 2.0 - 1.0;
-        vec3 n2 = texture2D(uNormalMap, uv2).rgb * 2.0 - 1.0;
-        vec3 n3 = texture2D(uNormalMap, uv3).rgb * 2.0 - 1.0;
-
-        // Rotate sampled tangent normals back into world XZ frame
-        vec2 xy1 = n1.xy;
-        vec2 xy2 = transpose(ROT37) * n2.xy;
-        vec2 xy3 = transpose(ROT73) * n3.xy;
-
-        // High-frequency isotropic capillary micro-ripples (eliminates smooth plastic look)
-        float capA = sin(vWorldPos.x * 2.3 + vWorldPos.z * 1.7 + uTime * 1.9);
-        float capB = cos(vWorldPos.x * 1.4 - vWorldPos.z * 2.8 - uTime * 1.5);
-        vec2 capXY = vec2(capA + capB * 0.6, capB - capA * 0.6) * 0.09;
-
-        // Procedural shore-normal ripple bands in shallow water (depth < 1.8 m)
-        float shoreZone = 1.0 - smoothstep(0.05, 1.8, vDepth);
-        float shoreWave = sin(vDepth * 12.0 - uTime * 2.0 + n1.x * 1.8);
-        float shoreRipple = shoreZone * shoreWave * 0.18;
-
-        // Distance-damped micro-detail so distant lake doesn't alias
         vec3 viewVec = cameraPosition - vWorldPos;
         float dist = length(viewVec);
         vec3 viewDir = viewVec / max(dist, 0.001);
-        float detailFade = 1.0 - smoothstep(120.0, 900.0, dist);
 
-        vec2 nXY = xy1 * 0.42 + xy2 * 0.34 + xy3 * (0.24 * (0.35 + 0.65 * detailFade))
-                 + capXY * detailFade
-                 + vec2(shoreRipple, shoreRipple * 0.65);
-        vec3 n = normalize(vec3(nXY.x, 2.35, nXY.y));
+        // Smooth distance-based anti-aliasing (eliminates far-field pixel shimmer)
+        float midFade  = 1.0 - smoothstep(140.0, 950.0, dist);
+        float fineFade = 1.0 - smoothstep(35.0, 320.0, dist);
+        float swellFade = 1.0 - smoothstep(450.0, 2600.0, dist);
 
-        // Depth-based water body color: Man Sagar turbid olive -> deep green-slate
-        float depthT = clamp(vDepth / 4.2, 0.0, 1.0);
-        // Subtle organic turbidity mottling across the lake surface
-        float turb = 0.92 + 0.14 * sin(vWorldPos.x * 0.025 + n1.x) * cos(vWorldPos.z * 0.022 + n2.y);
-        vec3 bodyCol = mix(uShallowColor, uDeepColor, smoothstep(0.0, 1.0, depthT)) * turb;
+        // 5-octave domain-warped procedural ripple gradients (ZERO tiling)
+        vec2 p0 = vWorldPos.xz * 0.042 + vec2(uTime * 0.045, uTime * 0.028);
+        vec3 n0 = noised(p0);
 
-        // Wet-sand shore rim (< 0.32 m) + soft lapping foam whisper
-        float shoreRim = 1.0 - smoothstep(0.0, 0.32, vDepth);
-        float foamBand = smoothstep(0.58, 0.94, shoreWave) * (1.0 - smoothstep(0.02, 0.52, vDepth)) * 0.20;
-        bodyCol = mix(bodyCol, uShoreColor, shoreRim * 0.68);
-        bodyCol += vec3(0.84, 0.85, 0.82) * foamBand * (1.0 - 0.72 * uNightFactor);
+        // Domain warp using low-frequency swell
+        vec2 warp = n0.yz * 0.35;
+        vec2 p1 = (OCT_ROT * (vWorldPos.xz * 0.115 + warp)) + vec2(-uTime * 0.072, uTime * 0.054);
+        vec3 n1 = noised(p1);
 
-        // Realistic Schlick Fresnel: keeps deep olive-teal legible from mid-angles,
-        // reflects warm sky/horizon cleanly at grazing angles without turning flat beige
+        vec2 p2 = (OCT_ROT * (OCT_ROT * vWorldPos.xz * 0.29 + n1.yz * 0.18)) + vec2(uTime * 0.11, -uTime * 0.085);
+        vec3 n2 = noised(p2);
+
+        vec2 p3 = (OCT_ROT * vWorldPos.xz * 0.78) + vec2(-uTime * 0.16, -uTime * 0.12);
+        vec3 n3 = noised(p3);
+
+        vec2 p4 = vWorldPos.xz * 1.85 + vec2(uTime * 0.24, -uTime * 0.19);
+        vec3 n4 = noised(p4);
+
+        // Combine rotated gradients back into world XZ slope
+        vec2 grad = n0.yz * (0.22 * swellFade)
+                  + (transpose(OCT_ROT) * n1.yz) * (0.28 * (0.25 + 0.75 * midFade))
+                  + n2.yz * (0.22 * midFade)
+                  + (transpose(OCT_ROT) * n3.yz) * (0.14 * fineFade)
+                  + n4.yz * (0.07 * fineFade);
+
+        // Gentle shore-normal lapping waves in shallow water (< 2.0 m)
+        float shoreZone = 1.0 - smoothstep(0.04, 2.0, vDepth);
+        float shoreWave = sin(vDepth * 11.0 - uTime * 2.1 + n1.x * 2.2);
+        grad += vec2(shoreWave, shoreWave * 0.7) * shoreZone * 0.14 * midFade;
+
+        // Construct smooth physical surface normal (silky, never corrugated plastic)
+        vec3 n = normalize(vec3(-grad.x, 3.6, -grad.y));
+
+        // Authentic Man Sagar Lake turbid olive-teal water body
+        float depthT = smoothstep(0.0, 1.0, clamp(vDepth / 4.5, 0.0, 1.0));
+        float turb = 0.90 + 0.16 * n0.x + 0.06 * n1.x;
+        vec3 bodyCol = mix(uShallowColor, uDeepColor, depthT) * turb;
+
+        // Wet-sand shoreline rim + soft organic foam whisper
+        float shoreRim = 1.0 - smoothstep(0.0, 0.36, vDepth);
+        float foamMask = smoothstep(0.62, 0.95, shoreWave + n2.x * 0.22)
+                       * (1.0 - smoothstep(0.02, 0.58, vDepth))
+                       * 0.22 * (1.0 - 0.75 * uNightFactor);
+        bodyCol = mix(bodyCol, uShoreColor, shoreRim * 0.65);
+        bodyCol += vec3(0.86, 0.85, 0.80) * foamMask;
+
+        // Physical Schlick Fresnel (F0 = 0.02 for water) + grazing mirror sky reflection
         float NdotV = max(dot(viewDir, n), 0.0);
-        float fres = pow(1.0 - NdotV, 4.5);
-        float refl = clamp(0.08 + 0.44 * fres, 0.0, 0.54);
-        refl *= (1.0 - shoreRim * 0.65) * mix(1.0, 0.48, uNightFactor);
-        vec3 nightSkyTint = mix(uSkyColor, vec3(0.05, 0.09, 0.17), uNightFactor * 0.78);
-        vec3 skyRefl = mix(nightSkyTint * 0.64, nightSkyTint * 0.95, fres);
-        vec3 col = mix(bodyCol, skyRefl, refl);
+        float fresnel = 0.02 + 0.98 * pow(1.0 - NdotV, 4.2);
+        float reflWeight = clamp(0.10 + 0.82 * fresnel, 0.0, 0.90);
+        reflWeight *= (1.0 - shoreRim * 0.72);
 
-        // Organic broken sun/moon glitter: tight sparkle peaks + subtle sheen
         vec3 sunDir = normalize(uSunDir);
-        vec3 h = normalize(viewDir + sunDir);
-        float NdotH = max(dot(n, h), 0.0);
-        float grazingBoost = 1.0 + 1.15 * pow(1.0 - NdotV, 2.2);
-        float specSharp = pow(NdotH, 260.0);
-        float specBroad = pow(NdotH, 48.0);
-        vec3 glintCol = mix(uSunColor, vec3(0.72, 0.83, 0.98), uNightFactor * 0.72);
-        float nightGlint = mix(1.0, 2.4, uNightFactor);
-        col += glintCol * (specSharp * 1.85 * grazingBoost + specBroad * 0.15) * nightGlint;
+        vec3 reflDir = reflect(-viewDir, n);
+        reflDir.y = max(reflDir.y, 0.015);
+        vec3 skyRefl = evalSkyReflection(normalize(reflDir), sunDir);
 
-        // FogExp2 match (ShaderMaterial ignores scene.fog)
+        vec3 col = mix(bodyCol, skyRefl, reflWeight);
+
+        // Dual-lobe sun/moon shimmer highway across Man Sagar Lake
+        vec3 halfVec = normalize(viewDir + sunDir);
+        float NdotH = max(dot(n, halfVec), 0.0);
+        float grazingBoost = 1.0 + 1.6 * pow(1.0 - NdotV, 2.4);
+        float specTight = pow(NdotH, 340.0);
+        float specSheen = pow(NdotH, 38.0);
+
+        vec3 glintCol = mix(uSunColor, vec3(1.0, 0.64, 0.30), uGoldenFactor * 0.75);
+        glintCol = mix(glintCol, vec3(0.70, 0.82, 1.0), uNightFactor * 0.82);
+        float glintScale = mix(0.95, 1.38, uGoldenFactor);
+        glintScale = mix(glintScale, 1.05, uNightFactor);
+        col += glintCol * (specTight * 1.85 * grazingBoost + specSheen * 0.18) * glintScale;
+
+        // Aerial perspective / FogExp2 match + smooth distant horizon blend (no hard horizon seam)
         float fog = 1.0 - exp(-fogDensity * fogDensity * dist * dist);
-        vec3 wFog = mix(fogColor, vec3(0.05, 0.08, 0.15), uNightFactor * 0.72);
-        col = mix(col, wFog, clamp(fog, 0.0, 1.0));
+        float horizFade = smoothstep(320.0, 1600.0, dist) * 0.68;
+        vec3 wFog = fogColor;
+        float sunAlign = pow(max(dot(-viewDir, sunDir), 0.0), 3.0);
+        wFog += vec3(0.28, 0.12, 0.04) * sunAlign * uGoldenFactor * 0.42;
+        col = mix(col, wFog, clamp(max(fog, horizFade), 0.0, 1.0));
 
-        // Soft shoreline alpha fade (0.62 at edge -> 0.95 in deep water)
-        float alpha = mix(0.62, 0.95, smoothstep(0.0, 0.45, vDepth));
+        // Soft shoreline alpha transition
+        float alpha = mix(0.60, 0.97, smoothstep(0.0, 0.50, vDepth));
         gl_FragColor = vec4(col, alpha);
       }
     `,
@@ -196,15 +244,22 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
       (material.uniforms.uSunDir.value as THREE.Vector3).copy(sunDir);
       (material.uniforms.uSunColor.value as THREE.Color).copy(sunColor);
       (material.uniforms.uSkyColor.value as THREE.Color).copy(skyColor);
-      // Night-adaptive water body & shore colors: scale with sky luminance
-      const l = skyColor.getHSL({ h: 0, s: 0, l: 0 }).l;
+
+      const hsl = skyColor.getHSL({ h: 0, s: 0, l: 0 });
+      const l = hsl.l;
       const k = THREE.MathUtils.clamp(l / 0.48, 0.14, 1.0);
-      const nightFactor = THREE.MathUtils.clamp(1.0 - (l - 0.12) / 0.30, 0.0, 1.0);
+      const nightFactor = THREE.MathUtils.clamp(1.0 - (l - 0.14) / 0.28, 0.0, 1.0);
+      // Detect golden hour from warm sun color (R >> B) & low-to-mid sky
+      const warmth = THREE.MathUtils.clamp((sunColor.r - sunColor.b) * 2.4, 0.0, 1.0);
+      const goldenFactor = warmth * (1.0 - nightFactor);
+
       material.uniforms.uNightFactor.value = nightFactor;
+      material.uniforms.uGoldenFactor.value = goldenFactor;
+
       (material.uniforms.uShallowColor.value as THREE.Color)
-        .setHex(0x5e7562).multiplyScalar(k); // Bible c36 Man Sagar turbid olive
+        .setHex(0x5a7460).multiplyScalar(k); // Bible c36 Man Sagar turbid olive
       (material.uniforms.uDeepColor.value as THREE.Color)
-        .setHex(0x1e2e28).multiplyScalar(Math.max(0.18, k));
+        .setHex(0x162624).multiplyScalar(Math.max(0.18, k));
       (material.uniforms.uShoreColor.value as THREE.Color)
         .setHex(0x8d8064).multiplyScalar(k);
     },
@@ -214,7 +269,6 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
     },
     dispose() {
       material.dispose();
-      if (ownsTexture) tex.dispose();
     },
   };
 }
