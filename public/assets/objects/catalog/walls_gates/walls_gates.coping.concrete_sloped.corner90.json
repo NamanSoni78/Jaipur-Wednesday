@@ -1,0 +1,223 @@
+{
+  "id": "walls_gates.coping.concrete_sloped.corner90",
+  "label": "Sloped Saddleback Concrete Coping (corner90)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "coping",
+    "concrete",
+    "sloped",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.04,
+    0.14,
+    1.04
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#d2cec4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a8a298",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_grey",
+      "partColors": [
+        "#d6d2c8",
+        null
+      ]
+    },
+    {
+      "name": "weathered_moss",
+      "partColors": [
+        "#b4b2a4",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_wash",
+      "partColors": [
+        "#df9ea8",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#eae4d6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.025,
+        -0.34
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.075,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.04,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.12,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.05,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.025,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.05,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.04,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.12,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.04,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.08,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.04,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.105,
+        -0.34
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.06,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.12,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.06,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Double-sloped saddleback RCC rain-shedding coping (corner90). Standard monsoon drainage profile on Jaipur compound walls."
+}

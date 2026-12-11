@@ -1,0 +1,232 @@
+{
+  "id": "walls_gates.coping.terracotta_budaperk.weathered_2m",
+  "label": "Terracotta Budaperk Half-Round Wall Coping (weathered_2m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "coping",
+    "terracotta",
+    "budaperk",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.02,
+    0.25,
+    0.32
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/terracotta_tile_a",
+      "color": "#d4a890",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#b4aa9a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta_red",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#c89880",
+        null
+      ]
+    },
+    {
+      "name": "kiln_dark",
+      "partColors": [
+        "#9e6854",
+        null
+      ]
+    },
+    {
+      "name": "lime_dusted",
+      "partColors": [
+        "#e0c2a8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        -0.75,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        1.8,
+        90
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        -0.25,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        -1.5,
+        90
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        0.25,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        1.8,
+        90
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        0.75,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        -1.5,
+        90
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.11,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.05,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.13,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.115,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Authentic Rajasthani half-round terracotta budaperk clay ridge tiles laid in lime mortar (weathered_2m). Iconic coping on Jaipur bungalow & old-city boundary walls."
+}

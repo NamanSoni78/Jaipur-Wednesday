@@ -1,0 +1,245 @@
+{
+  "id": "walls_gates.coping.bottle_glass.dense_2m",
+  "label": "Broken Bottle-Glass Embedded Wall Coping (dense_2m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "coping",
+    "security",
+    "glass",
+    "jaipur_real",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.25,
+    0.3
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/coping_glass_shards_cutout",
+      "color": "#ffffff",
+      "roughness": 0.12,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#b4aca0",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_amber_mix",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "emerald_bottles",
+      "partColors": [
+        "#8cd4a4",
+        null
+      ]
+    },
+    {
+      "name": "amber_bottles",
+      "partColors": [
+        "#d8a86a",
+        null
+      ]
+    },
+    {
+      "name": "dusty_aged",
+      "partColors": [
+        "#b8c0b4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.07,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.04
+      ],
+      "rot": [
+        12,
+        0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.16,
+        -0.04
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.165,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.09,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.09,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "Authentic Indian security coping (dense_2m): broken green & amber glass bottle shards embedded in a wet cement mortar ridge. Dual canted alpha-cutout planes ensure silhouette glint from both front and oblique angles."
+}

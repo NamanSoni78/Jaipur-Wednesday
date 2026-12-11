@@ -1,0 +1,181 @@
+{
+  "id": "walls_gates.coping.stone_slab.corner90",
+  "label": "Sandstone Slab Wall Coping (corner90)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "coping",
+    "sandstone",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.04,
+    0.1,
+    1.04
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/sandstone_pink_carved_a",
+      "color": "#ffffff",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a89e90",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dholpur_pink",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#e6caa0",
+        null
+      ]
+    },
+    {
+      "name": "kota_grey",
+      "partColors": [
+        "#aeb8b4",
+        null
+      ]
+    },
+    {
+      "name": "red_karauli",
+      "partColors": [
+        "#d49888",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.03,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.015,
+        -0.34
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.065,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.0625,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.03,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.065,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.0625,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.09,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.045,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.09,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.045,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.09,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.045,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.09,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.045,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Overhanging Dholpur/Kota stone slab wall coping (corner90) with chamfered upper edge and mortar bed."
+}

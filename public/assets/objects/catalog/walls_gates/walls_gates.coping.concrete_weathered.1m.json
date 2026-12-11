@@ -1,0 +1,164 @@
+{
+  "id": "walls_gates.coping.concrete_weathered.1m",
+  "label": "Weathered Chipped Concrete Coping (1m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "coping",
+    "concrete",
+    "weathered",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.12,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#b8b0a4",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#9e988c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_grey",
+      "partColors": [
+        "#d6d2c8",
+        null
+      ]
+    },
+    {
+      "name": "weathered_moss",
+      "partColors": [
+        "#b4b2a4",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_wash",
+      "partColors": [
+        "#df9ea8",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#eae4d6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.075,
+        0.34
+      ],
+      "pos": [
+        -0.22,
+        0.0775,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.065,
+        0.32
+      ],
+      "pos": [
+        0.29,
+        0.0725,
+        0.01
+      ],
+      "rot": [
+        0,
+        0,
+        -1.5
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.07,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.11,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Aged, monsoon-stained concrete coping (1m) with chipped joint line and slight settlement tilt."
+}
