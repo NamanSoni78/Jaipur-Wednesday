@@ -1,0 +1,226 @@
+{
+  "id": "doors.indian.nameplate.marble_makrana",
+  "label": "Carved White Makrana Marble Nameplate",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "nameplate",
+    "marble",
+    "heritage",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.374,
+    0.174,
+    0.03
+  ],
+  "materials": [
+    {
+      "tex": "doors/marble_makrana_a",
+      "color": "#f2eee6",
+      "roughness": 0.32,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/nameplate_marble_a",
+      "color": "#ffffff",
+      "roughness": 0.34,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#f2eee6",
+        "#ffffff",
+        "#c89d42"
+      ]
+    },
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#e8dfc8",
+        "#f6efe0",
+        "#b88a36"
+      ]
+    },
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#dfb8b0",
+        "#f5dcd6",
+        "#c89d42"
+      ]
+    },
+    {
+      "name": "sandstone_buff",
+      "partColors": [
+        "#d4c0a4",
+        "#eee0cc",
+        "#8a6136"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.17,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.014,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.164,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.014,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.33,
+        0.138
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.0125
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.018,
+        0.028
+      ],
+      "pos": [
+        -0.176,
+        0.155,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.018,
+        0.028
+      ],
+      "pos": [
+        -0.176,
+        0.015,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.364,
+        0.172,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.086,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.33,
+        0.138
+      ],
+      "pos": [
+        0.0,
+        0.086,
+        0.013
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.364,
+        0.172,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.086,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.33,
+        0.138
+      ],
+      "pos": [
+        0.0,
+        0.086,
+        0.013
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.086,
+      -0.013
+    ]
+  },
+  "notes": "Traditional Jaipur 360x170mm carved white Makrana marble house nameplate with beveled edges and brass wall clamps. Uses 128px doors/nameplate_marble_a (128px justified for engraved text legibility)."
+}

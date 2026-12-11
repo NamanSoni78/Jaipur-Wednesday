@@ -1,0 +1,252 @@
+{
+  "id": "doors.indian.nameplate.brass_rect",
+  "label": "Engraved Brass Rectangular Family Nameplate",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "nameplate",
+    "brass",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.332,
+    0.144,
+    0.022
+  ],
+  "materials": [
+    {
+      "tex": "doors/teak_dark_a",
+      "color": "#54331d",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/nameplate_brass_a",
+      "color": "#ffffff",
+      "roughness": 0.32,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_antique_brass",
+      "partColors": [
+        "#54331d",
+        "#c89d42",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "rosewood_gold",
+      "partColors": [
+        "#442218",
+        "#e0bc5e",
+        "#fff4d6"
+      ]
+    },
+    {
+      "name": "black_brass",
+      "partColors": [
+        "#242628",
+        "#c89d42",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "bronze_patina",
+      "partColors": [
+        "#3e2c20",
+        "#9c703a",
+        "#e8d2a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.012,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.136,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.012,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.006,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.136,
+        0.016
+      ],
+      "pos": [
+        -0.159,
+        0.07,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.296,
+        0.114
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.008
+      ],
+      "seg": 6,
+      "pos": [
+        -0.14,
+        0.118,
+        0.006
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.008
+      ],
+      "seg": 6,
+      "pos": [
+        -0.14,
+        0.022,
+        0.006
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.326,
+        0.142,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.071,
+        -0.001
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.296,
+        0.114
+      ],
+      "pos": [
+        0.0,
+        0.071,
+        0.008
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.326,
+        0.142,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.071,
+        -0.001
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.296,
+        0.114
+      ],
+      "pos": [
+        0.0,
+        0.071,
+        0.008
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.071,
+      -0.008
+    ]
+  },
+  "notes": "Classic 330x142mm Indian family residence nameplate: acid-etched brass plaque mounted on beveled teak backing with corner brass dome studs. Uses 128px doors/nameplate_brass_a (128px justified for crisp text legibility)."
+}

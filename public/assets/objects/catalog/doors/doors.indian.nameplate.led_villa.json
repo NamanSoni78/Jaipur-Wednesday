@@ -1,0 +1,245 @@
+{
+  "id": "doors.indian.nameplate.led_villa",
+  "label": "Backlit LED Modern Villa Nameplate",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "nameplate",
+    "modern",
+    "emissive",
+    "villa",
+    "class:default"
+  ],
+  "bbox": [
+    0.382,
+    0.162,
+    0.033
+  ],
+  "materials": [
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#26292e",
+      "roughness": 0.35,
+      "metalness": 0.8
+    },
+    {
+      "color": "#fff0cc",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#ffbe55",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "doors/nameplate_acrylic_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.3
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.24,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_gold_led",
+      "partColors": [
+        "#26292e",
+        "#fff0cc",
+        "#ffffff",
+        "#d0d4d8"
+      ]
+    },
+    {
+      "name": "cool_white_led",
+      "partColors": [
+        "#2c3036",
+        "#d8ecff",
+        "#eef6ff",
+        "#d0d4d8"
+      ]
+    },
+    {
+      "name": "amber_bronze_led",
+      "partColors": [
+        "#443326",
+        "#ffcf70",
+        "#fff4dc",
+        "#c89d42"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.35,
+        0.132
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0155
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.024
+      ],
+      "seg": 8,
+      "pos": [
+        -0.165,
+        0.135,
+        -0.002
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.024
+      ],
+      "seg": 8,
+      "pos": [
+        -0.165,
+        0.025,
+        -0.002
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.14,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.35,
+        0.132
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0155
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.002
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.35,
+        0.132
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0155
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.08,
+      -0.013
+    ],
+    "lightEmit": [
+      0.0,
+      0.08,
+      -0.005
+    ]
+  },
+  "notes": "Modern Jaipur Vaishali Nagar / Civil Lines villa backlit LED nameplate (380x160mm) with floating matte-steel face and warm emissive perimeter halo. Uses 128px doors/nameplate_acrylic_a (128px justified for text legibility)."
+}

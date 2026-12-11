@@ -1,0 +1,230 @@
+{
+  "id": "doors.indian.nameplate.acrylic_black_gold",
+  "label": "Modern Black-and-Gold Acrylic Nameplate",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "nameplate",
+    "modern",
+    "apartment",
+    "class:default"
+  ],
+  "bbox": [
+    0.342,
+    0.142,
+    0.028
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#1a1c20",
+      "roughness": 0.16,
+      "metalness": 0.05
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#dfba5c",
+      "roughness": 0.24,
+      "metalness": 0.92
+    },
+    {
+      "tex": "doors/nameplate_acrylic_a",
+      "color": "#ffffff",
+      "roughness": 0.18,
+      "metalness": 0.25
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_gold",
+      "partColors": [
+        "#1a1c20",
+        "#e2bc54",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "charcoal_silver",
+      "partColors": [
+        "#2c3038",
+        "#cfd4d8",
+        "#e8ecf0"
+      ]
+    },
+    {
+      "name": "navy_gold",
+      "partColors": [
+        "#1b2a44",
+        "#e2bc54",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "maroon_gold",
+      "partColors": [
+        "#4a1820",
+        "#e2bc54",
+        "#fff4dc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.004
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.122
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.009
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.022
+      ],
+      "seg": 8,
+      "pos": [
+        -0.15,
+        0.12,
+        -0.002
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.022
+      ],
+      "seg": 8,
+      "pos": [
+        -0.15,
+        0.02,
+        -0.002
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.003
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.122
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.009
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.02
+      ],
+      "seg": 6,
+      "pos": [
+        -0.15,
+        0.12,
+        -0.002
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.122
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.009
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.07,
+      -0.013
+    ]
+  },
+  "notes": "Contemporary 340x140mm gloss-black laser-cut acrylic apartment nameplate mounted on 4 gold standoffs. Uses 128px doors/nameplate_acrylic_a (128px justified for text legibility)."
+}

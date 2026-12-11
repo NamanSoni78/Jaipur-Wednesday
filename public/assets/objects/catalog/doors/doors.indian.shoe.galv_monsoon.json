@@ -1,0 +1,178 @@
+{
+  "id": "doors.indian.shoe.galv_monsoon",
+  "label": "Rusted Galvanized Monsoon Water-Guard Door Base",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "shoe",
+    "rust",
+    "lived_in",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.942,
+    0.122,
+    0.093
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8c6244",
+      "roughness": 0.78,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#6e3e26",
+      "roughness": 0.85,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusted_galv",
+      "partColors": [
+        "#8c6244",
+        "#6e3e26"
+      ]
+    },
+    {
+      "name": "weathered_zinc",
+      "partColors": [
+        "#8a9096",
+        "#7a4e36"
+      ]
+    },
+    {
+      "name": "peeling_blue_gi",
+      "partColors": [
+        "#4c6c84",
+        "#7a462c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.12,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.022
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.032
+      ],
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.005,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.0025,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.055,
+        0.004
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.022
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.12,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.022
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.032
+      ],
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.12,
+        0.054
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.004
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "bottom": [
+      0.0,
+      0.001,
+      0.0
+    ]
+  },
+  "notes": "940mm rusted galvanized-iron sheet monsoon rain-deflector shoe nailed to exterior Jaipur street doors to shed courtyard splash water."
+}
