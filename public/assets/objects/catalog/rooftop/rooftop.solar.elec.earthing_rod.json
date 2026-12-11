@@ -1,0 +1,168 @@
+{
+  "id": "rooftop.solar.elec.earthing_rod",
+  "label": "Solar Lightning & Earthing Arrestor Post",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "solar",
+    "electrical",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.31,
+    2.677,
+    0.264
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#b86b3a",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bcb8ae",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.1,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.015,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        2.45,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.28
+      ],
+      "pos": [
+        0.08,
+        2.42,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -28.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.1,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.1,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Rooftop solar electrical/lighting component (earth). Reference: Jaipur domestic solar rooftop installations."
+}

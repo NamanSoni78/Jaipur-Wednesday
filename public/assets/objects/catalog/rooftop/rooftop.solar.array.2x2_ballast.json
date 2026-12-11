@@ -1,0 +1,413 @@
+{
+  "id": "rooftop.solar.array.2x2_ballast",
+  "label": "2x2 Commercial Ballasted Solar Array",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "solar",
+    "utility",
+    "energy",
+    "class:detail"
+  ],
+  "bbox": [
+    2.134,
+    1.29,
+    3.275
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/solar_cell_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bcb7ad",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        null,
+        "#d6dce0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_gi",
+      "partColors": [
+        null,
+        "#aeb4b8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_grey",
+      "partColors": [
+        null,
+        "#7c848c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.13,
+        0.045,
+        3.39
+      ],
+      "pos": [
+        0.0,
+        0.7989,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        16.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.07,
+        3.33
+      ],
+      "pos": [
+        0.0,
+        0.823,
+        0.0069
+      ],
+      "mat": 0,
+      "rot": [
+        -74.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.4685,
+        0.045
+      ],
+      "pos": [
+        -0.8694,
+        0.2343,
+        1.1524
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.1294,
+        0.045
+      ],
+      "pos": [
+        -0.8694,
+        0.5647,
+        -1.1524
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        2.3047
+      ],
+      "pos": [
+        -0.8694,
+        0.35,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        -0.8694,
+        0.06,
+        1.1524
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        -0.8694,
+        0.06,
+        -1.1524
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.4685,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.2343,
+        1.1524
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.1294,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.5647,
+        -1.1524
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        2.3047
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        1.1524
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -1.1524
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.4685,
+        0.045
+      ],
+      "pos": [
+        0.8694,
+        0.2343,
+        1.1524
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.1294,
+        0.045
+      ],
+      "pos": [
+        0.8694,
+        0.5647,
+        -1.1524
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        2.3047
+      ],
+      "pos": [
+        0.8694,
+        0.35,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        0.8694,
+        0.06,
+        1.1524
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        0.8694,
+        0.06,
+        -1.1524
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9044,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.4485,
+        1.1524
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9044,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.1094,
+        -1.1524
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.28,
+        0.12
+      ],
+      "pos": [
+        -0.8568,
+        0.83,
+        -0.35
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.13,
+        0.045,
+        3.39
+      ],
+      "pos": [
+        0.0,
+        0.7989,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        16.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.13,
+        0.045,
+        3.39
+      ],
+      "pos": [
+        0.0,
+        0.7989,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        16.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Jaipur rooftop PV array (2x2, elev 0.28m). High-rise pergola solar structures are ubiquitous across Jaipur so families keep terrace shade & usable floor."
+}

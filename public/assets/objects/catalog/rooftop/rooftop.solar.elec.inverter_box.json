@@ -1,0 +1,142 @@
+{
+  "id": "rooftop.solar.elec.inverter_box",
+  "label": "Wall-Mount Solar String Inverter Box",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "solar",
+    "electrical",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.464,
+    0.602,
+    0.228
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "white",
+      "partColors": [
+        "#e4e2dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow_luminous",
+      "partColors": [
+        "#e0b02c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_microtek",
+      "partColors": [
+        "#365f8c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.58,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.112
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.16
+      ],
+      "pos": [
+        -0.12,
+        0.08,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.58,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.58,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Rooftop solar electrical/lighting component (inv). Reference: Jaipur domestic solar rooftop installations."
+}

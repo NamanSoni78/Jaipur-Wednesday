@@ -1,0 +1,376 @@
+{
+  "id": "rooftop.solar.panel.single_ballast",
+  "label": "Single Solar Panel with Concrete Ballast Blocks",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "solar",
+    "utility",
+    "energy",
+    "class:default"
+  ],
+  "bbox": [
+    1.166,
+    0.913,
+    1.739
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/solar_cell_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bcb7ad",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        null,
+        "#d6dce0",
+        null
+      ]
+    },
+    {
+      "name": "weathered_gi",
+      "partColors": [
+        null,
+        "#aeb4b8",
+        null
+      ]
+    },
+    {
+      "name": "painted_grey",
+      "partColors": [
+        null,
+        "#7c848c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.11,
+        0.045,
+        1.81
+      ],
+      "pos": [
+        0.0,
+        0.6104,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        0.6342,
+        0.0077
+      ],
+      "mat": 0,
+      "rot": [
+        -72.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.4157,
+        0.045
+      ],
+      "pos": [
+        -0.441,
+        0.2079,
+        0.5992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.8051,
+        0.045
+      ],
+      "pos": [
+        -0.441,
+        0.4025,
+        -0.5992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        1.1983
+      ],
+      "pos": [
+        -0.441,
+        0.35,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        -0.441,
+        0.06,
+        0.5992
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        -0.441,
+        0.06,
+        -0.5992
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.4157,
+        0.045
+      ],
+      "pos": [
+        0.441,
+        0.2079,
+        0.5992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.8051,
+        0.045
+      ],
+      "pos": [
+        0.441,
+        0.4025,
+        -0.5992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        1.1983
+      ],
+      "pos": [
+        0.441,
+        0.35,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        0.441,
+        0.06,
+        0.5992
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        0.441,
+        0.06,
+        -0.5992
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.966,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.3957,
+        0.5992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.966,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.7851,
+        -0.5992
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.11,
+        0.045,
+        1.81
+      ],
+      "pos": [
+        0.0,
+        0.6104,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        -0.441,
+        0.06,
+        0.5992
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        -0.441,
+        0.06,
+        -0.5992
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        0.441,
+        0.06,
+        0.5992
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        0.441,
+        0.06,
+        -0.5992
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.11,
+        0.045,
+        1.81
+      ],
+      "pos": [
+        0.0,
+        0.6104,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Jaipur rooftop solar PV module (1.05m x 1.75m at 18 deg south-facing tilt, matching Jaipur 26.9 deg latitude)."
+}
