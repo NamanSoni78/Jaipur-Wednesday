@@ -1,0 +1,140 @@
+{
+  "id": "walls_gates.site.gate_lamp.frosted_globe",
+  "label": "Pillar-Top Frosted Globe Gate Lamp",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "gate_lamp",
+    "lighting",
+    "emissive",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.3,
+    0.38,
+    0.3
+  ],
+  "materials": [
+    {
+      "color": "#282c30",
+      "roughness": 0.48,
+      "metalness": 0.85
+    },
+    {
+      "color": "#fff5d8",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffca78",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_amber",
+      "partColors": [
+        null,
+        "#ffefc8"
+      ]
+    },
+    {
+      "name": "cool_led",
+      "partColors": [
+        null,
+        "#e2f0ff"
+      ]
+    },
+    {
+      "name": "brass_warm",
+      "partColors": [
+        "#c49a38",
+        "#ffdfa0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.1,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.14
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.228,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.05,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.266,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.171,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.209,
+      0.0
+    ]
+  },
+  "notes": "Small modular gate pillar / compound wall lamp (frosted_globe) with warm emissive lens and lightEmit anchor for NIGHT lighting."
+}

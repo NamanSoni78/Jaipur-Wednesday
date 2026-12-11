@@ -1,0 +1,132 @@
+{
+  "id": "walls_gates.site.step_stone.kota_single",
+  "label": "Single Kota-Stone Gate Step Slab (1.15m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "step_stone",
+    "threshold",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.19,
+    0.19,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#a8b4ae",
+      "roughness": 0.42,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a8a094",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "kota_green",
+      "partColors": [
+        "#9cb0a8",
+        null
+      ]
+    },
+    {
+      "name": "dholpur_pink",
+      "partColors": [
+        "#d8a092",
+        null
+      ]
+    },
+    {
+      "name": "buff_stone",
+      "partColors": [
+        "#dfc69e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        -0.455,
+        0.06,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.07,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.155,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.19,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.19,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Pedestrian wicket gate step-stone / drain-crossing slab (kota_single, 1.15m W). Ubiquitous across Jaipur residential lanes over roadside stormwater channels."
+}

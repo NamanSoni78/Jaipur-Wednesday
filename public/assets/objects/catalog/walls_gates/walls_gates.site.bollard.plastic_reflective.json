@@ -1,0 +1,142 @@
+{
+  "id": "walls_gates.site.bollard.plastic_reflective",
+  "label": "Flexible Orange Reflective Plastic Bollard (0.78m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "bollard",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.26,
+    0.8,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/bollard_reflective_a",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#383c42",
+      "roughness": 0.45,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_finish",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#e2b628",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df92a0",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#383e44",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.115,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.078,
+        0.084,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.076
+      ],
+      "pos": [
+        0,
+        0.72,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.09,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.09,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur street & driveway entrance bollard (plastic_reflective, 0.78m H) protecting gate pillars and footpaths."
+}

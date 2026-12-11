@@ -1,0 +1,146 @@
+{
+  "id": "walls_gates.site.wheel_stopper.concrete_yellow_black",
+  "label": "Painted Concrete Parking Wheel-Stopper (1.65m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "wheel_stopper",
+    "parking",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.65,
+    0.18,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/pillar_stripes_a",
+      "color": "#f0c62c",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#484e54",
+      "roughness": 0.45,
+      "metalness": 0.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "hazard_yellow",
+      "partColors": [
+        "#f0c62c",
+        null
+      ]
+    },
+    {
+      "name": "black_white",
+      "partColors": [
+        "#e4e0d8",
+        null
+      ]
+    },
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#c6c0b6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.07,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.61,
+        0.06,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.02
+      ],
+      "pos": [
+        -0.561,
+        0.135,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.13,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.065,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.13,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.065,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Driveway/parking bay wheel-stopper (concrete_yellow_black, 1.65m W) anchored with steel rebar pins."
+}

@@ -1,0 +1,142 @@
+{
+  "id": "walls_gates.site.bollard.steel_painted",
+  "label": "Painted Steel Pipe Traffic Bollard (0.92m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "bollard",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.94,
+    0.22
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/bollard_reflective_a",
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#383c42",
+      "roughness": 0.45,
+      "metalness": 0.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_finish",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#e2b628",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df92a0",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#383e44",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.092,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0624,
+        0.0672,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0608
+      ],
+      "pos": [
+        0,
+        0.86,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.064,
+        0.072,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.064,
+        0.072,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.46,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur street & driveway entrance bollard (steel_painted, 0.92m H) protecting gate pillars and footpaths."
+}

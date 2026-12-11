@@ -1,0 +1,154 @@
+{
+  "id": "walls_gates.site.gate_lamp.solar_cap",
+  "label": "Compact Solar LED Pillar-Cap Gate Lamp",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "gate_lamp",
+    "lighting",
+    "emissive",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.28,
+    0.26,
+    0.28
+  ],
+  "materials": [
+    {
+      "color": "#282c30",
+      "roughness": 0.48,
+      "metalness": 0.85
+    },
+    {
+      "color": "#fff5d8",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffca78",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_amber",
+      "partColors": [
+        null,
+        "#ffefc8"
+      ]
+    },
+    {
+      "name": "cool_led",
+      "partColors": [
+        null,
+        "#e2f0ff"
+      ]
+    },
+    {
+      "name": "brass_warm",
+      "partColors": [
+        "#c49a38",
+        "#ffdfa0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.05,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.205,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.156,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.05,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.182,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.117,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.143,
+      0.0
+    ]
+  },
+  "notes": "Small modular gate pillar / compound wall lamp (solar_cap) with warm emissive lens and lightEmit anchor for NIGHT lighting."
+}

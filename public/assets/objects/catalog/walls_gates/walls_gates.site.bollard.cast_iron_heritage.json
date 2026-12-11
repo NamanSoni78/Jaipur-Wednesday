@@ -1,0 +1,157 @@
+{
+  "id": "walls_gates.site.bollard.cast_iron_heritage",
+  "label": "Heritage Cast-Iron Jaipur Street Bollard (0.98m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "bollard",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.28,
+    1.0,
+    0.28
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#383c42",
+      "roughness": 0.45,
+      "metalness": 0.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_finish",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#e2b628",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df92a0",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#383e44",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.1265,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0715,
+        0.0968,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0902,
+        0.0902,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0792
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.099,
+        0.98
+      ],
+      "pos": [
+        0,
+        0.49,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.099,
+        0.98
+      ],
+      "pos": [
+        0,
+        0.49,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur street & driveway entrance bollard (cast_iron_heritage, 0.98m H) protecting gate pillars and footpaths."
+}

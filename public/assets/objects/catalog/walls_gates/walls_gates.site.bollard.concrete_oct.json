@@ -1,0 +1,143 @@
+{
+  "id": "walls_gates.site.bollard.concrete_oct",
+  "label": "Octagonal Concrete Roadside Bollard (0.90m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "bollard",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.32,
+    0.92,
+    0.32
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#d8d4cc",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#383c42",
+      "roughness": 0.45,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_finish",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#e2b628",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df92a0",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#383e44",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.1365,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1092,
+        0.1248,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.51,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.1092,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.86,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.104,
+        0.117,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.104,
+        0.117,
+        0.9
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur street & driveway entrance bollard (concrete_oct, 0.90m H) protecting gate pillars and footpaths."
+}
