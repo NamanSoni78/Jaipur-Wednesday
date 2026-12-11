@@ -1,0 +1,128 @@
+{
+  "id": "interior_arch.ceiling.sheet_cement_3m.a",
+  "label": "Cement Sheet Rustic Ceiling 3m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "ceiling",
+    "rustic",
+    "sheet",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    0.14,
+    3.0
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/ips_concrete_a",
+      "color": "#c4c0b6",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/wood_beam_old_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.035,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        1.3
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.035,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.035,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "3m x 3m utility cement-sheet ceiling resting on rough timber purlins."
+}

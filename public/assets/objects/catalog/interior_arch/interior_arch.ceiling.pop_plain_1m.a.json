@@ -1,0 +1,158 @@
+{
+  "id": "interior_arch.ceiling.pop_plain_1m.a",
+  "label": "Plain POP Ceiling 1m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "ceiling",
+    "pop",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.08,
+    1.0
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/pop_plaster_a",
+      "color": "#f0ece3",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/pop_plaster_a",
+      "color": "#d8d1c4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_white",
+      "partColors": [
+        "#f2eee6",
+        null
+      ]
+    },
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#e8dfc9",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_blush",
+      "partColors": [
+        "#ebd2d7",
+        null
+      ]
+    },
+    {
+      "name": "aged_offwhite",
+      "partColors": [
+        "#dcd6c8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.06,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.02,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.47
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        0.47,
+        0.01,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.06,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.06,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "1m x 1m Plaster of Paris (POP) ceiling slab with subtle perimeter shadow reveal."
+}

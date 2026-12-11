@@ -1,0 +1,147 @@
+{
+  "id": "interior_arch.ceiling.fan_box_modern.a",
+  "label": "Modern Recessed Ceiling Fan Box & Hook",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "ceiling",
+    "hook",
+    "class:default"
+  ],
+  "bbox": [
+    0.18,
+    0.12,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e0e2e4",
+      "roughness": 0.35,
+      "metalness": 0.82
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#3a3d40",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.09,
+          0.0
+        ],
+        [
+          0.0,
+          0.035,
+          0.0
+        ],
+        [
+          0.024,
+          0.018,
+          0.0
+        ],
+        [
+          0.038,
+          0.04,
+          0.0
+        ]
+      ],
+      "r": 0.007,
+      "mat": 1,
+      "seg": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "anchors": {
+    "hook": [
+      0.0,
+      0.018,
+      0.0
+    ]
+  },
+  "notes": "Standard Indian RCC slab recessed circular fan-hook canopy box (17cm dia) with steel J-hook."
+}
