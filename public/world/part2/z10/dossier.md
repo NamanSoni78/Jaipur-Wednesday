@@ -181,3 +181,19 @@ Following quality review of Pass 1 (8,593 placements / 13 categories), every chu
   4. **Jagdamba Colony Active Builder-Flat Construction Site (`c5_7` N, `-1730, -1125`):** Stacked cement-bag street barriers, corner municipal dalao waste bay, and PCC kunda cable drop web.
   5. **Vivekanand Colony Bazaar & Auto Stand (`c6_8` W, `-1515, -530`):** Covered auto-stand shelter, Jaipur colony bus route board, fruit bicycle cart, and bazaar handpump.
   6. **Papad Ke Hanuman Ji Approach Roadside Shrine Complex (`c6_7`, `-1455, -960`):** Brass bell archway, tall sandstone deep stambh, carved amalaka-kalash finial, brass aarti thali, earthenware diya row, and pilgrim handpump.
+
+
+---
+
+## Pass 4 — Bespoke `handmade_z10` Hero Recipes & Dense Street-Level Micro-Detail Layer (22,803 placements | 653 unique refs)
+
+- **4 Bespoke `handmade_z10` Catalog Recipes (`public/assets/objects/catalog/handmade_z10/`, SPEC §6 — `qa_objects.py --category handmade_z10` PASS 0 errors / 0 warnings):**
+  1. `handmade_z10.flat.jhotwara_3fl_balcony` (hero, 208/72/48 tris, 4 modern Jaipur paint variants) — 3-storey boxy Jhotwara RCC builder flat with recessed SS-glass balconies, ground shutter, chajja, RCC mumty & black Sintex tank.
+  2. `handmade_z10.shop.naya_khera_kirana` (detail, 108/84/72 tris, 4 shop variants) — Corner Naya Khera kirana/coaching shopfront with half-raised rolling shutter, Kota plinth step, striped awning, flex fascia board & built-in counter.
+  3. `handmade_z10.village.kishan_bagh_dairy_shed` (detail, 96/60/60 tris, 3 rural variants) — Kishan Bagh village-fringe mud-and-brick cattle/fodder shed with corrugated GI tin roof and brick manger trough.
+  4. `handmade_z10.shrine.jhotwara_hanuman_chabutra` (detail, 156/84/60 tris, 3 shrine variants) — Neighborhood corner Hanuman chabutra shrine with stepped sandstone platform, sindoor-ochre alcove, brass kalash finial & bell.
+- **Dense Street-Level Micro-Detail Enrichment (+1,756 placements across `c5_8`, `c5_7`, `c6_8`):**
+  - `micro_details` expanded to **681** (Jaipur wall-wear, chalk scribbles, cable trenches, bollards, CCTV, cement jaali vents, monsoon downpipes).
+  - `lights` expanded to **425** (glowing evening shopfront strip lights, awning pendants, gate bollards, colony lamps & ridge hex lanterns).
+  - `power_infra` expanded to **334** (PCC poles, wall cable tangles, broadband ONT boxes, JVVNL transformers, kunda webs & 5G telecom sectors).
+  - `vehicles` expanded to **449**, `decor` to **266** (desert coolers, lamps, devotional accents), `soft_cloth` to **231** (hanging clotheslines, blockprint curtains, car covers), and `street` to **195** (dalao waste bays, handpumps, benches, barriers).
