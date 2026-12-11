@@ -1,0 +1,294 @@
+{
+  "id": "doors.hw.lock.hook_eye_brass",
+  "label": "Brass Hook-and-Eye Cabin Latch",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "lock",
+    "hook",
+    "brass",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.162,
+    0.042,
+    0.028
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#dfba5c",
+      "roughness": 0.24,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.036,
+        0.005
+      ],
+      "pos": [
+        -0.066,
+        0.022,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.014
+      ],
+      "seg": 6,
+      "pos": [
+        -0.062,
+        0.022,
+        -0.001
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.036,
+        0.005
+      ],
+      "pos": [
+        0.062,
+        0.022,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.056,
+          0.026,
+          -0.008
+        ],
+        [
+          0.056,
+          0.026,
+          0.008
+        ],
+        [
+          0.056,
+          0.016,
+          0.008
+        ],
+        [
+          0.056,
+          0.016,
+          -0.008
+        ]
+      ],
+      "r": 0.0035,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.06,
+          0.022,
+          0.002
+        ],
+        [
+          -0.045,
+          0.022,
+          0.008
+        ],
+        [
+          0.03,
+          0.022,
+          0.008
+        ],
+        [
+          0.052,
+          0.022,
+          0.004
+        ],
+        [
+          0.056,
+          0.01,
+          0.004
+        ]
+      ],
+      "r": 0.0042,
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.036,
+        0.006
+      ],
+      "pos": [
+        -0.066,
+        0.022,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.036,
+        0.006
+      ],
+      "pos": [
+        0.062,
+        0.022,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.06,
+          0.022,
+          0.004
+        ],
+        [
+          0.052,
+          0.022,
+          0.006
+        ],
+        [
+          0.056,
+          0.01,
+          0.004
+        ]
+      ],
+      "r": 0.0045,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.036,
+        0.01
+      ],
+      "pos": [
+        -0.066,
+        0.022,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.036,
+        0.01
+      ],
+      "pos": [
+        0.062,
+        0.022,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.118,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.002,
+        0.022,
+        0.005
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.022,
+      -0.013
+    ]
+  },
+  "notes": "5-inch brass cabin hook-and-eye latch (kundi hook) for holding wooden shutters, balcony doors, and ventilator panels open or closed."
+}

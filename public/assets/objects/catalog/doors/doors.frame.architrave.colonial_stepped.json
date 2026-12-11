@@ -1,0 +1,303 @@
+{
+  "id": "doors.frame.architrave.colonial_stepped",
+  "label": "Stepped Colonial Molded Architrave",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "architrave",
+    "casing",
+    "trim",
+    "colonial",
+    "heritage",
+    "interior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.24,
+    2.34,
+    0.07
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#e8e2d4",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#cfc6b4",
+      "roughness": 0.62,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "colonial_ivory",
+      "partColors": [
+        "#e8e2d4",
+        "#cfc6b4"
+      ]
+    },
+    {
+      "name": "heritage_teak",
+      "partColors": [
+        "#a8764c",
+        "#7c5230"
+      ]
+    },
+    {
+      "name": "sage_colonial",
+      "partColors": [
+        "#8fa396",
+        "#6c8073"
+      ]
+    },
+    {
+      "name": "duck_egg_blue",
+      "partColors": [
+        "#9cb3bd",
+        "#7a919c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.123,
+        0.16,
+        0.045
+      ],
+      "pos": [
+        -0.5325,
+        0.08,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.105,
+        2.06,
+        0.024
+      ],
+      "pos": [
+        -0.5325,
+        1.19,
+        -0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0683,
+        2.06,
+        0.034
+      ],
+      "pos": [
+        -0.5451,
+        1.19,
+        -0.004
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.06,
+        0.042
+      ],
+      "pos": [
+        -0.574,
+        1.19,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        2.06
+      ],
+      "pos": [
+        -0.49,
+        1.19,
+        0.008
+      ],
+      "mat": 1,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.12,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        -0.004
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.032,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        2.29,
+        0.004
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.034,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        2.323,
+        0.001
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.024,
+        0.048
+      ],
+      "pos": [
+        -0.5325,
+        2.155,
+        0.002
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.123,
+        0.16,
+        0.045
+      ],
+      "pos": [
+        -0.5325,
+        0.08,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.105,
+        2.06,
+        0.034
+      ],
+      "pos": [
+        -0.5325,
+        1.19,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.12,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.05,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        2.315,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.105,
+        2.18,
+        0.036
+      ],
+      "pos": [
+        -0.5325,
+        1.09,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.16,
+        0.064
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.07,
+      0.0
+    ],
+    "wallMount": [
+      0.0,
+      1.07,
+      -0.02
+    ]
+  },
+  "notes": "British-era Indo-Saracenic stepped colonial molded architrave (1.24m x 2.34m overall, 960x2160mm opening) with plinth blocks, 3-tier backband casing, inner bead, and projecting entablature cornice. Reference: Civil Lines & Rambagh heritage bungalows."
+}

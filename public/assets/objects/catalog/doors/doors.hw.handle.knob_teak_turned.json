@@ -1,0 +1,264 @@
+{
+  "id": "doors.hw.handle.knob_teak_turned",
+  "label": "Turned Teak Wood Door Knob",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "handle",
+    "knob",
+    "wood",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.064,
+    0.067,
+    0.078
+  ],
+  "materials": [
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#7a4c2a",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#7e4f2c",
+        "#c89d42"
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#4c2d19",
+        "#b58932"
+      ]
+    },
+    {
+      "name": "honey_wood",
+      "partColors": [
+        "#a86e38",
+        "#d8b252"
+      ]
+    },
+    {
+      "name": "ebonized_wood",
+      "partColors": [
+        "#2b221e",
+        "#c9a045"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.028,
+        0.008
+      ],
+      "seg": 12,
+      "pos": [
+        0.0,
+        0.034,
+        -0.034
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.012,
+          0.0
+        ],
+        [
+          0.014,
+          0.016
+        ],
+        [
+          0.026,
+          0.026
+        ],
+        [
+          0.031,
+          0.04
+        ],
+        [
+          0.027,
+          0.054
+        ],
+        [
+          0.014,
+          0.062
+        ],
+        [
+          0.0,
+          0.064
+        ]
+      ],
+      "seg": 12,
+      "pos": [
+        0.0,
+        0.034,
+        -0.03
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.034,
+        0.034
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.027,
+        0.028,
+        0.008
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.034,
+        -0.034
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.012,
+          0.0
+        ],
+        [
+          0.014,
+          0.018
+        ],
+        [
+          0.031,
+          0.04
+        ],
+        [
+          0.014,
+          0.062
+        ],
+        [
+          0.0,
+          0.064
+        ]
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.034,
+        -0.03
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.027,
+        0.027,
+        0.01
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.034,
+        -0.033
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.015,
+        0.058
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.034,
+        0.002
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.034,
+      -0.038
+    ],
+    "grip": [
+      0.0,
+      0.034,
+      0.014
+    ]
+  },
+  "notes": "Lathe-turned seasoned teak door knob mounted on a brass rosette collar with central brass inlay cap. Found on traditional Rajasthani bedroom and cupboard doors."
+}

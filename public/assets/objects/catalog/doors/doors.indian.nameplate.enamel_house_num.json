@@ -1,0 +1,217 @@
+{
+  "id": "doors.indian.nameplate.enamel_house_num",
+  "label": "Painted Tin/Enamel Old-City House Number Plaque",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "nameplate",
+    "old_city",
+    "vintage",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.186,
+    0.112,
+    0.015
+  ],
+  "materials": [
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#224678",
+      "roughness": 0.42,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8b4e32",
+      "roughness": 0.82,
+      "metalness": 0.45
+    },
+    {
+      "tex": "doors/nameplate_acrylic_a",
+      "color": "#dce8f8",
+      "roughness": 0.35,
+      "metalness": 0.15
+    }
+  ],
+  "variants": [
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#224678",
+        "#8b4e32",
+        "#dce8f8"
+      ]
+    },
+    {
+      "name": "jaipur_terracotta",
+      "partColors": [
+        "#a64638",
+        "#8b4e32",
+        "#f6e4d8"
+      ]
+    },
+    {
+      "name": "vintage_green",
+      "partColors": [
+        "#245c3e",
+        "#8b4e32",
+        "#dff2e4"
+      ]
+    },
+    {
+      "name": "ochre_yellow",
+      "partColors": [
+        "#c89428",
+        "#8b4e32",
+        "#fff4d2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.11,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.184,
+        0.008,
+        0.009
+      ],
+      "pos": [
+        0.0,
+        0.106,
+        0.001
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.184,
+        0.008,
+        0.009
+      ],
+      "pos": [
+        0.0,
+        0.004,
+        0.001
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.164,
+        0.092
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.005
+      ],
+      "seg": 5,
+      "pos": [
+        -0.078,
+        0.055,
+        0.004
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.184,
+        0.11,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.164,
+        0.092
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.005
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.184,
+        0.11,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.164,
+        0.092
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.005
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.055,
+      -0.004
+    ]
+  },
+  "notes": "184x110mm weathered Jaipur Municipal Corporation style enameled tin house-number plaque with rusted rolled rim. Uses 128px doors/nameplate_acrylic_a tinted for crisp house-number text legibility."
+}

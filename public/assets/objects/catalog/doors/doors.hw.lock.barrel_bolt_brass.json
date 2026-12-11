@@ -1,0 +1,293 @@
+{
+  "id": "doors.hw.lock.barrel_bolt_brass",
+  "label": "Brass Horizontal Barrel Bolt",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "lock",
+    "bolt",
+    "brass",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.164,
+    0.04,
+    0.051
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#dfba5c",
+      "roughness": 0.24,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.036,
+        0.005
+      ],
+      "pos": [
+        0.015,
+        0.02,
+        -0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.14
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.02,
+        -0.004
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.022
+      ],
+      "seg": 8,
+      "pos": [
+        -0.025,
+        0.02,
+        -0.004
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.022
+      ],
+      "seg": 8,
+      "pos": [
+        0.055,
+        0.02,
+        -0.004
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        0.02,
+        0.02,
+        0.008
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0075
+      ],
+      "seg": 5,
+      "pos": [
+        0.02,
+        0.02,
+        0.017
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.036,
+        0.018
+      ],
+      "pos": [
+        -0.072,
+        0.02,
+        -0.006
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.036,
+        0.005
+      ],
+      "pos": [
+        0.015,
+        0.02,
+        -0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0065,
+        0.0065,
+        0.14
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.02,
+        -0.004
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.02,
+        0.02,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.036,
+        0.018
+      ],
+      "pos": [
+        -0.072,
+        0.02,
+        -0.006
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.162,
+        0.036,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.016,
+        0.018
+      ],
+      "pos": [
+        0.02,
+        0.02,
+        0.01
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.02,
+      -0.017
+    ],
+    "grip": [
+      0.02,
+      0.02,
+      0.017
+    ]
+  },
+  "notes": "Compact 6-inch solid-brass horizontal sliding barrel bolt with twin keepers and strike staple. Standard interior privacy latch on bathroom and bedroom doors."
+}

@@ -1,0 +1,290 @@
+{
+  "id": "doors.frame.stone.plaster_masonry",
+  "label": "Weathered Lime-Plastered Masonry Jambs",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "stone",
+    "plaster",
+    "masonry",
+    "jaipur_pink",
+    "old_city",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.24,
+    2.22,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d9828e",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#f0e8dc",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/stone_buff_a",
+      "color": "#b59d82",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink_chuna",
+      "partColors": [
+        "#d9828e",
+        "#f0e8dc",
+        null
+      ]
+    },
+    {
+      "name": "gerua_terracotta",
+      "partColors": [
+        "#c96d54",
+        "#ede5d8",
+        null
+      ]
+    },
+    {
+      "name": "marigold_ochre",
+      "partColors": [
+        "#d6a154",
+        "#f2eadc",
+        null
+      ]
+    },
+    {
+      "name": "old_chuna_white",
+      "partColors": [
+        "#e3dcd0",
+        "#f5f0e6",
+        null
+      ]
+    },
+    {
+      "name": "faded_indigo_wash",
+      "partColors": [
+        "#7b94ad",
+        "#ebe6dc",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.155,
+        0.18,
+        0.235
+      ],
+      "pos": [
+        -0.55,
+        0.09,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.89,
+        0.23
+      ],
+      "pos": [
+        -0.55,
+        1.125,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.15,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        2.145,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.91,
+        0.012
+      ],
+      "pos": [
+        -0.55,
+        1.135,
+        0.114
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.034,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        2.145,
+        0.114
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        2.07,
+        0.05
+      ],
+      "pos": [
+        -0.4675,
+        1.035,
+        -0.04
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.025,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.0575,
+        -0.04
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.155,
+        0.18,
+        0.235
+      ],
+      "pos": [
+        -0.55,
+        0.09,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.89,
+        0.23
+      ],
+      "pos": [
+        -0.55,
+        1.125,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.15,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        2.145,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.034,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        2.145,
+        0.114
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        2.07,
+        0.23
+      ],
+      "pos": [
+        -0.55,
+        1.035,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.15,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        2.145,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.035,
+      0.0
+    ],
+    "lintelTop": [
+      0.0,
+      2.22,
+      0.0
+    ]
+  },
+  "notes": "Traditional Jaipur lime-plastered (araish/chuna) brick-masonry doorway jambs (1.24m x 2.22m overall, 960x2070mm opening, 230mm 9-inch brick wall depth) with iconic white chuna outline bands and salt-weathered stone plinth bases. Seen on every Pink City bazaar street."
+}

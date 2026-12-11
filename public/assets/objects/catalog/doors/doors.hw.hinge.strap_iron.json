@@ -1,0 +1,364 @@
+{
+  "id": "doors.hw.hinge.strap_iron",
+  "label": "Ornate Wrought-Iron Strap T-Hinge",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "hinge",
+    "iron",
+    "heritage",
+    "haveli",
+    "class:detail"
+  ],
+  "bbox": [
+    0.474,
+    0.166,
+    0.022
+  ],
+  "materials": [
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#3a3c40",
+      "roughness": 0.58,
+      "metalness": 0.72
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#222428",
+      "roughness": 0.65,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "forged_black",
+      "partColors": [
+        "#2f3136",
+        "#b88a36"
+      ]
+    },
+    {
+      "name": "gunmetal_iron",
+      "partColors": [
+        "#4e545c",
+        "#c8a048"
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#7b462d",
+        "#9e7432"
+      ]
+    },
+    {
+      "name": "antique_bronze",
+      "partColors": [
+        "#6b4d32",
+        "#cfa84e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.16,
+        0.006
+      ],
+      "pos": [
+        -0.112,
+        0.084,
+        -0.004
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.054
+      ],
+      "seg": 10,
+      "pos": [
+        -0.088,
+        0.084,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 6,
+      "pos": [
+        -0.088,
+        0.114,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 6,
+      "pos": [
+        -0.088,
+        0.054,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.08,
+          -0.024
+        ],
+        [
+          0.16,
+          -0.014
+        ],
+        [
+          0.2,
+          -0.028
+        ],
+        [
+          0.24,
+          0.0
+        ],
+        [
+          0.2,
+          0.028
+        ],
+        [
+          0.16,
+          0.014
+        ],
+        [
+          -0.08,
+          0.024
+        ]
+      ],
+      "depth": 0.006,
+      "pos": [
+        -0.004,
+        0.084,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.006,
+        0.007
+      ],
+      "seg": 4,
+      "pos": [
+        -0.02,
+        0.084,
+        0.004
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.006,
+        0.007
+      ],
+      "seg": 4,
+      "pos": [
+        0.055,
+        0.084,
+        0.004
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.006,
+        0.007
+      ],
+      "seg": 4,
+      "pos": [
+        0.13,
+        0.084,
+        0.004
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.006,
+        0.007
+      ],
+      "seg": 4,
+      "pos": [
+        -0.112,
+        0.14,
+        0.002
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.006,
+        0.007
+      ],
+      "seg": 4,
+      "pos": [
+        -0.112,
+        0.028,
+        0.002
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.16,
+        0.006
+      ],
+      "pos": [
+        -0.112,
+        0.084,
+        -0.004
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.06
+      ],
+      "seg": 6,
+      "pos": [
+        -0.088,
+        0.084,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.08,
+          -0.024
+        ],
+        [
+          0.16,
+          -0.014
+        ],
+        [
+          0.2,
+          -0.028
+        ],
+        [
+          0.24,
+          0.0
+        ],
+        [
+          0.2,
+          0.028
+        ],
+        [
+          0.16,
+          0.014
+        ],
+        [
+          -0.08,
+          0.024
+        ]
+      ],
+      "depth": 0.006,
+      "pos": [
+        -0.004,
+        0.084,
+        -0.005
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.16,
+        0.008
+      ],
+      "pos": [
+        -0.112,
+        0.084,
+        -0.003
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.044,
+        0.008
+      ],
+      "pos": [
+        0.072,
+        0.084,
+        -0.002
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "pivot": [
+      -0.088,
+      0.084,
+      0.0
+    ]
+  },
+  "notes": "360mm hand-forged wrought-iron strap T-hinge with fleur-de-lis spear tip, ball-finial knuckle pin, and pyramid nail heads. Characteristic of Jaipur haveli and fort timber gates."
+}

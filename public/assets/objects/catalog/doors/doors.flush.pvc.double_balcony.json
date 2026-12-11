@@ -1,0 +1,514 @@
+{
+  "id": "doors.flush.pvc.double_balcony",
+  "label": "Double Utility/Balcony PVC Door",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "flush",
+    "pvc",
+    "double",
+    "balcony",
+    "utility",
+    "glass",
+    "class:default"
+  ],
+  "bbox": [
+    1.35,
+    2.08,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "doors/pvc_door_a",
+      "color": "#ebe6da",
+      "roughness": 0.38,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/pvc_door_a",
+      "color": "#d6d0c3",
+      "roughness": 0.42,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dce0",
+      "roughness": 0.26,
+      "metalness": 0.9
+    },
+    {
+      "tex": "doors/glass_frosted_a",
+      "color": "#e4f0f3",
+      "roughness": 0.14,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.58,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "ivory_white",
+      "partColors": [
+        "#ebe6da",
+        "#ded8cb",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_cream",
+      "partColors": [
+        "#e3d5bc",
+        "#d2c3a8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "light_woodgrain",
+      "partColors": [
+        "#c9a986",
+        "#b89672",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mist_grey",
+      "partColors": [
+        "#c7ccd0",
+        "#b3b8bc",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.08,
+        0.078
+      ],
+      "pos": [
+        -0.65,
+        1.04,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.05,
+        0.078
+      ],
+      "pos": [
+        0.0,
+        2.055,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.022,
+        -0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.581,
+        1.99,
+        0.03
+      ],
+      "pos": [
+        -0.3125,
+        1.015,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.03,
+        0.034
+      ],
+      "pos": [
+        -0.615,
+        1.015,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.02,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.02,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        2.03,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.015,
+        0.003
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.461,
+        0.72,
+        0.038
+      ],
+      "pos": [
+        -0.3125,
+        1.44,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.501,
+        0.02,
+        0.042
+      ],
+      "pos": [
+        -0.3125,
+        1.81,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.501,
+        0.02,
+        0.042
+      ],
+      "pos": [
+        -0.3125,
+        1.07,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.15,
+        0.01
+      ],
+      "pos": [
+        -0.075,
+        1.0,
+        0.045
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.018,
+        0.028
+      ],
+      "pos": [
+        -0.075,
+        1.066,
+        0.03
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.018,
+        0.028
+      ],
+      "pos": [
+        -0.075,
+        0.934,
+        0.03
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.12,
+        0.012
+      ],
+      "pos": [
+        -0.04,
+        1.84,
+        0.022
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.09,
+        0.012
+      ],
+      "pos": [
+        -0.619,
+        0.34,
+        0.02
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.09,
+        0.012
+      ],
+      "pos": [
+        -0.619,
+        1.7,
+        0.02
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.621,
+        2.03,
+        0.03
+      ],
+      "pos": [
+        -0.3125,
+        1.015,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        2.03,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.015,
+        0.003
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.461,
+        0.72,
+        0.04
+      ],
+      "pos": [
+        -0.3125,
+        1.44,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.08,
+        0.078
+      ],
+      "pos": [
+        -0.65,
+        1.04,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.05,
+        0.078
+      ],
+      "pos": [
+        0.0,
+        2.055,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.16,
+        0.036
+      ],
+      "pos": [
+        -0.075,
+        1.0,
+        0.033
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        2.03,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.015,
+        0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        2.03,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        1.015,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        2.08,
+        0.0663
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.01,
+        0.7,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        1.44,
+        0.006
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.625,
+      0.05,
+      0.0
+    ],
+    "hingeLTop": [
+      -0.625,
+      1.98,
+      0.0
+    ],
+    "hingeR": [
+      0.625,
+      0.05,
+      0.0
+    ],
+    "hingeRTop": [
+      0.625,
+      1.98,
+      0.0
+    ],
+    "handle": [
+      0.075,
+      1.0,
+      0.047
+    ]
+  },
+  "notes": "1.35x2.08m twin-leaf waterproof PVC washing-balcony/utility door with upper frosted-glass lites, central PVC astragal, dual D-handles, and tower bolt."
+}

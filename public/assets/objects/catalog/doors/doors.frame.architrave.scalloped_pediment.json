@@ -1,0 +1,466 @@
+{
+  "id": "doors.frame.architrave.scalloped_pediment",
+  "label": "Rajasthani Scalloped Pediment Architrave",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "architrave",
+    "pediment",
+    "scalloped",
+    "rajasthani",
+    "heritage",
+    "haveli",
+    "class:detail"
+  ],
+  "bbox": [
+    1.36,
+    2.54,
+    0.09
+  ],
+  "materials": [
+    {
+      "tex": "doors/wood_carved_a",
+      "color": "#b87c4c",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/wood_carved_b",
+      "color": "#d19b68",
+      "roughness": 0.66,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#d6a83a",
+      "roughness": 0.32,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "carved_teak",
+      "partColors": [
+        "#b87c4c",
+        "#d19b68",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_gilt",
+      "partColors": [
+        "#d47c88",
+        "#e8a4ae",
+        null
+      ]
+    },
+    {
+      "name": "royal_maroon",
+      "partColors": [
+        "#7e2e2c",
+        "#a34642",
+        null
+      ]
+    },
+    {
+      "name": "palace_cream",
+      "partColors": [
+        "#ebe3d2",
+        "#d4c8b2",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.15,
+        0.065
+      ],
+      "pos": [
+        -0.5825,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.95,
+        0.045
+      ],
+      "pos": [
+        -0.5825,
+        1.125,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.87,
+        0.016
+      ],
+      "pos": [
+        -0.5825,
+        1.125,
+        0.025
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.12,
+        0.058
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.036,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        2.21,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.62,
+          0.0
+        ],
+        [
+          0.62,
+          0.0
+        ],
+        [
+          0.62,
+          0.1032
+        ],
+        [
+          0.496,
+          0.1359
+        ],
+        [
+          0.372,
+          0.2189
+        ],
+        [
+          0.248,
+          0.2199
+        ],
+        [
+          0.124,
+          0.2904
+        ],
+        [
+          0.0,
+          0.252
+        ],
+        [
+          -0.124,
+          0.2904
+        ],
+        [
+          -0.248,
+          0.2199
+        ],
+        [
+          -0.372,
+          0.2189
+        ],
+        [
+          -0.496,
+          0.1359
+        ],
+        [
+          -0.62,
+          0.1032
+        ]
+      ],
+      "depth": 0.048,
+      "pos": [
+        0.0,
+        2.228,
+        -0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.014,
+          0.0
+        ],
+        [
+          0.024,
+          0.022
+        ],
+        [
+          0.012,
+          0.045
+        ],
+        [
+          0.004,
+          0.068
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.47,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.018,
+        0.055
+      ],
+      "pos": [
+        -0.6,
+        2.26,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.03
+      ],
+      "mat": 2,
+      "seg": 10,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        2.1,
+        0.045
+      ],
+      "pos": [
+        -0.5825,
+        1.05,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.13,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.62,
+          0.0
+        ],
+        [
+          0.62,
+          0.0
+        ],
+        [
+          0.62,
+          0.1032
+        ],
+        [
+          0.496,
+          0.1359
+        ],
+        [
+          0.372,
+          0.2189
+        ],
+        [
+          0.248,
+          0.2199
+        ],
+        [
+          0.124,
+          0.2904
+        ],
+        [
+          0.0,
+          0.252
+        ],
+        [
+          -0.124,
+          0.2904
+        ],
+        [
+          -0.248,
+          0.2199
+        ],
+        [
+          -0.372,
+          0.2189
+        ],
+        [
+          -0.496,
+          0.1359
+        ],
+        [
+          -0.62,
+          0.1032
+        ]
+      ],
+      "depth": 0.048,
+      "pos": [
+        0.0,
+        2.228,
+        -0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.505,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        2.1,
+        0.045
+      ],
+      "pos": [
+        -0.5825,
+        1.05,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.12,
+        0.065
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.58,
+          0.0
+        ],
+        [
+          0.58,
+          0.0
+        ],
+        [
+          0.36,
+          0.16
+        ],
+        [
+          0.0,
+          0.28
+        ],
+        [
+          -0.36,
+          0.16
+        ]
+      ],
+      "depth": 0.048,
+      "pos": [
+        0.0,
+        2.22,
+        -0.024
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.05,
+      0.0
+    ],
+    "pedimentApex": [
+      0.0,
+      2.54,
+      0.0
+    ],
+    "wallMount": [
+      0.0,
+      1.05,
+      -0.025
+    ]
+  },
+  "notes": "Ornate Rajasthani scalloped pediment (torana-crest) door architrave (1.36m x 2.54m overall, 1.05m x 2.10m opening) crowned with a 5-lobe carved crest, central brass kalash finial, and corner pinnacles. Reference: City Palace & Samode Haveli interior suites."
+}

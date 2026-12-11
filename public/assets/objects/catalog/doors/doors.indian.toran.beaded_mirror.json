@@ -1,0 +1,603 @@
+{
+  "id": "doors.indian.toran.beaded_mirror",
+  "label": "Rajasthani Beaded & Mirror-Work Toran",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "toran",
+    "festive",
+    "heritage",
+    "residential",
+    "class:detail"
+  ],
+  "bbox": [
+    1.098,
+    0.315,
+    0.054
+  ],
+  "materials": [
+    {
+      "tex": "doors/toran_fabric_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/toran_beads_cutout",
+      "color": "#ffffff",
+      "roughness": 0.72,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#c92a2a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e4e8ec",
+      "roughness": 0.08,
+      "metalness": 0.96
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#e8c85a",
+      "roughness": 0.3,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "crimson_gold",
+      "partColors": [
+        "#ffffff",
+        "#ffffff",
+        "#c92a2a",
+        "#e4e8ec",
+        "#e8c85a"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#f2b8c8",
+        "#ffffff",
+        "#d94a7a",
+        "#e4e8ec",
+        "#e8c85a"
+      ]
+    },
+    {
+      "name": "marigold_festive",
+      "partColors": [
+        "#ffe0a8",
+        "#ffffff",
+        "#e0841a",
+        "#e4e8ec",
+        "#d9a232"
+      ]
+    },
+    {
+      "name": "emerald_royal",
+      "partColors": [
+        "#b8e4c8",
+        "#ffffff",
+        "#1f7848",
+        "#e4e8ec",
+        "#e8c85a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.055,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.285,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.06,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.185,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.52,
+          0.28,
+          0.0
+        ],
+        [
+          -0.53,
+          0.16,
+          0.006
+        ],
+        [
+          -0.53,
+          0.04,
+          0.008
+        ]
+      ],
+      "r": 0.008,
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.018,
+        0.044
+      ],
+      "seg": 7,
+      "pos": [
+        -0.53,
+        0.024,
+        0.008
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        -0.435,
+        0.285,
+        0.009
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 5,
+      "pos": [
+        -0.435,
+        0.238,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        -0.29,
+        0.285,
+        0.009
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 5,
+      "pos": [
+        -0.29,
+        0.238,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        -0.145,
+        0.285,
+        0.009
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 5,
+      "pos": [
+        -0.145,
+        0.238,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.285,
+        0.009
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.238,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        0.145,
+        0.285,
+        0.009
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 5,
+      "pos": [
+        0.145,
+        0.238,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        0.29,
+        0.285,
+        0.009
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 5,
+      "pos": [
+        0.29,
+        0.238,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        0.435,
+        0.285,
+        0.009
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 5,
+      "pos": [
+        0.435,
+        0.238,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.44,
+          0.258,
+          0.009
+        ],
+        [
+          -0.33,
+          0.195,
+          0.014
+        ],
+        [
+          -0.22,
+          0.258,
+          0.009
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.22,
+          0.258,
+          0.009
+        ],
+        [
+          -0.11,
+          0.195,
+          0.014
+        ],
+        [
+          0.0,
+          0.258,
+          0.009
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.258,
+          0.009
+        ],
+        [
+          0.11,
+          0.195,
+          0.014
+        ],
+        [
+          0.22,
+          0.258,
+          0.009
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.22,
+          0.258,
+          0.009
+        ],
+        [
+          0.33,
+          0.195,
+          0.014
+        ],
+        [
+          0.44,
+          0.258,
+          0.009
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.055,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.285,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.06,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.185,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.018,
+        0.24
+      ],
+      "seg": 5,
+      "pos": [
+        -0.53,
+        0.14,
+        0.006
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.055,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.285,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.06,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.008
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "hangTop": [
+      0.0,
+      0.312,
+      0.0
+    ],
+    "mountLeft": [
+      -0.52,
+      0.295,
+      -0.006
+    ],
+    "mountRight": [
+      0.52,
+      0.295,
+      -0.006
+    ]
+  },
+  "notes": "Traditional Rajasthani bandarwar door toran (1.10m wide) featuring embroidered fabric header, 7 reflective shisha mirror discs, scalloped gold bead festoons, alpha-cutout beadwork fringe, and twin side tassels."
+}

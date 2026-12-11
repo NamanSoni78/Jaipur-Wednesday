@@ -1,0 +1,235 @@
+{
+  "id": "doors.frame.stop.acoustic_rubber",
+  "label": "Cushioned Rubber-Seal Acoustic Frame Stop",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "stop",
+    "acoustic",
+    "rubber",
+    "aluminum",
+    "office",
+    "modern",
+    "class:default"
+  ],
+  "bbox": [
+    0.94,
+    2.08,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c0c6cc",
+      "roughness": 0.3,
+      "metalness": 0.86
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#26282a",
+      "roughness": 0.82,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver_black_epdm",
+      "partColors": [
+        "#c0c6cc",
+        "#26282a"
+      ]
+    },
+    {
+      "name": "bronze_brown_seal",
+      "partColors": [
+        "#6c584a",
+        "#3d2f28"
+      ]
+    },
+    {
+      "name": "white_grey_seal",
+      "partColors": [
+        "#e8eaec",
+        "#707478"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#383c40",
+        "#1e2022"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        2.052,
+        0.024
+      ],
+      "pos": [
+        -0.456,
+        1.026,
+        -0.006
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.028,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.066,
+        -0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        2.052
+      ],
+      "pos": [
+        -0.452,
+        1.026,
+        0.01
+      ],
+      "mat": 1,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.884
+      ],
+      "pos": [
+        0.0,
+        2.056,
+        0.01
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        2.052,
+        0.024
+      ],
+      "pos": [
+        -0.456,
+        1.026,
+        -0.006
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.028,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.066,
+        -0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        2.052,
+        0.012
+      ],
+      "pos": [
+        -0.452,
+        1.026,
+        0.01
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.884,
+        0.014,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        2.056,
+        0.01
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        2.052,
+        0.032
+      ],
+      "pos": [
+        -0.456,
+        1.026,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.028,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        2.066,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.03,
+      0.0
+    ],
+    "sealFace": [
+      0.0,
+      1.03,
+      0.018
+    ]
+  },
+  "notes": "Perimeter aluminum-carrier acoustic door stop with compressible EPDM tubular rubber bulb seal (0.94m x 2.08m, 28x38mm profile). Blocks street noise, dust, and AC leakage in Jaipur offices, studios, and hotel rooms."
+}

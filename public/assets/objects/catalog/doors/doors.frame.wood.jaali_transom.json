@@ -1,0 +1,475 @@
+{
+  "id": "doors.frame.wood.jaali_transom",
+  "label": "Wooden Chaukhat with Carved Jaali Transom",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "chaukhat",
+    "wood",
+    "jaali",
+    "transom",
+    "heritage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.1,
+    2.6,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#b58254",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/wood_carved_a",
+      "color": "#8e5f38",
+      "roughness": 0.74,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/jaali_wood_cutout",
+      "color": "#d2a878",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "doors/teak_dark_a",
+      "color": "#4a301c",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "heritage_teak",
+      "partColors": [
+        "#b58254",
+        "#8e5f38",
+        "#d2a878",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#4c868e",
+        "#366268",
+        "#74a8b0",
+        null
+      ]
+    },
+    {
+      "name": "old_ochre",
+      "partColors": [
+        "#c4944e",
+        "#946c32",
+        "#dbb270",
+        null
+      ]
+    },
+    {
+      "name": "haveli_maroon",
+      "partColors": [
+        "#7e3832",
+        "#592420",
+        "#a6554e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        2.505,
+        0.145
+      ],
+      "pos": [
+        -0.505,
+        1.2525,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.095,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        2.5525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.09,
+        0.145
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        2.585,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.08,
+          0.0
+        ],
+        [
+          0.08,
+          -0.0264
+        ],
+        [
+          0.0576,
+          -0.0384
+        ],
+        [
+          0.0496,
+          -0.066
+        ],
+        [
+          0.0288,
+          -0.0864
+        ],
+        [
+          0.0192,
+          -0.1056
+        ],
+        [
+          0.0,
+          -0.12
+        ]
+      ],
+      "depth": 0.06,
+      "pos": [
+        -0.46,
+        2.055,
+        -0.03
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.028,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        2.491,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.028,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        2.159,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.36,
+        0.055
+      ],
+      "pos": [
+        -0.446,
+        2.325,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.36,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        2.325,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        2.325,
+        0.01
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.055,
+        0.025
+      ],
+      "pos": [
+        -0.45,
+        1.0275,
+        -0.025
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.02,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        2.045,
+        -0.025
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.104,
+        0.09,
+        0.155
+      ],
+      "pos": [
+        -0.505,
+        0.045,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        2.505,
+        0.145
+      ],
+      "pos": [
+        -0.505,
+        1.2525,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.095,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        2.5525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.09,
+        0.145
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.36,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        2.325,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        2.325,
+        0.01
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        2.505,
+        0.145
+      ],
+      "pos": [
+        -0.505,
+        1.2525,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.095,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        2.5525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.09,
+        0.145
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.325,
+        0.01
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.025,
+      0.0
+    ],
+    "hingeL": [
+      -0.46,
+      1.025,
+      0.02
+    ],
+    "jaaliCenter": [
+      0.0,
+      2.325,
+      0.01
+    ],
+    "lintelTop": [
+      0.0,
+      2.6,
+      0.0
+    ]
+  },
+  "notes": "Traditional Jaipur haveli wooden chaukhat with carved jaali ventilator transom (1.10m x 2.60m overall, 920x2055mm clear door opening + 360mm jaali transom). Uses double-sided alphaTest wooden jaali lattice, corbelled transom rail, and stepped base plinths."
+}

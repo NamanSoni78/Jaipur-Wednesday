@@ -1,0 +1,529 @@
+{
+  "id": "doors.flush.painted.clinic_pushplate",
+  "label": "Hostel/Clinic Painted Door with Push Plate",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "flush",
+    "painted",
+    "clinic",
+    "hospital",
+    "hostel",
+    "class:default"
+  ],
+  "bbox": [
+    0.95,
+    2.12,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#c8d6d0",
+      "roughness": 0.58,
+      "metalness": 0.04
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#6e827a",
+      "roughness": 0.64,
+      "metalness": 0.04
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dce0",
+      "roughness": 0.26,
+      "metalness": 0.9
+    },
+    {
+      "tex": "doors/fire_exit_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "hospital_mint",
+      "partColors": [
+        "#c8d6d0",
+        "#6e827a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "clinic_cream",
+      "partColors": [
+        "#e3dcc8",
+        "#8f836d",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ward_blue",
+      "partColors": [
+        "#b7ccd9",
+        "#5c7585",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "hostel_grey",
+      "partColors": [
+        "#c9ccce",
+        "#6c7175",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.12,
+        0.105
+      ],
+      "pos": [
+        -0.4425,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.065,
+        0.105
+      ],
+      "pos": [
+        0.0,
+        2.0875,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.047,
+        -0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        2.015,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.055,
+        0.044
+      ],
+      "pos": [
+        -0.4,
+        1.0275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.055,
+        0.044
+      ],
+      "pos": [
+        0.4,
+        1.0275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.02,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        2.045,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.02,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.38,
+        0.006
+      ],
+      "pos": [
+        0.32,
+        1.04,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.15,
+        0.01
+      ],
+      "pos": [
+        0.32,
+        1.04,
+        0.054
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.32,
+        1.106,
+        0.036
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.32,
+        0.974,
+        0.036
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        0.24,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.023
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        0.24,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        -0.023
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.052,
+        0.044
+      ],
+      "pos": [
+        -0.1,
+        1.995,
+        0.044
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.095,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        1.62,
+        0.024
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.402,
+        0.3,
+        0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.402,
+        1.04,
+        0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.402,
+        1.78,
+        0.025
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        2.055,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.12,
+        0.105
+      ],
+      "pos": [
+        -0.4425,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.065,
+        0.105
+      ],
+      "pos": [
+        0.0,
+        2.0875,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.16,
+        0.055
+      ],
+      "pos": [
+        0.32,
+        1.04,
+        0.038
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.38,
+        0.008
+      ],
+      "pos": [
+        0.32,
+        1.04,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        0.24,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.095,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        1.62,
+        0.024
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        2.055,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.0275,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        2.12,
+        0.0892
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.16,
+        0.04
+      ],
+      "pos": [
+        0.32,
+        1.04,
+        0.04
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        0.24,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.41,
+      0.05,
+      0.0
+    ],
+    "hingeLTop": [
+      -0.41,
+      2.005,
+      0.0
+    ],
+    "handle": [
+      0.32,
+      1.04,
+      0.055
+    ]
+  },
+  "notes": "0.95x2.12m institutional painted flush door with 38cm brushed SS push plate, 24cm kickplate, closer housing, and eye-level corridor sign. Common in Jaipur hospitals (SMS area), clinics, and hostel corridors."
+}

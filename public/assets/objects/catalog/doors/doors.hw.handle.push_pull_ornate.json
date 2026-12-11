@@ -1,0 +1,407 @@
+{
+  "id": "doors.hw.handle.push_pull_ornate",
+  "label": "Ornate Brass Push/Pull Plate Handle",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "handle",
+    "pull",
+    "brass",
+    "heritage",
+    "commercial",
+    "class:detail"
+  ],
+  "bbox": [
+    0.078,
+    0.36,
+    0.088
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#dfba5c",
+      "roughness": 0.24,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.076,
+        0.28,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        -0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.008
+      ],
+      "seg": 12,
+      "pos": [
+        0.0,
+        0.32,
+        -0.032
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.008
+      ],
+      "seg": 12,
+      "pos": [
+        0.0,
+        0.04,
+        -0.032
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.064,
+        0.26,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        -0.027
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.013,
+        0.036
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.27,
+        -0.01
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.013,
+        0.036
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.09,
+        -0.01
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.09,
+          0.008
+        ],
+        [
+          0.0,
+          0.11,
+          0.026
+        ],
+        [
+          0.0,
+          0.18,
+          0.032
+        ],
+        [
+          0.0,
+          0.25,
+          0.026
+        ],
+        [
+          0.0,
+          0.27,
+          0.008
+        ]
+      ],
+      "r": 0.011,
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.335,
+        -0.026
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.025,
+        -0.026
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.004
+      ],
+      "seg": 6,
+      "pos": [
+        -0.026,
+        0.3,
+        -0.026
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.004
+      ],
+      "seg": 6,
+      "pos": [
+        -0.026,
+        0.06,
+        -0.026
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.076,
+        0.35,
+        0.009
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        -0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.013,
+        0.036
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.27,
+        -0.01
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.013,
+        0.036
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.09,
+        -0.01
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.09,
+          0.008
+        ],
+        [
+          0.0,
+          0.18,
+          0.032
+        ],
+        [
+          0.0,
+          0.27,
+          0.008
+        ]
+      ],
+      "r": 0.011,
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.076,
+        0.35,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        -0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.2,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.008
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.18,
+      -0.036
+    ],
+    "grip": [
+      0.0,
+      0.18,
+      0.032
+    ]
+  },
+  "notes": "Ornate cast-brass push/pull door handle on 360mm arched backplate with inner beaded border, corner rivets, and arched ergonomic grip bar. Used on heritage hotel and showroom entrances."
+}

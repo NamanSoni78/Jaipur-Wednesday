@@ -1,0 +1,135 @@
+{
+  "id": "doors.indian.tikka.swastika_jamb_pair",
+  "label": "Painted Swastika & Tikka Jamb Pair",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "tikka",
+    "decal",
+    "auspicious",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    1.012,
+    0.152,
+    0.012
+  ],
+  "materials": [
+    {
+      "tex": "doors/tikka_marks_cutout",
+      "color": "#cc2218",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "doors/decal_shubh_labh_cutout",
+      "color": "#e03020",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "vermilion_red",
+      "partColors": [
+        "#cc2218",
+        "#e03020"
+      ]
+    },
+    {
+      "name": "geru_ochre",
+      "partColors": [
+        "#b44424",
+        "#c8522a"
+      ]
+    },
+    {
+      "name": "saffron_sindoor",
+      "partColors": [
+        "#e05a1e",
+        "#d83820"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.11,
+        0.14
+      ],
+      "pos": [
+        -0.45,
+        0.08,
+        0.002
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.09,
+        0.09
+      ],
+      "pos": [
+        -0.45,
+        0.08,
+        0.0035
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.11,
+        0.14
+      ],
+      "pos": [
+        -0.45,
+        0.08,
+        0.002
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.11,
+        0.14
+      ],
+      "pos": [
+        -0.45,
+        0.08,
+        0.002
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "mountLeft": [
+      -0.45,
+      0.08,
+      0.0
+    ],
+    "mountRight": [
+      0.45,
+      0.08,
+      0.0
+    ]
+  },
+  "notes": "Matched pair of hand-painted auspicious red swastika and kumkum tikka marks flanking left and right stone/wood doorway jambs."
+}

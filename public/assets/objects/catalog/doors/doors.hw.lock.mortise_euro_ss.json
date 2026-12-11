@@ -1,0 +1,304 @@
+{
+  "id": "doors.hw.lock.mortise_euro_ss",
+  "label": "Satin-Steel Mortise Euro-Cylinder Lock",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "lock",
+    "steel",
+    "modern",
+    "class:default"
+  ],
+  "bbox": [
+    0.098,
+    0.222,
+    0.106
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.24,
+      "metalness": 0.92
+    },
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#5b6066",
+      "roughness": 0.45,
+      "metalness": 0.78
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#d4b259",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        null,
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        null,
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        null,
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        null,
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.22,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.155,
+        0.058
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.024,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.152,
+        -0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        0.036,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        -0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.066
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.078,
+        0.006
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.066,
+        0.018,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.066,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.03,
+        0.009
+      ],
+      "pos": [
+        0.04,
+        0.072,
+        0.006
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.22,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.155,
+        0.058
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.066
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.078,
+        0.006
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.03,
+        0.009
+      ],
+      "pos": [
+        0.04,
+        0.072,
+        0.006
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.22,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        -0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.155,
+        0.058
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.076,
+        0.024,
+        0.016
+      ],
+      "pos": [
+        0.004,
+        0.072,
+        0.006
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.11,
+      -0.032
+    ],
+    "keyhole": [
+      -0.033,
+      0.078,
+      0.006
+    ],
+    "thumbturn": [
+      0.044,
+      0.072,
+      0.006
+    ]
+  },
+  "notes": "Modern satin stainless-steel mortise lockset with 66mm brass euro-profile pin-tumbler cylinder and interior thumbturn."
+}

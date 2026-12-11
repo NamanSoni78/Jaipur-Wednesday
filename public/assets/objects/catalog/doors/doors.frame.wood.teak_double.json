@@ -1,0 +1,306 @@
+{
+  "id": "doors.frame.wood.teak_double",
+  "label": "Wide Teak Double Chaukhat",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "chaukhat",
+    "wood",
+    "teak",
+    "double",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.65,
+    2.2,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#cfa77e",
+      "roughness": 0.74,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/teak_dark_a",
+      "color": "#8f6845",
+      "roughness": 0.7,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c69e43",
+      "roughness": 0.38,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_teak",
+      "partColors": [
+        "#cfa77e",
+        "#8f6845",
+        null
+      ]
+    },
+    {
+      "name": "burma_teak",
+      "partColors": [
+        "#b27b48",
+        "#754b27",
+        null
+      ]
+    },
+    {
+      "name": "deep_walnut",
+      "partColors": [
+        "#6f4832",
+        "#4a2c1c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#7e3430",
+        "#59211e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.09,
+        0.145
+      ],
+      "pos": [
+        -0.775,
+        1.045,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.11,
+        0.155
+      ],
+      "pos": [
+        0.0,
+        2.145,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.028,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        2.186,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.08,
+        0.028
+      ],
+      "pos": [
+        -0.714,
+        1.04,
+        -0.028
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.406,
+        0.022,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        2.079,
+        -0.028
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.114,
+        0.08,
+        0.155
+      ],
+      "pos": [
+        -0.775,
+        0.04,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.014
+      ],
+      "pos": [
+        -0.775,
+        2.145,
+        0.073
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.01,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        2.085,
+        0.015
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.09,
+        0.145
+      ],
+      "pos": [
+        -0.775,
+        1.045,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.11,
+        0.155
+      ],
+      "pos": [
+        0.0,
+        2.145,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.09,
+        0.028
+      ],
+      "pos": [
+        -0.714,
+        1.045,
+        -0.028
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.406,
+        0.022,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        2.079,
+        -0.028
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.09,
+        0.145
+      ],
+      "pos": [
+        -0.775,
+        1.045,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.65,
+        0.11,
+        0.155
+      ],
+      "pos": [
+        0.0,
+        2.145,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.045,
+      0.0
+    ],
+    "hingeL": [
+      -0.725,
+      1.045,
+      0.02
+    ],
+    "hingeR": [
+      0.725,
+      1.045,
+      0.02
+    ],
+    "lintelTop": [
+      0.0,
+      2.2,
+      0.0
+    ]
+  },
+  "notes": "Double-leaf main entrance teak chaukhat (1.65m x 2.20m overall, 1.45m x 2.09m clear opening, 100x145mm timber section). Features brass corner mortise bosses, stepped lintel cap, and top flush-bolt strike plate for double-shutter Jaipur bungalow entries."
+}

@@ -1,0 +1,191 @@
+{
+  "id": "doors.indian.shoe.brass_corner_wrap",
+  "label": "Brass Corner-Wrap Kick Shoe",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "shoe",
+    "brass",
+    "heritage",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.184,
+    0.144,
+    0.061
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#dfba5c",
+      "roughness": 0.24,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.004
+      ],
+      "pos": [
+        0.0,
+        0.072,
+        0.022
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.005,
+        0.14,
+        0.048
+      ],
+      "pos": [
+        -0.088,
+        0.072,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.005,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.0025,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0045
+      ],
+      "seg": 5,
+      "pos": [
+        0.072,
+        0.125,
+        0.025
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0045
+      ],
+      "seg": 5,
+      "pos": [
+        -0.068,
+        0.125,
+        0.025
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.072,
+        0.022
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.006,
+        0.14,
+        0.048
+      ],
+      "pos": [
+        -0.088,
+        0.072,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.182,
+        0.142,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.071,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "bottom": [
+      0.0,
+      0.001,
+      0.0
+    ]
+  },
+  "notes": "180x140mm wrap-around solid-brass bottom corner protector shoe with domed brass rivets for heavy teak entry doors."
+}

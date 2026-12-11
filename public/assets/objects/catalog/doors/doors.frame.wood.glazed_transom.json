@@ -1,0 +1,501 @@
+{
+  "id": "doors.frame.wood.glazed_transom",
+  "label": "Wooden Chaukhat with Glazed Ventilator Transom",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "chaukhat",
+    "wood",
+    "transom",
+    "ventilator",
+    "glass",
+    "residential",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.08,
+    2.58,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#b88a5e",
+      "roughness": 0.74,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/teak_dark_a",
+      "color": "#7c5636",
+      "roughness": 0.7,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/glass_frosted_a",
+      "color": "#d8e6ea",
+      "roughness": 0.12,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.52,
+      "side": "double"
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#3d3d3d",
+      "roughness": 0.72,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_frosted",
+      "partColors": [
+        "#b88a5e",
+        "#7c5636",
+        "#d8e6ea",
+        null
+      ]
+    },
+    {
+      "name": "teal_stained_amber",
+      "partColors": [
+        "#4c878f",
+        "#336066",
+        "#e6c678",
+        null
+      ]
+    },
+    {
+      "name": "maroon_etched",
+      "partColors": [
+        "#7e3632",
+        "#57221f",
+        "#dce6e0",
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#dfd7c5",
+        "#b8af9c",
+        "#d0e0e8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        2.49,
+        0.14
+      ],
+      "pos": [
+        -0.4975,
+        1.245,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.09,
+        0.155
+      ],
+      "pos": [
+        0.0,
+        2.535,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.026,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.085,
+        0.068
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.028,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        2.566,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.06,
+        0.026
+      ],
+      "pos": [
+        -0.445,
+        1.03,
+        -0.026
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        0.02,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        2.05,
+        -0.026
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.89,
+        0.032,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        2.474,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.89,
+        0.032,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        2.156,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.35,
+        0.045
+      ],
+      "pos": [
+        -0.439,
+        2.315,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.31,
+        0.042
+      ],
+      "pos": [
+        -0.1517,
+        2.315,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        2.315,
+        0.002
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.89
+      ],
+      "pos": [
+        0.0,
+        2.245,
+        0.048
+      ],
+      "mat": 3,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.89
+      ],
+      "pos": [
+        0.0,
+        2.385,
+        0.048
+      ],
+      "mat": 3,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.35
+      ],
+      "pos": [
+        -0.3033,
+        2.315,
+        0.048
+      ],
+      "mat": 3,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        2.315,
+        0.048
+      ],
+      "mat": 3,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.095,
+        0.06,
+        0.148
+      ],
+      "pos": [
+        -0.4975,
+        0.03,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        2.49,
+        0.14
+      ],
+      "pos": [
+        -0.4975,
+        1.245,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.09,
+        0.155
+      ],
+      "pos": [
+        0.0,
+        2.535,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.35,
+        0.042
+      ],
+      "pos": [
+        -0.1517,
+        2.315,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.87,
+        0.33
+      ],
+      "pos": [
+        0.0,
+        2.315,
+        0.002
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        2.49,
+        0.14
+      ],
+      "pos": [
+        -0.4975,
+        1.245,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.09,
+        0.155
+      ],
+      "pos": [
+        0.0,
+        2.535,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.87,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        2.315,
+        0.002
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.03,
+      0.0
+    ],
+    "hingeL": [
+      -0.455,
+      1.03,
+      0.02
+    ],
+    "transomCenter": [
+      0.0,
+      2.315,
+      0.0
+    ],
+    "lintelTop": [
+      0.0,
+      2.58,
+      0.0
+    ]
+  },
+  "notes": "Classic North Indian wooden chaukhat with overhead 3-pane glazed ventilator/roshandan transom (1.08m x 2.58m overall; 910x2060mm door opening + 910x350mm ventilator). Includes MS iron security grill rods across the fanlight, essential for passive cross-ventilation in Jaipur summers."
+}

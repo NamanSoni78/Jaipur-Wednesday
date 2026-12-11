@@ -1,0 +1,379 @@
+{
+  "id": "doors.special.security.apartment_mesh",
+  "label": "Powder-Coated Steel Mesh Apartment Safety Door",
+  "category": "doors",
+  "tags": [
+    "special",
+    "security",
+    "mesh",
+    "residential",
+    "apartment",
+    "steel",
+    "class:default"
+  ],
+  "bbox": [
+    1.04,
+    2.14,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#4a3c35",
+      "roughness": 0.45,
+      "metalness": 0.68
+    },
+    {
+      "tex": "doors/steel_mesh_cutout",
+      "color": "#363a3e",
+      "roughness": 0.5,
+      "metalness": 0.78,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#cfd5d9",
+      "roughness": 0.28,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "coffee_brown",
+      "partColors": [
+        "#4a3c35",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_powder",
+      "partColors": [
+        "#ded8ca",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#2b2d30",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "slate_grey",
+      "partColors": [
+        "#5c636a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.14,
+        0.1
+      ],
+      "pos": [
+        -0.4875,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.065,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.1075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.05,
+        0.042
+      ],
+      "pos": [
+        -0.42,
+        1.025,
+        0.012
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.07,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        2.015,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.065,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.22,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.022,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        1.5,
+        0.022
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.022,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.022
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.22,
+        0.048
+      ],
+      "pos": [
+        0.39,
+        1.02,
+        0.018
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.028
+      ],
+      "pos": [
+        0.35,
+        1.04,
+        0.048
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.14,
+        0.1
+      ],
+      "pos": [
+        -0.4875,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.065,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.1075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.22,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.065,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          6
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.14,
+        0.1
+      ],
+      "pos": [
+        -0.485,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.07,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.105,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          6
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.45,
+      0.45,
+      0.03
+    ],
+    "handle": [
+      0.35,
+      1.04,
+      0.052
+    ]
+  },
+  "notes": "Modern powder-coated MS apartment safety door with fine woven steel mesh cutout, kickplate, horizontal stiffener flats, and stainless mortise lever."
+}

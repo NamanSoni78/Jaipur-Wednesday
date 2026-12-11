@@ -1,0 +1,478 @@
+{
+  "id": "doors.special.security.wrought_floral",
+  "label": "Floral Wrought-Iron Grill Safety Door",
+  "category": "doors",
+  "tags": [
+    "special",
+    "security",
+    "grill",
+    "wrought_iron",
+    "residential",
+    "exterior",
+    "steel",
+    "class:detail"
+  ],
+  "bbox": [
+    1.06,
+    2.16,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#26282c",
+      "roughness": 0.56,
+      "metalness": 0.84
+    },
+    {
+      "tex": "doors/grill_floral_cutout",
+      "color": "#2f3338",
+      "roughness": 0.52,
+      "metalness": 0.86,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "doors/steel_mesh_cutout",
+      "color": "#484d52",
+      "roughness": 0.55,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#d4af48",
+      "roughness": 0.36,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_gold",
+      "partColors": [
+        "#26282c",
+        "#2f3338",
+        null,
+        "#d4af48"
+      ]
+    },
+    {
+      "name": "antique_bronze",
+      "partColors": [
+        "#4a3c2e",
+        "#5c4b3a",
+        null,
+        "#cfa848"
+      ]
+    },
+    {
+      "name": "ivory_gold",
+      "partColors": [
+        "#dcd6c8",
+        "#ccc5b6",
+        null,
+        "#d4af48"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2d4f3c",
+        "#3a634c",
+        null,
+        "#d4af48"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.16,
+        0.11
+      ],
+      "pos": [
+        -0.495,
+        1.08,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.07,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        2.125,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.06,
+        0.044
+      ],
+      "pos": [
+        -0.43,
+        1.03,
+        0.014
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.07,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        2.025,
+        0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.06,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.24,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.026
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.002
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        1.48,
+        0.032
+      ],
+      "mat": 3,
+      "seg": 10,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        1.74
+      ],
+      "pos": [
+        -0.26,
+        1.12,
+        0.022
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.24,
+        0.048
+      ],
+      "pos": [
+        0.4,
+        0.98,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.18,
+        0.028
+      ],
+      "pos": [
+        0.4,
+        0.98,
+        0.052
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.1
+      ],
+      "pos": [
+        -0.46,
+        0.35,
+        0.036
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.1
+      ],
+      "pos": [
+        -0.46,
+        1.05,
+        0.036
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.1
+      ],
+      "pos": [
+        -0.46,
+        1.75,
+        0.036
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.16,
+        0.11
+      ],
+      "pos": [
+        -0.495,
+        1.08,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.07,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        2.125,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.24,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.06,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.014
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.024
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.08,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.48,
+        0.032
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.16,
+        0.11
+      ],
+      "pos": [
+        -0.495,
+        1.08,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.07,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        2.125,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.018
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.46,
+      1.05,
+      0.036
+    ],
+    "handle": [
+      0.4,
+      0.98,
+      0.056
+    ]
+  },
+  "notes": "Ornate Indian bungalow wrought-iron floral scroll safety door backed with fine mosquito mesh, accented with a central brass medallion, vertical guard rods, and heavy barrel hinges."
+}

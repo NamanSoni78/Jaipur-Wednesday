@@ -1,0 +1,202 @@
+{
+  "id": "doors.indian.nameplate.teak_brass",
+  "label": "Teak Wood & Brass-Lettered Nameplate",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "nameplate",
+    "wood",
+    "brass",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.352,
+    0.152,
+    0.038
+  ],
+  "materials": [
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#7a4c2a",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/nameplate_brass_a",
+      "color": "#ffffff",
+      "roughness": 0.34,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#7e4f2c",
+        "#c89d42",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dark_walnut",
+      "partColors": [
+        "#4c2d19",
+        "#dfba5c",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "honey_sheesham",
+      "partColors": [
+        "#a46c38",
+        "#c89d42",
+        "#fff4dc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.35,
+        0.15,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.122,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.011
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.304,
+        0.108
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.015
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.006
+      ],
+      "seg": 5,
+      "pos": [
+        -0.155,
+        0.13,
+        0.012
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.006
+      ],
+      "seg": 5,
+      "pos": [
+        -0.155,
+        0.02,
+        0.012
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.35,
+        0.15,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.304,
+        0.108
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.012
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.35,
+        0.15,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.304,
+        0.108
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.012
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.075,
+      -0.01
+    ]
+  },
+  "notes": "350x150mm solid teak wood plank nameplate inlaid with brass lettered plaque and corner brass studs. Uses 128px doors/nameplate_brass_a (128px justified for text legibility)."
+}

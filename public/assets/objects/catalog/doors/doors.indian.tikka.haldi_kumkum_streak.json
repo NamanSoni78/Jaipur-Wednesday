@@ -1,0 +1,180 @@
+{
+  "id": "doors.indian.tikka.haldi_kumkum_streak",
+  "label": "Yellow Haldi & Red Kumkum Festive Lintel Streak",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "tikka",
+    "decal",
+    "festive",
+    "auspicious",
+    "class:default"
+  ],
+  "bbox": [
+    0.422,
+    0.078,
+    0.014
+  ],
+  "materials": [
+    {
+      "tex": "doors/tikka_marks_cutout",
+      "color": "#e6a818",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "doors/tikka_marks_cutout",
+      "color": "#c82018",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "haldi_kumkum",
+      "partColors": [
+        "#e6a818",
+        "#c82018"
+      ]
+    },
+    {
+      "name": "saffron_vermilion",
+      "partColors": [
+        "#e88618",
+        "#d4281a"
+      ]
+    },
+    {
+      "name": "faded_festive",
+      "partColors": [
+        "#c89e48",
+        "#a43a2e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.064
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        0.002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        0.0035
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.003
+      ],
+      "seg": 7,
+      "pos": [
+        0.0,
+        0.04,
+        0.0045
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.003
+      ],
+      "seg": 7,
+      "pos": [
+        -0.12,
+        0.04,
+        0.0045
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.064
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        0.002
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.036,
+        0.0035
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.064
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.002
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.04,
+      0.0
+    ]
+  },
+  "notes": "Layered yellow turmeric (haldi) and vermilion kumkum festive lintel smudge streak with triple tikka dots."
+}

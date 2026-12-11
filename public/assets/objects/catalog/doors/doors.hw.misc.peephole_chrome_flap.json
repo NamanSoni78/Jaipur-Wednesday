@@ -1,0 +1,284 @@
+{
+  "id": "doors.hw.misc.peephole_chrome_flap",
+  "label": "Chrome Peephole with Privacy Flap",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "peephole",
+    "steel",
+    "security",
+    "hotel",
+    "class:default"
+  ],
+  "bbox": [
+    0.034,
+    0.037,
+    0.065
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.24,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa0a6",
+      "roughness": 0.25,
+      "metalness": 0.94
+    },
+    {
+      "color": "#1a2026",
+      "roughness": 0.1,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d",
+        null
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a",
+        null
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82",
+        null
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.015,
+        0.008
+      ],
+      "seg": 12,
+      "pos": [
+        0.0,
+        0.02,
+        0.024
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.048
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.006
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.02,
+        -0.024
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.02,
+        0.028
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.026,
+        0.004
+      ],
+      "pos": [
+        0.004,
+        0.016,
+        -0.029
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        14.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.003,
+        0.003,
+        0.006
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.03,
+        -0.028
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.01
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.02,
+        0.024
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.048
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.026,
+        0.005
+      ],
+      "pos": [
+        0.004,
+        0.016,
+        -0.029
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.058
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.02,
+      0.0
+    ],
+    "lens": [
+      0.0,
+      0.02,
+      0.03
+    ]
+  },
+  "notes": "Satin-chrome wide-angle door viewer fitted with an interior pivoting privacy cover flap. Standard on hotel and apartment doors."
+}

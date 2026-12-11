@@ -1,0 +1,485 @@
+{
+  "id": "doors.frame.stone.double_portal",
+  "label": "Wide Double-Door Red Sandstone Portal Surround",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "stone",
+    "sandstone",
+    "double",
+    "portal",
+    "haveli",
+    "heritage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.16,
+    2.74,
+    0.3
+  ],
+  "materials": [
+    {
+      "tex": "doors/stone_jamb_a",
+      "color": "#c26c54",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/stone_buff_a",
+      "color": "#d6aa84",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#cf7f7a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "karauli_red_portal",
+      "partColors": [
+        "#c26c54",
+        "#d6aa84",
+        "#cf7f7a"
+      ]
+    },
+    {
+      "name": "pink_city_gateway",
+      "partColors": [
+        "#d1828a",
+        "#e8b4b8",
+        "#c27078"
+      ]
+    },
+    {
+      "name": "dholpur_palace_buff",
+      "partColors": [
+        "#c7a67a",
+        "#e0c8a4",
+        "#b59468"
+      ]
+    },
+    {
+      "name": "fort_aged_sandstone",
+      "partColors": [
+        "#a3614c",
+        "#ba8368",
+        "#8e5240"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.2,
+        0.29
+      ],
+      "pos": [
+        -0.92,
+        0.1,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.235,
+        0.08,
+        0.27
+      ],
+      "pos": [
+        -0.92,
+        0.24,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        2.12,
+        0.24
+      ],
+      "pos": [
+        -0.92,
+        1.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        2.04
+      ],
+      "pos": [
+        -0.875,
+        1.32,
+        0.12
+      ],
+      "mat": 1,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        2.04
+      ],
+      "pos": [
+        -0.965,
+        1.32,
+        0.12
+      ],
+      "mat": 1,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.1,
+        0.28
+      ],
+      "pos": [
+        -0.92,
+        2.35,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.22,
+          0.0
+        ],
+        [
+          0.22,
+          -0.0748
+        ],
+        [
+          0.1584,
+          -0.1088
+        ],
+        [
+          0.1364,
+          -0.187
+        ],
+        [
+          0.0792,
+          -0.2448
+        ],
+        [
+          0.0528,
+          -0.2992
+        ],
+        [
+          0.0,
+          -0.34
+        ]
+      ],
+      "depth": 0.16,
+      "pos": [
+        -0.82,
+        2.4,
+        -0.08
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.16,
+        0.22,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        2.51,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.16,
+        0.055,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        2.6475,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.065,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        2.7075,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.16,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        2.51,
+        0.126
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.032
+      ],
+      "pos": [
+        0.0,
+        2.51,
+        0.118
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        -0.52,
+        2.51,
+        0.124
+      ],
+      "mat": 1,
+      "seg": 6,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.2,
+        0.29
+      ],
+      "pos": [
+        -0.92,
+        0.1,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        2.2,
+        0.24
+      ],
+      "pos": [
+        -0.92,
+        1.3,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.22,
+          0.0
+        ],
+        [
+          0.22,
+          -0.0748
+        ],
+        [
+          0.1584,
+          -0.1088
+        ],
+        [
+          0.1364,
+          -0.187
+        ],
+        [
+          0.0792,
+          -0.2448
+        ],
+        [
+          0.0528,
+          -0.2992
+        ],
+        [
+          0.0,
+          -0.34
+        ]
+      ],
+      "depth": 0.16,
+      "pos": [
+        -0.82,
+        2.4,
+        -0.08
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.16,
+        0.22,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        2.51,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.16,
+        0.08,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        2.68,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.16,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.51,
+        0.13
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        2.4,
+        0.24
+      ],
+      "pos": [
+        -0.92,
+        1.2,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.16,
+        0.34,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        2.57,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.26,
+        0.14
+      ],
+      "pos": [
+        -0.72,
+        2.27,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.2,
+      0.0
+    ],
+    "hingeL": [
+      -0.82,
+      1.2,
+      0.02
+    ],
+    "hingeR": [
+      0.82,
+      1.2,
+      0.02
+    ],
+    "lintelTop": [
+      0.0,
+      2.74,
+      0.0
+    ]
+  },
+  "notes": "Monumental double-door Jaipur red sandstone portal surround (2.16m x 2.74m overall, 1.64m x 2.40m clear opening, 300mm deep). Features twin engaged columns per pier, carved stone madala brackets, and stepped chhajja cornice. Reference: grand haveli pol (main gateway) entries in Sireh Deori Bazaar."
+}

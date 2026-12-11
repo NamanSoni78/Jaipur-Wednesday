@@ -1,0 +1,140 @@
+{
+  "id": "doors.indian.tikka.sindoor_thapa",
+  "label": "Sindoor Handprint (Thapa) Wedding Frame Mark",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "tikka",
+    "decal",
+    "wedding",
+    "rajasthan",
+    "class:default"
+  ],
+  "bbox": [
+    1.022,
+    0.212,
+    0.012
+  ],
+  "materials": [
+    {
+      "tex": "doors/tikka_marks_cutout",
+      "color": "#c62618",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e0981c",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_wedding_red",
+      "partColors": [
+        "#c62618",
+        "#e0981c"
+      ]
+    },
+    {
+      "name": "haldi_yellow_red",
+      "partColors": [
+        "#d88e1a",
+        "#c62618"
+      ]
+    },
+    {
+      "name": "weathered_faded",
+      "partColors": [
+        "#a44c3c",
+        "#c49448"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.2
+      ],
+      "pos": [
+        -0.42,
+        0.11,
+        0.002
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.0025
+      ],
+      "seg": 7,
+      "pos": [
+        -0.42,
+        0.18,
+        0.003
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.2
+      ],
+      "pos": [
+        -0.42,
+        0.11,
+        0.002
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.2
+      ],
+      "pos": [
+        -0.42,
+        0.11,
+        0.002
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "mountLeft": [
+      -0.42,
+      0.11,
+      0.0
+    ],
+    "mountRight": [
+      0.42,
+      0.11,
+      0.0
+    ]
+  },
+  "notes": "Traditional Rajasthani wedding sindoor/haldi handprint (thapa) pair stamped beside a home's front doorframe after a marriage ceremony."
+}

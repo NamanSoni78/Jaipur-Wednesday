@@ -1,0 +1,640 @@
+{
+  "id": "doors.frame.wood.haveli_ganesh",
+  "label": "Heavy Haveli Carved Chaukhat with Ganesh Lintel",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "chaukhat",
+    "wood",
+    "haveli",
+    "carved",
+    "ganesh",
+    "heritage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.48,
+    2.38,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "doors/wood_carved_a",
+      "color": "#9c683e",
+      "roughness": 0.74,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/wood_carved_b",
+      "color": "#b88254",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/teak_dark_a",
+      "color": "#664024",
+      "roughness": 0.7,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#d4a63a",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/tikka_marks_cutout",
+      "color": "#e05228",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_sheesham_haveli",
+      "partColors": [
+        "#9c683e",
+        "#b88254",
+        "#664024",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_heritage_teak",
+      "partColors": [
+        "#6f4628",
+        "#8a5a36",
+        "#4a2c18",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "amber_polished_teak",
+      "partColors": [
+        "#b87e42",
+        "#cfa060",
+        "#7d5224",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "palace_maroon_stain",
+      "partColors": [
+        "#78322c",
+        "#96463e",
+        "#4f1e1a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.135,
+        2.12,
+        0.18
+      ],
+      "pos": [
+        -0.6125,
+        1.06,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.175,
+        0.18,
+        0.22
+      ],
+      "pos": [
+        -0.6125,
+        0.09,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.159,
+        0.06,
+        0.2
+      ],
+      "pos": [
+        -0.6125,
+        0.21,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.18,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.045,
+        0.235
+      ],
+      "pos": [
+        0.0,
+        2.3225,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.035,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        2.3625,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.2,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.092
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.21,
+        0.16,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.1
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.024,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.105
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.034
+      ],
+      "pos": [
+        0.0,
+        2.205,
+        0.102
+      ],
+      "mat": 3,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.245,
+        0.102
+      ],
+      "mat": 3,
+      "seg": 8
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.018,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        2.28,
+        0.102
+      ],
+      "mat": 3,
+      "seg": 8
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        0.08
+      ],
+      "pos": [
+        -0.26,
+        2.21,
+        0.104
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.16,
+          0.0
+        ],
+        [
+          0.16,
+          -0.0616
+        ],
+        [
+          0.1152,
+          -0.0896
+        ],
+        [
+          0.0992,
+          -0.154
+        ],
+        [
+          0.0576,
+          -0.2016
+        ],
+        [
+          0.0384,
+          -0.2464
+        ],
+        [
+          0.0,
+          -0.28
+        ]
+      ],
+      "depth": 0.11,
+      "pos": [
+        -0.545,
+        2.12,
+        -0.055
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.84
+      ],
+      "pos": [
+        -0.6125,
+        1.16,
+        0.095
+      ],
+      "mat": 1,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.022,
+          0.0
+        ],
+        [
+          0.036,
+          0.025
+        ],
+        [
+          0.028,
+          0.05
+        ],
+        [
+          0.04,
+          0.08
+        ],
+        [
+          0.022,
+          0.1
+        ]
+      ],
+      "pos": [
+        -0.6125,
+        2.0,
+        0.095
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.02
+      ],
+      "pos": [
+        -0.46,
+        2.21,
+        0.102
+      ],
+      "mat": 3,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        2.12,
+        0.035
+      ],
+      "pos": [
+        -0.532,
+        1.06,
+        -0.03
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.038,
+        0.026,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        2.107,
+        -0.03
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.135,
+        2.12,
+        0.18
+      ],
+      "pos": [
+        -0.6125,
+        1.06,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.175,
+        0.18,
+        0.22
+      ],
+      "pos": [
+        -0.6125,
+        0.09,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.18,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.05,
+        0.235
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.2,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.092
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.105
+      ],
+      "mat": 3
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.16,
+          0.0
+        ],
+        [
+          0.16,
+          -0.0616
+        ],
+        [
+          0.1152,
+          -0.0896
+        ],
+        [
+          0.0992,
+          -0.154
+        ],
+        [
+          0.0576,
+          -0.2016
+        ],
+        [
+          0.0384,
+          -0.2464
+        ],
+        [
+          0.0,
+          -0.28
+        ]
+      ],
+      "depth": 0.11,
+      "pos": [
+        -0.545,
+        2.12,
+        -0.055
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.135,
+        2.12,
+        0.18
+      ],
+      "pos": [
+        -0.6125,
+        1.06,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.26,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.25,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.21,
+        0.09
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.22,
+        0.1
+      ],
+      "pos": [
+        -0.475,
+        2.01,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.06,
+      0.0
+    ],
+    "hingeL": [
+      -0.545,
+      1.06,
+      0.02
+    ],
+    "hingeR": [
+      0.545,
+      1.06,
+      0.02
+    ],
+    "ganeshNiche": [
+      0.0,
+      2.22,
+      0.12
+    ],
+    "lintelTop": [
+      0.0,
+      2.38,
+      0.0
+    ]
+  },
+  "notes": "Grand Jaipur haveli main entrance chaukhat (1.48m x 2.38m overall, 1.09m x 2.12m clear opening) with projecting sardal lintel, central sculpted Ganesh lalata-bimba shrine niche, vermilion tikka markings, stepped kumbha bases, engaged colonnettes, and S-curve corbels. Reference: Johari Bazaar / Haldiyon Ka Rasta heritage havelis."
+}

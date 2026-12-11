@@ -1,0 +1,473 @@
+{
+  "id": "doors.special.fire.wired_vision",
+  "label": "Fire-Exit Door with Narrow Wired-Glass Vision Slit",
+  "category": "doors",
+  "tags": [
+    "special",
+    "fire_exit",
+    "commercial",
+    "glass",
+    "emergency",
+    "steel",
+    "class:detail"
+  ],
+  "bbox": [
+    1.12,
+    2.22,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#788086",
+      "roughness": 0.46,
+      "metalness": 0.68
+    },
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#4d5359",
+      "roughness": 0.5,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dade",
+      "roughness": 0.28,
+      "metalness": 0.92
+    },
+    {
+      "tex": "doors/glass_frosted_a",
+      "color": "#d6e6ec",
+      "roughness": 0.12,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.52,
+      "side": "double"
+    },
+    {
+      "tex": "doors/fire_exit_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "emissive": "#1db85a",
+      "emissiveIntensity": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "stairwell_grey",
+      "partColors": [
+        "#788086",
+        "#4d5359",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "fire_red",
+      "partColors": [
+        "#b52d26",
+        "#6e221e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "office_cream",
+      "partColors": [
+        "#d6d0c2",
+        "#9e988c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "institutional_green",
+      "partColors": [
+        "#4a7060",
+        "#314d42",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.22,
+        0.14
+      ],
+      "pos": [
+        -0.52,
+        1.11,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.61,
+        2.12,
+        0.052
+      ],
+      "pos": [
+        -0.17,
+        1.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        2.12,
+        0.052
+      ],
+      "pos": [
+        0.385,
+        1.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        1.18,
+        0.052
+      ],
+      "pos": [
+        0.215,
+        0.59,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.22,
+        0.052
+      ],
+      "pos": [
+        0.215,
+        2.01,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0.215,
+        1.9,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0.215,
+        1.18,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.72,
+        0.06
+      ],
+      "pos": [
+        0.135,
+        1.54,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.72,
+        0.06
+      ],
+      "pos": [
+        0.295,
+        1.54,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.15,
+        0.7
+      ],
+      "pos": [
+        0.215,
+        1.54,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.12,
+        0.046
+      ],
+      "pos": [
+        -0.36,
+        1.0,
+        0.046
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.07
+      ],
+      "mat": 2,
+      "seg": 8,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.22,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.03
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.11,
+        0.018
+      ],
+      "pos": [
+        -0.16,
+        1.76,
+        0.034
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.22,
+        0.14
+      ],
+      "pos": [
+        -0.52,
+        1.11,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        2.12,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.7
+      ],
+      "pos": [
+        0.215,
+        1.54,
+        0.03
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.07,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.054
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.11,
+        0.018
+      ],
+      "pos": [
+        -0.16,
+        1.76,
+        0.034
+      ],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        2.22,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        1.11,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        2.12,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.018
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.7
+      ],
+      "pos": [
+        0.215,
+        1.54,
+        0.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.07,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.06
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "pushBar": [
+      0.0,
+      1.0,
+      0.08
+    ],
+    "visionSlit": [
+      0.215,
+      1.54,
+      0.03
+    ]
+  },
+  "notes": "Commercial stairwell fire-rated steel door featuring a 16x70cm vertical wired-glass vision slit with steel glazing bezel, horizontal panic push bar, and green EXIT placard."
+}

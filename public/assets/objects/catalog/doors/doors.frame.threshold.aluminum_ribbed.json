@@ -1,0 +1,267 @@
+{
+  "id": "doors.frame.threshold.aluminum_ribbed",
+  "label": "Ribbed Aluminum Weatherstrip Threshold",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "threshold",
+    "aluminum",
+    "weatherstrip",
+    "commercial",
+    "modern",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.022,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c4cacf",
+      "roughness": 0.3,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#2a2d30",
+      "roughness": 0.78,
+      "metalness": 0.08
+    }
+  ],
+  "variants": [
+    {
+      "name": "mill_silver",
+      "partColors": [
+        "#c4cacf",
+        null
+      ]
+    },
+    {
+      "name": "anodized_bronze",
+      "partColors": [
+        "#685648",
+        null
+      ]
+    },
+    {
+      "name": "champagne_gold",
+      "partColors": [
+        "#cbb88e",
+        null
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#3a3e42",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.07,
+          0.0
+        ],
+        [
+          0.07,
+          0.0
+        ],
+        [
+          0.07,
+          0.006
+        ],
+        [
+          0.048,
+          0.022
+        ],
+        [
+          -0.048,
+          0.022
+        ],
+        [
+          -0.07,
+          0.006
+        ]
+      ],
+      "depth": 1.0,
+      "pos": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.003,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        -0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.003,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        -0.018
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.004,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.003,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        0.018
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.003,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        0.032
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.07,
+          0.0
+        ],
+        [
+          0.07,
+          0.0
+        ],
+        [
+          0.07,
+          0.006
+        ],
+        [
+          0.048,
+          0.022
+        ],
+        [
+          -0.048,
+          0.022
+        ],
+        [
+          -0.07,
+          0.006
+        ]
+      ],
+      "depth": 1.0,
+      "pos": [
+        -0.5,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.004,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.022,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "sillTop": [
+      0.0,
+      0.022,
+      0.0
+    ],
+    "leftEnd": [
+      -0.5,
+      0.0,
+      0.0
+    ],
+    "rightEnd": [
+      0.5,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Low-profile extruded ribbed aluminum commercial weatherstrip threshold (1.00m x 140mm x 22mm) with dual beveled approaches, traction flutes, and central black EPDM dust/AC seal. Used on air-conditioned Jaipur offices and showrooms."
+}

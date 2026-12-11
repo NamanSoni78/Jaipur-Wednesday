@@ -1,0 +1,500 @@
+{
+  "id": "doors.flush.ply.std_weathered",
+  "label": "Weathered Commercial Ply Flush Door",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "flush",
+    "ply",
+    "weathered",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.9,
+    2.1,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "doors/ply_flush_a",
+      "color": "#b89a74",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#5f442d",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#4e4d4b",
+      "roughness": 0.72,
+      "metalness": 0.65
+    },
+    {
+      "tex": "doors/paint_wear_handle_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.72,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#d4b287",
+        "#6f4929",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "honey_sal",
+      "partColors": [
+        "#c89b66",
+        "#5c3b20",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ochre",
+      "partColors": [
+        "#cfa06e",
+        "#7a4e2b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ash",
+      "partColors": [
+        "#b8a389",
+        "#5b4836",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.1,
+        0.1
+      ],
+      "pos": [
+        -0.4175,
+        1.05,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        0.065,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.0675,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.027,
+        -0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.726,
+        1.991,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        1.0175,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.035,
+        0.042
+      ],
+      "pos": [
+        -0.374,
+        1.0175,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.035,
+        0.042
+      ],
+      "pos": [
+        0.374,
+        1.0175,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.726,
+        0.022,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        2.024,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.726,
+        0.022,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.18,
+        0.041
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.34
+      ],
+      "pos": [
+        0.28,
+        1.0,
+        0.021
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.19,
+        0.008
+      ],
+      "pos": [
+        0.3,
+        0.98,
+        0.023
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.036
+      ],
+      "pos": [
+        0.3,
+        1.0,
+        0.041
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0.252,
+        1.0,
+        0.061
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.19,
+        0.008
+      ],
+      "pos": [
+        0.3,
+        0.98,
+        -0.023
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.036
+      ],
+      "pos": [
+        0.3,
+        1.0,
+        -0.041
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0.252,
+        1.0,
+        -0.061
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.377,
+        0.3,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.377,
+        1.02,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.377,
+        1.76,
+        0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        2.035,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        1.0175,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.1,
+        0.1
+      ],
+      "pos": [
+        -0.4175,
+        1.05,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        0.065,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.0675,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.16,
+        0.055
+      ],
+      "pos": [
+        0.3,
+        1.0,
+        0.037
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        0.18,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.77,
+        2.035,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        1.0175,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        2.1,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.16,
+        0.04
+      ],
+      "pos": [
+        0.3,
+        1.0,
+        0.039
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.385,
+      0.05,
+      0.0
+    ],
+    "hingeLTop": [
+      -0.385,
+      1.985,
+      0.0
+    ],
+    "handle": [
+      0.3,
+      1.0,
+      0.059
+    ]
+  },
+  "notes": "Weathered 0.90x2.10m commercial ply flush door with handle-height hand-grime wear patch, damp-darkened lower rail, and aged iron lever hardware. Common in older Jaipur tenements and rental flats."
+}

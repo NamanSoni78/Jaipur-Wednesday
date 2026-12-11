@@ -1,0 +1,191 @@
+{
+  "id": "doors.indian.shoe.ss_uchannel",
+  "label": "SS U-Channel Door Bottom Shoe",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "shoe",
+    "steel",
+    "residential",
+    "bathroom",
+    "class:default"
+  ],
+  "bbox": [
+    0.922,
+    0.08,
+    0.054
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.24,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#989ea4",
+      "roughness": 0.3,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.004,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.002,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.076,
+        0.004
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.022
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.003,
+        0.003,
+        0.052
+      ],
+      "seg": 5,
+      "pos": [
+        -0.42,
+        0.058,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.003,
+        0.003,
+        0.052
+      ],
+      "seg": 5,
+      "pos": [
+        -0.14,
+        0.058,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.004,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.002,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.076,
+        0.004
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.022
+      ],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.078,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.039,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "bottom": [
+      0.0,
+      0.001,
+      0.0
+    ]
+  },
+  "notes": "920mm brushed stainless-steel U-channel protective bottom shoe fitted to Indian wooden doors to prevent mop-water rot and termite ingress."
+}

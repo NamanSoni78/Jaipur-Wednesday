@@ -1,0 +1,242 @@
+{
+  "id": "doors.indian.hasp.shutter_floor_loop",
+  "label": "Heavy-Duty Shop Shutter Floor-Anchor Lock Loop",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "indian",
+    "hasp",
+    "iron",
+    "shop",
+    "shutter",
+    "security",
+    "class:default"
+  ],
+  "bbox": [
+    0.112,
+    0.079,
+    0.092
+  ],
+  "materials": [
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#3a3c40",
+      "roughness": 0.58,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#76482e",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "forged_black",
+      "partColors": [
+        "#2f3136",
+        "#b88a36"
+      ]
+    },
+    {
+      "name": "gunmetal_iron",
+      "partColors": [
+        "#4e545c",
+        "#c8a048"
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#7b462d",
+        "#9e7432"
+      ]
+    },
+    {
+      "name": "antique_bronze",
+      "partColors": [
+        "#6b4d32",
+        "#cfa84e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.01,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.005,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.028,
+          0.008,
+          0.0
+        ],
+        [
+          -0.028,
+          0.056,
+          0.0
+        ],
+        [
+          0.0,
+          0.068,
+          0.0
+        ],
+        [
+          0.028,
+          0.056,
+          0.0
+        ],
+        [
+          0.028,
+          0.008,
+          0.0
+        ]
+      ],
+      "r": 0.0085,
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.008
+      ],
+      "seg": 6,
+      "pos": [
+        -0.038,
+        0.012,
+        0.028
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.008
+      ],
+      "seg": 6,
+      "pos": [
+        -0.038,
+        0.012,
+        -0.028
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.01,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.005,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.028,
+          0.008,
+          0.0
+        ],
+        [
+          -0.022,
+          0.062,
+          0.0
+        ],
+        [
+          0.022,
+          0.062,
+          0.0
+        ],
+        [
+          0.028,
+          0.008,
+          0.0
+        ]
+      ],
+      "r": 0.0085,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.006,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        0.064,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0.0,
+      0.001,
+      0.0
+    ],
+    "padlockLoop": [
+      0.0,
+      0.058,
+      0.0
+    ]
+  },
+  "notes": "Heavy 17mm welded steel floor-anchor U-loop bolted into bazaar shop thresholds to lock down rolling shutters with disc or Nav-Tal padlocks."
+}

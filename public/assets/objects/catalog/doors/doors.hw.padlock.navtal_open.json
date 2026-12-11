@@ -1,0 +1,356 @@
+{
+  "id": "doors.hw.padlock.navtal_open",
+  "label": "Classic Indian Brass Lever Padlock (Open Shackle)",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "padlock",
+    "brass",
+    "indian",
+    "security",
+    "class:detail"
+  ],
+  "bbox": [
+    0.118,
+    0.122,
+    0.046
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#a87d2e",
+      "roughness": 0.36,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8bec4",
+      "roughness": 0.28,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#c89d42",
+        "#9e762c",
+        "#b8bec4"
+      ]
+    },
+    {
+      "name": "polished_gold",
+      "partColors": [
+        "#e2bd5e",
+        "#c2993c",
+        "#d0d4d8"
+      ]
+    },
+    {
+      "name": "aged_bronze",
+      "partColors": [
+        "#8a6136",
+        "#5e4022",
+        "#8e949a"
+      ]
+    },
+    {
+      "name": "painted_red_aligarh",
+      "partColors": [
+        "#a62e26",
+        "#c89d42",
+        "#b8bec4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.062,
+        0.064,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.066,
+        0.01,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.062,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.066,
+        0.01,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.006,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.004,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.004,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0032,
+        0.0032,
+        0.026
+      ],
+      "seg": 6,
+      "pos": [
+        -0.022,
+        0.052,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0032,
+        0.0032,
+        0.026
+      ],
+      "seg": 6,
+      "pos": [
+        -0.022,
+        0.016,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.034,
+        0.013
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.019,
+          0.062,
+          0.0
+        ],
+        [
+          0.019,
+          0.098,
+          0.0
+        ],
+        [
+          0.03,
+          0.114,
+          0.008
+        ],
+        [
+          0.044,
+          0.11,
+          0.014
+        ],
+        [
+          0.052,
+          0.094,
+          0.016
+        ],
+        [
+          0.052,
+          0.076,
+          0.016
+        ]
+      ],
+      "r": 0.0055,
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.064,
+        0.066,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.019,
+          0.062,
+          0.0
+        ],
+        [
+          0.024,
+          0.11,
+          0.006
+        ],
+        [
+          0.048,
+          0.106,
+          0.014
+        ],
+        [
+          0.052,
+          0.076,
+          0.016
+        ]
+      ],
+      "r": 0.0055,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.064,
+        0.066,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.019,
+          0.062,
+          0.0
+        ],
+        [
+          0.036,
+          0.112,
+          0.01
+        ],
+        [
+          0.052,
+          0.076,
+          0.016
+        ]
+      ],
+      "r": 0.006,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "shackleTop": [
+      0.03,
+      0.114,
+      0.008
+    ],
+    "keyhole": [
+      0.0,
+      0.034,
+      0.014
+    ]
+  },
+  "notes": "Unlocked Nav-Tal / Aligarh brass lever padlock with steel shackle sprung open and rotated out \u2014 for unlocked shop shutters and resting on door staples."
+}

@@ -1,0 +1,267 @@
+{
+  "id": "doors.hw.lock.mortise_brass",
+  "label": "Brass Mortise Lockset with Keyhole Escutcheon",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "lock",
+    "brass",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.038,
+    0.212,
+    0.094
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#484c52",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#1d1e20",
+      "roughness": 0.65,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d",
+        null
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a",
+        null
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82",
+        null
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.21,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        -0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.145,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.024,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        -0.036
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.034,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        -0.037
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.006
+      ],
+      "seg": 10,
+      "pos": [
+        0.012,
+        0.065,
+        0.005
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.004,
+        0.018,
+        0.006
+      ],
+      "pos": [
+        0.016,
+        0.062,
+        0.005
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.21,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        -0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.145,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.024,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        -0.036
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.034,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        -0.037
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.21,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        -0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.145,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.105,
+      -0.028
+    ],
+    "keyhole": [
+      0.016,
+      0.065,
+      0.005
+    ]
+  },
+  "notes": "Standard Indian brass-forend mortise lockset (210mm faceplate, latch + deadbolt, dual keyhole escutcheons) for 35-45mm wooden doors."
+}

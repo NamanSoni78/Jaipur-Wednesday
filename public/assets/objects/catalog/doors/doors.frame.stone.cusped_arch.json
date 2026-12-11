@@ -1,0 +1,458 @@
+{
+  "id": "doors.frame.stone.cusped_arch",
+  "label": "Cusped-Arch Sandstone Door Surround",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "stone",
+    "sandstone",
+    "arch",
+    "cusped",
+    "mughal",
+    "heritage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.44,
+    2.52,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "doors/stone_jamb_a",
+      "color": "#cc7b68",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d98c96",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/stone_buff_a",
+      "color": "#e2ccb0",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#cc7b68",
+        "#d98c96",
+        "#e2ccb0"
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b8634c",
+        "#c97a64",
+        "#d9b498"
+      ]
+    },
+    {
+      "name": "dholpur_buff",
+      "partColors": [
+        "#cbb088",
+        "#d9c29e",
+        "#ebe0cc"
+      ]
+    },
+    {
+      "name": "chuna_white_palace",
+      "partColors": [
+        "#e2dcd0",
+        "#ebe6dc",
+        "#c9bfa8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.18,
+        0.25
+      ],
+      "pos": [
+        -0.62,
+        0.09,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        1.54,
+        0.22
+      ],
+      "pos": [
+        -0.62,
+        0.95,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.07,
+        0.24
+      ],
+      "pos": [
+        -0.62,
+        1.72,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.62,
+        0.22
+      ],
+      "pos": [
+        -0.62,
+        2.03,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.032,
+          0.0933
+        ],
+        [
+          0.0411,
+          0.1913
+        ],
+        [
+          0.1093,
+          0.2656
+        ],
+        [
+          0.1582,
+          0.3536
+        ],
+        [
+          0.2522,
+          0.3974
+        ],
+        [
+          0.3334,
+          0.4619
+        ],
+        [
+          0.4389,
+          0.4688
+        ],
+        [
+          0.54,
+          0.5
+        ],
+        [
+          0.54,
+          0.62
+        ],
+        [
+          0.0,
+          0.62
+        ]
+      ],
+      "depth": 0.2,
+      "pos": [
+        -0.54,
+        1.72,
+        -0.1
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.025
+      ],
+      "pos": [
+        -0.3484,
+        2.16,
+        0.1
+      ],
+      "mat": 2,
+      "seg": 10,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.105
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.1,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        2.39,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.48
+      ],
+      "pos": [
+        -0.565,
+        0.94,
+        0.105
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.18,
+        0.25
+      ],
+      "pos": [
+        -0.62,
+        0.09,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        2.16,
+        0.22
+      ],
+      "pos": [
+        -0.62,
+        1.26,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.032,
+          0.0933
+        ],
+        [
+          0.0411,
+          0.1913
+        ],
+        [
+          0.1093,
+          0.2656
+        ],
+        [
+          0.1582,
+          0.3536
+        ],
+        [
+          0.2522,
+          0.3974
+        ],
+        [
+          0.3334,
+          0.4619
+        ],
+        [
+          0.4389,
+          0.4688
+        ],
+        [
+          0.54,
+          0.5
+        ],
+        [
+          0.54,
+          0.62
+        ],
+        [
+          0.0,
+          0.62
+        ]
+      ],
+      "depth": 0.2,
+      "pos": [
+        -0.54,
+        1.72,
+        -0.1
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.14,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        2.45,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        2.38,
+        0.22
+      ],
+      "pos": [
+        -0.62,
+        1.19,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        2.45,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.24,
+          0.34
+        ],
+        [
+          0.54,
+          0.46
+        ],
+        [
+          0.54,
+          0.56
+        ],
+        [
+          0.0,
+          0.56
+        ]
+      ],
+      "depth": 0.2,
+      "pos": [
+        -0.54,
+        1.72,
+        -0.1
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.05,
+      0.0
+    ],
+    "archApex": [
+      0.0,
+      2.22,
+      0.0
+    ],
+    "lintelTop": [
+      0.0,
+      2.52,
+      0.0
+    ]
+  },
+  "notes": "Iconic Jaipur multi-foliate cusped-arch (mehrab) sandstone door surround (1.44m x 2.52m overall, 1.08m wide x 2.22m apex opening). Features 4-cusp scalloped arch spandrels with lotus medallions, springing impost bands, slim engaged colonnettes, and rectangular cornice hood. Reference: Badi Chaupar / Hawa Mahal street facades."
+}

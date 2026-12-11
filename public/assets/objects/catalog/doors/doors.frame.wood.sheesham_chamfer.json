@@ -1,0 +1,292 @@
+{
+  "id": "doors.frame.wood.sheesham_chamfer",
+  "label": "Chamfered Sheesham Interior Frame",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "chaukhat",
+    "wood",
+    "sheesham",
+    "interior",
+    "modern",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    2.12,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "doors/sheesham_wood_a",
+      "color": "#9e6844",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/teak_dark_a",
+      "color": "#6e4429",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_sheesham",
+      "partColors": [
+        "#9e6844",
+        "#6e4429"
+      ]
+    },
+    {
+      "name": "honey_sheesham",
+      "partColors": [
+        "#bd8656",
+        "#8c5c34"
+      ]
+    },
+    {
+      "name": "espresso_walnut",
+      "partColors": [
+        "#5c3a26",
+        "#3d2517"
+      ]
+    },
+    {
+      "name": "warm_chestnut",
+      "partColors": [
+        "#8a4e32",
+        "#61331e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.04,
+        0.115
+      ],
+      "pos": [
+        -0.4625,
+        1.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        2.04,
+        0.016
+      ],
+      "pos": [
+        -0.433,
+        1.02,
+        0.055
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        2.04,
+        0.016
+      ],
+      "pos": [
+        -0.433,
+        1.02,
+        -0.055
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.85,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        2.048,
+        0.055
+      ],
+      "mat": 1,
+      "rot": [
+        45.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        2.03,
+        0.022
+      ],
+      "pos": [
+        -0.416,
+        1.015,
+        -0.018
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.814,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.031,
+        -0.018
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.04,
+        0.115
+      ],
+      "pos": [
+        -0.4625,
+        1.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        2.04,
+        0.022
+      ],
+      "pos": [
+        -0.416,
+        1.02,
+        -0.018
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.814,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.031,
+        -0.018
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.04,
+        0.115
+      ],
+      "pos": [
+        -0.4625,
+        1.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.02,
+      0.0
+    ],
+    "hingeL": [
+      -0.425,
+      1.02,
+      0.02
+    ],
+    "lintelTop": [
+      0.0,
+      2.12,
+      0.0
+    ]
+  },
+  "notes": "Polished Indian rosewood (sheesham) interior room frame (1.00m x 2.12m overall, 850x2040mm clear opening, 75x115mm jambs) with 45-degree chamfered arrises and matching rabbet stop. Popular in Vaishali Nagar and C-Scheme modern residences."
+}
