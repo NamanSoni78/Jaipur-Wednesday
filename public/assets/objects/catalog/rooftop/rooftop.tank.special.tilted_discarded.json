@@ -1,0 +1,151 @@
+{
+  "id": "rooftop.tank.special.tilted_discarded",
+  "label": "Empty Discarded Tilted Water Tank",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.477,
+    1.204,
+    1.322
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/tank_algae_a",
+      "color": "#7a7e78",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#3c4044",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "partColors": [
+        "#26282a",
+        null
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        "#2e5e3a",
+        null
+      ]
+    },
+    {
+      "name": "blue",
+      "partColors": [
+        "#355d82",
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#dcd9cf",
+        null
+      ]
+    },
+    {
+      "name": "yellow",
+      "partColors": [
+        "#d8a62e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.54,
+        0.5076,
+        1.18
+      ],
+      "pos": [
+        -0.1966,
+        0.5848,
+        -0.0041
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        82.0,
+        18.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3132,
+        0.3132,
+        0.06
+      ],
+      "pos": [
+        0.4234,
+        0.0848,
+        0.3459
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.54,
+        0.5076,
+        1.18
+      ],
+      "pos": [
+        -0.1966,
+        0.5848,
+        -0.0041
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        82.0,
+        18.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.54,
+        0.5076,
+        1.18
+      ],
+      "pos": [
+        -0.1966,
+        0.5848,
+        -0.0041
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        82.0,
+        18.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Lived-in Indian rooftop tank variant (discarded). Reference: real Jaipur old-city & residential terraces."
+}

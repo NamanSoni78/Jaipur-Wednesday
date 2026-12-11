@@ -1,0 +1,125 @@
+{
+  "id": "rooftop.life.plumbing.drain_grate",
+  "label": "Cast-Iron Terrace Rainwater Drain Grating",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "life",
+    "plumbing",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.324,
+    0.03,
+    0.324
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#d4d6d8",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/sandstone_jaipur_a",
+      "color": "#e2b494",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/drain_grate_cutout",
+      "color": "#ffffff",
+      "roughness": 0.7,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bcb8ae",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.025,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.028,
+        0.0
+      ],
+      "mat": 4,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.025,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0
+      ],
+      "mat": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.025,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0
+      ],
+      "mat": 5
+    }
+  ],
+  "notes": "Indian rooftop drainage & water-supply plumbing module (grate)."
+}

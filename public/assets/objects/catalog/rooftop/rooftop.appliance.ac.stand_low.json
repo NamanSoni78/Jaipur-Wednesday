@@ -1,0 +1,327 @@
+{
+  "id": "rooftop.appliance.ac.stand_low",
+  "label": "1.5-Ton AC Outdoor Unit on 0.5m Steel Stand",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "ac",
+    "hvac",
+    "class:default"
+  ],
+  "bbox": [
+    0.884,
+    1.107,
+    0.384
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#dedbd0",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_grille_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "off_white",
+      "partColors": [
+        "#dedbd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_yellowed",
+      "partColors": [
+        "#cfc5ac",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b4b2aa",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_beige",
+      "partColors": [
+        "#c9bea8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        -0.3528,
+        0.25,
+        -0.144
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        -0.3528,
+        0.25,
+        0.144
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.144
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.36
+      ],
+      "pos": [
+        -0.3528,
+        0.48,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.58,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        1.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.714,
+        0.4756
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        -0.164
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.38
+      ],
+      "pos": [
+        -0.3024,
+        0.52,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.38
+      ],
+      "pos": [
+        0.3024,
+        0.52,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4988,
+        0.4988
+      ],
+      "pos": [
+        -0.1176,
+        0.79,
+        0.165
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1848,
+        0.3944
+      ],
+      "pos": [
+        0.2856,
+        0.79,
+        0.165
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        -0.3528,
+        0.25,
+        -0.144
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.58,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.5,
+        0.04
+      ],
+      "pos": [
+        -0.3528,
+        0.25,
+        -0.144
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.58,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian split/commercial AC outdoor condenser unit (stand_low). Reference: Voltas/Daikin/LG rooftop installations across Jaipur."
+}

@@ -1,0 +1,514 @@
+{
+  "id": "rooftop.bundle.commercial_roof.a",
+  "label": "Commercial Bazaar Roof Bundle (15kVA DG + VRF AC + 2000L Tank)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "bundle",
+    "commercial",
+    "generator",
+    "hvac",
+    "class:detail"
+  ],
+  "bbox": [
+    4.464,
+    2.202,
+    1.364
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2f6b42",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#dedbd0",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_grille_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/sintex_ribbed_a",
+      "color": "#26282a",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    }
+  ],
+  "variants": [
+    {
+      "name": "kirloskar_green",
+      "partColors": [
+        "#2f6b42",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cat_yellow",
+      "partColors": [
+        "#d9a224",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue",
+      "partColors": [
+        "#345d8a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.12,
+        0.96
+      ],
+      "pos": [
+        -1.28,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        1.22,
+        0.88
+      ],
+      "pos": [
+        -1.28,
+        0.73,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.75,
+        0.65
+      ],
+      "pos": [
+        -1.65,
+        0.75,
+        0.445
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.6
+      ],
+      "pos": [
+        -0.78,
+        0.75,
+        0.445
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        0.9
+      ],
+      "pos": [
+        -1.88,
+        1.75,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.32,
+        0.4
+      ],
+      "pos": [
+        0.32,
+        0.68,
+        -0.25
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.52
+      ],
+      "pos": [
+        0.25,
+        0.4,
+        -0.045
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.52
+      ],
+      "pos": [
+        0.25,
+        0.98,
+        -0.045
+      ],
+      "mat": 5
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.612,
+          0.002
+        ],
+        [
+          0.6664,
+          0.0888
+        ],
+        [
+          0.68,
+          0.4884
+        ],
+        [
+          0.6596,
+          0.888
+        ],
+        [
+          0.578,
+          1.184
+        ],
+        [
+          0.4216,
+          1.3468
+        ],
+        [
+          0.3944,
+          1.406
+        ],
+        [
+          0.3944,
+          1.477
+        ],
+        [
+          0.0,
+          1.48
+        ]
+      ],
+      "pos": [
+        1.55,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 6
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.4216,
+          0.002
+        ],
+        [
+          0.4047,
+          0.0577
+        ],
+        [
+          0.0,
+          0.0888
+        ]
+      ],
+      "pos": [
+        1.55,
+        1.48,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.22
+      ],
+      "pos": [
+        2.0396,
+        0.9176,
+        0.4896
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        90.0,
+        45.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.12,
+        0.96
+      ],
+      "pos": [
+        -1.28,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        1.22,
+        0.88
+      ],
+      "pos": [
+        -1.28,
+        0.73,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.32,
+        0.4
+      ],
+      "pos": [
+        0.32,
+        0.68,
+        -0.25
+      ],
+      "mat": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.612,
+          0.002
+        ],
+        [
+          0.6664,
+          0.0888
+        ],
+        [
+          0.68,
+          0.4884
+        ],
+        [
+          0.6596,
+          0.888
+        ],
+        [
+          0.578,
+          1.184
+        ],
+        [
+          0.4216,
+          1.3468
+        ],
+        [
+          0.3944,
+          1.406
+        ],
+        [
+          0.3944,
+          1.477
+        ],
+        [
+          0.0,
+          1.48
+        ]
+      ],
+      "pos": [
+        1.55,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.12,
+        0.96
+      ],
+      "pos": [
+        -1.28,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        1.22,
+        0.88
+      ],
+      "pos": [
+        -1.28,
+        0.73,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.32,
+        0.4
+      ],
+      "pos": [
+        0.32,
+        0.68,
+        -0.25
+      ],
+      "mat": 4
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.612,
+          0.002
+        ],
+        [
+          0.6664,
+          0.0888
+        ],
+        [
+          0.68,
+          0.4884
+        ],
+        [
+          0.6596,
+          0.888
+        ],
+        [
+          0.578,
+          1.184
+        ],
+        [
+          0.4216,
+          1.3468
+        ],
+        [
+          0.3944,
+          1.406
+        ],
+        [
+          0.3944,
+          1.477
+        ],
+        [
+          0.0,
+          1.48
+        ]
+      ],
+      "pos": [
+        1.55,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 6
+    }
+  ],
+  "notes": "Commercial MI Road / Johari Bazaar shop roof bundle: 15kVA silent DG canopy + dual-fan VRF AC unit + 2000L Sintex water tank."
+}

@@ -1,0 +1,211 @@
+{
+  "id": "rooftop.parapet.merlon.bastion_corner",
+  "label": "Heritage Corner Turret Merlon Cap",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "parapet",
+    "heritage",
+    "merlon",
+    "class:default"
+  ],
+  "bbox": [
+    1.244,
+    1.412,
+    1.244
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#e496a4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#ebe3d6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e496a4",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ebe5d8",
+        null
+      ]
+    },
+    {
+      "name": "ochre_sand",
+      "partColors": [
+        "#d8a856",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_pink",
+      "partColors": [
+        "#d67c8a",
+        null
+      ]
+    },
+    {
+      "name": "faded_blue",
+      "partColors": [
+        "#6c89a6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.55,
+        0.58,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.62,
+        0.62,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.935,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.28,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.11,
+        0.46
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.28,
+        0.24
+      ],
+      "pos": [
+        0.46,
+        1.11,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.33,
+        0.46
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0.46,
+        1.33,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.55,
+        0.58,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.62,
+        0.62,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.935,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.55,
+        0.58,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Rajasthani kangura merlon parapet matching Pink City & Nahargarh fort crenellation scale (bastion). Reference: Johari Bazaar & Old City havelis."
+}

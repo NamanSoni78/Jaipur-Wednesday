@@ -1,0 +1,260 @@
+{
+  "id": "rooftop.structure.pigeon.coop_large",
+  "label": "Large Multi-Door Kabootar Khooti on Stilts",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "structure",
+    "pigeon",
+    "kabootar",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    1.754,
+    1.848,
+    1.059
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/wood_slats_a",
+      "color": "#a87b50",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "rooftop/wire_mesh_cutout",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/terracotta_pot_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/bamboo_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3d787c",
+      "roughness": 0.55,
+      "metalness": 0.25
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_wood",
+      "partColors": [
+        "#a87b50",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal_coop",
+      "partColors": [
+        "#4a8488",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo_coop",
+      "partColors": [
+        "#465e84",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold_coop",
+      "partColors": [
+        "#d89c36",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.75,
+        0.06
+      ],
+      "pos": [
+        -0.682,
+        0.375,
+        -0.35
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.75,
+        0.06
+      ],
+      "pos": [
+        -0.682,
+        0.375,
+        0.3052
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.95,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        1.225,
+        -0.0224
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        0.035,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        1.74,
+        -0.0224
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.426,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.4476
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.302,
+        0.684
+      ],
+      "pos": [
+        0.0,
+        1.244,
+        0.3736
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.75,
+        0.06
+      ],
+      "pos": [
+        -0.682,
+        0.375,
+        -0.35
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.95,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        1.225,
+        -0.0224
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.75,
+        0.06
+      ],
+      "pos": [
+        -0.682,
+        0.375,
+        -0.35
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.95,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        1.225,
+        -0.0224
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur old-city pigeon-keeping structure (stilt_lg). Kabootar-baazi (pigeon fancying) is an iconic rooftop tradition across Walled City Jaipur."
+}

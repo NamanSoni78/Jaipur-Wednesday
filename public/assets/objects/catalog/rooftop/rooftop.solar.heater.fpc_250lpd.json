@@ -1,0 +1,261 @@
+{
+  "id": "rooftop.solar.heater.fpc_250lpd",
+  "label": "250 LPD Twin-Collector Flat-Plate Solar Heater",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "solar",
+    "water_heater",
+    "fpc",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    2.204,
+    1.591,
+    1.987
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e4e0d8",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/solar_cell_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dee2",
+      "roughness": 0.28,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_drum",
+      "partColors": [
+        "#e4e0d8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_drum",
+      "partColors": [
+        "#c8ced4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_drum",
+      "partColors": [
+        "#3a648e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        2.024
+      ],
+      "pos": [
+        0.0,
+        1.3485,
+        -0.7514
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.09,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        0.6843,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.1,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        0.7343,
+        0.02
+      ],
+      "mat": 1,
+      "rot": [
+        -62.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.1985,
+        0.045
+      ],
+      "pos": [
+        -0.924,
+        0.5993,
+        -0.7514
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.26,
+        0.045
+      ],
+      "pos": [
+        -0.924,
+        0.13,
+        0.7514
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        1.5628
+      ],
+      "pos": [
+        -0.924,
+        0.02,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        2.024
+      ],
+      "pos": [
+        0.0,
+        1.3485,
+        -0.7514
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.09,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        0.6843,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        2.024
+      ],
+      "pos": [
+        0.0,
+        1.3485,
+        -0.7514
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.09,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        0.6843,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Flat-Plate Collector (FPC) solar water heater (2.2m W) with insulated cylindrical header tank. Reference: Jaipur bungalows & hotels."
+}

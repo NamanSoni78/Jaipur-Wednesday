@@ -1,0 +1,175 @@
+{
+  "id": "rooftop.antenna.telecom.cable_mast_pole",
+  "label": "Rooftop Overhead Fiber/Cable Drop Pole",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "antenna",
+    "telecom",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.454,
+    2.622,
+    0.244
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    },
+    {
+      "color": "#ff2a20",
+      "emissive": "#ff2a20",
+      "emissiveIntensity": 3.5,
+      "roughness": 0.3,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        2.6
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.48,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.07
+      ],
+      "pos": [
+        -0.18,
+        2.53,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        2.6
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        2.6
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur rooftop telecom/signal/safety mast (drop_pole). Reference: urban residential & commercial rooftops."
+}

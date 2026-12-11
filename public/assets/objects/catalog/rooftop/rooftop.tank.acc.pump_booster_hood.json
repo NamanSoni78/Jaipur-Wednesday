@@ -1,0 +1,329 @@
+{
+  "id": "rooftop.tank.acc.pump_booster_hood",
+  "label": "Water Booster Pump under Tin Rain Hood",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "plumbing",
+    "class:default"
+  ],
+  "bbox": [
+    0.524,
+    0.461,
+    0.423
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2f6246",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "kirloskar_green",
+      "partColors": [
+        "#2f6246",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "crompton_blue",
+      "partColors": [
+        "#2e5484",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "texmo_red",
+      "partColors": [
+        "#9e362c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.24
+      ],
+      "pos": [
+        -0.05,
+        0.14,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.08,
+        0.09
+      ],
+      "pos": [
+        0.11,
+        0.14,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.18
+      ],
+      "pos": [
+        0.11,
+        0.26,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.06,
+        0.08
+      ],
+      "pos": [
+        -0.06,
+        0.25,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.02,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.4,
+        0.38
+      ],
+      "pos": [
+        -0.25,
+        0.2,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.24
+      ],
+      "pos": [
+        -0.05,
+        0.14,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.08,
+        0.09
+      ],
+      "pos": [
+        0.11,
+        0.14,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.02,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.4,
+        0.38
+      ],
+      "pos": [
+        -0.25,
+        0.2,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.24
+      ],
+      "pos": [
+        -0.05,
+        0.14,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.02,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Jaipur rooftop water-storage accessory (pump_booster_hood). Reference: domestic terrace plumbing and utility setups."
+}

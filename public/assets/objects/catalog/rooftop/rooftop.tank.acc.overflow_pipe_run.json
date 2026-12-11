@@ -1,0 +1,129 @@
+{
+  "id": "rooftop.tank.acc.overflow_pipe_run",
+  "label": "Tank Overflow Pipe Run with 90-Deg Elbow",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "plumbing",
+    "class:default"
+  ],
+  "bbox": [
+    0.694,
+    1.092,
+    0.044
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#d4d6d8",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#c43428",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.325,
+          1.07,
+          0.0
+        ],
+        [
+          0.025,
+          1.07,
+          0.0
+        ],
+        [
+          0.025,
+          0.02,
+          0.0
+        ],
+        [
+          0.325,
+          0.02,
+          0.0
+        ]
+      ],
+      "r": 0.02,
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.325,
+          1.07,
+          0.0
+        ],
+        [
+          0.025,
+          1.07,
+          0.0
+        ],
+        [
+          0.025,
+          0.02,
+          0.0
+        ],
+        [
+          0.325,
+          0.02,
+          0.0
+        ]
+      ],
+      "r": 0.02,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.325,
+          1.07,
+          0.0
+        ],
+        [
+          0.025,
+          1.07,
+          0.0
+        ],
+        [
+          0.025,
+          0.02,
+          0.0
+        ],
+        [
+          0.325,
+          0.02,
+          0.0
+        ]
+      ],
+      "r": 0.02,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur rooftop water-storage accessory (overflow_pipe_run). Reference: domestic terrace plumbing and utility setups."
+}

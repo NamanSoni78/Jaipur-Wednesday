@@ -1,0 +1,225 @@
+{
+  "id": "rooftop.solar.elec.conduit_run",
+  "label": "Rooftop Solar Cable Tray & Conduit Run 2.4m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "solar",
+    "electrical",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    2.404,
+    0.177,
+    0.224
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#b8b4aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#2a2d30",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1,
+        0.22
+      ],
+      "pos": [
+        -0.95,
+        0.05,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        2.38
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.03
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        2.38
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.03
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1,
+        0.22
+      ],
+      "pos": [
+        -0.95,
+        0.05,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.1,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        2.38
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.03
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        2.38
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.03
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Rooftop solar electrical/lighting component (conduit). Reference: Jaipur domestic solar rooftop installations."
+}

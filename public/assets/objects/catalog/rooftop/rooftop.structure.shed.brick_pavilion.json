@@ -1,0 +1,290 @@
+{
+  "id": "rooftop.structure.shed.brick_pavilion",
+  "label": "Brick-Pillar Open Terrace Pavilion Shelter",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "structure",
+    "shelter",
+    "class:default"
+  ],
+  "bbox": [
+    3.324,
+    2.692,
+    3.124
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#e496a4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/brick_raw_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/bamboo_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/tarp_hdpe_a",
+      "color": "#2d64a8",
+      "roughness": 0.68,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c4beb4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e496a4",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ebe5d8",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_sand",
+      "partColors": [
+        "#d8a856",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_pink",
+      "partColors": [
+        "#d67c8a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_blue",
+      "partColors": [
+        "#6c89a6",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        2.45,
+        0.32
+      ],
+      "pos": [
+        -1.35,
+        1.225,
+        -1.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        2.45,
+        0.32
+      ],
+      "pos": [
+        -1.35,
+        1.225,
+        1.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.16,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        2.53,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        3.32,
+        0.08,
+        3.12
+      ],
+      "pos": [
+        0.0,
+        2.65,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        2.45,
+        0.32
+      ],
+      "pos": [
+        -1.35,
+        1.225,
+        -1.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        2.45,
+        0.32
+      ],
+      "pos": [
+        -1.35,
+        1.225,
+        1.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.16,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        2.53,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        3.32,
+        0.08,
+        3.12
+      ],
+      "pos": [
+        0.0,
+        2.65,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        2.45,
+        0.32
+      ],
+      "pos": [
+        -1.35,
+        1.225,
+        -1.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.16,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        2.53,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        3.32,
+        0.08,
+        3.12
+      ],
+      "pos": [
+        0.0,
+        2.65,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian rooftop terrace structure/shelter (pavilion). Reference: Jaipur summer sun-shade canopies & barsati roofs."
+}

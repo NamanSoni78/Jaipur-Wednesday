@@ -1,0 +1,237 @@
+{
+  "id": "rooftop.appliance.ac.1ton_floor",
+  "label": "1-Ton Split AC Outdoor Unit (Floor Pads)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "ac",
+    "hvac",
+    "class:default"
+  ],
+  "bbox": [
+    0.744,
+    0.547,
+    0.344
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#dedbd0",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_grille_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "off_white",
+      "partColors": [
+        "#dedbd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_yellowed",
+      "partColors": [
+        "#cfc5ac",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b4b2aa",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_beige",
+      "partColors": [
+        "#c9bea8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.52,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.03,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.612,
+        0.4264
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.144
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        -0.2592,
+        0.02,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        0.2592,
+        0.02,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4464,
+        0.4464
+      ],
+      "pos": [
+        -0.1008,
+        0.26,
+        0.145
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1584,
+        0.3536
+      ],
+      "pos": [
+        0.2448,
+        0.26,
+        0.145
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.52,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.52,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian split/commercial AC outdoor condenser unit (floor). Reference: Voltas/Daikin/LG rooftop installations across Jaipur."
+}

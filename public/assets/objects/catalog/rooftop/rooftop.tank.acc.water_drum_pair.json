@@ -1,0 +1,182 @@
+{
+  "id": "rooftop.tank.acc.water_drum_pair",
+  "label": "Pair of 200L Plastic Water Storage Drums",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "plumbing",
+    "class:default"
+  ],
+  "bbox": [
+    1.244,
+    0.912,
+    0.684
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#24589c",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "hdpe_blue",
+      "partColors": [
+        "#24589c",
+        null
+      ]
+    },
+    {
+      "name": "black",
+      "partColors": [
+        "#2a2d30",
+        null
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        "#2e643c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.88
+      ],
+      "pos": [
+        -0.32,
+        0.44,
+        -0.04
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.04
+      ],
+      "pos": [
+        -0.32,
+        0.89,
+        -0.04
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.88
+      ],
+      "pos": [
+        0.32,
+        0.44,
+        0.04
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.04
+      ],
+      "pos": [
+        0.32,
+        0.89,
+        0.04
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.88
+      ],
+      "pos": [
+        -0.32,
+        0.44,
+        -0.04
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.88
+      ],
+      "pos": [
+        0.32,
+        0.44,
+        0.04
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.88
+      ],
+      "pos": [
+        -0.32,
+        0.44,
+        -0.04
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.88
+      ],
+      "pos": [
+        0.32,
+        0.44,
+        0.04
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur rooftop water-storage accessory (water_drum_pair). Reference: domestic terrace plumbing and utility setups."
+}

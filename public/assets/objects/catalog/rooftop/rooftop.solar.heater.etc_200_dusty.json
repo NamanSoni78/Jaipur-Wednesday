@@ -1,0 +1,398 @@
+{
+  "id": "rooftop.solar.heater.etc_200_dusty",
+  "label": "Weathered Dusty 200 LPD ETC Solar Heater",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "solar",
+    "water_heater",
+    "etc",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    1.914,
+    1.98,
+    1.688
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#ccc6b8",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/solar_tubes_a",
+      "color": "#ffffff",
+      "roughness": 0.15,
+      "metalness": 0.2
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dade",
+      "roughness": 0.28,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_drum",
+      "partColors": [
+        "#eceae4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "stainless_silver",
+      "partColors": [
+        "#cfd5da",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_accent",
+      "partColors": [
+        "#3e6a94",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold_band",
+      "partColors": [
+        "#d89834",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        1.3826,
+        -0.5766
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2652,
+        0.2652,
+        0.04
+      ],
+      "pos": [
+        -0.935,
+        1.3826,
+        -0.5766
+      ],
+      "seg": 10,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2652,
+        0.2652,
+        0.04
+      ],
+      "pos": [
+        0.935,
+        1.3826,
+        -0.5766
+      ],
+      "seg": 10,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.35
+      ],
+      "pos": [
+        0.4625,
+        1.8026,
+        -0.5766
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.73,
+        0.04,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        0.7293,
+        0.0963
+      ],
+      "mat": 3,
+      "rot": [
+        34.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.71,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        0.7593,
+        0.1163
+      ],
+      "mat": 1,
+      "rot": [
+        -56.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.79,
+        0.06,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.7727
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.2526,
+        0.04
+      ],
+      "pos": [
+        -0.777,
+        0.6263,
+        -0.5766
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.2526,
+        0.04
+      ],
+      "pos": [
+        0.777,
+        0.6263,
+        -0.5766
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.24,
+        0.04
+      ],
+      "pos": [
+        -0.777,
+        0.12,
+        0.7727
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.24,
+        0.04
+      ],
+      "pos": [
+        0.777,
+        0.12,
+        0.7727
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        1.4293
+      ],
+      "pos": [
+        -0.777,
+        0.02,
+        0.0981
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        1.4293
+      ],
+      "pos": [
+        0.777,
+        0.02,
+        0.0981
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.591,
+        0.035,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.6636,
+        -0.5766
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        1.3826,
+        -0.5766
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.73,
+        0.04,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        0.7293,
+        0.0963
+      ],
+      "mat": 3,
+      "rot": [
+        34.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        1.3826,
+        -0.5766
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.73,
+        0.04,
+        1.75
+      ],
+      "pos": [
+        0.0,
+        0.7293,
+        0.0963
+      ],
+      "mat": 3,
+      "rot": [
+        34.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Indian Evacuated Tube Collector (ETC) solar water heater (1.85m wide insulated horizontal tank + vacuum glass tubes + GI stand). Reference: Supreme/Racold/V-Guard rooftop units in Jaipur."
+}

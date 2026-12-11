@@ -1,0 +1,182 @@
+{
+  "id": "rooftop.tank.horiz.500l_loft_bare",
+  "label": "500L Horizontal Loft Water Tank",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "horizontal",
+    "class:default"
+  ],
+  "bbox": [
+    1.434,
+    0.877,
+    0.804
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/sintex_ribbed_a",
+      "color": "#26282a",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#3c4044",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "partColors": [
+        "#26282a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        "#2e5e3a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue",
+      "partColors": [
+        "#355d82",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#dcd9cf",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow",
+      "partColors": [
+        "#d8a62e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.4,
+        0.4,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.24,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.83,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.22
+      ],
+      "pos": [
+        0.605,
+        0.16,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.4,
+        0.4,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.4,
+        0.4,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Horizontal cylindrical Sintex water storage tank (500l_loft_bare). Reference: Jaipur loft & commercial terrace installations."
+}

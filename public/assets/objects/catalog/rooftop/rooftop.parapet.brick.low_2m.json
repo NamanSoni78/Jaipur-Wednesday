@@ -1,0 +1,178 @@
+{
+  "id": "rooftop.parapet.brick.low_2m",
+  "label": "Low Unplastered Brick Parapet 2m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "parapet",
+    "wall",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    2.004,
+    0.652,
+    0.254
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/brick_raw_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#b8b3aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_red",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "dusty_clay",
+      "partColors": [
+        "#dfd2c4",
+        null
+      ]
+    },
+    {
+      "name": "dark_kiln",
+      "partColors": [
+        "#b89c8e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.65,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.1,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.61,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.65,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.1,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.61,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.65,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "Jaipur residential terrace parapet (2.0m W x 0.65m H x 0.22m D) with base waterproof fillet and coping. Reference: Jaipur Pink City & Vaishali Nagar flat-roof terraces."
+}

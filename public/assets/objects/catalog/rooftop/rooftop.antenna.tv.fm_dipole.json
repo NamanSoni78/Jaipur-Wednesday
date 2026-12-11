@@ -1,0 +1,192 @@
+{
+  "id": "rooftop.antenna.tv.fm_dipole",
+  "label": "Rooftop FM Radio Dipole Mast",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "antenna",
+    "tv",
+    "vintage",
+    "class:default"
+  ],
+  "bbox": [
+    1.404,
+    2.202,
+    0.604
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4dade",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.05,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        1.65,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.05,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.05,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian rooftop TV antenna mast (2.2m H). Classic 1990s-2000s Doordarshan/cable silhouette still seen across Old Jaipur."
+}

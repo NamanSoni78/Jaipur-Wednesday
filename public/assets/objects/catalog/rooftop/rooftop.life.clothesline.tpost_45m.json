@@ -1,0 +1,330 @@
+{
+  "id": "rooftop.life.clothesline.tpost_45m",
+  "label": "Long GI T-Bar Clothesline Span + 3 Wires (4.5m)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "life",
+    "clothesline",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    4.724,
+    1.98,
+    0.904
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/bamboo_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bcb8ae",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#363a3e",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.08,
+        0.22
+      ],
+      "pos": [
+        -2.25,
+        0.04,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.024,
+        1.95
+      ],
+      "pos": [
+        -2.25,
+        1.0,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.9
+      ],
+      "pos": [
+        -2.25,
+        1.96,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -2.25,
+          1.96,
+          -0.36
+        ],
+        [
+          0.0,
+          1.88,
+          -0.36
+        ],
+        [
+          2.25,
+          1.96,
+          -0.36
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -2.25,
+          1.96,
+          0.0
+        ],
+        [
+          0.0,
+          1.88,
+          0.0
+        ],
+        [
+          2.25,
+          1.96,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -2.25,
+          1.96,
+          0.36
+        ],
+        [
+          0.0,
+          1.88,
+          0.36
+        ],
+        [
+          2.25,
+          1.96,
+          0.36
+        ]
+      ],
+      "r": 0.005,
+      "seg": 3,
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.08,
+        0.22
+      ],
+      "pos": [
+        -2.25,
+        0.04,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.024,
+        1.95
+      ],
+      "pos": [
+        -2.25,
+        1.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.9
+      ],
+      "pos": [
+        -2.25,
+        1.96,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -2.25,
+          1.96,
+          -0.36
+        ],
+        [
+          0.0,
+          1.88,
+          -0.36
+        ],
+        [
+          2.25,
+          1.96,
+          -0.36
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -2.25,
+          1.96,
+          0.0
+        ],
+        [
+          0.0,
+          1.88,
+          0.0
+        ],
+        [
+          2.25,
+          1.96,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -2.25,
+          1.96,
+          0.36
+        ],
+        [
+          0.0,
+          1.88,
+          0.36
+        ],
+        [
+          2.25,
+          1.96,
+          0.36
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.08,
+        0.22
+      ],
+      "pos": [
+        -2.25,
+        0.04,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.024,
+        1.95
+      ],
+      "pos": [
+        -2.25,
+        1.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Indian rooftop clothesline hardware (span45, poles + taut wire only; hanging clothes live in W21). Reference: Jaipur terraces."
+}

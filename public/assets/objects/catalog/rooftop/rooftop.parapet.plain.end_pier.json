@@ -1,0 +1,216 @@
+{
+  "id": "rooftop.parapet.plain.end_pier",
+  "label": "Plastered Parapet End-Pier Module",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "parapet",
+    "wall",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    1.164,
+    1.352,
+    0.384
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#e496a4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bdb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e496a4",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ebe5d8",
+        null
+      ]
+    },
+    {
+      "name": "ochre_sand",
+      "partColors": [
+        "#d8a856",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_pink",
+      "partColors": [
+        "#d67c8a",
+        null
+      ]
+    },
+    {
+      "name": "faded_blue",
+      "partColors": [
+        "#6c89a6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.85,
+        1.0,
+        0.16
+      ],
+      "pos": [
+        0.14,
+        0.5,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        0.14,
+        1.03,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        1.15,
+        0.32
+      ],
+      "pos": [
+        -0.39,
+        0.575,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        -0.39,
+        1.18,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.11,
+        0.14
+      ],
+      "pos": [
+        -0.39,
+        1.28,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.85,
+        1.0,
+        0.16
+      ],
+      "pos": [
+        0.14,
+        0.5,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        0.14,
+        1.03,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        1.15,
+        0.32
+      ],
+      "pos": [
+        -0.39,
+        0.575,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.85,
+        1.0,
+        0.16
+      ],
+      "pos": [
+        0.14,
+        0.5,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        1.15,
+        0.32
+      ],
+      "pos": [
+        -0.39,
+        0.575,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur terrace parapet pier module. Reference: Pink City & C-Scheme residential roofs."
+}

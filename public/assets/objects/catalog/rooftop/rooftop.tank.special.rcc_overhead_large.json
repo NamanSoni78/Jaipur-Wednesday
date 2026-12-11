@@ -1,0 +1,307 @@
+{
+  "id": "rooftop.tank.special.rcc_overhead_large",
+  "label": "Cast-in-Situ RCC Concrete Overhead Tank with Ladder",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "weathered",
+    "class:detail"
+  ],
+  "bbox": [
+    2.224,
+    2.237,
+    2.052
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c4bfb5",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/metal_rust_heavy_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#9c9890",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_rcc",
+      "partColors": [
+        "#c4bfb5",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#a8a49c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "whitewashed",
+      "partColors": [
+        "#e2ddd0",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        1.6,
+        1.89
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        -0.019
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.22,
+        0.1,
+        2.01
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        -0.019
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.09,
+        0.55
+      ],
+      "pos": [
+        0.2,
+        2.19,
+        0.081
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.45,
+        0.24
+      ],
+      "pos": [
+        -0.798,
+        0.225,
+        -0.733
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.45,
+        0.24
+      ],
+      "pos": [
+        -0.798,
+        0.225,
+        0.695
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.15
+      ],
+      "pos": [
+        -0.22,
+        1.075,
+        1.006
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        1.006
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        1.006
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        1.006
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.34,
+        1.006
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.67,
+        1.006
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        1.006
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        1.6,
+        1.89
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        -0.019
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        1.6,
+        1.89
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        -0.019
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Lived-in Indian rooftop tank variant (rcc_lg). Reference: real Jaipur old-city & residential terraces."
+}

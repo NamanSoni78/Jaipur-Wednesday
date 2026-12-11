@@ -1,0 +1,245 @@
+{
+  "id": "rooftop.appliance.cooler.rusted_shell",
+  "label": "Rusted Disused Desert Cooler Shell on Terrace",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "cooler",
+    "desert_cooler",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.744,
+    0.932,
+    0.744
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/metal_rust_heavy_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/cooler_pad_a",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#b4b8bc",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#2a2d30",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusted_gi",
+      "partColors": [
+        "#9a7e68",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "oxidized",
+      "partColors": [
+        "#847264",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.198,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.099,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.702,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.549,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.04,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.91,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.532,
+        0.504
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        0.356
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.546,
+        0.558
+      ],
+      "pos": [
+        -0.356,
+        0.522,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.546,
+        0.558
+      ],
+      "pos": [
+        0.356,
+        0.522,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.546,
+        0.558
+      ],
+      "pos": [
+        0.0,
+        0.522,
+        -0.356
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.198,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.099,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.702,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.549,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.198,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.099,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.702,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.549,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur desert air cooler (rusted) with 3-sided khus/honeycomb pads & louvered blower. Iconic April-June Jaipur rooftop sight."
+}

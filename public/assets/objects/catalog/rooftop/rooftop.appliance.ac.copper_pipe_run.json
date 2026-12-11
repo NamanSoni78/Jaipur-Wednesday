@@ -1,0 +1,287 @@
+{
+  "id": "rooftop.appliance.ac.copper_pipe_run",
+  "label": "Insulated AC Copper Refrigerant Pipe Bundle 2m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "ac",
+    "hvac",
+    "class:default"
+  ],
+  "bbox": [
+    2.004,
+    0.072,
+    0.124
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#dedbd0",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_grille_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "rooftop/corrugated_sheet_a",
+      "color": "#c4cacf",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "off_white",
+      "partColors": [
+        "#dedbd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_yellowed",
+      "partColors": [
+        "#cfc5ac",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b4b2aa",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_beige",
+      "partColors": [
+        "#c9bea8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        -0.02
+      ],
+      "seg": 5,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.02
+      ],
+      "seg": 5,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.07,
+        0.12
+      ],
+      "pos": [
+        -0.75,
+        0.035,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.07,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.02
+      ],
+      "seg": 4,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.07,
+        0.12
+      ],
+      "pos": [
+        -0.75,
+        0.035,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.07,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.02
+      ],
+      "seg": 4,
+      "mat": 5,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Indian split/commercial AC outdoor condenser unit (pipe). Reference: Voltas/Daikin/LG rooftop installations across Jaipur."
+}

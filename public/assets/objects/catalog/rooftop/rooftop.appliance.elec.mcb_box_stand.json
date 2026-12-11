@@ -1,0 +1,162 @@
+{
+  "id": "rooftop.appliance.elec.mcb_box_stand",
+  "label": "Standing Rooftop Main Electrical Panel",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "appliance",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.584,
+    1.302,
+    0.287
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dee2",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2f6b42",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/ac_louvers_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.25,
+        0.04
+      ],
+      "pos": [
+        -0.26,
+        0.625,
+        -0.1215
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.76,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        -0.0015
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.1415
+      ],
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.25,
+        0.04
+      ],
+      "pos": [
+        -0.26,
+        0.625,
+        -0.1215
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.76,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        -0.0015
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.25,
+        0.04
+      ],
+      "pos": [
+        -0.26,
+        0.625,
+        -0.1215
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.76,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        -0.0015
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian rooftop utility appliance (mcb_stand). Reference: Jaipur residential & commercial terraces."
+}

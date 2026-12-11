@@ -1,0 +1,145 @@
+{
+  "id": "rooftop.solar.elec.junction_box",
+  "label": "Weatherproof IP65 Solar Junction Box on Stand",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "solar",
+    "electrical",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.364,
+    1.102,
+    0.249
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d2d4ce",
+      "roughness": 0.55,
+      "metalness": 0.25
+    },
+    {
+      "tex": "rooftop/elec_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.3
+    },
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.05,
+        0.045
+      ],
+      "pos": [
+        -0.144,
+        0.525,
+        -0.1
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.44,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.102
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.05,
+        0.045
+      ],
+      "pos": [
+        -0.144,
+        0.525,
+        -0.1
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.44,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.05,
+        0.045
+      ],
+      "pos": [
+        -0.144,
+        0.525,
+        -0.1
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.44,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Rooftop solar electrical/lighting component (jbox). Reference: Jaipur domestic solar rooftop installations."
+}

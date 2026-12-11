@@ -1,0 +1,251 @@
+{
+  "id": "rooftop.parapet.broken.rebar_2m",
+  "label": "Unfinished RCC Rebar Pillar Parapet 2m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "parapet",
+    "weathered",
+    "broken",
+    "class:default"
+  ],
+  "bbox": [
+    2.004,
+    1.766,
+    0.284
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/plaster_peeling_a",
+      "color": "#e6dcd0",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/brick_raw_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/metal_rust_heavy_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e496a4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ebe5d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_sand",
+      "partColors": [
+        "#d8a856",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_pink",
+      "partColors": [
+        "#d67c8a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_blue",
+      "partColors": [
+        "#6c89a6",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.68,
+        0.82,
+        0.18
+      ],
+      "pos": [
+        0.16,
+        0.41,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.12,
+        0.28
+      ],
+      "pos": [
+        -0.86,
+        0.56,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.65
+      ],
+      "pos": [
+        -0.93,
+        1.44,
+        -0.07
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        -4.2,
+        0.0,
+        -3.5
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.65
+      ],
+      "pos": [
+        -0.79,
+        1.44,
+        -0.07
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        4.2,
+        0.0,
+        -3.5
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.65
+      ],
+      "pos": [
+        -0.93,
+        1.44,
+        0.07
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        -4.2,
+        0.0,
+        3.5
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.65
+      ],
+      "pos": [
+        -0.79,
+        1.44,
+        0.07
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        4.2,
+        0.0,
+        3.5
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.68,
+        0.82,
+        0.18
+      ],
+      "pos": [
+        0.16,
+        0.41,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.12,
+        0.28
+      ],
+      "pos": [
+        -0.86,
+        0.56,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.68,
+        0.82,
+        0.18
+      ],
+      "pos": [
+        0.16,
+        0.41,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.12,
+        0.28
+      ],
+      "pos": [
+        -0.86,
+        0.56,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Weathered/unfinished Indian rooftop parapet (rebar, 2.0m). Exposed rebar columns for future second floor are ubiquitous across Jaipur."
+}

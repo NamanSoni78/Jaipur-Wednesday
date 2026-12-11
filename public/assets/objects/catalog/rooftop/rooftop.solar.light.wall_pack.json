@@ -1,0 +1,126 @@
+{
+  "id": "rooftop.solar.light.wall_pack",
+  "label": "Solar Wall-Mount Motion Sensor Terrace Light",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "solar",
+    "electrical",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.264,
+    0.164,
+    0.088
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#2a2d32",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/solar_cell_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    {
+      "color": "#ffe8a8",
+      "emissive": "#ffe8a8",
+      "emissiveIntensity": 3.0,
+      "roughness": 0.3,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.162,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.042
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      0.07,
+      0.06
+    ]
+  },
+  "notes": "Rooftop solar electrical/lighting component (wall_pack). Reference: Jaipur domestic solar rooftop installations."
+}
