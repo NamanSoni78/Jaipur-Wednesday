@@ -1,0 +1,238 @@
+{
+  "id": "street.waste.drum.d",
+  "label": "Half-Cut Low Street Drum Bin",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "drum",
+    "class:default"
+  ],
+  "bbox": [
+    0.7,
+    0.475,
+    0.604
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#4a6678",
+      "roughness": 0.72,
+      "metalness": 0.58,
+      "side": "double"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#784830",
+      "roughness": 0.85,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/metal_burnt_drum_a",
+      "color": "#2b2420",
+      "roughness": 0.95,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_half_drum",
+      "partColors": [
+        "#4a6678",
+        "#784830",
+        null
+      ]
+    },
+    {
+      "name": "green_half_drum",
+      "partColors": [
+        "#486b52",
+        "#784830",
+        null
+      ]
+    },
+    {
+      "name": "red_oxide_half",
+      "partColors": [
+        "#7d3c30",
+        "#693e28",
+        null
+      ]
+    },
+    {
+      "name": "grey_galv_half",
+      "partColors": [
+        "#7e8285",
+        "#7a4c34",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.288,
+        0.292,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.292,
+        0.292,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.292,
+        0.292,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.36,
+          -0.06
+        ],
+        [
+          0.05,
+          0.36,
+          -0.06
+        ],
+        [
+          0.05,
+          0.36,
+          0.06
+        ],
+        [
+          0.0,
+          0.36,
+          0.06
+        ]
+      ],
+      "r": 0.01,
+      "pos": [
+        0.288,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.275,
+        0.275,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.288,
+        0.292,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.292,
+        0.292,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Half-cut 210L steel drum (0.68m x 0.47m x 0.60m) with welded rebar side handles, commonly used by Jaipur tea stalls, chaat carts, and fruit vendors for cup/peel disposal."
+}

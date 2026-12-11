@@ -1,0 +1,371 @@
+{
+  "id": "street.bench.concrete.twin.e",
+  "label": "Chipped Concrete Bench with Paan-Stained Base",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "bench",
+    "seating",
+    "concrete",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.664,
+    0.808,
+    0.491
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#9c9890",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_paan_stained_a",
+      "color": "#94847a",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#784930",
+      "roughness": 0.88,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "paan_stained",
+      "partColors": [
+        "#9c9890",
+        "#94847a",
+        null
+      ]
+    },
+    {
+      "name": "soot_weathered",
+      "partColors": [
+        "#82807a",
+        "#7a6f68",
+        null
+      ]
+    },
+    {
+      "name": "peeling_yellow",
+      "partColors": [
+        "#b5a474",
+        "#9c876e",
+        null
+      ]
+    },
+    {
+      "name": "dusty_pink_old",
+      "partColors": [
+        "#ad8b84",
+        "#99746c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.055,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0.1337
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.055,
+        0.18
+      ],
+      "pos": [
+        -0.03,
+        0.425,
+        -0.0663
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.15,
+        0.045
+      ],
+      "pos": [
+        0.02,
+        0.68,
+        -0.1863
+      ],
+      "mat": 0,
+      "rot": [
+        -11.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.22,
+        0.4
+      ],
+      "pos": [
+        -0.58,
+        0.3,
+        0.0337
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.2,
+        0.42
+      ],
+      "pos": [
+        -0.58,
+        0.1,
+        0.0337
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.4,
+        0.08
+      ],
+      "pos": [
+        -0.58,
+        0.6,
+        -0.1663
+      ],
+      "mat": 0,
+      "rot": [
+        -11.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.1
+      ],
+      "pos": [
+        0.78,
+        0.69,
+        -0.1863
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.055,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0.1337
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.055,
+        0.18
+      ],
+      "pos": [
+        -0.03,
+        0.425,
+        -0.0663
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.15,
+        0.045
+      ],
+      "pos": [
+        0.02,
+        0.68,
+        -0.1863
+      ],
+      "mat": 0,
+      "rot": [
+        -11.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.22,
+        0.4
+      ],
+      "pos": [
+        -0.58,
+        0.3,
+        0.0337
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.2,
+        0.42
+      ],
+      "pos": [
+        -0.58,
+        0.1,
+        0.0337
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.4,
+        0.08
+      ],
+      "pos": [
+        -0.58,
+        0.6,
+        -0.1663
+      ],
+      "mat": 0,
+      "rot": [
+        -11.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.055,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0.1337
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -0.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.055,
+        0.18
+      ],
+      "pos": [
+        -0.03,
+        0.425,
+        -0.0663
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.15,
+        0.045
+      ],
+      "pos": [
+        0.02,
+        0.68,
+        -0.1863
+      ],
+      "mat": 0,
+      "rot": [
+        -11.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.2,
+        0.42
+      ],
+      "pos": [
+        -0.58,
+        0.1,
+        0.0337
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Aged, chipped precast concrete bench (1.60m x 0.82m x 0.48m) with exposed rebar stub and red-brown paan-stained footings. Reference: Sindhi Camp & railway station approach roads."
+}

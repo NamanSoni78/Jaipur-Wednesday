@@ -1,0 +1,260 @@
+{
+  "id": "street.waste.wirebasket.b",
+  "label": "Pole-Hung Wire-Mesh Waste Cage",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "wirebasket",
+    "municipal",
+    "class:default"
+  ],
+  "bbox": [
+    0.414,
+    1.184,
+    0.569
+  ],
+  "materials": [
+    {
+      "tex": "street/wire_mesh_cutout",
+      "color": "#5a646a",
+      "roughness": 0.6,
+      "metalness": 0.7,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#325942",
+      "roughness": 0.56,
+      "metalness": 0.68
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_post_galv",
+      "partColors": [
+        "#5a646a",
+        "#325942"
+      ]
+    },
+    {
+      "name": "blue_post_galv",
+      "partColors": [
+        "#5a646a",
+        "#30587d"
+      ]
+    },
+    {
+      "name": "black_post_wire",
+      "partColors": [
+        "#444a50",
+        "#2a2d30"
+      ]
+    },
+    {
+      "name": "rusted_post_wire",
+      "partColors": [
+        "#7a503c",
+        "#66402e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        0.59,
+        -0.1925
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        -0.1925
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.035,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        -0.1225
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.035,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        -0.1225
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.18,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0775
+      ],
+      "seg": 8,
+      "mat": 0,
+      "capped": false,
+      "uv": {
+        "scale": [
+          2.5,
+          1.8
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0775
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.205,
+        0.205,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.93,
+        0.0775
+      ],
+      "seg": 8,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        0.59,
+        -0.1925
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.18,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0775
+      ],
+      "seg": 6,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0775
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        0.59,
+        -0.1925
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.18,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0775
+      ],
+      "seg": 6,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "notes": "Pole-hung cylindrical wire-mesh litter cage (0.42m x 1.18m x 0.56m) elevated 38cm off the footpath to deter stray dogs and ease sweeping. Reference: Jaipur garden walkways."
+}

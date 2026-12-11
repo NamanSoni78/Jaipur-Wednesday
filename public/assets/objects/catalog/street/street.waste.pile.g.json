@@ -1,0 +1,274 @@
+{
+  "id": "street.waste.pile.g",
+  "label": "Brick Rubble & Gunny Sack Pile",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "pile",
+    "construction",
+    "clutter",
+    "class:default"
+  ],
+  "bbox": [
+    1.124,
+    0.408,
+    1.124
+  ],
+  "materials": [
+    {
+      "tex": "street/brick_masonry_worn_a",
+      "color": "#a85c44",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#9c9488",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/burlap_sack_a",
+      "color": "#a69172",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_brick_rubble",
+      "partColors": [
+        "#a85c44",
+        "#9c9488",
+        "#a69172"
+      ]
+    },
+    {
+      "name": "dusty_lime_rubble",
+      "partColors": [
+        "#b5745e",
+        "#bfb8ac",
+        "#b09d80"
+      ]
+    },
+    {
+      "name": "dark_kiln_rubble",
+      "partColors": [
+        "#8a4a38",
+        "#857f76",
+        "#948166"
+      ]
+    },
+    {
+      "name": "sandstone_chips",
+      "partColors": [
+        "#bf866b",
+        "#a89d90",
+        "#a69172"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cone",
+      "size": [
+        0.56,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.23,
+        0.075,
+        0.11
+      ],
+      "pos": [
+        -0.22,
+        0.14,
+        0.22
+      ],
+      "mat": 0,
+      "rot": [
+        8.0,
+        25.0,
+        -10.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.23,
+        0.075,
+        0.11
+      ],
+      "pos": [
+        0.18,
+        0.18,
+        0.16
+      ],
+      "mat": 0,
+      "rot": [
+        -6.0,
+        -32.0,
+        12.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.23,
+        0.075,
+        0.11
+      ],
+      "pos": [
+        0.02,
+        0.26,
+        -0.04
+      ],
+      "mat": 0,
+      "rot": [
+        10.0,
+        12.0,
+        -8.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.075,
+        0.11
+      ],
+      "pos": [
+        0.32,
+        0.06,
+        -0.14
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        40.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.075,
+        0.11
+      ],
+      "pos": [
+        -0.34,
+        0.06,
+        -0.12
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        -22.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.26,
+        0.36
+      ],
+      "pos": [
+        -0.14,
+        0.22,
+        -0.22
+      ],
+      "mat": 2,
+      "rot": [
+        12.0,
+        14.0,
+        -8.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cone",
+      "size": [
+        0.56,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.26,
+        0.36
+      ],
+      "pos": [
+        -0.14,
+        0.22,
+        -0.22
+      ],
+      "mat": 2,
+      "rot": [
+        12.0,
+        14.0,
+        -8.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cone",
+      "size": [
+        0.56,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.26,
+        0.36
+      ],
+      "pos": [
+        -0.14,
+        0.22,
+        -0.22
+      ],
+      "mat": 2,
+      "rot": [
+        12.0,
+        14.0,
+        -8.0
+      ]
+    }
+  ],
+  "notes": "Small roadside repair rubble pile (1.12m x 0.42m x 1.12m) of mortar dust, half-bricks, and a slumped cement gunny sack. Common beside Jaipur house renovations and footpath repairs."
+}

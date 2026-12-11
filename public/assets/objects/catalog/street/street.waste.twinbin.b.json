@@ -1,0 +1,416 @@
+{
+  "id": "street.waste.twinbin.b",
+  "label": "Stand-Mounted Dome-Lid Twin Waste Bin",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "twinbin",
+    "municipal",
+    "class:detail"
+  ],
+  "bbox": [
+    1.044,
+    1.029,
+    0.374
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#2b8248",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#2464a3",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#2d3236",
+      "roughness": 0.55,
+      "metalness": 0.76
+    },
+    {
+      "tex": "street/twin_bin_icons_a",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_blue_dome",
+      "partColors": [
+        "#2b8248",
+        "#2464a3",
+        "#2d3236",
+        null
+      ]
+    },
+    {
+      "name": "orange_green_dome",
+      "partColors": [
+        "#2b8248",
+        "#cc6b2d",
+        "#2d3236",
+        null
+      ]
+    },
+    {
+      "name": "faded_pastel",
+      "partColors": [
+        "#529468",
+        "#5080ad",
+        "#43484d",
+        null
+      ]
+    },
+    {
+      "name": "red_blue_dome",
+      "partColors": [
+        "#b53d35",
+        "#28649e",
+        "#2d3236",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.92
+      ],
+      "pos": [
+        -0.46,
+        0.46,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.02,
+        0.34
+      ],
+      "pos": [
+        -0.46,
+        0.01,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.185,
+        0.165,
+        0.58
+      ],
+      "pos": [
+        -0.22,
+        0.53,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.185
+      ],
+      "pos": [
+        -0.22,
+        0.84,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.12,
+        0.04
+      ],
+      "pos": [
+        -0.22,
+        0.88,
+        0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.18
+      ],
+      "pos": [
+        -0.22,
+        0.58,
+        0.185
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.185,
+        0.165,
+        0.58
+      ],
+      "pos": [
+        0.22,
+        0.53,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.185
+      ],
+      "pos": [
+        0.22,
+        0.84,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.12,
+        0.04
+      ],
+      "pos": [
+        0.22,
+        0.88,
+        0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.18
+      ],
+      "pos": [
+        0.22,
+        0.58,
+        0.185
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.92
+      ],
+      "pos": [
+        -0.46,
+        0.46,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.185,
+        0.165,
+        0.58
+      ],
+      "pos": [
+        -0.22,
+        0.53,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.185
+      ],
+      "pos": [
+        -0.22,
+        0.84,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.185,
+        0.165,
+        0.58
+      ],
+      "pos": [
+        0.22,
+        0.53,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.185
+      ],
+      "pos": [
+        0.22,
+        0.84,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.92
+      ],
+      "pos": [
+        -0.46,
+        0.46,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.185,
+        0.165,
+        0.58
+      ],
+      "pos": [
+        -0.22,
+        0.53,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.185
+      ],
+      "pos": [
+        -0.22,
+        0.84,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.185,
+        0.165,
+        0.58
+      ],
+      "pos": [
+        0.22,
+        0.53,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.185
+      ],
+      "pos": [
+        0.22,
+        0.84,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "notes": "Free-standing H-frame twin cylindrical dome-lid dustbins (1.04m x 1.03m x 0.40m) with swing pivot rods for easy emptying. Reference: Central Park & Malviya Nagar markets."
+}

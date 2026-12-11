@@ -1,0 +1,338 @@
+{
+  "id": "street.waste.drum.c",
+  "label": "Overflowing Tilted Street Drum with Scraps",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "drum",
+    "clutter",
+    "class:default"
+  ],
+  "bbox": [
+    0.65,
+    1.114,
+    0.596
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#466852",
+      "roughness": 0.76,
+      "metalness": 0.55,
+      "side": "double"
+    },
+    {
+      "tex": "street/cardboard_scrap_a",
+      "color": "#9c805e",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/burlap_sack_a",
+      "color": "#a69274",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#3a6ea5",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jmc_green_overflow",
+      "partColors": [
+        "#466852",
+        "#9c805e",
+        "#a69274",
+        "#3a6ea5"
+      ]
+    },
+    {
+      "name": "rusty_red_overflow",
+      "partColors": [
+        "#7d4332",
+        "#967b5a",
+        "#9e8a6e",
+        "#b5483a"
+      ]
+    },
+    {
+      "name": "dusty_blue_overflow",
+      "partColors": [
+        "#456078",
+        "#a18664",
+        "#aba088",
+        "#c4a038"
+      ]
+    },
+    {
+      "name": "yellow_drum_overflow",
+      "partColors": [
+        "#a88838",
+        "#947858",
+        "#9c886c",
+        "#427a58"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.285,
+        0.29,
+        0.86
+      ],
+      "pos": [
+        0.0034,
+        0.4492,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.02
+      ],
+      "pos": [
+        0.0034,
+        0.0292,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.296,
+        0.296,
+        0.026
+      ],
+      "pos": [
+        -0.0066,
+        0.2992,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.296,
+        0.296,
+        0.026
+      ],
+      "pos": [
+        -0.0266,
+        0.5992,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.24,
+        0.34
+      ],
+      "pos": [
+        -0.0166,
+        0.8592,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        20.0,
+        -10.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.22,
+        0.03
+      ],
+      "pos": [
+        0.1034,
+        0.9392,
+        -0.04
+      ],
+      "mat": 1,
+      "rot": [
+        14.0,
+        -22.0,
+        -26.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.03
+      ],
+      "pos": [
+        -0.1166,
+        0.9192,
+        0.08
+      ],
+      "mat": 1,
+      "rot": [
+        -12.0,
+        30.0,
+        22.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.2
+      ],
+      "pos": [
+        -0.1366,
+        0.9392,
+        -0.09
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        18.0,
+        0.0,
+        28.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.285,
+        0.29,
+        0.86
+      ],
+      "pos": [
+        0.0034,
+        0.4492,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.24,
+        0.34
+      ],
+      "pos": [
+        -0.0166,
+        0.8592,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        20.0,
+        -10.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.22,
+        0.03
+      ],
+      "pos": [
+        0.1034,
+        0.9392,
+        -0.04
+      ],
+      "mat": 1,
+      "rot": [
+        14.0,
+        -22.0,
+        -26.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.285,
+        0.29,
+        0.86
+      ],
+      "pos": [
+        0.0034,
+        0.4492,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        4.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.22,
+        0.34
+      ],
+      "pos": [
+        -0.0166,
+        0.8792,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Overflowing slightly tilted 210L municipal drum (0.64m x 1.03m x 0.62m) stuffed with cardboard flaps, burlap sack, and plastic jug. Reference: Jaipur Sabzi Mandi & bazaar corners."
+}

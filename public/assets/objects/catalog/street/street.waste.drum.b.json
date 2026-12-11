@@ -1,0 +1,245 @@
+{
+  "id": "street.waste.drum.b",
+  "label": "Heavily Dented Rusty Oil Drum",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "drum",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.647,
+    0.904,
+    0.632
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#945832",
+      "roughness": 0.88,
+      "metalness": 0.56,
+      "side": "double"
+    },
+    {
+      "tex": "street/metal_burnt_drum_a",
+      "color": "#382820",
+      "roughness": 0.92,
+      "metalness": 0.35
+    }
+  ],
+  "variants": [
+    {
+      "name": "orange_rust",
+      "partColors": [
+        "#945832",
+        null
+      ]
+    },
+    {
+      "name": "dark_oxide",
+      "partColors": [
+        "#6b3e28",
+        null
+      ]
+    },
+    {
+      "name": "peeling_blue_rust",
+      "partColors": [
+        "#586b75",
+        null
+      ]
+    },
+    {
+      "name": "weathered_yellow",
+      "partColors": [
+        "#9c7c3a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.295,
+          0.002
+        ],
+        [
+          0.272,
+          0.14
+        ],
+        [
+          0.302,
+          0.29
+        ],
+        [
+          0.268,
+          0.45
+        ],
+        [
+          0.296,
+          0.62
+        ],
+        [
+          0.275,
+          0.77
+        ],
+        [
+          0.29,
+          0.87
+        ]
+      ],
+      "pos": [
+        -0.0127,
+        0.0145,
+        -0.009
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        2.0,
+        0.0,
+        -2.5
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.302,
+        0.302,
+        0.024
+      ],
+      "pos": [
+        -0.0127,
+        0.3045,
+        -0.009
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        2.0,
+        0.0,
+        -2.5
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.298,
+        0.298,
+        0.024
+      ],
+      "pos": [
+        -0.0127,
+        0.6345,
+        -0.009
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        2.0,
+        0.0,
+        -2.5
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.02
+      ],
+      "pos": [
+        -0.0127,
+        0.7345,
+        -0.009
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.295,
+          0.002
+        ],
+        [
+          0.27,
+          0.45
+        ],
+        [
+          0.29,
+          0.87
+        ]
+      ],
+      "pos": [
+        -0.0127,
+        0.0145,
+        -0.009
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        2.0,
+        0.0,
+        -2.5
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.02
+      ],
+      "pos": [
+        -0.0127,
+        0.7345,
+        -0.009
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.29,
+        0.87
+      ],
+      "pos": [
+        -0.0127,
+        0.4495,
+        -0.009
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        2.0,
+        0.0,
+        -2.5
+      ]
+    }
+  ],
+  "notes": "Heavily dented, slightly leaning 210L rusted steel drum (58cm dia x 88cm h) with buckled lathe ribs. Reference: mechanic lanes & bazaar back-alleys in Jaipur."
+}
