@@ -1,0 +1,277 @@
+{
+  "id": "doors.frame.steel.angle_iron",
+  "label": "Painted Angle-Iron Economy Frame",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "steel",
+    "angle_iron",
+    "economy",
+    "shop",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.98,
+    2.08,
+    0.09
+  ],
+  "materials": [
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#4e7c6f",
+      "roughness": 0.54,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#784836",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "bazaar_green",
+      "partColors": [
+        "#4e7c6f",
+        null
+      ]
+    },
+    {
+      "name": "oxide_maroon",
+      "partColors": [
+        "#7d3a34",
+        null
+      ]
+    },
+    {
+      "name": "sky_blue",
+      "partColors": [
+        "#5682a6",
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#6c7378",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.08,
+        0.01
+      ],
+      "pos": [
+        -0.4675,
+        1.04,
+        0.035
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        2.08,
+        0.075
+      ],
+      "pos": [
+        -0.485,
+        1.04,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.045,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        2.0575,
+        0.035
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.01,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        2.075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.008
+      ],
+      "pos": [
+        -0.465,
+        2.055,
+        0.024
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.06
+      ],
+      "pos": [
+        -0.437,
+        0.38,
+        0.032
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.06
+      ],
+      "pos": [
+        -0.437,
+        1.68,
+        0.032
+      ],
+      "mat": 1,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.08,
+        0.01
+      ],
+      "pos": [
+        -0.4675,
+        1.04,
+        0.035
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        2.08,
+        0.075
+      ],
+      "pos": [
+        -0.485,
+        1.04,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.045,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        2.0575,
+        0.035
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.01,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        2.075,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.035,
+        0.06
+      ],
+      "pos": [
+        -0.4675,
+        1.0175,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.045,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.0575,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.02,
+      0.0
+    ],
+    "hingeL": [
+      -0.445,
+      1.03,
+      0.03
+    ],
+    "lintelTop": [
+      0.0,
+      2.08,
+      0.0
+    ]
+  },
+  "notes": "Fabricated 45x45x6mm MS angle-iron economy door frame (0.98m x 2.08m overall, 890x2035mm opening) with welded gussets and pintle hinge barrels. Common on rooftop barsatis, storerooms, and small Jaipur workshop entries."
+}

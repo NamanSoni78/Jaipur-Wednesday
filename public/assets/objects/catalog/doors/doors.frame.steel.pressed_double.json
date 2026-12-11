@@ -1,0 +1,311 @@
+{
+  "id": "doors.frame.steel.pressed_double",
+  "label": "Double Pressed-Steel Commercial Frame",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "steel",
+    "metal",
+    "double",
+    "commercial",
+    "fire_rated",
+    "class:default"
+  ],
+  "bbox": [
+    1.76,
+    2.22,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#5f6870",
+      "roughness": 0.46,
+      "metalness": 0.74
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#a8afb5",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#5f6870",
+        null
+      ]
+    },
+    {
+      "name": "fire_red",
+      "partColors": [
+        "#a8322c",
+        null
+      ]
+    },
+    {
+      "name": "commercial_navy",
+      "partColors": [
+        "#384d66",
+        null
+      ]
+    },
+    {
+      "name": "off_white",
+      "partColors": [
+        "#dedad0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.145,
+        0.145
+      ],
+      "pos": [
+        -0.845,
+        1.0725,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.075,
+        0.145
+      ],
+      "pos": [
+        0.0,
+        2.1825,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.145,
+        0.036
+      ],
+      "pos": [
+        -0.8,
+        1.0725,
+        -0.018
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.02,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        2.135,
+        -0.018
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.22,
+        0.012
+      ],
+      "pos": [
+        -0.87,
+        1.11,
+        0.074
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.02,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        2.21,
+        0.074
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        0.11,
+        0.038
+      ],
+      "pos": [
+        -0.814,
+        0.32,
+        0.03
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        0.11,
+        0.038
+      ],
+      "pos": [
+        -0.814,
+        1.08,
+        0.03
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        0.11,
+        0.038
+      ],
+      "pos": [
+        -0.814,
+        1.84,
+        0.03
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.014,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.138,
+        0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.145,
+        0.145
+      ],
+      "pos": [
+        -0.845,
+        1.0725,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.075,
+        0.145
+      ],
+      "pos": [
+        0.0,
+        2.1825,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.145,
+        0.036
+      ],
+      "pos": [
+        -0.8,
+        1.0725,
+        -0.018
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.145,
+        0.145
+      ],
+      "pos": [
+        -0.845,
+        1.0725,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.075,
+        0.145
+      ],
+      "pos": [
+        0.0,
+        2.1825,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.07,
+      0.0
+    ],
+    "hingeL": [
+      -0.81,
+      1.08,
+      0.03
+    ],
+    "hingeR": [
+      0.81,
+      1.08,
+      0.03
+    ],
+    "lintelTop": [
+      0.0,
+      2.22,
+      0.0
+    ]
+  },
+  "notes": "Heavy-duty 14-gauge double pressed-steel commercial/fire-exit door frame (1.76m x 2.22m overall, 1.62m x 2.145m clear opening, 70x145mm section) with 6 heavy hinge mortises and central panic-bolt top strike. Used in MI Road malls, hospitals, and commercial complexes."
+}

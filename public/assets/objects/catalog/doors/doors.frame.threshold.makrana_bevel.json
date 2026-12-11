@@ -1,0 +1,211 @@
+{
+  "id": "doors.frame.threshold.makrana_bevel",
+  "label": "White Makrana Marble Beveled Threshold",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "threshold",
+    "dehleez",
+    "marble",
+    "makrana",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    1.04,
+    0.032,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "doors/marble_makrana_a",
+      "color": "#f2eee6",
+      "roughness": 0.3,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/marble_makrana_a",
+      "color": "#dcd5c8",
+      "roughness": 0.36,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#f2eee6",
+        "#dcd5c8"
+      ]
+    },
+    {
+      "name": "albeta_cream",
+      "partColors": [
+        "#ede4d2",
+        "#d4c8b2"
+      ]
+    },
+    {
+      "name": "dungri_grey_vein",
+      "partColors": [
+        "#e0e2e4",
+        "#c4c8cc"
+      ]
+    },
+    {
+      "name": "pink_marble",
+      "partColors": [
+        "#eedcd8",
+        "#d4beb8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.09,
+          0.0
+        ],
+        [
+          0.09,
+          0.0
+        ],
+        [
+          0.09,
+          0.014
+        ],
+        [
+          0.068,
+          0.032
+        ],
+        [
+          -0.068,
+          0.032
+        ],
+        [
+          -0.09,
+          0.014
+        ]
+      ],
+      "depth": 1.04,
+      "pos": [
+        -0.52,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.003,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.0305,
+        -0.028
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.003,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.0305,
+        0.028
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.09,
+          0.0
+        ],
+        [
+          0.09,
+          0.0
+        ],
+        [
+          0.09,
+          0.014
+        ],
+        [
+          0.068,
+          0.032
+        ],
+        [
+          -0.068,
+          0.032
+        ],
+        [
+          -0.09,
+          0.014
+        ]
+      ],
+      "depth": 1.04,
+      "pos": [
+        -0.52,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.032,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "sillTop": [
+      0.0,
+      0.032,
+      0.0
+    ],
+    "leftEnd": [
+      -0.52,
+      0.0,
+      0.0
+    ],
+    "rightEnd": [
+      0.52,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Double-beveled white Makrana marble door threshold/patti (1.04m x 180mm x 32mm thick) with 22mm chamfered front/back edges and dual subtle traction grooves. Standard room-transition sill across Jaipur homes."
+}

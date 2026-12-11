@@ -1,0 +1,284 @@
+{
+  "id": "doors.frame.steel.rusted_channel",
+  "label": "Rusted Old-City Iron Channel Door Frame",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "steel",
+    "iron",
+    "rusted",
+    "old_city",
+    "shop",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.12,
+    2.12,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#7a4a36",
+      "roughness": 0.84,
+      "metalness": 0.52
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#4a433e",
+      "roughness": 0.78,
+      "metalness": 0.62
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_rust",
+      "partColors": [
+        "#7a4a36",
+        "#4a433e"
+      ]
+    },
+    {
+      "name": "peeling_blue_rust",
+      "partColors": [
+        "#5c6f78",
+        "#6e4636"
+      ]
+    },
+    {
+      "name": "soot_black_iron",
+      "partColors": [
+        "#484340",
+        "#322e2c"
+      ]
+    },
+    {
+      "name": "red_oxide_worn",
+      "partColors": [
+        "#8a4236",
+        "#59322b"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        2.04,
+        0.13
+      ],
+      "pos": [
+        -0.552,
+        1.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.04,
+        0.016
+      ],
+      "pos": [
+        -0.5225,
+        1.02,
+        0.057
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.04,
+        0.016
+      ],
+      "pos": [
+        -0.5225,
+        1.02,
+        -0.057
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.08,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.09,
+        0.012
+      ],
+      "pos": [
+        -0.515,
+        2.075,
+        0.064
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.07
+      ],
+      "pos": [
+        -0.475,
+        0.42,
+        0.05
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.07
+      ],
+      "pos": [
+        -0.475,
+        1.66,
+        0.05
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.07,
+        0.03
+      ],
+      "pos": [
+        0.475,
+        1.04,
+        0.052
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.04,
+        0.13
+      ],
+      "pos": [
+        -0.5225,
+        1.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.08,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.09,
+        0.012
+      ],
+      "pos": [
+        -0.515,
+        2.075,
+        0.064
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.04,
+        0.13
+      ],
+      "pos": [
+        -0.5225,
+        1.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.08,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.02,
+      0.0
+    ],
+    "hingeL": [
+      -0.485,
+      1.04,
+      0.05
+    ],
+    "padlockR": [
+      0.485,
+      1.04,
+      0.06
+    ],
+    "lintelTop": [
+      0.0,
+      2.12,
+      0.0
+    ]
+  },
+  "notes": "Heavy riveted ISMC 125x75mm iron C-channel doorway frame (1.12m x 2.12m overall, 970x2040mm opening) with forged strap-hinge eyes and right-jamb padlock staple. Common on old godowns and metal-shutter shops in Chaura Rasta and Chandpole."
+}

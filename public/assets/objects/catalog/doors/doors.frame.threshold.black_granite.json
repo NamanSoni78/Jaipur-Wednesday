@@ -1,0 +1,226 @@
+{
+  "id": "doors.frame.threshold.black_granite",
+  "label": "Indian Black Granite Threshold Sill",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "threshold",
+    "sill",
+    "granite",
+    "modern",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.06,
+    0.036,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "doors/granite_black_a",
+      "color": "#323538",
+      "roughness": 0.28,
+      "metalness": 0.04
+    },
+    {
+      "tex": "doors/granite_black_a",
+      "color": "#4c5054",
+      "roughness": 0.55,
+      "metalness": 0.02
+    }
+  ],
+  "variants": [
+    {
+      "name": "jet_black_granite",
+      "partColors": [
+        "#323538",
+        "#4c5054"
+      ]
+    },
+    {
+      "name": "rajasthan_black",
+      "partColors": [
+        "#404448",
+        "#5c6064"
+      ]
+    },
+    {
+      "name": "lakha_red_granite",
+      "partColors": [
+        "#783834",
+        "#96504b"
+      ]
+    },
+    {
+      "name": "tan_brown_granite",
+      "partColors": [
+        "#5c463c",
+        "#785e52"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.1,
+          0.0
+        ],
+        [
+          0.1,
+          0.0
+        ],
+        [
+          0.1,
+          0.016
+        ],
+        [
+          0.075,
+          0.036
+        ],
+        [
+          -0.075,
+          0.036
+        ],
+        [
+          -0.1,
+          0.016
+        ]
+      ],
+      "depth": 1.06,
+      "pos": [
+        -0.53,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.004,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.01,
+        0.14
+      ],
+      "pos": [
+        -0.4925,
+        0.031,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.1,
+          0.0
+        ],
+        [
+          0.1,
+          0.0
+        ],
+        [
+          0.1,
+          0.016
+        ],
+        [
+          0.075,
+          0.036
+        ],
+        [
+          -0.075,
+          0.036
+        ],
+        [
+          -0.1,
+          0.016
+        ]
+      ],
+      "depth": 1.06,
+      "pos": [
+        -0.53,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.004,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.034,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.036,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "sillTop": [
+      0.0,
+      0.036,
+      0.0
+    ],
+    "leftEnd": [
+      -0.53,
+      0.0,
+      0.0
+    ],
+    "rightEnd": [
+      0.53,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Polished Indian Black Granite door threshold sill (1.06m x 200mm x 36mm thick) with beveled edges and flamed anti-slip center strip. Standard for bathroom wet-zone barriers and balcony entries in Jaipur."
+}

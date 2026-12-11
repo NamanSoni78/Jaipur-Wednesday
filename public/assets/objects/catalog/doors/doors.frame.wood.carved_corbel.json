@@ -1,0 +1,578 @@
+{
+  "id": "doors.frame.wood.carved_corbel",
+  "label": "Carved Rajasthani Teak Chaukhat with Corbels",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "chaukhat",
+    "wood",
+    "teak",
+    "carved",
+    "heritage",
+    "haveli",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.24,
+    2.26,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "doors/wood_carved_a",
+      "color": "#b88254",
+      "roughness": 0.75,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/teak_dark_a",
+      "color": "#7e5332",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/wood_carved_b",
+      "color": "#c99562",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#cfa33e",
+      "roughness": 0.35,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "haveli_teak",
+      "partColors": [
+        "#b88254",
+        "#7e5332",
+        "#c99562",
+        null
+      ]
+    },
+    {
+      "name": "dark_rosewood",
+      "partColors": [
+        "#6f3e2b",
+        "#4a271a",
+        "#854d37",
+        null
+      ]
+    },
+    {
+      "name": "aged_ochre_wash",
+      "partColors": [
+        "#c49752",
+        "#8e6a32",
+        "#d4aa66",
+        null
+      ]
+    },
+    {
+      "name": "heritage_indigo_tint",
+      "partColors": [
+        "#4c6278",
+        "#314152",
+        "#627a92",
+        null
+      ]
+    },
+    {
+      "name": "old_vermilion_patina",
+      "partColors": [
+        "#8f4034",
+        "#622a22",
+        "#a85244",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        2.07,
+        0.15
+      ],
+      "pos": [
+        -0.525,
+        1.035,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.18
+      ],
+      "pos": [
+        -0.525,
+        0.07,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.128,
+        0.05,
+        0.165
+      ],
+      "pos": [
+        -0.525,
+        0.165,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.13,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        2.155,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.1,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.155,
+        0.085
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.155,
+        0.088
+      ],
+      "mat": 3,
+      "seg": 10,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.14,
+          0.0
+        ],
+        [
+          0.14,
+          -0.0528
+        ],
+        [
+          0.1008,
+          -0.0768
+        ],
+        [
+          0.0868,
+          -0.132
+        ],
+        [
+          0.0504,
+          -0.1728
+        ],
+        [
+          0.0336,
+          -0.2112
+        ],
+        [
+          0.0,
+          -0.24
+        ]
+      ],
+      "depth": 0.085,
+      "pos": [
+        -0.47,
+        2.09,
+        -0.0425
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.04,
+          0.0
+        ],
+        [
+          0.04,
+          -0.0264
+        ],
+        [
+          0.0288,
+          -0.0384
+        ],
+        [
+          0.0248,
+          -0.066
+        ],
+        [
+          0.0144,
+          -0.0864
+        ],
+        [
+          0.0096,
+          -0.1056
+        ],
+        [
+          0.0,
+          -0.12
+        ]
+      ],
+      "depth": 0.06,
+      "pos": [
+        -0.58,
+        2.09,
+        0.03
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.85
+      ],
+      "pos": [
+        -0.525,
+        1.125,
+        0.078
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.016,
+          0.0
+        ],
+        [
+          0.026,
+          0.02
+        ],
+        [
+          0.02,
+          0.04
+        ],
+        [
+          0.028,
+          0.06
+        ],
+        [
+          0.016,
+          0.08
+        ]
+      ],
+      "pos": [
+        -0.525,
+        1.99,
+        0.078
+      ],
+      "mat": 1,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.08,
+        0.03
+      ],
+      "pos": [
+        -0.459,
+        1.04,
+        -0.025
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.896,
+        0.022,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.079,
+        -0.025
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.525,
+        2.155,
+        0.082
+      ],
+      "mat": 3,
+      "seg": 6,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        2.07,
+        0.15
+      ],
+      "pos": [
+        -0.525,
+        1.035,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.18
+      ],
+      "pos": [
+        -0.525,
+        0.07,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.13,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        2.155,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.04,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.14,
+          0.0
+        ],
+        [
+          0.14,
+          -0.0528
+        ],
+        [
+          0.1008,
+          -0.0768
+        ],
+        [
+          0.0868,
+          -0.132
+        ],
+        [
+          0.0504,
+          -0.1728
+        ],
+        [
+          0.0336,
+          -0.2112
+        ],
+        [
+          0.0,
+          -0.24
+        ]
+      ],
+      "depth": 0.085,
+      "pos": [
+        -0.47,
+        2.09,
+        -0.0425
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.1,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.155,
+        0.085
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        2.09,
+        0.15
+      ],
+      "pos": [
+        -0.525,
+        1.045,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.17,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        2.175,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.18,
+        0.08
+      ],
+      "pos": [
+        -0.41,
+        2.0,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "openingCenter": [
+      0.0,
+      1.02,
+      0.0
+    ],
+    "hingeL": [
+      -0.47,
+      1.02,
+      0.02
+    ],
+    "lintelMedallion": [
+      0.0,
+      2.155,
+      0.095
+    ],
+    "lintelTop": [
+      0.0,
+      2.26,
+      0.0
+    ]
+  },
+  "notes": "Traditional Rajasthani carved teak chaukhat (1.24m x 2.26m overall, 940x2090mm clear opening). Features stepped kumbha plinth blocks, turned jamb colonnettes, S-curve madala lintel corbels, projecting sardal lintel with carved central medallion and brass corner rosettes. Reference: old-city havelis near Tripolia Bazaar."
+}

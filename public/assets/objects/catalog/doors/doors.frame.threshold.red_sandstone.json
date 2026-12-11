@@ -1,0 +1,213 @@
+{
+  "id": "doors.frame.threshold.red_sandstone",
+  "label": "Weathered Jaipur Red Sandstone Exterior Sill",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "threshold",
+    "sill",
+    "stone",
+    "sandstone",
+    "jaipur",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.18,
+    0.075,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "doors/stone_jamb_a",
+      "color": "#c2745e",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/stone_buff_a",
+      "color": "#a8624d",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#c2745e",
+        "#a8624d"
+      ]
+    },
+    {
+      "name": "worn_pink_stone",
+      "partColors": [
+        "#cf857c",
+        "#b06a62"
+      ]
+    },
+    {
+      "name": "dholpur_buff",
+      "partColors": [
+        "#c8ae88",
+        "#a88f6c"
+      ]
+    },
+    {
+      "name": "soot_weathered",
+      "partColors": [
+        "#966052",
+        "#784c40"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.13,
+          0.0
+        ],
+        [
+          0.13,
+          0.0
+        ],
+        [
+          0.13,
+          0.048
+        ],
+        [
+          0.1,
+          0.075
+        ],
+        [
+          -0.11,
+          0.075
+        ],
+        [
+          -0.13,
+          0.055
+        ]
+      ],
+      "depth": 1.18,
+      "pos": [
+        -0.59,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.014,
+        0.2
+      ],
+      "pos": [
+        -0.525,
+        0.068,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.012,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        0.121
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.13,
+          0.0
+        ],
+        [
+          0.13,
+          0.0
+        ],
+        [
+          0.13,
+          0.048
+        ],
+        [
+          0.1,
+          0.075
+        ],
+        [
+          -0.11,
+          0.075
+        ],
+        [
+          -0.13,
+          0.055
+        ]
+      ],
+      "depth": 1.18,
+      "pos": [
+        -0.59,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.075,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.0375,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "sillTop": [
+      0.0,
+      0.075,
+      0.0
+    ],
+    "leftEnd": [
+      -0.59,
+      0.0,
+      0.0
+    ],
+    "rightEnd": [
+      0.59,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Heavy monolithic Jaipur red sandstone exterior step-sill (1.18m x 260mm x 75mm thick) with gently sloped rain-shedding nose and raised jamb-seat stools. Worn smooth in the center from decades of foot traffic in old-city Jaipur."
+}

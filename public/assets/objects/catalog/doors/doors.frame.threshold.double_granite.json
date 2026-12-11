@@ -1,0 +1,270 @@
+{
+  "id": "doors.frame.threshold.double_granite",
+  "label": "Double-Door Wide Black Granite Threshold",
+  "category": "doors",
+  "tags": [
+    "frame",
+    "threshold",
+    "sill",
+    "granite",
+    "double",
+    "commercial",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    1.72,
+    0.04,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "doors/granite_black_a",
+      "color": "#2e3134",
+      "roughness": 0.26,
+      "metalness": 0.05
+    },
+    {
+      "tex": "doors/granite_black_a",
+      "color": "#484d52",
+      "roughness": 0.56,
+      "metalness": 0.02
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c8a042",
+      "roughness": 0.35,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "jet_black_brass",
+      "partColors": [
+        "#2e3134",
+        "#484d52",
+        null
+      ]
+    },
+    {
+      "name": "lakha_red_granite",
+      "partColors": [
+        "#783630",
+        "#964e48",
+        null
+      ]
+    },
+    {
+      "name": "steel_grey_granite",
+      "partColors": [
+        "#565c62",
+        "#72787e",
+        null
+      ]
+    },
+    {
+      "name": "forest_green_granite",
+      "partColors": [
+        "#2c4238",
+        "#445c50",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.12,
+          0.0
+        ],
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.12,
+          0.018
+        ],
+        [
+          0.092,
+          0.04
+        ],
+        [
+          -0.092,
+          0.04
+        ],
+        [
+          -0.12,
+          0.018
+        ]
+      ],
+      "depth": 1.72,
+      "pos": [
+        -0.86,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.004,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.62,
+        0.004,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        -0.052
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.62,
+        0.004,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.052
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.12,
+          0.0
+        ],
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.12,
+          0.018
+        ],
+        [
+          0.092,
+          0.04
+        ],
+        [
+          -0.092,
+          0.04
+        ],
+        [
+          -0.12,
+          0.018
+        ]
+      ],
+      "depth": 1.72,
+      "pos": [
+        -0.86,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.004,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.72,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "sillTop": [
+      0.0,
+      0.04,
+      0.0
+    ],
+    "boltSocket": [
+      0.0,
+      0.04,
+      0.0
+    ],
+    "leftEnd": [
+      -0.86,
+      0.0,
+      0.0
+    ],
+    "rightEnd": [
+      0.86,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Wide double-door black granite threshold (1.72m x 240mm x 40mm) with beveled aprons, flamed anti-slip center band, brass pinstripe borders, and central brass floor-socket for double-leaf tower bolt."
+}
