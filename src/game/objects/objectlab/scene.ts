@@ -97,7 +97,7 @@ export class ObjectLabScene {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping; // engine.ts:360
     this.renderer.toneMappingExposure = 1.12;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap; // close-up QA variant
+    this.renderer.shadowMap.type = THREE.PCFShadowMap; // close-up QA variant (PCFSoft removed in three 0.187)
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.05, 300);

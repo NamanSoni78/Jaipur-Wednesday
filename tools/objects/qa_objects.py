@@ -85,6 +85,20 @@ class Result:
 
 # --------------------------------------------------------------- materials
 
+GLOW_WORDS = re.compile(r"\b(glow\w*|backlit|illuminat\w*|neon|led|laser|lit)\b")
+
+
+def _looks_glowing(recipe: Dict[str, Any]) -> bool:
+    """True when label/tags clearly promise a glowing sign/lamp."""
+    hay = " ".join(str(recipe.get(k, "")).lower() for k in ("label", "id"))
+    tags = recipe.get("tags")
+    if isinstance(tags, list):
+        hay += " " + " ".join(str(t).lower() for t in tags)
+    if re.search(r"\b(weathered|cracked|dim)\b", hay):
+        return False  # explicitly allowed to be dim
+    return bool(GLOW_WORDS.search(hay))
+
+
 def check_materials(recipe: Dict[str, Any], res: Result) -> None:
     mats = recipe.get("materials")
     if not isinstance(mats, list) or len(mats) < 1:
@@ -118,6 +132,19 @@ def check_materials(recipe: Dict[str, Any], res: Result) -> None:
         if "emissiveIntensity" in m and m["emissiveIntensity"] is not None:
             if not _num(m["emissiveIntensity"]) or not (0 <= m["emissiveIntensity"] <= 8):
                 res.e(f"{tag}.emissiveIntensity must be a number in 0..8")
+            elif m.get("emissive") and m["emissiveIntensity"] < 1.0 and _looks_glowing(recipe):
+                # fine when a sibling material carries the real glow (soft face + bright LEDs)
+                brightest = max(
+                    (mm.get("emissiveIntensity", 0) or 0)
+                    for mm in mats
+                    if isinstance(mm, dict) and mm.get("emissive")
+                )
+                if brightest < 1.5:
+                    res.w(
+                        f"{tag}.emissiveIntensity {m['emissiveIntensity']} is dim for a "
+                        f"glow/backlit-labelled object and no sibling material glows — spec §6 "
+                        f"wants 1.5–4 (cracked/weathered glow-signs may stay dim: say so in notes)"
+                    )
         if "transparent" in m and not isinstance(m.get("transparent"), bool):
             res.e(f"{tag}.transparent must be a boolean")
         if "side" in m and m["side"] not in ("front", "back", "double"):

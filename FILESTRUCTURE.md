@@ -132,3 +132,22 @@ jaipur-wednesday/
 - `research/qa/v15/*.png` — V0.15 acceptance battery (5 canonical shots + facade glass evidence)
 - `src/engine/postfx.ts` — W14 soft-knee high-pass + ColorGradePass
 - `src/engine/heightfield.ts` — `groundMeshHeightAt()` (W11 placement parity)
+
+## Added in V0.16 (Part 1 foundation — Placeable Object System)
+- `docs/PART1-OBJECT-SPEC.md` — locked spec v1.0 (recipes, geometry ops, PBR, variants, LODs, texture rules, gates)
+- `src/game/objects/` — object runtime: `interpreter.ts` (recipes → BufferGeometry), `library.ts` (fetch/cache/batch), `types.ts`
+- `src/game/objects/objectlab/` + `src/app/objectlab/` — QA studio (day/golden/night, bbox/refcube/LOD, capture stats)
+- `tools/objects/` — `build_index.py` (regenerate index.json), `build_lods.py`, `qa_objects.py` (HARD GATE), `_geom.py` (interpreter-mirror tri counter)
+- `tools/textures/` — Pollinations pipeline (`pollinations.py`, 12 RPM pacing + model fallback), `svg2png.py`, `resize.py`, `qa_textures.py`
+- `public/assets/objects/index.json` — generated index (V0.17: 5,889 objects / 23 categories, 3.1 MB fetch-once)
+- `public/assets/objects/catalog/<domain>/*.json` — recipe JSONs, 23 domains: samples(14), walls_gates(348), doors(300), windows(360), rooftop(390), street(310), vegetation(394), furniture(403), decor(397), kitchen_bath(322), interior_arch(294), roads(254), vehicles(185), power_infra(188), lights(180), signage(210), glass(120), stairs_balconies(176), heritage(171), market(212), micro_details(236), soft_cloth(204), theme(221)
+- `public/assets/objects/tex/<domain>/*.png` — object textures (1,116 files, 16–128px)
+- `fleet/part1/` — 22 Part-1 work orders + dispatch guide (works 1–10 wide catalogs, 11–22 precision + theme bible)
+- `research/qa/part1-<domain>/` — per-domain QA evidence (objectlab captures + stats)
+
+## Added in V0.17 (Part 1 fleet merge + integration)
+- `fleet/reports/part1-w1..w22-report.md` — all 22 agent reports
+- `fleet/reports/part1-w22-THEME.md` — the GTA-6 look bible (40-color palette, dust law, aging ladder, PBR separation)
+- `tools/objects/qa_objects.py` — hardened: dim-emissive warning for glow-labelled objects (BUG-0055 class)
+- V0.17 merge commits: `MERGE P1-W1..W22` + regenerated index (see worklog)
+

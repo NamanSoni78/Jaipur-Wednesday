@@ -4,6 +4,61 @@
 
 ---
 
+## [V0.17] 2026-12-11 — Session 8: PART 1 FLEET MERGE + INTEGRATION (22 PRs -> 5,889-object catalog)
+
+**Goal:** merge all 22 part1 PRs, run deep-quality improvement rounds, ship V0.17. (Note: all 22 works were ultimately delivered by Gemini agents — user re-assigned works 1-10 from GLM to Gemini for quality reasons.)
+
+### The merge (22/22 PRs, zero unexpected conflicts)
+- Fresh clone from GitHub (local workspace had been rolled back to a V0.1-era snapshot by sandbox crashes — GitHub was the source of truth; V0.16.0 push had survived intact).
+- PR inventory via API: 22 open part1 PRs (#16-#41); 5 earlier drafts (#15/#17/#18/#24/#27) closed+superseded by their authors — ignored.
+- File-footprint analysis: every branch confined to its exclusive folders (`catalog/<domain>/`, `tex/<domain>/`, `research/qa/part1-<domain>/`); the ONLY shared file was `index.json` (15 branches) — resolved as ours per protocol, regenerated once at the end. No deletions of shared files anywhere.
+- Merge order w1→w22, `--no-ff` each, message protocol `MERGE P1-W<n>: <domain> — <n> objects`.
+- `build_index.py`: **5,889 objects / 23 categories** — every category count matches its PR title claim exactly. Committed the regenerated index.
+
+### Gates + build
+- `qa_objects.py` full catalog: **5,889 recipes — PASS, 0 errors, 0 warnings** (geometry AABBs, budgets, textures, schema).
+- `qa_textures.py`: 1,116 files, 0 errors, 108 warnings (all benign "128px heavy" advisories on detail surfaces — spec-allowed).
+- `npm run build`: OK (/, /objectlab static).
+- Runtime smoke: production server + headless Chrome: /objectlab renders (2,788 unique colors, canvas OK, 0 page errors); game homepage boots (37,334 unique colors). Neon emissive pixel-verified at night: `signage.biz.open.led.a` @ intensity 2.2 → 19,310 glow px (2.6% of frame) — the emissive pipeline works end-to-end (index → fetch → interpreter → MeshStandardMaterial).
+
+### Improvement round 1 — 5 parallel deep-quality review agents (clusters A-E)
+Verdicts: **21/22 domains SHIP** (walls_gates, doors, windows, glass, rooftop, stairs_balconies, interior_arch, heritage, furniture, decor, kitchen_bath, market, street, roads, power_infra, vehicles, micro_details, vegetation, lights, soft_cloth, theme). Reviewers independently confirmed: zero wrong-culture objects, zero scale absurdities, zero budget violations, disciplined Jaipur palettes, real-world dimensions (Bajaj RE 2.69m, Sintex 1000L = 1.12m, 18×16.67cm stair math...). Findings applied:
+- **BUG-0055** 16 signage "glowing/backlit" signs had sole emissive at 0.14 (spec 1.5-4) → would read dark at night. Patched to 1.5-2.2 (broken.a left dim intentionally). Night-glow pixel-verified after fix.
+- **BUG-0056** 167 recipes missing their category tag (doors.frame/special 92, windows.grill/shutter 75) → tag-filtered queries dropped 31% of doors. Category inserted as first tag; index rebuilt.
+- **BUG-0057** objectlab scene used removed `PCFSoftShadowMap` (three 0.187 deprecation warning) → PCFShadowMap.
+- **BUG-0058** 2 interior_arch black-granite objects carried copy-pasted sandstone variant names → granite family renamed.
+- **BUG-0059** rooftop float-valve spare: red float material declared but sphere pointed at dead slot 0 → mat 1 + relabel.
+- **BUG-0060** 3 lights labels leaked hex codes; decor "Golu" stands lacked Navratri context; furniture "Tall" stool is standard height — all relabeled.
+- Gate hardening: `qa_objects.py` now warns when a glow-labelled object's max emissive < 1.5 (sibling-bright material exempt; weathered/cracked/dim exempt). Post-fix full gate: 5,889 — 0 errors, 0 warnings.
+- Part-2 placement notes captured from reviewers: hydrants are rare in Jaipur (weight very low, near markets/fire stations only); street trees default neem/kikar/peepal (palms = ornamental/avenue only); broken-glass wall-top coping = walls_gates family, window-ledge shards = windows family; street.road.* = standalone prop vs roads.* = module geometry.
+
+### Bug accounting
+- Closed: BUG-0055..0060 (this session). Open list unchanged otherwise (BUG-0034/0036/0037/0038/0039/0040/0041/0047/0051/0054).
+
+### Decisions (locked)
+1. Part-1 merge recipe: exclusive folders + regenerated shared index = zero real conflicts. Same pattern for Part 2.
+2. The catalog (5,889 objects) is FROZEN for Part 2 consumption; new objects go through the same gates.
+3. Part-2 city remake = 30 zone agents + 5 polish agents (see fleet/part2/ work orders, V0.18).
+
+---
+
+## [V0.16] 2026-12-10 — Session 7: PART 1 FOUNDATION (retroactive entry, written 2026-12-11)
+
+> This entry was reconstructed at V0.17 time: the original session's worklog entry was lost when the sandbox shell went down mid-push (all work was committed/pushed to GitHub as d4b0043, verified).
+
+**Goal:** build the Placeable Object System that Part-2 city agents will build with, plus fix the user's two hard perf complaints.
+
+### Perf fixes (root causes)
+- **dGPU never selected:** the WebGL2 capability probe created the canvas's ONLY context without `powerPreference`, so `high-performance` never reached the GPU selector. Fixed + adapter name now shown in HUD/settings.
+- **1fps when moving forward:** 10+ BufferGeometries uploaded in one frame → hard 5ms wall-clock upload budget + velocity-aware prefetch (chunks load ahead in movement direction) + shadow/throttle fixes + more workers.
+### The system (docs/PART1-OBJECT-SPEC.md, locked v1.0)
+- Objects = JSON recipes: rectangular bboxes, 9 geometry ops, PBR materials, color variants, 3 LOD levels, AI/SVG textures 16-128px.
+- `/objectlab` QA studio (day/golden/night, bbox/refcube/LOD controls), 4 hard QA gates, texture pipeline with Pollinations API (12 RPM pacing, model fallback, reference images) — live-tested.
+- 14 gold-standard samples (door, wall, jaali window, neem tree, road module, street lamp, auto-rickshaw, sofa, painting, thela cart, Sintex tank, dustbin, gas stove, shop sign) — proven 64 instances = 8 draw calls.
+- 22 work orders written + dispatched (fleet/part1/, zip in downloads): works 1-10 wide catalogs (walls/gates, doors, windows, rooftop, street, vegetation, furniture, decor, kitchen+bath, interior architecture), works 11-22 precision (roads, vehicles, power lines, lights, signage, glass, stairs/balconies/jharokhas, heritage, market, micro-details, cloth, THEME bible — the GTA-6 look).
+
+---
+
 ## [V0.15] 2026-12-10 — Session 6: FLEET MERGE + ORCHESTRATOR IMPROVEMENT ROUNDS (14 PRs -> one world)
 
 **Goal:** merge all 14 fleet PRs, integrate the seams, close the user's real-GPU complaint list (BUG-0021..0027), and ship a coherent V0.15.
