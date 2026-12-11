@@ -1,0 +1,311 @@
+{
+  "id": "windows.glassblock.3x3_frosted",
+  "label": "3x3 Frosted Privacy Bath Glass-Block Panel",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "glassblock",
+    "exterior",
+    "class:default",
+    "residential",
+    "bathroom"
+  ],
+  "bbox": [
+    0.72,
+    0.69,
+    0.204
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#b4b0a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/glass_block_grid_a",
+      "color": "#dce4e6",
+      "roughness": 0.3,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.86
+    },
+    {
+      "tex": "windows/glass_frosted_reeded_a",
+      "color": "#dce4e6",
+      "roughness": 0.24,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "double"
+    },
+    {
+      "color": "#141210",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_clear",
+      "partColors": [
+        "#b4b0a6",
+        "#dce4e6",
+        "#eef8fa",
+        null
+      ]
+    },
+    {
+      "name": "concrete_aqua",
+      "partColors": [
+        "#aba8a0",
+        "#9ad6dc",
+        "#bcecee",
+        null
+      ]
+    },
+    {
+      "name": "concrete_amber",
+      "partColors": [
+        "#b8ae9c",
+        "#e4b464",
+        "#f2cf88",
+        null
+      ]
+    },
+    {
+      "name": "plaster_cream_frosted",
+      "partColors": [
+        "#ddd5c5",
+        "#d8e2e4",
+        "#eef2f4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        -0.3125,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.6525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.71,
+        0.036,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.57,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.562,
+        0.562
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.032
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        0.57
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        -0.3125,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.6525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.57,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        0.57
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        0.57
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.072
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    }
+  ],
+  "notes": "3x3 frosted privacy glass-block panel for ground-floor bathrooms and corridors."
+}

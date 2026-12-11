@@ -1,0 +1,297 @@
+{
+  "id": "windows.glassblock.3x3_kitchen",
+  "label": "3x3 Compact Kitchen Glass-Block Panel",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "glassblock",
+    "exterior",
+    "class:default",
+    "residential",
+    "kitchen"
+  ],
+  "bbox": [
+    0.69,
+    0.69,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#dfd6c4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/glass_block_grid_a",
+      "color": "#d4e8ea",
+      "roughness": 0.16,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.78
+    },
+    {
+      "color": "#d4e8ea",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.26,
+      "side": "double",
+      "tex": "windows/glass_block_grid_a"
+    },
+    {
+      "color": "#141210",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_clear",
+      "partColors": [
+        "#dfd6c4",
+        "#d6ecee",
+        "#eef8fa",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_aqua",
+      "partColors": [
+        "#d88a98",
+        "#9cd8dc",
+        "#bcecee",
+        null
+      ]
+    },
+    {
+      "name": "ochre_amber",
+      "partColors": [
+        "#cca05e",
+        "#e6b86a",
+        "#f2cf88",
+        null
+      ]
+    },
+    {
+      "name": "mint_frosted",
+      "partColors": [
+        "#a8c2b4",
+        "#dce4e6",
+        "#eef2f4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        -0.3125,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.6525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.57,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.562,
+        0.562
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.032
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        0.57
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        -0.3125,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.6525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.57,
+        0.57,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        0.57
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.57,
+        0.57
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.072
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    }
+  ],
+  "notes": "Compact 3x3 glass-block panel for Jaipur kitchen and pantry daylighting."
+}

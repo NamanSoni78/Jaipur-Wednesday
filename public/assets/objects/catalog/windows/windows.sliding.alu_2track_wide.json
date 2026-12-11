@@ -1,0 +1,485 @@
+{
+  "id": "windows.sliding.alu_2track_wide",
+  "label": "Wide 2-Track Aluminum Sliding Window",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "sliding",
+    "exterior",
+    "class:default",
+    "residential",
+    "modern"
+  ],
+  "bbox": [
+    1.81,
+    1.36,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#c6ccd0",
+      "roughness": 0.36,
+      "metalness": 0.78
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#b0b7bc",
+      "roughness": 0.38,
+      "metalness": 0.76
+    },
+    {
+      "color": "#b9d4da",
+      "roughness": 0.1,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.4,
+      "side": "double",
+      "tex": "windows/glass_tinted_dusty_a"
+    },
+    {
+      "color": "#141210",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#2c3034",
+      "roughness": 0.35,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "anodized_silver",
+      "partColors": [
+        "#c6ccd0",
+        "#b0b7bc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "champagne_bronze",
+      "partColors": [
+        "#9a8466",
+        "#847054",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "powder_white",
+      "partColors": [
+        "#e6e5e0",
+        "#d8d6d0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal_black",
+      "partColors": [
+        "#3a3e42",
+        "#2d3034",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_brown",
+      "partColors": [
+        "#5c4638",
+        "#4b382c",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.35,
+        0.11
+      ],
+      "pos": [
+        -0.8775,
+        0.675,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.71,
+        0.045,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        1.3275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.71,
+        0.045,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.0225,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.71,
+        0.012,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.051,
+        -0.018
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.71,
+        0.012,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.051,
+        0.018
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.71,
+        1.26
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        -0.049
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.869,
+        0.026,
+        0.024
+      ],
+      "pos": [
+        -0.4205,
+        1.285,
+        -0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.869,
+        0.026,
+        0.024
+      ],
+      "pos": [
+        -0.4205,
+        0.065,
+        -0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        1.194,
+        0.024
+      ],
+      "pos": [
+        -0.842,
+        0.675,
+        -0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        1.194,
+        0.024
+      ],
+      "pos": [
+        0.001,
+        0.675,
+        -0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.823,
+        1.2
+      ],
+      "pos": [
+        -0.4205,
+        0.675,
+        -0.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.11,
+        0.018
+      ],
+      "pos": [
+        -0.8407,
+        0.675,
+        0.002
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.869,
+        0.026,
+        0.024
+      ],
+      "pos": [
+        0.4205,
+        1.285,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.869,
+        0.026,
+        0.024
+      ],
+      "pos": [
+        0.4205,
+        0.065,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        1.194,
+        0.024
+      ],
+      "pos": [
+        -0.001,
+        0.675,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        1.194,
+        0.024
+      ],
+      "pos": [
+        0.842,
+        0.675,
+        0.018
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.823,
+        1.2
+      ],
+      "pos": [
+        0.4205,
+        0.675,
+        0.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.11,
+        0.018
+      ],
+      "pos": [
+        0.8407,
+        0.675,
+        0.038
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.35,
+        0.11
+      ],
+      "pos": [
+        -0.8775,
+        0.675,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.71,
+        0.045,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        1.3275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.71,
+        0.045,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.0225,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.71,
+        1.26
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        -0.049
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0364,
+        1.246,
+        0.0384
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.71,
+        1.246
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.008
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        1.35,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.039,
+        1.26,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.053
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.71,
+        1.26
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.059
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Wide 1.8x1.35m 2-track aluminum sliding window common in Vaishali Nagar & Malviya Nagar flats."
+}

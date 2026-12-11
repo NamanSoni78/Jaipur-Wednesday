@@ -1,0 +1,313 @@
+{
+  "id": "windows.fixed.colonial_mullioned",
+  "label": "Colonial 6-Lite Mullioned Teak Fixed Window",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "fixed",
+    "exterior",
+    "class:default",
+    "heritage",
+    "colonial",
+    "wood"
+  ],
+  "bbox": [
+    1.31,
+    1.51,
+    0.15
+  ],
+  "materials": [
+    {
+      "tex": "windows/teak_weathered_a",
+      "color": "#7a5234",
+      "roughness": 0.75,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#8e6240",
+      "roughness": 0.7,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c2dce2",
+      "roughness": 0.09,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.38,
+      "side": "double",
+      "tex": "windows/glass_tinted_dusty_a"
+    },
+    {
+      "color": "#141210",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_teak",
+      "partColors": [
+        "#7a5234",
+        "#8e6240",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#523422",
+        "#64422c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "colonial_white",
+      "partColors": [
+        "#e2dcd0",
+        "#ede8dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#3f6448",
+        "#4d7858",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.5,
+        0.13
+      ],
+      "pos": [
+        -0.62,
+        0.75,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.06,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.47,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.06,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        1.38,
+        0.0715
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.026,
+        0.0715
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.026,
+        0.0715
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.18,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.012
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.18,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        -0.059
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.5,
+        0.13
+      ],
+      "pos": [
+        -0.62,
+        0.75,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.06,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.47,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.06,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        1.38,
+        0.0715
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.18,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.012
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.18,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        -0.059
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        1.5,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.18,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.067
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Classic 6-lite colonial Jaipur teak fixed window with symmetric glazing mullions."
+}
