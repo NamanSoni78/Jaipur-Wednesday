@@ -784,11 +784,94 @@ function materialSignature(spec: MaterialSpec, colorOverride: string | undefined
   ]);
 }
 
+/**
+ * W32 GTA-6 Jaipur Material & AO Feel enhancer.
+ * Injects world-space mineral micro-grain (eliminating flat untextured walls),
+ * per-instance tonal micro-variation, Bible §4.1 plinth Aravalli dust +
+ * ground-contact AO seam, and a sun-worn asphalt black-floor guard — zero
+ * extra textures and zero extra draw calls (shared program cache key).
+ */
+function applyJaipurSurfaceShader(m: THREE.MeshStandardMaterial, untextured: boolean): void {
+  const grainAmp = untextured ? "0.075" : "0.028";
+  const cacheKey = untextured ? "w32-jaipur-matte-untex" : "w32-jaipur-matte-tex";
+  m.customProgramCacheKey = () => cacheKey;
+  m.onBeforeCompile = (shader) => {
+    shader.vertexShader =
+      `varying vec3 vW32WorldPos;
+varying vec3 vW32LocalPos;
+varying vec3 vW32WorldNormal;
+varying float vW32InstSeed;
+` +
+      shader.vertexShader
+        .replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>
+           vW32LocalPos = position;`,
+        )
+        .replace(
+          "#include <worldpos_vertex>",
+          `#include <worldpos_vertex>
+           vec4 w32Wp = vec4(transformed, 1.0);
+           vec3 w32Wn = objectNormal;
+           #ifdef USE_INSTANCING
+             w32Wp = instanceMatrix * w32Wp;
+             w32Wn = mat3(instanceMatrix) * w32Wn;
+             vW32InstSeed = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);
+           #else
+             vW32InstSeed = 0.5;
+           #endif
+           w32Wp = modelMatrix * w32Wp;
+           vW32WorldPos = w32Wp.xyz;
+           vW32WorldNormal = normalize(mat3(modelMatrix) * w32Wn);`,
+        );
+
+    shader.fragmentShader =
+      `varying vec3 vW32WorldPos;
+varying vec3 vW32LocalPos;
+varying vec3 vW32WorldNormal;
+varying float vW32InstSeed;
+` +
+      shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+         {
+           // 1. World-space mineral trowel mottling + fine plaster/stone grain
+           vec3 wp = vW32WorldPos;
+           float macroN = sin(wp.x * 0.73 + wp.z * 0.61) * cos(wp.y * 1.15 - wp.x * 0.41);
+           float microN = sin(wp.x * 5.3 + wp.y * 7.1 + wp.z * 4.7) * cos(wp.x * 3.9 - wp.z * 6.2);
+           float grain = (macroN * 0.58 + microN * 0.42) * ${grainAmp};
+           float instVar = (vW32InstSeed - 0.5) * 0.065;
+           diffuseColor.rgb *= (1.0 + grain + instVar);
+
+           // 2. Sun-worn Jaipur asphalt guard (Bible c29: never pure #111111 black)
+           float baseLuma = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+           if (baseLuma < 0.032) {
+             float asphaltT = 1.0 - smoothstep(0.005, 0.032, baseLuma);
+             vec3 wornTarmac = vec3(0.052, 0.050, 0.047) * (1.0 + microN * 0.09);
+             diffuseColor.rgb = mix(diffuseColor.rgb, max(diffuseColor.rgb, wornTarmac), asphaltT * 0.85);
+           }
+
+           // 3. Bible §4.1 Height-of-Dust & Ground-Contact AO seam (0..1.35 m)
+           float wallVert = 1.0 - abs(vW32WorldNormal.y);
+           float contactAO = mix(0.80, 1.0, smoothstep(0.0, 0.42, vW32LocalPos.y));
+           diffuseColor.rgb *= mix(1.0, contactAO, wallVert * 0.85);
+
+           float plinthDust = (1.0 - smoothstep(0.0, 1.35, vW32LocalPos.y)) * 0.12 * wallVert;
+           float ledgeDust = smoothstep(0.68, 0.96, vW32WorldNormal.y) * 0.07;
+           vec3 aravalliOchreLin = vec3(0.59, 0.46, 0.30); // linear #cbb596
+           diffuseColor.rgb = mix(diffuseColor.rgb, aravalliOchreLin, clamp(plinthDust + ledgeDust, 0.0, 0.16));
+         }`,
+      );
+  };
+}
+
 function makeMaterial(spec: MaterialSpec, colorOverride: string | undefined): THREE.MeshStandardMaterial {
+  const roughness = spec.roughness ?? 0.85;
+  const metalness = spec.metalness ?? 0;
   const m = new THREE.MeshStandardMaterial({
     color: new THREE.Color(colorOverride ?? spec.color ?? "#ffffff"),
-    roughness: spec.roughness ?? 0.85,
-    metalness: spec.metalness ?? 0,
+    roughness,
+    metalness,
   });
   if (spec.tex) m.map = getSharedTexture(spec.tex);
   if (spec.emissive) {
@@ -803,6 +886,11 @@ function makeMaterial(spec: MaterialSpec, colorOverride: string | undefined): TH
   }
   m.side =
     spec.side === "back" ? THREE.BackSide : spec.side === "double" ? THREE.DoubleSide : THREE.FrontSide;
+
+  // Apply W32 Jaipur mineral grain + plinth dust + contact AO to opaque matte surfaces
+  if (!spec.emissive && spec.transparent !== true && roughness >= 0.45 && metalness < 0.35) {
+    applyJaipurSurfaceShader(m, !spec.tex);
+  }
   return m;
 }
 
@@ -828,7 +916,12 @@ export function getSharedMaterial(
   const color = variantColor(recipe, matIndex, variant);
   const sig = materialSignature(spec, color);
   let m = matCache.get(sig);
-  if (!m) {
+  if (m) {
+    matCache.delete(sig);
+    matCache.set(sig, m);
+    return m;
+  }
+  {
     m = makeMaterial(spec, color);
     matCache.set(sig, m);
     if (matCache.size > MATERIAL_CACHE_MAX) {

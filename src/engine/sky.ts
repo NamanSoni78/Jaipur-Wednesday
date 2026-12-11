@@ -156,7 +156,7 @@ export const LOOK_PRESETS: {
       hemiSky: 0x1a2340,
       hemiGround: 0x0d0f18,
       hemiI: 0.22,
-      fogColor: 0x0b1022,
+      fogColor: 0x0f162c,
       exposure: 0.7,
       bloom: 0.65,
       windowsI: 2.0,
@@ -175,7 +175,7 @@ export const LOOK_PRESETS: {
   bloom: { radius: 0.5, threshold: 0.9 },
   gtao: { radius: 1.8, distanceExponent: 1.6, thickness: 1.1, blendIntensity: 0.65 },
   envIntensity: 0.85,
-  fogDensity: 0.00012,
+  fogDensity: 0.000175,
 };
 
 export interface SkyState {
@@ -249,15 +249,15 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
  */
 export function fogDensityMultiplier(elevationDeg: number): number {
   if (elevationDeg <= 0) {
-    return lerp(0.82, 1.0, smoothstep(-10, 0, elevationDeg));
+    return lerp(0.86, 1.02, smoothstep(-10, 0, elevationDeg));
   }
-  if (elevationDeg <= 12) {
-    return 1.0;
+  if (elevationDeg <= 14) {
+    return 1.05;
   }
-  if (elevationDeg <= 32) {
-    return lerp(1.0, 0.56, smoothstep(12, 32, elevationDeg));
+  if (elevationDeg <= 34) {
+    return lerp(1.05, 0.76, smoothstep(14, 34, elevationDeg));
   }
-  return lerp(0.56, 0.45, smoothstep(32, 60, elevationDeg));
+  return lerp(0.76, 0.68, smoothstep(34, 60, elevationDeg));
 }
 
 /**
@@ -359,11 +359,19 @@ function sampleHorizonFogColor(
   const compress = (v: number) => v / (1 + v * 0.55);
   out.setRGB(compress(r), compress(g), compress(b), THREE.LinearSRGBColorSpace);
 
-  // Subtle low-sun Rajasthan peach/amber dust tint near dawn & golden hour (0..18 deg)
-  const lowSunWeight = (1 - smoothstep(4, 22, elevationDeg)) * smoothstep(-3, 4, elevationDeg);
+  // W32: Daytime Aravalli atmospheric perspective — subtle cool azure-ochre
+  // aerial scatter so 4-8 km hills layer cleanly against the sky without stark edges
+  const dayWeight = smoothstep(14, 34, elevationDeg);
+  if (dayWeight > 0.001) {
+    const aravalliDay = new THREE.Color(0xaec4d8);
+    out.lerp(aravalliDay, dayWeight * 0.28);
+  }
+
+  // W32: Golden-hour / dawn Aravalli rose-apricot dust haze (0..22 deg)
+  const lowSunWeight = (1 - smoothstep(5, 24, elevationDeg)) * smoothstep(-3, 4, elevationDeg);
   if (lowSunWeight > 0.001) {
-    const warmHorizon = new THREE.Color(0xdca078);
-    out.lerp(warmHorizon, lowSunWeight * 0.45);
+    const warmHorizon = new THREE.Color(0xe2ad86);
+    out.lerp(warmHorizon, lowSunWeight * 0.52);
   }
 
   // Smooth blend into deep night indigo below the horizon
@@ -371,11 +379,9 @@ function sampleHorizonFogColor(
   if (nightBlend > 0.001) {
     const nightCol = new THREE.Color(nightFogHex);
     out.lerp(nightCol, nightBlend);
-    // V0.15: faint warm city light-pollution glow along the horizon at night
-    // (Jaipur's sodium-vapor streetlight dome reads as an amber-orange haze;
-    // a city this size never has a pitch-black horizon)
-    const cityGlow = new THREE.Color(0x8a5a2e);
-    out.lerp(cityGlow, nightBlend * 0.16);
+    // Warm Jaipur sodium-vapor city dome glow along the night horizon
+    const cityGlow = new THREE.Color(0x7c502b);
+    out.lerp(cityGlow, nightBlend * 0.19);
   }
   return out;
 }
@@ -471,7 +477,7 @@ export function dumpSkyAtmosphereTable(
     view.set(0, Math.sin(r4), Math.cos(r4));
     const horizonHex = toDisplayHex(sampleSkyDomeLinear(sun, view, params, col), exposure);
 
-    sampleHorizonFogColor(sun, el, params, 0x0b1022, fog);
+    sampleHorizonFogColor(sun, el, params, 0x0f162c, fog);
     const fogHex = toDisplayHex(fog, exposure);
     const fogDensityScale = fogDensityMultiplier(el);
 
@@ -645,7 +651,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
   const starMat = new THREE.PointsMaterial({
     color: 0xdfe8ff,
-    size: 2.2,
+    size: 1.55,
     sizeAttenuation: false,
     transparent: true,
     opacity: 0,
@@ -727,7 +733,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
       mieDirectionalG,
       skyExposure,
     };
-    sampleHorizonFogColor(tmpSkySun, realSun.elevationDeg, sampleParams, 0x0b1022, state.fogColor);
+    sampleHorizonFogColor(tmpSkySun, realSun.elevationDeg, sampleParams, 0x0f162c, state.fogColor);
 
     // Sun-elevation-aware fog density
     currentFogScale = fogDensityMultiplier(realSun.elevationDeg);

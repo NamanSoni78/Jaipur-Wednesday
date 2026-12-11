@@ -1,10 +1,11 @@
 /**
- * postfx.ts — EffectComposer stack (SPEC-ENGINE §5, W14 look-dev overhaul):
+ * postfx.ts — EffectComposer stack (SPEC-ENGINE §5, W14 + W32 GTA-6 Grade):
  * RenderPass -> GTAOPass (try/catch, silently skippable)
  *   -> UnrealBloomPass (Jimenez soft-knee excess-only + HDR firefly clamp)
  *   -> SMAAPass (linear-srgb, pre-OutputPass per Three.js contract)
  *   -> OutputPass (ACESFilmic tone mapping + sRGB transfer, single pass)
- *   -> ColorGradePass (per-hour cinematic lift/gain/contrast/saturation/vignette)
+ *   -> ColorGradePass (W32 LUT-like filmic grade: shadow recovery, shoulder
+ *      rolloff, split-tone lift/mid/gain, Bible pink & green harmonizers)
  *
  * BUG-0021 root cause & fix:
  * Three.js UnrealBloomPass uses LuminosityHighPassShader which passes 100% of
@@ -41,6 +42,13 @@ export interface ColorGradeParams {
   lift: readonly [number, number, number];
   gain: readonly [number, number, number];
   vignette: number;
+  /** W32 GTA-6 LUT-like filmic controls (optional for backwards compat) */
+  midTint?: readonly [number, number, number];
+  shadowRecover?: number;
+  shoulder?: number;
+  pinkGuard?: number;
+  greenTame?: number;
+  warmth?: number;
 }
 
 export interface PostFXSystem {
@@ -98,16 +106,22 @@ const SoftKneeHighPassShader = {
   `,
 };
 
-/* ---------------- Final sRGB Color Grade pass (GTA-6 look) ---------------- */
+/* ---------------- Final sRGB Color Grade pass (W32 GTA-6 Filmic LUT) ---------------- */
 
 const ColorGradeShader = {
   uniforms: {
     tDiffuse: { value: null as THREE.Texture | null },
-    uContrast: { value: 1.08 },
-    uSaturation: { value: 1.14 },
-    uLift: { value: new THREE.Vector3(0, 0, 0) },
-    uGain: { value: new THREE.Vector3(1, 1, 1) },
-    uVignette: { value: 0.16 },
+    uContrast: { value: 1.05 },
+    uSaturation: { value: 0.98 },
+    uLift: { value: new THREE.Vector3(0.01, 0.008, 0.016) },
+    uMidTint: { value: new THREE.Vector3(1.0, 1.0, 1.0) },
+    uGain: { value: new THREE.Vector3(1.05, 1.01, 0.92) },
+    uVignette: { value: 0.14 },
+    uShadowRecover: { value: 0.14 },
+    uShoulder: { value: 0.18 },
+    uPinkGuard: { value: 0.22 },
+    uGreenTame: { value: 0.22 },
+    uWarmth: { value: 0.04 },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -121,34 +135,92 @@ const ColorGradeShader = {
     uniform float uContrast;
     uniform float uSaturation;
     uniform vec3 uLift;
+    uniform vec3 uMidTint;
     uniform vec3 uGain;
     uniform float uVignette;
+    uniform float uShadowRecover;
+    uniform float uShoulder;
+    uniform float uPinkGuard;
+    uniform float uGreenTame;
+    uniform float uWarmth;
     varying vec2 vUv;
+
+    const vec3 LUMA_W = vec3(0.2126, 0.7152, 0.0722);
 
     void main() {
       vec4 tex = texture2D(tDiffuse, vUv);
-      vec3 c = tex.rgb;
+      vec3 c = max(tex.rgb, vec3(0.0));
 
-      // Filmic contrast around mid-grey pivot (0.44), faded in deep shadows so
-      // night streets and terrain relief never crush to pure 0.0 black.
-      float luma0 = dot(c, vec3(0.2126, 0.7152, 0.0722));
-      float contrastMask = smoothstep(0.02, 0.22, luma0);
+      // 1. Multiplicative-only shadow detail recovery (0.04..0.34 luma):
+      //    opens architectural detail in shaded alleys while keeping deep night
+      //    skies and true darks rich instead of lifting them to grey milk.
+      float luma0 = dot(c, LUMA_W);
+      float darkBand = smoothstep(0.035, 0.12, luma0) * (1.0 - smoothstep(0.18, 0.42, luma0));
+      c *= (1.0 + uShadowRecover * darkBand * 0.95);
+
+      // 2. Filmic S-curve contrast around mid-grey pivot (0.44),
+      //    protected near 0 so night silhouettes retain subtle relief.
+      float luma1 = dot(c, LUMA_W);
+      float contrastMask = smoothstep(0.02, 0.18, luma1);
       vec3 contrasted = max((c - 0.44) * uContrast + 0.44, vec3(0.0));
       c = mix(c, contrasted, contrastMask);
 
-      // Shadow-weighted lift + highlight gain (applied AFTER contrast so lift is preserved)
-      float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
-      float shadowMask = clamp(1.0 - smoothstep(0.0, 0.55, luma), 0.0, 1.0);
-      c = c * uGain + uLift * shadowMask;
+      // 3. Soft filmic highlight shoulder rolloff above 0.80 so sunlit chuna
+      //    plaster and golden sun glow compress smoothly without flattening midtones.
+      vec3 over = max(c - vec3(0.80), vec3(0.0));
+      vec3 rolled = vec3(0.80) + over / (vec3(1.0) + over * (1.4 + uShoulder * 2.8));
+      c = mix(c, rolled, clamp(uShoulder * 1.8, 0.0, 1.0));
 
-      // Luma-preserving saturation
-      float luma2 = dot(c, vec3(0.2126, 0.7152, 0.0722));
-      c = mix(vec3(luma2), c, uSaturation);
+      // 4. Split-tone 3-way grade: shadow lift + midtone tint + highlight gain
+      float luma2 = dot(c, LUMA_W);
+      float shadowMask = clamp(1.0 - smoothstep(0.0, 0.48, luma2), 0.0, 1.0);
+      float midMask = 4.0 * luma2 * (1.0 - luma2);
+      float hiMask = smoothstep(0.32, 0.88, luma2);
+      c = c * mix(vec3(1.0), uMidTint, midMask * 0.65);
+      c = c * mix(vec3(1.0), uGain, 0.45 + 0.55 * hiMask) + uLift * shadowMask;
 
-      // Subtle optical vignette
+      // Subtle atmospheric golden warmth shift (positive = warm golden-hour sun)
+      c.r *= (1.0 + uWarmth * 0.35);
+      c.g *= (1.0 + uWarmth * 0.08);
+      c.b *= (1.0 - uWarmth * 0.28);
+
+      // 5. Selective Hue Harmonizer (Theme Bible Law — anti-San-Andreas):
+      //    a) Rich-but-not-saturated Pink/Red Guard: tames hot cherry/candy-red
+      //       walls toward velvety Jaipur terracotta-pink (#df8b9b / #ce7c76).
+      float maxC = max(c.r, max(c.g, c.b));
+      float minC = min(c.r, min(c.g, c.b));
+      float chroma = maxC - minC;
+      float redDom = clamp((c.r - max(c.g, c.b)) / max(maxC, 1e-4), 0.0, 1.0);
+      float pinkHot = smoothstep(0.24, 0.62, redDom) * smoothstep(0.14, 0.38, chroma);
+      if (pinkHot > 0.001 && uPinkGuard > 0.001) {
+        float lP = dot(c, LUMA_W);
+        // Desaturate excess crimson slightly & add warm ochre-rose mineral softness
+        vec3 mineralRose = mix(vec3(lP), c, 1.0 - uPinkGuard * 0.85);
+        mineralRose += vec3(0.004, 0.008, 0.005) * uPinkGuard * pinkHot;
+        c = mix(c, mineralRose, pinkHot);
+      }
+
+      //    b) Aravalli Botanical Green Harmonizer: pulls oversaturated neon/emerald
+      //       greens toward dusty Rajasthan Neem Canopy Olive (#4b6339).
+      float greenDom = clamp((c.g - max(c.r, c.b)) / max(maxC, 1e-4), 0.0, 1.0);
+      float greenHot = smoothstep(0.10, 0.42, greenDom) * smoothstep(0.10, 0.30, chroma);
+      if (greenHot > 0.001 && uGreenTame > 0.001) {
+        float lG = dot(c, LUMA_W);
+        vec3 oliveShift = mix(vec3(lG), c, 1.0 - uGreenTame * 0.90);
+        // Warm neon green slightly toward arid olive (tiny +R, -B)
+        oliveShift.r += 0.022 * uGreenTame * greenHot;
+        oliveShift.b -= 0.014 * uGreenTame * greenHot;
+        c = mix(c, oliveShift, greenHot);
+      }
+
+      // 6. Luma-preserving global saturation
+      float luma3 = dot(c, LUMA_W);
+      c = mix(vec3(luma3), c, uSaturation);
+
+      // 7. Subtle optical vignette (wider, gentler cinema falloff)
       vec2 d = vUv - 0.5;
-      float vig = 1.0 - dot(d, d) * uVignette * 1.8;
-      c *= clamp(vig, 0.72, 1.0);
+      float vig = 1.0 - dot(d, d) * uVignette * 1.55;
+      c *= clamp(vig, 0.76, 1.0);
 
       gl_FragColor = vec4(clamp(c, 0.0, 1.0), tex.a);
     }
@@ -280,6 +352,13 @@ export function createPostFX(
       (u.uLift.value as THREE.Vector3).set(params.lift[0], params.lift[1], params.lift[2]);
       (u.uGain.value as THREE.Vector3).set(params.gain[0], params.gain[1], params.gain[2]);
       u.uVignette.value = params.vignette;
+      const mid = params.midTint ?? [1, 1, 1];
+      (u.uMidTint.value as THREE.Vector3).set(mid[0], mid[1], mid[2]);
+      u.uShadowRecover.value = params.shadowRecover ?? 0.14;
+      u.uShoulder.value = params.shoulder ?? 0.18;
+      u.uPinkGuard.value = params.pinkGuard ?? 0.22;
+      u.uGreenTame.value = params.greenTame ?? 0.22;
+      u.uWarmth.value = params.warmth ?? 0.0;
     },
     setGradeEnabled(on: boolean) {
       gradePass.enabled = on;

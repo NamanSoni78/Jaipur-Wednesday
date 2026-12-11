@@ -126,7 +126,7 @@ export async function createMaterialLibrary(
     map: roadAlbedo ?? undefined,
     normalMap: roadNormal ?? undefined,
     vertexColors: true,
-    roughness: 0.94,
+    roughness: 0.89,
     metalness: 0.0,
     polygonOffset: true,
     polygonOffsetFactor: -2,
@@ -152,7 +152,7 @@ export async function createMaterialLibrary(
   });
   const treeCanopy = new THREE.MeshStandardMaterial({
     name: "treeCanopy",
-    color: 0x5d7444, // arid-green canopy tint (matches golden-hour grade)
+    color: 0x4b6339, // W32 Bible c35 Neem Canopy Olive // arid-green canopy tint (matches golden-hour grade)
     roughness: 0.9,
     metalness: 0,
   });
