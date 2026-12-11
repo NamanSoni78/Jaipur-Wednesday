@@ -211,14 +211,115 @@ export function createNightLightRig(
   group.name = "w34NightLightRig";
   scene.add(group);
 
+  // Separate child group for additive volumetric cones & halos so GTAOPass
+  // skips them during its depth/normal pass (prevents faint dark AO quad boxes).
+  const atmoGroup = new THREE.Group();
+  atmoGroup.name = "w34NightAtmosphereFX";
+  group.add(atmoGroup);
+
+  // W34: Volumetric sodium light cone geometry & Fresnel soft-fade shader (zero hard edges)
+  const coneGeo = new THREE.CylinderGeometry(0.18, 3.1, 6.4, 16, 1, true);
+  coneGeo.translate(0, -3.2, 0);
+
+  // Shared radial-Gaussian glow sprite texture for humid Rajasthan night-air lamp halos
+  const haloCanvas = document.createElement("canvas");
+  haloCanvas.width = 128;
+  haloCanvas.height = 128;
+  const hCtx = haloCanvas.getContext("2d");
+  if (hCtx) {
+    const grad = hCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    grad.addColorStop(0.0, "rgba(255, 255, 255, 0.95)");
+    grad.addColorStop(0.18, "rgba(255, 245, 225, 0.52)");
+    grad.addColorStop(0.45, "rgba(255, 220, 170, 0.16)");
+    grad.addColorStop(0.75, "rgba(255, 190, 130, 0.035)");
+    grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
+    hCtx.fillStyle = grad;
+    hCtx.fillRect(0, 0, 128, 128);
+  }
+  const haloTex = new THREE.CanvasTexture(haloCanvas);
+  haloTex.colorSpace = THREE.SRGBColorSpace;
+  haloTex.needsUpdate = true;
+
   const pool: THREE.PointLight[] = [];
+  const coneMeshes: THREE.Mesh[] = [];
+  const coneMats: THREE.ShaderMaterial[] = [];
+  const haloSprites: THREE.Sprite[] = [];
+  const haloMats: THREE.SpriteMaterial[] = [];
   const slots: AssignedSlot[] = [];
+
+  const coneVert = `
+    varying vec2 vUv;
+    varying vec3 vViewNormal;
+    varying vec3 vViewPos;
+    void main() {
+      vUv = uv;
+      vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+      vViewPos = -mvPos.xyz;
+      vViewNormal = normalize(normalMatrix * normal);
+      gl_Position = projectionMatrix * mvPos;
+    }
+  `;
+  const coneFrag = `
+    uniform vec3 uColor;
+    uniform float uOpacity;
+    varying vec2 vUv;
+    varying vec3 vViewNormal;
+    varying vec3 vViewPos;
+    void main() {
+      vec3 n = normalize(vViewNormal);
+      vec3 v = normalize(vViewPos);
+      float edge = pow(abs(dot(n, v)), 1.85);
+      float vertical = smoothstep(0.0, 0.58, vUv.y) * smoothstep(1.0, 0.84, vUv.y);
+      float alpha = edge * vertical * uOpacity;
+      if (alpha < 0.002) discard;
+      gl_FragColor = vec4(uColor * alpha, alpha);
+    }
+  `;
+
   for (let i = 0; i < MAX_POOL_SIZE; i++) {
-    const pl = new THREE.PointLight(0xffb85c, 0, 28, 1.65);
+    const pl = new THREE.PointLight(0xffb85c, 0, 38, 1.5);
     pl.castShadow = false;
     pl.visible = false;
     group.add(pl);
     pool.push(pl);
+
+    const cMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uColor: { value: new THREE.Color(0xff9c42) },
+        uOpacity: { value: 0 },
+      },
+      vertexShader: coneVert,
+      fragmentShader: coneFrag,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      fog: false,
+    });
+    const cMesh = new THREE.Mesh(coneGeo, cMat);
+    cMesh.visible = false;
+    cMesh.renderOrder = 4;
+    cMesh.frustumCulled = false;
+    atmoGroup.add(cMesh);
+    coneMeshes.push(cMesh);
+    coneMats.push(cMat);
+
+    const hMat = new THREE.SpriteMaterial({
+      map: haloTex,
+      color: 0xffb85c,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      fog: false,
+    });
+    const hSprite = new THREE.Sprite(hMat);
+    hSprite.visible = false;
+    hSprite.renderOrder = 5;
+    atmoGroup.add(hSprite);
+    haloSprites.push(hSprite);
+    haloMats.push(hMat);
+
     slots.push({
       active: false,
       baseColor: new THREE.Color(0xffb85c),
@@ -334,13 +435,11 @@ export function createNightLightRig(
     for (let i = 0; i < MAX_POOL_SIZE; i++) {
       pool[i].visible = false;
       pool[i].intensity = 0;
+      coneMeshes[i].visible = false;
+      haloSprites[i].visible = false;
       slots[i].active = false;
     }
     debug.activeLights = 0;
-    debug.byStratum.street = 0;
-    debug.byStratum.shop_interior = 0;
-    debug.byStratum.bazaar_festive = 0;
-    debug.byStratum.temple_deepam = 0;
   }
 
   /**
@@ -524,6 +623,17 @@ export function createNightLightRig(
         sl.seed = c.seed;
         sl.isSodium = c.isSodium;
         sl.isFlickerSign = c.isFlickerSign;
+        coneMeshes[slotIdx].position.set(c.x, c.y - 0.12, c.z);
+        haloSprites[slotIdx].position.set(c.x, c.y, c.z);
+        const hScale =
+          c.stratum === "street"
+            ? 4.2
+            : c.stratum === "bazaar_festive"
+              ? 2.8
+              : c.stratum === "temple_deepam"
+                ? 2.5
+                : 2.0;
+        haloSprites[slotIdx].scale.set(hScale, hScale, 1);
         slotIdx++;
       }
     }
@@ -531,6 +641,8 @@ export function createNightLightRig(
     for (let i = slotIdx; i < MAX_POOL_SIZE; i++) {
       pool[i].visible = false;
       pool[i].intensity = 0;
+      coneMeshes[i].visible = false;
+      haloSprites[i].visible = false;
       slots[i].active = false;
     }
 
@@ -607,28 +719,56 @@ export function createNightLightRig(
         rescanPool(camera);
       }
 
-      // Per-frame modulation of active pooled lights (sodium warm-up, sign flicker, deepam flame)
+      // Per-frame modulation of active pooled lights + volumetric cones & atmospheric halos
       let litCount = 0;
+      const duskAtmo = smoothstep01(0.05, 0.75, Math.max(nightFactor, 0.15));
       for (let i = 0; i < budget.total; i++) {
         const sl = slots[i];
         const pl = pool[i];
+        const cMesh = coneMeshes[i];
+        const hSpr = haloSprites[i];
         if (!sl.active) continue;
         const mod = evalSlotModulation(sl, timeOfDay, Math.max(nightFactor, 0.25), elapsedS, tmpColor);
         const finalI = sl.baseIntensity * sl.distFade * mod;
         if (finalI <= 0.02) {
           pl.visible = false;
           pl.intensity = 0;
+          cMesh.visible = false;
+          hSpr.visible = false;
         } else {
           pl.visible = true;
           pl.color.copy(tmpColor);
           pl.intensity = finalI;
           litCount++;
+
+          const visStrength = sl.distFade * mod * duskAtmo;
+          if (sl.stratum === "street" && visStrength > 0.05) {
+            cMesh.visible = true;
+            coneMats[i].uniforms.uColor.value.copy(tmpColor);
+            coneMats[i].uniforms.uOpacity.value = Math.min(0.145, 0.13 * visStrength);
+          } else {
+            cMesh.visible = false;
+          }
+
+          if (sl.stratum !== "shop_interior" && visStrength > 0.04) {
+            hSpr.visible = true;
+            haloMats[i].color.copy(tmpColor);
+            const baseOp =
+              sl.stratum === "street" ? 0.34 : sl.stratum === "temple_deepam" ? 0.32 : 0.24;
+            haloMats[i].opacity = baseOp * visStrength;
+          } else {
+            hSpr.visible = false;
+          }
         }
       }
       debug.activeLights = litCount;
     },
     dispose() {
       for (const pl of pool) pl.dispose();
+      for (const m of coneMats) m.dispose();
+      for (const m of haloMats) m.dispose();
+      coneGeo.dispose();
+      haloTex.dispose();
       scene.remove(group);
     },
   };

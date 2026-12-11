@@ -241,10 +241,10 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
   ) {
     return {
       stratum: "temple_deepam",
-      colorHex: 0xff8a26,
-      intensity: 14,
-      distance: 15,
-      decay: 1.75,
+      colorHex: 0xff8420,
+      intensity: 28,
+      distance: 20,
+      decay: 1.52,
       isSodium: false,
       isFlickerSign: false,
       localOffset,
@@ -268,9 +268,9 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
     return {
       stratum: "street",
       colorHex,
-      intensity: isHighMast ? 34 : 26,
-      distance: isHighMast ? 36 : 28,
-      decay: 1.65,
+      intensity: isHighMast ? 76 : 52,
+      distance: isHighMast ? 46 : 36,
+      decay: 1.48,
       isSodium,
       isFlickerSign: false,
       localOffset,
@@ -286,10 +286,10 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
   ) {
     return {
       stratum: "shop_interior",
-      colorHex: 0xcde6ff, // 6000K cool fluorescent/LED spill (GTA-6 warm/cool contrast)
-      intensity: 18,
-      distance: 18,
-      decay: 1.7,
+      colorHex: 0xbfe2ff, // 6000K cool fluorescent/LED spill (GTA-6 warm/cool contrast)
+      intensity: 34,
+      distance: 23,
+      decay: 1.50,
       isSodium: false,
       isFlickerSign: true,
       localOffset,
@@ -308,10 +308,10 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
     const isNeon = id.includes("neon") || id.includes("signbox");
     return {
       stratum: isNeon ? "bazaar_festive" : "shop_interior",
-      colorHex: isNeon ? _tmpColor.set(emHexStr).getHex() : 0xffd28a,
-      intensity: isNeon ? 16 : 16,
-      distance: isNeon ? 17 : 16,
-      decay: 1.75,
+      colorHex: isNeon ? _tmpColor.set(emHexStr).getHex() : 0xffd084,
+      intensity: isNeon ? 30 : 32,
+      distance: isNeon ? 21 : 22,
+      decay: 1.50,
       isSodium: false,
       isFlickerSign: isNeon,
       localOffset,
@@ -325,9 +325,9 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
     return {
       stratum: "bazaar_festive",
       colorHex: _tmpColor.getHex(),
-      intensity: cat === "signage" ? 15 : 17,
-      distance: cat === "signage" ? 16 : 19,
-      decay: 1.7,
+      intensity: cat === "signage" ? 28 : 34,
+      distance: cat === "signage" ? 20 : 23,
+      decay: 1.52,
       isSodium: false,
       isFlickerSign: cat === "signage",
       localOffset,

@@ -33,12 +33,12 @@ const SHOT_SETS = {
     {
       name: "johari_night_2000",
       label: "Johari Bazaar 8 PM (20:00) — BEFORE",
-      query: "?auto=1&t=20.0&pos=1406,1798&alt=65.5&heading=97&rd=900&fog=0.5&pr=0.5&ao=1&bloom=1",
+      query: "?auto=1&t=20.0&pos=1406,1798&alt=65.5&heading=97&rd=900&fog=0.5&pr=1&ao=1&bloom=1",
     },
     {
       name: "johari_dusk_1830",
       label: "Johari Bazaar Dusk (18:30) — BEFORE",
-      query: "?auto=1&t=18.5&pos=1406,1798&alt=65.5&heading=97&rd=900&fog=0.5&pr=0.5&ao=1&bloom=1",
+      query: "?auto=1&t=18.5&pos=1406,1798&alt=65.5&heading=97&rd=900&fog=0.5&pr=1&ao=1&bloom=1",
     },
   ],
   full: [
@@ -46,43 +46,43 @@ const SHOT_SETS = {
     {
       name: "d1_johari_night_2000",
       label: "District 1: Johari Bazaar 8 PM (20:00) — Hero Cover-Art Avenue",
-      query: "?auto=1&t=20.0&pos=1434,1802&alt=65.5&heading=184&rd=850&fog=0.45&pr=0.5&ao=1&bloom=1",
+      query: "?auto=1&t=20.0&pos=1434,1802&alt=65.5&heading=184&rd=850&fog=0.45&pr=1&ao=1&bloom=1",
     },
     // 1:1 BEFORE/AFTER parity angle
     {
       name: "d1_johari_parity_after_2000",
       label: "District 1: Johari Bazaar 8 PM (20:00) — 1:1 Parity vs BEFORE",
-      query: "?auto=1&t=20.0&pos=1406,1798&alt=65.5&heading=97&rd=850&fog=0.5&pr=0.5&ao=1&bloom=1",
+      query: "?auto=1&t=20.0&pos=1406,1798&alt=65.5&heading=97&rd=850&fog=0.5&pr=1&ao=1&bloom=1",
     },
     // Golden-Hour Shadow Stretch (17:25)
     {
       name: "dusk_1725_golden_shadows",
       label: "Golden Hour Shadow Stretch (17:25) — Johari Bazaar",
-      query: "?auto=1&t=17.42&pos=1434,1802&alt=68.0&heading=184&rd=850&fog=0.4&pr=0.5&ao=1&bloom=1",
+      query: "?auto=1&t=17.42&pos=1434,1802&alt=68.0&heading=184&rd=850&fog=0.4&pr=1&ao=1&bloom=1",
     },
     // Dusk Transition Magic (18:30 — sodium warm-up, flickering signs, cobalt-amber twilight)
     {
       name: "dusk_1830_magic_transition",
       label: "Dusk Transition (18:30) — Sodium Warm-Up & Twilight Sky",
-      query: "?auto=1&t=18.5&pos=1434,1802&alt=65.5&heading=184&rd=850&fog=0.45&pr=0.5&ao=1&bloom=1",
+      query: "?auto=1&t=18.5&pos=1434,1802&alt=65.5&heading=184&rd=850&fog=0.45&pr=1&ao=1&bloom=1",
     },
     // District 2: Galtaji Temple & Bazaar Boulevard (z25, 20:30)
     {
       name: "d2_galtaji_night_2030",
       label: "District 2: Galtaji Temple & Bazaar Boulevard (20:30)",
-      query: "?auto=1&t=20.5&pos=3646,1246&alt=84.5&heading=23&rd=850&fog=0.45&pr=0.5&ao=1&bloom=1",
+      query: "?auto=1&t=20.5&pos=3646,1246&alt=84.5&heading=23&rd=850&fog=0.45&pr=1&ao=1&bloom=1",
     },
     // District 3: Civil Lines Heritage Avenue (z19, 21:00)
     {
       name: "d3_civil_lines_night_2100",
       label: "District 3: Civil Lines Heritage Avenue (21:00)",
-      query: "?auto=1&t=21.0&pos=-1377,1326&alt=76.5&heading=270&rd=850&fog=0.45&pr=0.5&ao=1&bloom=1",
+      query: "?auto=1&t=21.0&pos=-1377,1326&alt=76.5&heading=270&rd=850&fog=0.45&pr=1&ao=1&bloom=1",
     },
     // District 4: Jal Mahal & Man Sagar Promenade (z08, 20:30)
     {
       name: "d4_jal_mahal_night_2030",
       label: "District 4: Jal Mahal & Man Sagar Promenade (20:30)",
-      query: "?auto=1&t=20.5&pos=1620,-2069&alt=35.5&heading=7&rd=850&fog=0.45&pr=0.5&ao=1&bloom=1",
+      query: "?auto=1&t=20.5&pos=1620,-2069&alt=35.5&heading=7&rd=850&fog=0.45&pr=1&ao=1&bloom=1",
     },
     // ObjectLab QA Studio smoke check
     {

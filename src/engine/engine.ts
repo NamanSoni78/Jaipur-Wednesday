@@ -67,17 +67,15 @@ interface LookAnchor {
 export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
   {
     t: 0.0,
-    exposure: 1.62,
-    sunI: 0.64,
-    hemiI: 1.08,
-    envI: 0.36,
-    aoI: 0.36,
-    windowsI: 1.45,
+    exposure: 1.54,
+    sunI: 0.72,
+    hemiI: 1.06,
+    envI: 0.46,
+    aoI: 0.38,
+    windowsI: 1.50,
     lightsI: 3.1,
-    // W34 bloom discipline: threshold 1.45 + knee 0.32 -> lit pink walls (<1.13)
-    // stay razor-sharp while authored [1.5, 4.0] neon signs & bulbs catch crisp halos.
-    bloom: { strength: 0.46, threshold: 1.45, radius: 0.52, knee: 0.32, maxInput: 6.5 },
-    grade: { contrast: 1.08, saturation: 1.15, lift: [0.005, 0.010, 0.023], gain: [1.05, 1.0, 0.96], vignette: 0.2 },
+    bloom: { strength: 0.48, threshold: 1.42, radius: 0.55, knee: 0.34, maxInput: 6.5 },
+    grade: { contrast: 1.11, saturation: 1.20, lift: [0.007, 0.011, 0.025], gain: [1.06, 1.01, 0.96], vignette: 0.22 },
   },
   {
     t: 5.3,
@@ -179,15 +177,15 @@ export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
   {
     t: 20.0,
     // W34: Prime Jaipur Night City (Johari Bazaar 8 PM cover-art calibration)
-    exposure: 1.62,
-    sunI: 0.64,
-    hemiI: 1.08,
-    envI: 0.36,
-    aoI: 0.36,
-    windowsI: 1.45,
+    exposure: 1.54,
+    sunI: 0.72,
+    hemiI: 1.06,
+    envI: 0.46,
+    aoI: 0.38,
+    windowsI: 1.50,
     lightsI: 3.1,
-    bloom: { strength: 0.46, threshold: 1.45, radius: 0.52, knee: 0.32, maxInput: 6.5 },
-    grade: { contrast: 1.08, saturation: 1.15, lift: [0.005, 0.010, 0.023], gain: [1.05, 1.0, 0.96], vignette: 0.20 },
+    bloom: { strength: 0.48, threshold: 1.42, radius: 0.55, knee: 0.34, maxInput: 6.5 },
+    grade: { contrast: 1.11, saturation: 1.20, lift: [0.007, 0.011, 0.025], gain: [1.06, 1.01, 0.96], vignette: 0.22 },
   },];
 
 function lerpNum(a: number, b: number, t: number): number {
@@ -253,9 +251,9 @@ function sampleLook(hours: number): LookAnchor {
 /** W14 night ambient floor + pooled streetlight constants (BUG-0022).
  *  V0.15: ambient floor lifted after VLM night review ("too much pure black") —
  *  sky/ground bounce raised so unlit facades stay readable as silhouettes. */
-const NIGHT_HEMI_SKY = new THREE.Color(0x384b78);
-const NIGHT_HEMI_GROUND = new THREE.Color(0x2c1d14);
-const NIGHT_MOON_COLOR = new THREE.Color(0x7a98dc);
+const NIGHT_HEMI_SKY = new THREE.Color(0x324b84);
+const NIGHT_HEMI_GROUND = new THREE.Color(0x452716);
+const NIGHT_MOON_COLOR = new THREE.Color(0x7ca6f0);
 
 /* ------------------------------ event bus ------------------------------ */
 
@@ -682,6 +680,10 @@ export async function createEngine(
     // Emissives balanced against W14 auto-exposure curve
     materials.setWindowGlow(currentLook.windowsI);
     materials.setBulbGlow(currentLook.lightsI);
+
+    // W34: Subtle night evening-dew specular response on asphalt so sodium pools & moonlight streak cleanly
+    materials.roads.roughness = 0.94 - nf * 0.46;
+    materials.roads.envMapIntensity = 0.55 + nf * 0.85;
 
     water.setSky(st.sunDir, sky.sun.color, sky.hemi.color);
     water.setFog(st.fogColor, settings.fogDensity);

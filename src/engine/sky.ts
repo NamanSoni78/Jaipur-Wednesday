@@ -374,8 +374,8 @@ function sampleHorizonFogColor(
     // V0.15: faint warm city light-pollution glow along the horizon at night
     // (Jaipur's sodium-vapor streetlight dome reads as an amber-orange haze;
     // a city this size never has a pitch-black horizon)
-    const cityGlow = new THREE.Color(0x9a602c);
-    out.lerp(cityGlow, nightBlend * 0.20);
+    const cityGlow = new THREE.Color(0xb86d34);
+    out.lerp(cityGlow, nightBlend * 0.28);
   }
   return out;
 }
@@ -576,23 +576,112 @@ export function skySunDirection(hours: number, out: THREE.Vector3): { elevationD
   return { elevationDeg };
 }
 
+interface NightSkyUniforms {
+  uSkyExposure: { value: number };
+  uNightFactor: { value: number };
+  uMoonDir: { value: THREE.Vector3 };
+  uShowMoon: { value: number };
+}
+
 /**
- * Injects a radiance scale uniform (`uSkyExposure`) into Three.js's Sky shader
- * so the dome's physical output stays in a clean ACES/bloom range at game
- * exposures (~1.05..1.12) without clipping the sky into white soup.
+ * Injects `uSkyExposure` plus a GTA-6-grade urban night sky dome into Three.js's
+ * Sky shader: deep midnight-indigo zenith, warm Jaipur sodium light-pollution
+ * horizon dome, subtle city-lit night cloud wisps, and a luminous moon disc
+ * with soft cool-blue atmospheric Mie halo.
  */
-function attachSkyExposureUniform(skyMesh: Sky, initialExposure: number): { value: number } {
-  const uniform = { value: initialExposure };
+function attachNightSkyAtmosphere(
+  skyMesh: Sky,
+  initialExposure: number,
+  showMoon: boolean,
+): NightSkyUniforms {
+  const uniforms: NightSkyUniforms = {
+    uSkyExposure: { value: initialExposure },
+    uNightFactor: { value: 0 },
+    uMoonDir: { value: new THREE.Vector3(0.3, 0.55, -0.78).normalize() },
+    uShowMoon: { value: showMoon ? 1.0 : 0.0 },
+  };
   const mat = skyMesh.material as THREE.ShaderMaterial;
-  mat.uniforms.uSkyExposure = uniform;
+  mat.uniforms.uSkyExposure = uniforms.uSkyExposure;
+  mat.uniforms.uNightFactor = uniforms.uNightFactor;
+  mat.uniforms.uMoonDir = uniforms.uMoonDir;
+  mat.uniforms.uShowMoon = uniforms.uShowMoon;
+
+  const nightHeader = `
+uniform float uSkyExposure;
+uniform float uNightFactor;
+uniform vec3 uMoonDir;
+uniform float uShowMoon;
+
+float w34Hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+float w34Noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = w34Hash(i);
+  float b = w34Hash(i + vec2(1.0, 0.0));
+  float c = w34Hash(i + vec2(0.0, 1.0));
+  float d = w34Hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+float w34NightClouds(vec3 d) {
+  if (d.y <= 0.02) return 0.0;
+  vec2 uv = d.xz / (d.y + 0.16) * 0.65;
+  float n = w34Noise(uv * 1.4) * 0.55
+          + w34Noise(uv * 3.1 + vec2(4.2, -1.7)) * 0.30
+          + w34Noise(uv * 6.4 + vec2(-2.3, 5.1)) * 0.15;
+  return smoothstep(0.46, 0.78, n) * smoothstep(0.02, 0.18, d.y) * smoothstep(0.88, 0.25, d.y);
+}
+`;
+
+  const nightReplace = `{
+  vec3 finalCol = texColor * uSkyExposure;
+  if (uNightFactor > 0.001) {
+    vec3 vDir = normalize(vWorldPosition);
+    float elev = clamp(vDir.y, 0.0, 1.0);
+    // Deep Jaipur midnight-indigo zenith -> royal navy -> moody violet -> warm sodium city dome
+    vec3 zenithCol  = vec3(0.0045, 0.0095, 0.029);
+    vec3 midSkyCol  = vec3(0.011,  0.021,  0.056);
+    vec3 plumBand   = vec3(0.032,  0.020,  0.042);
+    vec3 sodiumDome = vec3(0.092,  0.040,  0.017);
+
+    vec3 nightSky = mix(midSkyCol, zenithCol, smoothstep(0.16, 0.72, elev));
+    nightSky = mix(plumBand, nightSky, smoothstep(0.05, 0.22, elev));
+    float horizonGlow = pow(1.0 - elev, 6.2);
+    nightSky = mix(nightSky, sodiumDome, clamp(horizonGlow * 0.88, 0.0, 1.0));
+
+    // Subtle wispy night clouds catching Jaipur's warm sodium underglow + cool moonlight
+    float cMask = w34NightClouds(vDir);
+    if (cMask > 0.001) {
+      float lowWeight = pow(1.0 - elev, 2.6);
+      vec3 cloudCol = mix(vec3(0.024, 0.040, 0.082), vec3(0.088, 0.044, 0.021), lowWeight);
+      nightSky = mix(nightSky, cloudCol, cMask * 0.45);
+    }
+
+    // Luminous moon disc + soft atmospheric Mie halo
+    float mDot = max(dot(vDir, normalize(uMoonDir)), 0.0);
+    vec3 moonAura = vec3(0.09, 0.14, 0.26) * pow(mDot, 10.0)
+                  + vec3(0.24, 0.34, 0.52) * pow(mDot, 96.0);
+    nightSky += moonAura * (0.45 + 0.55 * uShowMoon);
+    if (uShowMoon > 0.5) {
+      float moonDisc = smoothstep(0.99935, 0.99968, mDot);
+      nightSky += vec3(1.75, 1.85, 2.02) * moonDisc;
+    }
+
+    finalCol += nightSky * uNightFactor;
+  }
+  gl_FragColor = vec4( finalCol, 1.0 );
+}`;
+
   mat.fragmentShader =
-    `uniform float uSkyExposure;\n` +
+    nightHeader +
     mat.fragmentShader.replace(
       "gl_FragColor = vec4( texColor, 1.0 );",
-      "gl_FragColor = vec4( texColor * uSkyExposure, 1.0 );",
+      nightReplace,
     );
   mat.needsUpdate = true;
-  return uniform;
+  return uniforms;
 }
 
 export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3): SkySystem {
@@ -604,15 +693,15 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   const sky = new Sky();
   sky.scale.setScalar(450000);
   (sky.material.uniforms.showSunDisc.value as number) = 1;
-  const skyExpUniform = attachSkyExposureUniform(sky, 0.22);
+  const skyNightU = attachNightSkyAtmosphere(sky, 0.22, true);
   group.add(sky);
 
-  // dedicated env scene: same sky parameters, slightly brighter exposure for PMREM IBL
+  // dedicated env scene: same sky parameters + urban night dome for rich night IBL
   const envScene = new THREE.Scene();
   const envSky = new Sky();
   envSky.scale.setScalar(450000);
   (envSky.material.uniforms.showSunDisc.value as number) = 0;
-  const envSkyExpUniform = attachSkyExposureUniform(envSky, 0.34);
+  const envSkyNightU = attachNightSkyAtmosphere(envSky, 0.34, false);
   envScene.add(envSky);
 
   // --- lights ---
@@ -638,27 +727,79 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   const hemi = new THREE.HemisphereLight(0xffe2be, 0x3b2c22, 0.62);
   group.add(hemi);
 
-  // --- stars (2000 pts, radius 3500 dome, opacity = night factor) ---
+  // --- W34 crisp anti-aliased stars (1400 pts, horizon light-pollution extinction) ---
+  const STAR_COUNT = 1400;
   const starGeo = new THREE.BufferGeometry();
-  const starPos = new Float32Array(2000 * 3);
-  for (let i = 0; i < 2000; i++) {
-    const u = Math.random();
-    const v = Math.random() * 0.9 + 0.05; // keep above horizon-ish
-    const theta = u * Math.PI * 2;
-    const phi = Math.acos(2 * v - 1);
-    const r = 3500;
-    starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    starPos[i * 3 + 1] = Math.abs(r * Math.cos(phi)) + 60;
-    starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+  const starPos = new Float32Array(STAR_COUNT * 3);
+  const starSize = new Float32Array(STAR_COUNT);
+  const starColor = new Float32Array(STAR_COUNT * 3);
+  const starPalette = [
+    [0.78, 0.88, 1.0],
+    [0.94, 0.96, 1.0],
+    [1.0, 0.91, 0.78],
+  ];
+  // Deterministic PRNG for stable starfield across runs
+  let sSeed = 340917;
+  const sRand = () => {
+    sSeed = (sSeed * 1664525 + 1013904223) >>> 0;
+    return sSeed / 4294967296;
+  };
+  for (let i = 0; i < STAR_COUNT; i++) {
+    const theta = sRand() * Math.PI * 2;
+    // Keep stars above 15 deg elevation so Jaipur's warm horizon glow stays clean
+    const sinElev = 0.25 + Math.pow(sRand(), 1.15) * 0.75;
+    const cosElev = Math.sqrt(Math.max(0, 1 - sinElev * sinElev));
+    const r = 3600;
+    starPos[i * 3] = r * cosElev * Math.cos(theta);
+    starPos[i * 3 + 1] = r * sinElev;
+    starPos[i * 3 + 2] = r * cosElev * Math.sin(theta);
+    starSize[i] = 1.1 + Math.pow(sRand(), 3.2) * 2.1;
+    const pal = starPalette[Math.floor(sRand() * starPalette.length)];
+    const lum = 0.45 + Math.pow(sRand(), 1.8) * 0.55;
+    starColor[i * 3] = pal[0] * lum;
+    starColor[i * 3 + 1] = pal[1] * lum;
+    starColor[i * 3 + 2] = pal[2] * lum;
   }
   starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-  const starMat = new THREE.PointsMaterial({
-    color: 0xdfe8ff,
-    size: 2.2,
-    sizeAttenuation: false,
+  starGeo.setAttribute("aSize", new THREE.BufferAttribute(starSize, 1));
+  starGeo.setAttribute("aColor", new THREE.BufferAttribute(starColor, 3));
+  const starOpacityUniform = { value: 0 };
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uOpacity: starOpacityUniform,
+    },
+    vertexShader: `
+      attribute float aSize;
+      attribute vec3 aColor;
+      varying vec3 vColor;
+      varying float vElev;
+      void main() {
+        vColor = aColor;
+        vElev = normalize(position).y;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = aSize;
+      }
+    `,
+    fragmentShader: `
+      uniform float uOpacity;
+      varying vec3 vColor;
+      varying float vElev;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float r2 = dot(c, c);
+        if (r2 > 0.25) discard;
+        float core = exp(-r2 * 22.0);
+        // Realistic urban light-pollution extinction near horizon
+        float horizonFade = smoothstep(0.24, 0.56, vElev);
+        float alpha = core * horizonFade * uOpacity;
+        if (alpha < 0.01) discard;
+        gl_FragColor = vec4(vColor, alpha);
+      }
+    `,
     transparent: true,
-    opacity: 0,
     depthWrite: false,
+    blending: THREE.AdditiveBlending,
     fog: false,
   });
   const stars = new THREE.Points(starGeo, starMat);
@@ -753,12 +894,16 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
       lastWrittenFog = userFogBase * currentFogScale;
       scene.fog.density = lastWrittenFog;
     }
-    starMat.opacity = smoothstep(0.32, 0.92, state.nightFactor) * 0.92;
+    starOpacityUniform.value = smoothstep(0.38, 0.95, state.nightFactor) * 0.82;
 
-    skyExpUniform.value = skyExposure;
+    skyNightU.uSkyExposure.value = skyExposure;
+    skyNightU.uNightFactor.value = smoothstep(0.08, 0.88, state.nightFactor);
+    skyNightU.uMoonDir.value.copy(state.sunDir);
     // Keep PMREM environment slightly brighter than the visual dome so IBL
-    // reflections on buildings/water remain natural.
-    envSkyExpUniform.value = Math.min(1.0, skyExposure * 1.65);
+    // reflections on buildings, roads, and Jal Mahal water remain rich at night.
+    envSkyNightU.uSkyExposure.value = Math.min(1.0, skyExposure * 1.65);
+    envSkyNightU.uNightFactor.value = smoothstep(0.08, 0.88, state.nightFactor) * 1.25;
+    envSkyNightU.uMoonDir.value.copy(state.sunDir);
 
     for (const s of [sky, envSky]) {
       const u = s.material.uniforms;
