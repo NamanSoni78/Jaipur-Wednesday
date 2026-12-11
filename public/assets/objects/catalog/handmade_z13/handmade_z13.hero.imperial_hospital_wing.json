@@ -1,0 +1,784 @@
+{
+  "id": "handmade_z13.hero.imperial_hospital_wing",
+  "label": "Imperial Hospital 3F Pharmacy & Surgical Wing",
+  "category": "handmade_z13",
+  "tags": [
+    "class:hero",
+    "civic",
+    "hospital",
+    "z13"
+  ],
+  "bbox": [
+    10.4,
+    9.8,
+    7.4
+  ],
+  "materials": [
+    {
+      "tex": "theme/plaster_lime_white_fresh",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/stone_granite_grey_polished",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.85
+    },
+    {
+      "tex": "theme/roof_tar_gravel_fresh",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/plaster_mint_civil",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c0ecff",
+      "roughness": 0.12,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.52,
+      "emissive": "#d6ecff",
+      "emissiveIntensity": 2.1
+    },
+    {
+      "tex": "theme/fabric_striped_green_white",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.1,
+      "emissive": "#d6ecff",
+      "emissiveIntensity": 2.5,
+      "tex": "signage/biz_doctor_a"
+    },
+    {
+      "tex": "theme/concrete_precast_clean",
+      "color": "#1d2228",
+      "roughness": 0.44,
+      "metalness": 0.1
+    },
+    {
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#c8d0d6",
+      "roughness": 0.28,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "imperial_annex_white",
+      "partColors": [
+        "#ece8de",
+        "#52565a",
+        "#c8d0d6",
+        "#ffffff",
+        "#ffffff",
+        "#c0ecff",
+        "#ffffff",
+        "#ffffff",
+        "#1d2228",
+        "#c8d0d6"
+      ]
+    },
+    {
+      "name": "imperial_annex_cream",
+      "partColors": [
+        "#dfd3bc",
+        "#52565a",
+        "#b8c8c8",
+        "#ffffff",
+        "#ffffff",
+        "#c0ecff",
+        "#ffffff",
+        "#ffffff",
+        "#1d2228",
+        "#c8d0d6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        10.32,
+        0.35,
+        6.67
+      ],
+      "pos": [
+        0,
+        0.175,
+        -0.305
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        10.24,
+        7.25,
+        6.55
+      ],
+      "pos": [
+        0,
+        3.975,
+        -0.345
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        10.34,
+        0.16,
+        6.65
+      ],
+      "pos": [
+        0,
+        7.68,
+        -0.345
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        10.24,
+        0.69,
+        0.18
+      ],
+      "pos": [
+        0,
+        8.105,
+        2.84
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        10.24,
+        0.69,
+        0.18
+      ],
+      "pos": [
+        0,
+        8.105,
+        -3.53
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.69,
+        6.19
+      ],
+      "pos": [
+        -5.03,
+        8.105,
+        -0.345
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.813,
+        1.997,
+        0.08
+      ],
+      "pos": [
+        -3.263,
+        1.348,
+        2.96
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        2.933,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        -3.263,
+        2.397,
+        2.98
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        2.813,
+        1.997,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        1.348,
+        2.97
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.913,
+        0.24,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.467,
+        3.03
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        2.813,
+        1.997,
+        0.09
+      ],
+      "pos": [
+        3.263,
+        1.348,
+        2.97
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.913,
+        0.24,
+        0.22
+      ],
+      "pos": [
+        3.263,
+        2.467,
+        3.03
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        8.602,
+        0.52,
+        0.12
+      ],
+      "pos": [
+        0,
+        2.827,
+        3.03
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        10.06,
+        0.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        2.397,
+        3.29
+      ],
+      "mat": 6,
+      "rot": [
+        18,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.65
+      ],
+      "pos": [
+        -4.82,
+        2.277,
+        3.25
+      ],
+      "mat": 9,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        8.806,
+        0.12,
+        0.73
+      ],
+      "pos": [
+        0,
+        2.827,
+        3.295
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        8.806,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0,
+        3.687,
+        3.62
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        8.806,
+        0.42,
+        0.1
+      ],
+      "pos": [
+        0,
+        3.097,
+        3.61
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.85,
+        0.07
+      ],
+      "pos": [
+        -4.353,
+        3.267,
+        3.62
+      ],
+      "mat": 9,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.85,
+        0.07
+      ],
+      "pos": [
+        -2.202,
+        3.267,
+        3.62
+      ],
+      "mat": 9,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        1.15,
+        0.08
+      ],
+      "pos": [
+        -3.277,
+        4.023,
+        2.96
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.1,
+        0.34
+      ],
+      "pos": [
+        -3.277,
+        4.653,
+        3.1
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        1.15,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        4.023,
+        2.96
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.1,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        4.653,
+        3.1
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        1.15,
+        0.08
+      ],
+      "pos": [
+        3.277,
+        4.023,
+        2.96
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.1,
+        0.34
+      ],
+      "pos": [
+        3.277,
+        4.653,
+        3.1
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        8.806,
+        0.12,
+        0.73
+      ],
+      "pos": [
+        0,
+        5.243,
+        3.295
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        8.806,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0,
+        6.103,
+        3.62
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        8.806,
+        0.42,
+        0.1
+      ],
+      "pos": [
+        0,
+        5.513,
+        3.61
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.85,
+        0.07
+      ],
+      "pos": [
+        -4.353,
+        5.683,
+        3.62
+      ],
+      "mat": 9,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.85,
+        0.07
+      ],
+      "pos": [
+        -2.202,
+        5.683,
+        3.62
+      ],
+      "mat": 9,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        1.15,
+        0.08
+      ],
+      "pos": [
+        -3.277,
+        6.44,
+        2.96
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.1,
+        0.34
+      ],
+      "pos": [
+        -3.277,
+        7.07,
+        3.1
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        1.15,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        6.44,
+        2.96
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.1,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        7.07,
+        3.1
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        1.15,
+        0.08
+      ],
+      "pos": [
+        3.277,
+        6.44,
+        2.96
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.1,
+        0.34
+      ],
+      "pos": [
+        3.277,
+        7.07,
+        3.1
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        1.25,
+        2.0
+      ],
+      "pos": [
+        -3.72,
+        8.385,
+        -2.27
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.26,
+        0.1,
+        2.16
+      ],
+      "pos": [
+        -3.72,
+        9.06,
+        -2.27
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.46,
+        0.48,
+        1.15
+      ],
+      "pos": [
+        4.27,
+        8.335,
+        -2.67
+      ],
+      "mat": 8,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.24,
+        0.08
+      ],
+      "pos": [
+        4.27,
+        8.95,
+        -2.67
+      ],
+      "mat": 9,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        10.32,
+        0.35,
+        6.67
+      ],
+      "pos": [
+        0,
+        0.175,
+        -0.305
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        10.24,
+        7.25,
+        6.55
+      ],
+      "pos": [
+        0,
+        3.975,
+        -0.345
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        10.32,
+        0.35,
+        6.67
+      ],
+      "pos": [
+        0,
+        0.175,
+        -0.305
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        10.24,
+        7.25,
+        6.55
+      ],
+      "pos": [
+        0,
+        3.975,
+        -0.345
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "3-storey surgical & 24-hour pharmacy annex wing for Imperial Hospital and Research Center (c4_10)."
+}

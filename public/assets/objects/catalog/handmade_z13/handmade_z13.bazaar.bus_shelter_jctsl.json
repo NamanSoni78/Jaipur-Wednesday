@@ -1,0 +1,319 @@
+{
+  "id": "handmade_z13.bazaar.bus_shelter_jctsl",
+  "label": "JCTSL Sikar Road Bus Shelter & Route Board",
+  "category": "handmade_z13",
+  "tags": [
+    "class:detail",
+    "street",
+    "bazaar",
+    "z13"
+  ],
+  "bbox": [
+    5.2,
+    2.85,
+    2.1
+  ],
+  "materials": [
+    {
+      "tex": "theme/metal_gi_corrugated_blue",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "theme/stone_kota_brown_matte",
+      "color": "#ffffff",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#8a929a",
+      "roughness": 0.4,
+      "metalness": 0.8
+    },
+    {
+      "color": "#f4e8d4",
+      "roughness": 0.45,
+      "metalness": 0.1,
+      "emissive": "#ffaa44",
+      "emissiveIntensity": 1.5,
+      "tex": "signage/biz_acrylic_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.1,
+      "emissive": "#d6ecff",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "jctsl_blue_jaipur",
+      "partColors": [
+        "#3b6ca8",
+        "#87715d",
+        "#8a929a",
+        "#f4e8d4",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "jaipur_pink_shelter",
+      "partColors": [
+        "#df8b9b",
+        "#87715d",
+        "#8a929a",
+        "#f4e8d4",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "lowfloor_green",
+      "partColors": [
+        "#2e7356",
+        "#87715d",
+        "#8a929a",
+        "#f4e8d4",
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        5.1,
+        0.14,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        2.5
+      ],
+      "pos": [
+        -2.35,
+        1.32,
+        -0.78
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        2.5
+      ],
+      "pos": [
+        -2.35,
+        1.32,
+        0.78
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        5.12,
+        0.1,
+        2.04
+      ],
+      "pos": [
+        0,
+        2.66,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        4.5,
+        1.45,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.5,
+        -0.82
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.8,
+        0.44,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.52,
+        -0.35
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0,
+        2.5,
+        0.0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        5.1,
+        0.14,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        5.12,
+        0.1,
+        2.04
+      ],
+      "pos": [
+        0,
+        2.66,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        4.5,
+        1.45,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.5,
+        -0.82
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.8,
+        0.44,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.52,
+        -0.35
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        5.1,
+        0.14,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        5.12,
+        0.1,
+        2.04
+      ],
+      "pos": [
+        0,
+        2.66,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        4.5,
+        1.45,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.5,
+        -0.82
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.8,
+        0.44,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.52,
+        -0.35
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Jaipur JCTSL bus shelter with route board, steel bench, corrugated roof, and cool LED tubelight for Vidyadhar Nagar Rd & Kanwatia Circle."
+}

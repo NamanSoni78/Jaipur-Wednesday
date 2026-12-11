@@ -1,0 +1,548 @@
+{
+  "id": "handmade_z13.hero.imperial_hospital_main",
+  "label": "Imperial Hospital & Research Center Main Block",
+  "category": "handmade_z13",
+  "tags": [
+    "class:hero",
+    "civic",
+    "hospital",
+    "z13"
+  ],
+  "bbox": [
+    13.8,
+    11.4,
+    9.0
+  ],
+  "materials": [
+    {
+      "tex": "theme/plaster_chuna_fresh",
+      "color": "#f0e8da",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/stone_granite_grey_polished",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/plaster_mint_civil",
+      "color": "#c8d4c8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b8e4f8",
+      "roughness": 0.12,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.5,
+      "emissive": "#d6ecff",
+      "emissiveIntensity": 1.8
+    },
+    {
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#c0c8ce",
+      "roughness": 0.32,
+      "metalness": 0.82
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.1,
+      "emissive": "#d6ecff",
+      "emissiveIntensity": 2.4,
+      "tex": "signage/biz_doctor_a"
+    },
+    {
+      "color": "#d82828",
+      "roughness": 0.45,
+      "metalness": 0.1,
+      "emissive": "#ff3030",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "tex": "theme/concrete_precast_clean",
+      "color": "#20262c",
+      "roughness": 0.45,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "imperial_cream_mint",
+      "partColors": [
+        "#f0e8da",
+        "#505458",
+        "#c8d4c8",
+        "#b8e4f8",
+        "#c0c8ce",
+        "#ffffff",
+        "#d82828",
+        "#20262c"
+      ]
+    },
+    {
+      "name": "shastri_white_teal",
+      "partColors": [
+        "#f2eee6",
+        "#505458",
+        "#88b2b4",
+        "#b8e4f8",
+        "#c0c8ce",
+        "#ffffff",
+        "#d82828",
+        "#20262c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        13.64,
+        0.45,
+        7.3
+      ],
+      "pos": [
+        0,
+        0.225,
+        -0.7
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        13.56,
+        8.7,
+        7.2
+      ],
+      "pos": [
+        0,
+        4.8,
+        -0.7
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        5.6,
+        2.8,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.85,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        6.4,
+        0.34,
+        1.45
+      ],
+      "pos": [
+        0,
+        3.45,
+        3.62
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        3.0
+      ],
+      "pos": [
+        -2.9,
+        1.85,
+        4.18
+      ],
+      "mat": 2,
+      "seg": 10,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        5.8,
+        0.72,
+        0.18
+      ],
+      "pos": [
+        0,
+        4.02,
+        4.28
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.85,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0,
+        4.02,
+        4.36
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.85,
+        0.2
+      ],
+      "pos": [
+        0,
+        4.02,
+        4.36
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        -4.8,
+        4.9,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        -2.4,
+        4.9,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        4.9,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        2.4,
+        4.9,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        4.8,
+        4.9,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        13.6,
+        0.14,
+        0.42
+      ],
+      "pos": [
+        0,
+        5.65,
+        3.1
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        -4.8,
+        7.8,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        -2.4,
+        7.8,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        7.8,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        2.4,
+        7.8,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.75,
+        1.35,
+        0.08
+      ],
+      "pos": [
+        4.8,
+        7.8,
+        2.94
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        13.6,
+        0.14,
+        0.42
+      ],
+      "pos": [
+        0,
+        8.55,
+        3.1
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        13.64,
+        0.78,
+        0.22
+      ],
+      "pos": [
+        0,
+        9.54,
+        2.8
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        6.8,
+        1.15,
+        0.22
+      ],
+      "pos": [
+        0,
+        10.52,
+        2.8
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.32,
+        0.26
+      ],
+      "pos": [
+        -2.5,
+        10.52,
+        2.86
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        1.05,
+        0.26
+      ],
+      "pos": [
+        -2.5,
+        10.52,
+        2.86
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.62,
+        0.64,
+        1.45
+      ],
+      "pos": [
+        4.6,
+        9.9,
+        -2.9
+      ],
+      "mat": 7,
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        1.1,
+        1.4
+      ],
+      "pos": [
+        -4.2,
+        9.72,
+        -2.8
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        13.64,
+        0.45,
+        7.3
+      ],
+      "pos": [
+        0,
+        0.225,
+        -0.7
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        13.56,
+        8.7,
+        7.2
+      ],
+      "pos": [
+        0,
+        4.8,
+        -0.7
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        13.64,
+        0.45,
+        7.3
+      ],
+      "pos": [
+        0,
+        0.225,
+        -0.7
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        13.56,
+        8.7,
+        7.2
+      ],
+      "pos": [
+        0,
+        4.8,
+        -0.7
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Hero 3-storey main block for Imperial Hospital and Research Center near Kanwatia Circle (c4_10) with ambulance portico, glazed lobby, illuminated red-cross signage, and rooftop VRF/tank bank."
+}
