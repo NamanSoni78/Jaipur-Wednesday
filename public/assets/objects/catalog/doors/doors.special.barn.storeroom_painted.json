@@ -1,0 +1,310 @@
+{
+  "id": "doors.special.barn.storeroom_painted",
+  "label": "Painted Timber Storeroom Plank Door",
+  "category": "doors",
+  "tags": [
+    "special",
+    "barn",
+    "storeroom",
+    "residential",
+    "painted",
+    "wood",
+    "class:default"
+  ],
+  "bbox": [
+    0.96,
+    2.04,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "doors/paint_peeling_a",
+      "color": "#527a8c",
+      "roughness": 0.72,
+      "metalness": 0.05
+    },
+    {
+      "tex": "doors/barn_planks_a",
+      "color": "#7d6448",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#303338",
+      "roughness": 0.7,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "peeling_blue",
+      "partColors": [
+        "#527a8c",
+        "#7d6448",
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4c785c",
+        "#7d6448",
+        null
+      ]
+    },
+    {
+      "name": "sunbaked_ochre",
+      "partColors": [
+        "#b88c48",
+        "#755c3e",
+        null
+      ]
+    },
+    {
+      "name": "chuna_grey",
+      "partColors": [
+        "#b5b0a6",
+        "#786e62",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.04,
+        0.1
+      ],
+      "pos": [
+        -0.445,
+        1.02,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.07,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.005,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        1.96,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.11,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.72,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.11,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.042,
+        0.014
+      ],
+      "pos": [
+        -0.28,
+        1.72,
+        0.044
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.042,
+        0.014
+      ],
+      "pos": [
+        -0.28,
+        0.28,
+        0.044
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.032,
+        0.022
+      ],
+      "pos": [
+        0.31,
+        0.98,
+        0.038
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.04,
+        0.1
+      ],
+      "pos": [
+        -0.445,
+        1.02,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.07,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.005,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        1.96,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.11,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.72,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.032,
+        0.022
+      ],
+      "pos": [
+        0.31,
+        0.98,
+        0.038
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        2.04,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        1.96,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        0.015
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.4,
+      1.72,
+      0.04
+    ],
+    "latch": [
+      0.31,
+      0.98,
+      0.044
+    ]
+  },
+  "notes": "Compact painted timber-plank storeroom and terrace mumty door with peeling enamel, two horizontal ledgers, and iron strap hinges + aldrop latch."
+}

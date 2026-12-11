@@ -1,0 +1,337 @@
+{
+  "id": "doors.special.security.diamond_mesh",
+  "label": "Diamond-Mesh Steel Security Door",
+  "category": "doors",
+  "tags": [
+    "special",
+    "security",
+    "mesh",
+    "commercial",
+    "residential",
+    "steel",
+    "class:default"
+  ],
+  "bbox": [
+    1.04,
+    2.14,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#5a6268",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "doors/grill_diamond_cutout",
+      "color": "#464d52",
+      "roughness": 0.54,
+      "metalness": 0.78,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#2e3136",
+      "roughness": 0.62,
+      "metalness": 0.82
+    }
+  ],
+  "variants": [
+    {
+      "name": "steel_grey",
+      "partColors": [
+        "#5a6268",
+        "#464d52",
+        null
+      ]
+    },
+    {
+      "name": "oxide_brown",
+      "partColors": [
+        "#6e4236",
+        "#543127",
+        null
+      ]
+    },
+    {
+      "name": "bazaar_blue",
+      "partColors": [
+        "#456a80",
+        "#325061",
+        null
+      ]
+    },
+    {
+      "name": "olive_green",
+      "partColors": [
+        "#49664d",
+        "#364d39",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.14,
+        0.1
+      ],
+      "pos": [
+        -0.4875,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.065,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.1075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.05,
+        0.042
+      ],
+      "pos": [
+        -0.42,
+        1.025,
+        0.012
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.07,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        2.015,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.07,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.28,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        1.7
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.014
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.034,
+        0.024
+      ],
+      "pos": [
+        0.36,
+        1.0,
+        0.042
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.16,
+        0.026
+      ],
+      "pos": [
+        0.4,
+        0.86,
+        0.042
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.14,
+        0.1
+      ],
+      "pos": [
+        -0.4875,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.065,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.1075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.28,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        1.74
+      ],
+      "pos": [
+        0.0,
+        1.13,
+        0.014
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.14,
+        0.1
+      ],
+      "pos": [
+        -0.485,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.07,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.105,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.88,
+        1.96
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.014
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.45,
+      0.45,
+      0.03
+    ],
+    "handle": [
+      0.4,
+      0.86,
+      0.048
+    ]
+  },
+  "notes": "Expanded diamond-mesh MS security door with solid steel lower kickplate, welded angle frame, and forged iron slide bolt. Common on shop backdoors and ground-floor flats."
+}

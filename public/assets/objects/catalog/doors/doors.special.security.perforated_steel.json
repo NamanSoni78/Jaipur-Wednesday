@@ -1,0 +1,378 @@
+{
+  "id": "doors.special.security.perforated_steel",
+  "label": "Perforated Pressed-Steel Safety Door",
+  "category": "doors",
+  "tags": [
+    "special",
+    "security",
+    "apartment",
+    "modern",
+    "steel",
+    "class:default"
+  ],
+  "bbox": [
+    1.04,
+    2.14,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#c8c2b4",
+      "roughness": 0.46,
+      "metalness": 0.68
+    },
+    {
+      "tex": "doors/steel_mesh_cutout",
+      "color": "#8f8a80",
+      "roughness": 0.5,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#cfd5d9",
+      "roughness": 0.28,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#c8c2b4",
+        "#8f8a80",
+        null
+      ]
+    },
+    {
+      "name": "charcoal_grey",
+      "partColors": [
+        "#3f4348",
+        "#2b2e32",
+        null
+      ]
+    },
+    {
+      "name": "teak_brown",
+      "partColors": [
+        "#664838",
+        "#4a3428",
+        null
+      ]
+    },
+    {
+      "name": "steel_blue",
+      "partColors": [
+        "#536c7d",
+        "#3c505e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.14,
+        0.1
+      ],
+      "pos": [
+        -0.4875,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.065,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.1075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        2.05,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.025,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        0.032
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.032
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.032
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.025,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        1.89,
+        0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.025,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.025,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.89,
+        0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.025,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.032
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.026,
+        0.028
+      ],
+      "pos": [
+        0.35,
+        1.02,
+        0.044
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        1.54,
+        0.034
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.14,
+        0.1
+      ],
+      "pos": [
+        -0.4875,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        0.065,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.1075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        2.05,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.025,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.62,
+        1.48
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.032
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          9
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        2.14,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.64,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.052
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          9
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.45,
+      0.45,
+      0.03
+    ],
+    "handle": [
+      0.35,
+      1.02,
+      0.05
+    ]
+  },
+  "notes": "Pressed-steel apartment security door featuring three recessed perforated ventilation bays, stainless steel lever handle, and central door viewer."
+}

@@ -1,0 +1,499 @@
+{
+  "id": "doors.special.sliding.fluted_modern",
+  "label": "Fluted-Glass Modern Teak Sliding Door",
+  "category": "doors",
+  "tags": [
+    "special",
+    "sliding",
+    "glass",
+    "modern",
+    "interior",
+    "wood",
+    "class:default"
+  ],
+  "bbox": [
+    1.9,
+    2.26,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "doors/teak_dark_a",
+      "color": "#6e482c",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/glass_fluted_a",
+      "color": "#dce9ec",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.56,
+      "side": "double"
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#26282c",
+      "roughness": 0.42,
+      "metalness": 0.86
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#d9b452",
+      "roughness": 0.36,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "espresso_teak",
+      "partColors": [
+        "#6e482c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "honey_teak",
+      "partColors": [
+        "#b88450",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "matte_black_oak",
+      "partColors": [
+        "#2c2c2e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sage_painted",
+      "partColors": [
+        "#6c8070",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.1,
+        0.04
+      ],
+      "pos": [
+        -0.8125,
+        1.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.1,
+        0.04
+      ],
+      "pos": [
+        0.0725,
+        1.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.81,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        -0.37,
+        2.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.81,
+        0.12,
+        0.04
+      ],
+      "pos": [
+        -0.37,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.9,
+        0.036
+      ],
+      "pos": [
+        -0.37,
+        1.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.81,
+        0.032,
+        0.036
+      ],
+      "pos": [
+        -0.37,
+        1.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.81,
+        1.9
+      ],
+      "pos": [
+        -0.37,
+        1.07,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.42,
+        0.026
+      ],
+      "pos": [
+        0.068,
+        1.07,
+        0.032
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.045,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.032
+      ],
+      "pos": [
+        -0.8096,
+        2.18,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.032
+      ],
+      "pos": [
+        -0.2699,
+        2.18,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.032
+      ],
+      "pos": [
+        0.2699,
+        2.18,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.032
+      ],
+      "pos": [
+        0.8096,
+        2.18,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.06,
+        0.024
+      ],
+      "pos": [
+        -0.905,
+        2.18,
+        0.024
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.044,
+        0.016
+      ],
+      "pos": [
+        -0.69,
+        2.218,
+        0.024
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.258,
+        0.01
+      ],
+      "pos": [
+        -0.69,
+        2.099,
+        0.026
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.044,
+        0.016
+      ],
+      "pos": [
+        -0.05,
+        2.218,
+        0.024
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.258,
+        0.01
+      ],
+      "pos": [
+        -0.05,
+        2.099,
+        0.026
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.1,
+        0.04
+      ],
+      "pos": [
+        -0.8125,
+        1.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.1,
+        0.04
+      ],
+      "pos": [
+        0.0725,
+        1.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.81,
+        0.08,
+        0.04
+      ],
+      "pos": [
+        -0.37,
+        2.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.81,
+        0.12,
+        0.04
+      ],
+      "pos": [
+        -0.37,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.81,
+        1.9
+      ],
+      "pos": [
+        -0.37,
+        1.07,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.042,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        2.1,
+        0.04
+      ],
+      "pos": [
+        -0.37,
+        1.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        1.88
+      ],
+      "pos": [
+        -0.37,
+        1.07,
+        0.023
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.045,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "trackCenter": [
+      0.0,
+      2.18,
+      0.024
+    ],
+    "handle": [
+      0.068,
+      1.07,
+      0.036
+    ]
+  },
+  "notes": "Modern slim-stile teak sliding door fitted with translucent vertical fluted glass, matte black steel overhead track, and elongated brass pull bar. Seen in contemporary C-Scheme and Vaishali Nagar cafes and apartments."
+}

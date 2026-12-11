@@ -1,0 +1,366 @@
+{
+  "id": "doors.special.fire.coldroom_latch",
+  "label": "Cold-Room Insulated Heavy-Latch Door",
+  "category": "doors",
+  "tags": [
+    "special",
+    "fire_exit",
+    "commercial",
+    "industrial",
+    "cold_room",
+    "steel",
+    "class:default"
+  ],
+  "bbox": [
+    1.18,
+    2.2,
+    0.32
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#cfd6db",
+      "roughness": 0.28,
+      "metalness": 0.92
+    },
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#e4e8eb",
+      "roughness": 0.34,
+      "metalness": 0.55
+    },
+    {
+      "color": "#202224",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#3a3e44",
+      "roughness": 0.4,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "hygienic_white",
+      "partColors": [
+        null,
+        "#e4e8eb",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "brushed_steel",
+      "partColors": [
+        null,
+        "#c6cdd2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dairy_blue",
+      "partColors": [
+        null,
+        "#b8cedb",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.2,
+        0.16
+      ],
+      "pos": [
+        -0.54,
+        1.1,
+        -0.02
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.1,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        2.15,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        2.08,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        2.04,
+        0.095
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.052
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.24,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.1
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.26,
+        0.036
+      ],
+      "pos": [
+        0.42,
+        1.04,
+        0.108
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.22,
+        0.048
+      ],
+      "pos": [
+        0.42,
+        1.04,
+        0.132
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.075,
+        0.05
+      ],
+      "pos": [
+        -0.46,
+        0.42,
+        0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.075,
+        0.05
+      ],
+      "pos": [
+        -0.46,
+        1.68,
+        0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        1.68,
+        0.102
+      ],
+      "mat": 3,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.2,
+        0.16
+      ],
+      "pos": [
+        -0.54,
+        1.1,
+        -0.02
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.1,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        2.15,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        2.04,
+        0.095
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.052
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.24,
+        0.05
+      ],
+      "pos": [
+        0.42,
+        1.04,
+        0.12
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.075,
+        0.05
+      ],
+      "pos": [
+        -0.46,
+        1.68,
+        0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.075,
+        0.05
+      ],
+      "pos": [
+        -0.46,
+        0.42,
+        0.095
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        2.2,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        2.04,
+        0.095
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.052
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.26,
+        0.05
+      ],
+      "pos": [
+        0.42,
+        1.04,
+        0.12
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "latch": [
+      0.42,
+      1.04,
+      0.15
+    ],
+    "hingeL": [
+      -0.46,
+      1.68,
+      0.1
+    ]
+  },
+  "notes": "Thick 10cm PUF-insulated walk-in cold-room door with black neoprene perimeter gasket, oversized rising-cam offset hinges, heavy chrome cam-action lever latch, and dial thermometer. Used in Jaipur dairies, hotel kitchens, and cold storages."
+}

@@ -1,0 +1,485 @@
+{
+  "id": "doors.special.sliding.frosted_glass",
+  "label": "Sheesham Sliding Door with Frosted Glass Panes",
+  "category": "doors",
+  "tags": [
+    "special",
+    "sliding",
+    "glass",
+    "interior",
+    "modern",
+    "wood",
+    "class:default"
+  ],
+  "bbox": [
+    1.86,
+    2.24,
+    0.13
+  ],
+  "materials": [
+    {
+      "tex": "doors/sheesham_wood_a",
+      "color": "#9c6640",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/glass_frosted_a",
+      "color": "#e6f0f4",
+      "roughness": 0.12,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.48,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#cfd5d9",
+      "roughness": 0.28,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_sheesham",
+      "partColors": [
+        "#9c6640",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_walnut",
+      "partColors": [
+        "#5c3b24",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "matte_white",
+      "partColors": [
+        "#e8e4dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal_ash",
+      "partColors": [
+        "#3f4246",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.08,
+        0.042
+      ],
+      "pos": [
+        -0.78,
+        1.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.08,
+        0.042
+      ],
+      "pos": [
+        0.06,
+        1.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.11,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        2.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.14,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.045,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        0.6,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.045,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        1.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.045,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        1.52,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        1.83
+      ],
+      "pos": [
+        -0.36,
+        1.055,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.24,
+        0.026
+      ],
+      "pos": [
+        0.055,
+        1.04,
+        0.032
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.045,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.032
+      ],
+      "pos": [
+        -0.792,
+        2.16,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.032
+      ],
+      "pos": [
+        0.792,
+        2.16,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.06,
+        0.024
+      ],
+      "pos": [
+        -0.885,
+        2.16,
+        0.024
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.044,
+        0.016
+      ],
+      "pos": [
+        -0.66,
+        2.198,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.258,
+        0.01
+      ],
+      "pos": [
+        -0.66,
+        2.079,
+        0.026
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.044,
+        0.016
+      ],
+      "pos": [
+        -0.06,
+        2.198,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.258,
+        0.01
+      ],
+      "pos": [
+        -0.06,
+        2.079,
+        0.026
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.08,
+        0.042
+      ],
+      "pos": [
+        -0.78,
+        1.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.08,
+        0.042
+      ],
+      "pos": [
+        0.06,
+        1.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.11,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        2.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.14,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.045,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        1.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        1.83
+      ],
+      "pos": [
+        -0.36,
+        1.055,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.045,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        2.08,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        1.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        1.76
+      ],
+      "pos": [
+        -0.36,
+        1.06,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.045,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "trackCenter": [
+      0.0,
+      2.16,
+      0.024
+    ],
+    "handle": [
+      0.055,
+      1.04,
+      0.036
+    ]
+  },
+  "notes": "Contemporary Jaipur apartment Sheesham sliding door divided into four frosted-glass horizontal lites, hung on a brushed stainless steel overhead rail with matching rectangular pull."
+}

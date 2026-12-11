@@ -1,0 +1,407 @@
+{
+  "id": "doors.special.jaali.mosquito_backed",
+  "label": "Teak Jaali Door with Mosquito Mesh Backing",
+  "category": "doors",
+  "tags": [
+    "special",
+    "jaali",
+    "residential",
+    "exterior",
+    "mosquito",
+    "wood",
+    "class:default"
+  ],
+  "bbox": [
+    1.04,
+    2.14,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#b07c4e",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/jaali_wood_cutout",
+      "color": "#c08c5e",
+      "roughness": 0.76,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "doors/steel_mesh_cutout",
+      "color": "#484d52",
+      "roughness": 0.55,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#cfd5d9",
+      "roughness": 0.28,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#b07c4e",
+        "#c08c5e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_polish",
+      "partColors": [
+        "#633d24",
+        "#754b2e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cream_paint",
+      "partColors": [
+        "#e0d9c8",
+        "#ece6d6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "olive_green",
+      "partColors": [
+        "#4d6b4c",
+        "#5e7d5d",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.14,
+        0.11
+      ],
+      "pos": [
+        -0.4825,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.89,
+        0.075,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        2.1025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.078,
+        2.04,
+        0.044
+      ],
+      "pos": [
+        -0.405,
+        1.02,
+        0.015
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.09,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        2.0,
+        0.015
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.08,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.015
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.18,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.015
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        1.78
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.026
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        1.78
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.004
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.16,
+        0.026
+      ],
+      "pos": [
+        0.39,
+        1.02,
+        0.044
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.24
+      ],
+      "pos": [
+        -0.3,
+        1.94,
+        0.042
+      ],
+      "mat": 3,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        2.14,
+        0.11
+      ],
+      "pos": [
+        -0.4825,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.89,
+        0.075,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        2.1025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.89,
+        0.18,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.015
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.89,
+        0.08,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.015
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        1.78
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.026
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        1.78
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.004
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          4,
+          8
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.14,
+        0.11
+      ],
+      "pos": [
+        -0.48,
+        1.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.08,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        1.96
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.45,
+      0.45,
+      0.03
+    ],
+    "handle": [
+      0.39,
+      1.02,
+      0.048
+    ]
+  },
+  "notes": "Practical Indian residential jaali outer door pairing decorative wood lattice on the exterior with fine stainless mosquito mesh backing and a spring door-closer barrel."
+}
