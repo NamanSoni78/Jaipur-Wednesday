@@ -1,0 +1,195 @@
+{
+  "id": "doors.hw.hinge.butt_ss_bb",
+  "label": "SS Ball-Bearing Butt Hinge",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "hinge",
+    "steel",
+    "commercial",
+    "modern",
+    "class:default"
+  ],
+  "bbox": [
+    0.088,
+    0.129,
+    0.02
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.24,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa0a6",
+      "roughness": 0.22,
+      "metalness": 0.94
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.0075,
+        0.0075,
+        0.125
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.064,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.006
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.006
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.124,
+        0.004
+      ],
+      "pos": [
+        -0.024,
+        0.064,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.125
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.064,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.124,
+        0.004
+      ],
+      "pos": [
+        -0.024,
+        0.064,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.126,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.064,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.086,
+        0.124,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.064,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "pivot": [
+      0.0,
+      0.064,
+      0.0
+    ]
+  },
+  "notes": "Heavy-duty 5-inch (125mm) stainless-steel twin ball-bearing butt hinge for heavy teak main doors and commercial entrances."
+}

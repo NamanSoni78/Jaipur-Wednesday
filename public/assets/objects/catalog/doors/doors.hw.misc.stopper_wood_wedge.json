@@ -1,0 +1,181 @@
+{
+  "id": "doors.hw.misc.stopper_wood_wedge",
+  "label": "Wooden Wedge Door Stopper",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "stopper",
+    "wood",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.132,
+    0.032,
+    0.046
+  ],
+  "materials": [
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#7a4c2a",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#232426",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_teak",
+      "partColors": [
+        "#7e4f2c",
+        "#242628"
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#4c2d19",
+        "#242628"
+      ]
+    },
+    {
+      "name": "painted_pine",
+      "partColors": [
+        "#b89668",
+        "#242628"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.065,
+          0.0
+        ],
+        [
+          0.065,
+          0.0
+        ],
+        [
+          0.065,
+          0.03
+        ],
+        [
+          -0.065,
+          0.005
+        ]
+      ],
+      "depth": 0.042,
+      "pos": [
+        0.0,
+        0.0,
+        -0.021
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.003,
+        0.044
+      ],
+      "pos": [
+        0.02,
+        0.002,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.003,
+        0.044
+      ],
+      "pos": [
+        -0.03,
+        0.002,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.065,
+          0.0
+        ],
+        [
+          0.065,
+          0.0
+        ],
+        [
+          0.065,
+          0.03
+        ],
+        [
+          -0.065,
+          0.005
+        ]
+      ],
+      "depth": 0.042,
+      "pos": [
+        0.0,
+        0.0,
+        -0.021
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.065,
+          0.0
+        ],
+        [
+          0.065,
+          0.0
+        ],
+        [
+          0.065,
+          0.03
+        ],
+        [
+          -0.065,
+          0.005
+        ]
+      ],
+      "depth": 0.042,
+      "pos": [
+        0.0,
+        0.0,
+        -0.021
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0.0,
+      0.001,
+      0.0
+    ]
+  },
+  "notes": "Hand-cut 130mm seasoned teak wooden door wedge stopper with twin underside rubber non-slip strips."
+}

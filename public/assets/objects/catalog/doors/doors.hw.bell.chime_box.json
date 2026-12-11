@@ -1,0 +1,248 @@
+{
+  "id": "doors.hw.bell.chime_box",
+  "label": "Vintage Wall-Mounted Ding-Dong Chime Box",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "doorbell",
+    "interior",
+    "retro",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.167,
+    0.11,
+    0.056
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4dcc8",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#b8ae98",
+      "roughness": 0.65,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "ivory_vintage",
+      "partColors": [
+        "#e4dcc8",
+        "#b8ae98",
+        "#c89d42"
+      ]
+    },
+    {
+      "name": "teak_brown",
+      "partColors": [
+        "#6b4226",
+        "#4a2c18",
+        "#d4ae4e"
+      ]
+    },
+    {
+      "name": "retro_grey",
+      "partColors": [
+        "#9aa0a6",
+        "#6c7278",
+        "#cfd4d8"
+      ]
+    },
+    {
+      "name": "mint_cream",
+      "partColors": [
+        "#c6d8cc",
+        "#94aa9c",
+        "#c89d42"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.165,
+        0.105,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.014,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.088,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.014,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.014,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.048,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.046,
+        0.02,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.024
+      ],
+      "seg": 8,
+      "pos": [
+        -0.048,
+        0.004,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.024
+      ],
+      "seg": 8,
+      "pos": [
+        0.048,
+        0.004,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.165,
+        0.105,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.052,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.046,
+        0.02,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.165,
+        0.105,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.002
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.055,
+      -0.022
+    ],
+    "soundEmit": [
+      0.0,
+      0.068,
+      0.027
+    ]
+  },
+  "notes": "Classic 1980s-90s Indian wall-mounted indoor mechanical ding-dong chime box with horizontal louver grille and brass badge."
+}

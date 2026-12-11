@@ -1,0 +1,236 @@
+{
+  "id": "doors.hw.hinge.parliament_brass",
+  "label": "Brass Wide-Throw Parliament Hinge",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "hinge",
+    "brass",
+    "heritage",
+    "french_door",
+    "class:default"
+  ],
+  "bbox": [
+    0.152,
+    0.114,
+    0.019
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#dfba5c",
+      "roughness": 0.24,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.09
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.056,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0085
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.104,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0085
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.058,
+        0.034,
+        0.005
+      ],
+      "pos": [
+        -0.032,
+        0.056,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.104,
+        0.005
+      ],
+      "pos": [
+        -0.062,
+        0.056,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.096
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.056,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.058,
+        0.034,
+        0.005
+      ],
+      "pos": [
+        -0.032,
+        0.056,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.104,
+        0.005
+      ],
+      "pos": [
+        -0.062,
+        0.056,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.104,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.056,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.036,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.056,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.104,
+        0.006
+      ],
+      "pos": [
+        -0.062,
+        0.056,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "pivot": [
+      0.0,
+      0.056,
+      0.0
+    ]
+  },
+  "notes": "Wide-throw 150mm brass parliament (H-wing) hinge allowing verandah and balcony double doors to fold flat 180 degrees past deep stone jambs."
+}

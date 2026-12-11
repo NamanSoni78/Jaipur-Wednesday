@@ -1,0 +1,391 @@
+{
+  "id": "doors.hw.misc.closer_hydraulic",
+  "label": "Hydraulic Overhead Arm Door Closer",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "closer",
+    "commercial",
+    "modern",
+    "office",
+    "class:detail"
+  ],
+  "bbox": [
+    0.358,
+    0.134,
+    0.168
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8bec4",
+      "roughness": 0.36,
+      "metalness": 0.84
+    },
+    {
+      "tex": "doors/iron_forged_a",
+      "color": "#363a40",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d2d6da",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver_aluminum",
+      "partColors": [
+        "#b8bec4",
+        "#363a40",
+        "#d2d6da"
+      ]
+    },
+    {
+      "name": "dark_bronze",
+      "partColors": [
+        "#5c4a3a",
+        "#3a2e24",
+        "#c8a048"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#282a2e",
+        "#1c1e22",
+        "#9aa0a6"
+      ]
+    },
+    {
+      "name": "champagne_gold",
+      "partColors": [
+        "#c6b288",
+        "#6e5c3e",
+        "#e0c46c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.052,
+        0.044
+      ],
+      "pos": [
+        -0.04,
+        0.03,
+        -0.022
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.226,
+        0.01,
+        0.046
+      ],
+      "pos": [
+        -0.04,
+        0.03,
+        -0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.006
+      ],
+      "seg": 6,
+      "pos": [
+        0.072,
+        0.036,
+        -0.022
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.006
+      ],
+      "seg": 6,
+      "pos": [
+        0.072,
+        0.022,
+        -0.022
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.012,
+        0.024
+      ],
+      "seg": 10,
+      "pos": [
+        -0.085,
+        0.066,
+        -0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.085,
+          0.074,
+          -0.022
+        ],
+        [
+          0.055,
+          0.095,
+          0.072
+        ]
+      ],
+      "r": 0.008,
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.024
+      ],
+      "seg": 8,
+      "pos": [
+        0.055,
+        0.096,
+        0.072
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.055,
+          0.098,
+          0.072
+        ],
+        [
+          0.145,
+          0.118,
+          -0.03
+        ]
+      ],
+      "r": 0.007,
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.056,
+        0.024,
+        0.026
+      ],
+      "pos": [
+        0.15,
+        0.12,
+        -0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.064,
+        0.008
+      ],
+      "pos": [
+        -0.135,
+        0.032,
+        -0.042
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.064,
+        0.008
+      ],
+      "pos": [
+        0.055,
+        0.032,
+        -0.042
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.052,
+        0.044
+      ],
+      "pos": [
+        -0.04,
+        0.03,
+        -0.022
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.024
+      ],
+      "seg": 6,
+      "pos": [
+        -0.085,
+        0.066,
+        -0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.085,
+          0.074,
+          -0.022
+        ],
+        [
+          0.055,
+          0.095,
+          0.072
+        ],
+        [
+          0.145,
+          0.118,
+          -0.03
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.056,
+        0.024,
+        0.026
+      ],
+      "pos": [
+        0.15,
+        0.12,
+        -0.034
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.054,
+        0.046
+      ],
+      "pos": [
+        -0.04,
+        0.03,
+        -0.022
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.085,
+          0.074,
+          -0.022
+        ],
+        [
+          0.055,
+          0.095,
+          0.072
+        ],
+        [
+          0.145,
+          0.118,
+          -0.03
+        ]
+      ],
+      "r": 0.009,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      -0.04,
+      0.032,
+      -0.046
+    ],
+    "frameShoe": [
+      0.15,
+      0.12,
+      -0.046
+    ]
+  },
+  "notes": "Commercial hydraulic rack-and-pinion overhead door closer with dual speed-control valves, articulated scissor arm, elbow knuckle, and frame shoe bracket. Standard on Jaipur office, ATM, and shop AC doors."
+}

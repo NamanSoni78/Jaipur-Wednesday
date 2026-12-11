@@ -1,0 +1,288 @@
+{
+  "id": "doors.hw.padlock.laminated_steel",
+  "label": "Laminated Steel Weatherproof Padlock",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "padlock",
+    "steel",
+    "security",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.058,
+    0.105,
+    0.03
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b4bac0",
+      "roughness": 0.36,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#1f3a60",
+      "roughness": 0.72,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_bumper",
+      "partColors": [
+        "#b4bac0",
+        "#1f3a60"
+      ]
+    },
+    {
+      "name": "black_bumper",
+      "partColors": [
+        "#a8aeb4",
+        "#222428"
+      ]
+    },
+    {
+      "name": "red_bumper",
+      "partColors": [
+        "#b8bec4",
+        "#a82a24"
+      ]
+    },
+    {
+      "name": "yellow_bumper",
+      "partColors": [
+        "#b8bec4",
+        "#cfa024"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.054,
+        0.01,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.01,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.054,
+        0.01,
+        0.027
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.01,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.054,
+        0.01,
+        0.027
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.008,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.059,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.016,
+          0.06,
+          0.0
+        ],
+        [
+          0.016,
+          0.088,
+          0.0
+        ],
+        [
+          0.0,
+          0.098,
+          0.0
+        ],
+        [
+          -0.016,
+          0.088,
+          0.0
+        ],
+        [
+          -0.016,
+          0.06,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.054,
+        0.052,
+        0.027
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.056,
+        0.01,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.016,
+          0.06,
+          0.0
+        ],
+        [
+          0.014,
+          0.092,
+          0.0
+        ],
+        [
+          -0.014,
+          0.092,
+          0.0
+        ],
+        [
+          -0.016,
+          0.06,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.054,
+        0.056,
+        0.027
+      ],
+      "pos": [
+        0.0,
+        0.032,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.038,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "shackleTop": [
+      0.0,
+      0.098,
+      0.0
+    ]
+  },
+  "notes": "Riveted laminated-steel plate padlock with protective thermoplastic base bumper and hardened steel shackle for monsoon-exposed gates and meter boxes."
+}

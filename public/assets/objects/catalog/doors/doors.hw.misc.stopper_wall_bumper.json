@@ -1,0 +1,214 @@
+{
+  "id": "doors.hw.misc.stopper_wall_bumper",
+  "label": "Wall-Mounted Rubber Bumper Door Stop",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "stopper",
+    "steel",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.05,
+    0.05,
+    0.082
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.24,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#232426",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        null
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        null
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        null
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.024,
+        0.008
+      ],
+      "seg": 12,
+      "pos": [
+        0.0,
+        0.024,
+        -0.036
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.014,
+        0.056
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.024,
+        -0.006
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.024,
+        0.026
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.024,
+        0.008
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.024,
+        -0.036
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.014,
+        0.058
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.024,
+        -0.005
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.012
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.024,
+        0.026
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.022,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.024,
+        -0.004
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.024,
+      -0.04
+    ],
+    "bumper": [
+      0.0,
+      0.024,
+      0.04
+    ]
+  },
+  "notes": "78mm projecting wall-mounted stainless-steel door buffer stop with solid black rubber dome tip to protect plaster walls from lever handles."
+}

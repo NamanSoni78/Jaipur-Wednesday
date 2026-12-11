@@ -1,0 +1,240 @@
+{
+  "id": "doors.hw.handle.knob_brass_round",
+  "label": "Antique Brass Round Door Knob",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "handle",
+    "knob",
+    "brass",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.068,
+    0.069,
+    0.079
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#9e762c",
+      "roughness": 0.42,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.03,
+          0.008
+        ],
+        [
+          0.022,
+          0.012
+        ],
+        [
+          0.012,
+          0.018
+        ],
+        [
+          0.011,
+          0.034
+        ],
+        [
+          0.022,
+          0.042
+        ],
+        [
+          0.029,
+          0.054
+        ],
+        [
+          0.027,
+          0.066
+        ],
+        [
+          0.016,
+          0.073
+        ],
+        [
+          0.0,
+          0.075
+        ]
+      ],
+      "seg": 12,
+      "pos": [
+        0.0,
+        0.034,
+        -0.038
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.033,
+        0.005
+      ],
+      "seg": 12,
+      "pos": [
+        0.0,
+        0.034,
+        -0.036
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.022,
+          0.012
+        ],
+        [
+          0.011,
+          0.032
+        ],
+        [
+          0.028,
+          0.055
+        ],
+        [
+          0.016,
+          0.073
+        ],
+        [
+          0.0,
+          0.075
+        ]
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.034,
+        -0.038
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.012
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.034,
+        -0.032
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.014,
+        0.056
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.034,
+        0.004
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.034,
+      -0.038
+    ],
+    "grip": [
+      0.0,
+      0.034,
+      0.022
+    ]
+  },
+  "notes": "Turned solid-brass spherical-mushroom door knob on beaded circular rose (66mm dia, 75mm projection). Classic interior passage knob."
+}

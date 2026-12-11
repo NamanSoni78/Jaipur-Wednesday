@@ -1,0 +1,230 @@
+{
+  "id": "doors.hw.misc.stopper_magnetic_dome",
+  "label": "Magnetic Floor-Mounted Dome Stopper",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "stopper",
+    "steel",
+    "modern",
+    "class:default"
+  ],
+  "bbox": [
+    0.05,
+    0.034,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.24,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#232426",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#e0e4e8",
+      "roughness": 0.18,
+      "metalness": 0.95
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        null,
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        null,
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        null,
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        null,
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.024,
+          0.0
+        ],
+        [
+          0.024,
+          0.006
+        ],
+        [
+          0.021,
+          0.012
+        ],
+        [
+          0.018,
+          0.022
+        ],
+        [
+          0.011,
+          0.03
+        ],
+        [
+          0.0,
+          0.032
+        ]
+      ],
+      "seg": 12,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.006
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.018,
+        0.018
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.004
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.018,
+        0.022
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.024,
+          0.0
+        ],
+        [
+          0.022,
+          0.012
+        ],
+        [
+          0.014,
+          0.028
+        ],
+        [
+          0.0,
+          0.032
+        ]
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.008
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.018,
+        0.018
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.024,
+        0.032
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.016,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0.0,
+      0.001,
+      0.0
+    ],
+    "magnet": [
+      0.0,
+      0.018,
+      0.024
+    ]
+  },
+  "notes": "Low-profile 48mm brushed-steel floor-mounted half-dome magnetic door catcher with rubber shock collar."
+}

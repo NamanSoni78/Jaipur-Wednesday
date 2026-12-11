@@ -1,0 +1,314 @@
+{
+  "id": "doors.hw.handle.drop_bail_brass",
+  "label": "Antique Brass Drop-Bail Handle",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "handle",
+    "brass",
+    "heritage",
+    "furniture",
+    "class:detail"
+  ],
+  "bbox": [
+    0.19,
+    0.097,
+    0.062
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#9e7429",
+      "roughness": 0.4,
+      "metalness": 0.86
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.054,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        -0.016
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.007
+      ],
+      "seg": 10,
+      "pos": [
+        -0.068,
+        0.068,
+        -0.016
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.015,
+        0.018
+      ],
+      "seg": 10,
+      "pos": [
+        -0.048,
+        0.068,
+        -0.004
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "seg": 5,
+      "pos": [
+        -0.048,
+        0.068,
+        0.007
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.048,
+          0.068,
+          0.004
+        ],
+        [
+          -0.046,
+          0.04,
+          0.012
+        ],
+        [
+          -0.032,
+          0.018,
+          0.018
+        ],
+        [
+          0.0,
+          0.012,
+          0.02
+        ],
+        [
+          0.032,
+          0.018,
+          0.018
+        ],
+        [
+          0.046,
+          0.04,
+          0.012
+        ],
+        [
+          0.048,
+          0.068,
+          0.004
+        ]
+      ],
+      "r": 0.0065,
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.012,
+        0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.054,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        -0.016
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.014,
+        0.018
+      ],
+      "seg": 6,
+      "pos": [
+        -0.048,
+        0.068,
+        -0.004
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.048,
+          0.068,
+          0.004
+        ],
+        [
+          -0.036,
+          0.018,
+          0.018
+        ],
+        [
+          0.0,
+          0.012,
+          0.02
+        ],
+        [
+          0.036,
+          0.018,
+          0.018
+        ],
+        [
+          0.048,
+          0.068,
+          0.004
+        ]
+      ],
+      "r": 0.0065,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.054,
+        0.009
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        -0.016
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.104,
+        0.056,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.008
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.068,
+      -0.02
+    ],
+    "grip": [
+      0.0,
+      0.012,
+      0.02
+    ]
+  },
+  "notes": "Traditional cast-brass drop-bail pull handle on scalloped batwing backplate with twin turned pivot posts and center-beaded swinging bail. Classic on colonial/heritage Jaipur doors and almirahs."
+}

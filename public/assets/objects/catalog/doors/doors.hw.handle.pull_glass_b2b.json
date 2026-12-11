@@ -1,0 +1,295 @@
+{
+  "id": "doors.hw.handle.pull_glass_b2b",
+  "label": "Glass-Door Back-to-Back Tubular Pull",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "handle",
+    "pull",
+    "glass",
+    "commercial",
+    "modern",
+    "class:default"
+  ],
+  "bbox": [
+    0.032,
+    0.422,
+    0.134
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.24,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b4bac0",
+      "roughness": 0.2,
+      "metalness": 0.94
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#232426",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d",
+        null
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a",
+        null
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82",
+        null
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.42
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.21,
+        0.052
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.05
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.34,
+        0.025
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.05
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.08,
+        0.025
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.012
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.012
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.42
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.21,
+        0.052
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.098
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.098
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.42,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.052
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.018,
+        0.098
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.018,
+        0.098
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.21,
+      0.0
+    ],
+    "gripFront": [
+      0.0,
+      0.21,
+      0.052
+    ],
+    "gripBack": [
+      0.0,
+      0.21,
+      -0.052
+    ]
+  },
+  "notes": "420mm paired back-to-back stainless-steel tubular pull handle with neoprene gaskets for frameless 12mm toughened glass showroom doors."
+}

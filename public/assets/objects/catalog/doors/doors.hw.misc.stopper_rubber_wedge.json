@@ -1,0 +1,182 @@
+{
+  "id": "doors.hw.misc.stopper_rubber_wedge",
+  "label": "Rubber Ribbed Wedge Stopper",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "stopper",
+    "rubber",
+    "office",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.122,
+    0.03,
+    0.042
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#25272b",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#3b3e44",
+      "roughness": 0.84,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_rubber",
+      "partColors": [
+        "#25272b",
+        "#3b3e44"
+      ]
+    },
+    {
+      "name": "brown_rubber",
+      "partColors": [
+        "#5c3b28",
+        "#744c34"
+      ]
+    },
+    {
+      "name": "grey_rubber",
+      "partColors": [
+        "#6c7076",
+        "#868b92"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.06,
+          0.0
+        ],
+        [
+          0.06,
+          0.0
+        ],
+        [
+          0.06,
+          0.028
+        ],
+        [
+          -0.06,
+          0.004
+        ]
+      ],
+      "depth": 0.04,
+      "pos": [
+        0.0,
+        0.0,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.006,
+        0.004,
+        0.038
+      ],
+      "pos": [
+        -0.028,
+        0.012,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.006,
+        0.004,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.017,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.006,
+        0.004,
+        0.038
+      ],
+      "pos": [
+        0.028,
+        0.023,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.06,
+          0.0
+        ],
+        [
+          0.06,
+          0.0
+        ],
+        [
+          0.06,
+          0.028
+        ],
+        [
+          -0.06,
+          0.004
+        ]
+      ],
+      "depth": 0.04,
+      "pos": [
+        0.0,
+        0.0,
+        -0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.026,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0.0,
+      0.001,
+      0.0
+    ]
+  },
+  "notes": "Molded 120mm heavy-duty ribbed rubber wedge doorstop for marble and tile floors."
+}

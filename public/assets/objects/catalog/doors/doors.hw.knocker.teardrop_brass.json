@@ -1,0 +1,263 @@
+{
+  "id": "doors.hw.knocker.teardrop_brass",
+  "label": "Simple Teardrop Brass Knocker",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "knocker",
+    "brass",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.046,
+    0.144,
+    0.054
+  ],
+  "materials": [
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#c89d42",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#dfba5c",
+      "roughness": 0.24,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.022,
+        0.01
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.12,
+        -0.012
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.018
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.118,
+        0.002
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.014,
+          0.012
+        ],
+        [
+          0.02,
+          0.028
+        ],
+        [
+          0.016,
+          0.05
+        ],
+        [
+          0.009,
+          0.075
+        ],
+        [
+          0.007,
+          0.095
+        ],
+        [
+          0.0,
+          0.1
+        ]
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.018,
+        0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.014,
+        0.008
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.026,
+        -0.012
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.022,
+        0.01
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.12,
+        -0.012
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.019,
+          0.028
+        ],
+        [
+          0.009,
+          0.078
+        ],
+        [
+          0.0,
+          0.1
+        ]
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.018,
+        0.006
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.012
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.12,
+        -0.011
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.018,
+        0.096
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.068,
+        0.006
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0.0,
+      0.12,
+      -0.017
+    ],
+    "strike": [
+      0.0,
+      0.026,
+      -0.008
+    ]
+  },
+  "notes": "Minimalist 140mm turned solid-brass teardrop pendant door knocker with upper rosette hinge and lower strike stud."
+}

@@ -1,0 +1,196 @@
+{
+  "id": "doors.hw.hinge.spring_double",
+  "label": "Heavy Double-Action Spring Hinge",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "hardware",
+    "hinge",
+    "steel",
+    "commercial",
+    "cafe",
+    "class:default"
+  ],
+  "bbox": [
+    0.104,
+    0.158,
+    0.026
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.24,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#949a9f",
+      "roughness": 0.34,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#b88a36",
+        "#5e461d"
+      ]
+    },
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#e0bc5e",
+        "#94742a"
+      ]
+    },
+    {
+      "name": "brushed_chrome",
+      "partColors": [
+        "#cfd4d8",
+        "#787d82"
+      ]
+    },
+    {
+      "name": "matte_black_iron",
+      "partColors": [
+        "#2e3034",
+        "#1b1c1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.148
+      ],
+      "seg": 10,
+      "pos": [
+        -0.012,
+        0.076,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.13,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.076,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.14,
+        0.004
+      ],
+      "pos": [
+        -0.034,
+        0.076,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.008
+      ],
+      "seg": 8,
+      "pos": [
+        -0.012,
+        0.152,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.15
+      ],
+      "seg": 6,
+      "pos": [
+        -0.012,
+        0.076,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.098,
+        0.14,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.076,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.152,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.076,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.076,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "pivot": [
+      0.0,
+      0.076,
+      0.0
+    ]
+  },
+  "notes": "150mm twin-barrel double-action self-closing spring hinge for swinging restaurant kitchen, cafe, and clinic doors."
+}
