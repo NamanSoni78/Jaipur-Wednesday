@@ -1,0 +1,411 @@
+{
+  "id": "windows.jaali.stone.hex.rect",
+  "label": "Honeycomb Hex Sandstone Jaali Window",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "residential",
+    "stone",
+    "class:default"
+  ],
+  "bbox": [
+    1.24,
+    1.44,
+    0.22
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#cfa87e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_hex_honeycomb_cutout",
+      "color": "#dcc09a",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#161210",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#a9835d",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#cfa87e",
+        "#dcc09a",
+        null,
+        "#a9835d"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#b3664b",
+        "#c57f64",
+        null,
+        "#8e4d37"
+      ]
+    },
+    {
+      "name": "pink_chuna",
+      "partColors": [
+        "#d68780",
+        "#e3a39b",
+        null,
+        "#b66963"
+      ]
+    },
+    {
+      "name": "ochre_haveli",
+      "partColors": [
+        "#c99654",
+        "#dab074",
+        null,
+        "#a4773e"
+      ]
+    },
+    {
+      "name": "lime_whitewash",
+      "partColors": [
+        "#e3dac8",
+        "#ece5d6",
+        null,
+        "#c4b9a4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.275,
+        0.1496
+      ],
+      "pos": [
+        -0.525,
+        0.7475,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.11,
+        0.1496
+      ],
+      "pos": [
+        0.0,
+        1.33,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.055,
+        0.1936
+      ],
+      "pos": [
+        0.0,
+        1.4125,
+        0.0088
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.075,
+        0.2068
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0044
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.0725,
+        0.1716
+      ],
+      "pos": [
+        -0.3384,
+        0.0363,
+        0.0088
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        -0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.1725,
+        -0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0475,
+        0.06
+      ],
+      "pos": [
+        -0.445,
+        0.7112,
+        -0.04
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        1.0475
+      ],
+      "pos": [
+        0.0,
+        0.7112,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        1.0475
+      ],
+      "pos": [
+        0.0,
+        0.7112,
+        -0.068
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.275,
+        0.1496
+      ],
+      "pos": [
+        -0.525,
+        0.7475,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.11,
+        0.1496
+      ],
+      "pos": [
+        0.0,
+        1.33,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.055,
+        0.1936
+      ],
+      "pos": [
+        0.0,
+        1.4125,
+        0.0088
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.075,
+        0.2068
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0044
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.0875
+      ],
+      "pos": [
+        0.0,
+        0.7112,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.0875
+      ],
+      "pos": [
+        0.0,
+        0.7112,
+        -0.068
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.33,
+        0.1496
+      ],
+      "pos": [
+        -0.525,
+        0.775,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.165,
+        0.1496
+      ],
+      "pos": [
+        0.0,
+        1.3575,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.075,
+        0.198
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.94,
+        1.1275
+      ],
+      "pos": [
+        0.0,
+        0.7112,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.94,
+        1.1275
+      ],
+      "pos": [
+        0.0,
+        0.7112,
+        -0.068
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Old-city Jaipur sandstone jaali window with hexagonal honeycomb lattice and recessed reveal."
+}

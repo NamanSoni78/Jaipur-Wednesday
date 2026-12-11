@@ -1,0 +1,363 @@
+{
+  "id": "windows.jaali.stone.trefoil.balcony",
+  "label": "Sandstone Balcony Jaali Panel (Trefoil)",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "balcony",
+    "parapet",
+    "stone",
+    "class:default"
+  ],
+  "bbox": [
+    1.84,
+    1.08,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#cfa87e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_trefoil_cutout",
+      "color": "#dcc09a",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#a9835d",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#cfa87e",
+        "#dcc09a",
+        "#a9835d"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#b3664b",
+        "#c57f64",
+        "#8e4d37"
+      ]
+    },
+    {
+      "name": "pink_chuna",
+      "partColors": [
+        "#d68780",
+        "#e3a39b",
+        "#b66963"
+      ]
+    },
+    {
+      "name": "ochre_haveli",
+      "partColors": [
+        "#c99654",
+        "#dab074",
+        "#a4773e"
+      ]
+    },
+    {
+      "name": "lime_whitewash",
+      "partColors": [
+        "#e3dac8",
+        "#ece5d6",
+        "#c4b9a4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.13,
+        0.184
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.085,
+        0.196
+      ],
+      "pos": [
+        0.0,
+        1.0375,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.865,
+        0.156
+      ],
+      "pos": [
+        -0.835,
+        0.5625,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.05,
+        0.172
+      ],
+      "pos": [
+        -0.835,
+        0.155,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.05,
+        0.172
+      ],
+      "pos": [
+        -0.835,
+        0.97,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.045,
+        0.084
+      ],
+      "pos": [
+        0.0,
+        0.1525,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.045,
+        0.084
+      ],
+      "pos": [
+        0.0,
+        0.9725,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.52,
+        0.805
+      ],
+      "pos": [
+        0.0,
+        0.5625,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.865,
+        0.136
+      ],
+      "pos": [
+        0.0,
+        0.5625,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.13,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.085,
+        0.192
+      ],
+      "pos": [
+        0.0,
+        1.0375,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.865,
+        0.152
+      ],
+      "pos": [
+        -0.835,
+        0.5625,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.54,
+        0.845
+      ],
+      "pos": [
+        0.0,
+        0.5625,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.865,
+        0.132
+      ],
+      "pos": [
+        0.0,
+        0.5625,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.13,
+        0.176
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.085,
+        0.184
+      ],
+      "pos": [
+        0.0,
+        1.0375,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.865,
+        0.148
+      ],
+      "pos": [
+        -0.835,
+        0.5625,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.54,
+        0.865
+      ],
+      "pos": [
+        0.0,
+        0.5625,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "notes": "Haveli terrace balcony parapet jaali with trefoil stone lattice and wide coping stone."
+}

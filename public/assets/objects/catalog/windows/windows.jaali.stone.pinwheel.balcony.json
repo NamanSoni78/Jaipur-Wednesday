@@ -1,0 +1,363 @@
+{
+  "id": "windows.jaali.stone.pinwheel.balcony",
+  "label": "Sandstone Balcony Jaali Panel (Pinwheel)",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "balcony",
+    "parapet",
+    "stone",
+    "class:default"
+  ],
+  "bbox": [
+    1.72,
+    1.04,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#cfa87e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_pinwheel_cutout",
+      "color": "#dcc09a",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#a9835d",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#cfa87e",
+        "#dcc09a",
+        "#a9835d"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#b3664b",
+        "#c57f64",
+        "#8e4d37"
+      ]
+    },
+    {
+      "name": "pink_chuna",
+      "partColors": [
+        "#d68780",
+        "#e3a39b",
+        "#b66963"
+      ]
+    },
+    {
+      "name": "ochre_haveli",
+      "partColors": [
+        "#c99654",
+        "#dab074",
+        "#a4773e"
+      ]
+    },
+    {
+      "name": "lime_whitewash",
+      "partColors": [
+        "#e3dac8",
+        "#ece5d6",
+        "#c4b9a4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.13,
+        0.1656
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.72,
+        0.085,
+        0.1764
+      ],
+      "pos": [
+        0.0,
+        0.9975,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.825,
+        0.1404
+      ],
+      "pos": [
+        -0.775,
+        0.5425,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.05,
+        0.1548
+      ],
+      "pos": [
+        -0.775,
+        0.155,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.05,
+        0.1548
+      ],
+      "pos": [
+        -0.775,
+        0.93,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.045,
+        0.0756
+      ],
+      "pos": [
+        0.0,
+        0.1525,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.045,
+        0.0756
+      ],
+      "pos": [
+        0.0,
+        0.9325,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.765
+      ],
+      "pos": [
+        0.0,
+        0.5425,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.825,
+        0.1224
+      ],
+      "pos": [
+        0.0,
+        0.5425,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.13,
+        0.162
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.72,
+        0.085,
+        0.1728
+      ],
+      "pos": [
+        0.0,
+        0.9975,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.825,
+        0.1368
+      ],
+      "pos": [
+        -0.775,
+        0.5425,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        0.805
+      ],
+      "pos": [
+        0.0,
+        0.5425,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.825,
+        0.1188
+      ],
+      "pos": [
+        0.0,
+        0.5425,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.72,
+        0.13,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.72,
+        0.085,
+        0.1656
+      ],
+      "pos": [
+        0.0,
+        0.9975,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.825,
+        0.1332
+      ],
+      "pos": [
+        -0.775,
+        0.5425,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.42,
+        0.825
+      ],
+      "pos": [
+        0.0,
+        0.5425,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "notes": "Open-air sandstone balcony parapet jaali panel with pinwheel cutout, coping rail, and central pier."
+}

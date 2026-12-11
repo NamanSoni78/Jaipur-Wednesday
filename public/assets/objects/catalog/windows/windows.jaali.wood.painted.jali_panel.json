@@ -1,0 +1,304 @@
+{
+  "id": "windows.jaali.wood.painted.jali_panel",
+  "label": "Painted Old-City Wooden Jali Veranda Screen",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "wood",
+    "veranda",
+    "class:default"
+  ],
+  "bbox": [
+    1.64,
+    1.72,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "windows/wood_painted_peeling_a",
+      "color": "#3d5e7a",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_wood_jali_cutout",
+      "color": "#4e708c",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "windows/wood_painted_peeling_a",
+      "color": "#2d475e",
+      "roughness": 0.76,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "oldcity_indigo",
+      "partColors": [
+        "#3d5e7a",
+        "#4e708c",
+        "#2d475e"
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#3d7a78",
+        "#4e8c8a",
+        "#2d5c5a"
+      ]
+    },
+    {
+      "name": "haveli_maroon",
+      "partColors": [
+        "#7f3636",
+        "#944646",
+        "#5e2626"
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        "#c59244",
+        "#d4a458",
+        "#9e7232"
+      ]
+    },
+    {
+      "name": "faded_pink",
+      "partColors": [
+        "#cc7e82",
+        "#dc9498",
+        "#a66266"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        1.72,
+        0.1056
+      ],
+      "pos": [
+        -0.7825,
+        0.86,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.075,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        1.6825,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.28,
+        0.0888
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.04,
+        0.1008
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.49,
+        1.345
+      ],
+      "pos": [
+        0.0,
+        0.9625,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.365,
+        0.0864
+      ],
+      "pos": [
+        0.0,
+        0.9625,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        1.72,
+        0.1032
+      ],
+      "pos": [
+        -0.7825,
+        0.86,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.075,
+        0.1128
+      ],
+      "pos": [
+        0.0,
+        1.6825,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.28,
+        0.0864
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.49,
+        1.365
+      ],
+      "pos": [
+        0.0,
+        0.9625,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          3.0
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        1.72,
+        0.1008
+      ],
+      "pos": [
+        -0.7825,
+        0.86,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.075,
+        0.108
+      ],
+      "pos": [
+        0.0,
+        1.6825,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.28,
+        0.084
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.49,
+        1.365
+      ],
+      "pos": [
+        0.0,
+        0.9625,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          3.0
+        ]
+      }
+    }
+  ],
+  "notes": "Painted peeling wood veranda screen with traditional geometric jali cutout and solid lower apron."
+}

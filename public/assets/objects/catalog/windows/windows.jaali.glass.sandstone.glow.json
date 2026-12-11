@@ -1,0 +1,335 @@
+{
+  "id": "windows.jaali.glass.sandstone.glow",
+  "label": "Glowing Sandstone Stained-Glass Jaali",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "stained_glass",
+    "inlay",
+    "class:default",
+    "night_glow"
+  ],
+  "bbox": [
+    1.32,
+    1.52,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#cca57c",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_colored_glass_inlay_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0,
+      "emissive": "#ffaa44",
+      "emissiveIntensity": 1.15
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#a8825b",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#cca57c",
+        "#ffffff",
+        "#a8825b"
+      ]
+    },
+    {
+      "name": "hawa_pink",
+      "partColors": [
+        "#d47f78",
+        "#fff5f2",
+        "#b2635d"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#ad5f45",
+        "#fff2e8",
+        "#884632"
+      ]
+    },
+    {
+      "name": "royal_ochre",
+      "partColors": [
+        "#c99652",
+        "#fff8ea",
+        "#a3763c"
+      ]
+    },
+    {
+      "name": "makrana_cream",
+      "partColors": [
+        "#e4dccb",
+        "#ffffff",
+        "#c6bca8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.31,
+        0.1584
+      ],
+      "pos": [
+        -0.5625,
+        0.755,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.085,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        1.4025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.06,
+        0.2208
+      ],
+      "pos": [
+        0.0,
+        1.49,
+        0.0048
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.075,
+        0.2256
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0048
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.0625,
+        0.1824
+      ],
+      "pos": [
+        -0.3636,
+        0.0312,
+        0.0072
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.2225,
+        0.055
+      ],
+      "pos": [
+        -0.483,
+        0.7487,
+        -0.025
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.01,
+        0.045,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.1595,
+        -0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.97,
+        1.1825
+      ],
+      "pos": [
+        0.0,
+        0.7487,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.31,
+        0.1584
+      ],
+      "pos": [
+        -0.5625,
+        0.755,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.11,
+        0.216
+      ],
+      "pos": [
+        0.0,
+        1.465,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.075,
+        0.2208
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.01,
+        1.2225
+      ],
+      "pos": [
+        0.0,
+        0.7487,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.42,
+        0.1584
+      ],
+      "pos": [
+        -0.5625,
+        0.81,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.11,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        1.465,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.075,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.01,
+        1.2225
+      ],
+      "pos": [
+        0.0,
+        0.7487,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    }
+  ],
+  "notes": "Sandstone colored-glass inlay jaali with warm amber interior emissive glow for Jaipur night scenes."
+}
