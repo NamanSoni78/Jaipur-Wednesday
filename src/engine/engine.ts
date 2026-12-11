@@ -26,7 +26,8 @@ import {
 import { loadWorldFiles, resolveUrl, worldToLatLon } from "./manifest";
 import { Heightfield } from "./heightfield";
 import { createMaterialLibrary } from "./materials";
-import { createSkySystem, LOOK_PRESETS, type SkySystem } from "./sky";
+import { createSkySystem, LOOK_PRESETS, type AtmosphereMode, type SkySystem } from "./sky";
+import { computeJaipurAnalemma, inspectKeyStars, lunarPhaseName } from "./celestial";
 import { createWaterSystem, type WaterSystem } from "./water";
 import { ChunkStreamer } from "./chunkStreamer";
 import {
@@ -238,7 +239,7 @@ function sampleLook(hours: number): LookAnchor {
  *  sky/ground bounce raised so unlit facades stay readable as silhouettes. */
 const NIGHT_HEMI_SKY = new THREE.Color(0x34446a);
 const NIGHT_HEMI_GROUND = new THREE.Color(0x241b14);
-const NIGHT_MOON_COLOR = new THREE.Color(0x7392d6);
+const NIGHT_MOON_COLOR = new THREE.Color(0x88a0c2);
 
 const STREETLIGHT_POOL_SIZE = 32;
 const STREETLIGHT_COLOR = 0xffb85c;
@@ -444,6 +445,28 @@ export async function createEngine(
     if (lab.bloom !== undefined) settings.bloom = lab.bloom;
     if (lab.shadows !== undefined) settings.shadows = lab.shadows;
     if (lab.pr !== undefined) labPixelRatio = lab.pr;
+  }
+
+  // W33 celestial/atmosphere URL overrides (read directly so GameShell stays untouched)
+  let labPitchDeg: number | undefined;
+  if (typeof window !== "undefined" && window.location.search) {
+    const wq = new URLSearchParams(window.location.search);
+    const wMode = wq.get("weather");
+    if (wMode === "clear" || wMode === "monsoon" || wMode === "kite_festival") {
+      sky.setAtmosphereMode(wMode);
+    }
+    const doyRaw = wq.get("doy");
+    if (doyRaw !== null && doyRaw.trim() !== "" && Number.isFinite(Number(doyRaw))) {
+      sky.setDayOfYear(Number(doyRaw));
+    }
+    const lunarRaw = wq.get("lunar");
+    if (lunarRaw !== null && lunarRaw.trim() !== "" && Number.isFinite(Number(lunarRaw))) {
+      sky.setLunarPhase(Number(lunarRaw));
+    }
+    const pitchRaw = wq.get("pitch");
+    if (pitchRaw !== null && pitchRaw.trim() !== "" && Number.isFinite(Number(pitchRaw))) {
+      labPitchDeg = THREE.MathUtils.clamp(Number(pitchRaw), -80, 85);
+    }
   }
 
   /* ---------------- W14 shadow calibration ---------------- */
@@ -730,8 +753,12 @@ export async function createEngine(
     if (placed) {
       camera.position.set(sx, sy, sz);
       camera.rotation.order = "YXZ";
-      // heading is a compass yaw; freeCam's yaw = -heading
-      camera.rotation.set(0, THREE.MathUtils.degToRad(-headingDeg), 0);
+      // heading is a compass yaw; freeCam's yaw = -heading; optional pitch for sky QA
+      camera.rotation.set(
+        THREE.MathUtils.degToRad(labPitchDeg ?? 0),
+        THREE.MathUtils.degToRad(-headingDeg),
+        0,
+      );
       intro.active = false;
       intro.done = true;
     }
@@ -807,21 +834,43 @@ export async function createEngine(
   }
 
   /* ---------------- relight ---------------- */
+  /** Map real Jaipur solar elevation (deg) + AM/PM onto W14 look-dev curve so
+   *  exposure, bloom, and grade stay synchronized across all seasons/DOYs. */
+  function lookHourForElevation(hours: number, elevDeg: number): number {
+    const isAfternoon = hours >= 12.5;
+    if (elevDeg <= -9) return 22.0;
+    if (elevDeg < 0) {
+      const k = (elevDeg + 9) / 9; // 0 at -9° -> 1 at 0°
+      return isAfternoon ? lerpNum(21.0, 19.0, k) : lerpNum(5.3, 6.2, k);
+    }
+    if (elevDeg < 14) {
+      const k = elevDeg / 14; // 0 at horizon -> 1 at 14°
+      return isAfternoon ? lerpNum(19.0, 17.1, k) : lerpNum(6.2, 7.9, k);
+    }
+    const k = THREE.MathUtils.clamp((elevDeg - 14) / 36, 0, 1);
+    return isAfternoon ? lerpNum(17.1, 12.0, k) : lerpNum(7.9, 12.0, k);
+  }
+
   function applyTime(): void {
     sky.setTimeOfDay(timeOfDay);
     const st = sky.state;
-    currentLook = sampleLook(timeOfDay);
+    currentLook = sampleLook(lookHourForElevation(timeOfDay, st.sunElevationDeg));
     const nf = st.nightFactor;
 
-    // W14 calibrated light intensities + night ambient floor (BUG-0021 / BUG-0022)
-    sky.sun.intensity = currentLook.sunI;
+    // W14/W33 calibrated light intensities:
+    //  - Daytime sun attenuated softly during monsoon overcast
+    //  - Night moonlight is dim blue-grey scaled by real lunar phase & altitude (never a second sun)
+    const daySunI = currentLook.sunI * (1 - st.overcast * 0.56);
+    const moonSunI = 0.04 + 0.34 * st.moonLightFactor;
+    sky.sun.intensity = lerpNum(daySunI, moonSunI, nf);
     if (nf > 0) {
       sky.sun.color.lerp(NIGHT_MOON_COLOR, nf);
       sky.hemi.color.lerp(NIGHT_HEMI_SKY, nf);
       sky.hemi.groundColor.lerp(NIGHT_HEMI_GROUND, nf);
     }
-    sky.hemi.intensity = currentLook.hemiI;
-    scene.environmentIntensity = currentLook.envI;
+    // Slight ambient lift in monsoon overcast so shaded facades stay readable
+    sky.hemi.intensity = currentLook.hemiI * (1 + st.overcast * 0.25 * (1 - nf));
+    scene.environmentIntensity = currentLook.envI * (1 - st.overcast * 0.25);
 
     // Emissives balanced against W14 auto-exposure curve
     materials.setWindowGlow(currentLook.windowsI);
@@ -839,7 +888,7 @@ export async function createEngine(
 
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.color.copy(st.fogColor);
-      scene.fog.density = settings.fogDensity; // sky resets it to preset
+      scene.fog.density = settings.fogDensity; // sky scales by elevation + weather
     }
     if (Math.abs(timeOfDay - lastTimeEmitted) > 0.049) {
       lastTimeEmitted = timeOfDay;
@@ -1086,6 +1135,9 @@ export async function createEngine(
       scene.environmentIntensity = currentLook.envI;
     }
 
+    // celestial animation (clouds, star scintillation, light-pollution gradient, moon/star centering)
+    sky.update(dt, camera);
+
     // water animation + fog
     water.update(elapsed);
 
@@ -1263,10 +1315,82 @@ export async function createEngine(
     },
   };
 
-  // initial relight + first env bake
+  // initial relight + celestial alignment + first env bake
   applyTime();
+  sky.update(0, camera);
   sky.updateEnvironment(renderer, scene);
   scene.environmentIntensity = currentLook.envI;
+
+  if (typeof window !== "undefined") {
+    (window as unknown as Record<string, unknown>).__jwSky = {
+      getState: () => ({
+        timeOfDay,
+        dayOfYear: sky.state.dayOfYear,
+        atmosphereMode: sky.state.atmosphereMode,
+        sunElevationDeg: Math.round(sky.state.sunElevationDeg * 100) / 100,
+        sunAzimuthDeg: Math.round(sky.state.sunAzimuthDeg * 100) / 100,
+        lunarPhase: Math.round(sky.state.lunarPhase * 1000) / 1000,
+        lunarPhaseName: lunarPhaseName(sky.state.lunarPhase),
+        moonIllumination: Math.round(sky.state.moonIllumination * 1000) / 1000,
+        moonElevationDeg: Math.round(sky.state.moonElevationDeg * 100) / 100,
+        moonAzimuthDeg: Math.round(sky.state.moonAzimuthDeg * 100) / 100,
+        moonLightFactor: Math.round(sky.state.moonLightFactor * 1000) / 1000,
+        sunIntensity: Math.round(sky.sun.intensity * 1000) / 1000,
+        castShadow: sky.sun.castShadow,
+        nightFactor: Math.round(sky.state.nightFactor * 1000) / 1000,
+        lightPollution: Math.round(sky.state.lightPollution * 1000) / 1000,
+        limitingMag: sky.state.limitingMag,
+        overcast: sky.state.overcast,
+        keyStars: inspectKeyStars(timeOfDay, sky.state.dayOfYear),
+      }),
+      getAnalemma: (h = 12.5) => computeJaipurAnalemma(h),
+      setTime: (h: number) => {
+        timeOfDay = ((h % 24) + 24) % 24;
+        applyTime();
+        sky.update(0, camera);
+        shadowDirty = true;
+      },
+      setWeather: (mode: AtmosphereMode) => {
+        sky.setAtmosphereMode(mode);
+        applyTime();
+        sky.update(0, camera);
+        shadowDirty = true;
+      },
+      setDayOfYear: (doy: number) => {
+        sky.setDayOfYear(doy);
+        applyTime();
+        sky.update(0, camera);
+        shadowDirty = true;
+      },
+      setLunarPhase: (phase: number) => {
+        sky.setLunarPhase(phase);
+        applyTime();
+        sky.update(0, camera);
+        shadowDirty = true;
+      },
+      setCameraLook: (headingDeg: number, pitchDeg: number) => {
+        camera.rotation.order = "YXZ";
+        camera.rotation.set(
+          THREE.MathUtils.degToRad(THREE.MathUtils.clamp(pitchDeg, -80, 85)),
+          THREE.MathUtils.degToRad(-headingDeg),
+          0,
+        );
+        freeCam.syncFromCamera(camera);
+      },
+      setCameraPos: (x: number, y: number, z: number, headingDeg: number, pitchDeg = 0) => {
+        camera.position.set(x, y, z);
+        camera.rotation.order = "YXZ";
+        camera.rotation.set(
+          THREE.MathUtils.degToRad(THREE.MathUtils.clamp(pitchDeg, -80, 85)),
+          THREE.MathUtils.degToRad(-headingDeg),
+          0,
+        );
+        freeCam.syncFromCamera(camera);
+        sky.update(0, camera);
+        shadowDirty = true;
+      },
+    };
+  }
 
   return engine;
 }
