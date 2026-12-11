@@ -1,0 +1,122 @@
+{
+  "id": "kitchen_bath.bath.drain_cover_round.a",
+  "label": "12cm Round Chrome Floor Drain Grate",
+  "category": "kitchen_bath",
+  "tags": [
+    "bath",
+    "drain",
+    "jaali",
+    "chrome",
+    "floor",
+    "class:default"
+  ],
+  "bbox": [
+    0.134,
+    0.012,
+    0.134
+  ],
+  "materials": [
+    {
+      "tex": "kitchen_bath/chrome_worn_a",
+      "color": "#eef2f5",
+      "roughness": 0.18,
+      "metalness": 0.95
+    },
+    {
+      "tex": "kitchen_bath/drain_grate_cutout",
+      "color": "#dce0e4",
+      "roughness": 0.25,
+      "metalness": 0.9,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.064,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.0035,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 14
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.095,
+        0.095
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.064,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.0035,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 7
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.095,
+        0.095
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.064,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.0035,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "notes": "12cm round chrome bathroom floor drain cover with perforated cutout grate."
+}

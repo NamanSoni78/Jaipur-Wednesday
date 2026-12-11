@@ -1,0 +1,198 @@
+{
+  "id": "kitchen_bath.bath.bucket_steel_rusty.a",
+  "label": "Rusted Old Galvanized Balti Bucket",
+  "category": "kitchen_bath",
+  "tags": [
+    "bath",
+    "bucket",
+    "balti",
+    "rusty",
+    "weathered",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.358,
+    0.305,
+    0.374
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#b8805c",
+      "roughness": 0.82,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8c5c3e",
+      "roughness": 0.82,
+      "metalness": 0.45
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.112,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.167,
+        0.163,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.288,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.117,
+        0.117,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.009,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.032,
+        0.028
+      ],
+      "pos": [
+        0.163,
+        0.275,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.165,
+          0.275,
+          0.0
+        ],
+        [
+          -0.171,
+          0.19,
+          0.1008
+        ],
+        [
+          0.0,
+          0.155,
+          0.173
+        ],
+        [
+          0.171,
+          0.19,
+          0.1008
+        ],
+        [
+          0.165,
+          0.275,
+          0.0
+        ]
+      ],
+      "r": 0.005,
+      "mat": 1,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.155,
+        0.173
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.112,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.167,
+        0.163,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.288,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.112,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "notes": "Weathered, rusted old galvanized metal balti bucket for slums, courtyards, and construction corners."
+}
