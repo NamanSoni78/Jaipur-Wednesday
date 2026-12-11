@@ -1,0 +1,145 @@
+{
+  "id": "rooftop.tank.acc.float_valve_spare",
+  "label": "Spare Brass Float-Valve & Pipe Stub",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "plumbing",
+    "class:default"
+  ],
+  "bbox": [
+    0.534,
+    0.132,
+    0.134
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#d4d6d8",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#c43428",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.45
+      ],
+      "pos": [
+        -0.04,
+        0.065,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.065
+      ],
+      "pos": [
+        0.2,
+        0.065,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.45
+      ],
+      "pos": [
+        -0.04,
+        0.065,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.065
+      ],
+      "pos": [
+        0.2,
+        0.065,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.45
+      ],
+      "pos": [
+        -0.04,
+        0.065,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.065
+      ],
+      "pos": [
+        0.2,
+        0.065,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur rooftop water-storage accessory (float_valve_spare). Reference: domestic terrace plumbing and utility setups."
+}

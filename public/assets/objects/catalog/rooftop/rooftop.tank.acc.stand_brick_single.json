@@ -1,0 +1,109 @@
+{
+  "id": "rooftop.tank.acc.stand_brick_single",
+  "label": "Single-Tank Brick Masonry Plinth",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "plumbing",
+    "class:default"
+  ],
+  "bbox": [
+    1.224,
+    0.522,
+    1.224
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/brick_raw_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c4bfb5",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.44,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.08,
+        1.22
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.44,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.08,
+        1.22
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.15,
+        0.44,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur rooftop water-storage accessory (stand_brick_single). Reference: domestic terrace plumbing and utility setups."
+}

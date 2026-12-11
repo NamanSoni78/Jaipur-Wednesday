@@ -1,0 +1,391 @@
+{
+  "id": "rooftop.tank.horiz.twin_1000l_rack",
+  "label": "Twin 1000L Horizontal Tanks on Rack",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "horizontal",
+    "class:detail"
+  ],
+  "bbox": [
+    1.404,
+    1.427,
+    2.284
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/sintex_ribbed_a",
+      "color": "#26282a",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#3c4044",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "partColors": [
+        "#26282a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        "#2e5e3a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue",
+      "partColors": [
+        "#355d82",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#dcd9cf",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow",
+      "partColors": [
+        "#d8a62e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.5,
+        0.5,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        -0.64
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.24,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.64
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.5,
+        0.5,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.64
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.24,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.64
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.35,
+        0.045
+      ],
+      "pos": [
+        -0.595,
+        0.175,
+        -0.595
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.35,
+        0.045
+      ],
+      "pos": [
+        0.595,
+        0.175,
+        -0.595
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.35,
+        0.045
+      ],
+      "pos": [
+        -0.595,
+        0.175,
+        0.595
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.35,
+        0.045
+      ],
+      "pos": [
+        0.595,
+        0.175,
+        0.595
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.235,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.3275,
+        -0.595
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.235,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.3275,
+        0.595
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.045,
+        1.235
+      ],
+      "pos": [
+        -0.595,
+        0.3275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.045,
+        1.235
+      ],
+      "pos": [
+        0.595,
+        0.3275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.036,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.3275,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.05,
+        1.58
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.5,
+        0.5,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        -0.64
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.5,
+        0.5,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.64
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.05,
+        1.58
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.5,
+        0.5,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        -0.64
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.5,
+        0.5,
+        1.4
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.64
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Horizontal cylindrical Sintex water storage tank (twin_1000l_rack). Reference: Jaipur loft & commercial terrace installations."
+}

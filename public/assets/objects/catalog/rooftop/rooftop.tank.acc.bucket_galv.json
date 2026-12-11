@@ -1,0 +1,114 @@
+{
+  "id": "rooftop.tank.acc.bucket_galv",
+  "label": "Galvanized Iron Balti Water Bucket",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "plumbing",
+    "class:default"
+  ],
+  "bbox": [
+    0.344,
+    0.315,
+    0.344
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#d44a38",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.12,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.17,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.12,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.17,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.12,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur rooftop water-storage accessory (bucket_galv). Reference: domestic terrace plumbing and utility setups."
+}

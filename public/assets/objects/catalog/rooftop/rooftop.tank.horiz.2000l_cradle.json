@@ -1,0 +1,225 @@
+{
+  "id": "rooftop.tank.horiz.2000l_cradle",
+  "label": "2000L Horizontal Sintex Tank on Steel Cradle",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "horizontal",
+    "class:default"
+  ],
+  "bbox": [
+    2.234,
+    1.657,
+    1.244
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/sintex_ribbed_a",
+      "color": "#26282a",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#3c4044",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "partColors": [
+        "#26282a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        "#2e5e3a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue",
+      "partColors": [
+        "#355d82",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#dcd9cf",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow",
+      "partColors": [
+        "#d8a62e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.62,
+        0.62,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.24,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        1.61,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.22
+      ],
+      "pos": [
+        1.005,
+        0.588,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.557,
+        0.93
+      ],
+      "pos": [
+        -0.629,
+        0.2785,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.557,
+        0.93
+      ],
+      "pos": [
+        0.629,
+        0.2785,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.332,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        -0.403
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.62,
+        0.62,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.62,
+        0.62,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Horizontal cylindrical Sintex water storage tank (2000l_cradle). Reference: Jaipur loft & commercial terrace installations."
+}

@@ -1,0 +1,185 @@
+{
+  "id": "rooftop.tank.special.rcc_overhead_small",
+  "label": "Cast-in-Situ RCC Concrete Overhead Tank (Small)",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "tank",
+    "utility",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.524,
+    1.937,
+    1.384
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#c4bfb5",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/metal_rust_heavy_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#9c9890",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_rcc",
+      "partColors": [
+        "#c4bfb5",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#a8a49c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "whitewashed",
+      "partColors": [
+        "#e2ddd0",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        1.3,
+        1.26
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.1,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.09,
+        0.55
+      ],
+      "pos": [
+        0.2,
+        1.89,
+        0.1
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.45,
+        0.24
+      ],
+      "pos": [
+        -0.532,
+        0.225,
+        -0.476
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.45,
+        0.24
+      ],
+      "pos": [
+        -0.532,
+        0.225,
+        0.476
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        1.3,
+        1.26
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.1,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        1.3,
+        1.26
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Lived-in Indian rooftop tank variant (rcc_sm). Reference: real Jaipur old-city & residential terraces."
+}
