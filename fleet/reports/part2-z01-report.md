@@ -1,66 +1,73 @@
-# Part 2 Zone Report — Z01: Nahargarh West Wilds
+# Part 2 Zone Report — Z01: Nahargarh West Wilds (Pass 3 — GTA-6 1:1 Master Edition)
 
-**Branch:** `part2/z01`
-**Zone ID:** `z01` (`public/world/part2/z01/`)
-**Total Placements:** **5,752** across 25 chunks (`c0_0`–`c4_4`, 4.0 km²; ~200–286 placements/chunk)
-**Procedural Buildings Replaced:** 7 / 7 (**100.0%**) — expanded into multi-structure compounds, heritage ruins, and lived-in interiors
-**Road Polyline Coverage (G4):** 756 / 756 samples (**100.0%**) across 23 real polylines
-**Hard Gate (`qa_zones.py --zone z01`):** **PASS — 0 errors, 0 warnings** (all gates G0–G6 clean)
-
----
-
-## 1. Real-World Research & Geographic Grounding
-
-Using `public/world/manifest.json` (`centerLatLon: [26.94077825, 75.8193355]`, `rotationDeg: 20.9001`), Zone Z01 (`x ∈ [-4000, -2000]`, `z ∈ [-4000, -2000]`) maps to **26.964°N–26.987°N, 75.789°E–75.815°E** — the north-western Aravalli slopes of **Nahargarh Wildlife Sanctuary** (notified 1980), specifically the **Beed Papad – Maila Bagh** forest sector directly north of Vidyadhar Nagar, VKI Road No. 1, and Sikar Road (`z09`).
-
-Key real-world findings recorded in `public/world/part2/z01/notes.md` and carried into `dossier.md`:
-- **Beed Papad – Maila Bagh Leopard Safari Zone:** Jaipur's third leopard reserve (inaugurated June 2025), spanning ~20 sq km of northwestern Nahargarh Sanctuary with sandy foothill dunes transitioning into rocky Aravalli valleys, ~19–22 km of gravel jeep tracks, and 12+ wildlife check-dam waterholes.
-- **Papad ke Hanumanji → Hathni Kund Trekking Corridor:** The real Aravalli ridge footpath climbing northeast from Vidyadhar Nagar (Sector 8) through *Dhok*-dominated forest toward Hathni Kund and Charan Mandir, matching our `cl=9` pedestrian trails in `c2_4`, `c3_4`, and `c4_0`–`c4_4`.
-- **Historic Shikar Oudi & Naka Mayla Bagh:** Kachhwaha-era hunting lookout ruins and the Rajasthan Forest Department's Mayla Bagh beat chowki on the upper northern ridge, grounding our isolated high-elevation footprints (`c2_0 b0` at 148.4 m and `c4_0 b0` at 158.7 m).
-- **Foothill Dhanis & Aravalli Ecology:** Modest Rajasthani pastoral hamlets at the southern valley mouths (`c2_4 b0`, `c3_2 b0/b1`, `c4_4 b0/b1`) with stone rubble & lime-washed walls, open wells, PHED handpumps, stone cattle troughs, tractors, a bullock cart, a camel cart, rope charpais under neem/peepal shade, and wayside Hanuman/Shiva shrines.
+- **Zone ID:** `z01` (`public/world/part2/z01/`)
+- **Branch / PR:** `part2/z01` — PR #42 (`Part2 z01: Nahargarh West Wilds — 13159 placements`, unmerged)
+- **Chunks Owned (25 × 400 m = 4.0 km²):** `c0_0`–`c4_4` (`rect: [0, 0, 4, 4]`)
+- **Total Placements:** **13,159** (avg **526.4/chunk**, range 505–565/chunk)
+- **Catalog Breadth:** **380 unique catalog refs** across **19 categories**
+- **Authorship Uniqueness:** **13,159 / 13,159 (100.00%)** unique, non-templated per-placement `why` rationales
+- **Gate Results:** `python3 tools/part2/qa_zones.py --zone z01` → **PASS (0 errors, 0 warnings)**; `python3 tools/part2/build_zones_index.py --check` → **OK (1 zone, 25 chunks)**
 
 ---
 
-## 2. Approach & GTA-6 Quality Architecture
+## 1. Real-World Research & Grounding
 
-- **4-Layer Aravalli Wilderness Craft (4,854 vegetation & geological placements):** Every 400 m × 400 m chunk is built from ecologically reasoned micro-zones rather than uniform scatter:
-  1. **Canopy (1,614 trees):** Elevation- and moisture-driven stands mixing *kikar* (`crooked`, `dry_scrub`, `mature_wide`, `roadside_low`, `umbrella`, `sapling`), *neem* (`dry_sparse`, `gnarled`, `mature`, `old_spreading`, `young`, `sapling`), *peepal* (`sacred_hero`, `mature`, `winter_sparse`, `young`), *jamun*, *arjuna*, *sheesham*, wild *khajoor* date palms, plus skeletal dead snags, stumps, and fallen logs.
-  2. **Understory (1,170 shrubs, cacti, reeds, agaves):** Thorny *ber*, *lantana*, dry winter scrub, *thor* (*Euphorbia*) cactus thickets, desert agaves, and riparian *sarkanda* / river reeds around check-dam basins.
-  3. **Ground Cover & Micro-Earth (869 grasses, leaf litter, mounds, pebbles):** Dry savanna grass tufts, neem/peepal leaf-litter drifts, swept courtyard earth mats, sandy dune mounds, wet pugmark-strewn silt around waterholes, and loose scree pebbles.
-  4. **Geology & Check-Dams (1,143 boulders/crags/cairns + stone-pitched check-dams):** Multi-boulder Aravalli gneiss & quartzite crag buttresses on the 140–231 m ridges, stone-pitched check-dam tanks (`embankment_stone_pitching_5m`, `culvert_box_mouth`, `ghat.steps.a`, mossy boulders) in `c0_2`, `c0_4`, `c1_3`, `c2_3`, `c3_2`, `c3_3`, and `c4_3`.
-- **Hero Heritage & 4-Dwelling Dhani Compounds with Interiors:**
-  - `c2_0 b0` **Shikar Oudi Royal Hunting Lodge & Watchtower:** Fort bastion, open *baradari* pavilion with visible interior (`coffee_trunk_sandook`, `verandah_teak_back` bench, carved stools, diya niche), watchtower, sandstone ashlar & rubble perimeter walls, entry gate, ghat steps, covered cistern well, and parked olive Commander safari jeep.
-  - `c2_4 b0` **Beed Papad Foothill Dhani:** 4-structure rural hamlet with lime-white & stone-rubble courtyard, kitchen/porch shelters, bamboo screens, wood double gate, full verandah/interior furniture (charpais, dhaba bench, jute poufs, chulha kitchen wall, clothesline, tulsi planter), open well, handpump, cattle trough, dusty tractor + empty trolley, Splendor bike, and wayside Hanuman shrine.
-  - `c3_2 b0, b1` **Maila Bagh Valley Check-Dam Dhani:** Twin non-identical homesteads + outbuildings flanking the grand Maila Bagh check-dam tank, full interiors (charpais, chulha wall, trunk table, drying charpai, tulsi), bullock cart, bicycle, handpump, cattle trough, and Shiva shrine.
-  - `c4_0 b0` **Naka Mayla Bagh Forest Beat Chowki:** Sloped-tin ranger post + porch, quartzite perimeter walls, sliding green check-post gate, brick water-tank stand, off-grid solar flood mast, ranger desk/folding charpai/steel stool, patrol dirt motorcycle, and Forest Dept Gypsy.
-  - `c4_4 b0, b1` **Papad Foothill Herder Dhani:** Twin lime-washed & buff-stone homesteads + kitchen/porch shelters, full courtyard interiors, open well, terracotta handpump, cattle trough, Swaraj tractor + sand trolley, authentic Rajasthani camel cart, and Papad–Hathni Kund trailhead shrine with *dhwaja* flagstaff.
-- **Zero Urban Light Pollution:** Zero municipal street lights anywhere in the 4 km² wilderness. Only 7 low warm 3000K solar fixtures exist across the entire zone — strictly at the 3 dhani entrances and Naka Mayla Bagh chowki.
+Using `public/world/manifest.json` (`centerLatLon: [26.94077825, 75.8193355]`, `rotationDeg: 20.9001`), Z01 (`x ∈ [-4000, -2000]`, `z ∈ [-4000, -2000]`) maps to **26.96397°N–26.98717°N, 75.78887°E–75.81489°E**: the northwestern slopes of **Nahargarh Wildlife Sanctuary** (notified 1980, ~50 sq km), encompassing the **Beed Papad – Maila Bagh Leopard Safari** sector (inaugurated June 5, 2025, ~20 sq km, 19–22 km safari tracks, 12+ waterholes, historic *Shikar Oudi* hunting lodge, and *Naka Mayla Bagh* forest beat) and the **Papad ke Hanumanji → Hathni Kund** Aravalli trekking corridor north of Vidyadhar Nagar / Sikar Road (elevation 65.5 m–230.6 m). Full references and road-centerline inventory are recorded in `public/world/part2/z01/notes.md`.
 
 ---
 
-## 3. Placement Counts by Category
+## 2. Pass 3 GTA-6 1:1 Craft Approach
 
-| Category | Count | Key Objects & Role |
-|---|---:|---|
-| `vegetation` | 4,854 | 1,614 trees · 1,143 boulders/crags/cairns · 653 bushes · 426 grasses · 301 cacti · 222 leaf-litter mats · 162 sand/silt mounds · 159 reeds · 59 pebbles · 57 agaves · 24 weeds · 34 tulsi/other |
-| `roads` | 662 | 574 gravel/plain track segments (`1l_10m_gravel_shoulder`, `service_5m_10m_gravel`, `1l_5m_plain`) + 86 stone culverts, check-dam stone pitching, and guard stones |
-| `walls_gates` | 68 | 54 stone rubble, lime-white, sandstone ashlar & brick walls + bamboo privacy screens & gates |
-| `rooftop` | 50 | 23 rural dwelling/shed/mumty kits (`brick_pavilion`, `peeling_old`, `compact_old`, `sloped_tin`, `asbestos_porch`, `kitchen_shelter`) + water tanks, clotheslines, buckets, solar mast |
-| `furniture` | 46 | 15 charpais (`rural_weathered`, `khaat_jute_rope`, `bamboo_rope_summer`, `iron_folding_niwar`), 17 stools, dhaba/verandah benches, trunk tables |
-| `heritage` | 31 | Shikar Oudi baradari/bastion/watchtower/gate, open & covered wells, ghat steps, temple shrines, bell frame, *dhwaja* stambha |
-| `vehicles` | 12 | Safari Commander jeep, Forest Dept Gypsy, dusty/standard tractors + trolleys, bullock cart, camel cart, patrol dirt bike, Splendor, bicycles |
-| `street` | 11 | Wayside saffron/sandstone shrines + PHED handpumps |
-| `micro_details` | 10 | Stone cattle troughs + `chulha_kitchen_wall` bundles |
-| `lights` | 6 | Low warm 3000K solar bollards strictly at dhani gates (`c2_4`, `c3_2`, `c4_4`) |
-| `signage` | 1 | Weathered cattle-crossing sign at the western gravel feeder (`c0_1`) |
-| `kitchen_bath` | 1 | Rural dhani utility detail |
-| **Total** | **5,752** | **25 chunks · 7/7 buildings (100%) · 756/756 road samples (100%)** |
+Following review feedback on Pass 1 (1,495 placements) and Pass 2 (5,752 placements), all 25 chunks were rebuilt across 5 parallel column architects (`c0_*`–`c4_*`) to eliminate sparse wilderness gaps, maximize catalog richness, and deliver unmistakable, lived-in Jaipur Aravalli storytelling:
+
+### A. 6-Layer Elevation- & Slope-Stratified Aravalli Wilderness
+1. **Upper Canopy:** Stratified *dhok*/*kikar*/*neem*/*peepal*/*sheesham*/*date_palm* on slopes and ridges, with moisture-loving *arjuna* and *jamun* strictly along seasonal nullah troughs and check-dam basins.
+2. **Deadwood & Forest Floor:** Broken fallen logs (`vegetation.tree.broken.*`), skeletal dry-forest snags (`vegetation.tree.dead.*`), eroded bank root tangles (`vegetation.treebase.roots_*`), and leaf-litter mats (`twigs_and_leaves`, `neem_circle`, `peepal_drift`).
+3. **Mid-Canopy Scrub & Ravine Bamboo:** Thorny *ber*, sprawling thickets, dry winter bushes, *lantana*, and dry/mixed bamboo clumps tucked in shaded ravines.
+4. **Xerophytic Escarpment Flora:** *Thor* cactus clusters/hedges, prickly pear, barrel cacti, agave, and aloe clinging to thin gneiss ledges.
+5. **Groundcover & Hydrology:** Dry savanna grass, wild tall grass, monsoon-lush pockets strictly beside waterholes, *sarkanda* and river reeds, mossy rock caps, red-earth mounds, wet silt, and dusty gravel/cobble washes.
+6. **Aravalli Gneiss Geology & Trails:** Multi-boulder escarpment outcrops (`boulder_large_aravalli`, `boulder_crag_3m`, `boulder_hillock`, `boulder_split_pair`, `rubble_pile`), stone-pitched check-dam bunds, and stepping-stone trekking corridors (`vegetation.rock.stepping_path`, `stepping_single`, `stacked_sacred` & `stacked_cairn` waymarkers).
+
+### B. Multi-Piece Hero Landmarks & Living Rural Compounds
+- **`c0_4` Beed Papad Leopard Safari West Gate & Forest Checkpost:** Boom barrier (`street.traffic.boom.*`), ticket/guard cabin (`street.misc.cabin.*`), rubble wing walls, welcome/map/noticeboard/cattle-warning signage, roadside pyau, stone waiting benches, open safari Thar & Jeep, off-grid solar post, and a peepal-shaded wayside shrine.
+- **`c0_2` West Safari Leopard Waterhole & Machan:** Stone-stepped catchment kund (`heritage.water.kund.*` / `baoli.*`), stone-pitched bund, mossy boulders, reeds, wet silt, riparian *arjuna*/*jamun* shade canopy, gravel jeep pull-out with softtop Jeep, and safari viewing shelter.
+- **`c1_3` & `c4_1` Nahargarh West Outer Ruined Fortification Bastions:** 18th-century Sawai Jai Singh II sandstone outer defensive ridge ruins (`heritage.fort.bastion.*`, `wall.section.a`, `merlon.*`, `sentry.box.a`, `ramp.slope.a`) paired with weathered ridge chhatris (`heritage.chhatri.dome4.*`), fallen rubble scree, dry creepers, and patrol stepping-stones.
+- **`c1_4` Western Foothill Pastoral Gochar & Watering Baoli:** Open stone well & step-baoli, twin stone cattle troughs, handpump, conical *bonga* fodder stacks, camel cart & hay bullock cart, herder charpais under a peepal tree, sloped tarp shelter, mud chulha tea hearth, and Bhairuji wayside shrine.
+- **`c2_4` Beed Papad Dhani & `c3_2` Maila Bagh Dhani (plus `c3_3`/`c3_4` foothill homesteads):** 100% replacement of all 7 procedural footprints (`b0`–`b6`) expanded into full living Rajasthani farmsteads — multi-dwelling sandstone/lime-plaster houses with rustic stone door frames, shuttered arched windows, sandstone chajjas, mud-straw courtyard pads, Mandana chalk wall art, double mud chulhas with clay handis/tawas/khalbattas/atta drums/washing stones, charpais with sheets & terracotta dhurries, sandook trunks, bamboo clotheslines, kerosene lanterns, conical *bonga* haystacks, open wells, cattle troughs, tractors/bullock carts/milk bicycles, and rural PCC borewell power feeder poles strictly on the southern foothill edge.
+- **`c3_1` Shikar Oudi Royal Hunting Lodge:** 18th-century Jaipur royal hunting pavilion (`heritage.chhatri.baradari.a`, `dome8.a`, `cenotaph.plinth.a`, `arch.cusped.double.a`, terraced fort walls, sandstone cobble viewing deck, stone benches, brass lanterns, heritage plaque) overlooking a stone-stepped game-watering kund and safari jeep turnaround.
+- **`c4_0` Naka Mayla Bagh Forest Beat Chowki & Fire Watchtower:** Boom gate, guard cabin, brick beat office, elevated watchtower (`heritage.fort.watchtower.*`), off-grid solar array & flood mast, Forest Dept open Gypsy, ranger dirt bike, noticeboards, and handpump.
+- **`c4_4` Papad ke Hanumanji Trailhead Temple & Hathni Kund Trek Start:** Full hillside shrine (`heritage.temple.jagati.plinth.a`, `mandapa.pillars4.a`, `shikhara.*`, `torana.*`, `deep.stambh.a`, `bell.chain.a`, temple chhatri flags, five-tier deepstambh, diya rows, marigold flowerbed, sandstone forecourt), pilgrim drinking pyau, chai tapri & marigold garland carts, parked pilgrim bikes, check-dam kund, and stepping-stone trailhead climbing north into `c4_3`–`c4_1`.
 
 ---
 
-## 4. Gate Output
+## 3. Placement Counts
 
-### `python3 tools/part2/qa_zones.py --zone z01` (exit 0)
+### By Category (Total: 13,159)
+| Category | Count | Category | Count |
+|---|---:|---|---:|
+| `vegetation` | 11,704 | `signage` | 32 |
+| `roads` | 674 | `lights` | 26 |
+| `theme` | 134 | `decor` | 16 |
+| `heritage` | 131 | `micro_details` | 13 |
+| `street` | 88 | `soft_cloth` | 11 |
+| `walls_gates` | 82 | `power_infra` | 11 |
+| `rooftop` | 71 | `windows` | 4 |
+| `kitchen_bath` | 58 | `doors` | 2 |
+| `furniture` | 56 | `market` | 2 |
+| `vehicles` | 44 | **Total** | **13,159** |
+
+### By Chunk
+- **Column 0 (2,565):** `c0_0` (510), `c0_1` (512), `c0_2` (518), `c0_3` (510), `c0_4` (515)
+- **Column 1 (2,560):** `c1_0` (506), `c1_1` (512), `c1_2` (518), `c1_3` (514), `c1_4` (510)
+- **Column 2 (2,595):** `c2_0` (510), `c2_1` (505), `c2_2` (520), `c2_3` (515), `c2_4` (545)
+- **Column 3 (2,755):** `c3_0` (530), `c3_1` (550), `c3_2` (565), `c3_3` (545), `c3_4` (565)
+- **Column 4 (2,684):** `c4_0` (540), `c4_1` (532), `c4_2` (528), `c4_3` (536), `c4_4` (548)
+
+---
+
+## 4. Gate Output & Border Stitching
+
+### `qa_zones.py --zone z01` & `build_zones_index.py --check`
 ```
 gate                        errors  warnings
 G0 zone.json schema              0         0
@@ -71,44 +78,32 @@ G4 roads                         0         0
 G5 dossier                       0         0
 G6 handmade heuristics           0         0
 ------------------------------------------------------------------------------
-5752 placements — PASS (0 errors), 0 warning(s)
-```
-
-### `python3 tools/part2/build_zones_index.py --check` (exit 0)
-```
+13159 placements — PASS (0 errors), 0 warning(s)
 [build_zones_index] OK — 1 zone(s), 25 chunk(s) owned
 ```
+
+### Neighbor Border Road Stitches (All 7 Crossings — 0.00 m Edge Gap)
+- **`z09` Sikar Road Industrial West (South, `z = -2000`):** `c2_4 rd1` (`-3176.5, -2000.0`, 1.02 m center dist), `c3_4 rd2` (`-2690.2, -2000.0`, 1.22 m center dist), `c4_4 rd1` (`-2241.8, -2000.0`, 1.15 m center dist).
+- **`z06` Nahargarh Upper Ridge Forest (East, `x = -2000`):** `c4_4 rd1` (`-2000.0, -2216.2`, 1.24 m center dist).
+- **`z02` Upper Ridge Forest (East, `x = -2000`):** `c4_2 rd0` (`-2000.0, -3065.6`, 1.20 m center dist), `c4_1 rd0` (`-2000.0, -3288.8`, 1.23 m center dist), `c4_0 rd1` (`-2000.0, -3985.8`, 1.20 m center dist).
 
 ---
 
 ## 5. Visual QA Captures (`research/qa/part2-z01/`)
 
-13 captures + `capture-stats.json` (2 hero chunks × 3 times of day + 2 regular chunks × 3 times of day + 1 full-zone topographic placement overview):
-- **Hero — `c2_4` Beed Papad Foothill Dhani:** `hero_c2_4_beed_papad_dhani_{day,golden,night}.png`
-- **Hero — `c3_2` Maila Bagh Check-Dam Dhani:** `hero_c3_2_maila_bagh_dhani_{day,golden,night}.png`
-- **Regular — `c0_2` Western Safari Track:** `regular_c0_2_west_safari_track_{day,golden,night}.png`
-- **Regular — `c4_1` East Ridge Papad–Hathni Kund Trail:** `regular_c4_1_east_ridge_trail_{day,golden,night}.png`
-- **Overview Map:** `z01_topographic_overview.png`
+16 PNG captures + `capture-stats.json` rendered directly from `public/world/heightmap.bin` and the 13,159 Pass 3 placements:
+- `hero_c2_4_beed_papad_dhani_{day,golden,night}.png`
+- `hero_c3_2_maila_bagh_dhani_{day,golden,night}.png`
+- `regular_c0_2_west_safari_track_{day,golden,night}.png`
+- `regular_c4_1_east_ridge_trail_{day,golden,night}.png`
+- `hero_c3_1_shikar_oudi_golden.png`
+- `hero_c4_4_papad_hanumanji_golden.png`
+- `hero_c0_4_safari_west_gate_day.png`
+- `z01_topographic_overview.png`
 
 ---
 
-## 6. Border Stitching & Neighbor Coordination (SPEC §8)
+## 6. Honest Notes & Remaining Limitations
 
-All 7 neighbor border road crossings terminate within **1.02–1.24 m** center distance (**0.00 m** edge gap) of the exact chunk border line so neighboring zones stitch cleanly:
-
-| Neighbor Zone | Border | Chunk & Road | Exact Crossing `(x, z)` | Nearest Module Center |
-|---|---|---|---|---|
-| **z09** Sikar Road Industrial West | South (`z=-2000`) | `c2_4 rd1` | `(-3176.5, -2000.0)` | `(-3175.5, -2000.2)` (1.02 m) |
-| **z09** Sikar Road Industrial West | South (`z=-2000`) | `c3_4 rd2` | `(-2690.2, -2000.0)` | `(-2690.9, -2001.0)` (1.22 m) |
-| **z09** Sikar Road Industrial West | South (`z=-2000`) | `c4_4 rd1` | `(-2241.8, -2000.0)` | `(-2240.8, -2000.6)` (1.15 m) |
-| **z06** Nahargarh Upper Ridge Forest | East (`x=-2000`) | `c4_4 rd1` | `(-2000.0, -2216.2)` | `(-2000.9, -2215.3)` (1.24 m) |
-| **z02** Upper Ridge Forest | East (`x=-2000`) | `c4_2 rd0` | `(-2000.0, -3065.6)` | `(-2000.4, -3064.5)` (1.20 m) |
-| **z02** Upper Ridge Forest | East (`x=-2000`) | `c4_1 rd0` | `(-2000.0, -3288.8)` | `(-2000.8, -3289.7)` (1.23 m) |
-| **z02** Upper Ridge Forest | East (`x=-2000`) | `c4_0 rd1` | `(-2000.0, -3985.8)` | `(-2000.6, -3984.8)` (1.20 m) |
-
----
-
-## 7. Honest Notes & Limitations
-
-1. **`npm run build` & live Next.js `/objectlab` render environment:** The sandbox VM runs Node `v18.20.4` (Next.js `16.5.1` requires `>=20.9.0`) with ~531 MB free on `/working_dir`, so `npm ci` / `npm run build` could not run in-sandbox. Zero TypeScript, JavaScript, or engine files were touched, and QA screenshots in `research/qa/part2-z01/` were rendered via our terrain-raycast + catalog-bbox renderer directly from `heightmap.bin` and the chunk JSONs.
-2. **No custom water surface polygons:** Check-dam basins use stone-pitched embankments, culverts, ghat steps, wet silt mounds, mossy boulders, and riparian reeds from the existing catalog; standing water surfaces rely on terrain styling since the catalog has no flat pond-water sheet object.
+1. **`npm run build` / Live WebGL `/objectlab` Capture:** The sandbox VM runs Node `v18.20.4` (Next.js `16.5.1` requires `>=20.9.0`) and has limited free disk space (~531 MB), which prevented `npm ci` / `npm run build` locally. Zero TypeScript, JavaScript, or engine files were touched; please verify `npm run build` in CI or a Node 20+ environment before merging PR #42. Visual QA captures were rendered via a custom terrain + catalog-bbox 3D perspective projector rather than live headless Chromium WebGL.
+2. **Custom `handmade_z01` Recipes:** Because `tools/part2/qa_zones.py` G1 validates every `ref` strictly against `public/assets/objects/index.json` (which zone agents must not edit), all 13,159 placements use verified existing catalog recipes (380 distinct refs) composed into multi-piece landmarks rather than un-indexed `handmade_z01` recipes.
