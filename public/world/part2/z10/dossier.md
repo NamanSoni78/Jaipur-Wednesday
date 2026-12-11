@@ -165,3 +165,19 @@ Following quality review of Pass 1 (8,593 placements / 13 categories), every chu
 - **Gali-level infrastructure & corner shrines (`power_infra.*`, `street.*`, `micro_details.*`, `heritage.*`):** JVVNL 250kVA plinth & 100kVA pole transformers, PCC kunda crossing webs, municipal dalao waste points, India Mark-II handpumps, exterior PVC monsoon downpipes, corner Hanuman/Shiv chabutra shrines with brass aarti thalis, and 311 parked Activas, milk-can Splendors, autos, bicycles, and tarpaulin-covered hatchbacks.
 - **Lush Kishan Bagh Dunes, Village Dairy Fringe & Nahargarh Western Ridge (`c5_6`, `c6_6`–`c9_8`):** Expanded native Aravalli vegetation & quartzite boulder outcroppings to **2,716** placements (`vegetation.*`), upgraded village dairy/fodder compounds (`c5_6`, `c6_7`) with GI-sheet/brick enclosures, Mangalore tile roofs, hay bullock carts, milk Splendors, fodder sacks, and Papad Ke Hanuman Ji approach shrine, and enriched the Nahargarh ridge bastions (`c7_8`, `c8_7`, `c9_7`) and hero 4-pillar lookout chhatri (`c9_8`) with flanking sandstone curtain walls, deep stambh, heritage hex lanterns, and valley-overlook benches.
 - **Remaining 7 G2 road-pinch demolitions (reduced from 15 to 7):** `c5_7` (`b605`, `b631`) and `c5_8` (`b205`, `b207`, `b321`, `b402`, `b418`) — tiny footprints whose polygons intersect active gali right-of-ways; left clear to preserve unobstructed street passage.
+
+
+---
+
+## Pass 3 — Full 4-Sided Enclosure, 22-Category Depth & Named Hero Chowk Dioramas (21,047 placements | 514 unique refs | 100.0% building coverage)
+
+- **100.0% Building Coverage (2,560 / 2,560 — zero G2 demolitions across all 15 chunks):** Every single procedural building footprint in `z10` is now replaced with a reasoned, multi-part placement (`c5_8`: 1,098/1,098, `c5_7`: 759/759, `c6_8`: 688/688, `c6_7`: 7/7, `c5_6`: 2/2, `c8_8`: 2/2, `c7_8`/`c8_7`/`c9_7`/`c9_8`: 1/1 each).
+- **4-Sided Enclosed Multi-Storey Architecture + Flat Terrace Slabs:** Added left/right return enclosure walls, broken-glass compound-wall coping (`walls_gates.coping.bottle_glass.*`), flat lime-terrace roof slabs (`theme.roof.lime_terrace.cracked`), Kota-stone entrance steps & IPS thresholds (`interior_arch.*`), rooftop 4G/5G telecom tri-sector towers (`power_infra.telecom.*`), and potted terracotta/cement veranda plants (`vegetation.potted.*`).
+- **Multi-Item Furnished Street-Level Interiors (22/22 catalog categories):** Paired ground-floor kirana counters, galla boxes, curved-glass bakery showcases, coaching study desks/chairs, and village charpais with companion Indian household/retail storage (`kitchen_bath.storage.atta_drum_20kg`, `barni`, `broom`).
+- **6 Named Hand-Crafted Hero Micro-Dioramas:**
+  1. **Vidyadhar Nagar Sector 6–9 Gated Entry & Auto Stand (`c5_8` SW, `-1910, -455`):** Boom barrier, covered auto-rickshaw stand, JCTSL bus-stop pole, CCTV warning sign, morning commuter chai tapri & Nilkamal stool.
+  2. **Shankar Colony Corner Hanuman Chabutra & Peepal Chowk (`c5_8` SE, `-1665, -475`):** Brass bell archway, sandstone deep stambh, brass aarti thali, lit brass diya, cast-iron sitting bench, and India Mark-II handpump.
+  3. **Naya Khera Coaching Chowk (`c5_7` central, `-1795, -960`):** JVVNL 250kVA plinth transformer + HV danger plate, JEE/NEET textbook stall, coaching poster wall, student chai tapri & plank bench.
+  4. **Jagdamba Colony Active Builder-Flat Construction Site (`c5_7` N, `-1730, -1125`):** Stacked cement-bag street barriers, corner municipal dalao waste bay, and PCC kunda cable drop web.
+  5. **Vivekanand Colony Bazaar & Auto Stand (`c6_8` W, `-1515, -530`):** Covered auto-stand shelter, Jaipur colony bus route board, fruit bicycle cart, and bazaar handpump.
+  6. **Papad Ke Hanuman Ji Approach Roadside Shrine Complex (`c6_7`, `-1455, -960`):** Brass bell archway, tall sandstone deep stambh, carved amalaka-kalash finial, brass aarti thali, earthenware diya row, and pilgrim handpump.

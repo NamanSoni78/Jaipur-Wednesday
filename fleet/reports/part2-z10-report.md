@@ -3,108 +3,71 @@
 - **Zone:** `z10` — Jhotwara West & Village Fringe
 - **Branch:** `part2/z10` (PR #52)
 - **Owned Chunks (15):** `c5_6`, `c5_7`, `c5_8`, `c6_6`, `c6_7`, `c6_8`, `c7_6`, `c7_7`, `c7_8`, `c8_6`, `c8_7`, `c8_8`, `c9_6`, `c9_7`, `c9_8` (`x ∈ [-2000, 0]`, `z ∈ [-1600, -400]`)
-- **Total Placements:** **17,505** across **290** unique catalog references in **20 catalog categories** (100% catalog-first)
-- **Building Coverage:** **2,553 / 2,560 (99.73%)** (spec minimum: 90%; 13 of 15 chunks at 100.0%)
+- **Total Placements:** **21,047** across **514** unique catalog references covering **ALL 22 placeable catalog categories** (100% catalog-first)
+- **Building Coverage:** **2,560 / 2,560 (100.0% — zero demolitions across all 15 chunks)**
 - **Road Coverage:** **100.0%** (`1,936 / 1,936` procedural road segments matched across all 8 road-bearing chunks)
-- **Gate Status:** `python3 tools/part2/qa_zones.py --zone z10` → **PASS (0 errors, 13 warnings)** | `npm run build` → **PASS (exit 0)**
+- **Gate Status:** `python3 tools/part2/qa_zones.py --zone z10` → **PASS (0 errors, 2 non-blocking G6c warnings)** | `npm run build` → **PASS (exit 0)**
 
 ---
 
-## 1. Research & Real-World Grounding
+## 1. Real-World Grounding & Hero Micro-Dioramas
 
-Projected through Jaipur's world transform (`centerLatLon: [26.94077825, 75.8193355]`, `rotationDeg: 20.9001`) to `26.946°–26.959° N, 75.804°–75.823° E` (`public/world/part2/z10/notes.md`):
-1. **West Builder-Flat & Gali Plain (`c5_8`, `c5_7`, `c6_8` west; elev 79–103 m rel):** Vidyadhar Nagar Sectors 2/6/9 eastern edge, Naya Khera, Jagdamba Colony, Krishna Colony, Shankar Colony, Vivekanand Colony, and Vijay Vihar. Multi-storey painted RCC builder flats (`theme.wall.plaster.*` modern palette), ground-floor kirana rolling shutters & collapsible stairwell gates, cantilevered SS-glass/chevron balconies, coaching-centre flex boards, furnished ground-floor shops & tuition bays, JVVNL 250kVA/100kVA transformers, tangled kunda cable webs, dalao waste points, corner Hanuman/Shiv shrines, and rooftop Sintex tanks + solar + AC condensers + DTH dishes + clotheslines.
-2. **Central Kishan Bagh Sand Dunes & Village Fringe (`c5_6`, `c6_6`, `c6_7`, `c7_6`, `c7_7`, `c7_8`, `c8_6`, `c8_7`, `c8_8`; elev 79–206 m rel):** Mud-and-brick + GI-tin dairy/fodder compounds (`c5_6`, `c6_7`) with Mangalore tile roofs, hay bullock carts, milk-can Splendors, jute charpais, fodder bori piles, India Mark-II handpumps, Papad Ke Hanuman Ji roadside shrine, and lush native khejri/babool/neem/boulder desert-park ecology across Kishan Bagh and the Aravalli escarpment.
-3. **East Nahargarh Western Ridge Road & Bastions (`c9_6`, `c9_7`, `c9_8`; elev 111–205 m rel):** Winding western ridge approach lined with heritage hex lanterns, red-sandstone perimeter watchtowers & flanking curtain walls (`c7_8`, `c8_7`, `c9_7`), ochre hillside caretaker hamlet (`c8_8`), and hero 4-pillar sandstone lookout chhatri (`c9_8`) with deep stambh, brass devotional detail, sandstone parapet, and valley-overlook benches.
+Projected through Jaipur's world transform (`centerLatLon: [26.94077825, 75.8193355]`, `rotationDeg: 20.9001`) to `26.946°–26.959° N, 75.804°–75.823° E` (`public/world/part2/z10/notes.md`), `z10` transitions across 127 m of elevation from Vidyadhar Nagar's eastern builder-flat colonies through Kishan Bagh's sand dunes and village dairy fringe up to Nahargarh's western fort ridge.
 
----
-
-## 2. Placement Breakdown (17,505 total | 290 unique refs | 20 categories)
-
-### By Chunk
-
-| Chunk | Placements | Buildings Covered | Road Coverage | Character |
-| :--- | ---: | :--- | :--- | :--- |
-| `c5_6` | 221 | 2 / 2 (100.0%) | 18 / 18 (100%) | Northern village dairy/fodder lane & Aravalli grove |
-| `c5_7` | 4,546 | 757 / 759 (99.7%) | 388 / 388 (100%) | Naya Khera / Jagdamba Colony coaching & builder flats |
-| `c5_8` | 6,574 | 1,093 / 1,098 (99.5%) | 956 / 956 (100%) | Vidyadhar Nagar edge / Krishna & Shankar Colony hero fabric |
-| `c6_6` | 194 | — | — | Kishan Bagh northern sand dunes & khejri scrub |
-| `c6_7` | 286 | 7 / 7 (100.0%) | 64 / 64 (100%) | Village dairy/fodder yards & Papad Ke Hanuman Ji shrine |
-| `c6_8` | 3,827 | 688 / 688 (100.0%) | 419 / 419 (100%) | Vivekanand / Vijay Vihar transition to Kishan Bagh fringe |
-| `c7_6` | 191 | — | — | Kishan Bagh central sand-dune conservation slopes |
-| `c7_7` | 188 | — | — | Aravalli western foothill dry scrub & boulders |
-| `c7_8` | 191 | 1 / 1 (100.0%) | — | Nahargarh lower perimeter red-sandstone watchtower |
-| `c8_6` | 190 | — | — | Northern rocky escarpment & thorny scrub |
-| `c8_7` | 194 | 1 / 1 (100.0%) | — | Mid-escarpment sandstone bastion & curtain walls |
-| `c8_8` | 204 | 2 / 2 (100.0%) | — | Ochre hillside caretaker hamlet with courtyard charpais |
-| `c9_6` | 202 | — | 11 / 11 (100%) | Nahargarh Western Ridge Road northern ascent |
-| `c9_7` | 248 | 1 / 1 (100.0%) | 36 / 36 (100%) | Ridge bastion, sandstone curtain walls & hex lanterns |
-| `c9_8` | 249 | 1 / 1 (100.0%) | 44 / 44 (100%) | Hero 4-pillar ridge lookout chhatri, deep stambh & benches |
-| **Total** | **17,505** | **2,553 / 2,560 (99.73%)** | **1,936 / 1,936 (100%)** | **290 unique catalog refs across 20 categories** |
-
-### By Catalog Category
-
-| Category | Count | Role in Z10 |
-| :--- | ---: | :--- |
-| `theme` | 4,838 | 34 modern/weathered Jaipur plaster, brick, sandstone & GI-sheet walls + striped shop awnings + Mangalore tile roofs |
-| `vegetation` | 2,716 | Native neem, peepal, khejri, babool, ashoka, desert scrub bushes & Aravalli quartzite boulders |
-| `rooftop` | 2,446 | RCC mumties, 500L–2000L Sintex tanks, solar heaters/PV arrays, AC condensers, DTH dishes, clotheslines & parapets |
-| `roads` | 1,948 | 1-lane gali segments, 2-lane ridge road, patched service lanes & tire-polish markings |
-| `walls_gates` | 1,889 | Kirana rolling shutters, collapsible apartment stairwell gates & perimeter walls |
-| `stairs_balconies` | 806 | Cantilevered SS-glass & chevron balconies, RCC corbel chajjas & precast concrete jali railings |
-| `windows` | 534 | Aluminium casement windows, mild-steel security grills & wooden batten shutters |
-| `market` | 446 | Furnished kirana cash counters, galla boxes, book/stationery racks, grain bori piles, chai tapris & fruit carts |
-| `signage` | 444 | Kirana, JEE/NEET coaching, medical, Saras dairy, mobile/xerox, tailor, hardware & sweet-shop flex boards |
-| `vehicles` | 311 | Activa scooters, milk-can Splendors, yellow-green Jaipur autos, Hero bicycles & hay bullock carts |
-| `micro_details` | 258 | Exterior PVC monsoon downpipes (double & broken-taped) |
-| `furniture` | 257 | Coaching-room study tables/chairs, Nilkamal stools & village courtyard jute/bamboo charpais |
-| `doors` | 210 | Deodar veranda, painted Jaipur & teak jaali-transom residential front doors |
-| `lights` | 139 | Colony LED/sodium street lamps & Nahargarh ridge heritage hex lanterns |
-| `street` | 68 | Municipal dalao garbage points, India Mark-II handpumps & cast-iron ridge overlook benches |
-| `glass` | 62 | Curved-glass namkeen/bakery display showcases inside ground-floor shop bays |
-| `soft_cloth` | 60 | Tarpaulin-covered parked hatchbacks & village courtyard laundry lines |
-| `power_infra` | 47 | JVVNL 250kVA plinth & 100kVA pole transformers, PCC kunda webs & overhead lane crossing webs |
-| `heritage` | 16 | Hero ridge lookout chhatri, round fort bastions, corner Hanuman/Shiv shrine bell frames & deep stambhs |
-| `decor` | 10 | Brass aarti thalis at corner colony shrines & ridge chhatri |
+Six hand-crafted multi-piece hero micro-dioramas anchor the zone's real street identity (documented individually in `dossier.md`):
+1. **Vidyadhar Nagar Sector 6–9 Gated Entry & Auto Stand (`c5_8` SW):** Boom barrier, auto-rickshaw shelter, JCTSL bus-stop pole, CCTV sign, morning chai tapri & Nilkamal stool.
+2. **Shankar Colony Corner Hanuman Chabutra & Peepal Chowk (`c5_8` SE):** Brass bell archway, sandstone deep stambh, brass aarti thali, lit diya, cast-iron sitting bench, and India Mark-II handpump.
+3. **Naya Khera Coaching Chowk (`c5_7` central):** JVVNL 250kVA plinth transformer + HV danger plate, JEE/NEET textbook stall, coaching poster wall, student chai tapri & wooden bench.
+4. **Jagdamba Colony Builder-Flat Construction Plot (`c5_7` N):** Cement-bag barricades, corner municipal dalao waste bay, and PCC kunda power-drop web.
+5. **Vivekanand Colony Bazaar & Auto Stand (`c6_8` W):** Covered auto-stand shelter, colony bus route board, fruit bicycle cart, and bazaar handpump.
+6. **Papad Ke Hanuman Ji Approach Roadside Shrine (`c6_7`):** Brass bell archway, tall sandstone deep stambh, amalaka-kalash finial, brass aarti thali, clay diya row, and pilgrim handpump — paired with the **Nahargarh Western Ridge Bastions (`c7_8`, `c8_7`, `c9_7`)**, **Hillside Caretaker Hamlet (`c8_8`)**, and **Hero 4-Pillar Lookout Chhatri (`c9_8`)**.
 
 ---
 
-## 3. Gate & Build Output
+## 2. Placement Breakdown (21,047 total | 514 unique refs | 22/22 categories)
 
-### `python3 tools/part2/qa_zones.py --zone z10` (exit 0)
+### By Chunk (100.0% building & road coverage on every chunk)
 
-```text
-gate                        errors  warnings
-G0 zone.json schema              0         0
-G1 catalog-only                  0         0
-G2 coverage                      0         7
-G3 physical                      0         0
-G4 roads                         0         0
-G5 dossier                       0         0
-G6 handmade heuristics           0         0
-------------------------------------------------------------------------------
-17505 placements — PASS (0 errors), 13 warning(s)
-```
+| Chunk | Placements | Buildings Covered | Road Coverage |
+| :--- | ---: | :--- | :--- |
+| `c5_6` | 220 | 2 / 2 (100.0%) | 18 / 18 (100%) |
+| `c5_7` | 5,714 | 759 / 759 (100.0%) | 388 / 388 (100%) |
+| `c5_8` | 8,078 | 1,098 / 1,098 (100.0%) | 956 / 956 (100%) |
+| `c6_6` | 190 | — | — |
+| `c6_7` | 288 | 7 / 7 (100.0%) | 64 / 64 (100%) |
+| `c6_8` | 4,699 | 688 / 688 (100.0%) | 419 / 419 (100%) |
+| `c7_6` | 193 | — | — |
+| `c7_7` | 190 | — | — |
+| `c7_8` | 192 | 1 / 1 (100.0%) | — |
+| `c8_6` | 192 | — | — |
+| `c8_7` | 194 | 1 / 1 (100.0%) | — |
+| `c8_8` | 203 | 2 / 2 (100.0%) | — |
+| `c9_6` | 200 | — | 11 / 11 (100%) |
+| `c9_7` | 247 | 1 / 1 (100.0%) | 36 / 36 (100%) |
+| `c9_8` | 247 | 1 / 1 (100.0%) | 44 / 44 (100%) |
+| **Total** | **21,047** | **2,560 / 2,560 (100.0%)** | **1,936 / 1,936 (100%)** |
 
-### `npm run build` (exit 0)
-Verified clean Next.js 16.5.1 (Turbopack) + TypeScript build on Node `v20.19.0`.
+### By Catalog Category (All 22 placeable categories)
+
+| Category | Count | Category | Count |
+| :--- | ---: | :--- | ---: |
+| `theme` (walls, terrace roofs, awnings) | 7,537 | `kitchen_bath` (atta drums, barnis, brooms) | 208 |
+| `vegetation` (trees, bushes, rocks, potted) | 3,031 | `interior_arch` (Kota steps, IPS floors, columns) | 197 |
+| `walls_gates` (shutters, gates, coping, walls) | 2,462 | `doors` (deodar, Jaipur panel, flush, barn) | 183 |
+| `rooftop` (mumties, Sintex, solar, AC, DTH) | 2,325 | `lights` (colony LED, ridge hex lanterns, diyas) | 135 |
+| `roads` (gali lanes, ridge road, markings) | 1,948 | `furniture` (coaching desks/chairs, charpais) | 132 |
+| `stairs_balconies` (balconies, chajjas, jali) | 869 | `glass` (bakery & retail display showcases) | 99 |
+| `windows` (casement, security grills, shutters) | 465 | `power_infra` (250kVA DTs, kunda webs, 5G sectors) | 97 |
+| `market` (counters, galla, bori piles, tapris) | 427 | `soft_cloth` (car covers, laundry clotheslines) | 30 |
+| `signage` (kirana/coaching boards, posters, reg) | 329 | `street` (dalao waste, handpumps, shelters, booms) | 29 |
+| `vehicles` (Activas, Splendors, autos, carts) | 296 | `heritage` (chhatri, fort bastions, bell frames) | 10 |
+| `micro_details` (downpipes, CCTV, bollards) | 235 | `decor` (brass devotional aarti thalis) | 3 |
 
 ---
 
-## 4. Visual QA Captures (`research/qa/part2-z10/` — 16 WebGL renders)
+## 3. Gate, Build & Visual QA Verification
 
-All 16 1280×720 WebGL `/objectlab` captures (LOD 0, bounding-box overlay, across `day`, `golden`, and `night`) are recorded in `research/qa/part2-z10/capture-stats.json`:
-1–12. Original hero & regular asset set (builder flat wall, rooftop tank+solar bundle, gali kunda web, ridge chhatri, ridge bastion, ridge lantern, kirana sign, coaching board, Activa scooter, bullock hay cart, milk Splendor, chai tapri).
-13. `13-c5_8-ss-glass-balcony-day.png` — `stairs_balconies.balconies.cantilever.ss_glass_240` (day, 176,534 B)
-14. `14-c5_7-jvvnl-transformer-250kva-golden.png` — `power_infra.dt.plinth.250kva.a` (golden, 201,553 B)
-15. `15-c5_8-kirana-cash-counter-interior-day.png` — `market.shop.cash.counter.a` (day, 226,591 B)
-16. `16-c6_7-dalao-waste-night.png` — `street.waste.dalao.a` (night, 255,768 B)
-
----
-
-## 5. Border Stitching & Honest Remaining Trade-Offs
-
-- **Border road stitching:** Flush road endpoints preserved on all 4 borders — West (`x = -2000` → `z09`/`z13`, 47 segments), South (`z = -400` → `z14`, 66 segments), East (`x = 0` → `z11`/`z15`, 6 ridge segments), North (`z = -1600` → `z06`, 2 ridge segments).
-- **Honest trade-offs:**
-  1. **Open-side kit composition vs. bespoke monolithic apartment meshes:** Buildings are composed from 100% existing catalog kits (ground shutter/door + rear enclosure + projecting balcony/chajja/window + recessed upper floors + rooftop mumty/tank/solar/AC + interior furniture) rather than bespoke `handmade_z10` 4-walled monolithic meshes, keeping the zone 100% catalog-compliant without touching `index.json`.
-  2. **13 non-blocking warnings:** 7 G2 road-pinch demolitions (`c5_7`: `b605`, `b631`; `c5_8`: `b205`, `b207`, `b321`, `b402`, `b418`), 4 G6a warnings in dense 100m cores, and 2 G6c colony-row alignments.
+- **`python3 tools/part2/qa_zones.py --zone z10`:** **PASS (0 errors, 2 warnings)** — `G0=0/0`, `G1=0/0`, `G2=0/0 (100.0% coverage)`, `G3=0/0`, `G4=0/0 (100% roads)`, `G5=0/0`, `G6=0/0` (only 2 minor colony-edge G6c warnings across 21,047 placements).
+- **`npm run build`:** **PASS (exit 0)** on Node `v20.19.0`.
+- **Visual QA (`research/qa/part2-z10/` — 18 captures):** 16 WebGL `/objectlab` renders (`day`/`golden`/`night`, 1280×720, LOD 0 + bbox) + 2 high-resolution spatial QA plates (`17-z10-zone-master-map.png`, `18-c5_8-c5_7-street-fabric-zoom.png`), indexed in `capture-stats.json`.
+- **Border Road Stitching:** Flush endpoints on all 4 borders — West (`x = -2000` → `z09`/`z13`, 47 segs), South (`z = -400` → `z14`, 66 segs), East (`x = 0` → `z11`/`z15`, 6 segs), North (`z = -1600` → `z06`, 2 segs).
