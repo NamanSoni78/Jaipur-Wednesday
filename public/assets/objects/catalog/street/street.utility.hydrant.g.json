@@ -1,0 +1,311 @@
+{
+  "id": "street.utility.hydrant.g",
+  "label": "Chipped-Paint Weathered Old Hydrant",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "hydrant",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    0.844,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#b54338",
+      "roughness": 0.56,
+      "metalness": 0.58
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#854f34",
+      "roughness": 0.82,
+      "metalness": 0.48
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#a6a094",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#3d3a38",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "peeling_red",
+      "partColors": [
+        "#b54338",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "peeling_yellow",
+      "partColors": [
+        "#c79e36",
+        "#7a4a2e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_pink_primer",
+      "partColors": [
+        "#c97a70",
+        null,
+        "#999388",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.175,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.13,
+          0.053
+        ],
+        [
+          0.125,
+          0.1
+        ],
+        [
+          0.09,
+          0.14
+        ],
+        [
+          0.088,
+          0.56
+        ],
+        [
+          0.115,
+          0.6
+        ],
+        [
+          0.108,
+          0.7
+        ],
+        [
+          0.075,
+          0.75
+        ],
+        [
+          0.0,
+          0.78
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.03,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.805,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.075
+      ],
+      "pos": [
+        0.115,
+        0.47,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.026
+      ],
+      "pos": [
+        0.155,
+        0.47,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.83,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3,
+      "capped": false
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.175,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.125,
+          0.1
+        ],
+        [
+          0.09,
+          0.14
+        ],
+        [
+          0.115,
+          0.6
+        ],
+        [
+          0.108,
+          0.7
+        ],
+        [
+          0.0,
+          0.78
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.175,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.05
+        ],
+        [
+          0.09,
+          0.14
+        ],
+        [
+          0.115,
+          0.6
+        ],
+        [
+          0.0,
+          0.78
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Older flaking-paint Jaipur municipal pillar hydrant (~84cm tall) showing primer and rust wear along base and outlet lugs."
+}

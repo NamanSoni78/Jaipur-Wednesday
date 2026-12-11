@@ -1,0 +1,339 @@
+{
+  "id": "street.barrier.tire.b",
+  "label": "Two-Stack Red-White Roadside Tires",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "tire",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    0.897,
+    0.481,
+    0.863
+  ],
+  "materials": [
+    {
+      "tex": "street/rubber_tire_a",
+      "color": "#eae5dc",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/rubber_tire_a",
+      "color": "#c6342b",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#3a3733",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_white",
+      "partColors": [
+        "#eae5dc",
+        "#c6342b",
+        null
+      ]
+    },
+    {
+      "name": "yellow_black",
+      "partColors": [
+        "#2b2b2b",
+        "#d8a428",
+        null
+      ]
+    },
+    {
+      "name": "blue_white",
+      "partColors": [
+        "#e2dfd6",
+        "#2a568a",
+        null
+      ]
+    },
+    {
+      "name": "weathered_faded",
+      "partColors": [
+        "#cfc9bc",
+        "#9f463d",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2352,
+          0.0
+        ],
+        [
+          0.378,
+          0.015
+        ],
+        [
+          0.42,
+          0.06
+        ],
+        [
+          0.42,
+          0.18
+        ],
+        [
+          0.378,
+          0.225
+        ],
+        [
+          0.2352,
+          0.24
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2305,
+        0.2305,
+        0.1872
+      ],
+      "pos": [
+        0.0,
+        0.108,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2296,
+          0.0
+        ],
+        [
+          0.369,
+          0.015
+        ],
+        [
+          0.41,
+          0.0575
+        ],
+        [
+          0.41,
+          0.1725
+        ],
+        [
+          0.369,
+          0.215
+        ],
+        [
+          0.2296,
+          0.23
+        ]
+      ],
+      "pos": [
+        0.03,
+        0.235,
+        -0.02
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        2.0,
+        14.0,
+        -2.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.225,
+        0.225,
+        0.1794
+      ],
+      "pos": [
+        0.03,
+        0.3385,
+        -0.02
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        2.0,
+        14.0,
+        -2.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2352,
+          0.0
+        ],
+        [
+          0.378,
+          0.015
+        ],
+        [
+          0.42,
+          0.06
+        ],
+        [
+          0.42,
+          0.18
+        ],
+        [
+          0.378,
+          0.225
+        ],
+        [
+          0.2352,
+          0.24
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2305,
+        0.2305,
+        0.1872
+      ],
+      "pos": [
+        0.0,
+        0.108,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2296,
+          0.0
+        ],
+        [
+          0.369,
+          0.015
+        ],
+        [
+          0.41,
+          0.0575
+        ],
+        [
+          0.41,
+          0.1725
+        ],
+        [
+          0.369,
+          0.215
+        ],
+        [
+          0.2296,
+          0.23
+        ]
+      ],
+      "pos": [
+        0.03,
+        0.235,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        2.0,
+        14.0,
+        -2.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.225,
+        0.225,
+        0.1794
+      ],
+      "pos": [
+        0.03,
+        0.3385,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        2.0,
+        14.0,
+        -2.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2352,
+          0.0
+        ],
+        [
+          0.378,
+          0.015
+        ],
+        [
+          0.42,
+          0.06
+        ],
+        [
+          0.42,
+          0.18
+        ],
+        [
+          0.378,
+          0.225
+        ],
+        [
+          0.2352,
+          0.24
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Double-stacked truck tires (~84cm dia x 47cm tall) painted alternating chuna white and signal red for Jaipur roadside naka and diversion markers; top tire slightly offset for lived-in realism."
+}

@@ -1,0 +1,262 @@
+{
+  "id": "street.misc.flagpole.e",
+  "label": "6m Bare Flag Pole with Pulley & Cleat",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "flagpole",
+    "civic",
+    "class:default"
+  ],
+  "bbox": [
+    0.56,
+    6.12,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c4c9ce",
+      "roughness": 0.42,
+      "metalness": 0.78
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#9c9890",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/burlap_sack_a",
+      "color": "#cfc4ac",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_steel",
+      "partColors": [
+        "#c4c9ce",
+        "#9c9890",
+        "#cfc4ac"
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e8e6e0",
+        "#a6a29a",
+        "#cfc4ac"
+      ]
+    },
+    {
+      "name": "municipal_grey",
+      "partColors": [
+        "#8d9399",
+        "#8c8880",
+        "#c4b8a0"
+      ]
+    },
+    {
+      "name": "sun_faded_blue",
+      "partColors": [
+        "#7e98ad",
+        "#9c9890",
+        "#cfc4ac"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.28,
+        0.3
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.058,
+        5.7
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        3.15,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.06
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.08,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        5.96,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.05
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        6.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.16,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.35,
+        0.068
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          1.35,
+          0.08
+        ],
+        [
+          0.0,
+          3.6,
+          0.08
+        ],
+        [
+          0.0,
+          5.95,
+          0.085
+        ],
+        [
+          0.0,
+          5.95,
+          0.055
+        ],
+        [
+          0.0,
+          1.35,
+          0.055
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.28,
+        0.3
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.058,
+        5.7
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        3.15,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.28,
+        0.3
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.058,
+        5.7
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        3.15,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: 6m bare galvanized steel municipal flag pole in concrete collar with top pulley, ball finial, horn cleat, and looped halyard rope (no flag hoisted)."
+}

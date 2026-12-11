@@ -1,0 +1,279 @@
+{
+  "id": "street.traffic.sign.i",
+  "label": "No-Parking & Tow-Away Zone Sign Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "sign",
+    "parking",
+    "class:default"
+  ],
+  "bbox": [
+    0.564,
+    2.604,
+    0.344
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2a8",
+      "roughness": 0.4,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/traffic_sign_no_entry",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    },
+    {
+      "tex": "street/hazard_stripe_rw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "tow_zone_yellow",
+      "partColors": [
+        null,
+        "#ffffff",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "police_red_stripe",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        "#f2dcd8"
+      ]
+    },
+    {
+      "name": "dusty_bazaar",
+      "partColors": [
+        null,
+        "#e6dbc8",
+        null,
+        null,
+        "#e6dcd6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        2.38
+      ],
+      "pos": [
+        0.0,
+        1.33,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.046
+      ],
+      "seg": 10,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        1.84,
+        0.046
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        2.38
+      ],
+      "pos": [
+        0.0,
+        1.33,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.046
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        1.84,
+        0.046
+      ],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.14,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        2.38
+      ],
+      "pos": [
+        0.0,
+        1.33,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.046
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    }
+  ],
+  "notes": "Jaipur Traffic Police No-Parking & Tow-Away Zone post (2.60m high) on yellow-black striped mast with upper prohibitory disc and red-white warning sub-plate."
+}

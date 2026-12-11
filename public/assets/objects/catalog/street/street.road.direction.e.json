@@ -1,0 +1,371 @@
+{
+  "id": "street.road.direction.e",
+  "label": "Dual-Pole Highway Directional Signboard",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "signpost",
+    "highway",
+    "class:detail"
+  ],
+  "bbox": [
+    1.646,
+    2.846,
+    0.326
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#18683a",
+      "roughness": 0.42,
+      "metalness": 0.25
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#f2efe8",
+      "roughness": 0.45,
+      "metalness": 0.2
+    },
+    {
+      "tex": "street/hazard_stripe_bw",
+      "color": "#ece8df",
+      "roughness": 0.58,
+      "metalness": 0.6
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#8c867c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "nhai_green",
+      "partColors": [
+        "#18683a",
+        "#f2efe8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "urban_blue",
+      "partColors": [
+        "#1a4e8c",
+        "#f2efe8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_tourism_brown",
+      "partColors": [
+        "#6c3e2a",
+        "#f4ecd8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_green",
+      "partColors": [
+        "#2a6442",
+        "#d8d4c8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.24,
+        0.32
+      ],
+      "pos": [
+        0.56,
+        0.12,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.045,
+        2.72
+      ],
+      "pos": [
+        0.56,
+        1.48,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.045,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        2.48,
+        -0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.045,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        -0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.86,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.035,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        2.65,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.035,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        1.87,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.8,
+        0.046
+      ],
+      "pos": [
+        0.78,
+        2.26,
+        0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.022,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.09,
+        0.048
+      ],
+      "pos": [
+        -0.16,
+        2.45,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.09,
+        0.048
+      ],
+      "pos": [
+        -0.2,
+        2.07,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0.5,
+        2.45,
+        0.025
+      ],
+      "seg": 3,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0.5,
+        2.07,
+        0.025
+      ],
+      "seg": 3,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.24,
+        0.32
+      ],
+      "pos": [
+        0.56,
+        0.12,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.045,
+        2.72
+      ],
+      "pos": [
+        0.56,
+        1.48,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.86,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.24,
+        0.32
+      ],
+      "pos": [
+        0.56,
+        0.12,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.045,
+        2.72
+      ],
+      "pos": [
+        0.56,
+        1.48,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.86,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "IRC:67 dual-pole highway directional gantry board (1.64m W x 2.86m H) on twin black-white striped GI poles with reflective green face, white border, and directional arrows (Tonk Road / JLN Marg)."
+}

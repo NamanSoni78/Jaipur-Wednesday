@@ -1,0 +1,305 @@
+{
+  "id": "street.utility.tap.d",
+  "label": "Stainless-Steel Park Drinking Fountain",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "water",
+    "park",
+    "class:default"
+  ],
+  "bbox": [
+    0.47,
+    0.9573,
+    0.47
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dde0",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e4e8ec",
+      "roughness": 0.16,
+      "metalness": 0.95
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_steel",
+      "partColors": [
+        "#d8dde0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_steel",
+      "partColors": [
+        "#b8bec2",
+        "#a39e93",
+        null
+      ]
+    },
+    {
+      "name": "painted_green_base",
+      "partColors": [
+        "#cfd6d4",
+        "#55735c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.23,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.8
+        ],
+        [
+          0.11,
+          0.805
+        ],
+        [
+          0.2,
+          0.86
+        ],
+        [
+          0.21,
+          0.91
+        ],
+        [
+          0.19,
+          0.915
+        ],
+        [
+          0.16,
+          0.917
+        ],
+        [
+          0.0,
+          0.919
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.014,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        -0.09
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        20.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.89,
+        0.14
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.23,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.8
+        ],
+        [
+          0.11,
+          0.805
+        ],
+        [
+          0.2,
+          0.86
+        ],
+        [
+          0.19,
+          0.915
+        ],
+        [
+          0.16,
+          0.917
+        ],
+        [
+          0.0,
+          0.919
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.23,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.8
+        ],
+        [
+          0.2,
+          0.86
+        ],
+        [
+          0.19,
+          0.915
+        ],
+        [
+          0.0,
+          0.919
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Central Park / Ram Niwas Garden Jaipur stainless-steel drinking fountain (~95cm tall) with dished lathe basin, angled chrome bubbler nozzle, and front push-button."
+}

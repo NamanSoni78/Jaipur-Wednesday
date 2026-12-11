@@ -1,0 +1,312 @@
+{
+  "id": "street.misc.stagebarrier.g",
+  "label": "Corner-Post Dais Stanchion",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "stage",
+    "vip",
+    "class:default"
+  ],
+  "bbox": [
+    0.719,
+    1.025,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4aa38",
+      "roughness": 0.25,
+      "metalness": 0.9
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#363a40",
+      "roughness": 0.6,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#a82028",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brass_crimson",
+      "partColors": [
+        "#d4aa38",
+        "#363a40",
+        "#a82028"
+      ]
+    },
+    {
+      "name": "chrome_royal_blue",
+      "partColors": [
+        "#d8dce2",
+        "#363a40",
+        "#264a84"
+      ]
+    },
+    {
+      "name": "brass_saffron",
+      "partColors": [
+        "#d4aa38",
+        "#363a40",
+        "#dc6a18"
+      ]
+    },
+    {
+      "name": "chrome_maroon",
+      "partColors": [
+        "#d8dce2",
+        "#363a40",
+        "#7c1e26"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.18,
+        0.05
+      ],
+      "seg": 10,
+      "pos": [
+        -0.179,
+        0.025,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        0.035
+      ],
+      "seg": 10,
+      "pos": [
+        -0.179,
+        0.065,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.03,
+        0.86
+      ],
+      "seg": 8,
+      "pos": [
+        -0.179,
+        0.51,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        0.035
+      ],
+      "seg": 8,
+      "pos": [
+        -0.179,
+        0.91,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.045
+      ],
+      "seg": 6,
+      "pos": [
+        -0.179,
+        0.98,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.04,
+          0.91,
+          0.0
+        ],
+        [
+          0.28,
+          0.68,
+          0.0
+        ],
+        [
+          0.52,
+          0.64,
+          0.0
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "pos": [
+        -0.179,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.18,
+        0.05
+      ],
+      "seg": 5,
+      "pos": [
+        -0.179,
+        0.025,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        0.035
+      ],
+      "seg": 5,
+      "pos": [
+        -0.179,
+        0.065,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.03,
+        0.86
+      ],
+      "seg": 4,
+      "pos": [
+        -0.179,
+        0.51,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.045
+      ],
+      "seg": 4,
+      "pos": [
+        -0.179,
+        0.98,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.04,
+          0.91,
+          0.0
+        ],
+        [
+          0.28,
+          0.68,
+          0.0
+        ],
+        [
+          0.52,
+          0.64,
+          0.0
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "pos": [
+        -0.179,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.18,
+        0.05
+      ],
+      "seg": 4,
+      "pos": [
+        -0.179,
+        0.025,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        0.035
+      ],
+      "seg": 4,
+      "pos": [
+        -0.179,
+        0.065,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.03,
+        0.86
+      ],
+      "seg": 4,
+      "pos": [
+        -0.179,
+        0.51,
+        0.0
+      ],
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "notes": "Reference: VIP dais / heritage hotel entrance brass queue stanchion (1.02m) with weighted circular base, ball finial, and braided velvet rope lead."
+}

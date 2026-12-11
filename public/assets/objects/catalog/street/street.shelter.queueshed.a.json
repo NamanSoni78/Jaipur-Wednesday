@@ -1,0 +1,441 @@
+{
+  "id": "street.shelter.queueshed.a",
+  "label": "Corrugated-Tin Shop Queue Shed",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "queueshed",
+    "market",
+    "class:detail"
+  ],
+  "bbox": [
+    3.284,
+    2.477,
+    1.663
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9ca4a8",
+      "roughness": 0.45,
+      "metalness": 0.8
+    },
+    {
+      "tex": "street/corrugated_galv_a",
+      "color": "#b4babf",
+      "roughness": 0.5,
+      "metalness": 0.78,
+      "side": "double"
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2a5d8a",
+      "roughness": 0.55,
+      "metalness": 0.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_blue_trim",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#2a5d8a"
+      ]
+    },
+    {
+      "name": "jaipur_pink_trim",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#c26c62"
+      ]
+    },
+    {
+      "name": "saffron_trim",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#cf7e28"
+      ]
+    },
+    {
+      "name": "shop_green_trim",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#2c6b48"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.1,
+        0.24
+      ],
+      "pos": [
+        -1.45,
+        0.05,
+        -0.6853
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.1,
+        0.24
+      ],
+      "pos": [
+        -1.45,
+        0.05,
+        0.6747
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        2.38
+      ],
+      "pos": [
+        -1.45,
+        1.24,
+        -0.6853
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        2.18
+      ],
+      "pos": [
+        -1.45,
+        1.14,
+        0.6747
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        2.94
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        -0.6853
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        2.94
+      ],
+      "pos": [
+        0.0,
+        2.2,
+        0.6747
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        1.56
+      ],
+      "pos": [
+        -1.45,
+        2.3,
+        -0.0053
+      ],
+      "mat": 1,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        1.56
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        -0.0053
+      ],
+      "mat": 1,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.035,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        -0.0053
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.28,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.8147
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.2
+      ],
+      "pos": [
+        -0.35,
+        0.92,
+        0.6747
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.92
+      ],
+      "pos": [
+        0.75,
+        0.46,
+        0.6747
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.36
+      ],
+      "pos": [
+        -1.45,
+        0.92,
+        -0.0053
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.035,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        -0.0053
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.064,
+        2.38,
+        0.064
+      ],
+      "pos": [
+        -1.45,
+        1.24,
+        -0.685
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.064,
+        2.18,
+        0.064
+      ],
+      "pos": [
+        -1.45,
+        1.14,
+        0.675
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.92,
+        0.06
+      ],
+      "pos": [
+        0.75,
+        0.46,
+        0.675
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.035,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        -0.0053
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.064,
+        2.38,
+        0.064
+      ],
+      "pos": [
+        -1.45,
+        1.24,
+        -0.685
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.064,
+        2.18,
+        0.064
+      ],
+      "pos": [
+        -1.45,
+        1.14,
+        0.675
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.92,
+        0.06
+      ],
+      "pos": [
+        0.75,
+        0.46,
+        0.675
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Jaipur ration-shop / kachori-counter GI pipe-frame queue shed (3.28x2.49x1.68m) with sloped corrugated tin roof, painted front fascia, and waist-high steel crowd rail."
+}

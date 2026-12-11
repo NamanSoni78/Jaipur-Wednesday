@@ -1,0 +1,304 @@
+{
+  "id": "street.utility.tap.n",
+  "label": "Blue-Tiled PHED Public Water Point",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "water",
+    "class:default"
+  ],
+  "bbox": [
+    0.75,
+    1.055,
+    0.75
+  ],
+  "materials": [
+    {
+      "tex": "samples/tile_floor_grid_a",
+      "color": "#5a9bc4",
+      "roughness": 0.34,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2c6896",
+      "roughness": 0.56,
+      "metalness": 0.58
+    },
+    {
+      "tex": "street/stone_kota_wet_a",
+      "color": "#6d7874",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "phed_cobalt",
+      "partColors": [
+        "#5a9bc4",
+        "#2c6896",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aqua_tile",
+      "partColors": [
+        "#6ab5b0",
+        "#2f7570",
+        "#5b6965",
+        null
+      ]
+    },
+    {
+      "name": "white_blue_band",
+      "partColors": [
+        "#d6e3eb",
+        "#2d608c",
+        null,
+        "#bf933b"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.07,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.62
+      ],
+      "pos": [
+        0.34,
+        0.1,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.86,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        -0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.12,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.99,
+        -0.2
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.053
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.01
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.009,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.662,
+        0.032
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.009,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.702,
+        -0.008
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.716,
+        -0.008
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.07,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.86,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        -0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.12,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.99,
+        -0.2
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.07,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.86,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        -0.2
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Rajasthan PHED blue-glazed tiled public water point (~1.05m tall) with painted header band, brass tap, and wet Kota stone floor curb."
+}

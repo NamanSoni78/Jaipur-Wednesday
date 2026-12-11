@@ -1,0 +1,379 @@
+{
+  "id": "street.barrier.police.b",
+  "label": "Wheeled Rolling Steel Police Barricade",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "police",
+    "traffic",
+    "class:detail"
+  ],
+  "bbox": [
+    2.126,
+    1.45,
+    0.736
+  ],
+  "materials": [
+    {
+      "tex": "street/police_barricade_a",
+      "color": "#ffffff",
+      "roughness": 0.46,
+      "metalness": 0.25
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#d9a424",
+      "roughness": 0.54,
+      "metalness": 0.65
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1c447c",
+      "roughness": 0.55,
+      "metalness": 0.65
+    },
+    {
+      "color": "#262628",
+      "roughness": 0.82,
+      "metalness": 0.35
+    }
+  ],
+  "variants": [
+    {
+      "name": "yellow_blue_jaipur",
+      "partColors": [
+        "#ffffff",
+        "#d9a424",
+        "#1c447c",
+        null
+      ]
+    },
+    {
+      "name": "blue_white",
+      "partColors": [
+        "#f5f5f5",
+        "#22528e",
+        "#d8d4ca",
+        null
+      ]
+    },
+    {
+      "name": "red_white_vip",
+      "partColors": [
+        "#f8ecea",
+        "#c43028",
+        "#2d2e30",
+        null
+      ]
+    },
+    {
+      "name": "weathered_patrol",
+      "partColors": [
+        "#ded8cc",
+        "#b68e2e",
+        "#2b4260",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.045
+      ],
+      "pos": [
+        1.02,
+        0.085,
+        0.28
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.045
+      ],
+      "pos": [
+        1.02,
+        0.085,
+        -0.28
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.05,
+        0.66
+      ],
+      "pos": [
+        1.02,
+        0.14,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.32
+      ],
+      "pos": [
+        1.02,
+        0.78,
+        0.14
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.32
+      ],
+      "pos": [
+        1.02,
+        0.78,
+        -0.14
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.12
+      ],
+      "pos": [
+        0.0,
+        1.42,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.08
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.08
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.98,
+        0.68,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.42
+      ],
+      "pos": [
+        0.45,
+        0.45,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.42
+      ],
+      "pos": [
+        0.82,
+        0.45,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.045
+      ],
+      "pos": [
+        1.02,
+        0.085,
+        0.28
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.98,
+        0.68,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.045
+      ],
+      "pos": [
+        1.02,
+        0.085,
+        0.28
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        1.98,
+        0.68,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Heavy 2.16m x 1.46m wheeled steel Jaipur Police rolling barricade on 4 iron caster wheels, with upper traffic-police panel and lower vertical picket bars for quick lane closure at Sindhi Camp / Ajmeri Gate."
+}

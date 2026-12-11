@@ -1,0 +1,252 @@
+{
+  "id": "street.waste.pile.d",
+  "label": "Overflowing Bin Spill Cluster",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "pile",
+    "clutter",
+    "class:default"
+  ],
+  "bbox": [
+    0.844,
+    0.444,
+    0.845
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#386b99",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#2e2e30",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cardboard_scrap_a",
+      "color": "#9c805e",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/burlap_sack_a",
+      "color": "#a18c6e",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_black_bags",
+      "partColors": [
+        "#386b99",
+        "#2e2e30",
+        "#9c805e",
+        "#a18c6e"
+      ]
+    },
+    {
+      "name": "green_black_bags",
+      "partColors": [
+        "#3a754c",
+        "#2e2e30",
+        "#967b5a",
+        "#9c886c"
+      ]
+    },
+    {
+      "name": "red_white_bags",
+      "partColors": [
+        "#a34338",
+        "#c8c2b6",
+        "#9c805e",
+        "#a18c6e"
+      ]
+    },
+    {
+      "name": "yellow_grey_bags",
+      "partColors": [
+        "#ba983a",
+        "#5c6066",
+        "#947858",
+        "#99856a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "sphere",
+      "size": [
+        0.22
+      ],
+      "pos": [
+        -0.1998,
+        0.22,
+        -0.0621
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.19
+      ],
+      "pos": [
+        0.1602,
+        0.19,
+        0.0779
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0002,
+        0.09,
+        -0.2021
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        18.0,
+        4.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.09,
+        0.44
+      ],
+      "pos": [
+        -0.0598,
+        0.105,
+        0.2579
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0.0,
+        24.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.18
+      ],
+      "pos": [
+        0.3202,
+        0.065,
+        -0.1221
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        35.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.22
+      ],
+      "pos": [
+        -0.1998,
+        0.22,
+        -0.0621
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.19
+      ],
+      "pos": [
+        0.1602,
+        0.19,
+        0.0779
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0002,
+        0.09,
+        -0.2021
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        18.0,
+        4.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.09,
+        0.44
+      ],
+      "pos": [
+        -0.0598,
+        0.105,
+        0.2579
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        0.0,
+        24.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "sphere",
+      "size": [
+        0.22
+      ],
+      "pos": [
+        -0.1998,
+        0.22,
+        -0.0621
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "notes": "Compact bin-spill refuse cluster (0.86m x 0.42m x 0.80m) designed to place snugly beside drums or twinbins. Includes two slumped plastic bags, crushed carton, and burlap roll."
+}

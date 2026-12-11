@@ -1,0 +1,422 @@
+{
+  "id": "street.shelter.autostand.b",
+  "label": "Covered 2-Bay Auto-Rickshaw Stand Shed",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "transit",
+    "autostand",
+    "class:detail"
+  ],
+  "bbox": [
+    5.244,
+    2.567,
+    2.619
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#24593a",
+      "roughness": 0.55,
+      "metalness": 0.65
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/corrugated_galv_a",
+      "color": "#b2b8bc",
+      "roughness": 0.5,
+      "metalness": 0.78,
+      "side": "double"
+    },
+    {
+      "tex": "street/auto_stand_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "cng_green",
+      "partColors": [
+        null,
+        "#24593a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "auto_yellow_frame",
+      "partColors": [
+        null,
+        "#c7921e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jctsl_blue",
+      "partColors": [
+        null,
+        "#235482",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#bf6860",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        2.42
+      ],
+      "pos": [
+        -2.45,
+        1.21,
+        -1.15
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        2.42
+      ],
+      "pos": [
+        0.0,
+        1.21,
+        -1.15
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        2.24
+      ],
+      "pos": [
+        -2.45,
+        1.12,
+        1.15
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        2.24
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        1.15
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.056,
+        0.65
+      ],
+      "pos": [
+        -2.45,
+        0.325,
+        1.15
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.056,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        1.15
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        5.04,
+        0.09,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        2.42,
+        -1.15
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        5.04,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        1.15
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.08,
+        2.52
+      ],
+      "pos": [
+        -2.45,
+        2.36,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        4.5,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.08,
+        2.52
+      ],
+      "pos": [
+        0.0,
+        2.36,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        4.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        5.24,
+        0.04,
+        2.62
+      ],
+      "pos": [
+        0.0,
+        2.44,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        4.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.42,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        1.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        1.248
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.14,
+        0.22
+      ],
+      "pos": [
+        -1.22,
+        0.07,
+        -0.92
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        2.42
+      ],
+      "pos": [
+        -2.45,
+        1.21,
+        -1.15
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        5.04,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        1.15
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        5.24,
+        0.04,
+        2.62
+      ],
+      "pos": [
+        0.0,
+        2.44,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        4.5,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.14,
+        0.22
+      ],
+      "pos": [
+        -1.22,
+        0.07,
+        -0.92
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        2.42
+      ],
+      "pos": [
+        -2.45,
+        1.21,
+        -1.15
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        5.24,
+        0.04,
+        2.62
+      ],
+      "pos": [
+        0.0,
+        2.44,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        4.5,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Covered 2-bay Jaipur auto-rickshaw stand (5.24x2.58x2.62m) near railway/metro gates with 6 steel columns, yellow-black lower bumper sleeves, sloped corrugated tin roof, concrete wheel stops, and front AUTO STAND signboard."
+}

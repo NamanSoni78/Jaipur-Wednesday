@@ -1,0 +1,485 @@
+{
+  "id": "street.traffic.parking.c",
+  "label": "3-Post Kerbside Chain Run",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "parking",
+    "bollard",
+    "class:detail"
+  ],
+  "bbox": [
+    3.464,
+    1.037,
+    0.264
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2e363e",
+      "roughness": 0.48,
+      "metalness": 0.75
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#464a4e",
+      "roughness": 0.68,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite_yellow",
+      "partColors": [
+        null,
+        "#2e363e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c26c62",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        null,
+        "#2a5d42",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "police_blue",
+      "partColors": [
+        null,
+        "#224a78",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.1
+      ],
+      "pos": [
+        -1.6,
+        0.05,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.88
+      ],
+      "pos": [
+        -1.6,
+        0.54,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.057,
+        0.057,
+        0.2
+      ],
+      "pos": [
+        -1.6,
+        0.68,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -1.6,
+        0.98,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.057,
+        0.057,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.55,
+          0.84,
+          0.0
+        ],
+        [
+          -1.2983,
+          0.7067,
+          0.0
+        ],
+        [
+          -1.0467,
+          0.6267,
+          0.0
+        ],
+        [
+          -0.795,
+          0.6,
+          0.0
+        ],
+        [
+          -0.5433,
+          0.6267,
+          0.0
+        ],
+        [
+          -0.2917,
+          0.7067,
+          0.0
+        ],
+        [
+          -0.04,
+          0.84,
+          0.0
+        ]
+      ],
+      "r": 0.015,
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.1
+      ],
+      "pos": [
+        -1.6,
+        0.05,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.88
+      ],
+      "pos": [
+        -1.6,
+        0.54,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.057,
+        0.057,
+        0.2
+      ],
+      "pos": [
+        -1.6,
+        0.68,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.057,
+        0.057,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.55,
+          0.84,
+          0.0
+        ],
+        [
+          -1.2983,
+          0.7067,
+          0.0
+        ],
+        [
+          -1.0467,
+          0.6267,
+          0.0
+        ],
+        [
+          -0.795,
+          0.6,
+          0.0
+        ],
+        [
+          -0.5433,
+          0.6267,
+          0.0
+        ],
+        [
+          -0.2917,
+          0.7067,
+          0.0
+        ],
+        [
+          -0.04,
+          0.84,
+          0.0
+        ]
+      ],
+      "r": 0.015,
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.1
+      ],
+      "pos": [
+        -1.6,
+        0.05,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.88
+      ],
+      "pos": [
+        -1.6,
+        0.54,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.057,
+        0.057,
+        0.2
+      ],
+      "pos": [
+        -1.6,
+        0.68,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.057,
+        0.057,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    }
+  ],
+  "notes": "Continuous 3-post Jaipur footpath/no-parking bollard barrier (3.46m span, 1.04m high) with twin sagging catenary iron chains."
+}

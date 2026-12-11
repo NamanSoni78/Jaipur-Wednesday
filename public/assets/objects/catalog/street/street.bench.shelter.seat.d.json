@@ -1,0 +1,309 @@
+{
+  "id": "street.bench.shelter.seat.d",
+  "label": "Stainless-Steel 3-Seater Transit Bench",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "bench",
+    "seating",
+    "transit",
+    "steel",
+    "class:default"
+  ],
+  "bbox": [
+    1.72,
+    0.793,
+    0.464
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c0c6cc",
+      "roughness": 0.26,
+      "metalness": 0.92
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#3a4046",
+      "roughness": 0.45,
+      "metalness": 0.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss",
+      "partColors": [
+        "#c0c6cc",
+        "#3a4046"
+      ]
+    },
+    {
+      "name": "matte_chrome",
+      "partColors": [
+        "#aeb4ba",
+        "#2e3236"
+      ]
+    },
+    {
+      "name": "dusty_ss",
+      "partColors": [
+        "#a8a8a4",
+        "#47484a"
+      ]
+    },
+    {
+      "name": "blue_trim_ss",
+      "partColors": [
+        "#bcc2c8",
+        "#35587a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.36,
+        0.06
+      ],
+      "pos": [
+        -0.64,
+        0.18,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.025,
+        0.46
+      ],
+      "pos": [
+        -0.64,
+        0.0125,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.028,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.415,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.36,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.61,
+        -0.18
+      ],
+      "mat": 0,
+      "rot": [
+        -11.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.04,
+        0.4
+      ],
+      "pos": [
+        -0.28,
+        0.43,
+        0.03
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.41,
+          -0.16
+        ],
+        [
+          0.0,
+          0.59,
+          -0.14
+        ],
+        [
+          0.0,
+          0.59,
+          0.16
+        ],
+        [
+          0.0,
+          0.41,
+          0.18
+        ]
+      ],
+      "r": 0.018,
+      "pos": [
+        -0.84,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.028,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.415,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.36,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.61,
+        -0.18
+      ],
+      "mat": 0,
+      "rot": [
+        -11.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.028,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.415,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.7,
+        0.36,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.61,
+        -0.18
+      ],
+      "mat": 0,
+      "rot": [
+        -11.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Brushed 304 stainless-steel 3-seater transit waiting bench (1.72m x 0.80m x 0.48m) with stamped seat bays and tubular armrests. Reference: Jaipur Metro (JMRC) stations & airport pickup bays."
+}

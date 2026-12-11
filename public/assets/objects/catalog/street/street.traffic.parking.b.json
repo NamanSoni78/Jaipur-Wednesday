@@ -1,0 +1,294 @@
+{
+  "id": "street.traffic.parking.b",
+  "label": "Twin Parking Posts with Sagging Chain",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "parking",
+    "bollard",
+    "class:default"
+  ],
+  "bbox": [
+    1.764,
+    1.037,
+    0.264
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2e363e",
+      "roughness": 0.48,
+      "metalness": 0.75
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#464a4e",
+      "roughness": 0.68,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite_yellow",
+      "partColors": [
+        null,
+        "#2e363e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c26c62",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        null,
+        "#235280",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.1
+      ],
+      "pos": [
+        -0.75,
+        0.05,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.88
+      ],
+      "pos": [
+        -0.75,
+        0.54,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.057,
+        0.057,
+        0.2
+      ],
+      "pos": [
+        -0.75,
+        0.68,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "capped": false,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.75,
+        0.98,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.72,
+          0.84,
+          0.0
+        ],
+        [
+          -0.48,
+          0.7178,
+          0.0
+        ],
+        [
+          -0.24,
+          0.6444,
+          0.0
+        ],
+        [
+          0.0,
+          0.62,
+          0.0
+        ],
+        [
+          0.24,
+          0.6444,
+          0.0
+        ],
+        [
+          0.48,
+          0.7178,
+          0.0
+        ],
+        [
+          0.72,
+          0.84,
+          0.0
+        ]
+      ],
+      "r": 0.015,
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.13,
+        0.1
+      ],
+      "pos": [
+        -0.75,
+        0.05,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.88
+      ],
+      "pos": [
+        -0.75,
+        0.54,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.057,
+        0.057,
+        0.2
+      ],
+      "pos": [
+        -0.75,
+        0.68,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.72,
+          0.84,
+          0.0
+        ],
+        [
+          -0.48,
+          0.7178,
+          0.0
+        ],
+        [
+          -0.24,
+          0.6444,
+          0.0
+        ],
+        [
+          0.0,
+          0.62,
+          0.0
+        ],
+        [
+          0.24,
+          0.6444,
+          0.0
+        ],
+        [
+          0.48,
+          0.7178,
+          0.0
+        ],
+        [
+          0.72,
+          0.84,
+          0.0
+        ]
+      ],
+      "r": 0.015,
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.055,
+        0.88
+      ],
+      "pos": [
+        -0.75,
+        0.54,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Paired Jaipur kerbside steel parking bollards (1.76m span, 1.04m high) linked by a sagging catenary iron chain."
+}

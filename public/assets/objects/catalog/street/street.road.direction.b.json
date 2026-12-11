@@ -1,0 +1,451 @@
+{
+  "id": "street.road.direction.b",
+  "label": "Three-Arm Urban Junction Signpost",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "signpost",
+    "wayfinding",
+    "class:default"
+  ],
+  "bbox": [
+    1.366,
+    2.856,
+    1.366
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#3a3d42",
+      "roughness": 0.58,
+      "metalness": 0.68
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e6b3e",
+      "roughness": 0.45,
+      "metalness": 0.3
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1f5488",
+      "roughness": 0.45,
+      "metalness": 0.3
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#8c867c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_blue_jda",
+      "partColors": [
+        "#3a3d42",
+        "#1e6b3e",
+        "#1f5488",
+        null
+      ]
+    },
+    {
+      "name": "all_blue",
+      "partColors": [
+        "#3a3d42",
+        "#1d5286",
+        "#265d94",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_trim",
+      "partColors": [
+        "#4c3a36",
+        "#c46c5e",
+        "#d4a846",
+        null
+      ]
+    },
+    {
+      "name": "municipal_white",
+      "partColors": [
+        "#3a3d42",
+        "#e2ded4",
+        "#d6d0c4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.19,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.046,
+        2.68
+      ],
+      "pos": [
+        0.0,
+        1.48,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.83,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.085
+        ],
+        [
+          0.5665,
+          -0.085
+        ],
+        [
+          0.66,
+          0.0
+        ],
+        [
+          0.5665,
+          0.085
+        ],
+        [
+          0.0,
+          0.085
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        0.02,
+        2.6,
+        -0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.085
+        ],
+        [
+          0.5665,
+          -0.085
+        ],
+        [
+          0.66,
+          0.0
+        ],
+        [
+          0.5665,
+          0.085
+        ],
+        [
+          0.0,
+          0.085
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        -0.012,
+        2.38,
+        0.02
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.085
+        ],
+        [
+          0.5665,
+          -0.085
+        ],
+        [
+          0.66,
+          0.0
+        ],
+        [
+          0.5665,
+          0.085
+        ],
+        [
+          0.0,
+          0.085
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        -0.01,
+        2.16,
+        -0.01
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        135.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.056,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.6,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.056,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.056,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.19,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.046,
+        2.68
+      ],
+      "pos": [
+        0.0,
+        1.48,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.085
+        ],
+        [
+          0.5665,
+          -0.085
+        ],
+        [
+          0.66,
+          0.0
+        ],
+        [
+          0.5665,
+          0.085
+        ],
+        [
+          0.0,
+          0.085
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        0.02,
+        2.6,
+        -0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.085
+        ],
+        [
+          0.5665,
+          -0.085
+        ],
+        [
+          0.66,
+          0.0
+        ],
+        [
+          0.5665,
+          0.085
+        ],
+        [
+          0.0,
+          0.085
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        -0.012,
+        2.38,
+        0.02
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.085
+        ],
+        [
+          0.5665,
+          -0.085
+        ],
+        [
+          0.66,
+          0.0
+        ],
+        [
+          0.5665,
+          0.085
+        ],
+        [
+          0.0,
+          0.085
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        -0.01,
+        2.16,
+        -0.01
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        135.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.19,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.046,
+        2.68
+      ],
+      "pos": [
+        0.0,
+        1.48,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "2.86m tall urban 3-way junction direction pole with staggered green/blue arrow blades pointing at 0°, 90°, and -135°, modeled after Jaipur JDA chowk fingerposts."
+}

@@ -1,0 +1,294 @@
+{
+  "id": "street.utility.hydrant.e",
+  "label": "Sunken-Pit Steel Hydrant Valve Box",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "hydrant",
+    "class:default"
+  ],
+  "bbox": [
+    0.65,
+    0.48,
+    0.55
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#4a4e52",
+      "roughness": 0.68,
+      "metalness": 0.65
+    },
+    {
+      "color": "#1d1e20",
+      "roughness": 0.95,
+      "metalness": 0.1
+    },
+    {
+      "tex": "street/postbox_red_worn_a",
+      "color": "#b82b24",
+      "roughness": 0.48,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/pco_yellow_worn_a",
+      "color": "#e0b82e",
+      "roughness": 0.5,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "iron_red_post",
+      "partColors": [
+        null,
+        "#4a4e52",
+        null,
+        "#b82b24",
+        "#e0b82e"
+      ]
+    },
+    {
+      "name": "rusted_lid",
+      "partColors": [
+        "#a39e94",
+        "#6b4735",
+        null,
+        "#a32922",
+        "#d9a826"
+      ]
+    },
+    {
+      "name": "grey_civic",
+      "partColors": [
+        null,
+        "#596066",
+        null,
+        "#c9382a",
+        "#e8e3d5"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.08,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.04,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.025,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.022,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        -0.01
+      ],
+      "mat": 1,
+      "rot": [
+        -6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.42,
+        0.08
+      ],
+      "pos": [
+        -0.24,
+        0.25,
+        -0.19
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.11,
+        0.085
+      ],
+      "pos": [
+        -0.24,
+        0.42,
+        -0.19
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.08,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.04,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.025,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.022,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        -0.01
+      ],
+      "mat": 1,
+      "rot": [
+        -6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.42,
+        0.08
+      ],
+      "pos": [
+        -0.24,
+        0.25,
+        -0.19
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.08,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.04,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Ref: Underground sluice/hydrant valve chamber (IS 909 underground fire hydrant pit) on Jaipur footpaths, with hinged cast-iron cover plate and red/yellow FH indicator post."
+}

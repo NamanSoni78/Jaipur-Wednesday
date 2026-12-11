@@ -1,0 +1,277 @@
+{
+  "id": "street.barrier.tire.e",
+  "label": "Half-Buried Kerbside Warning Tire",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "tire",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    0.946,
+    0.503,
+    0.386
+  ],
+  "materials": [
+    {
+      "tex": "street/rubber_tire_a",
+      "color": "#e6e1d6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#7e7970",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#d6382c",
+      "roughness": 0.35,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e6e1d6",
+        null,
+        "#d6382c"
+      ]
+    },
+    {
+      "name": "yellow_hazard",
+      "partColors": [
+        "#d9a82a",
+        null,
+        "#1e1e1e"
+      ]
+    },
+    {
+      "name": "dusty_black",
+      "partColors": [
+        "#333230",
+        null,
+        "#e4e0d8"
+      ]
+    },
+    {
+      "name": "jaipur_terracotta",
+      "partColors": [
+        "#c87664",
+        null,
+        "#f0ebe0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.12,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.4,
+          0.08
+        ],
+        [
+          0.3759,
+          0.2168
+        ],
+        [
+          0.3064,
+          0.3371
+        ],
+        [
+          0.2,
+          0.4264
+        ],
+        [
+          0.0695,
+          0.4739
+        ],
+        [
+          -0.0695,
+          0.4739
+        ],
+        [
+          -0.2,
+          0.4264
+        ],
+        [
+          -0.3064,
+          0.3371
+        ],
+        [
+          -0.3759,
+          0.2168
+        ],
+        [
+          -0.4,
+          0.08
+        ]
+      ],
+      "depth": 0.22,
+      "pos": [
+        0.0,
+        0.0,
+        -0.11
+      ],
+      "mat": 0,
+      "bevel": true
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.025,
+        0.235
+      ],
+      "pos": [
+        0.0,
+        0.485,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.12,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.4,
+          0.08
+        ],
+        [
+          0.3759,
+          0.2168
+        ],
+        [
+          0.3064,
+          0.3371
+        ],
+        [
+          0.2,
+          0.4264
+        ],
+        [
+          0.0695,
+          0.4739
+        ],
+        [
+          -0.0695,
+          0.4739
+        ],
+        [
+          -0.2,
+          0.4264
+        ],
+        [
+          -0.3064,
+          0.3371
+        ],
+        [
+          -0.3759,
+          0.2168
+        ],
+        [
+          -0.4,
+          0.08
+        ]
+      ],
+      "depth": 0.22,
+      "pos": [
+        0.0,
+        0.0,
+        -0.11
+      ],
+      "mat": 0,
+      "bevel": true
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.12,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.4,
+          0.08
+        ],
+        [
+          0.3236,
+          0.3151
+        ],
+        [
+          0.1236,
+          0.4604
+        ],
+        [
+          -0.1236,
+          0.4604
+        ],
+        [
+          -0.3236,
+          0.3151
+        ],
+        [
+          -0.4,
+          0.08
+        ]
+      ],
+      "depth": 0.22,
+      "pos": [
+        0.0,
+        0.0,
+        -0.11
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Indian highway/kerbside half-buried truck tire (80cm span x 49cm exposed arch) set into compacted road-shoulder concrete with whitewash and crown reflector strip."
+}

@@ -1,0 +1,309 @@
+{
+  "id": "street.utility.vending.b",
+  "label": "Municipal Street Parking Ticket Pay-Machine",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "vending",
+    "traffic",
+    "smart_city",
+    "class:default"
+  ],
+  "bbox": [
+    0.53,
+    1.743,
+    0.47
+  ],
+  "materials": [
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#3d4650",
+      "roughness": 0.48,
+      "metalness": 0.68
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1d5f99",
+      "roughness": 0.56,
+      "metalness": 0.58
+    },
+    {
+      "color": "#c4ffd8",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#48e88c",
+      "emissiveIntensity": 2.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.52,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dde0",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "smart_city_slate",
+      "partColors": [
+        "#3d4650",
+        "#1d5f99",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jmc_charcoal",
+      "partColors": [
+        "#2e3338",
+        "#247378",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "civic_blue",
+      "partColors": [
+        "#334f6b",
+        "#d9a626",
+        null,
+        "#a8a397",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.08,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.14,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        1.32,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.2,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.175
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.14,
+        0.175
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.14,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.175
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.08,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.18
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.035,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        20.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.08,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.14,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        1.32,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.08,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        1.32,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      1.14,
+      0.2
+    ]
+  },
+  "notes": "Ref: Jaipur Smart City solar-powered street parking pay-and-display ticket machine (0.52m x 1.73m x 0.46m, MI Road / Johari Bazar smart parking zones) with emissive LCD screen, angled rooftop solar panel, and hazard-striped base collar."
+}

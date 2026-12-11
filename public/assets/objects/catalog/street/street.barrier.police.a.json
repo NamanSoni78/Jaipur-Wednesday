@@ -1,0 +1,330 @@
+{
+  "id": "street.barrier.police.a",
+  "label": "Jaipur Traffic Police Blue-Yellow Barricade",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "police",
+    "traffic",
+    "class:detail"
+  ],
+  "bbox": [
+    2.026,
+    1.428,
+    0.626
+  ],
+  "materials": [
+    {
+      "tex": "street/police_barricade_a",
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "metalness": 0.25
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e4b8a",
+      "roughness": 0.52,
+      "metalness": 0.65
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#f2e6c8",
+      "roughness": 0.45,
+      "metalness": 0.3
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#484b4e",
+      "roughness": 0.72,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_police_blue",
+      "partColors": [
+        "#ffffff",
+        "#1e4b8a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow_frame",
+      "partColors": [
+        "#ffffff",
+        "#d8a422",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chipped_weathered",
+      "partColors": [
+        "#e2ddd2",
+        "#2b4d78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_zone_naka",
+      "partColors": [
+        "#f5e8e6",
+        "#9e2a24",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.32
+      ],
+      "pos": [
+        0.98,
+        0.6522,
+        0.14
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.32
+      ],
+      "pos": [
+        0.98,
+        0.6522,
+        -0.14
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.035,
+        0.62
+      ],
+      "pos": [
+        0.98,
+        0.0302,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.03,
+        0.42
+      ],
+      "pos": [
+        0.98,
+        0.4522,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.02
+      ],
+      "pos": [
+        0.0,
+        1.2922,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.3522,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.64,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.9522,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.4922,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.14
+      ],
+      "pos": [
+        0.72,
+        1.3522,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.32
+      ],
+      "pos": [
+        0.98,
+        0.6522,
+        0.14
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.64,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.9522,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.4922,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.32
+      ],
+      "pos": [
+        0.98,
+        0.6522,
+        0.14
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.64,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.9522,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Iconic Jaipur Traffic Police 2.04m x 1.40m tubular steel A-frame road barricade with blue-yellow sponsor/police display board, lower hazard stripe bar, and flat-bar foot skids."
+}

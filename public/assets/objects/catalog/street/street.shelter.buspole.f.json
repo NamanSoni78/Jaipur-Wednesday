@@ -1,0 +1,312 @@
+{
+  "id": "street.shelter.buspole.f",
+  "label": "Weathered Rusted Tilted Bus Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "transit",
+    "buspole",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.701,
+    2.566,
+    0.411
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_paan_stained_a",
+      "color": "#9c958a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#7d462e",
+      "roughness": 0.82,
+      "metalness": 0.48
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#4d6978",
+      "roughness": 0.72,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/bus_stop_sign_a",
+      "color": "#cfc8bc",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_rust",
+      "partColors": [
+        null,
+        "#7d462e",
+        "#4d6978",
+        null
+      ]
+    },
+    {
+      "name": "oxidized_brown",
+      "partColors": [
+        null,
+        "#6b3e2b",
+        "#6b655c",
+        null
+      ]
+    },
+    {
+      "name": "faded_teal",
+      "partColors": [
+        null,
+        "#784934",
+        "#466e6e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.16,
+        0.36
+      ],
+      "pos": [
+        -0.1453,
+        0.08,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        8.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.038,
+        2.4
+      ],
+      "pos": [
+        -0.0453,
+        1.33,
+        0.02
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -5.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.38,
+        0.026
+      ],
+      "pos": [
+        0.0747,
+        2.34,
+        0.06
+      ],
+      "mat": 2,
+      "rot": [
+        3.0,
+        6.0,
+        -8.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.32
+      ],
+      "pos": [
+        0.0747,
+        2.34,
+        0.075
+      ],
+      "mat": 3,
+      "rot": [
+        3.0,
+        6.0,
+        -8.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.32
+      ],
+      "pos": [
+        0.0747,
+        2.34,
+        0.045
+      ],
+      "mat": 3,
+      "rot": [
+        -3.0,
+        186.0,
+        8.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.09
+      ],
+      "pos": [
+        0.0547,
+        2.18,
+        0.03
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -5.5
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.16,
+        0.36
+      ],
+      "pos": [
+        -0.1453,
+        0.08,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        8.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.038,
+        2.4
+      ],
+      "pos": [
+        -0.0453,
+        1.33,
+        0.02
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -5.5
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.38,
+        0.026
+      ],
+      "pos": [
+        0.0747,
+        2.34,
+        0.06
+      ],
+      "mat": 2,
+      "rot": [
+        3.0,
+        6.0,
+        -8.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.16,
+        0.36
+      ],
+      "pos": [
+        -0.1453,
+        0.08,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        8.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.038,
+        2.4
+      ],
+      "pos": [
+        -0.0453,
+        1.33,
+        0.02
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -5.5
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.38,
+        0.026
+      ],
+      "pos": [
+        0.0747,
+        2.34,
+        0.06
+      ],
+      "mat": 2,
+      "rot": [
+        3.0,
+        6.0,
+        -8.0
+      ]
+    }
+  ],
+  "notes": "Old outer-Jaipur roadside bus pole (2.55m high) leaning 5.5 degrees out of a weathered concrete block with rusted GI pipe and crooked sun-faded sign plate."
+}

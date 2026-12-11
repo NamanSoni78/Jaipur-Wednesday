@@ -1,0 +1,681 @@
+{
+  "id": "street.misc.toilet.c",
+  "label": "Trailer-Mounted 4-Bay Mobile Toilet Van",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "toilet",
+    "trailer",
+    "municipal",
+    "sanitation",
+    "class:hero"
+  ],
+  "bbox": [
+    3.08,
+    3.36,
+    5.561
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#266ca8",
+      "roughness": 0.48,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e6e8ea",
+      "roughness": 0.52,
+      "metalness": 0.02
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#363c42",
+      "roughness": 0.65,
+      "metalness": 0.7
+    },
+    {
+      "tex": "street/rubber_tire_a",
+      "color": "#26282a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#98a0a8",
+      "roughness": 0.4,
+      "metalness": 0.8
+    },
+    {
+      "tex": "street/hazard_stripe_rw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "swachh_blue_white",
+      "partColors": [
+        "#266ca8",
+        "#e6e8ea",
+        "#363c42",
+        "#26282a",
+        "#98a0a8",
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2c7848",
+        "#e8eae4",
+        "#363c42",
+        "#26282a",
+        "#98a0a8",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_white",
+      "partColors": [
+        "#b85866",
+        "#efeae6",
+        "#363c42",
+        "#26282a",
+        "#98a0a8",
+        null
+      ]
+    },
+    {
+      "name": "civic_ochre",
+      "partColors": [
+        "#c6842c",
+        "#ece8dc",
+        "#363c42",
+        "#26282a",
+        "#98a0a8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.16,
+        3.8
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.08,
+        0.92
+      ],
+      "pos": [
+        -0.32,
+        0.56,
+        2.26
+      ],
+      "rot": [
+        0.0,
+        22.0,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.06
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.56,
+        2.74
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.42
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.34,
+        2.38
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.05
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.09,
+        2.38
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        1.98
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.36,
+        -0.55
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        1.98
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.36,
+        0.55
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.36,
+        0.22
+      ],
+      "seg": 10,
+      "pos": [
+        -0.96,
+        0.36,
+        -0.55
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1872,
+        0.1872,
+        0.232
+      ],
+      "seg": 8,
+      "pos": [
+        -0.96,
+        0.36,
+        -0.55
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.36,
+        0.22
+      ],
+      "seg": 10,
+      "pos": [
+        -0.96,
+        0.36,
+        0.55
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1872,
+        0.1872,
+        0.232
+      ],
+      "seg": 8,
+      "pos": [
+        -0.96,
+        0.36,
+        0.55
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        1.88,
+        3.64
+      ],
+      "pos": [
+        0.0,
+        1.64,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.14,
+        3.76
+      ],
+      "pos": [
+        0.0,
+        2.6,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.42,
+        0.42,
+        0.72
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        3.0,
+        -0.85
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.62,
+        0.7
+      ],
+      "pos": [
+        0.89,
+        1.56,
+        -1.32
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.62,
+        0.7
+      ],
+      "pos": [
+        0.89,
+        1.56,
+        -0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.62,
+        0.7
+      ],
+      "pos": [
+        0.89,
+        1.56,
+        0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.62,
+        0.7
+      ],
+      "pos": [
+        0.89,
+        1.56,
+        1.32
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        0.92,
+        1.5,
+        -1.06
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        0.92,
+        1.5,
+        -0.18
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        0.92,
+        1.5,
+        0.7
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        0.92,
+        1.5,
+        1.58
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        3.6
+      ],
+      "pos": [
+        1.12,
+        0.62,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.05,
+        0.84
+      ],
+      "pos": [
+        1.42,
+        0.34,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.92
+      ],
+      "seg": 6,
+      "pos": [
+        1.32,
+        1.08,
+        -1.72
+      ],
+      "mat": 4,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        3.48
+      ],
+      "seg": 6,
+      "pos": [
+        1.32,
+        1.52,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        1.2
+      ],
+      "seg": 6,
+      "pos": [
+        -0.92,
+        2.28,
+        -1.32
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        1.2
+      ],
+      "seg": 6,
+      "pos": [
+        -0.92,
+        2.28,
+        -0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        1.2
+      ],
+      "seg": 6,
+      "pos": [
+        -0.92,
+        2.28,
+        0.44
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.035,
+        1.2
+      ],
+      "seg": 6,
+      "pos": [
+        -0.92,
+        2.28,
+        1.32
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.14,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        -1.94
+      ],
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.16,
+        3.8
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        1.88,
+        3.64
+      ],
+      "pos": [
+        0.0,
+        1.64,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.14,
+        3.76
+      ],
+      "pos": [
+        0.0,
+        2.6,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.16,
+        3.8
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        1.88,
+        3.64
+      ],
+      "pos": [
+        0.0,
+        1.64,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "class:hero justified — large multi-component municipal 4-bay trailer-mounted mobile toilet van (Jaipur Nagar Nigam event/festival unit) with twin axles, 4 rubber tires, drawbar hitch, jockey wheel, rooftop water tank, side walkway with handrail, 4 doors, and 4 vent stacks."
+}

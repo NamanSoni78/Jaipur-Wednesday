@@ -1,0 +1,348 @@
+{
+  "id": "street.misc.cabin.d",
+  "label": "Parking & Toll Attendant Booth",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "cabin",
+    "parking",
+    "toll",
+    "class:detail"
+  ],
+  "bbox": [
+    2.281,
+    2.385,
+    2.24
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#dce0e4",
+      "roughness": 0.48,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#d66c22",
+      "roughness": 0.5,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.25
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#a8cee2",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#fff6d8",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffe29c",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#3a4046",
+      "roughness": 0.65,
+      "metalness": 0.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "toll_orange_white",
+      "partColors": [
+        "#dce0e4",
+        "#d66c22",
+        null,
+        "#a8cee2",
+        "#fff6d8",
+        "#3a4046"
+      ]
+    },
+    {
+      "name": "parking_blue_white",
+      "partColors": [
+        "#dce0e4",
+        "#285a8c",
+        null,
+        "#a8cee2",
+        "#fff6d8",
+        "#3a4046"
+      ]
+    },
+    {
+      "name": "civic_green_white",
+      "partColors": [
+        "#dce2dc",
+        "#2d6844",
+        null,
+        "#a8cee2",
+        "#fff6d8",
+        "#3a4046"
+      ]
+    },
+    {
+      "name": "yellow_charcoal",
+      "partColors": [
+        "#e2ddd0",
+        "#d4a224",
+        null,
+        "#a8cee2",
+        "#fff6d8",
+        "#3a4046"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.22,
+        1.92
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.9,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.0,
+        0.11
+      ],
+      "pos": [
+        -0.63,
+        1.62,
+        0.81
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.0,
+        0.11
+      ],
+      "pos": [
+        -0.63,
+        1.62,
+        -0.81
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.86,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.6,
+        0.83
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.86,
+        1.5
+      ],
+      "pos": [
+        -0.65,
+        1.6,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.06,
+        0.86
+      ],
+      "pos": [
+        0.78,
+        1.12,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.18,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        2.21,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.09,
+        2.24
+      ],
+      "pos": [
+        0.12,
+        2.34,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        2.08,
+        0.0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.22,
+        1.92
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.9,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.18,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        2.21,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.09,
+        2.24
+      ],
+      "pos": [
+        0.12,
+        2.34,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.22,
+        1.92
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.9,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      2.06,
+      0.0
+    ]
+  },
+  "notes": "Reference: Jaipur mall / highway toll / JDA parking attendant booth (2.04x2.4x2.24m) on hazard-striped island base with wrap-around glass, transaction counter tray, sun canopy, and interior light."
+}

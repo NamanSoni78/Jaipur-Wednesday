@@ -1,0 +1,344 @@
+{
+  "id": "street.waste.dalao.c",
+  "label": "Precast Concrete Slab Dalao Enclosure",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dalao",
+    "concrete",
+    "municipal",
+    "class:default"
+  ],
+  "bbox": [
+    2.404,
+    1.284,
+    1.664
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#a8a49c",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_paan_stained_a",
+      "color": "#918980",
+      "roughness": 0.93,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_precast",
+      "partColors": [
+        "#a8a49c",
+        "#918980"
+      ]
+    },
+    {
+      "name": "lime_washed",
+      "partColors": [
+        "#d1cbc0",
+        "#b5aea2"
+      ]
+    },
+    {
+      "name": "soot_stained",
+      "partColors": [
+        "#8c8982",
+        "#78726b"
+      ]
+    },
+    {
+      "name": "yellow_painted",
+      "partColors": [
+        "#c4aa70",
+        "#a68e5e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.08,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        1.24,
+        0.16
+      ],
+      "pos": [
+        -1.12,
+        0.66,
+        -0.74
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        1.24,
+        0.16
+      ],
+      "pos": [
+        -1.12,
+        0.66,
+        0.74
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        1.24,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        -0.74
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.24,
+        0.34,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.74
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.24,
+        0.34,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -0.74
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.24,
+        0.34,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.74
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.34,
+        1.44
+      ],
+      "pos": [
+        -1.12,
+        0.26,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.34,
+        1.44
+      ],
+      "pos": [
+        -1.12,
+        0.64,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.34,
+        1.44
+      ],
+      "pos": [
+        -1.12,
+        1.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.08,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        1.24,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        -0.74
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.24,
+        0.34,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.74
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.24,
+        0.34,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -0.74
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.24,
+        0.34,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.74
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.34,
+        1.44
+      ],
+      "pos": [
+        -1.12,
+        0.26,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.34,
+        1.44
+      ],
+      "pos": [
+        -1.12,
+        0.64,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.34,
+        1.44
+      ],
+      "pos": [
+        -1.12,
+        1.02,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.08,
+        1.66
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Modular precast RCC plank-and-post dalao enclosure (2.40m x 1.28m x 1.66m) assembled from slotted concrete posts and 3 tiers of horizontal slabs. Reference: JDA outer colonies & industrial areas."
+}

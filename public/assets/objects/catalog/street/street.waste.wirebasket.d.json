@@ -1,0 +1,248 @@
+{
+  "id": "street.waste.wirebasket.d",
+  "label": "Conical Tapered Wire Park Basket",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "wirebasket",
+    "park",
+    "class:default"
+  ],
+  "bbox": [
+    0.574,
+    0.807,
+    0.574
+  ],
+  "materials": [
+    {
+      "tex": "street/wire_mesh_cutout",
+      "color": "#4d5e54",
+      "roughness": 0.58,
+      "metalness": 0.72,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#2f3833",
+      "roughness": 0.6,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "park_green_cone",
+      "partColors": [
+        "#4d5e54",
+        "#2f3833"
+      ]
+    },
+    {
+      "name": "galv_silver_cone",
+      "partColors": [
+        "#788086",
+        "#4b5156"
+      ]
+    },
+    {
+      "name": "bronze_aged_cone",
+      "partColors": [
+        "#665242",
+        "#47392e"
+      ]
+    },
+    {
+      "name": "black_iron_cone",
+      "partColors": [
+        "#363a3e",
+        "#222528"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.18,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.16,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "capped": false,
+      "uv": {
+        "scale": [
+          3.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.285,
+        0.285,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.225,
+        0.225,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.16,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.18,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.035,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.16,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.18,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "notes": "Conical flared wire-mesh park basket (0.57m dia x 0.80m h) on a short steel pedestal. Reference: Ram Niwas Bagh & Vidyadhar Nagar garden lawns."
+}

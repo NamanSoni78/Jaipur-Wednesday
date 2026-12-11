@@ -1,0 +1,649 @@
+{
+  "id": "street.traffic.signal.c",
+  "label": "Dual-Head Intersection Traffic Signal",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "signal",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.794,
+    4.429,
+    0.795
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_bw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#485058",
+      "roughness": 0.5,
+      "metalness": 0.72
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e2022",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#ffaa11",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9900",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#22ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#11dd55",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#b8bec2",
+      "roughness": 0.52,
+      "metalness": 0.68
+    }
+  ],
+  "variants": [
+    {
+      "name": "municipal_grey",
+      "partColors": [
+        null,
+        null,
+        "#485058",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "traffic_yellow",
+      "partColors": [
+        null,
+        null,
+        "#cc9a22",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        null,
+        "#c26c62",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.18,
+        0.44
+      ],
+      "pos": [
+        -0.175,
+        0.09,
+        -0.1754
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.064,
+        0.074,
+        1.5
+      ],
+      "pos": [
+        -0.175,
+        0.93,
+        -0.1754
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.054,
+        0.062,
+        2.75
+      ],
+      "pos": [
+        -0.175,
+        3.05,
+        -0.1754
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.34,
+        0.16
+      ],
+      "pos": [
+        -0.175,
+        1.85,
+        -0.0754
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.08,
+        0.22
+      ],
+      "pos": [
+        -0.175,
+        3.85,
+        -0.0554
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.08,
+        0.08
+      ],
+      "pos": [
+        -0.055,
+        3.85,
+        -0.1754
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        -0.175,
+        3.85,
+        0.1246
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        -0.175,
+        4.12,
+        0.2496
+      ],
+      "seg": 8,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        -0.175,
+        4.215,
+        0.3146
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        -0.175,
+        3.85,
+        0.2496
+      ],
+      "seg": 8,
+      "mat": 5,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        -0.175,
+        3.945,
+        0.3146
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        -0.175,
+        3.58,
+        0.2496
+      ],
+      "seg": 8,
+      "mat": 6,
+      "rot": [
+        90.0,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        -0.175,
+        3.675,
+        0.3146
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        0.125,
+        3.85,
+        -0.1754
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.25,
+        4.12,
+        -0.1754
+      ],
+      "seg": 8,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        0.315,
+        4.215,
+        -0.1754
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.25,
+        3.85,
+        -0.1754
+      ],
+      "seg": 8,
+      "mat": 5,
+      "rot": [
+        90.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        0.315,
+        3.945,
+        -0.1754
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.03
+      ],
+      "pos": [
+        0.25,
+        3.58,
+        -0.1754
+      ],
+      "seg": 8,
+      "mat": 6,
+      "rot": [
+        90.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.025,
+        0.16
+      ],
+      "pos": [
+        0.315,
+        3.675,
+        -0.1754
+      ],
+      "mat": 3,
+      "rot": [
+        12.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.18,
+        0.44
+      ],
+      "pos": [
+        -0.175,
+        0.09,
+        -0.1754
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.064,
+        0.074,
+        1.5
+      ],
+      "pos": [
+        -0.175,
+        0.93,
+        -0.1754
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.054,
+        0.062,
+        2.75
+      ],
+      "pos": [
+        -0.175,
+        3.05,
+        -0.1754
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.34,
+        0.16
+      ],
+      "pos": [
+        -0.175,
+        1.85,
+        -0.0754
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        -0.175,
+        3.85,
+        0.1246
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        0.125,
+        3.85,
+        -0.1754
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.18,
+        0.44
+      ],
+      "pos": [
+        -0.175,
+        0.09,
+        -0.1754
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.064,
+        0.074,
+        1.5
+      ],
+      "pos": [
+        -0.175,
+        0.93,
+        -0.1754
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.054,
+        0.062,
+        2.75
+      ],
+      "pos": [
+        -0.175,
+        3.05,
+        -0.1754
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        -0.175,
+        3.85,
+        0.1246
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.88,
+        0.24
+      ],
+      "pos": [
+        0.125,
+        3.85,
+        -0.1754
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      -0.175,
+      4.12,
+      0.2646
+    ]
+  },
+  "notes": "Jaipur corner dual-head 90-degree intersection signal pole (4.45m high) serving two perpendicular approaches with pole-mounted junction box and dual emissive 3-aspect heads."
+}

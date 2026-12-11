@@ -1,0 +1,606 @@
+{
+  "id": "street.utility.tap.h",
+  "label": "3-Tap School & Park Tiled Water Trough",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "water",
+    "class:detail"
+  ],
+  "bbox": [
+    1.89,
+    1.095,
+    0.71
+  ],
+  "materials": [
+    {
+      "tex": "samples/tile_floor_grid_a",
+      "color": "#c2d6e0",
+      "roughness": 0.35,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/stone_kota_wet_a",
+      "color": "#6d7874",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/corrugated_galv_a",
+      "color": "#9ea6aa",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#33363a",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "sky_tile",
+      "partColors": [
+        "#c2d6e0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cream_tile",
+      "partColors": [
+        "#dfd9c8",
+        null,
+        "#5d6965",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aqua_tile",
+      "partColors": [
+        "#9ac2bd",
+        null,
+        null,
+        null,
+        "#c99b3c",
+        null
+      ]
+    },
+    {
+      "name": "pink_tile",
+      "partColors": [
+        "#dbb4ad",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.08,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.28,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.04,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.06
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.11,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.265
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.11,
+        0.42
+      ],
+      "pos": [
+        0.865,
+        0.4,
+        0.04
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -0.21
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.05,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.065,
+        -0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        1.48
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        -0.115
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.74
+      ],
+      "pos": [
+        -0.74,
+        0.45,
+        -0.115
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.015,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.385,
+        0.08
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.014
+      ],
+      "pos": [
+        -0.54,
+        0.8,
+        -0.108
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        -0.54,
+        0.8,
+        -0.065
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.009,
+        0.038
+      ],
+      "pos": [
+        -0.54,
+        0.782,
+        -0.023
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.009,
+        0.028
+      ],
+      "pos": [
+        -0.54,
+        0.822,
+        -0.063
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        -0.54,
+        0.836,
+        -0.063
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        -0.108
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        -0.065
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.009,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.782,
+        -0.023
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.009,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.822,
+        -0.063
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.836,
+        -0.063
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.014
+      ],
+      "pos": [
+        0.54,
+        0.8,
+        -0.108
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        0.54,
+        0.8,
+        -0.065
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.009,
+        0.038
+      ],
+      "pos": [
+        0.54,
+        0.782,
+        -0.023
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.009,
+        0.028
+      ],
+      "pos": [
+        0.54,
+        0.822,
+        -0.063
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.54,
+        0.836,
+        -0.063
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.08,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.28,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.04,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.06
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -0.21
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.08,
+        0.7
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.28,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -0.21
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: 3-tap glazed ceramic tiled drinking trough (1.88m wide x 1.09m tall) found in Jaipur government schools, parks, and bus stands, with GI header pipe, three brass bib-taps, and wet Kota apron."
+}

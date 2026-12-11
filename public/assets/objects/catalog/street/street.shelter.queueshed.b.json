@@ -1,0 +1,458 @@
+{
+  "id": "street.shelter.queueshed.b",
+  "label": "Blue-Tarpaulin Pipe-Frame Queue Shed",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "queueshed",
+    "market",
+    "class:detail"
+  ],
+  "bbox": [
+    3.064,
+    2.514,
+    1.765
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#a8a296",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#4d565e",
+      "roughness": 0.58,
+      "metalness": 0.68
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#1e5ea8",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#d6c9b0",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "tarp_blue",
+      "partColors": [
+        null,
+        null,
+        "#1e5ea8",
+        null
+      ]
+    },
+    {
+      "name": "tarp_yellow",
+      "partColors": [
+        null,
+        null,
+        "#d69a22",
+        null
+      ]
+    },
+    {
+      "name": "tarp_orange",
+      "partColors": [
+        null,
+        null,
+        "#cc5d24",
+        null
+      ]
+    },
+    {
+      "name": "tarp_green",
+      "partColors": [
+        null,
+        null,
+        "#286e46",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        -1.38,
+        0.07,
+        -0.74
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        -1.38,
+        0.07,
+        0.74
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        2.08
+      ],
+      "pos": [
+        -1.38,
+        1.16,
+        -0.74
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        2.08
+      ],
+      "pos": [
+        -1.38,
+        1.16,
+        0.74
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.34
+      ],
+      "pos": [
+        -1.38,
+        2.34,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.84
+      ],
+      "pos": [
+        0.0,
+        2.48,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.84
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        -0.74
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.84
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.74
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.025,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        0.42
+      ],
+      "mat": 2,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.025,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        -0.42
+      ],
+      "mat": 2,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        2.06,
+        0.86
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.02,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        2.06,
+        -0.86
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.06,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.85
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.06,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        -0.85
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.025,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        0.42
+      ],
+      "mat": 2,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.025,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        -0.42
+      ],
+      "mat": 2,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.08,
+        0.06
+      ],
+      "pos": [
+        -1.38,
+        1.16,
+        -0.74
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.08,
+        0.06
+      ],
+      "pos": [
+        -1.38,
+        1.16,
+        0.74
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.025,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        0.42
+      ],
+      "mat": 2,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        3.04,
+        0.025,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        -0.42
+      ],
+      "mat": 2,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.08,
+        0.06
+      ],
+      "pos": [
+        -1.38,
+        1.16,
+        -0.74
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.08,
+        0.06
+      ],
+      "pos": [
+        -1.38,
+        1.16,
+        0.74
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Temporary Jaipur street/bazaar blue HDPE tarpaulin shade shed (3.06x2.52x1.74m) pitched over a welded steel pipe frame anchored in concrete blocks."
+}

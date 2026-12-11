@@ -1,0 +1,360 @@
+{
+  "id": "street.shelter.buspole.c",
+  "label": "Twin-Blade Route-Board Bus Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "transit",
+    "buspole",
+    "class:default"
+  ],
+  "bbox": [
+    1.384,
+    3.029,
+    0.404
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#24527a",
+      "roughness": 0.52,
+      "metalness": 0.62
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#d48b28",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/bus_stop_sign_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9fa6ab",
+      "roughness": 0.4,
+      "metalness": 0.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_marigold",
+      "partColors": [
+        null,
+        "#24527a",
+        "#d48b28",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green_cream",
+      "partColors": [
+        null,
+        "#2b6342",
+        "#d8cbb2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "pink_ochre",
+      "partColors": [
+        null,
+        "#c26c62",
+        "#c9963c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "slate_teal",
+      "partColors": [
+        null,
+        "#454d54",
+        "#2e757a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.18,
+        0.4
+      ],
+      "pos": [
+        -0.03,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        2.85
+      ],
+      "pos": [
+        -0.03,
+        1.6,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.4,
+        0.03
+      ],
+      "pos": [
+        -0.03,
+        2.8,
+        0.055
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.48,
+        0.34
+      ],
+      "pos": [
+        -0.03,
+        2.8,
+        0.072
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.48,
+        0.34
+      ],
+      "pos": [
+        -0.03,
+        2.8,
+        0.038
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.22,
+        0.028
+      ],
+      "pos": [
+        0.31,
+        2.38,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.22,
+        0.028
+      ],
+      "pos": [
+        -0.34,
+        2.12,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "pos": [
+        -0.03,
+        2.38,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.05,
+        0.1
+      ],
+      "pos": [
+        -0.03,
+        2.12,
+        0.0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.18,
+        0.4
+      ],
+      "pos": [
+        -0.03,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        2.85
+      ],
+      "pos": [
+        -0.03,
+        1.6,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.4,
+        0.03
+      ],
+      "pos": [
+        -0.03,
+        2.8,
+        0.055
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.22,
+        0.028
+      ],
+      "pos": [
+        0.31,
+        2.38,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.22,
+        0.028
+      ],
+      "pos": [
+        -0.34,
+        2.12,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.18,
+        0.4
+      ],
+      "pos": [
+        -0.03,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        2.85
+      ],
+      "pos": [
+        -0.03,
+        1.6,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        2.85
+      ],
+      "pos": [
+        -0.03,
+        1.6,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.22,
+        0.028
+      ],
+      "pos": [
+        0.31,
+        2.38,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Jaipur junction multi-route bus pole (3.02m high) featuring opposing horizontal cantilevered route-number blade boards below a top JCTSL bus-stop sign, typical of Sindhi Camp & Ajmeri Gate stops."
+}

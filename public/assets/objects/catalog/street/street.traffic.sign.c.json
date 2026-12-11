@@ -1,0 +1,267 @@
+{
+  "id": "street.traffic.sign.c",
+  "label": "Parking 'P' Square Sign Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "sign",
+    "parking",
+    "class:default"
+  ],
+  "bbox": [
+    0.564,
+    2.444,
+    0.324
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#24588a",
+      "roughness": 0.5,
+      "metalness": 0.65
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2a8",
+      "roughness": 0.4,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/traffic_sign_parking",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "parking_blue",
+      "partColors": [
+        null,
+        "#24588a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_grey",
+      "partColors": [
+        null,
+        "#586066",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_post",
+      "partColors": [
+        null,
+        "#c46e64",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.24,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.355,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.56,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.0,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.32,
+        0.01
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.56,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.045
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.2
+      ],
+      "pos": [
+        0.0,
+        1.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.56,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.045
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "IRC-67 square blue Parking 'P' informatory road sign (56x56cm plate, 2.46m high) for Jaipur bazaar & commercial parking bays."
+}

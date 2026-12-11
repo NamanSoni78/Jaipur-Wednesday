@@ -1,0 +1,541 @@
+{
+  "id": "street.misc.shrine.e",
+  "label": "4-Pillar Marble Mandir-ette with Hanging Bell",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shrine",
+    "temple",
+    "marble",
+    "class:detail"
+  ],
+  "bbox": [
+    1.16,
+    2.306,
+    1.16
+  ],
+  "materials": [
+    {
+      "tex": "street/marble_shrine_a",
+      "color": "#f0ece4",
+      "roughness": 0.34,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dcb236",
+      "roughness": 0.26,
+      "metalness": 0.9
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e45218",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/terracotta_pot_a",
+      "color": "#b85636",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ffaa22",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9218",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_makrana",
+      "partColors": [
+        "#f0ece4",
+        "#dcb236",
+        "#e45218",
+        "#b85636",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "cream_marble",
+      "partColors": [
+        "#e8dfd0",
+        "#dcb236",
+        "#d42e20",
+        "#b85636",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "pink_marble_tint",
+      "partColors": [
+        "#ecd8d6",
+        "#dcb236",
+        "#e45218",
+        "#b85636",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "aged_ivory",
+      "partColors": [
+        "#dfd8c8",
+        "#c89e2c",
+        "#e45218",
+        "#b85636",
+        "#ffaa22"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.16,
+        1.16
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.18,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.058,
+        1.04
+      ],
+      "seg": 8,
+      "pos": [
+        -0.38,
+        0.86,
+        0.38
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.058,
+        1.04
+      ],
+      "seg": 8,
+      "pos": [
+        -0.38,
+        0.86,
+        -0.38
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.1,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.14,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        1.55,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.54,
+        0.42
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.83,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.16,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.14
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.08,
+          0.0
+        ],
+        [
+          0.095,
+          0.12
+        ],
+        [
+          0.07,
+          0.22
+        ],
+        [
+          0.0,
+          0.3
+        ]
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.5,
+        -0.14
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.22
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        1.27,
+        0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.075,
+          0.0
+        ],
+        [
+          0.055,
+          0.05
+        ],
+        [
+          0.04,
+          0.1
+        ],
+        [
+          0.018,
+          0.14
+        ]
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        1.04,
+        0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.039,
+          0.0
+        ],
+        [
+          0.052,
+          0.026
+        ],
+        [
+          0.0325,
+          0.052
+        ],
+        [
+          0.0585,
+          0.091
+        ],
+        [
+          0.0488,
+          0.1365
+        ],
+        [
+          0.0195,
+          0.169
+        ],
+        [
+          0.0292,
+          0.195
+        ],
+        [
+          0.0097,
+          0.234
+        ],
+        [
+          0.0013,
+          0.286
+        ]
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        2.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.024,
+        0.026
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.353,
+        0.26
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.036
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.382,
+        0.26
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.16,
+        1.16
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.18,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.1,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.14,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        1.55,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.54,
+        0.42
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.83,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.16,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        -0.14
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.16,
+        1.16
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.18,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.1,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.14,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        1.55,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.54,
+        0.42
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.83,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.4,
+      0.26
+    ]
+  },
+  "notes": "Reference: Jaipur colony corner 4-pillar white Makrana marble mandir-ette (1.16x2.31x1.16m) with stepped shikhar roof, brass kalash, suspended brass bell, and glowing diya."
+}

@@ -1,0 +1,321 @@
+{
+  "id": "street.utility.postbox.a",
+  "label": "India Post Cylindrical Red Pillar Box",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "postbox",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.53,
+    1.365,
+    0.53
+  ],
+  "materials": [
+    {
+      "tex": "street/postbox_red_worn_a",
+      "color": "#c42b24",
+      "roughness": 0.48,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#26282b",
+      "roughness": 0.68,
+      "metalness": 0.65
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e6e0d3",
+      "roughness": 0.75,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "india_post_red",
+      "partColors": [
+        "#c42b24",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "deep_crimson",
+      "partColors": [
+        "#a3201c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_red",
+      "partColors": [
+        "#cc4c3d",
+        "#33363a",
+        "#a8a397",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.26,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.06
+        ],
+        [
+          0.22,
+          0.065
+        ],
+        [
+          0.21,
+          0.22
+        ],
+        [
+          0.19,
+          0.25
+        ],
+        [
+          0.19,
+          1.06
+        ],
+        [
+          0.235,
+          1.1
+        ],
+        [
+          0.235,
+          1.14
+        ],
+        [
+          0.19,
+          1.24
+        ],
+        [
+          0.09,
+          1.33
+        ],
+        [
+          0.0,
+          1.36
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.215,
+        0.225,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.07,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.195
+      ],
+      "mat": 0,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.935,
+        0.19
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.16,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        0.195
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.26,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.06
+        ],
+        [
+          0.21,
+          0.22
+        ],
+        [
+          0.19,
+          1.06
+        ],
+        [
+          0.235,
+          1.1
+        ],
+        [
+          0.19,
+          1.24
+        ],
+        [
+          0.0,
+          1.36
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.215,
+        0.225,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.26,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.06
+        ],
+        [
+          0.19,
+          0.25
+        ],
+        [
+          0.235,
+          1.14
+        ],
+        [
+          0.0,
+          1.36
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Iconic India Post cylindrical red cast-iron pillar letterbox (~1.36m tall, 38cm barrel dia) — black pedestal skirt, overhanging domed lathe cap, hooded mail-slot visor, and white collection-time plate."
+}

@@ -1,0 +1,248 @@
+{
+  "id": "street.barrier.tire.a",
+  "label": "Whitewashed Roadside Warning Tire",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "tire",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    0.866,
+    0.256,
+    0.886
+  ],
+  "materials": [
+    {
+      "tex": "street/rubber_tire_a",
+      "color": "#e6e2d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#4e4b45",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#d83a2e",
+      "roughness": 0.35,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e6e2d8",
+        null,
+        "#d83a2e"
+      ]
+    },
+    {
+      "name": "jaipur_pink_wash",
+      "partColors": [
+        "#d9948e",
+        null,
+        "#f0e8d8"
+      ]
+    },
+    {
+      "name": "mustard_warning",
+      "partColors": [
+        "#d6a638",
+        null,
+        "#222222"
+      ]
+    },
+    {
+      "name": "dusty_lime",
+      "partColors": [
+        "#c8c3b4",
+        null,
+        "#c94030"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2408,
+          0.0
+        ],
+        [
+          0.387,
+          0.015
+        ],
+        [
+          0.43,
+          0.0625
+        ],
+        [
+          0.43,
+          0.1875
+        ],
+        [
+          0.387,
+          0.235
+        ],
+        [
+          0.2408,
+          0.25
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.236,
+        0.236,
+        0.195
+      ],
+      "pos": [
+        0.0,
+        0.1125,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.06,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.43
+      ],
+      "mat": 2,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2408,
+          0.0
+        ],
+        [
+          0.387,
+          0.015
+        ],
+        [
+          0.43,
+          0.0625
+        ],
+        [
+          0.43,
+          0.1875
+        ],
+        [
+          0.387,
+          0.235
+        ],
+        [
+          0.2408,
+          0.25
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.236,
+        0.236,
+        0.195
+      ],
+      "pos": [
+        0.0,
+        0.1125,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2408,
+          0.0
+        ],
+        [
+          0.387,
+          0.015
+        ],
+        [
+          0.43,
+          0.0625
+        ],
+        [
+          0.43,
+          0.1875
+        ],
+        [
+          0.387,
+          0.235
+        ],
+        [
+          0.2408,
+          0.25
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.236,
+        0.236,
+        0.195
+      ],
+      "pos": [
+        0.0,
+        0.1125,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "notes": "Repurposed 10.00-20 Indian truck tire (86cm outer dia x 25cm width) lime-washed white (chuna) and placed along Jaipur road shoulders/culverts with reflective tape patches; filled with compacted road grit so it stays weighted."
+}

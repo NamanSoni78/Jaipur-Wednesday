@@ -1,0 +1,380 @@
+{
+  "id": "street.utility.pco.d",
+  "label": "Abandoned Rusted PCO Booth",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "pco",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.0911,
+    2.3088,
+    1.09
+  ],
+  "materials": [
+    {
+      "tex": "street/pco_yellow_worn_a",
+      "color": "#bda048",
+      "roughness": 0.5,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#855235",
+      "roughness": 0.82,
+      "metalness": 0.48
+    },
+    {
+      "color": "#b5c2bd",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.28,
+      "side": "double"
+    },
+    {
+      "tex": "street/concrete_paan_stained_a",
+      "color": "#a39b8e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#2d2f33",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "derelict_yellow",
+      "partColors": [
+        "#bda048",
+        "#855235",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heavy_corrosion",
+      "partColors": [
+        "#9e8542",
+        "#754126",
+        null,
+        "#948c80",
+        null
+      ]
+    },
+    {
+      "name": "bleached_frame",
+      "partColors": [
+        "#c7b87a",
+        "#8c5c3e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.08,
+        1.04
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.0,
+        0.065
+      ],
+      "pos": [
+        0.45,
+        1.08,
+        0.45
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.0,
+        0.065
+      ],
+      "pos": [
+        0.45,
+        1.08,
+        -0.45
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.7,
+        0.84
+      ],
+      "pos": [
+        0.45,
+        0.43,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.7,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        -0.45
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        1.14
+      ],
+      "pos": [
+        -0.45,
+        1.38,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.82,
+        1.14
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.45
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.22,
+        1.04
+      ],
+      "pos": [
+        0.0,
+        2.13,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.05,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.04,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        -0.05,
+        1.08,
+        -0.28
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        18.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.08,
+        1.04
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.7,
+        0.84
+      ],
+      "pos": [
+        0.45,
+        0.43,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.7,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        -0.45
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.22,
+        1.04
+      ],
+      "pos": [
+        0.0,
+        2.13,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.05,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        2.26,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -2.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.08,
+        1.04
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.22,
+        1.04
+      ],
+      "pos": [
+        0.0,
+        2.13,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -2.0
+      ]
+    }
+  ],
+  "notes": "Ref: Forgotten derelict STD/PCO booth (~2.28m tall) still standing on Jaipur side streets — missing door & right glass pane, rusted lower skirt, slightly tilted roof cap, and dusty paan-stained plinth."
+}

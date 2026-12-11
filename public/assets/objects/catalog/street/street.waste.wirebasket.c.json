@@ -1,0 +1,279 @@
+{
+  "id": "street.waste.wirebasket.c",
+  "label": "Square Perforated Metal Street Bin",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "wirebasket",
+    "civic",
+    "class:default"
+  ],
+  "bbox": [
+    0.444,
+    0.786,
+    0.444
+  ],
+  "materials": [
+    {
+      "tex": "street/wire_mesh_cutout",
+      "color": "#3f4a52",
+      "roughness": 0.52,
+      "metalness": 0.76,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2e363c",
+      "roughness": 0.56,
+      "metalness": 0.74
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_mesh",
+      "partColors": [
+        "#3f4a52",
+        "#2e363c"
+      ]
+    },
+    {
+      "name": "park_green_mesh",
+      "partColors": [
+        "#346146",
+        "#23422f"
+      ]
+    },
+    {
+      "name": "civic_blue_mesh",
+      "partColors": [
+        "#365a7d",
+        "#243d57"
+      ]
+    },
+    {
+      "name": "jaipur_maroon_mesh",
+      "partColors": [
+        "#783934",
+        "#542724"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.74,
+        0.035
+      ],
+      "pos": [
+        -0.2,
+        0.41,
+        0.2
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.74,
+        0.035
+      ],
+      "pos": [
+        -0.2,
+        0.41,
+        -0.2
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.045,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.2
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.045,
+        0.44
+      ],
+      "pos": [
+        -0.2,
+        0.76,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.2
+      ],
+      "mat": 0,
+      "mirror": "z",
+      "uv": {
+        "scale": [
+          1.5,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.68
+      ],
+      "pos": [
+        -0.2,
+        0.4,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1.5,
+          2.0
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.74,
+        0.035
+      ],
+      "pos": [
+        -0.2,
+        0.41,
+        0.2
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.74,
+        0.035
+      ],
+      "pos": [
+        -0.2,
+        0.41,
+        -0.2
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.045,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        0.2
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.045,
+        0.44
+      ],
+      "pos": [
+        -0.2,
+        0.76,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Square perforated/mesh steel street litter bin (0.44m x 0.78m x 0.44m) with angle-iron corner posts and top frame collar. Reference: MI Road & C-Scheme commercial sidewalks."
+}

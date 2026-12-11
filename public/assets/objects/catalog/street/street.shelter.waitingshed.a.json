@@ -1,0 +1,402 @@
+{
+  "id": "street.shelter.waitingshed.a",
+  "label": "Open 4-Post Galvanized Waiting Shed",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shelter",
+    "waitingshed",
+    "class:detail"
+  ],
+  "bbox": [
+    3.564,
+    2.483,
+    1.898
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9fa6aa",
+      "roughness": 0.45,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/corrugated_galv_a",
+      "color": "#b6bcc0",
+      "roughness": 0.5,
+      "metalness": 0.78,
+      "side": "double"
+    },
+    {
+      "tex": "street/wood_slat_weathered_a",
+      "color": "#886240",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#3e4144",
+      "roughness": 0.68,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_natural",
+      "partColors": [
+        null,
+        "#9fa6aa",
+        "#b6bcc0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_painted_posts",
+      "partColors": [
+        null,
+        "#2a5d8a",
+        "#b0b8bd",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "green_painted_posts",
+      "partColors": [
+        null,
+        "#2f6646",
+        "#b2b8b6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_tin",
+      "partColors": [
+        null,
+        "#7d766c",
+        "#9e988e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.12,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        2.32
+      ],
+      "pos": [
+        -1.56,
+        1.28,
+        -0.76
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        2.16
+      ],
+      "pos": [
+        -1.56,
+        1.2,
+        0.76
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.52
+      ],
+      "pos": [
+        -1.56,
+        2.1,
+        -0.56
+      ],
+      "mat": 1,
+      "rot": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.52
+      ],
+      "pos": [
+        -1.56,
+        1.98,
+        0.56
+      ],
+      "mat": 1,
+      "rot": [
+        -45.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.4,
+        -0.76
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.26,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.76
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.56,
+        0.04,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        2.36,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.05,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        -0.18
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.3,
+        0.28,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        -0.36
+      ],
+      "mat": 3,
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.38,
+        0.36
+      ],
+      "pos": [
+        -0.95,
+        0.31,
+        -0.18
+      ],
+      "mat": 4,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.12,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.56,
+        0.04,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        2.36,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        2.32,
+        0.072
+      ],
+      "pos": [
+        -1.56,
+        1.28,
+        -0.76
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        2.16,
+        0.072
+      ],
+      "pos": [
+        -1.56,
+        1.2,
+        0.76
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.12,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.56,
+        0.04,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        2.36,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        2.32,
+        0.072
+      ],
+      "pos": [
+        -1.56,
+        1.28,
+        -0.76
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        2.16,
+        0.072
+      ],
+      "pos": [
+        -1.56,
+        1.2,
+        0.76
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Open 4-post Jaipur hospital/tehsil galvanized tin passenger waiting shed (3.56x2.48x1.90m) on concrete slab with knee-braced GI pipes and timber-slat bench."
+}

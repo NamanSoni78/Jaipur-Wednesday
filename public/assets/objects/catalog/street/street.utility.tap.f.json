@@ -1,0 +1,359 @@
+{
+  "id": "street.utility.tap.f",
+  "label": "Leaky Mossy Tap Platform with Water Puddle",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "water",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.78,
+    0.925,
+    0.85
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/stone_kota_wet_a",
+      "color": "#54635d",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/stone_kota_wet_a",
+      "color": "#4e6268",
+      "roughness": 0.08,
+      "metalness": 0.1,
+      "transparent": true,
+      "opacity": 0.72
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#5b6e4e",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "moss_green_wet",
+      "partColors": [
+        "#ada89d",
+        "#54635d",
+        null,
+        "#5b6e4e",
+        null
+      ]
+    },
+    {
+      "name": "heavy_algae",
+      "partColors": [
+        "#9e9a8e",
+        "#495952",
+        null,
+        "#495e3d",
+        "#b08935"
+      ]
+    },
+    {
+      "name": "lime_moss",
+      "partColors": [
+        "#c9c4b8",
+        "#5b6b64",
+        null,
+        "#687a56",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.07,
+        0.72
+      ],
+      "pos": [
+        -0.015,
+        0.035,
+        -0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.34,
+        0.008
+      ],
+      "pos": [
+        0.045,
+        0.074,
+        0.08
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.24,
+        0.26
+      ],
+      "pos": [
+        -0.015,
+        0.19,
+        -0.24
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.56,
+        0.26
+      ],
+      "pos": [
+        -0.015,
+        0.59,
+        -0.24
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.05,
+        0.3
+      ],
+      "pos": [
+        -0.015,
+        0.895,
+        -0.24
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.004,
+        0.52
+      ],
+      "pos": [
+        -0.015,
+        0.34,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.014
+      ],
+      "pos": [
+        -0.015,
+        0.64,
+        -0.103
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        -0.015,
+        0.64,
+        -0.06
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.009,
+        0.038
+      ],
+      "pos": [
+        -0.015,
+        0.622,
+        -0.018
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.009,
+        0.028
+      ],
+      "pos": [
+        -0.015,
+        0.662,
+        -0.058
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        -0.015,
+        0.676,
+        -0.058
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.07,
+        0.72
+      ],
+      "pos": [
+        -0.015,
+        0.035,
+        -0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.24,
+        0.26
+      ],
+      "pos": [
+        -0.015,
+        0.19,
+        -0.24
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.56,
+        0.26
+      ],
+      "pos": [
+        -0.015,
+        0.59,
+        -0.24
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.05,
+        0.3
+      ],
+      "pos": [
+        -0.015,
+        0.895,
+        -0.24
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.07,
+        0.72
+      ],
+      "pos": [
+        -0.015,
+        0.035,
+        -0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.24,
+        0.26
+      ],
+      "pos": [
+        -0.015,
+        0.19,
+        -0.24
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.56,
+        0.26
+      ],
+      "pos": [
+        -0.015,
+        0.59,
+        -0.24
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Perpetually dripping Jaipur lane tap (~92cm tall) with algae/moss-stained masonry base, glossy wet Kota platform, thin trickle stream, and reflective puddle disc (roughness 0.08)."
+}

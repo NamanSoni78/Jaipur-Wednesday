@@ -1,0 +1,324 @@
+{
+  "id": "street.utility.hydrant.d",
+  "label": "Heavily Rusted Cast-Iron Hydrant",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "hydrant",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.39,
+    0.855,
+    0.39
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8f4f30",
+      "roughness": 0.82,
+      "metalness": 0.48
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#4a3a32",
+      "roughness": 0.68,
+      "metalness": 0.65
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#9e998d",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "deep_rust",
+      "partColors": [
+        "#8f4f30",
+        "#4a3a32",
+        null
+      ]
+    },
+    {
+      "name": "iron_oxide",
+      "partColors": [
+        "#783b24",
+        "#3d3633",
+        "#948f85"
+      ]
+    },
+    {
+      "name": "flaking_red_rust",
+      "partColors": [
+        "#9e442c",
+        "#523c34",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.19,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.06
+        ],
+        [
+          0.14,
+          0.065
+        ],
+        [
+          0.13,
+          0.13
+        ],
+        [
+          0.1,
+          0.2
+        ],
+        [
+          0.092,
+          0.55
+        ],
+        [
+          0.125,
+          0.61
+        ],
+        [
+          0.11,
+          0.72
+        ],
+        [
+          0.06,
+          0.78
+        ],
+        [
+          0.0,
+          0.8
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.032,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.825,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.075
+      ],
+      "pos": [
+        -0.125,
+        0.48,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.025
+      ],
+      "pos": [
+        -0.165,
+        0.48,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.075
+      ],
+      "pos": [
+        0.125,
+        0.48,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "capped": false,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.03,
+        0.09
+      ],
+      "pos": [
+        0.07,
+        0.065,
+        0.11
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        22.0,
+        6.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.19,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.06
+        ],
+        [
+          0.13,
+          0.13
+        ],
+        [
+          0.1,
+          0.2
+        ],
+        [
+          0.125,
+          0.61
+        ],
+        [
+          0.11,
+          0.72
+        ],
+        [
+          0.0,
+          0.8
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.19,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.06
+        ],
+        [
+          0.1,
+          0.2
+        ],
+        [
+          0.125,
+          0.61
+        ],
+        [
+          0.0,
+          0.8
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Colonial/old-city cast-iron hydrant in Jaipur Walled City (~85cm tall), heavily corroded with one missing nozzle cap and chipped concrete collar."
+}

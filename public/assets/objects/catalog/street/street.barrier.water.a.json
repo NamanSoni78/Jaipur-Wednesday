@@ -1,0 +1,312 @@
+{
+  "id": "street.barrier.water.a",
+  "label": "Orange Water-Filled Jersey Barrier (1.5m)",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "water_barrier",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    1.623,
+    0.888,
+    0.501
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e0641e",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#f2f0e8",
+      "roughness": 0.32,
+      "metalness": 0.1
+    },
+    {
+      "color": "#252526",
+      "roughness": 0.72,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "safety_orange",
+      "partColors": [
+        "#e0641e",
+        "#f2f0e8",
+        null
+      ]
+    },
+    {
+      "name": "traffic_red",
+      "partColors": [
+        "#c82e26",
+        "#f2f0e8",
+        null
+      ]
+    },
+    {
+      "name": "roadwork_yellow",
+      "partColors": [
+        "#dfa622",
+        "#222222",
+        null
+      ]
+    },
+    {
+      "name": "metro_white",
+      "partColors": [
+        "#dcd8cf",
+        "#cc3228",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.136,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.47,
+        0.238,
+        0.352
+      ],
+      "pos": [
+        0.0,
+        0.255,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.476,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.612,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0672,
+        0.0736,
+        0.697
+      ],
+      "pos": [
+        0.735,
+        0.374,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0576,
+        0.064,
+        0.612
+      ],
+      "pos": [
+        -0.735,
+        0.357,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.29,
+        0.136,
+        0.172
+      ],
+      "pos": [
+        0.0,
+        0.646,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.048,
+        0.035
+      ],
+      "pos": [
+        0.36,
+        0.865,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.025
+      ],
+      "pos": [
+        -0.42,
+        0.119,
+        0.2352
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.136,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.47,
+        0.238,
+        0.352
+      ],
+      "pos": [
+        0.0,
+        0.255,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.476,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.612,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0672,
+        0.0736,
+        0.697
+      ],
+      "pos": [
+        0.735,
+        0.374,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.29,
+        0.136,
+        0.172
+      ],
+      "pos": [
+        0.0,
+        0.646,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.136,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.47,
+        0.238,
+        0.352
+      ],
+      "pos": [
+        0.0,
+        0.255,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.476,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.612,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Standard 1.5m x 0.85m x 0.48m Indian HDPE water-filled Jersey road barrier with tapered profile, top fill cap, bottom drain plug, interlocking end knuckles, and reflective collar stripe (Jaipur JDA / Metro roadworks)."
+}

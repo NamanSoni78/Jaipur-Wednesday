@@ -1,0 +1,276 @@
+{
+  "id": "street.utility.tap.c",
+  "label": "Slim Precast Concrete Standpost Tap",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "water",
+    "class:default"
+  ],
+  "bbox": [
+    0.57,
+    1.045,
+    0.59
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/stone_kota_wet_a",
+      "color": "#6d7874",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#36383b",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_rcc",
+      "partColors": [
+        "#b3afa4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dad5c8",
+        "#616e6a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "phed_blue_band",
+      "partColors": [
+        "#7e9eb5",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.07,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.92,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        -0.12
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        1.015,
+        -0.12
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.073,
+        0.14
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.013
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.009,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.702,
+        0.072
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.009,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.742,
+        0.032
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.756,
+        0.032
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.07,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.92,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        -0.12
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.07,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.92,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        -0.12
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: PHED Rajasthan standard slim precast RCC standpost (~1.04m tall) installed on residential lane corners, with brass bib-cock and wet Kota stone splash slab."
+}

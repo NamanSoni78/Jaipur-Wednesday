@@ -1,0 +1,218 @@
+{
+  "id": "street.road.guardstone.d",
+  "label": "Yellow-Black Steel Pipe Bollard",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "bollard",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    0.266,
+    0.927,
+    0.266
+  ],
+  "materials": [
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#f2e6c4",
+      "roughness": 0.48,
+      "metalness": 0.58
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2d3034",
+      "roughness": 0.62,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "yellow_black",
+      "partColors": [
+        "#f2e6c4",
+        "#2d3034"
+      ]
+    },
+    {
+      "name": "red_white",
+      "partColors": [
+        "#f0ded8",
+        "#b82e26"
+      ]
+    },
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#e2ac22",
+        "#282a2c"
+      ]
+    },
+    {
+      "name": "weathered_pipe",
+      "partColors": [
+        "#cfc29a",
+        "#484642"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.13,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.076,
+        0.078,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.076
+      ],
+      "pos": [
+        0.0,
+        0.845,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        0.095,
+        0.03,
+        0.055
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        0.095,
+        0.03,
+        -0.055
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.13,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.076,
+        0.078,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.076
+      ],
+      "pos": [
+        0.0,
+        0.845,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.13,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.076,
+        0.078,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "0.92m tall 150mm MS steel pipe safety bollard with bolted circular base flange, anchor bolts, domed cap, and yellow-black hazard striping (petrol pumps, metro entries, parking bays)."
+}

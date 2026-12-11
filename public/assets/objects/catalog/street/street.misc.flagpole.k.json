@@ -1,0 +1,284 @@
+{
+  "id": "street.misc.flagpole.k",
+  "label": "Weathered Rusted Abandoned Flag Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "flagpole",
+    "weathered",
+    "abandoned",
+    "class:default"
+  ],
+  "bbox": [
+    0.593,
+    4.576,
+    0.464
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_paan_stained_a",
+      "color": "#928c84",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#7a442a",
+      "roughness": 0.86,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_burnt_drum_a",
+      "color": "#5c4a3e",
+      "roughness": 0.82,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_rust",
+      "partColors": [
+        "#928c84",
+        "#7a442a",
+        "#5c4a3e"
+      ]
+    },
+    {
+      "name": "oxidized_brown",
+      "partColors": [
+        "#8a867e",
+        "#6a3a26",
+        "#4e443c"
+      ]
+    },
+    {
+      "name": "peeling_grey",
+      "partColors": [
+        "#9c9890",
+        "#846858",
+        "#6c6862"
+      ]
+    },
+    {
+      "name": "dark_iron",
+      "partColors": [
+        "#88847c",
+        "#583424",
+        "#44403c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.26,
+        0.4
+      ],
+      "pos": [
+        -0.0697,
+        0.13,
+        -0.0142
+      ],
+      "rot": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.046,
+        4.4
+      ],
+      "seg": 7,
+      "pos": [
+        0.0703,
+        2.38,
+        0.0358
+      ],
+      "rot": [
+        1.5,
+        0.0,
+        -4.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.09,
+        0.11
+      ],
+      "pos": [
+        0.2403,
+        4.5,
+        0.1058
+      ],
+      "rot": [
+        12.0,
+        0.0,
+        -18.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.32,
+          4.48,
+          0.16
+        ],
+        [
+          0.34,
+          3.6,
+          0.22
+        ],
+        [
+          0.28,
+          2.7,
+          0.18
+        ],
+        [
+          0.36,
+          2.05,
+          0.24
+        ]
+      ],
+      "r": 0.006,
+      "seg": 3,
+      "pos": [
+        -0.0697,
+        0.0,
+        -0.0142
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.075,
+        0.12
+      ],
+      "seg": 7,
+      "pos": [
+        -0.0597,
+        0.3,
+        -0.0142
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.26,
+        0.4
+      ],
+      "pos": [
+        -0.0697,
+        0.13,
+        -0.0142
+      ],
+      "rot": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.046,
+        4.4
+      ],
+      "seg": 4,
+      "pos": [
+        0.0703,
+        2.38,
+        0.0358
+      ],
+      "rot": [
+        1.5,
+        0.0,
+        -4.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.26,
+        0.4
+      ],
+      "pos": [
+        -0.0697,
+        0.13,
+        -0.0142
+      ],
+      "rot": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.046,
+        4.4
+      ],
+      "seg": 4,
+      "pos": [
+        0.0703,
+        2.38,
+        0.0358
+      ],
+      "rot": [
+        1.5,
+        0.0,
+        -4.0
+      ],
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.046,
+        4.4
+      ],
+      "seg": 4,
+      "pos": [
+        0.0703,
+        2.38,
+        0.0358
+      ],
+      "rot": [
+        1.5,
+        0.0,
+        -4.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: Abandoned rusted 4.5m iron flag pole leaning at 4° from a cracked paan-stained concrete stump with askew pulley bracket and dangling snapped halyard wire."
+}

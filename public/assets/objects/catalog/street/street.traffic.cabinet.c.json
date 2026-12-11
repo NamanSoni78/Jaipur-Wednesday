@@ -1,0 +1,297 @@
+{
+  "id": "street.traffic.cabinet.c",
+  "label": "Solar-Battery Traffic Controller Box",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "cabinet",
+    "solar",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.764,
+    2.576,
+    0.603
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2a8",
+      "roughness": 0.42,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#c2c7ca",
+      "roughness": 0.52,
+      "metalness": 0.68
+    },
+    {
+      "tex": "samples/tile_floor_grid_a",
+      "color": "#1c365c",
+      "roughness": 0.18,
+      "metalness": 0.45
+    },
+    {
+      "color": "#22ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#11dd55",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_solar",
+      "partColors": [
+        null,
+        null,
+        "#c2c7ca",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow_traffic_box",
+      "partColors": [
+        null,
+        null,
+        "#d4a42c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "eco_green_box",
+      "partColors": [
+        null,
+        null,
+        "#4b8262",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.14,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.0355
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.046,
+        2.25
+      ],
+      "pos": [
+        0.0,
+        1.26,
+        -0.0955
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.68,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        1.08,
+        0.1045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.02
+      ],
+      "pos": [
+        0.18,
+        1.32,
+        0.2895
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.04,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        2.44,
+        -0.0355
+      ],
+      "mat": 3,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.12,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        -0.0755
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.14,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.0355
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.046,
+        2.25
+      ],
+      "pos": [
+        0.0,
+        1.26,
+        -0.0955
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.68,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        1.08,
+        0.1045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.04,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        2.44,
+        -0.0355
+      ],
+      "mat": 3,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.14,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.0355
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.68,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        1.08,
+        0.1045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.04,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        2.44,
+        -0.0355
+      ],
+      "mat": 3,
+      "rot": [
+        24.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.18,
+      1.32,
+      0.3045
+    ]
+  },
+  "notes": "Off-grid Jaipur solar traffic controller & battery enclosure (0.76x2.58x0.54m) mounted on a 2.4m GI pipe mast topped with a tilted 76x56cm photovoltaic panel and green charge LED."
+}

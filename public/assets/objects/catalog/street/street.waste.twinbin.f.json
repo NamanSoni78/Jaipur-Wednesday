@@ -1,0 +1,321 @@
+{
+  "id": "street.waste.twinbin.f",
+  "label": "Concrete-Base Municipal Twin Bin",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "twinbin",
+    "municipal",
+    "concrete",
+    "class:default"
+  ],
+  "bbox": [
+    0.924,
+    1.044,
+    0.464
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#a8a39b",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2d7846",
+      "roughness": 0.56,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#29649c",
+      "roughness": 0.56,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/concrete_paan_stained_a",
+      "color": "#968c82",
+      "roughness": 0.93,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cement_green_blue",
+      "partColors": [
+        "#a8a39b",
+        "#2d7846",
+        "#29649c",
+        "#968c82"
+      ]
+    },
+    {
+      "name": "pink_plinth_duo",
+      "partColors": [
+        "#cf867a",
+        "#2d7846",
+        "#29649c",
+        "#b0746a"
+      ]
+    },
+    {
+      "name": "whitewash_plinth",
+      "partColors": [
+        "#d9d2c5",
+        "#327549",
+        "#2c6294",
+        "#bfb6a8"
+      ]
+    },
+    {
+      "name": "weathered_plinth",
+      "partColors": [
+        "#8c8982",
+        "#3e6e4e",
+        "#3b6185",
+        "#7d746c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.16,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.68
+      ],
+      "pos": [
+        -0.22,
+        0.56,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.68
+      ],
+      "pos": [
+        0.22,
+        0.56,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.2,
+        0.14
+      ],
+      "pos": [
+        -0.22,
+        0.97,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.2,
+        0.14
+      ],
+      "pos": [
+        0.22,
+        0.97,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.16,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.68
+      ],
+      "pos": [
+        -0.22,
+        0.56,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.68
+      ],
+      "pos": [
+        0.22,
+        0.56,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.2,
+        0.14
+      ],
+      "pos": [
+        -0.22,
+        0.97,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.2,
+        0.14
+      ],
+      "pos": [
+        0.22,
+        0.97,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.16,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.68
+      ],
+      "pos": [
+        -0.22,
+        0.56,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.68
+      ],
+      "pos": [
+        0.22,
+        0.56,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "notes": "Theft-proof concrete-plinth municipal twin bin (0.92m x 1.04m x 0.46m) with dual painted steel bins and conical rain caps. Reference: Jaipur outer ring bus stops & JDA parks."
+}

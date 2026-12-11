@@ -1,0 +1,290 @@
+{
+  "id": "street.misc.stagebarrier.c",
+  "label": "Red-Cloth Draped VIP Stage Barricade",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "stage",
+    "vip",
+    "class:default"
+  ],
+  "bbox": [
+    1.9,
+    1.064,
+    0.48
+  ],
+  "materials": [
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#b42428",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e4aa24",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#7e868e",
+      "roughness": 0.45,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "vip_crimson_gold",
+      "partColors": [
+        "#b42428",
+        "#e4aa24",
+        "#7e868e"
+      ]
+    },
+    {
+      "name": "saffron_marigold",
+      "partColors": [
+        "#d86418",
+        "#f0b424",
+        "#7e868e"
+      ]
+    },
+    {
+      "name": "royal_maroon",
+      "partColors": [
+        "#7e1e26",
+        "#d8a432",
+        "#7e868e"
+      ]
+    },
+    {
+      "name": "jaipur_pink_gold",
+      "partColors": [
+        "#c85266",
+        "#e4aa24",
+        "#7e868e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.48
+      ],
+      "pos": [
+        -0.88,
+        0.02,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.02
+      ],
+      "seg": 6,
+      "pos": [
+        -0.92,
+        0.53,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.9
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.96,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.94,
+        0.12
+      ],
+      "pos": [
+        -0.62,
+        0.56,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.94,
+        0.12
+      ],
+      "pos": [
+        -0.22,
+        0.56,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.09,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.07,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.48
+      ],
+      "pos": [
+        -0.88,
+        0.02,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.96,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.09,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.07,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.48
+      ],
+      "pos": [
+        -0.88,
+        0.02,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.96,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Indian VIP dais / pandal stage barricade (1.9x1.06m) draped in pleated crimson cloth with gold border trim over a steel pipe frame."
+}

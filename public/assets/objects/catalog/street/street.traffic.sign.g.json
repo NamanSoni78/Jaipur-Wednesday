@@ -1,0 +1,275 @@
+{
+  "id": "street.traffic.sign.g",
+  "label": "One-Way Blue Arrow Sign Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "sign",
+    "class:default"
+  ],
+  "bbox": [
+    0.704,
+    2.394,
+    0.324
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2a8",
+      "roughness": 0.4,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1a5ca8",
+      "roughness": 0.42,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#f2f0ea",
+      "roughness": 0.45,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "irc_blue_oneway",
+      "partColors": [
+        null,
+        null,
+        "#1a5ca8",
+        null
+      ]
+    },
+    {
+      "name": "dark_navy_oneway",
+      "partColors": [
+        null,
+        null,
+        "#163d6e",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_post",
+      "partColors": [
+        null,
+        "#c46e64",
+        "#1a5ca8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.22
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.42,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.045
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.03,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        2.35,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.03,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        2.01,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.09,
+        0.012
+      ],
+      "pos": [
+        -0.08,
+        2.18,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.22,
+          0.0
+        ],
+        [
+          0.04,
+          0.14
+        ],
+        [
+          0.04,
+          -0.14
+        ]
+      ],
+      "depth": 0.012,
+      "pos": [
+        0.04,
+        2.18,
+        0.056
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.22
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.42,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.045
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.22
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.42,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.045
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "IRC-67 horizontal blue One-Way directional arrow sign (70x42cm plate, 2.40m high) with raised reflective white arrow geometry for Jaipur bazaar one-way corridors."
+}

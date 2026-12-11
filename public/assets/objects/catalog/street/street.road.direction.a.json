@@ -1,0 +1,350 @@
+{
+  "id": "street.road.direction.a",
+  "label": "Two-Arm Steel Fork Direction Signpost",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "signpost",
+    "wayfinding",
+    "class:default"
+  ],
+  "bbox": [
+    1.406,
+    2.704,
+    0.366
+  ],
+  "materials": [
+    {
+      "tex": "street/hazard_stripe_bw",
+      "color": "#ece8df",
+      "roughness": 0.58,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e5c8e",
+      "roughness": 0.48,
+      "metalness": 0.35
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#8c867c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_urban",
+      "partColors": [
+        "#ece8df",
+        "#1e5c8e",
+        null
+      ]
+    },
+    {
+      "name": "highway_green",
+      "partColors": [
+        "#ece8df",
+        "#1f6a3c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_heritage_brown",
+      "partColors": [
+        "#e8e2d6",
+        "#6e3e2c",
+        null
+      ]
+    },
+    {
+      "name": "white_board",
+      "partColors": [
+        "#e4e0d6",
+        "#dedad0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.18,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.042,
+        2.52
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.048
+      ],
+      "pos": [
+        0.0,
+        2.65,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.09
+        ],
+        [
+          0.581,
+          -0.09
+        ],
+        [
+          0.68,
+          0.0
+        ],
+        [
+          0.581,
+          0.09
+        ],
+        [
+          0.0,
+          0.09
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        0.02,
+        2.38,
+        -0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.09
+        ],
+        [
+          0.581,
+          -0.09
+        ],
+        [
+          0.68,
+          0.0
+        ],
+        [
+          0.581,
+          0.09
+        ],
+        [
+          0.0,
+          0.09
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        -0.02,
+        2.16,
+        0.012
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.38,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.18,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.042,
+        2.52
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.09
+        ],
+        [
+          0.581,
+          -0.09
+        ],
+        [
+          0.68,
+          0.0
+        ],
+        [
+          0.581,
+          0.09
+        ],
+        [
+          0.0,
+          0.09
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        0.02,
+        2.38,
+        -0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          -0.09
+        ],
+        [
+          0.581,
+          -0.09
+        ],
+        [
+          0.68,
+          0.0
+        ],
+        [
+          0.581,
+          0.09
+        ],
+        [
+          0.0,
+          0.09
+        ]
+      ],
+      "depth": 0.024,
+      "pos": [
+        -0.02,
+        2.16,
+        0.012
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.18,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.042,
+        2.52
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "2.70m tall black-white striped GI pipe direction signpost on a concrete collar with 2 opposed directional arrow blades (68cm reach), standard at Jaipur neighborhood forks."
+}

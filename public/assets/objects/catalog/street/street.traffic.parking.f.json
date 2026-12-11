@@ -1,0 +1,323 @@
+{
+  "id": "street.traffic.parking.f",
+  "label": "Manual STOP/GO Traffic Baton Stand",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "parking",
+    "police",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.474,
+    1.404,
+    0.424
+  ],
+  "materials": [
+    {
+      "tex": "street/rubber_tire_a",
+      "color": "#2c2d2e",
+      "roughness": 0.88,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#a4acb0",
+      "roughness": 0.35,
+      "metalness": 0.85
+    },
+    {
+      "tex": "street/hazard_stripe_rw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "color": "#ff2a1a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "street/traffic_sign_stop",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "police_red_baton",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#ff2a1a",
+        null
+      ]
+    },
+    {
+      "name": "night_amber_baton",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#ffaa11",
+        null
+      ]
+    },
+    {
+      "name": "green_go_baton",
+      "partColors": [
+        null,
+        null,
+        null,
+        "#22ee66",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.21,
+        0.08
+      ],
+      "pos": [
+        -0.025,
+        0.04,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.022,
+        0.96
+      ],
+      "pos": [
+        -0.025,
+        0.56,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        -0.025,
+        0.92,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.42
+      ],
+      "pos": [
+        -0.125,
+        0.96,
+        0.03
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.023,
+        0.023,
+        0.14
+      ],
+      "pos": [
+        -0.125,
+        1.24,
+        0.03
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.32
+      ],
+      "pos": [
+        0.075,
+        0.94,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.018
+      ],
+      "pos": [
+        0.075,
+        1.24,
+        0.03
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.28
+      ],
+      "pos": [
+        0.075,
+        1.24,
+        0.044
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.21,
+        0.08
+      ],
+      "pos": [
+        -0.025,
+        0.04,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.022,
+        0.96
+      ],
+      "pos": [
+        -0.025,
+        0.56,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.018
+      ],
+      "pos": [
+        0.075,
+        1.24,
+        0.03
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.21,
+        0.08
+      ],
+      "pos": [
+        -0.025,
+        0.04,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.018
+      ],
+      "pos": [
+        0.075,
+        1.24,
+        0.03
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.21,
+        0.08
+      ],
+      "pos": [
+        -0.025,
+        0.04,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      -0.125,
+      1.24,
+      0.03
+    ]
+  },
+  "notes": "Jaipur school-gate & junction warden stand (0.48x1.40x0.42m) on weighted rubber base holding a glowing LED traffic baton and handheld STOP/GO paddle."
+}

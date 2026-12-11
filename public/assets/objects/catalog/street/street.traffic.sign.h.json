@@ -1,0 +1,325 @@
+{
+  "id": "street.traffic.sign.h",
+  "label": "Stacked Dual-Sign Post (No Entry + Speed)",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "sign",
+    "class:default"
+  ],
+  "bbox": [
+    0.564,
+    2.824,
+    0.364
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_bw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2a8",
+      "roughness": 0.4,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/traffic_sign_no_entry",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    },
+    {
+      "tex": "street/traffic_sign_speed",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "irc_stacked",
+      "partColors": [
+        null,
+        "#ffffff",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_junction",
+      "partColors": [
+        null,
+        "#e0d8cc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_post",
+      "partColors": [
+        null,
+        "#ce8478",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.16,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.038,
+        2.66
+      ],
+      "pos": [
+        0.0,
+        1.49,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.046
+      ],
+      "seg": 10,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        1.88,
+        0.046
+      ],
+      "seg": 10,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        1.88,
+        0.06
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.16,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.038,
+        2.66
+      ],
+      "pos": [
+        0.0,
+        1.49,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.046
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        1.88,
+        0.046
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.16,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.038,
+        2.66
+      ],
+      "pos": [
+        0.0,
+        1.49,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.52,
+        0.046
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        1.88,
+        0.046
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    }
+  ],
+  "notes": "Tall Jaipur intersection stacked dual regulatory sign post (2.82m high) mounting both a No Entry disc above and a Speed Limit 40 disc below."
+}

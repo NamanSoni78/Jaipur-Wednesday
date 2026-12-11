@@ -1,0 +1,383 @@
+{
+  "id": "street.utility.pco.e",
+  "label": "Blue-Yellow Telecom PCO Cabin",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "pco",
+    "telecom",
+    "class:default"
+  ],
+  "bbox": [
+    1.03,
+    2.465,
+    1.03
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#225e94",
+      "roughness": 0.56,
+      "metalness": 0.58
+    },
+    {
+      "tex": "street/pco_yellow_worn_a",
+      "color": "#e0b226",
+      "roughness": 0.5,
+      "metalness": 0.55
+    },
+    {
+      "color": "#cbe2e8",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "double"
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#282a2e",
+      "roughness": 0.68,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "bsnl_blue_yellow",
+      "partColors": [
+        "#225e94",
+        "#e0b226",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indicom_navy",
+      "partColors": [
+        "#1f4573",
+        "#e0b838",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal_yellow",
+      "partColors": [
+        "#247378",
+        "#d9a926",
+        null,
+        "#a8a397",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.08,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        1.98,
+        0.065
+      ],
+      "pos": [
+        0.44,
+        1.07,
+        0.44
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        1.98,
+        0.065
+      ],
+      "pos": [
+        0.44,
+        1.07,
+        -0.44
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.72,
+        0.82
+      ],
+      "pos": [
+        0.44,
+        0.44,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.72,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        -0.44
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        1.14
+      ],
+      "pos": [
+        0.44,
+        1.38,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.8,
+        1.14
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        -0.44
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.22,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.04,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.11,
+        -0.28
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.08,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.72,
+        0.82
+      ],
+      "pos": [
+        0.44,
+        0.44,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.72,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        -0.44
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.22,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.08,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.22,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Ref: 2000s BSNL / Tata Indicom blue-and-yellow arched-roof street PCO booth (1.02m x 2.46m x 1.02m) with glass side panels and interior payphone."
+}

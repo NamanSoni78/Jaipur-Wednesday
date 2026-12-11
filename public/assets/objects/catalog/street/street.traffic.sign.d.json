@@ -1,0 +1,285 @@
+{
+  "id": "street.traffic.sign.d",
+  "label": "No Entry Circular Road Sign Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "sign",
+    "class:default"
+  ],
+  "bbox": [
+    0.624,
+    2.494,
+    0.324
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_bw",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2a8",
+      "roughness": 0.4,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/traffic_sign_no_entry",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "irc_standard",
+      "partColors": [
+        null,
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_dust",
+      "partColors": [
+        null,
+        "#e0d8cc",
+        null,
+        "#e5dcd2"
+      ]
+    },
+    {
+      "name": "walled_city_pink",
+      "partColors": [
+        null,
+        "#cf8478",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.22
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.038,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        2.375,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.31,
+        0.31,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.044
+      ],
+      "seg": 12,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.058
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        0.01
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.22
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.31,
+        0.31,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.044
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        2.22
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.31,
+        0.31,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.18,
+        0.044
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    }
+  ],
+  "notes": "IRC-67 circular No Entry prohibitory sign (60cm dia, 2.50m high) for Jaipur one-way bazaar lanes and gated entries."
+}

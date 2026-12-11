@@ -1,0 +1,313 @@
+{
+  "id": "street.misc.flagpole.h",
+  "label": "Cast-Iron Heritage Base Flag Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "flagpole",
+    "heritage",
+    "civic",
+    "class:default"
+  ],
+  "bbox": [
+    0.56,
+    5.685,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#3a3e42",
+      "roughness": 0.68,
+      "metalness": 0.68
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#e2dfd6",
+      "roughness": 0.52,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#cca234",
+      "roughness": 0.32,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_white",
+      "partColors": [
+        "#3a3e42",
+        "#e2dfd6",
+        "#cca234"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2b4a3a",
+        "#e4e0d4",
+        "#cca234"
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#682e2e",
+        "#e6ded0",
+        "#d4aa38"
+      ]
+    },
+    {
+      "name": "weathered_bronze",
+      "partColors": [
+        "#544638",
+        "#d6d2c8",
+        "#c8a030"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.14,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.22,
+          0.0
+        ],
+        [
+          0.2,
+          0.18
+        ],
+        [
+          0.14,
+          0.34
+        ],
+        [
+          0.16,
+          0.42
+        ],
+        [
+          0.1,
+          0.72
+        ],
+        [
+          0.12,
+          0.78
+        ],
+        [
+          0.075,
+          0.96
+        ]
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.056,
+        4.45
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        3.32,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        5.55,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        5.63,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.15,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.55,
+        0.065
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.14,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.22,
+          0.0
+        ],
+        [
+          0.2,
+          0.18
+        ],
+        [
+          0.14,
+          0.34
+        ],
+        [
+          0.16,
+          0.42
+        ],
+        [
+          0.1,
+          0.72
+        ],
+        [
+          0.12,
+          0.78
+        ],
+        [
+          0.075,
+          0.96
+        ]
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.056,
+        4.45
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        3.32,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.14,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.22,
+          0.0
+        ],
+        [
+          0.2,
+          0.18
+        ],
+        [
+          0.14,
+          0.34
+        ],
+        [
+          0.16,
+          0.42
+        ],
+        [
+          0.1,
+          0.72
+        ],
+        [
+          0.12,
+          0.78
+        ],
+        [
+          0.075,
+          0.96
+        ]
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Old Jaipur / Rambagh Circle cast-iron heritage flag pole with fluted lathe pedestal (1.1m), tapered 4.5m enameled mast, and brass ball finial."
+}

@@ -1,0 +1,221 @@
+{
+  "id": "street.waste.wirebasket.e",
+  "label": "Rusted Bent Wire-Mesh Waste Cage",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "wirebasket",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.546,
+    0.698,
+    0.483
+  ],
+  "materials": [
+    {
+      "tex": "street/wire_mesh_cutout",
+      "color": "#7a4e36",
+      "roughness": 0.82,
+      "metalness": 0.56,
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#6e422b",
+      "roughness": 0.88,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/cardboard_scrap_a",
+      "color": "#8f785c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_rust_cage",
+      "partColors": [
+        "#7a4e36",
+        "#6e422b",
+        null
+      ]
+    },
+    {
+      "name": "faded_green_rust",
+      "partColors": [
+        "#56634d",
+        "#6b4832",
+        null
+      ]
+    },
+    {
+      "name": "dark_oxidized",
+      "partColors": [
+        "#54392b",
+        "#4a3023",
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey_rust",
+      "partColors": [
+        "#6c6862",
+        "#6b4a36",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.2,
+        0.62
+      ],
+      "pos": [
+        0.0051,
+        0.335,
+        -0.0184
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        4.0,
+        0.0,
+        -7.0
+      ],
+      "capped": false,
+      "uv": {
+        "scale": [
+          2.8,
+          1.8
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.02
+      ],
+      "pos": [
+        0.0251,
+        0.03,
+        -0.0184
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.238,
+        0.238,
+        0.022
+      ],
+      "pos": [
+        -0.0349,
+        0.635,
+        0.0016
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        6.0,
+        0.0,
+        -10.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0051,
+        0.175,
+        0.0016
+      ],
+      "mat": 2,
+      "rot": [
+        12.0,
+        24.0,
+        -10.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.2,
+        0.62
+      ],
+      "pos": [
+        0.0051,
+        0.335,
+        -0.0184
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        4.0,
+        0.0,
+        -7.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.02
+      ],
+      "pos": [
+        0.0251,
+        0.03,
+        -0.0184
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.23,
+        0.2,
+        0.62
+      ],
+      "pos": [
+        0.0051,
+        0.335,
+        -0.0184
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        4.0,
+        0.0,
+        -7.0
+      ],
+      "capped": false
+    }
+  ],
+  "notes": "Battered, leaning rusted wire-mesh waste cage (0.52m x 0.65m x 0.50m) with bent top hoop and crumpled cardboard inside. Reference: back-street corners & older Jaipur parks."
+}

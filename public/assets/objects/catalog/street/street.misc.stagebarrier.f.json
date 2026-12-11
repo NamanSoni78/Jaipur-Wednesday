@@ -1,0 +1,335 @@
+{
+  "id": "street.misc.stagebarrier.f",
+  "label": "Painted Steel Republic-Day Parade Barrier",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "parade",
+    "civic",
+    "class:default"
+  ],
+  "bbox": [
+    1.968,
+    1.124,
+    0.62
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#e6e2d8",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.25
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2e4e7c",
+      "roughness": 0.52,
+      "metalness": 0.58
+    }
+  ],
+  "variants": [
+    {
+      "name": "parade_white_blue",
+      "partColors": [
+        "#e6e2d8",
+        null,
+        "#2e4e7c"
+      ]
+    },
+    {
+      "name": "saffron_white",
+      "partColors": [
+        "#e6e2d8",
+        null,
+        "#d86e20"
+      ]
+    },
+    {
+      "name": "jaipur_pink_civic",
+      "partColors": [
+        "#e8dcd8",
+        null,
+        "#a84a54"
+      ]
+    },
+    {
+      "name": "forest_green",
+      "partColors": [
+        "#e4e2da",
+        null,
+        "#2d5c3e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.05,
+        0.62
+      ],
+      "pos": [
+        -0.85,
+        0.025,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.08
+      ],
+      "seg": 6,
+      "pos": [
+        -0.96,
+        0.56,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.96
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.94
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.34,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.12,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.36
+      ],
+      "seg": 5,
+      "pos": [
+        -0.55,
+        0.38,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.36
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.05,
+        0.62
+      ],
+      "pos": [
+        -0.85,
+        0.025,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.96
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.94
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.34,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.12,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.05,
+        0.62
+      ],
+      "pos": [
+        -0.85,
+        0.025,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.34,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.12,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Reference: Jaipur SMS Stadium / Janpath Republic-Day parade steel crowd barrier (1.96x1.12m) with painted tubular frame, skid feet, and central hazard-striped panel."
+}

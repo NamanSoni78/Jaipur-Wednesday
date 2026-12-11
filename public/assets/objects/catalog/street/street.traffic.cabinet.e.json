@@ -1,0 +1,282 @@
+{
+  "id": "street.traffic.cabinet.e",
+  "label": "Pole-Mounted Compact Controller Box",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "cabinet",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.464,
+    2.269,
+    0.435
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9ca4a8",
+      "roughness": 0.42,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#c2c7ca",
+      "roughness": 0.52,
+      "metalness": 0.68
+    },
+    {
+      "color": "#ffaa22",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9900",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_compact",
+      "partColors": [
+        null,
+        null,
+        "#c2c7ca",
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        null,
+        null,
+        "#5a7c99",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_trim",
+      "partColors": [
+        null,
+        null,
+        "#c78e82",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.12,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.0556
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.04,
+        2.15
+      ],
+      "pos": [
+        0.0,
+        1.19,
+        -0.0956
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.54,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.0644
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.04,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        0.0644
+      ],
+      "mat": 1,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.035,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.52,
+        -0.0756
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.035,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.24,
+        -0.0756
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        0.13,
+        1.54,
+        0.1994
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.12,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.0556
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.04,
+        2.15
+      ],
+      "pos": [
+        0.0,
+        1.19,
+        -0.0956
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.54,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.0644
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.04,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        0.0644
+      ],
+      "mat": 1,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.12,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.0556
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.54,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.0644
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.13,
+      1.54,
+      0.2144
+    ]
+  },
+  "notes": "Compact Jaipur pole-mounted junction signal/CCTV controller box (0.46x2.27x0.44m) strapped to a GI pipe post with rain cap and amber indicator LED."
+}

@@ -1,0 +1,319 @@
+{
+  "id": "street.traffic.signal.e",
+  "label": "Solar Blinking Amber Caution Signal",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "traffic",
+    "signal",
+    "solar",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.424,
+    3.613,
+    0.605
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#ada79c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#1e2022",
+      "roughness": 0.55,
+      "metalness": 0.45
+    },
+    {
+      "color": "#ffaa11",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9500",
+      "emissiveIntensity": 3.4
+    },
+    {
+      "tex": "samples/tile_floor_grid_a",
+      "color": "#1c365c",
+      "roughness": 0.18,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "caution_yellow_black",
+      "partColors": [
+        null,
+        null,
+        "#1e2022",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "traffic_amber_box",
+      "partColors": [
+        null,
+        null,
+        "#c98e1e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "graphite_housing",
+      "partColors": [
+        null,
+        null,
+        "#3b4046",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.1103
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.052,
+        3.15
+      ],
+      "pos": [
+        0.0,
+        1.73,
+        -0.1103
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.36,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.22,
+        0.0297
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        3.22,
+        0.1547
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.025,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        3.34,
+        0.2097
+      ],
+      "mat": 2,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.035,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        3.54,
+        -0.0903
+      ],
+      "mat": 4,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        3.4,
+        -0.1103
+      ],
+      "seg": 6,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.1103
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.052,
+        3.15
+      ],
+      "pos": [
+        0.0,
+        1.73,
+        -0.1103
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.36,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.22,
+        0.0297
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.035,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        3.54,
+        -0.0903
+      ],
+      "mat": 4,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        -0.1103
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.052,
+        3.15
+      ],
+      "pos": [
+        0.0,
+        1.73,
+        -0.1103
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.36,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        3.22,
+        0.0297
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      3.22,
+      0.1697
+    ]
+  },
+  "notes": "Jaipur junction/school-zone solar-powered blinking amber caution beacon (3.62m high) on yellow-black striped pole with oversized 200mm emissive amber lens and top solar panel."
+}

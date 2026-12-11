@@ -1,0 +1,300 @@
+{
+  "id": "street.waste.drum.a",
+  "label": "Fire-Burnt 210L Municipal Oil Drum Dustbin",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "dustbin",
+    "drum",
+    "municipal",
+    "class:default"
+  ],
+  "bbox": [
+    0.604,
+    0.916,
+    0.604
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_burnt_drum_a",
+      "color": "#6e5d52",
+      "roughness": 0.84,
+      "metalness": 0.52,
+      "side": "double"
+    },
+    {
+      "tex": "street/metal_burnt_drum_a",
+      "color": "#211c19",
+      "roughness": 0.96,
+      "metalness": 0.15
+    },
+    {
+      "tex": "street/cardboard_scrap_a",
+      "color": "#8a755c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "soot_burnt",
+      "partColors": [
+        "#6e5d52",
+        "#211c19",
+        null
+      ]
+    },
+    {
+      "name": "charred_green",
+      "partColors": [
+        "#4f6150",
+        "#1f1a17",
+        null
+      ]
+    },
+    {
+      "name": "scorched_blue",
+      "partColors": [
+        "#4a5c6b",
+        "#1e1a18",
+        null
+      ]
+    },
+    {
+      "name": "heavy_rust_soot",
+      "partColors": [
+        "#7d503a",
+        "#241d19",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.29,
+          0.002
+        ],
+        [
+          0.285,
+          0.12
+        ],
+        [
+          0.295,
+          0.28
+        ],
+        [
+          0.284,
+          0.44
+        ],
+        [
+          0.294,
+          0.6
+        ],
+        [
+          0.287,
+          0.76
+        ],
+        [
+          0.283,
+          0.88
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.3,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.289,
+        0.289,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.875,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.27,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.14,
+        0.04
+      ],
+      "pos": [
+        0.06,
+        0.82,
+        0.04
+      ],
+      "mat": 2,
+      "rot": [
+        12.0,
+        25.0,
+        -15.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.29,
+          0.002
+        ],
+        [
+          0.286,
+          0.3
+        ],
+        [
+          0.292,
+          0.6
+        ],
+        [
+          0.283,
+          0.88
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.289,
+        0.289,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.875,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.27,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.74,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.285,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.27,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "notes": "Repurposed 210L steel oil drum (571mm dia x 880mm h) with fire-burnt soot rim and charred refuse inside — a classic Jaipur winter morning trash-burn drum."
+}

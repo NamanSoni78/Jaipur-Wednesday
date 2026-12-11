@@ -1,0 +1,498 @@
+{
+  "id": "street.utility.hydrant.f",
+  "label": "Guard-Rail Protected Red Fire Hydrant",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "utility",
+    "hydrant",
+    "class:detail"
+  ],
+  "bbox": [
+    1.07,
+    0.9075,
+    1.03
+  ],
+  "materials": [
+    {
+      "tex": "street/postbox_red_worn_a",
+      "color": "#c43028",
+      "roughness": 0.48,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#b6b2a8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c89d42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#2d2f33",
+      "roughness": 0.68,
+      "metalness": 0.65
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#ffffff",
+      "roughness": 0.52,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_yellow_guard",
+      "partColors": [
+        "#c43028",
+        null,
+        null,
+        null,
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "crimson_faded",
+      "partColors": [
+        "#a3231e",
+        "#a8a397",
+        "#b88e3b",
+        null,
+        "#e3d6b8"
+      ]
+    },
+    {
+      "name": "orange_red_fresh",
+      "partColors": [
+        "#d94026",
+        null,
+        "#d4a946",
+        null,
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.07,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.07
+        ],
+        [
+          0.14,
+          0.073
+        ],
+        [
+          0.14,
+          0.12
+        ],
+        [
+          0.098,
+          0.15
+        ],
+        [
+          0.095,
+          0.62
+        ],
+        [
+          0.125,
+          0.66
+        ],
+        [
+          0.12,
+          0.75
+        ],
+        [
+          0.085,
+          0.81
+        ],
+        [
+          0.0,
+          0.85
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.034,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.875,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        0.085
+      ],
+      "pos": [
+        0.13,
+        0.52,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.028
+      ],
+      "pos": [
+        0.175,
+        0.52,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.054,
+        0.054,
+        0.065
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.115
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.1,
+          0.6,
+          0.0
+        ],
+        [
+          0.15,
+          0.54,
+          0.03
+        ],
+        [
+          0.175,
+          0.5,
+          0.01
+        ]
+      ],
+      "r": 0.006,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.76
+      ],
+      "pos": [
+        -0.36,
+        0.38,
+        -0.4
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.76
+      ],
+      "pos": [
+        0.36,
+        0.38,
+        -0.4
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.732,
+        -0.4
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.76
+      ],
+      "pos": [
+        -0.42,
+        0.38,
+        0.35
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.76
+      ],
+      "pos": [
+        -0.42,
+        0.38,
+        -0.31
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.7
+      ],
+      "pos": [
+        -0.42,
+        0.732,
+        0.02
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.76
+      ],
+      "pos": [
+        0.42,
+        0.38,
+        0.35
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.76
+      ],
+      "pos": [
+        0.42,
+        0.38,
+        -0.31
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.7
+      ],
+      "pos": [
+        0.42,
+        0.732,
+        0.02
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.07,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.07
+        ],
+        [
+          0.14,
+          0.12
+        ],
+        [
+          0.098,
+          0.15
+        ],
+        [
+          0.125,
+          0.66
+        ],
+        [
+          0.12,
+          0.75
+        ],
+        [
+          0.0,
+          0.85
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.07,
+        1.02
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.07
+        ],
+        [
+          0.098,
+          0.15
+        ],
+        [
+          0.125,
+          0.66
+        ],
+        [
+          0.0,
+          0.85
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Ref: Roadside fire hydrant on Jaipur MI Road / Tonk Road protected on three sides by yellow-and-black striped tubular steel crash guard rails (1.06m x 0.90m x 1.02m)."
+}

@@ -1,0 +1,219 @@
+{
+  "id": "street.road.reflector.d",
+  "label": "Double-Sided Median Cat-Eye Reflector Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "reflector",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    0.166,
+    0.916,
+    0.166
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#34383c",
+      "roughness": 0.6,
+      "metalness": 0.65
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#e63228",
+      "roughness": 0.22,
+      "metalness": 0.15
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#f5f3ec",
+      "roughness": 0.22,
+      "metalness": 0.15
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_white_standard",
+      "partColors": [
+        "#34383c",
+        "#e63228",
+        "#f5f3ec"
+      ]
+    },
+    {
+      "name": "amber_white",
+      "partColors": [
+        "#34383c",
+        "#e8a420",
+        "#f5f3ec"
+      ]
+    },
+    {
+      "name": "white_post",
+      "partColors": [
+        "#dedad0",
+        "#e63228",
+        "#e8a420"
+      ]
+    },
+    {
+      "name": "yellow_post",
+      "partColors": [
+        "#d6a224",
+        "#e63228",
+        "#f5f3ec"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.88,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.47,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.095,
+        0.24,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.026
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.095,
+        0.24,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.026
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.095,
+        0.08,
+        0.056
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.88,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.47,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.095,
+        0.08,
+        0.056
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.88,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.47,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "91cm tall IRC double-sided steel median reflector blade with prismatic red front face and white rear face for dual-carriageway visibility."
+}

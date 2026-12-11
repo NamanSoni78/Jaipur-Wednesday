@@ -1,0 +1,241 @@
+{
+  "id": "street.waste.pile.h",
+  "label": "Roadside Dry-Leaf & Paper Sweep Pile",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "waste",
+    "pile",
+    "foliage",
+    "clutter",
+    "class:default"
+  ],
+  "bbox": [
+    1.084,
+    0.294,
+    1.004
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#786246",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cardboard_scrap_a",
+      "color": "#a68e6c",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#877a48",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "autumn_dry_neem",
+      "partColors": [
+        "#786246",
+        "#a68e6c",
+        "#877a48"
+      ]
+    },
+    {
+      "name": "fresh_green_sweep",
+      "partColors": [
+        "#6b5c44",
+        "#a38c6c",
+        "#5d7a46"
+      ]
+    },
+    {
+      "name": "dusty_summer",
+      "partColors": [
+        "#8c7a60",
+        "#b5a080",
+        "#9c8d5c"
+      ]
+    },
+    {
+      "name": "damp_post_rain",
+      "partColors": [
+        "#5c4c38",
+        "#877358",
+        "#61663c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cone",
+      "size": [
+        0.5,
+        0.22
+      ],
+      "pos": [
+        -0.04,
+        0.11,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.2,
+        0.08,
+        0.16
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.22
+      ],
+      "pos": [
+        -0.04,
+        0.18,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.22
+      ],
+      "pos": [
+        -0.04,
+        0.18,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.03,
+        0.2
+      ],
+      "pos": [
+        -0.18,
+        0.18,
+        0.18
+      ],
+      "mat": 1,
+      "rot": [
+        14.0,
+        30.0,
+        -8.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.03,
+        0.18
+      ],
+      "pos": [
+        0.14,
+        0.15,
+        -0.14
+      ],
+      "mat": 1,
+      "rot": [
+        -12.0,
+        -24.0,
+        10.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cone",
+      "size": [
+        0.5,
+        0.22
+      ],
+      "pos": [
+        -0.04,
+        0.11,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.2,
+        0.08,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cone",
+      "size": [
+        0.5,
+        0.22
+      ],
+      "pos": [
+        -0.04,
+        0.11,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.34,
+        0.16
+      ],
+      "pos": [
+        0.2,
+        0.08,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "notes": "Low roadside dry neem-leaf and paper sweep pile (1.06m x 0.29m x 1.00m) gathered along park curbs and tree-lined Jaipur avenues."
+}
