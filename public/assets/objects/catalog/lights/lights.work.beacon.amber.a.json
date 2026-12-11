@@ -1,0 +1,205 @@
+{
+  "id": "lights.work.beacon.amber.a",
+  "label": "Road-Work Amber Flashing Rotary Warning Beacon",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "work",
+    "beacon",
+    "warning",
+    "roadwork",
+    "amber",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.265,
+    0.22
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2a2e34",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#ffbe55",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9018",
+      "emissiveIntensity": 3.4,
+      "tex": "lights/glass_ribbed_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "amber_work",
+      "partColors": [
+        null,
+        "#ff9018"
+      ]
+    },
+    {
+      "name": "red_hazard",
+      "partColors": [
+        null,
+        "#ff3828"
+      ]
+    },
+    {
+      "name": "police_blue",
+      "partColors": [
+        null,
+        "#3880ff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.11,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.072
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.11,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.072
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.11,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.144,
+        0.144,
+        0.144
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.16,
+      0.0
+    ]
+  },
+  "notes": "Reference: 26cm amber rotary warning beacon mounted on construction vehicles, barricades, and road-work cones."
+}

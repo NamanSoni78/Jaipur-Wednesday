@@ -1,0 +1,295 @@
+{
+  "id": "lights.shop.focus.updown.a",
+  "label": "Architectural Up-Down Cylindrical Facade Grazer",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "focus",
+    "facade",
+    "updown",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.105,
+    0.29,
+    0.17
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#30343a",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9aa2aa",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#8c2e26",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "deep_green",
+      "partColors": [
+        "#285438",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#2d4a72",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#30343a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.142,
+        -0.0685
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.142,
+        -0.0285
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.142,
+        0.0315
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.277,
+        0.0315
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0315
+      ],
+      "seg": 10,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.142,
+        -0.0685
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.142,
+        -0.0285
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.142,
+        0.0315
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.277,
+        0.0315
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0315
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.142,
+        0.0315
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.277,
+        0.0315
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0315
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.272,
+      0.0315
+    ],
+    "lightEmit2": [
+      0.0,
+      0.012,
+      0.0315
+    ]
+  },
+  "notes": "Reference: Die-cast cylindrical dual-beam architectural up-down wall sconce on modern Jaipur commercial facades."
+}

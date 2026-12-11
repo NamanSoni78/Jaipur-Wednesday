@@ -1,0 +1,263 @@
+{
+  "id": "lights.festive.kandil.hex.a",
+  "label": "Traditional Hexagonal Paper Kandil Lantern",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "kandil",
+    "hex",
+    "diwali",
+    "lantern",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.9,
+    0.38
+  ],
+  "materials": [
+    {
+      "tex": "lights/kandil_pattern_a",
+      "color": "#ffffff",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#ff993c",
+      "emissiveIntensity": 2.3
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e0a428",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2a2e34",
+      "roughness": 0.52,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "crimson_gold",
+      "partColors": [
+        "#ffffff",
+        "#e0a428",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#ffb8cc",
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        "#ffdfa0",
+        "#e88c18",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.81,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.19,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.725,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.19,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.375,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "smooth": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.05,
+        0.32
+      ],
+      "pos": [
+        -0.12,
+        0.2,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.05,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.19,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.725,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.19,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.375,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "smooth": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.05,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.18,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.05,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.55,
+      0.0
+    ]
+  },
+  "notes": "Reference: 90cm hexagonal bamboo-and-crepe-paper Diwali kandil lantern with hanging paper tails."
+}

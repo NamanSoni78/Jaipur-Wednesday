@@ -1,0 +1,214 @@
+{
+  "id": "lights.festive.kandil.fabric.a",
+  "label": "Rajasthani Bandhani Cloth Hanging Lantern",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "kandil",
+    "fabric",
+    "bandhani",
+    "jaipur",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.285,
+    0.82,
+    0.285
+  ],
+  "materials": [
+    {
+      "tex": "lights/fabric_lantern_a",
+      "color": "#ffffff",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#ff9438",
+      "emissiveIntensity": 2.3
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#d4ae58",
+      "roughness": 0.34,
+      "metalness": 0.86
+    }
+  ],
+  "variants": [
+    {
+      "name": "crimson_bandhani",
+      "partColors": [
+        "#ffffff",
+        "#d4ae58"
+      ]
+    },
+    {
+      "name": "marigold_bandhani",
+      "partColors": [
+        "#ffe098",
+        "#d4ae58"
+      ]
+    },
+    {
+      "name": "pink_bandhani",
+      "partColors": [
+        "#ffb8d0",
+        "#d4ae58"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.73,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.028,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.14,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.4,
+      0.0
+    ]
+  },
+  "notes": "Reference: 86cm Jaipur bandhani tie-dye cloth cylinder lantern with brass rings and tassel."
+}

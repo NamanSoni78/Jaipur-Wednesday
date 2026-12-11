@@ -1,0 +1,260 @@
+{
+  "id": "lights.wall.bracket.tube.a",
+  "label": "Frosted Glass Cylinder Wall Sconce",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "bracket",
+    "sconce",
+    "brass",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.105,
+    0.295,
+    0.145
+  ],
+  "materials": [
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#cfa858",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.6,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.2,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        -0.0597
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0203
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0203
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0203
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.2,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        -0.0597
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0203
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0203
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0203
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.2,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        -0.0597
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0203
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0203
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0203
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.145,
+      0.0703
+    ]
+  },
+  "notes": "Reference: 34cm vertical frosted-glass cylinder wall sconce with antique brass end caps."
+}

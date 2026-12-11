@@ -1,0 +1,265 @@
+{
+  "id": "lights.festive.rope.arch.a",
+  "label": "Festive Semicircular LED Rope Arch (1.6m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "rope",
+    "arch",
+    "wedding",
+    "diwali",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.64,
+    0.86,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#30343a",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#ff99cc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff44aa",
+      "emissiveIntensity": 3.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_gold",
+      "partColors": [
+        null,
+        "#ffc966"
+      ]
+    },
+    {
+      "name": "diwali_orange",
+      "partColors": [
+        null,
+        "#ff9024"
+      ]
+    },
+    {
+      "name": "magenta_pink",
+      "partColors": [
+        null,
+        "#ff44aa"
+      ]
+    },
+    {
+      "name": "royal_blue",
+      "partColors": [
+        null,
+        "#4488ff"
+      ]
+    },
+    {
+      "name": "emerald",
+      "partColors": [
+        null,
+        "#32e868"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.06,
+        0.08
+      ],
+      "pos": [
+        -0.78,
+        0.03,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.78,
+          0.06,
+          0.0
+        ],
+        [
+          -0.7418,
+          0.301,
+          0.0
+        ],
+        [
+          -0.631,
+          0.5185,
+          0.0
+        ],
+        [
+          -0.4585,
+          0.691,
+          0.0
+        ],
+        [
+          -0.241,
+          0.8018,
+          0.0
+        ],
+        [
+          0.0,
+          0.84,
+          0.0
+        ],
+        [
+          0.241,
+          0.8018,
+          0.0
+        ],
+        [
+          0.4585,
+          0.691,
+          0.0
+        ],
+        [
+          0.631,
+          0.5185,
+          0.0
+        ],
+        [
+          0.7418,
+          0.301,
+          0.0
+        ],
+        [
+          0.78,
+          0.06,
+          0.0
+        ]
+      ],
+      "r": 0.02,
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.06,
+        0.08
+      ],
+      "pos": [
+        -0.78,
+        0.03,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.78,
+          0.06,
+          0.0
+        ],
+        [
+          -0.7418,
+          0.301,
+          0.0
+        ],
+        [
+          -0.631,
+          0.5185,
+          0.0
+        ],
+        [
+          -0.4585,
+          0.691,
+          0.0
+        ],
+        [
+          -0.241,
+          0.8018,
+          0.0
+        ],
+        [
+          0.0,
+          0.84,
+          0.0
+        ],
+        [
+          0.241,
+          0.8018,
+          0.0
+        ],
+        [
+          0.4585,
+          0.691,
+          0.0
+        ],
+        [
+          0.631,
+          0.5185,
+          0.0
+        ],
+        [
+          0.7418,
+          0.301,
+          0.0
+        ],
+        [
+          0.78,
+          0.06,
+          0.0
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.78,
+          0.06,
+          0.0
+        ],
+        [
+          0.0,
+          0.84,
+          0.0
+        ],
+        [
+          0.78,
+          0.06,
+          0.0
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.84,
+      0.0
+    ]
+  },
+  "notes": "Reference: 1.6m illuminated semicircular LED rope-light arch for shop entries and wedding tents."
+}

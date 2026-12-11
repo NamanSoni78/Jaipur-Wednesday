@@ -1,0 +1,250 @@
+{
+  "id": "lights.head.bowl.highbay.a",
+  "label": "Industrial Aluminum High-Bay Bell Head",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "bowl",
+    "industrial",
+    "highbay",
+    "mountable",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.48,
+    0.45,
+    0.48
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#a4acb4",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2e3238",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 3.1,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.075,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.24,
+          0.06
+        ],
+        [
+          0.22,
+          0.14
+        ],
+        [
+          0.14,
+          0.28
+        ],
+        [
+          0.08,
+          0.35
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.04,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.21,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.075,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.24,
+          0.06
+        ],
+        [
+          0.22,
+          0.14
+        ],
+        [
+          0.14,
+          0.28
+        ],
+        [
+          0.08,
+          0.35
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.04,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.21,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.24,
+          0.06
+        ],
+        [
+          0.22,
+          0.14
+        ],
+        [
+          0.14,
+          0.28
+        ],
+        [
+          0.08,
+          0.35
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.04,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.21,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.002,
+      0.0
+    ]
+  },
+  "notes": "Reference: Deep spun-aluminum industrial high-bay luminaire for workshops, godowns, and mandi sheds."
+}

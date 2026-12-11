@@ -1,0 +1,221 @@
+{
+  "id": "lights.head.bowl.globe.a",
+  "label": "Post-Top Opal Glass Globe Head",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "globe",
+    "heritage",
+    "mountable",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    0.625,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "lights/cast_iron_heritage_a",
+      "color": "#222528",
+      "roughness": 0.62,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#caa454",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.7,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.068,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.065,
+          0.12
+        ],
+        [
+          0.11,
+          0.17
+        ],
+        [
+          0.09,
+          0.2
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.038,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.068,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.065,
+          0.12
+        ],
+        [
+          0.11,
+          0.17
+        ],
+        [
+          0.09,
+          0.2
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.36,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.36,
+      0.0
+    ]
+  },
+  "notes": "Reference: 360mm frosted opal acrylic/glass post-top globe luminaire with cast-iron fitter and brass finial."
+}

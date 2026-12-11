@@ -1,0 +1,248 @@
+{
+  "id": "lights.wall.bollard.square.a",
+  "label": "Architectural Square Garden Bollard Light (0.8m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "bollard",
+    "garden",
+    "modern",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.18,
+    0.79,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2e3238",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.03,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.54,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.18,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.18,
+        0.022
+      ],
+      "pos": [
+        -0.055,
+        0.66,
+        0.055
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.18,
+        0.022
+      ],
+      "pos": [
+        -0.055,
+        0.66,
+        -0.055
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.04,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.77,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.03,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.54,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.18,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.04,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.77,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.54,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.18,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.66,
+      0.0
+    ]
+  },
+  "notes": "Reference: 80cm dark-grey powder-coated square architectural garden bollard with 4-corner lantern window."
+}

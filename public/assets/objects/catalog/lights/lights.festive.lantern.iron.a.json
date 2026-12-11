@@ -1,0 +1,285 @@
+{
+  "id": "lights.festive.lantern.iron.a",
+  "label": "Wrought-Iron Hexagonal Courtyard Table Lantern",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "lantern",
+    "iron",
+    "courtyard",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.26,
+    0.45,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "lights/cast_iron_heritage_a",
+      "color": "#222528",
+      "roughness": 0.62,
+      "metalness": 0.72
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.8,
+      "tex": "lights/glass_ribbed_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#cca454",
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null
+      ]
+    },
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#8c2824",
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.13,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.13,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.125,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.13,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.13,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.125,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.13,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.13,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.125,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.16,
+      0.0
+    ]
+  },
+  "notes": "Reference: 45cm standing wrought-iron hexagonal glass courtyard/haveli lantern."
+}

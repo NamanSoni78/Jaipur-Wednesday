@@ -1,0 +1,330 @@
+{
+  "id": "lights.wall.temple.hanging.a",
+  "label": "Hanging Brass Chain Temple Bell-Lamp",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "temple",
+    "hanging",
+    "brass",
+    "shrine",
+    "exterior",
+    "interior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.26,
+    0.73,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#d8b25a",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "tex": "lights/copper_patina_a",
+      "color": "#c47c56",
+      "roughness": 0.42,
+      "metalness": 0.82
+    },
+    {
+      "color": "#ff6858",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff3828",
+      "emissiveIntensity": 3.0,
+      "tex": "lights/glass_ribbed_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.57,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.13,
+          0.34
+        ],
+        [
+          0.09,
+          0.39
+        ],
+        [
+          0.04,
+          0.43
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.075,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.04,
+          0.08
+        ],
+        [
+          0.09,
+          0.14
+        ],
+        [
+          0.11,
+          0.16
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.03,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.13,
+          0.34
+        ],
+        [
+          0.09,
+          0.39
+        ],
+        [
+          0.04,
+          0.43
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.075,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.04,
+          0.08
+        ],
+        [
+          0.09,
+          0.14
+        ],
+        [
+          0.11,
+          0.16
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.13,
+          0.34
+        ],
+        [
+          0.09,
+          0.39
+        ],
+        [
+          0.04,
+          0.43
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.075,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.04,
+          0.08
+        ],
+        [
+          0.09,
+          0.14
+        ],
+        [
+          0.11,
+          0.16
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.25,
+      0.0
+    ]
+  },
+  "notes": "Reference: 74cm hanging brass & copper temple archway lamp with glowing ruby-red glass core."
+}

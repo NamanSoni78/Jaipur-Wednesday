@@ -1,0 +1,395 @@
+{
+  "id": "lights.festive.kandil.star.a",
+  "label": "Diwali 3D Paper Star Kandil Lantern with Tassels",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "kandil",
+    "star",
+    "diwali",
+    "lantern",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.6,
+    1.08,
+    0.6
+  ],
+  "materials": [
+    {
+      "tex": "lights/kandil_pattern_a",
+      "color": "#ffffff",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#ff8844",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d93829",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#e0b84c",
+      "roughness": 0.34,
+      "metalness": 0.86
+    }
+  ],
+  "variants": [
+    {
+      "name": "crimson_gold",
+      "partColors": [
+        "#ffffff",
+        "#d93829",
+        "#e0b84c"
+      ]
+    },
+    {
+      "name": "magenta_saffron",
+      "partColors": [
+        "#ffb8e0",
+        "#c9245c",
+        "#f5a623"
+      ]
+    },
+    {
+      "name": "marigold_orange",
+      "partColors": [
+        "#ffe0a0",
+        "#e88218",
+        "#ffe066"
+      ]
+    },
+    {
+      "name": "turquoise_gold",
+      "partColors": [
+        "#a6f0ea",
+        "#1c7c88",
+        "#e0b84c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.97,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.81,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.18,
+        0.63,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.18
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.05,
+        0.34
+      ],
+      "pos": [
+        -0.08,
+        0.21,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "sphere",
+      "size": [
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.81,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.18,
+        0.63,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.18
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.32,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.81,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.18,
+        0.63,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.18
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z",
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.63,
+      0.0
+    ]
+  },
+  "notes": "Reference: 1.0m iconic Indian Diwali 3D star-shaped paper kandil lantern with hanging foil tassels."
+}

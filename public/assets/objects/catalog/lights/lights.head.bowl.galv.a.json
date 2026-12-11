@@ -1,0 +1,227 @@
+{
+  "id": "lights.head.bowl.galv.a",
+  "label": "Galvanized Radial-Wave Street Reflector Head",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "bowl",
+    "galvanized",
+    "mountable",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.54,
+    0.245,
+    0.54
+  ],
+  "materials": [
+    {
+      "tex": "lights/galvanized_pole_a",
+      "color": "#9ea6ae",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#383c42",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.04,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.198,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.27,
+          0.1
+        ],
+        [
+          0.26,
+          0.12
+        ],
+        [
+          0.18,
+          0.14
+        ],
+        [
+          0.045,
+          0.19
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.022,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.27,
+          0.1
+        ],
+        [
+          0.26,
+          0.12
+        ],
+        [
+          0.18,
+          0.14
+        ],
+        [
+          0.045,
+          0.19
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.022,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.27,
+          0.1
+        ],
+        [
+          0.26,
+          0.12
+        ],
+        [
+          0.18,
+          0.14
+        ],
+        [
+          0.045,
+          0.19
+        ]
+      ],
+      "pos": [
+        0.0,
+        -0.022,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.116,
+        0.116,
+        0.116
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.038,
+      0.0
+    ]
+  },
+  "notes": "Reference: Spun galvanized tin radial-wave street/alley bulb shade ubiquitous in old Jaipur lanes."
+}

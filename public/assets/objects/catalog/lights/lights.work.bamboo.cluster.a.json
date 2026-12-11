@@ -1,0 +1,316 @@
+{
+  "id": "lights.work.bamboo.cluster.a",
+  "label": "Shaadi Bamboo Pole with Triple-Bulb Cluster (4m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "work",
+    "bamboo",
+    "shaadi",
+    "cluster",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.7,
+    3.85,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "lights/bamboo_weathered_a",
+      "color": "#c8a468",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#30343a",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#fff0cc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd28a",
+      "emissiveIntensity": 3.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_bamboo",
+      "partColors": [
+        "#c8a468",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_brown",
+      "partColors": [
+        "#9c7c48",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#d6c08c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.048,
+        3.85
+      ],
+      "pos": [
+        0.0,
+        1.925,
+        -0.04
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        3.82,
+        -0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.07
+      ],
+      "pos": [
+        -0.26,
+        3.8,
+        -0.0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        -0.26,
+        3.74,
+        -0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        3.8,
+        -0.0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0.0,
+        3.74,
+        -0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.07
+      ],
+      "pos": [
+        0.26,
+        3.8,
+        -0.0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0.26,
+        3.74,
+        -0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.048,
+        3.85
+      ],
+      "pos": [
+        0.0,
+        1.925,
+        -0.04
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        3.82,
+        -0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        -0.26,
+        3.74,
+        -0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0.0,
+        3.74,
+        -0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0.26,
+        3.74,
+        -0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.048,
+        3.85
+      ],
+      "pos": [
+        0.0,
+        1.925,
+        -0.04
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.084,
+        0.084,
+        0.084
+      ],
+      "pos": [
+        -0.26,
+        3.74,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.084,
+        0.084,
+        0.084
+      ],
+      "pos": [
+        0.0,
+        3.74,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.084,
+        0.084,
+        0.084
+      ],
+      "pos": [
+        0.26,
+        3.74,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      3.72,
+      0.01
+    ]
+  },
+  "notes": "Reference: 4m tent-house bamboo pole topped with a 3-lamp crossbar halogen/bulb cluster."
+}

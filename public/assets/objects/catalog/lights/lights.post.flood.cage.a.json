@@ -1,0 +1,441 @@
+{
+  "id": "lights.post.flood.cage.a",
+  "label": "Wire-Caged Industrial Halogen Pole (6.5m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "street",
+    "post",
+    "flood",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    6.575,
+    0.87
+  ],
+  "materials": [
+    {
+      "tex": "lights/rust_dark_iron_a",
+      "color": "#6a5042",
+      "roughness": 0.82,
+      "metalness": 0.48
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#34383e",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#fff0cc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd28a",
+      "emissiveIntensity": 3.3,
+      "tex": "lights/flood_reflector_a"
+    },
+    {
+      "tex": "lights/concrete_plinth_a",
+      "color": "#969086",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "lights/wire_cage_cutout",
+      "color": "#32363c",
+      "roughness": 0.55,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2e4e38",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#c67a2c",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#38767e",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.2429
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1368,
+        0.072,
+        -0.1061
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1368,
+        0.072,
+        -0.3797
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.11,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.235,
+        -0.2429
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.072,
+        5.98
+      ],
+      "pos": [
+        0.0,
+        3.4,
+        -0.2429
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          6.28,
+          -0.2429
+        ],
+        [
+          0.0,
+          6.44,
+          0.0771
+        ],
+        [
+          0.0,
+          6.42,
+          0.2171
+        ]
+      ],
+      "r": 0.024,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.28,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        6.42,
+        0.2771
+      ],
+      "mat": 1,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.368,
+        0.2408,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        6.4,
+        0.3371
+      ],
+      "mat": 2,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        6.39,
+        0.3671
+      ],
+      "mat": 4,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.2429
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.11,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.235,
+        -0.2429
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.072,
+        5.98
+      ],
+      "pos": [
+        0.0,
+        3.4,
+        -0.2429
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.28,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        6.42,
+        0.2771
+      ],
+      "mat": 1,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.368,
+        0.2408,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        6.4,
+        0.3371
+      ],
+      "mat": 2,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.2429
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.11,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.235,
+        -0.2429
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.072,
+        5.98
+      ],
+      "pos": [
+        0.0,
+        3.4,
+        -0.2429
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.28,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        6.42,
+        0.2771
+      ],
+      "mat": 1,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.368,
+        0.2408,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        6.4,
+        0.3371
+      ],
+      "mat": 2,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      6.36,
+      0.3571
+    ]
+  },
+  "notes": "Reference: 6.5m Vishwakarma Industrial Area / godown pole with wire-caged protective halogen floodlight."
+}

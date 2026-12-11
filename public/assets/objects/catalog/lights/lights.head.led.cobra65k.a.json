@@ -1,0 +1,298 @@
+{
+  "id": "lights.head.led.cobra65k.a",
+  "label": "Cobra-Head LED Luminaire (6500K Cool)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "led",
+    "street",
+    "mountable",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.32,
+    0.14,
+    0.68
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#8a929a",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9ca4ac",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 2.9,
+      "tex": "lights/led_matrix_cool_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.26
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.18
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.075,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.063,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.234,
+        0.025,
+        0.3888
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.02,
+        0.3564
+      ],
+      "pos": [
+        -0.075,
+        0.126,
+        0.05
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.032,
+        0.4752
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.26
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.18
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.075,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.063,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.234,
+        0.025,
+        0.3888
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.032,
+        0.4752
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.075,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.063,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.234,
+        0.025,
+        0.3888
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.032,
+        0.4752
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.008,
+      0.09
+    ]
+  },
+  "notes": "Reference: Municipal 120W 6500K cool-white LED cobra street head with cast heatsink ribs and pole-entry sleeve."
+}

@@ -1,0 +1,254 @@
+{
+  "id": "lights.work.barricade.lamp.a",
+  "label": "Road-Construction Barricade Amber Flasher Lamp",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "work",
+    "barricade",
+    "roadwork",
+    "warning",
+    "amber",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.18,
+    0.31,
+    0.09
+  ],
+  "materials": [
+    {
+      "tex": "lights/paint_yellow_work_a",
+      "color": "#e8b422",
+      "roughness": 0.55,
+      "metalness": 0.35
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2c3036",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#ffbe55",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9018",
+      "emissiveIntensity": 3.2,
+      "tex": "lights/glass_ribbed_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#e8b422",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "construction_orange",
+      "partColors": [
+        "#dc6820",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#b82c28",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_blue",
+      "partColors": [
+        "#325c8a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.078,
+        0.078,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.078,
+        0.078,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.088,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.078,
+        0.078,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.22,
+      0.03
+    ]
+  },
+  "notes": "Reference: 31cm yellow-base dual-face amber barricade blinker lamp used on Jaipur Police & JDA road barricades."
+}

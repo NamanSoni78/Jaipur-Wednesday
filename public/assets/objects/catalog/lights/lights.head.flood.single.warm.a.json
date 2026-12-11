@@ -1,0 +1,302 @@
+{
+  "id": "lights.head.flood.single.warm.a",
+  "label": "Single Warm LED Floodlight Head (100W)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "flood",
+    "mountable",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.405,
+    0.3,
+    0.195
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#343940",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#8c949c",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 3.3,
+      "tex": "lights/flood_reflector_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.1612,
+        0.04
+      ],
+      "pos": [
+        0.19,
+        0.0807,
+        0.0005
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.26,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.1587,
+        0.0005
+      ],
+      "mat": 0,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2856,
+        0.2028,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1639,
+        -0.0545
+      ],
+      "mat": 1,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.306,
+        0.2184,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1535,
+        0.0525
+      ],
+      "mat": 2,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.26,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.1587,
+        0.0005
+      ],
+      "mat": 0,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2856,
+        0.2028,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1639,
+        -0.0545
+      ],
+      "mat": 1,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.306,
+        0.2184,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1535,
+        0.0525
+      ],
+      "mat": 2,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.26,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.1587,
+        0.0005
+      ],
+      "mat": 0,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2856,
+        0.2028,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1639,
+        -0.0545
+      ],
+      "mat": 1,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.306,
+        0.2184,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1535,
+        0.0525
+      ],
+      "mat": 2,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.1483,
+      0.0655
+    ]
+  },
+  "notes": "Reference: 100W die-cast IP66 warm-white LED floodlight with U-yoke mounting bracket and finned heatsink."
+}

@@ -1,0 +1,312 @@
+{
+  "id": "lights.head.hoarding.arm.a",
+  "label": "Long Outrigger Billboard / Hoarding Flood Arm (1.4m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "hoarding",
+    "sign",
+    "flood",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    0.31,
+    1.435
+  ],
+  "materials": [
+    {
+      "tex": "lights/galvanized_pole_a",
+      "color": "#969ea6",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#34383e",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 3.4,
+      "tex": "lights/flood_reflector_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.2,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1382,
+        -0.7005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.32
+      ],
+      "pos": [
+        0.0,
+        0.1582,
+        -0.0405
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.0782,
+        -0.5005
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        72.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.24,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.1782,
+        0.6195
+      ],
+      "mat": 1,
+      "rot": [
+        -28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.2,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1582,
+        0.5695
+      ],
+      "mat": 2,
+      "rot": [
+        -28.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.2,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1382,
+        -0.7005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.32
+      ],
+      "pos": [
+        0.0,
+        0.1582,
+        -0.0405
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.24,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.1782,
+        0.6195
+      ],
+      "mat": 1,
+      "rot": [
+        -28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.2,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1582,
+        0.5695
+      ],
+      "mat": 2,
+      "rot": [
+        -28.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.32
+      ],
+      "pos": [
+        0.0,
+        0.1582,
+        -0.0405
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.24,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.1782,
+        0.6195
+      ],
+      "mat": 1,
+      "rot": [
+        -28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.2,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.1582,
+        0.5695
+      ],
+      "mat": 2,
+      "rot": [
+        -28.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.1582,
+      0.5395
+    ]
+  },
+  "notes": "Reference: 1.4m galvanized pipe outrigger arm with inward-aimed LED hoarding floodlight used on Jaipur rooftop billboards."
+}

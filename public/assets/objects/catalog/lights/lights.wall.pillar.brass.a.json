@@ -1,0 +1,390 @@
+{
+  "id": "lights.wall.pillar.brass.a",
+  "label": "Rajasthani Brass Jaali Gate-Pillar Lantern",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "pillar",
+    "gate",
+    "brass",
+    "heritage",
+    "jaipur",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.32,
+    0.595,
+    0.32
+  ],
+  "materials": [
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#cfa858",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "tex": "lights/lantern_jaali_cutout",
+      "color": "#b88e42",
+      "roughness": 0.42,
+      "metalness": 0.75,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.8,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.105,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "capped": false,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.375,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.15,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.025,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.105,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.375,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.15,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.09,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
+        0.105,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false,
+      "smooth": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.375,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.15,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.24,
+      0.0
+    ]
+  },
+  "notes": "Reference: 58cm Rajasthani hexagonal hammered-brass gate pillar lantern with filigree jaali cutout panels and kalash tip."
+}

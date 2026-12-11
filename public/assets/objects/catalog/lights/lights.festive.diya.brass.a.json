@@ -1,0 +1,235 @@
+{
+  "id": "lights.festive.diya.brass.a",
+  "label": "Traditional Brass Kuber Diya (Lit)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "festive",
+    "diya",
+    "brass",
+    "puja",
+    "diwali",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.12,
+    0.11,
+    0.145
+  ],
+  "materials": [
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#dab45c",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#ffba52",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff8a24",
+      "emissiveIntensity": 3.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#cca454",
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null
+      ]
+    },
+    {
+      "name": "signal_red",
+      "partColors": [
+        "#8c2824",
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.042,
+          0.0
+        ],
+        [
+          0.026,
+          0.022
+        ],
+        [
+          0.058,
+          0.052
+        ],
+        [
+          0.054,
+          0.062
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        -0.0125
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.018,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.052,
+        0.0455
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.015,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.084,
+        0.0555
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.042,
+          0.0
+        ],
+        [
+          0.026,
+          0.022
+        ],
+        [
+          0.058,
+          0.052
+        ],
+        [
+          0.054,
+          0.062
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        -0.0125
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.018,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.052,
+        0.0455
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.015,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.084,
+        0.0555
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.042,
+          0.0
+        ],
+        [
+          0.026,
+          0.022
+        ],
+        [
+          0.058,
+          0.052
+        ],
+        [
+          0.054,
+          0.062
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        -0.0125
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.015,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.084,
+        0.0555
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.095,
+      0.0555
+    ]
+  },
+  "notes": "Reference: Lathe-turned Indian brass Kuber/puja diya with pedestal foot, pointed spout, and bright flame."
+}

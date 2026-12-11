@@ -1,0 +1,483 @@
+{
+  "id": "lights.post.sodium.bazaar.a",
+  "label": "Old City Bazaar Compact Sodium Pole (SOX, 6m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "street",
+    "post",
+    "sodium",
+    "sox",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    5.89,
+    1.125
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#4c5652",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3c4044",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#ffcf88",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9c3c",
+      "emissiveIntensity": 3.2,
+      "tex": "lights/sox_amber_glass_a"
+    },
+    {
+      "tex": "lights/concrete_plinth_a",
+      "color": "#8f8980",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2e4e38",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#c67a2c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#38767e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.37
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1368,
+        0.072,
+        -0.2332
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1368,
+        0.072,
+        -0.5068
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        2.204
+      ],
+      "pos": [
+        0.0,
+        1.162,
+        -0.37
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.062,
+        1.856
+      ],
+      "pos": [
+        0.0,
+        3.192,
+        -0.37
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        1.624
+      ],
+      "pos": [
+        0.0,
+        4.932,
+        -0.37
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.22,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.45,
+        -0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          5.62,
+          -0.37
+        ],
+        [
+          0.0,
+          5.86,
+          -0.1425
+        ],
+        [
+          0.0,
+          5.84,
+          0.14
+        ]
+      ],
+      "r": 0.024,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        5.81,
+        0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        5.87,
+        0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        5.745,
+        0.28
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.37
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        2.204
+      ],
+      "pos": [
+        0.0,
+        1.162,
+        -0.37
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.062,
+        1.856
+      ],
+      "pos": [
+        0.0,
+        3.192,
+        -0.37
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        1.624
+      ],
+      "pos": [
+        0.0,
+        4.932,
+        -0.37
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.22,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.45,
+        -0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        5.81,
+        0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        5.87,
+        0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        5.745,
+        0.28
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.37
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.078,
+        2.204
+      ],
+      "pos": [
+        0.0,
+        1.162,
+        -0.37
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.062,
+        1.856
+      ],
+      "pos": [
+        0.0,
+        3.192,
+        -0.37
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        1.624
+      ],
+      "pos": [
+        0.0,
+        4.932,
+        -0.37
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        5.81,
+        0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        5.745,
+        0.28
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      5.71,
+      0.28
+    ]
+  },
+  "notes": "Reference: 6m compact old-city bazaar street pole with short bracket, pole-mounted fuse box, and SOX orange tear-drop luminaire."
+}

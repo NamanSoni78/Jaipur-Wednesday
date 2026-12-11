@@ -1,0 +1,259 @@
+{
+  "id": "lights.head.bowl.acorn.a",
+  "label": "Heritage Fluted Acorn Post-Top Head",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "acorn",
+    "heritage",
+    "mountable",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.35,
+    0.785,
+    0.35
+  ],
+  "materials": [
+    {
+      "tex": "lights/cast_iron_heritage_a",
+      "color": "#222528",
+      "roughness": 0.62,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#cca658",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.7,
+      "tex": "lights/glass_ribbed_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.072,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.07,
+          0.12
+        ],
+        [
+          0.12,
+          0.18
+        ],
+        [
+          0.1,
+          0.22
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.095,
+          0.22
+        ],
+        [
+          0.175,
+          0.38
+        ],
+        [
+          0.165,
+          0.54
+        ],
+        [
+          0.09,
+          0.64
+        ],
+        [
+          0.03,
+          0.68
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.04,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.73,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.072,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.07,
+          0.12
+        ],
+        [
+          0.12,
+          0.18
+        ],
+        [
+          0.1,
+          0.22
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.095,
+          0.22
+        ],
+        [
+          0.175,
+          0.38
+        ],
+        [
+          0.165,
+          0.54
+        ],
+        [
+          0.09,
+          0.64
+        ],
+        [
+          0.03,
+          0.68
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.35,
+        0.46,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.44,
+      0.0
+    ]
+  },
+  "notes": "Reference: Ribbed heritage acorn glass post-top head with brass collar and finial for Jaipur parks & avenues."
+}

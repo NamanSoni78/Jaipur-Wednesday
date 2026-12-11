@@ -1,0 +1,291 @@
+{
+  "id": "lights.wall.bollard.modern.a",
+  "label": "Stainless-Steel Louvered Garden Bollard Light (0.75m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "bollard",
+    "garden",
+    "modern",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.21,
+    0.74,
+    0.21
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c2c8ce",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "lights/bollard_slat_cutout",
+      "color": "#32363c",
+      "roughness": 0.45,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.6,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.105,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.058,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.725,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.105,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.058,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.725,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.058,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.62,
+      0.0
+    ]
+  },
+  "notes": "Reference: 75cm brushed stainless-steel cylindrical pathway bollard with louvered warm LED head."
+}

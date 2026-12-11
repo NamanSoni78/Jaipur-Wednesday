@@ -1,0 +1,278 @@
+{
+  "id": "lights.head.led.shoebox.a",
+  "label": "Commercial Area Shoebox LED Head",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "head",
+    "led",
+    "street",
+    "mountable",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    0.14,
+    0.7
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#363a40",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9ca4ac",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "color": "#eef5ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#cfe0ff",
+      "emissiveIntensity": 2.9,
+      "tex": "lights/led_matrix_cool_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3c4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#9aa2aa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#6c5244",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2f4b3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.27
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.19
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.075,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.063,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2964,
+        0.025,
+        0.4032
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.02,
+        0.3696
+      ],
+      "pos": [
+        -0.095,
+        0.126,
+        0.05
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.032,
+        0.4928
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        -0.19
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.075,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.063,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2964,
+        0.025,
+        0.4032
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.032,
+        0.4928
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.075,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.063,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2964,
+        0.025,
+        0.4032
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.032,
+        0.4928
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.008,
+      0.09
+    ]
+  },
+  "notes": "Reference: Parking-lot & commercial complex square-profile shoebox LED luminaire with slip-fitter mount."
+}

@@ -1,0 +1,308 @@
+{
+  "id": "lights.wall.temple.red.a",
+  "label": "Red Glass Shrine / Mandir Wall Lamp (#ff3828)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "temple",
+    "red",
+    "shrine",
+    "brass",
+    "jaipur",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.17,
+    0.25,
+    0.29
+  ],
+  "materials": [
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#d4ae58",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#ff6858",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff3828",
+      "emissiveIntensity": 3.1,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "ruby_red",
+      "partColors": [
+        null,
+        "#ff3828"
+      ]
+    },
+    {
+      "name": "saffron_glow",
+      "partColors": [
+        null,
+        "#ff8c24"
+      ]
+    },
+    {
+      "name": "warm_gold",
+      "partColors": [
+        null,
+        "#ffc966"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.18,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.1313
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.18,
+          -0.1213
+        ],
+        [
+          0.0,
+          0.24,
+          -0.0013
+        ],
+        [
+          0.0,
+          0.22,
+          0.0587
+        ]
+      ],
+      "r": 0.01,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.085,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0587
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.04
+        ],
+        [
+          0.068,
+          0.09
+        ],
+        [
+          0.065,
+          0.16
+        ],
+        [
+          0.04,
+          0.18
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0587
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0587
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        180.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.18,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.1313
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.18,
+          -0.1213
+        ],
+        [
+          0.0,
+          0.24,
+          -0.0013
+        ],
+        [
+          0.0,
+          0.22,
+          0.0587
+        ]
+      ],
+      "r": 0.01,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.085,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0587
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.04
+        ],
+        [
+          0.068,
+          0.09
+        ],
+        [
+          0.065,
+          0.16
+        ],
+        [
+          0.04,
+          0.18
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0587
+      ],
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.18,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.1313
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.085,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0587
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.04
+        ],
+        [
+          0.068,
+          0.09
+        ],
+        [
+          0.065,
+          0.16
+        ],
+        [
+          0.04,
+          0.18
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0587
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.12,
+      0.0587
+    ]
+  },
+  "notes": "Reference: Traditional Jaipur roadside temple & haveli shrine red-glass dome wall lamp on curved brass bracket."
+}

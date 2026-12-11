@@ -1,0 +1,327 @@
+{
+  "id": "lights.shop.display.goose.a",
+  "label": "Mini Gooseneck Jewellery Showcase Spotlight",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "shop",
+    "display",
+    "gooseneck",
+    "jewellery",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.075,
+    0.29,
+    0.19
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c8ced4",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#caa458",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "chrome",
+      "partColors": [
+        "#c8ced4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "brass",
+      "partColors": [
+        "#d4b05e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#2c3036",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        -0.0577
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.02,
+          -0.0577
+        ],
+        [
+          0.0,
+          0.16,
+          -0.0777
+        ],
+        [
+          0.0,
+          0.28,
+          -0.0177
+        ],
+        [
+          0.0,
+          0.26,
+          0.0423
+        ]
+      ],
+      "r": 0.006,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.018,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0523
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0773
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        -0.0577
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.02,
+          -0.0577
+        ],
+        [
+          0.0,
+          0.16,
+          -0.0777
+        ],
+        [
+          0.0,
+          0.28,
+          -0.0177
+        ],
+        [
+          0.0,
+          0.26,
+          0.0423
+        ]
+      ],
+      "r": 0.006,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.018,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0523
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0773
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        -0.0577
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.02,
+          -0.0577
+        ],
+        [
+          0.0,
+          0.28,
+          -0.0177
+        ],
+        [
+          0.0,
+          0.26,
+          0.0423
+        ]
+      ],
+      "r": 0.006,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.018,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0523
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0773
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        55.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.21,
+      0.0823
+    ]
+  },
+  "notes": "Reference: 30cm mini flexible gooseneck LED spotlight for Jaipur gemstone and handicraft showcases."
+}

@@ -1,0 +1,554 @@
+{
+  "id": "lights.post.twin.rcc.a",
+  "label": "Concrete Median Twin-Arm Sodium Pole (8m)",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "street",
+    "post",
+    "twin",
+    "highway",
+    "median",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.66,
+    8.11,
+    0.48
+  ],
+  "materials": [
+    {
+      "tex": "lights/concrete_plinth_a",
+      "color": "#9a948a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#34383e",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "color": "#ffcf88",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9c3c",
+      "emissiveIntensity": 2.9,
+      "tex": "lights/sox_amber_glass_a"
+    },
+    {
+      "tex": "lights/concrete_plinth_a",
+      "color": "#928c82",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "graphite",
+      "partColors": [
+        "#3f4348",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c87285",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#2e4e38",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron",
+      "partColors": [
+        "#c67a2c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#38767e",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.09,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1728,
+        0.102,
+        0.1728
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.025
+      ],
+      "pos": [
+        -0.1728,
+        0.102,
+        -0.1728
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.145,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.315,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.098,
+        7.26
+      ],
+      "pos": [
+        0.0,
+        4.17,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.28,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.105
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          7.56,
+          0.0
+        ],
+        [
+          0.252,
+          8.02,
+          0.0
+        ],
+        [
+          0.714,
+          8.08,
+          0.0
+        ],
+        [
+          0.93,
+          7.9,
+          0.0
+        ]
+      ],
+      "r": 0.026,
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        1.05,
+        7.88,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        1.05,
+        7.94,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        1.05,
+        7.815,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        -1.05,
+        7.88,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        -1.05,
+        7.94,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        -1.05,
+        7.815,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.09,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.145,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.315,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.098,
+        7.26
+      ],
+      "pos": [
+        0.0,
+        4.17,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        1.05,
+        7.88,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        1.05,
+        7.815,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.54
+      ],
+      "pos": [
+        -1.05,
+        7.88,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        -1.05,
+        7.815,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.09,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.145,
+        0.45
+      ],
+      "pos": [
+        0.0,
+        0.315,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.098,
+        7.26
+      ],
+      "pos": [
+        0.0,
+        4.17,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": false,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        1.05,
+        7.815,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.07,
+        0.56
+      ],
+      "pos": [
+        -1.05,
+        7.815,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      1.05,
+      7.78,
+      0.0
+    ],
+    "lightEmit2": [
+      -1.05,
+      7.78,
+      0.0
+    ]
+  },
+  "notes": "Reference: 8m precast octagonal concrete median pole with galvanized twin outreach arms and orange SOX sodium lamps."
+}

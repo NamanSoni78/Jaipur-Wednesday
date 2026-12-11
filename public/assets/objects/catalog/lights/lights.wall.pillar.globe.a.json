@@ -1,0 +1,273 @@
+{
+  "id": "lights.wall.pillar.globe.a",
+  "label": "Classic White Opal Globe Gate-Pillar Lamp",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "pillar",
+    "gate",
+    "globe",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.27,
+    0.445,
+    0.27
+  ],
+  "materials": [
+    {
+      "tex": "lights/cast_iron_heritage_a",
+      "color": "#24282c",
+      "roughness": 0.62,
+      "metalness": 0.72
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#caa454",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.7,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_brass",
+      "partColors": [
+        "#c8a052",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_black",
+      "partColors": [
+        "#24282c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#a86c4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_maroon",
+      "partColors": [
+        "#6a2c2e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1,
+          0.04
+        ],
+        [
+          0.065,
+          0.12
+        ],
+        [
+          0.085,
+          0.17
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.082,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.135
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1,
+          0.04
+        ],
+        [
+          0.065,
+          0.12
+        ],
+        [
+          0.085,
+          0.17
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.088,
+        0.082,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.135
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1,
+          0.04
+        ],
+        [
+          0.065,
+          0.12
+        ],
+        [
+          0.085,
+          0.17
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.27,
+        0.27,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.31,
+      0.0
+    ]
+  },
+  "notes": "Reference: Ubiquitous Indian residential boundary-wall gate-pillar white opal glass sphere on cast-iron pedestal."
+}

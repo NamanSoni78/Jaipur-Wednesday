@@ -1,0 +1,286 @@
+{
+  "id": "lights.wall.pillar.ceramic.a",
+  "label": "Jaipur Blue-Pottery Ceramic Gate-Pillar Lamp",
+  "category": "lights",
+  "tags": [
+    "lights",
+    "wall",
+    "pillar",
+    "gate",
+    "ceramic",
+    "jaipur",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    0.495,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "lights/ceramic_glazed_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "lights/brass_aged_a",
+      "color": "#cca454",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "color": "#fff4dc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffd9a0",
+      "emissiveIntensity": 2.6,
+      "tex": "lights/glass_frosted_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "cobalt_blue",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "turquoise",
+      "partColors": [
+        "#c8f4f0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron_glaze",
+      "partColors": [
+        "#f4d8a2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_glaze",
+      "partColors": [
+        "#e8b49a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.035,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.09,
+          0.035
+        ],
+        [
+          0.12,
+          0.12
+        ],
+        [
+          0.1,
+          0.22
+        ],
+        [
+          0.075,
+          0.26
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.075,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.115
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.035,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.09,
+          0.035
+        ],
+        [
+          0.12,
+          0.12
+        ],
+        [
+          0.1,
+          0.22
+        ],
+        [
+          0.075,
+          0.26
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.075,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.115
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.035,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.09,
+          0.035
+        ],
+        [
+          0.12,
+          0.12
+        ],
+        [
+          0.1,
+          0.22
+        ],
+        [
+          0.075,
+          0.26
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.23,
+        0.23,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.38,
+      0.0
+    ]
+  },
+  "notes": "Reference: 50cm Jaipur blue-pottery glazed ceramic urn-base gate-pillar lamp topped with a warm opal glass globe."
+}
