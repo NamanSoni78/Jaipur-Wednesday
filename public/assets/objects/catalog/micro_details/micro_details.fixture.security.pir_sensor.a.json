@@ -1,0 +1,249 @@
+{
+  "id": "micro_details.fixture.security.pir_sensor.a",
+  "label": "Outdoor PIR Motion Detector Sensor with LED",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "fixtures_small",
+    "security",
+    "emissive",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.085,
+    0.1795,
+    0.2531
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#e0ded6",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/ceramic_tile_worn_a",
+      "color": "#f5f3ec",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff2a1a",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_abs",
+      "partColors": [
+        "#e0ded6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "black_abs",
+      "partColors": [
+        "#2e3136",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_abs",
+      "partColors": [
+        "#9a9fa4",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.032
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.11,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.078
+      ],
+      "mat": 0,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.055,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.108
+      ],
+      "mat": 1,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.106
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.11,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.078
+      ],
+      "mat": 0,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.055,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.108
+      ],
+      "mat": 1,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.11,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.078
+      ],
+      "mat": 0,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.12,
+      0.0
+    ]
+  },
+  "notes": "Wall-mounted infrared PIR security motion sensor (11cm high) on angled swivel bracket with Fresnel dome lens and red trigger LED. Ref: Jaipur bungalows."
+}

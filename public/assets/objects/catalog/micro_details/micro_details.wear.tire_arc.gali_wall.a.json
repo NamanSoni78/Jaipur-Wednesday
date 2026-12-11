@@ -1,0 +1,96 @@
+{
+  "id": "micro_details.wear.tire_arc.gali_wall.a",
+  "label": "Narrow Gali Corner Auto-Rickshaw Tire Rub Arc (1.2m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "story",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.26,
+    0.725,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_tire_arc_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "dark_rubber",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "faded_scuff",
+      "partColors": [
+        "#b8b4ac"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.25,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.25,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.25,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.36,
+      0.0
+    ]
+  },
+  "notes": "Curved black rubber tire-rub arc scraped at 30-75cm height onto a tight Jaipur gali corner wall by turning auto-rickshaws and handcarts. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

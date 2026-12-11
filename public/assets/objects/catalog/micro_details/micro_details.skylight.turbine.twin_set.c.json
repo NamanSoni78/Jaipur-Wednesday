@@ -1,0 +1,389 @@
+{
+  "id": "micro_details.skylight.turbine.twin_set.c",
+  "label": "Twin Wind Turbine Roof Ventilator Pair on Curb",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "skylights",
+    "ventilators",
+    "rooftop",
+    "metal",
+    "class:detail"
+  ],
+  "bbox": [
+    1.51,
+    0.685,
+    0.73
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d2d7dc",
+      "roughness": 0.25,
+      "metalness": 0.92
+    },
+    {
+      "tex": "micro_details/galvanized_metal_a",
+      "color": "#c4c9ce",
+      "roughness": 0.42,
+      "metalness": 0.78
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#a8a49c",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss",
+      "partColors": [
+        "#d2d7dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_alu",
+      "partColors": [
+        "#aeb3b8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_blue_base",
+      "partColors": [
+        "#3b6588",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.12,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.23,
+        0.18
+      ],
+      "pos": [
+        -0.38,
+        0.21,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.19,
+          0.0
+        ],
+        [
+          0.27,
+          0.09
+        ],
+        [
+          0.29,
+          0.19
+        ],
+        [
+          0.26,
+          0.29
+        ],
+        [
+          0.14,
+          0.37
+        ],
+        [
+          0.0,
+          0.39
+        ]
+      ],
+      "pos": [
+        -0.38,
+        0.29,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.23,
+        0.18
+      ],
+      "pos": [
+        0.38,
+        0.21,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.19,
+          0.0
+        ],
+        [
+          0.27,
+          0.09
+        ],
+        [
+          0.29,
+          0.19
+        ],
+        [
+          0.26,
+          0.29
+        ],
+        [
+          0.14,
+          0.37
+        ],
+        [
+          0.0,
+          0.39
+        ]
+      ],
+      "pos": [
+        0.38,
+        0.29,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.12,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.23,
+        0.18
+      ],
+      "pos": [
+        -0.38,
+        0.21,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.19,
+          0.0
+        ],
+        [
+          0.27,
+          0.09
+        ],
+        [
+          0.29,
+          0.19
+        ],
+        [
+          0.26,
+          0.29
+        ],
+        [
+          0.14,
+          0.37
+        ],
+        [
+          0.0,
+          0.39
+        ]
+      ],
+      "pos": [
+        -0.38,
+        0.29,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.23,
+        0.18
+      ],
+      "pos": [
+        0.38,
+        0.21,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.19,
+          0.0
+        ],
+        [
+          0.27,
+          0.09
+        ],
+        [
+          0.29,
+          0.19
+        ],
+        [
+          0.26,
+          0.29
+        ],
+        [
+          0.14,
+          0.37
+        ],
+        [
+          0.0,
+          0.39
+        ]
+      ],
+      "pos": [
+        0.38,
+        0.29,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.12,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.19,
+          0.0
+        ],
+        [
+          0.27,
+          0.09
+        ],
+        [
+          0.29,
+          0.19
+        ],
+        [
+          0.26,
+          0.29
+        ],
+        [
+          0.14,
+          0.37
+        ],
+        [
+          0.0,
+          0.39
+        ]
+      ],
+      "pos": [
+        -0.38,
+        0.29,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.19,
+          0.0
+        ],
+        [
+          0.27,
+          0.09
+        ],
+        [
+          0.29,
+          0.19
+        ],
+        [
+          0.26,
+          0.29
+        ],
+        [
+          0.14,
+          0.37
+        ],
+        [
+          0.0,
+          0.39
+        ]
+      ],
+      "pos": [
+        0.38,
+        0.29,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Dual stainless-steel whirlybird turbo-ventilators mounted in tandem on a 1.5m roof curb over a Jaipur warehouse or sweet-making kitchen."
+}

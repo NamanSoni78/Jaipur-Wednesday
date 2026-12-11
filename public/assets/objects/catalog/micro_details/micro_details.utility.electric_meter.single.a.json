@@ -1,0 +1,185 @@
+{
+  "id": "micro_details.utility.electric_meter.single.a",
+  "label": "JVVNL Single-Phase Electric Meter Box with LED",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "electrical",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.25,
+    0.465,
+    0.276
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#c8c6be",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/meter_dial_electric_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff2a1a",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#222428",
+      "roughness": 0.62,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "polycarb_grey",
+      "partColors": [
+        "#c8c6be",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_steel",
+      "partColors": [
+        "#7c848c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_yellowed",
+      "partColors": [
+        "#cfc4a2",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.32,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.122
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        -0.055,
+        0.29,
+        0.125
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.18
+      ],
+      "pos": [
+        -0.04,
+        0.09,
+        0.04
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.18
+      ],
+      "pos": [
+        0.04,
+        0.09,
+        0.04
+      ],
+      "seg": 5,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.32,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.06
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.32,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.06
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.3,
+      0.0
+    ]
+  },
+  "notes": "Jaipur Vidyut Vitran Nigam (JVVNL) single-phase digital kWh wall meter box (24x32cm) with glowing red pulse LED and dual bottom cable glands. Ref: Jaipur residences."
+}

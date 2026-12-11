@@ -1,0 +1,273 @@
+{
+  "id": "micro_details.skylight.turbine.standard.a",
+  "label": "Stainless-Steel Wind Turbine Roof Ventilator (60cm)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "skylights",
+    "ventilators",
+    "rooftop",
+    "metal",
+    "class:default"
+  ],
+  "bbox": [
+    0.63,
+    0.6575,
+    0.63
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d6dce0",
+      "roughness": 0.25,
+      "metalness": 0.92
+    },
+    {
+      "tex": "micro_details/galvanized_metal_a",
+      "color": "#aeb4ba",
+      "roughness": 0.42,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "polished_ss",
+      "partColors": [
+        "#d6dce0",
+        null
+      ]
+    },
+    {
+      "name": "dusty_alu",
+      "partColors": [
+        "#b0b5ba",
+        null
+      ]
+    },
+    {
+      "name": "weathered_zinc",
+      "partColors": [
+        "#92989e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.04,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.2726,
+          0.09
+        ],
+        [
+          0.29,
+          0.2
+        ],
+        [
+          0.2668,
+          0.31
+        ],
+        [
+          0.16,
+          0.39
+        ],
+        [
+          0.0,
+          0.41
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.16,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.04,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.2726,
+          0.09
+        ],
+        [
+          0.29,
+          0.2
+        ],
+        [
+          0.2668,
+          0.31
+        ],
+        [
+          0.16,
+          0.39
+        ],
+        [
+          0.0,
+          0.41
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.04,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.2726,
+          0.09
+        ],
+        [
+          0.29,
+          0.2
+        ],
+        [
+          0.2668,
+          0.31
+        ],
+        [
+          0.16,
+          0.39
+        ],
+        [
+          0.0,
+          0.41
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Ubiquitous Indian stainless-steel rooftop turbo-ventilator (whirlybird, 60cm dia x 66cm high) with galvanized flashing base and spinning vane dome. Ref: Jaipur factories, workshops, & flats."
+}

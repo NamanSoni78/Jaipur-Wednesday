@@ -1,0 +1,102 @@
+{
+  "id": "micro_details.wear.rust_trail.long.a",
+  "label": "Rooftop Water Tank Overflow Rust Trail (2.4m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "weathered",
+    "plumbing",
+    "class:default"
+  ],
+  "bbox": [
+    0.55,
+    2.405,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_rust_trail_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "bright_iron_rust",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dark_dried_rust",
+      "partColors": [
+        "#b88a78"
+      ]
+    },
+    {
+      "name": "ochre_mineral",
+      "partColors": [
+        "#d4b488"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      1.2,
+      0.0
+    ]
+  },
+  "notes": "Long 2.4m vertical orange-brown iron-oxide water streak running down an upper facade from a leaking loft tank or GI pipe. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

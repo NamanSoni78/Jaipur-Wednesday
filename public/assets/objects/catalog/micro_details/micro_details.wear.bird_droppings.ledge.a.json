@@ -1,0 +1,96 @@
+{
+  "id": "micro_details.wear.bird_droppings.ledge.a",
+  "label": "Pigeon Droppings Ledge & Parapet Edge Decal (1.2m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "story",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.21,
+    0.555,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_bird_droppings_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "chalk_white",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#d4d0c6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.275,
+      0.0
+    ]
+  },
+  "notes": "Chalky white-and-grey pigeon droppings splattered along a Jaipur chhajja ledge, AC bracket, or window cornice. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

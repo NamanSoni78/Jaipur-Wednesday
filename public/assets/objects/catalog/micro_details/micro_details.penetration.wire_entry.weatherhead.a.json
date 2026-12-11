@@ -1,0 +1,266 @@
+{
+  "id": "micro_details.penetration.wire_entry.weatherhead.a",
+  "label": "GI Service Weatherhead Swan-Neck Entry Pipe",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_penetrations",
+    "electrical",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.184,
+    0.923,
+    0.504
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/galvanized_metal_a",
+      "color": "#b8bec4",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#222428",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/ceramic_tile_worn_a",
+      "color": "#e8e0d0",
+      "roughness": 0.35,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_grey",
+      "partColors": [
+        "#6c737a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#3f7f86",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        "#33527a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rust_maroon",
+      "partColors": [
+        "#7a3028",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        "#c89a38",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.02,
+          0.035
+        ],
+        [
+          0.0,
+          0.8,
+          0.035
+        ],
+        [
+          0.0,
+          0.9,
+          0.09
+        ],
+        [
+          0.0,
+          0.82,
+          0.14
+        ]
+      ],
+      "r": 0.018,
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.022,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        0.14
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.78,
+          0.14
+        ],
+        [
+          0.03,
+          0.7,
+          0.16
+        ],
+        [
+          0.08,
+          0.74,
+          0.24
+        ]
+      ],
+      "r": 0.007,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.78,
+          0.14
+        ],
+        [
+          -0.03,
+          0.69,
+          0.16
+        ],
+        [
+          -0.08,
+          0.74,
+          0.24
+        ]
+      ],
+      "r": 0.007,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.024,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.024,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.02,
+          0.035
+        ],
+        [
+          0.0,
+          0.8,
+          0.035
+        ],
+        [
+          0.0,
+          0.9,
+          0.09
+        ],
+        [
+          0.0,
+          0.82,
+          0.14
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.02,
+          0.035
+        ],
+        [
+          0.0,
+          0.8,
+          0.035
+        ],
+        [
+          0.0,
+          0.9,
+          0.09
+        ],
+        [
+          0.0,
+          0.82,
+          0.14
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.45,
+      0.0
+    ]
+  },
+  "notes": "Galvanized iron JVVNL overhead mains entry swan-neck weatherhead pipe with porcelain drip insulator and twin service leads. Ref: Jaipur old-city houses."
+}

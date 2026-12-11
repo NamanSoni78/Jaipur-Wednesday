@@ -1,0 +1,223 @@
+{
+  "id": "micro_details.ground.mud_splash.heavy_weeds.b",
+  "label": "Heavy Wall-Base Mud Washout Strip with Weeds (2.2m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ground_details",
+    "wall_wear",
+    "decal",
+    "weathered",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    2.21,
+    0.6734,
+    0.4974
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_mud_splash_cutout",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "micro_details/mud_splash_base_a",
+      "color": "#6e543a",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#4d7230",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "wet_mud",
+      "partColors": [
+        null,
+        "#6e543a",
+        null
+      ]
+    },
+    {
+      "name": "sandy_silt",
+      "partColors": [
+        null,
+        "#9c8668",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.07,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.0534,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        0.65
+      ],
+      "pos": [
+        0.0,
+        0.3434,
+        0.02
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.15
+      ],
+      "pos": [
+        -0.75,
+        0.1434,
+        0.16
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.15
+      ],
+      "pos": [
+        -0.75,
+        0.1434,
+        0.16
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.14,
+        0.12
+      ],
+      "pos": [
+        0.62,
+        0.1284,
+        0.14
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.14,
+        0.12
+      ],
+      "pos": [
+        0.62,
+        0.1284,
+        0.14
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.07,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.0534,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.07,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.0534,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.32,
+      0.0
+    ]
+  },
+  "notes": "Heavy rain-washed mud & gravel mound along a 2.2m wall base with splatter decal (2cm offset) and sprouting wild grass tufts."
+}

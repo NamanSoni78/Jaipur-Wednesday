@@ -1,0 +1,273 @@
+{
+  "id": "micro_details.skylight.turbine.industrial.b",
+  "label": "Large Industrial Rooftop Turbo-Ventilator (85cm)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "skylights",
+    "ventilators",
+    "rooftop",
+    "metal",
+    "class:default"
+  ],
+  "bbox": [
+    0.8656,
+    0.9054,
+    0.8656
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#cfd5da",
+      "roughness": 0.25,
+      "metalness": 0.92
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8c6a58",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "brushed_ss",
+      "partColors": [
+        "#cfd5da",
+        null
+      ]
+    },
+    {
+      "name": "dusty_silver",
+      "partColors": [
+        "#a8aeb4",
+        null
+      ]
+    },
+    {
+      "name": "oxidized_galv",
+      "partColors": [
+        "#8f9498",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.8556,
+        0.04,
+        0.8556
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.276,
+        0.3312,
+        0.276
+      ],
+      "pos": [
+        0.0,
+        0.1932,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.276,
+          0.0
+        ],
+        [
+          0.3762,
+          0.1242
+        ],
+        [
+          0.4002,
+          0.276
+        ],
+        [
+          0.3682,
+          0.4278
+        ],
+        [
+          0.2208,
+          0.5382
+        ],
+        [
+          0.0,
+          0.5658
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.3174,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1932,
+        0.2208,
+        0.0345
+      ],
+      "pos": [
+        0.0,
+        0.8832,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.8556,
+        0.04,
+        0.8556
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.276,
+        0.3312,
+        0.276
+      ],
+      "pos": [
+        0.0,
+        0.1932,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.276,
+          0.0
+        ],
+        [
+          0.3762,
+          0.1242
+        ],
+        [
+          0.4002,
+          0.276
+        ],
+        [
+          0.3682,
+          0.4278
+        ],
+        [
+          0.2208,
+          0.5382
+        ],
+        [
+          0.0,
+          0.5658
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.3174,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.8556,
+        0.04,
+        0.8556
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.276,
+        0.3312,
+        0.276
+      ],
+      "pos": [
+        0.0,
+        0.1932,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.276,
+          0.0
+        ],
+        [
+          0.3762,
+          0.1242
+        ],
+        [
+          0.4002,
+          0.276
+        ],
+        [
+          0.3682,
+          0.4278
+        ],
+        [
+          0.2208,
+          0.5382
+        ],
+        [
+          0.0,
+          0.5658
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.3174,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Heavy-duty 85cm industrial wind-driven roof turbine ventilator on weathered flashing apron. Ref: Sitapura & VKI industrial sheds, Jaipur."
+}

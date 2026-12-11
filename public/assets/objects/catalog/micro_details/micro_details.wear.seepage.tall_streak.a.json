@@ -1,0 +1,101 @@
+{
+  "id": "micro_details.wear.seepage.tall_streak.a",
+  "label": "Vertical Monsoon Seepage Streaks Decal (1.8m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.91,
+    1.805,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_seepage_streak_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "dark_monsoon",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "brown_silt",
+      "partColors": [
+        "#c4a88e"
+      ]
+    },
+    {
+      "name": "greenish_algae",
+      "partColors": [
+        "#a4b898"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.9,
+      0.0
+    ]
+  },
+  "notes": "Dark rainwater seepage streaks running 1.8m down a Jaipur plaster facade from a roof cornice joint. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

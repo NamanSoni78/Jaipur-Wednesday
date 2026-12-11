@@ -1,0 +1,174 @@
+{
+  "id": "micro_details.ground.bollard.twin_rope.b",
+  "label": "Twin Corner Bollards Linked by Slack Jute Rope (1.5m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ground_details",
+    "street",
+    "story",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.606,
+    0.835,
+    0.246
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#aea99e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/rope_jute_a",
+      "color": "#b69668",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_grey",
+      "partColors": [
+        "#aea99e",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d48494",
+        null
+      ]
+    },
+    {
+      "name": "yellow_painted",
+      "partColors": [
+        "#d8b038",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.115,
+        0.76
+      ],
+      "pos": [
+        -0.68,
+        0.38,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.1,
+        0.07
+      ],
+      "pos": [
+        -0.68,
+        0.795,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.118,
+        0.118,
+        0.05
+      ],
+      "pos": [
+        -0.68,
+        0.6,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.68,
+          0.6,
+          0.0
+        ],
+        [
+          -0.34,
+          0.44,
+          0.02
+        ],
+        [
+          0.0,
+          0.38,
+          0.03
+        ],
+        [
+          0.34,
+          0.44,
+          0.02
+        ],
+        [
+          0.68,
+          0.6,
+          0.0
+        ]
+      ],
+      "r": 0.012,
+      "seg": 5,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.115,
+        0.76
+      ],
+      "pos": [
+        -0.68,
+        0.38,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.115,
+        0.76
+      ],
+      "pos": [
+        -0.68,
+        0.38,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Pair of 82cm weathered concrete street-edge bollards spaced 1.36m apart and linked by a sagging coarse jute crowd/parking rope. Ref: Jaipur temples & bazaars."
+}

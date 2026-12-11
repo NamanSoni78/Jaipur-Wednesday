@@ -1,0 +1,153 @@
+{
+  "id": "micro_details.fixture.security.gate_photoeye.b",
+  "label": "Gate Pillar Infrared Photo-Eye Sensor",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "fixtures_small",
+    "security",
+    "emissive",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.065,
+    0.145,
+    0.114
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#282a2e",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "color": "#1a2026",
+      "roughness": 0.08,
+      "metalness": 0.1
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff2a1a",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_abs",
+      "partColors": [
+        "#282a2e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_grey",
+      "partColors": [
+        "#4c5056",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.12,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.022
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.055,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.046
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.122,
+        0.046
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.12,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.022
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.055,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.085,
+        0.046
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.12,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.022
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.08,
+      0.0
+    ]
+  },
+  "notes": "Compact black gate-pillar infrared safety beam sensor (5.5x12cm) for automated residential gates. Ref: Vaishali Nagar & Civil Lines Jaipur."
+}

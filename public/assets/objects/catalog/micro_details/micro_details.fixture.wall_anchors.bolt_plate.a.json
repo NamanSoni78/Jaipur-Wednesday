@@ -1,0 +1,153 @@
+{
+  "id": "micro_details.fixture.wall_anchors.bolt_plate.a",
+  "label": "Abandoned Galvanized 4-Bolt Wall Anchor Plate",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "fixtures_small",
+    "metal",
+    "weathered",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.19,
+    0.195,
+    0.096
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/painted_metal_chipped_a",
+      "color": "#78726a",
+      "roughness": 0.6,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/galvanized_metal_a",
+      "color": "#b4bac0",
+      "roughness": 0.48,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusted_steel",
+      "partColors": [
+        "#785240",
+        null
+      ]
+    },
+    {
+      "name": "painted_grey",
+      "partColors": [
+        "#788088",
+        null
+      ]
+    },
+    {
+      "name": "overpainted_pink",
+      "partColors": [
+        "#c9808e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.18,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.042
+      ],
+      "pos": [
+        -0.06,
+        0.155,
+        0.022
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.042
+      ],
+      "pos": [
+        -0.06,
+        0.045,
+        0.022
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.18,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.005
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.18,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.005
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.1,
+      0.0
+    ]
+  },
+  "notes": "18x18cm rusted steel baseplate with 4 protruding hex expansion anchor bolts left behind after removing an old shop sign or AC bracket. Ref: Jaipur commercial facades."
+}

@@ -1,0 +1,354 @@
+{
+  "id": "micro_details.utility.network_fiber.twin_cluster.b",
+  "label": "Twin ISP Fiber Distribution Boxes with Glowing LEDs",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "network",
+    "emissive",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.57,
+    0.725,
+    0.284
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#d8d6ce",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "color": "#33ee66",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#22dd55",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff2a1a",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#222428",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8c828",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/galvanized_metal_a",
+      "color": "#b8bec4",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "color": "#3399ff",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#2288ff",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "off_white",
+      "partColors": [
+        "#d8d6ce",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_pvc",
+      "partColors": [
+        "#a8aeb4",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#c8c0ac",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.38,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.012
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.28,
+        0.1
+      ],
+      "pos": [
+        -0.14,
+        0.53,
+        0.075
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "pos": [
+        -0.19,
+        0.61,
+        0.128
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "pos": [
+        -0.15,
+        0.61,
+        0.128
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "pos": [
+        0.1,
+        0.61,
+        0.128
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "pos": [
+        0.14,
+        0.61,
+        0.128
+      ],
+      "seg": 5,
+      "mat": 6
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.14,
+          0.39,
+          0.06
+        ],
+        [
+          0.0,
+          0.33,
+          0.08
+        ],
+        [
+          0.14,
+          0.39,
+          0.06
+        ]
+      ],
+      "r": 0.006,
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.18,
+          0.39,
+          0.05
+        ],
+        [
+          -0.18,
+          0.01,
+          0.02
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.18,
+          0.39,
+          0.05
+        ],
+        [
+          0.18,
+          0.01,
+          0.02
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.024
+      ],
+      "seg": 10,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.38,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.012
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.28,
+        0.1
+      ],
+      "pos": [
+        -0.14,
+        0.53,
+        0.075
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.024
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.38,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.012
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.28,
+        0.1
+      ],
+      "pos": [
+        -0.14,
+        0.53,
+        0.075
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.52,
+      0.0
+    ]
+  },
+  "notes": "Dual competing-ISP FTTH fiber enclosures mounted side-by-side on a Jaipur apartment wall with active green/red/blue LEDs, yellow jumper cord, and slack coil."
+}

@@ -1,0 +1,187 @@
+{
+  "id": "micro_details.utility.mcb_box.outdoor.a",
+  "label": "Outdoor Weatherproof MCB Breaker Box with LED",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "electrical",
+    "emissive",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.23,
+    0.395,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/painted_metal_chipped_a",
+      "color": "#c6c4bc",
+      "roughness": 0.62,
+      "metalness": 0.55
+    },
+    {
+      "color": "#38444e",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff2a1a",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#222428",
+      "roughness": 0.62,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_steel",
+      "partColors": [
+        "#c6c4bc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "slate_grey",
+      "partColors": [
+        "#7c848c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_blue",
+      "partColors": [
+        "#3b5d82",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.26,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.105
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        0.06,
+        0.34,
+        0.105
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.04
+      ],
+      "seg": 5,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.26,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.105
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.26,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.26,
+      0.0
+    ]
+  },
+  "notes": "Surface-mounted 4-way outdoor MCB circuit breaker enclosure (22x26cm) with smoked acrylic visor and glowing red power indicator. Ref: Jaipur AC/pump outdoor circuits."
+}

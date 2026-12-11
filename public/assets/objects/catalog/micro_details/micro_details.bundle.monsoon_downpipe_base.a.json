@@ -1,0 +1,454 @@
+{
+  "id": "micro_details.bundle.monsoon_downpipe_base.a",
+  "label": "Story Set: Monsoon Downpipe Discharge + Splash Stone + Grassy Drain",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "story_sets",
+    "bundle",
+    "roof_plumbing",
+    "ground_details",
+    "weathered",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.41,
+    1.93,
+    1.97
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#9ea4aa",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/insulation_tape_a",
+      "color": "#202226",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/sandstone_carved_a",
+      "color": "#d08478",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/cast_iron_pipe_a",
+      "color": "#464440",
+      "roughness": 0.8,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/grate_drain_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "micro_details/decal_mud_splash_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "micro_details/decal_algae_drip_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#4e7630",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "pvc_grey",
+      "partColors": [
+        "#8e9499",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_beige",
+      "partColors": [
+        "#b8b09c",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_painted",
+      "partColors": [
+        "#dcd5c5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_painted",
+      "partColors": [
+        "#d98998",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        1.55
+      ],
+      "pos": [
+        0.0,
+        1.15,
+        0.075
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.068,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.078
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.42,
+          0.075
+        ],
+        [
+          0.0,
+          0.22,
+          0.075
+        ],
+        [
+          0.0,
+          0.12,
+          0.24
+        ]
+      ],
+      "r": 0.055,
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.055,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.028,
+        0.34
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.82
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.032,
+        0.82
+      ],
+      "mat": 4,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.02
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.022
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.14
+      ],
+      "pos": [
+        0.22,
+        0.08,
+        0.68
+      ],
+      "mat": 7,
+      "rot": [
+        0.0,
+        25.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.14
+      ],
+      "pos": [
+        0.22,
+        0.08,
+        0.68
+      ],
+      "mat": 7,
+      "rot": [
+        0.0,
+        115.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        1.55
+      ],
+      "pos": [
+        0.0,
+        1.15,
+        0.075
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.068,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.078
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.42,
+          0.075
+        ],
+        [
+          0.0,
+          0.22,
+          0.075
+        ],
+        [
+          0.0,
+          0.12,
+          0.24
+        ]
+      ],
+      "r": 0.055,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.055,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.028,
+        0.34
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.82
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        1.55
+      ],
+      "pos": [
+        0.0,
+        1.15,
+        0.075
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.42,
+          0.075
+        ],
+        [
+          0.0,
+          0.22,
+          0.075
+        ],
+        [
+          0.0,
+          0.12,
+          0.24
+        ]
+      ],
+      "r": 0.055,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.055,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.028,
+        0.34
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.82
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.9,
+      0.0
+    ]
+  },
+  "notes": "Full monsoon street-drainage story bundle: tape-patched PVC downpipe, 45-degree discharge shoe, Jaipur sandstone splash block, slotted iron drain grate with sprouting weeds, algae streak, and mud splash."
+}

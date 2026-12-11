@@ -1,0 +1,252 @@
+{
+  "id": "micro_details.plumbing.vent.cast_cage.b",
+  "label": "Cast-Iron Rooftop Vent Stack with Bird-Guard Cap",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "roof_plumbing",
+    "rooftop",
+    "pipe",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.27,
+    1.605,
+    0.27
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/cast_iron_pipe_a",
+      "color": "#484644",
+      "roughness": 0.78,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#a86a50",
+      "roughness": 0.82,
+      "metalness": 0.5
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9e9b93",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_iron",
+      "partColors": [
+        "#444240",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#6b3c2c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_painted",
+      "partColors": [
+        "#dcd5c5",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.08,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        1.35
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.064,
+        0.064,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        1.37,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.05,
+          0.0
+        ],
+        [
+          0.075,
+          0.06
+        ],
+        [
+          0.068,
+          0.13
+        ],
+        [
+          0.035,
+          0.18
+        ],
+        [
+          0.0,
+          0.2
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.08,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        1.35
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.064,
+        0.064,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        1.37,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.05,
+          0.0
+        ],
+        [
+          0.075,
+          0.06
+        ],
+        [
+          0.068,
+          0.13
+        ],
+        [
+          0.035,
+          0.18
+        ],
+        [
+          0.0,
+          0.2
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.4,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.08,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        1.35
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Heritage 100mm cast-iron rooftop soil vent stack (1.6m tall) crowned with a domed bird-guard cage cap. Ref: Jaipur Old City & C-Scheme bungalows."
+}

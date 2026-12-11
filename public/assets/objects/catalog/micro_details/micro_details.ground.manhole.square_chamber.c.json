@@ -1,0 +1,169 @@
+{
+  "id": "micro_details.ground.manhole.square_chamber.c",
+  "label": "Square Inspection Chamber Cover with Lifting Handles",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ground_details",
+    "drainage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.69,
+    0.07,
+    0.69
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9a968e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#b4b0a8",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8a523a",
+      "roughness": 0.82,
+      "metalness": 0.52
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_cement",
+      "partColors": [
+        "#9a968e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "iron_lid",
+      "partColors": [
+        "#4c4a48",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_tile_infill",
+      "partColors": [
+        "#b46854",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.04,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.032,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        -0.2,
+        0.056,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.04,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.032,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.04,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.032,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "68x68cm steel-framed RCC residential sewer inspection chamber cover with twin rusted rebar lifting handles. Ref: Jaipur house courtyards & driveways."
+}

@@ -1,0 +1,229 @@
+{
+  "id": "micro_details.penetration.exhaust.cowl_round.rust",
+  "label": "Weathered Rusted Iron Circular Exhaust Hood",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_penetrations",
+    "ventilation",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    0.26,
+    0.2929
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8f553c",
+      "roughness": 0.8,
+      "metalness": 0.5
+    },
+    {
+      "tex": "micro_details/mesh_vent_screen_cutout",
+      "color": "#8e9398",
+      "roughness": 0.6,
+      "metalness": 0.5,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_rust",
+      "partColors": [
+        "#8f553c",
+        null
+      ]
+    },
+    {
+      "name": "faded_teal",
+      "partColors": [
+        "#4f7375",
+        null
+      ]
+    },
+    {
+      "name": "dark_iron",
+      "partColors": [
+        "#4c4946",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.115,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.012
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.16,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.068
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.03,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.075
+      ],
+      "mat": 0,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.068
+      ],
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.115,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.012
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.16,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.068
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.03,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.075
+      ],
+      "mat": 0,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.115,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.012
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.16,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.068
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.14,
+      0.0
+    ]
+  },
+  "notes": "200mm circular exterior wall exhaust cowl (rust) with rain-deflecting hood and bottom bird mesh. Ref: Jaipur flats & restaurants."
+}

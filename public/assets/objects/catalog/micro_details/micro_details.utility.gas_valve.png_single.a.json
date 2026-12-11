@@ -1,0 +1,193 @@
+{
+  "id": "micro_details.utility.gas_valve.png_single.a",
+  "label": "PNG Piped Gas Regulator & Valve Box (Yellow)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "gas",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.29,
+    0.735,
+    0.294
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/painted_metal_chipped_a",
+      "color": "#e2b424",
+      "roughness": 0.62,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/painted_metal_chipped_a",
+      "color": "#d9a81e",
+      "roughness": 0.62,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/copper_pipe_patina_a",
+      "color": "#b87852",
+      "roughness": 0.52,
+      "metalness": 0.72
+    },
+    {
+      "tex": "micro_details/hazard_stripe_a",
+      "color": "#ffffff",
+      "roughness": 0.65,
+      "metalness": 0.2
+    },
+    {
+      "color": "#c92a22",
+      "roughness": 0.5,
+      "metalness": 0.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "png_yellow",
+      "partColors": [
+        "#e2b424",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_ochre",
+      "partColors": [
+        "#c9a43c",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_steel",
+      "partColors": [
+        "#8c9298",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.142
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.42
+      ],
+      "pos": [
+        -0.05,
+        0.21,
+        0.045
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.26
+      ],
+      "pos": [
+        0.05,
+        0.29,
+        0.045
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.018,
+        0.025
+      ],
+      "pos": [
+        0.05,
+        0.36,
+        0.065
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.07
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        0.07
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.56,
+      0.0
+    ]
+  },
+  "notes": "Jaipur Torrent Gas-style yellow Piped Natural Gas (PNG) wall regulator box (28x34cm) with galvanized yellow riser, copper line, and red quarter-turn shutoff valve."
+}

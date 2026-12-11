@@ -1,0 +1,190 @@
+{
+  "id": "micro_details.utility.water_meter.wall_pvc.d",
+  "label": "Wall-Mounted PVC Water Meter Box with Dial Window",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "utility_boxes",
+    "water",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.29,
+    0.487,
+    0.318
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#3e6e9c",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/meter_dial_water_a",
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#9ea4aa",
+      "roughness": 0.58,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#3e6e9c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_pvc",
+      "partColors": [
+        "#8e9499",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cream_pvc",
+      "partColors": [
+        "#d4cfc2",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.232,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.3,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.232,
+        0.142
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.14,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.252,
+        0.154
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.052,
+        0.07
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.432,
+        0.07
+      ],
+      "seg": 6,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.232,
+        0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.3,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.232,
+        0.142
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.232,
+        0.07
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.22,
+      0.0
+    ]
+  },
+  "notes": "Modern molded polycarbonate/PVC wall-mounted water meter enclosure (28x34cm) with clear inspection dial face and vertical inlet/outlet risers. Ref: newer Jaipur flats."
+}

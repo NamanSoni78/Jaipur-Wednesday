@@ -1,0 +1,243 @@
+{
+  "id": "micro_details.ground.paving_crack.broken_pavers.c",
+  "label": "Broken Footpath Paver Patch with Moss & Weeds",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "ground_details",
+    "weathered",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.87,
+    0.1943,
+    0.69
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/moss_weed_ground_a",
+      "color": "#4d6634",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9c8a7c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#527a34",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_paver",
+      "partColors": [
+        null,
+        "#9c9890",
+        null
+      ]
+    },
+    {
+      "name": "red_paver",
+      "partColors": [
+        null,
+        "#a86252",
+        null
+      ]
+    },
+    {
+      "name": "yellow_paver",
+      "partColors": [
+        null,
+        "#bda064",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.03,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.0243,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        -0.26,
+        0.0343,
+        0.18
+      ],
+      "mat": 1,
+      "rot": [
+        2.0,
+        6.0,
+        -3.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        0.24,
+        0.0313,
+        -0.16
+      ],
+      "mat": 1,
+      "rot": [
+        -2.0,
+        -8.0,
+        2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        0.02,
+        0.0333,
+        0.2
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        14.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.16
+      ],
+      "pos": [
+        -0.05,
+        0.1093,
+        -0.05
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.16
+      ],
+      "pos": [
+        -0.05,
+        0.1093,
+        -0.05
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.15,
+        0.13
+      ],
+      "pos": [
+        0.26,
+        0.0943,
+        0.1
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.15,
+        0.13
+      ],
+      "pos": [
+        0.26,
+        0.0943,
+        0.1
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        110.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.03,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.0243,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.03,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.0243,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Missing and tilted interlocking concrete footpath paver blocks exposing mossy sand bed and wild grass weeds. Ref: Jaipur sidewalks."
+}

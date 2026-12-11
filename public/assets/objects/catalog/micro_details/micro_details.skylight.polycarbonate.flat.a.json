@@ -1,0 +1,191 @@
+{
+  "id": "micro_details.skylight.polycarbonate.flat.a",
+  "label": "Corrugated Polycarbonate Roof Skylight Sheet (1.5m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "skylights",
+    "rooftop",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.55,
+    0.089,
+    1.13
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/polycarbonate_sheet_a",
+      "color": "#d8e6ea",
+      "roughness": 0.28,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.68,
+      "side": "double"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#7a685e",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_dusty",
+      "partColors": [
+        "#d8e6ea",
+        null
+      ]
+    },
+    {
+      "name": "sky_blue",
+      "partColors": [
+        "#78b8d6",
+        null
+      ]
+    },
+    {
+      "name": "green_tint",
+      "partColors": [
+        "#7eb894",
+        null
+      ]
+    },
+    {
+      "name": "amber_yellowed",
+      "partColors": [
+        "#d8c488",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        -0.52
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        1.08
+      ],
+      "pos": [
+        -0.72,
+        0.04,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.018,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        -0.52
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.018,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        -0.52
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.018,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "Translucent corrugated polycarbonate daylight roof sheet (1.54x1.12m) screwed onto mild-steel angle purlins. Ref: Jaipur terrace utility sheds."
+}

@@ -1,0 +1,149 @@
+{
+  "id": "micro_details.wear.paint.peel_dado.b",
+  "label": "Horizontal Peeling Dado Paint Border (2.2m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    2.19,
+    0.525,
+    0.054
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_paint_peel_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e498a6"
+      ]
+    },
+    {
+      "name": "indigo_peel",
+      "partColors": [
+        "#6a84a8"
+      ]
+    },
+    {
+      "name": "ochre_peel",
+      "partColors": [
+        "#dab262"
+      ]
+    },
+    {
+      "name": "whitewash",
+      "partColors": [
+        "#ede7d8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.15,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.48
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        0.022
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.15,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.48
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        0.022
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.15,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.48
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        0.022
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.26,
+      0.0
+    ]
+  },
+  "notes": "2.2m wide blistered paint strip peeling along a damp lower wall dado line. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

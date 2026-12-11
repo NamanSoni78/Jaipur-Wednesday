@@ -1,0 +1,248 @@
+{
+  "id": "micro_details.plumbing.downpipe.elbow.right",
+  "label": "Downpipe Offset Swan-Neck Elbow (Right Shift)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "roof_plumbing",
+    "exterior",
+    "pipe",
+    "class:default"
+  ],
+  "bbox": [
+    0.864,
+    1.167,
+    0.294
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#9aa0a6",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#a86a50",
+      "roughness": 0.82,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "pvc_grey",
+      "partColors": [
+        "#8e9499",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_beige",
+      "partColors": [
+        "#b8b09c",
+        null
+      ]
+    },
+    {
+      "name": "chuna_painted",
+      "partColors": [
+        "#dcd5c5",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_painted",
+      "partColors": [
+        "#d98998",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.057,
+          0.075
+        ],
+        [
+          0.0,
+          0.337,
+          0.075
+        ],
+        [
+          0.36,
+          0.737,
+          0.075
+        ],
+        [
+          0.36,
+          1.107,
+          0.075
+        ]
+      ],
+      "r": 0.055,
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.067,
+        0.067,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.337,
+        0.075
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.067,
+        0.067,
+        0.07
+      ],
+      "pos": [
+        0.36,
+        0.737,
+        0.075
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.032,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.197,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.063,
+        0.063,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.197,
+        0.075
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.057,
+          0.075
+        ],
+        [
+          0.0,
+          0.337,
+          0.075
+        ],
+        [
+          0.36,
+          0.737,
+          0.075
+        ],
+        [
+          0.36,
+          1.107,
+          0.075
+        ]
+      ],
+      "r": 0.055,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.067,
+        0.067,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.337,
+        0.075
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.067,
+        0.067,
+        0.07
+      ],
+      "pos": [
+        0.36,
+        0.737,
+        0.075
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.057,
+          0.075
+        ],
+        [
+          0.0,
+          0.337,
+          0.075
+        ],
+        [
+          0.36,
+          0.737,
+          0.075
+        ],
+        [
+          0.36,
+          1.107,
+          0.075
+        ]
+      ],
+      "r": 0.055,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.5,
+      0.0
+    ]
+  },
+  "notes": "110mm PVC rainwater downpipe 45-degree swan-neck offset shifting 36cm right around facade pilasters. Ref: Jaipur bazaar side walls."
+}

@@ -1,0 +1,234 @@
+{
+  "id": "micro_details.plumbing.spout.stub.iron",
+  "label": "Cast-Iron Roof Scupper Spout Pipe",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "roof_plumbing",
+    "exterior",
+    "pipe",
+    "class:default"
+  ],
+  "bbox": [
+    0.25,
+    0.635,
+    0.8393
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/cast_iron_pipe_a",
+      "color": "#484644",
+      "roughness": 0.78,
+      "metalness": 0.55
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9e9b93",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/decal_algae_drip_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "dark_iron",
+      "partColors": [
+        "#42403e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#6b3c2c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_pink",
+      "partColors": [
+        "#c77888",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.22,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.2
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        98.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.056,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.05
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        98.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.22,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.2
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        98.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.056,
+        0.056,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.05
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        98.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.22,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.2
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        98.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.52,
+      0.0
+    ]
+  },
+  "notes": "Simple iron roof terrace drain spout projecting 38cm through parapet wall with hand-packed cement collar and algae drip decal (2cm offset). Ref: modern Jaipur flat roofs."
+}

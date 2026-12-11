@@ -1,0 +1,189 @@
+{
+  "id": "micro_details.fixture.door_number.brass_bevel.b",
+  "label": "Beveled Solid Brass House Number Plate",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "fixtures_small",
+    "brass",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.27,
+    0.165,
+    0.07
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#5e3a22",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/copper_pipe_patina_a",
+      "color": "#d4ad42",
+      "roughness": 0.32,
+      "metalness": 0.88
+    },
+    {
+      "tex": "micro_details/door_number_plate_a",
+      "color": "#f2d898",
+      "roughness": 0.35,
+      "metalness": 0.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "polished_brass",
+      "partColors": [
+        null,
+        "#d4ad42",
+        null
+      ]
+    },
+    {
+      "name": "antique_bronze",
+      "partColors": [
+        null,
+        "#8f6f36",
+        null
+      ]
+    },
+    {
+      "name": "oxidized_copper",
+      "partColors": [
+        null,
+        "#9c6244",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.14,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.1,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.026
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        -0.105,
+        0.09,
+        0.022
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.14,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.1,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.14,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.1,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.09,
+      0.0
+    ]
+  },
+  "notes": "Teak-backed solid brass beveled Jaipur residential number plate (26x14cm) with oxidized lettering. Ref: Civil Lines & Tilak Nagar bungalows."
+}

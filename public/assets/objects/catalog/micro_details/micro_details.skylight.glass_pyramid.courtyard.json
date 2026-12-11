@@ -1,0 +1,305 @@
+{
+  "id": "micro_details.skylight.glass_pyramid.courtyard",
+  "label": "Haveli Courtyard Glass Pyramid Skylight (1.8m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "skylights",
+    "rooftop",
+    "heritage",
+    "glass",
+    "class:detail"
+  ],
+  "bbox": [
+    2.53,
+    1.185,
+    2.53
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#cbbba4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/painted_metal_chipped_a",
+      "color": "#3b444c",
+      "roughness": 0.6,
+      "metalness": 0.58
+    },
+    {
+      "color": "#aed0dc",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.45,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_grey",
+      "partColors": [
+        null,
+        "#6c737a",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        null,
+        "#3f7f86",
+        null
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "rust_maroon",
+      "partColors": [
+        null,
+        "#7a3028",
+        null
+      ]
+    },
+    {
+      "name": "mustard_ochre",
+      "partColors": [
+        null,
+        "#c89a38",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.22,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.05,
+        1.88
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        1.26,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.18,
+        0.05
+      ],
+      "pos": [
+        -0.45,
+        0.67,
+        -0.45
+      ],
+      "mat": 1,
+      "rot": [
+        38.0,
+        0.0,
+        -38.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.18,
+        0.05
+      ],
+      "pos": [
+        -0.45,
+        0.67,
+        0.45
+      ],
+      "mat": 1,
+      "rot": [
+        -38.0,
+        0.0,
+        -38.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.035,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        -0.51
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        1.06
+      ],
+      "pos": [
+        -0.51,
+        0.62,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.09,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.22,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.05,
+        1.88
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        1.26,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.22,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        1.26,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "1.8x1.8m steel-framed glazed pyramid covering an interior courtyard lightwell, with horizontal muntin ring and finial cap. Ref: renovated Jaipur havelis."
+}

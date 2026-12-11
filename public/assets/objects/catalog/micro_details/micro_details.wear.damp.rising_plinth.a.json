@@ -1,0 +1,101 @@
+{
+  "id": "micro_details.wear.damp.rising_plinth.a",
+  "label": "Rising Damp Plinth Wall Band (2.2m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    2.21,
+    0.855,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_damp_patch_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "wet_dark",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "salty_grey",
+      "partColors": [
+        "#d2cfc6"
+      ]
+    },
+    {
+      "name": "moss_base",
+      "partColors": [
+        "#b4c4a2"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.425,
+      0.0
+    ]
+  },
+  "notes": "Capillary rising damp staining the bottom 85cm of a Jaipur street-level plaster wall with salty white tide-mark. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}

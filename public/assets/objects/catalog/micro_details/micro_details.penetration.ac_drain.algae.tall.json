@@ -1,0 +1,226 @@
+{
+  "id": "micro_details.penetration.ac_drain.algae.tall",
+  "label": "AC Condensate Drain Pipe with Long Algae Drip Trail (2.2m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_penetrations",
+    "ac",
+    "weathered",
+    "decal",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.43,
+    2.185,
+    0.314
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/pvc_pipe_weathered_a",
+      "color": "#b8b4aa",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/cement_patch_a",
+      "color": "#9e9b93",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "micro_details/decal_algae_drip_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "pvc_grey",
+      "partColors": [
+        "#8e9499",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_beige",
+      "partColors": [
+        "#b8b09c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_painted",
+      "partColors": [
+        "#dcd5c5",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_painted",
+      "partColors": [
+        "#d98998",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          2.12,
+          0.015
+        ],
+        [
+          0.0,
+          2.12,
+          0.09
+        ],
+        [
+          0.0,
+          1.88,
+          0.075
+        ],
+        [
+          0.0,
+          1.78,
+          0.14
+        ]
+      ],
+      "r": 0.012,
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        2.06
+      ],
+      "pos": [
+        0.0,
+        1.03,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          2.12,
+          0.015
+        ],
+        [
+          0.0,
+          2.12,
+          0.09
+        ],
+        [
+          0.0,
+          1.88,
+          0.075
+        ],
+        [
+          0.0,
+          1.78,
+          0.14
+        ]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        2.06
+      ],
+      "pos": [
+        0.0,
+        1.03,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.12,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        2.12,
+        0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        2.06
+      ],
+      "pos": [
+        0.0,
+        1.03,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      2.12,
+      0.0
+    ]
+  },
+  "notes": "Dripping split-AC 25mm condensate hose with vivid green algae and moss wall streak decal (2.2m tall, 2cm wall offset standard to prevent z-fighting). Ref: Jaipur summer AC facades."
+}

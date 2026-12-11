@@ -1,0 +1,96 @@
+{
+  "id": "micro_details.wear.boot_scuff.door_row.a",
+  "label": "Doorway Kick-Zone Boot Scuff Row Decal (1.1m)",
+  "category": "micro_details",
+  "tags": [
+    "micro_details",
+    "wall_wear",
+    "decal",
+    "exterior",
+    "story",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.11,
+    0.425,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "micro_details/decal_boot_scuff_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_rubber",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_brown_scuff",
+      "partColors": [
+        "#b8a898"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0.0,
+      0.21,
+      0.0
+    ]
+  },
+  "notes": "Horizontal cluster of dark rubber shoe & sandal heel scuff marks along the lower 40cm of a shop/house doorway wall. Decal standard: z=+0.02m (2cm offset) with alphaTest=0.5, side=double for zero z-fighting."
+}
