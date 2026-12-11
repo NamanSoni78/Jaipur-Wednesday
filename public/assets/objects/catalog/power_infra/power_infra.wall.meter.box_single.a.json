@@ -1,0 +1,216 @@
+{
+  "id": "power_infra.wall.meter.box_single.a",
+  "label": "Tamper-Proof Single Meter Enclosure Box",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "meter",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.315,
+    0.39,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/feeder_paint_a",
+      "color": "#929ca0",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "power_infra/meter_face_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05
+    },
+    {
+      "color": "#a8c4d8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a9298",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8cc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4e6e58",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.38,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.22,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.08
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.15,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.124
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.164
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.06,
+        0.03
+      ],
+      "pos": [
+        0.14,
+        0.19,
+        0.16
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.38,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.22,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.08
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.38,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.19,
+      0.0
+    ]
+  },
+  "notes": "JVVNL outdoor tamper-proof steel/polycarbonate single-meter box with viewing window and padlock hasp."
+}

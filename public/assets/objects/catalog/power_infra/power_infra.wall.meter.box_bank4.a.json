@@ -1,0 +1,387 @@
+{
+  "id": "power_infra.wall.meter.box_bank4.a",
+  "label": "4-Meter Residential Apartment Wall Panel",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "meter",
+    "residential",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.97,
+    0.857,
+    0.473
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/feeder_paint_a",
+      "color": "#929ca0",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "power_infra/meter_face_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a9298",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8cc",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4e6e58",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.72,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.1
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.81,
+        0.11
+      ],
+      "mat": 2,
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.09
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.14,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.185
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.26,
+        0.06
+      ],
+      "pos": [
+        -0.33,
+        0.48,
+        0.19
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.23
+      ],
+      "pos": [
+        -0.33,
+        0.48,
+        0.224
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.18
+      ],
+      "pos": [
+        -0.33,
+        0.24,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.26,
+        0.06
+      ],
+      "pos": [
+        -0.11,
+        0.48,
+        0.19
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.23
+      ],
+      "pos": [
+        -0.11,
+        0.48,
+        0.224
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.18
+      ],
+      "pos": [
+        -0.11,
+        0.24,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.26,
+        0.06
+      ],
+      "pos": [
+        0.11,
+        0.48,
+        0.19
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.23
+      ],
+      "pos": [
+        0.11,
+        0.48,
+        0.224
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.18
+      ],
+      "pos": [
+        0.11,
+        0.24,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.26,
+        0.06
+      ],
+      "pos": [
+        0.33,
+        0.48,
+        0.19
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.23
+      ],
+      "pos": [
+        0.33,
+        0.48,
+        0.224
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.18
+      ],
+      "pos": [
+        0.33,
+        0.24,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.72,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.1
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.09
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.72,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.1
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.44,
+      0.0
+    ]
+  },
+  "notes": "Multi-tenant Jaipur apartment 4-meter galvanized steel exterior meter board with lower busbar chamber and rain hood."
+}

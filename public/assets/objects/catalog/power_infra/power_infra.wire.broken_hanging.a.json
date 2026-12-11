@@ -1,0 +1,257 @@
+{
+  "id": "power_infra.wire.broken_hanging.a",
+  "label": "Blackout Snapped Overhead Wire (Dangling Hazard)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wire",
+    "broken",
+    "hazard",
+    "prop",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    2.836,
+    4.576,
+    0.396
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "color": "#b87333",
+      "roughness": 0.35,
+      "metalness": 0.88
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_black",
+      "partColors": [
+        "#26282a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_charcoal",
+      "partColors": [
+        "#3e4042",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_aluminum",
+      "partColors": [
+        "#8a9096",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_brown_soot",
+      "partColors": [
+        "#362e2a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.4,
+          4.553,
+          0.0
+        ],
+        [
+          -0.8,
+          3.803,
+          0.05
+        ],
+        [
+          -0.35,
+          2.653,
+          0.12
+        ],
+        [
+          -0.12,
+          1.403,
+          0.08
+        ],
+        [
+          0.08,
+          0.503,
+          0.18
+        ],
+        [
+          0.22,
+          0.093,
+          0.05
+        ],
+        [
+          0.05,
+          0.013,
+          -0.14
+        ],
+        [
+          -0.15,
+          0.033,
+          0.02
+        ]
+      ],
+      "r": 0.013,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.012,
+        0.1
+      ],
+      "pos": [
+        -0.17,
+        0.043,
+        0.04
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        35.0,
+        0.0,
+        50.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.4,
+          4.553,
+          0.0
+        ],
+        [
+          -0.8,
+          3.803,
+          0.05
+        ],
+        [
+          -0.35,
+          2.653,
+          0.12
+        ],
+        [
+          -0.12,
+          1.403,
+          0.08
+        ],
+        [
+          0.08,
+          0.503,
+          0.18
+        ],
+        [
+          0.22,
+          0.093,
+          0.05
+        ],
+        [
+          0.05,
+          0.013,
+          -0.14
+        ],
+        [
+          -0.15,
+          0.033,
+          0.02
+        ]
+      ],
+      "r": 0.013,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.4,
+          4.553,
+          0.0
+        ],
+        [
+          -0.8,
+          3.803,
+          0.05
+        ],
+        [
+          -0.35,
+          2.653,
+          0.12
+        ],
+        [
+          -0.12,
+          1.403,
+          0.08
+        ],
+        [
+          0.08,
+          0.503,
+          0.18
+        ],
+        [
+          0.22,
+          0.093,
+          0.05
+        ],
+        [
+          0.05,
+          0.013,
+          -0.14
+        ],
+        [
+          -0.15,
+          0.033,
+          0.02
+        ]
+      ],
+      "r": 0.013,
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "topAnchor": [
+      -1.4,
+      4.553,
+      0.0
+    ],
+    "groundTip": [
+      -0.15,
+      0.033,
+      0.02
+    ]
+  },
+  "notes": "Snapped overhead power wire dangling 4.6m down to a coiled ground tip with exposed copper core — monsoon storm / blackout environmental storytelling prop."
+}

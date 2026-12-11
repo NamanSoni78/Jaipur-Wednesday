@@ -1,0 +1,231 @@
+{
+  "id": "power_infra.wire.kunda_hook.a",
+  "label": "Overhead Illegal Tap Wire Hook ('Kunda')",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wire",
+    "prop",
+    "kunda",
+    "alley",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.928,
+    2.707,
+    0.528
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/wood_pole_a",
+      "color": "#a8926a",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "color": "#b87333",
+      "roughness": 0.35,
+      "metalness": 0.88
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_black",
+      "partColors": [
+        null,
+        null,
+        "#26282a"
+      ]
+    },
+    {
+      "name": "dusty_charcoal",
+      "partColors": [
+        null,
+        null,
+        "#3e4042"
+      ]
+    },
+    {
+      "name": "aged_aluminum",
+      "partColors": [
+        null,
+        null,
+        "#8a9096"
+      ]
+    },
+    {
+      "name": "dark_brown_soot",
+      "partColors": [
+        null,
+        null,
+        "#362e2a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        1.199,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -6.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.12,
+          2.369,
+          0.0
+        ],
+        [
+          0.16,
+          2.629,
+          0.0
+        ],
+        [
+          0.28,
+          2.689,
+          0.0
+        ],
+        [
+          0.34,
+          2.569,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.16,
+          2.589,
+          0.0
+        ],
+        [
+          0.05,
+          1.749,
+          0.1
+        ],
+        [
+          -0.15,
+          0.849,
+          0.18
+        ],
+        [
+          -0.45,
+          0.009,
+          0.25
+        ]
+      ],
+      "r": 0.009,
+      "seg": 3,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        1.199,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -6.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.16,
+          2.589,
+          0.0
+        ],
+        [
+          0.05,
+          1.749,
+          0.1
+        ],
+        [
+          -0.15,
+          0.849,
+          0.18
+        ],
+        [
+          -0.45,
+          0.009,
+          0.25
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        1.199,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -6.0
+      ]
+    }
+  ],
+  "anchors": {
+    "hookTop": [
+      0.28,
+      2.689,
+      0.0
+    ]
+  },
+  "notes": "Classic North Indian street realism detail: makeshift bamboo-mounted metal J-hook ('kunda') with trailing black tap cable."
+}

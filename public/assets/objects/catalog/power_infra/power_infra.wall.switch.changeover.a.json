@@ -1,0 +1,226 @@
+{
+  "id": "power_infra.wall.switch.changeover.a",
+  "label": "Manual Mains/Generator Changeover Switch Box",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "switch",
+    "generator",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.496,
+    0.37,
+    0.434
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/feeder_paint_a",
+      "color": "#6e7e86",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a9298",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd8cc",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_green",
+      "partColors": [
+        "#4e6e58",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.36,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.34,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.185
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.16,
+          0.2,
+          0.09
+        ],
+        [
+          0.23,
+          0.2,
+          0.09
+        ],
+        [
+          0.23,
+          0.1,
+          0.18
+        ]
+      ],
+      "r": 0.013,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.13,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.2
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        -0.08,
+        0.3,
+        0.2
+      ],
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.36,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.34,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.185
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.36,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.09
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.18,
+      0.0
+    ]
+  },
+  "notes": "63A manual I-0-II mains-to-DG changeover switch enclosure with side lever handle and red mains-on indicator lamp."
+}

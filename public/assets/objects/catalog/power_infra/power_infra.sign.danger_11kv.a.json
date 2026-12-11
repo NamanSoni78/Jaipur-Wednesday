@@ -1,0 +1,216 @@
+{
+  "id": "power_infra.sign.danger_11kv.a",
+  "label": "11000V Danger Skull Warning Plate (JVVNL)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "sign",
+    "danger",
+    "11kv",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.29,
+    0.27,
+    0.09
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/danger_11kv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        null,
+        "#c6ccd0"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        null,
+        "#8a9096"
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        null,
+        "#8e6248"
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        null,
+        "#3d5e45"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.26,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.25,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.26,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.26,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        -0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mountBack": [
+      0.0,
+      0.13,
+      -0.04
+    ]
+  },
+  "notes": "IS-2551 standard 250x250mm vitreous enameled yellow/red 'DANGER 11000 VOLTS' skull-and-crossbones plate with galvanized pole straps."
+}

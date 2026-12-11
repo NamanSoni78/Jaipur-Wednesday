@@ -1,0 +1,298 @@
+{
+  "id": "power_infra.telecom.pole.street_smart.a",
+  "label": "8.3m Smart-City 5G Small-Cell Monopole",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "5g",
+    "pole",
+    "modern",
+    "night",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.53,
+    8.31,
+    0.53
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#4c565e",
+      "roughness": 0.55,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#44ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd44",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3c5e44",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c47486",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#7c848a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#8c6248",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.2,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.16,
+        6.8
+      ],
+      "pos": [
+        0.0,
+        3.6,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.24,
+        1.45
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        7.55,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        8.21,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.015
+      ],
+      "pos": [
+        0.0,
+        1.45,
+        0.235
+      ],
+      "seg": 4,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.2,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.16,
+        6.8
+      ],
+      "pos": [
+        0.0,
+        3.6,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.24,
+        1.45
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        7.55,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.2,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.16,
+        6.8
+      ],
+      "pos": [
+        0.0,
+        3.6,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.24,
+        1.45
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "radomeTop": [
+      0.0,
+      8.3,
+      0.0
+    ]
+  },
+  "notes": "Modern Jaipur Smart City / JLN Marg 8.3m slim 5G small-cell street monopole with base battery shroud and top cylindrical radome."
+}

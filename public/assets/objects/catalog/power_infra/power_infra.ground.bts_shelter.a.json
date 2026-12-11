@@ -1,0 +1,316 @@
+{
+  "id": "power_infra.ground.bts_shelter.a",
+  "label": "Telecom BTS Air-Conditioned Equipment Shelter Cabin",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "telecom",
+    "bts",
+    "shelter",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.74,
+    2.73,
+    2.55
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#dcdad2",
+      "roughness": 0.55,
+      "metalness": 0.55
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/louvre_vent_a",
+      "color": "#9ca2a6",
+      "roughness": 0.55,
+      "metalness": 0.6
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "bts_offwhite",
+      "partColors": [
+        "#dcdad2",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indus_grey",
+      "partColors": [
+        "#a4aab0",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sandstone_beige",
+      "partColors": [
+        "#cabaa0",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_green",
+      "partColors": [
+        "#5a7862",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.25,
+        2.5
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.35,
+        2.3
+      ],
+      "pos": [
+        0.0,
+        1.425,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.24,
+        0.12,
+        2.54
+      ],
+      "pos": [
+        0.0,
+        2.66,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        1.98,
+        0.04
+      ],
+      "pos": [
+        -0.55,
+        1.24,
+        1.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.24
+      ],
+      "pos": [
+        -0.55,
+        1.55,
+        1.185
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.62,
+        0.84
+      ],
+      "pos": [
+        1.68,
+        1.05,
+        -0.45
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.52
+      ],
+      "pos": [
+        1.865,
+        1.05,
+        -0.45
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.62,
+        0.84
+      ],
+      "pos": [
+        1.68,
+        1.05,
+        0.55
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.52
+      ],
+      "pos": [
+        1.865,
+        1.05,
+        0.55
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.45,
+        0.72
+      ],
+      "pos": [
+        -1.64,
+        2.05,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.25,
+        2.5
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.35,
+        2.3
+      ],
+      "pos": [
+        0.0,
+        1.425,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.25,
+        2.5
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.35,
+        2.3
+      ],
+      "pos": [
+        0.0,
+        1.425,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "door": [
+      -0.55,
+      0.25,
+      1.18
+    ],
+    "cableHood": [
+      -1.78,
+      2.05,
+      0.0
+    ]
+  },
+  "notes": "Standard Indus/ATC/Jio 3.0m x 2.3m x 2.7m prefab insulated BTS telecom equipment shelter with twin side split-AC condensers and coaxial cable entry hood."
+}

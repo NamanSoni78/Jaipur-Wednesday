@@ -1,0 +1,208 @@
+{
+  "id": "power_infra.wall.fiber.nap_box.a",
+  "label": "Outdoor FTTH Fiber Terminal / NAP Splitter Box",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "telecom",
+    "fiber",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.285,
+    0.455,
+    0.266
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#282c30",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/fiber_tag_a",
+      "color": "#f06818",
+      "roughness": 0.48,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_black",
+      "partColors": [
+        "#282c30",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jio_grey",
+      "partColors": [
+        "#6c7278",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "airtel_white",
+      "partColors": [
+        "#d4d6d2",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.32,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.055
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.33,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.115
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.14,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        0.128
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.06,
+        0.03
+      ],
+      "pos": [
+        0.125,
+        0.28,
+        0.11
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.14
+      ],
+      "pos": [
+        -0.07,
+        0.07,
+        0.055
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.14
+      ],
+      "pos": [
+        -0.025,
+        0.07,
+        0.055
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.32,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.055
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.33,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.115
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.32,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.055
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.28,
+      0.0
+    ]
+  },
+  "notes": "16-port outdoor FTTH Network Access Point (NAP) optical splitter box (JioFiber/Airtel Xstream style) with orange OFC label and drop cable pigtails."
+}

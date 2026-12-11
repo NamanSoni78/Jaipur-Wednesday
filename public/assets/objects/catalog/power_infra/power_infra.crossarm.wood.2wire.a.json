@@ -1,0 +1,205 @@
+{
+  "id": "power_infra.crossarm.wood.2wire.a",
+  "label": "Weathered Wooden 2-Wire Crossarm with Braces",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "crossarm",
+    "wood",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.11,
+    0.51,
+    0.15
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/wood_pole_a",
+      "color": "#9a8670",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#d6cec6",
+      "roughness": 0.8,
+      "metalness": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "creosote_brown",
+      "partColors": [
+        "#8a725a",
+        null
+      ]
+    },
+    {
+      "name": "aged_grey",
+      "partColors": [
+        "#868076",
+        null
+      ]
+    },
+    {
+      "name": "dark_tar",
+      "partColors": [
+        "#5c4a3c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.09,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.36,
+          0.4,
+          0.0
+        ],
+        [
+          0.0,
+          0.04,
+          0.0
+        ]
+      ],
+      "r": 0.014,
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.08,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.09,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.08,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.09,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.14,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "pinL": [
+      -0.46,
+      0.48,
+      0.0
+    ],
+    "pinR": [
+      0.46,
+      0.48,
+      0.0
+    ]
+  },
+  "notes": "1.1m creosote timber 2-wire LT/telephone crossarm with flat iron diagonal V-braces and pole clamp collar."
+}

@@ -1,0 +1,576 @@
+{
+  "id": "power_infra.telecom.tower.rooftop_pole_6m.a",
+  "label": "6.4m Rooftop Guyed Tubular Mobile Mast",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "tower",
+    "rooftop",
+    "skyline",
+    "night",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.77,
+    6.495,
+    3.288
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e4e2dc",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3c5e44",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c47486",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#7c848a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#8c6248",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.06,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.095,
+        5.8
+      ],
+      "pos": [
+        0.0,
+        2.95,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        6.1,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.065
+      ],
+      "pos": [
+        0.0,
+        6.42,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        1.8,
+        0.04,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          1.8,
+          0.08,
+          0.0
+        ],
+        [
+          0.0,
+          4.4,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        -0.9,
+        0.04,
+        1.5588
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.9,
+          0.08,
+          1.5588
+        ],
+        [
+          0.0,
+          4.4,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        -0.9,
+        0.04,
+        -1.5588
+      ],
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.9,
+          0.08,
+          -1.5588
+        ],
+        [
+          0.0,
+          4.4,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.34,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        5.2,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.25,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        5.2,
+        0.48
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          5.2,
+          0.0
+        ],
+        [
+          0.0,
+          5.2,
+          0.408
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.25,
+        0.12
+      ],
+      "pos": [
+        0.4157,
+        5.2,
+        -0.24
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        120.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          5.2,
+          0.0
+        ],
+        [
+          0.3533,
+          5.2,
+          -0.204
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.25,
+        0.12
+      ],
+      "pos": [
+        -0.4157,
+        5.2,
+        -0.24
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        240.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          5.2,
+          0.0
+        ],
+        [
+          -0.3533,
+          5.2,
+          -0.204
+        ]
+      ],
+      "r": 0.02,
+      "seg": 3,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.06,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.095,
+        5.8
+      ],
+      "pos": [
+        0.0,
+        2.95,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.34,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        5.2,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.25,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        5.2,
+        0.48
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.25,
+        0.12
+      ],
+      "pos": [
+        0.4157,
+        5.2,
+        -0.24
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        120.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.25,
+        0.12
+      ],
+      "pos": [
+        -0.4157,
+        5.2,
+        -0.24
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        240.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.55,
+        0.06,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.095,
+        5.8
+      ],
+      "pos": [
+        0.0,
+        2.95,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.25,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        5.2,
+        0.48
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.25,
+        0.12
+      ],
+      "pos": [
+        0.4157,
+        5.2,
+        -0.24
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        120.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.25,
+        0.12
+      ],
+      "pos": [
+        -0.4157,
+        5.2,
+        -0.24
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        240.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "beacon": [
+      0.0,
+      6.42,
+      0.0
+    ]
+  },
+  "notes": "Lightweight 6.4m rooftop guyed single-pipe cellular mast with 3 tensioned guy wires, 3 sector panels, and top red beacon."
+}

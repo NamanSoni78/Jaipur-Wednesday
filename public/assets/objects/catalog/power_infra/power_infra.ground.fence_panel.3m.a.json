@@ -1,0 +1,430 @@
+{
+  "id": "power_infra.ground.fence_panel.3m.a",
+  "label": "Substation Chain-Link Fence Panel with 11kV Sign (3m)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "substation",
+    "fence",
+    "danger",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    3.21,
+    2.419,
+    0.506
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/chainlink_fence_cutout",
+      "color": "#adb4b8",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/barbed_wire_cutout",
+      "color": "#a69c92",
+      "roughness": 0.72,
+      "metalness": 0.55,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/danger_11kv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_silver",
+      "partColors": [
+        "#b8c0c4",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_steel",
+      "partColors": [
+        "#8c684e",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#42644c",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#72787c",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.24
+      ],
+      "pos": [
+        -1.48,
+        0.09,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.05,
+        0.055
+      ],
+      "pos": [
+        -1.48,
+        1.05,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.95,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.42,
+        0.04
+      ],
+      "pos": [
+        -1.48,
+        2.22,
+        0.12
+      ],
+      "mat": 0,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.96,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.12
+      ],
+      "mat": 2,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        1.38,
+        0.025
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.24
+      ],
+      "pos": [
+        -1.48,
+        0.09,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.05,
+        0.055
+      ],
+      "pos": [
+        -1.48,
+        1.05,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.95,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.96,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        2.22,
+        0.12
+      ],
+      "mat": 2,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.18,
+        0.24
+      ],
+      "pos": [
+        -1.48,
+        0.09,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.05,
+        0.055
+      ],
+      "pos": [
+        -1.48,
+        1.05,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "postL": [
+      -1.48,
+      0.005,
+      0.0
+    ],
+    "postR": [
+      1.48,
+      0.005,
+      0.0
+    ]
+  },
+  "notes": "3.0m substation perimeter chain-link bay with mid-rail, barbed-wire cranked top, and centered 11000V skull danger sign."
+}

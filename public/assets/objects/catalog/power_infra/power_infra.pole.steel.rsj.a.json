@@ -1,0 +1,293 @@
+{
+  "id": "power_infra.pole.steel.rsj.a",
+  "label": "RSJ Rail-Section H-Beam Steel Pole (9.5m)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "pole",
+    "steel",
+    "rsj",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.39,
+    9.54,
+    0.39
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#d6cec6",
+      "roughness": 0.8,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/danger_11kv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/pole_number_a",
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.2,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3c5e44",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c47486",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#7c848a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#8c6248",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.32,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        9.2,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        4.88,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        9.2,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        4.88,
+        0.075
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.06,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        9.5,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.7,
+        0.098
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.15,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        0.098
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.32,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        9.2,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        4.88,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        9.2,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        4.88,
+        0.075
+      ],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.32,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        9.2,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        4.88,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        9.2,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        4.88,
+        0.075
+      ],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "anchors": {
+    "wireTop": [
+      0.0,
+      9.45,
+      0.0
+    ],
+    "crossarm": [
+      0.0,
+      8.7,
+      0.0
+    ]
+  },
+  "notes": "Iconic Indian RSJ (Rolled Steel Joist / railway rail) H-beam electricity pole (150x140mm I-section, 9.5m tall) common across Jaipur industrial areas and main roads."
+}

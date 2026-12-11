@@ -1,0 +1,526 @@
+{
+  "id": "power_infra.dt.pole.63kva.a",
+  "label": "63kVA Distribution Transformer (Finned Tank)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "transformer",
+    "dt",
+    "11kv",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.21,
+    1.664,
+    1.0
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/transformer_oil_a",
+      "color": "#8a949a",
+      "roughness": 0.62,
+      "metalness": 0.62
+    },
+    {
+      "tex": "power_infra/radiator_fins_a",
+      "color": "#7a8286",
+      "roughness": 0.6,
+      "metalness": 0.65
+    },
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#8c4a2b",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/danger_11kv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#8a949a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jvvnl_blue_grey",
+      "partColors": [
+        "#6c8294",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "oil_stained_dark",
+      "partColors": [
+        "#5a6064",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#9e8e74",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_industrial",
+      "partColors": [
+        "#86624c",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.2448
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        1.05,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.605,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.05,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        1.155,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0677,
+        0.861,
+        0.14
+      ],
+      "pos": [
+        -0.3226,
+        0.605,
+        0.41
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0677,
+        0.861,
+        0.14
+      ],
+      "pos": [
+        -0.1613,
+        0.605,
+        0.41
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0677,
+        0.861,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.605,
+        0.41
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0677,
+        0.861,
+        0.14
+      ],
+      "pos": [
+        0.1613,
+        0.605,
+        0.41
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0677,
+        0.861,
+        0.14
+      ],
+      "pos": [
+        0.3226,
+        0.605,
+        0.41
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.819,
+        0.5168
+      ],
+      "pos": [
+        0.54,
+        0.605,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.045,
+        0.32
+      ],
+      "pos": [
+        -0.2112,
+        1.34,
+        -0.1904
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.08
+      ],
+      "pos": [
+        -0.2112,
+        1.53,
+        -0.1904
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.045,
+        0.32
+      ],
+      "pos": [
+        -0.2112,
+        1.34,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.08
+      ],
+      "pos": [
+        -0.2112,
+        1.53,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.045,
+        0.32
+      ],
+      "pos": [
+        -0.2112,
+        1.34,
+        0.1904
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.08
+      ],
+      "pos": [
+        -0.2112,
+        1.53,
+        0.1904
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.2496,
+        1.26,
+        -0.2176
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.2496,
+        1.26,
+        -0.0748
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.2496,
+        1.26,
+        0.0748
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.2496,
+        1.26,
+        0.2176
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1536,
+        0.1536,
+        0.6912
+      ],
+      "pos": [
+        0.0,
+        1.5,
+        -0.1496
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.26,
+        0.04
+      ],
+      "pos": [
+        -0.2112,
+        1.31,
+        -0.1496
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.24
+      ],
+      "pos": [
+        0.3648,
+        1.32,
+        -0.1496
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.605,
+        0.495
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.2448
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        1.05,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.605,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.2448
+      ],
+      "mat": 3,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        1.05,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.605,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "hvC": [
+      -0.21,
+      1.52,
+      0.0
+    ],
+    "lvC": [
+      0.25,
+      1.32,
+      0.0
+    ]
+  },
+  "notes": "Standard JVVNL 63kVA 11kV/433V neighborhood distribution transformer with 5-bank cooling fins, conservator tank, and lifting lugs."
+}

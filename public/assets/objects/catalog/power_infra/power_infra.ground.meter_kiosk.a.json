@@ -1,0 +1,262 @@
+{
+  "id": "power_infra.ground.meter_kiosk.a",
+  "label": "Roadside HT/LT Bulk Metering Kiosk Cabinet",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "meter",
+    "kiosk",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.96,
+    1.919,
+    0.776
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/feeder_paint_a",
+      "color": "#929ca0",
+      "roughness": 0.6,
+      "metalness": 0.5
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#a8c4d8",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/danger_11kv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a949a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_green",
+      "partColors": [
+        "#426850",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#a89878",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.26,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.52,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.09,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        1.82,
+        0.02
+      ],
+      "mat": 3,
+      "rot": [
+        7.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.34,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.36,
+        0.315
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        1.36,
+        0.338
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.316
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.26,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.52,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.26,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.52,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        1.02,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "front": [
+      0.0,
+      1.0,
+      0.34
+    ]
+  },
+  "notes": "Freestanding JVVNL HT/LT commercial bulk-consumer metering kiosk with top glass meter-reading window."
+}

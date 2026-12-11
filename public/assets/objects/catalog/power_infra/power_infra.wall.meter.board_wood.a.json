@@ -1,0 +1,251 @@
+{
+  "id": "power_infra.wall.meter.board_wood.a",
+  "label": "Traditional Teak Wooden Meter & Fuse Board",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "meter",
+    "heritage",
+    "wood",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.53,
+    0.45,
+    0.278
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/wood_pole_a",
+      "color": "#7c5838",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/meter_analog_a",
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.1
+    },
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#d8d4c8",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/cast_iron_a",
+      "color": "#52585c",
+      "roughness": 0.72,
+      "metalness": 0.6
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_brown",
+      "partColors": [
+        "#7c5838",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_walnut",
+      "partColors": [
+        "#523a24",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_cream",
+      "partColors": [
+        "#c8bea8",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.42,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.018
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.24,
+        0.1
+      ],
+      "pos": [
+        -0.12,
+        0.25,
+        0.08
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.16,
+        0.21
+      ],
+      "pos": [
+        -0.12,
+        0.25,
+        0.134
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.12,
+        0.06
+      ],
+      "pos": [
+        0.12,
+        0.31,
+        0.06
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.07
+      ],
+      "pos": [
+        0.12,
+        0.14,
+        0.065
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.1
+      ],
+      "pos": [
+        -0.12,
+        0.05,
+        0.05
+      ],
+      "seg": 4,
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.42,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.018
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.24,
+        0.1
+      ],
+      "pos": [
+        -0.12,
+        0.25,
+        0.08
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.07
+      ],
+      "pos": [
+        0.12,
+        0.14,
+        0.065
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.42,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.018
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.24,
+        0.1
+      ],
+      "pos": [
+        -0.12,
+        0.25,
+        0.08
+      ],
+      "mat": 3
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.23,
+      0.0
+    ]
+  },
+  "notes": "Classic Old Jaipur haveli/shop wooden meter board mounting an analog disc meter, porcelain kit-kat fuse cutout, and iron DP switch."
+}

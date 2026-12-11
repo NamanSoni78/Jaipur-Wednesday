@@ -1,0 +1,226 @@
+{
+  "id": "power_infra.wall.jbox.pvc_large.a",
+  "label": "Large Weatherproof PVC Terminal Box (440V)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "jbox",
+    "pvc",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.355,
+    0.495,
+    0.378
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/pvc_box_a",
+      "color": "#c4c8c6",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#c4c8c6",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_cream",
+      "partColors": [
+        "#d4cfc2",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_charcoal",
+      "partColors": [
+        "#484c50",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_dust",
+      "partColors": [
+        "#c8a8a8",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.4,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.41,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.168
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.07,
+        0.03
+      ],
+      "pos": [
+        0.16,
+        0.28,
+        0.165
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.184
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.04
+      ],
+      "pos": [
+        -0.08,
+        0.07,
+        0.08
+      ],
+      "seg": 5,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.08
+      ],
+      "pos": [
+        -0.08,
+        0.04,
+        0.08
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.4,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.41,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.168
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.4,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.28,
+      0.0
+    ]
+  },
+  "notes": "320x400x160mm outdoor polycarbonate/PVC terminal enclosure with latch, glands, and 440V warning decal."
+}

@@ -1,0 +1,322 @@
+{
+  "id": "power_infra.insulator.disc.strain.a",
+  "label": "11kV Horizontal Strain Disc Insulator Assembly",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "insulator",
+    "11kv",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.75,
+    0.26,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#8c4a2b",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "chocolate_brown",
+      "partColors": [
+        "#7c3f24",
+        null
+      ]
+    },
+    {
+      "name": "mahogany_glaze",
+      "partColors": [
+        "#5e2c1a",
+        null
+      ]
+    },
+    {
+      "name": "cream_white",
+      "partColors": [
+        "#d8d4c8",
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#9a948c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        -0.3,
+        0.125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.028,
+          0.0
+        ],
+        [
+          0.125,
+          0.02
+        ],
+        [
+          0.115,
+          0.06
+        ],
+        [
+          0.05,
+          0.1
+        ],
+        [
+          0.0,
+          0.13
+        ]
+      ],
+      "pos": [
+        -0.18,
+        0.125,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.028,
+          0.0
+        ],
+        [
+          0.125,
+          0.02
+        ],
+        [
+          0.115,
+          0.06
+        ],
+        [
+          0.05,
+          0.1
+        ],
+        [
+          0.0,
+          0.13
+        ]
+      ],
+      "pos": [
+        0.02,
+        0.125,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.24,
+        0.125,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        -0.3,
+        0.125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.028,
+          0.0
+        ],
+        [
+          0.125,
+          0.02
+        ],
+        [
+          0.115,
+          0.06
+        ],
+        [
+          0.05,
+          0.1
+        ],
+        [
+          0.0,
+          0.13
+        ]
+      ],
+      "pos": [
+        -0.18,
+        0.125,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.028,
+          0.0
+        ],
+        [
+          0.125,
+          0.02
+        ],
+        [
+          0.115,
+          0.06
+        ],
+        [
+          0.05,
+          0.1
+        ],
+        [
+          0.0,
+          0.13
+        ]
+      ],
+      "pos": [
+        0.02,
+        0.125,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.24,
+        0.125,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.028,
+          0.0
+        ],
+        [
+          0.125,
+          0.02
+        ],
+        [
+          0.115,
+          0.06
+        ],
+        [
+          0.05,
+          0.1
+        ],
+        [
+          0.0,
+          0.13
+        ]
+      ],
+      "pos": [
+        0.02,
+        0.125,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -90.0
+      ]
+    }
+  ],
+  "anchors": {
+    "anchorL": [
+      -0.36,
+      0.125,
+      0.0
+    ],
+    "wireR": [
+      0.31,
+      0.125,
+      0.0
+    ]
+  },
+  "notes": "Horizontal 2-disc strain/dead-end porcelain insulator assembly with tension clamp for 11kV line terminations."
+}

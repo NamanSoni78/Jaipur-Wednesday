@@ -1,0 +1,367 @@
+{
+  "id": "power_infra.pole.steel.tubular_11m.a",
+  "label": "11m Heavy Swaged Tubular Steel Pole",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "pole",
+    "steel",
+    "tubular",
+    "11kv",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.61,
+    11.1,
+    0.61
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/danger_11kv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/barbed_wire_cutout",
+      "color": "#a69c92",
+      "roughness": 0.72,
+      "metalness": 0.55,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3c5e44",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c47486",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#7c848a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#8c6248",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.3,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        5.0
+      ],
+      "pos": [
+        0.0,
+        2.95,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.078,
+        0.082,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.065,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        9.75,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.075,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        11.02,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.9,
+        0.108
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        3.6,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 4,
+      "capped": false
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.3,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        5.0
+      ],
+      "pos": [
+        0.0,
+        2.95,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.078,
+        0.082,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.065,
+        2.4
+      ],
+      "pos": [
+        0.0,
+        9.75,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        3.6,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 4,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.3,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        5.0
+      ],
+      "pos": [
+        0.0,
+        2.95,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.078,
+        0.082,
+        3.2
+      ],
+      "pos": [
+        0.0,
+        7.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        3.6,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 4,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "wireTop": [
+      0.0,
+      10.9,
+      0.0
+    ],
+    "crossarm": [
+      0.0,
+      10.0,
+      0.0
+    ]
+  },
+  "notes": "11m heavy-duty IS-2713 swaged steel feeder pole with concrete muff and barbed anti-climbing collar."
+}

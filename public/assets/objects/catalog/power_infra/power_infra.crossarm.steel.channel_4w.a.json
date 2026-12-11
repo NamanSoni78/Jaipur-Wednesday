@@ -1,0 +1,212 @@
+{
+  "id": "power_infra.crossarm.steel.channel_4w.a",
+  "label": "MS Channel 4-Wire Horizontal Crossarm",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "crossarm",
+    "steel",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.81,
+    0.6,
+    0.17
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8a9096",
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#8e6248",
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3d5e45",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.09,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.55,
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.04,
+          0.0
+        ]
+      ],
+      "r": 0.016,
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.09,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.08,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.09,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "pin1": [
+      -0.78,
+      0.58,
+      0.0
+    ],
+    "pin4": [
+      0.78,
+      0.58,
+      0.0
+    ]
+  },
+  "notes": "100x50mm MS channel 1.8m horizontal crossarm with U-bolt pole clamp and flat-bar braces."
+}

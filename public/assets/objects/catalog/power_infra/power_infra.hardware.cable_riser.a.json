@@ -1,0 +1,305 @@
+{
+  "id": "power_infra.hardware.cable_riser.a",
+  "label": "Pole-Mounted GI Cable Riser Pipe & 11kV Pothead",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "riser",
+    "cable",
+    "11kv",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.642,
+    4.7,
+    0.242
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#8c4a2b",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#8a9096",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#8e6248",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3d5e45",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        3.6
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        -0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.7,
+        -0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.06,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        3.7,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          3.8,
+          0.0
+        ],
+        [
+          -0.18,
+          4.15,
+          0.05
+        ],
+        [
+          -0.28,
+          4.55,
+          0.08
+        ]
+      ],
+      "r": 0.022,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          3.8,
+          0.0
+        ],
+        [
+          0.0,
+          4.2,
+          0.06
+        ],
+        [
+          0.0,
+          4.6,
+          0.08
+        ]
+      ],
+      "r": 0.022,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          3.8,
+          0.0
+        ],
+        [
+          0.18,
+          4.15,
+          0.05
+        ],
+        [
+          0.28,
+          4.55,
+          0.08
+        ]
+      ],
+      "r": 0.022,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.18
+      ],
+      "pos": [
+        -0.28,
+        4.55,
+        0.08
+      ],
+      "seg": 5,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        4.6,
+        0.08
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        3.6
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.06,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        3.7,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        3.6
+      ],
+      "pos": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "base": [
+      0.0,
+      0.05,
+      0.0
+    ],
+    "termTop": [
+      0.0,
+      4.68,
+      0.08
+    ]
+  },
+  "notes": "3.6m galvanized steel protection riser pipe with 3-core 11kV XLPE heat-shrink pothead termination for underground-to-overhead transitions."
+}

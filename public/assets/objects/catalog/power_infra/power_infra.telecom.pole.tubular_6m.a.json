@@ -1,0 +1,314 @@
+{
+  "id": "power_infra.telecom.pole.tubular_6m.a",
+  "label": "6m BSNL Tubular Steel Telecom Pole & DP Box",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "telecom",
+    "pole",
+    "steel",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.66,
+    6.11,
+    0.45
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/pvc_box_a",
+      "color": "#c8cac6",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#c6ccd0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        "#3c5e44",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c47486",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "battleship_grey",
+      "partColors": [
+        "#7c848a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#8c6248",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.22,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.072,
+        5.8
+      ],
+      "pos": [
+        0.0,
+        3.2,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        5.1,
+        0.1
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.65,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        5.75,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.24,
+          4.45,
+          0.1
+        ],
+        [
+          0.12,
+          4.6752,
+          0.1067
+        ],
+        [
+          -0.12,
+          4.6752,
+          0.1133
+        ],
+        [
+          -0.24,
+          4.45,
+          0.12
+        ],
+        [
+          -0.12,
+          4.2248,
+          0.1267
+        ],
+        [
+          0.12,
+          4.2248,
+          0.1333
+        ],
+        [
+          0.24,
+          4.45,
+          0.14
+        ]
+      ],
+      "r": 0.018,
+      "seg": 3,
+      "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.08,
+          0.35,
+          0.0
+        ],
+        [
+          0.0,
+          1.5,
+          0.08
+        ],
+        [
+          -0.08,
+          2.7,
+          0.0
+        ],
+        [
+          0.0,
+          3.9,
+          -0.08
+        ],
+        [
+          0.07,
+          5.0,
+          0.04
+        ]
+      ],
+      "r": 0.014,
+      "seg": 3,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.22,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.072,
+        5.8
+      ],
+      "pos": [
+        0.0,
+        3.2,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.34,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        5.1,
+        0.1
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.22,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.072,
+        5.8
+      ],
+      "pos": [
+        0.0,
+        3.2,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "dpTop": [
+      0.0,
+      5.78,
+      0.0
+    ]
+  },
+  "notes": "Standard 6m Hamilton-tube BSNL roadside telephone/broadband pole with elevated DP terminal box and helical drop-cable wrap."
+}

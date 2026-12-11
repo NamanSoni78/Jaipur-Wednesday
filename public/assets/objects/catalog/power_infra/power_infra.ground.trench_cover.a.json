@@ -1,0 +1,240 @@
+{
+  "id": "power_infra.ground.trench_cover.a",
+  "label": "Precast Concrete Cable Trench Cover Slabs (3-Pack)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "substation",
+    "trench",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.89,
+    0.115,
+    0.86
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_grey",
+      "partColors": [
+        "#b8b4aa",
+        null
+      ]
+    },
+    {
+      "name": "oil_stained",
+      "partColors": [
+        "#969288",
+        null
+      ]
+    },
+    {
+      "name": "dusty_sand",
+      "partColors": [
+        "#c6baa2",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.09,
+        0.85
+      ],
+      "pos": [
+        -0.64,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.02,
+        0.03
+      ],
+      "pos": [
+        -0.64,
+        0.095,
+        -0.3
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.09,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.02,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.095,
+        -0.3
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.09,
+        0.85
+      ],
+      "pos": [
+        0.64,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.02,
+        0.03
+      ],
+      "pos": [
+        0.64,
+        0.095,
+        -0.3
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.09,
+        0.85
+      ],
+      "pos": [
+        -0.64,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.09,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.09,
+        0.85
+      ],
+      "pos": [
+        0.64,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.09,
+        0.85
+      ],
+      "pos": [
+        -0.64,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.09,
+        0.85
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.09,
+        0.85
+      ],
+      "pos": [
+        0.64,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0.0,
+      0.09,
+      0.0
+    ]
+  },
+  "notes": "Set of 3 heavy 600x850x90mm precast concrete substation cable trench slabs with recessed steel lifting loops."
+}

@@ -1,0 +1,198 @@
+{
+  "id": "power_infra.wall.fiber.splice_wall.a",
+  "label": "Wall-Mounted Fiber Optic Dome Splice Closure",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "telecom",
+    "fiber",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.2,
+    0.54,
+    0.4
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#222528",
+      "roughness": 0.75,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/fiber_tag_a",
+      "color": "#f06818",
+      "roughness": 0.48,
+      "metalness": 0.05
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_dome",
+      "partColors": [
+        "#222528",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_charcoal",
+      "partColors": [
+        "#3e4246",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#565a5e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        0.1
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.1
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.04,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.14
+      ],
+      "pos": [
+        -0.03,
+        0.07,
+        0.1
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        0.1
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.1
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.32,
+        0.1
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.32,
+      0.0
+    ]
+  },
+  "notes": "Vertical IP68 cylindrical dome fiber optic joint closure mounted on exterior wall brackets with orange OFC collar band."
+}

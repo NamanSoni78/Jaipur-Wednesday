@@ -1,0 +1,198 @@
+{
+  "id": "power_infra.wall.jbox.cctv_psu.a",
+  "label": "Outdoor CCTV / Fiber Power Supply Box (with LED)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "jbox",
+    "telecom",
+    "night",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    0.27,
+    0.393,
+    0.304
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/pvc_box_a",
+      "color": "#d8dad8",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "color": "#44ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd44",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#c4c8c6",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_cream",
+      "partColors": [
+        "#d4cfc2",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_charcoal",
+      "partColors": [
+        "#484c50",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_dust",
+      "partColors": [
+        "#c8a8a8",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.3,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.215,
+        0.065
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.025,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        0.07,
+        0.305,
+        0.135
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.09
+      ],
+      "pos": [
+        -0.05,
+        0.045,
+        0.065
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.3,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.215,
+        0.065
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.025,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.072
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.3,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.215,
+        0.065
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.215,
+      0.0
+    ]
+  },
+  "notes": "Compact outdoor IP65 pole/wall power supply enclosure for street CCTV/fiber switches with glowing green status LED at night."
+}

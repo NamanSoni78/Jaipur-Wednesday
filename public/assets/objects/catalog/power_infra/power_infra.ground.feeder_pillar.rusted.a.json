@@ -1,0 +1,354 @@
+{
+  "id": "power_infra.ground.feeder_pillar.rusted.a",
+  "label": "Weathered Ajar Street Feeder Pillar (Exposed Busbar)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "feeder_pillar",
+    "weathered",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    1.071,
+    1.693,
+    1.225
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#8c6a54",
+      "roughness": 0.8,
+      "metalness": 0.5
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "color": "#b87333",
+      "roughness": 0.35,
+      "metalness": 0.88
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "jvvnl_grey",
+      "partColors": [
+        "#8a949a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "municipal_blue",
+      "partColors": [
+        "#4b6c88",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "smart_green",
+      "partColors": [
+        "#426850",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#a89878",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted_patina",
+      "partColors": [
+        "#86624a",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.26,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        1.28,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.08,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        0.02
+      ],
+      "mat": 2,
+      "rot": [
+        9.0,
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        1.2,
+        0.025
+      ],
+      "pos": [
+        -0.22,
+        0.9,
+        0.258
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        1.2,
+        0.025
+      ],
+      "pos": [
+        0.36,
+        0.88,
+        0.42
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        48.0,
+        -3.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.16,
+        1.15,
+        0.18
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.16,
+        0.95,
+        0.18
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.55
+      ],
+      "pos": [
+        0.12,
+        0.65,
+        0.2
+      ],
+      "seg": 4,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.55
+      ],
+      "pos": [
+        0.24,
+        0.65,
+        0.2
+      ],
+      "seg": 4,
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        -0.22,
+        1.18,
+        0.275
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.26,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        1.28,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.08,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        0.02
+      ],
+      "mat": 2,
+      "rot": [
+        9.0,
+        0.0,
+        2.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.26,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        1.28,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "doorFront": [
+      0.0,
+      0.9,
+      0.28
+    ]
+  },
+  "notes": "Rusted, crooked-roofed street feeder pillar with one door swung ajar exposing internal copper busbars and black armored cables — authentic Jaipur street grit."
+}

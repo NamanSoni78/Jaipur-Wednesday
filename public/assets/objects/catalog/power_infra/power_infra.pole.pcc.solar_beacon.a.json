@@ -1,0 +1,432 @@
+{
+  "id": "power_infra.pole.pcc.solar_beacon.a",
+  "label": "10m PCC Pole with Solar Aviation/Hazard Beacon",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "pole",
+    "pcc",
+    "solar",
+    "beacon",
+    "night",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.53,
+    10.675,
+    0.707
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/pcc_concrete_a",
+      "color": "#c8c4bc",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/pole_number_a",
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.2,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/danger_11kv_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/solar_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.2,
+      "metalness": 0.25
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#c8c4bc",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#cbbba4",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_dust",
+      "partColors": [
+        "#d0b2b0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_moss",
+      "partColors": [
+        "#aba898",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.41,
+        0.28,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2483,
+        3.28,
+        0.1683
+      ],
+      "pos": [
+        0.0,
+        1.85,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.205,
+        3.28,
+        0.145
+      ],
+      "pos": [
+        0.0,
+        5.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1617,
+        3.28,
+        0.1217
+      ],
+      "pos": [
+        0.0,
+        8.37,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.05,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        10.015,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2524,
+        0.055,
+        0.1816
+      ],
+      "pos": [
+        0.0,
+        3.2,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2004,
+        0.055,
+        0.1536
+      ],
+      "pos": [
+        0.0,
+        7.2,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.177,
+        0.055,
+        0.141
+      ],
+      "pos": [
+        0.0,
+        9.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        2.15,
+        0.0945
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        2.75,
+        0.0944
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.22,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        8.8,
+        0.14
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.04,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        9.45,
+        0.18
+      ],
+      "mat": 4,
+      "rot": [
+        28.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        10.25,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.085
+      ],
+      "pos": [
+        0.0,
+        10.58,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.41,
+        0.28,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2483,
+        3.28,
+        0.1683
+      ],
+      "pos": [
+        0.0,
+        1.85,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.205,
+        3.28,
+        0.145
+      ],
+      "pos": [
+        0.0,
+        5.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1617,
+        3.28,
+        0.1217
+      ],
+      "pos": [
+        0.0,
+        8.37,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.41,
+        0.28,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2483,
+        3.28,
+        0.1683
+      ],
+      "pos": [
+        0.0,
+        1.85,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.205,
+        3.28,
+        0.145
+      ],
+      "pos": [
+        0.0,
+        5.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1617,
+        3.28,
+        0.1217
+      ],
+      "pos": [
+        0.0,
+        8.37,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "beacon": [
+      0.0,
+      10.58,
+      0.0
+    ]
+  },
+  "notes": "10m PCC pole topped with a 27-degree tilted solar panel, compact battery enclosure, and glowing red emissive warning beacon for railway crossings / hilltop feeder lines."
+}

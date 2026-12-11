@@ -1,0 +1,300 @@
+{
+  "id": "power_infra.crossarm.steel.vertical_lt.a",
+  "label": "Vertical 4-Wire LT Shackle Insulator Rack",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "hardware",
+    "crossarm",
+    "lt",
+    "insulator",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.354,
+    1.36,
+    0.094
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#8c4a2b",
+      "roughness": 0.22,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "chocolate_brown",
+      "partColors": [
+        null,
+        "#7c3f24"
+      ]
+    },
+    {
+      "name": "mahogany_glaze",
+      "partColors": [
+        null,
+        "#5e2c1a"
+      ]
+    },
+    {
+      "name": "cream_white",
+      "partColors": [
+        null,
+        "#d8d4c8"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        null,
+        "#9a948c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.35,
+        0.06
+      ],
+      "pos": [
+        -0.08,
+        0.675,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.035,
+        0.04
+      ],
+      "pos": [
+        0.04,
+        0.155,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.085
+      ],
+      "pos": [
+        0.13,
+        0.155,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.035,
+        0.04
+      ],
+      "pos": [
+        0.04,
+        0.495,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.085
+      ],
+      "pos": [
+        0.13,
+        0.495,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.035,
+        0.04
+      ],
+      "pos": [
+        0.04,
+        0.835,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.085
+      ],
+      "pos": [
+        0.13,
+        0.835,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.035,
+        0.04
+      ],
+      "pos": [
+        0.04,
+        1.175,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.085
+      ],
+      "pos": [
+        0.13,
+        1.175,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.35,
+        0.06
+      ],
+      "pos": [
+        -0.08,
+        0.675,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.085
+      ],
+      "pos": [
+        0.13,
+        0.155,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.085
+      ],
+      "pos": [
+        0.13,
+        0.495,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.085
+      ],
+      "pos": [
+        0.13,
+        0.835,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.085
+      ],
+      "pos": [
+        0.13,
+        1.175,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.35,
+        0.06
+      ],
+      "pos": [
+        -0.08,
+        0.675,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wire1": [
+      0.13,
+      1.175,
+      0.0
+    ],
+    "wire4": [
+      0.13,
+      0.155,
+      0.0
+    ]
+  },
+  "notes": "1.35m vertical LT 4-wire secondary rack with 4 porcelain spool/shackle insulators at 34cm spacing."
+}

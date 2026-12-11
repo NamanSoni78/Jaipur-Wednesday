@@ -1,0 +1,168 @@
+{
+  "id": "power_infra.ground.substation_plinth.a",
+  "label": "Poured Concrete Distribution Transformer Plinth",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "substation",
+    "plinth",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.56,
+    0.51,
+    1.96
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_grey",
+      "partColors": [
+        "#b8b4aa",
+        null
+      ]
+    },
+    {
+      "name": "oil_stained",
+      "partColors": [
+        "#928e84",
+        null
+      ]
+    },
+    {
+      "name": "sandstone_dust",
+      "partColors": [
+        "#c6b89e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.42,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.08,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.42
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        0.14,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.42,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        0.14,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.42,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.55,
+        0.14,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "dtMount": [
+      0.0,
+      0.5,
+      0.0
+    ]
+  },
+  "notes": "2.55m x 1.95m x 0.5m oil-stained concrete transformer plinth with twin galvanized steel I-channel mounting rails."
+}

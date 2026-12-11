@@ -1,0 +1,248 @@
+{
+  "id": "power_infra.ground.fence_brick_mesh.a",
+  "label": "Dwarf-Wall & Chain-Link Substation Fence (2.5m)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "substation",
+    "fence",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    2.55,
+    2.503,
+    0.319
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b59886",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/chainlink_fence_cutout",
+      "color": "#adb4b8",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "power_infra/barbed_wire_cutout",
+      "color": "#a69c92",
+      "roughness": 0.72,
+      "metalness": 0.55,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_plaster",
+      "partColors": [
+        "#c88692",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "concrete_grey",
+      "partColors": [
+        "#b4b0a6",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sandstone_ochre",
+      "partColors": [
+        "#c6a882",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd6c8",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.72,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.54,
+        0.06,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.45,
+        0.055
+      ],
+      "pos": [
+        -1.2,
+        1.48,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.42,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.36,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        1.46,
+        0.0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.42,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.34,
+        0.08
+      ],
+      "mat": 3,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2.5,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.72,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.54,
+        0.06,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.5,
+        0.72,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "endL": [
+      -1.25,
+      0.005,
+      0.0
+    ],
+    "endR": [
+      1.25,
+      0.005,
+      0.0
+    ]
+  },
+  "notes": "Classic Jaipur JVVNL roadside transformer enclosure: 0.75m plastered masonry dwarf-wall topped with 1.4m chain-link mesh and barbed wire."
+}

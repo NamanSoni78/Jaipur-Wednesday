@@ -1,0 +1,196 @@
+{
+  "id": "power_infra.wall.broadband.ont_box.a",
+  "label": "Outdoor Broadband ONT / PoE Switch Box",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "wall",
+    "telecom",
+    "broadband",
+    "night",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.23,
+    0.35,
+    0.238
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/pvc_box_a",
+      "color": "#d8dcd8",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "color": "#44ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd44",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "tex": "power_infra/cable_jacket_a",
+      "color": "#26282a",
+      "roughness": 0.75,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#c4c8c6",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_faded_cream",
+      "partColors": [
+        "#d4cfc2",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_charcoal",
+      "partColors": [
+        "#484c50",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_dust",
+      "partColors": [
+        "#c8a8a8",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.26,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "pos": [
+        -0.04,
+        0.29,
+        0.105
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "pos": [
+        0.0,
+        0.29,
+        0.105
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "pos": [
+        0.04,
+        0.29,
+        0.105
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.1
+      ],
+      "pos": [
+        -0.04,
+        0.05,
+        0.05
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.26,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.26,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.05
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallBack": [
+      0.0,
+      0.21,
+      0.0
+    ]
+  },
+  "notes": "Compact outdoor weatherproof broadband ONT/PoE distribution enclosure with green/red glowing link status LEDs."
+}

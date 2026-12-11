@@ -1,0 +1,230 @@
+{
+  "id": "power_infra.ground.stay_set.a",
+  "label": "Complete Pole Guy / Stay Wire Set with Turnbuckle",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "stay",
+    "pole",
+    "exterior",
+    "street",
+    "class:default"
+  ],
+  "bbox": [
+    3.03,
+    4.822,
+    0.43
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#c6ccd0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "power_infra/porcelain_glaze_a",
+      "color": "#8c4a2b",
+      "roughness": 0.22,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_silver",
+      "partColors": [
+        null,
+        "#b8c0c4",
+        null
+      ]
+    },
+    {
+      "name": "rusted_steel",
+      "partColors": [
+        null,
+        "#8c684e",
+        null
+      ]
+    },
+    {
+      "name": "municipal_green",
+      "partColors": [
+        null,
+        "#42644c",
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        null,
+        "#72787c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.28,
+        0.42
+      ],
+      "pos": [
+        -1.3,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.3,
+          0.2,
+          0.0
+        ],
+        [
+          -0.75,
+          1.15,
+          0.0
+        ]
+      ],
+      "r": 0.02,
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.28
+      ],
+      "pos": [
+        -0.88,
+        0.92,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -30.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.75,
+          1.15,
+          0.0
+        ],
+        [
+          1.35,
+          4.8,
+          0.0
+        ]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.15
+      ],
+      "pos": [
+        0.35,
+        3.05,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -30.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.28,
+        0.42
+      ],
+      "pos": [
+        -1.3,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.28,
+        0.42
+      ],
+      "pos": [
+        -1.3,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.3,
+          0.2,
+          0.0
+        ],
+        [
+          -0.75,
+          1.15,
+          0.0
+        ]
+      ],
+      "r": 0.02,
+      "seg": 5,
+      "mat": 1,
+      "tubularSegs": 2,
+      "radialSegs": 4
+    }
+  ],
+  "anchors": {
+    "anchorBase": [
+      -1.3,
+      0.14,
+      0.0
+    ],
+    "poleAttach": [
+      1.35,
+      4.8,
+      0.0
+    ]
+  },
+  "notes": "Standard JVVNL pole stay set: concrete grouted anchor block, 20mm stay rod with bow-tightener turnbuckle, 7/10 SWG stay wire, and mid-span porcelain egg insulator."
+}

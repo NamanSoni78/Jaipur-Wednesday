@@ -1,0 +1,330 @@
+{
+  "id": "power_infra.ground.dg_set.30kva.a",
+  "label": "30kVA Silent Acoustic Canopy Diesel Generator (DG Set)",
+  "category": "power_infra",
+  "tags": [
+    "power",
+    "ground",
+    "generator",
+    "dg",
+    "commercial",
+    "exterior",
+    "street",
+    "class:detail"
+  ],
+  "bbox": [
+    2.35,
+    2.985,
+    1.06
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/dg_canopy_a",
+      "color": "#d4a62a",
+      "roughness": 0.52,
+      "metalness": 0.55
+    },
+    {
+      "tex": "power_infra/louvre_vent_a",
+      "color": "#9ca2a6",
+      "roughness": 0.55,
+      "metalness": 0.6
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42464a",
+      "roughness": 0.5,
+      "metalness": 0.75
+    },
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#b8b4aa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/danger_440v_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.3,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "kirloskar_green",
+      "partColors": [
+        "#366848",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cummins_yellow",
+      "partColors": [
+        "#d4a62a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_white",
+      "partColors": [
+        "#d8d6ce",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mahindra_grey",
+      "partColors": [
+        "#7c848a",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_ochre",
+      "partColors": [
+        "#c8863c",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.18,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.05,
+        0.14,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        1.18,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.91,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.02,
+        0.06,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        1.53,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.72
+      ],
+      "pos": [
+        -0.52,
+        0.9,
+        0.445
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.52,
+        0.72
+      ],
+      "pos": [
+        0.46,
+        0.9,
+        0.445
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.42,
+        0.04
+      ],
+      "pos": [
+        0.99,
+        1.02,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.25,
+        0.448
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        1.45
+      ],
+      "pos": [
+        -0.62,
+        2.25,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.48
+      ],
+      "pos": [
+        -0.62,
+        1.88,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.18,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.05,
+        0.14,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        1.18,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.91,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.18,
+        1.05
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        1.18,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.91,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "exhaustTop": [
+      -0.62,
+      2.98,
+      0.0
+    ]
+  },
+  "notes": "30kVA Kirloskar/Cummins India style silent acoustic canopy DG set (2.2m x 3.0m x 1.05m) with louvered canopy doors, AMF panel, and vertical exhaust silencer stack."
+}
