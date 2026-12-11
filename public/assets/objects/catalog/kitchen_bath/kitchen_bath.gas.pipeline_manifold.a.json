@@ -1,0 +1,306 @@
+{
+  "id": "kitchen_bath.gas.pipeline_manifold.a",
+  "label": "Piped PNG/LPG Wall Gas Line & Meter Manifold",
+  "category": "kitchen_bath",
+  "tags": [
+    "kitchen",
+    "gas",
+    "pipeline",
+    "png",
+    "meter",
+    "wall",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.526,
+    0.724,
+    0.202
+  ],
+  "materials": [
+    {
+      "tex": "kitchen_bath/copper_hammered_a",
+      "color": "#c87246",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#c8ccd0",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e5b822",
+      "roughness": 0.45,
+      "metalness": 0.25
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#dcd6c8",
+      "roughness": 0.58,
+      "metalness": 0.05
+    },
+    {
+      "tex": "kitchen_bath/glass_jar_a",
+      "color": "#b8ccd4",
+      "roughness": 0.1,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.55,
+      "side": "double"
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.42,
+      "metalness": 0.05
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.72
+      ],
+      "pos": [
+        -0.18,
+        0.36,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.02,
+        0.032
+      ],
+      "pos": [
+        -0.18,
+        0.16,
+        -0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.02,
+        0.032
+      ],
+      "pos": [
+        -0.18,
+        0.56,
+        -0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.44
+      ],
+      "pos": [
+        0.04,
+        0.54,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.036
+      ],
+      "pos": [
+        -0.18,
+        0.34,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.056,
+        0.012,
+        0.014
+      ],
+      "pos": [
+        -0.145,
+        0.34,
+        0.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.24,
+        0.13
+      ],
+      "pos": [
+        0.06,
+        0.38,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.515,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.042
+      ],
+      "pos": [
+        0.12,
+        0.515,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.095,
+        0.052,
+        0.012
+      ],
+      "pos": [
+        0.06,
+        0.41,
+        0.088
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.082,
+        0.038,
+        0.008
+      ],
+      "pos": [
+        0.06,
+        0.41,
+        0.094
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.3
+      ],
+      "pos": [
+        0.25,
+        0.39,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.72
+      ],
+      "pos": [
+        -0.18,
+        0.36,
+        0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.24,
+        0.13
+      ],
+      "pos": [
+        0.06,
+        0.38,
+        0.02
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.72
+      ],
+      "pos": [
+        -0.18,
+        0.36,
+        0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.19,
+        0.24,
+        0.13
+      ],
+      "pos": [
+        0.06,
+        0.38,
+        0.02
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Indian piped natural gas (PNG) copper+steel wall manifold with yellow isolation shutoff valve, brackets, and diaphragm meter box."
+}

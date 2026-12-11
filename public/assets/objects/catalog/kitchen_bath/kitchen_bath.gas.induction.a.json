@@ -1,0 +1,241 @@
+{
+  "id": "kitchen_bath.gas.induction.a",
+  "label": "Single-Zone Ceramic Induction Cooktop",
+  "category": "kitchen_bath",
+  "tags": [
+    "kitchen",
+    "gas",
+    "induction",
+    "appliance",
+    "modern",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.306,
+    0.074,
+    0.406
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#1c1d20",
+      "roughness": 0.4,
+      "metalness": 0.05
+    },
+    {
+      "tex": "kitchen_bath/induction_panel_a",
+      "color": "#1d2024",
+      "roughness": 0.16,
+      "metalness": 0.1
+    },
+    {
+      "color": "#ff2a22",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff2a22",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#606468",
+      "roughness": 0.45,
+      "metalness": 0.88
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.015,
+        0.01
+      ],
+      "pos": [
+        0.115,
+        0.005,
+        0.145
+      ],
+      "seg": 6,
+      "mirror": "x",
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.015,
+        0.01
+      ],
+      "pos": [
+        0.115,
+        0.005,
+        -0.145
+      ],
+      "seg": 6,
+      "mirror": "x",
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.285,
+        0.044,
+        0.345
+      ],
+      "pos": [
+        0,
+        0.032,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.01,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.059,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.29,
+        0.016,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.056,
+        0.15
+      ],
+      "rot": [
+        12,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.046,
+        0.004,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.065,
+        0.146
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.008,
+        0.032
+      ],
+      "pos": [
+        0.08,
+        0.028,
+        -0.184
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.015,
+        0.01
+      ],
+      "pos": [
+        0.115,
+        0.005,
+        0.145
+      ],
+      "seg": 4,
+      "mirror": "x",
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.285,
+        0.044,
+        0.345
+      ],
+      "pos": [
+        0,
+        0.032,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.01,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.059,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.015,
+        0.01
+      ],
+      "pos": [
+        0.115,
+        0.005,
+        0.145
+      ],
+      "seg": 4,
+      "mirror": "x",
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.285,
+        0.044,
+        0.345
+      ],
+      "pos": [
+        0,
+        0.032,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian single-zone black ceramic glass induction cooktop (Prestige/Philips class, 30x36cm) using induction_panel_a and subtle red emissive LED display."
+}
