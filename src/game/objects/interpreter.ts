@@ -828,7 +828,12 @@ export function getSharedMaterial(
   const color = variantColor(recipe, matIndex, variant);
   const sig = materialSignature(spec, color);
   let m = matCache.get(sig);
-  if (!m) {
+  if (m) {
+    matCache.delete(sig);
+    matCache.set(sig, m);
+    return m;
+  }
+  {
     m = makeMaterial(spec, color);
     matCache.set(sig, m);
     if (matCache.size > MATERIAL_CACHE_MAX) {

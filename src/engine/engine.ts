@@ -13,8 +13,10 @@
 import * as THREE from "three";
 import {
   DEFAULT_SETTINGS,
+  QUALITY_TIERS,
   SETTINGS_KEY,
   type BenchReport,
+  type QualityTier,
   type BenchSample,
   type EngineEvent,
   type EngineEventMap,
@@ -320,6 +322,8 @@ export interface Engine {
   getLandmarks(): Landmark[];
   getSettings(): EngineSettings;
   applySettings(next: EngineSettings): void;
+  /** W31: switch quality tier preset (potato | low | high | ultra) */
+  applyQualityTier(tier: QualityTier): void;
   /** W14: toggle cinematic color grade pass live */
   setColorGradeEnabled(on: boolean): void;
   getColorGradeEnabled(): boolean;
@@ -432,6 +436,29 @@ export async function createEngine(
      Pure one-shot overrides applied before any subsystem is created;
      absent params leave the V0.1.0 behavior untouched. pixelRatio is kept
      separate because EngineSettings.pixelRatio is a 1 | 1.5 | 2 union. */
+  // W31: parse ?tier=potato|low|high|ultra (from lab or directly from URL)
+  const urlTierRaw =
+    lab?.tier ??
+    (typeof window !== "undefined"
+      ? (new URLSearchParams(window.location.search).get("tier")?.toLowerCase() ?? undefined)
+      : undefined);
+  const initialTier: QualityTier | undefined =
+    urlTierRaw === "potato" || urlTierRaw === "low" || urlTierRaw === "high" || urlTierRaw === "ultra"
+      ? urlTierRaw
+      : settings.qualityTier;
+  const activeTierCfg = initialTier ? QUALITY_TIERS[initialTier] : undefined;
+  if (activeTierCfg) {
+    settings.qualityTier = activeTierCfg.id;
+    settings.renderDistance = activeTierCfg.renderDistance;
+    settings.pixelRatio = activeTierCfg.pixelRatio;
+    settings.shadows = activeTierCfg.shadows;
+    settings.shadowMapSize = activeTierCfg.shadowMapSize;
+    settings.ao = activeTierCfg.ao;
+    settings.bloom = activeTierCfg.bloom;
+    settings.smaa = activeTierCfg.smaa;
+    settings.lodBias = activeTierCfg.lodBias;
+  }
+
   let labPixelRatio: number | undefined;
   if (lab) {
     if (lab.t !== undefined) {
@@ -615,7 +642,22 @@ export async function createEngine(
         bus.emit("ready", undefined);
       },
     },
+    activeTierCfg
+      ? {
+          lodBias: activeTierCfg.lodBias,
+          texTileSize: activeTierCfg.texTileSize,
+          texMaxLayers: activeTierCfg.texMaxLayers,
+          geoCacheMax: activeTierCfg.geoCacheMax,
+        }
+      : undefined,
   );
+  if (activeTierCfg) {
+    streamer.setRingConfig(
+      settings.renderDistance,
+      activeTierCfg.r1MaxM,
+      activeTierCfg.r2MaxM,
+    );
+  }
 
   /* ---------------- post fx ---------------- */
   const size = () => ({
@@ -635,6 +677,8 @@ export async function createEngine(
   // params + W14 shadow-map-size pass-through)
   postfx.setAO(settings.ao);
   postfx.setBloom(settings.bloom);
+  if (settings.smaa !== undefined) postfx.setSMAA(settings.smaa);
+  if (activeTierCfg) postfx.setGradeEnabled(activeTierCfg.grade);
   sky.setShadowsEnabled(settings.shadows);
   if (settings.shadowMapSize !== 2048) sky.setShadowMapSize(settings.shadowMapSize);
   if (lab) {
@@ -945,6 +989,9 @@ export async function createEngine(
       jsHeapMb: readJsHeapMb(),
       gpu: gpuAdapter,
     };
+    if (typeof window !== "undefined") {
+      (window as unknown as Record<string, unknown>).__ENGINE_STATS = stats;
+    }
     bus.emit("stats", stats);
   }
 
@@ -1224,6 +1271,29 @@ export async function createEngine(
           updateStreetLightPool(true);
         }
       }
+    },
+    applyQualityTier(tier: QualityTier) {
+      const cfg = QUALITY_TIERS[tier];
+      if (!cfg) return;
+      streamer.setRingConfig(cfg.renderDistance, cfg.r1MaxM, cfg.r2MaxM);
+      streamer.setPart2Quality({
+        lodBias: cfg.lodBias,
+        geoCacheMax: cfg.geoCacheMax,
+      });
+      postfx.setSMAA(cfg.smaa);
+      postfx.setGradeEnabled(cfg.grade);
+      engine.applySettings({
+        ...settings,
+        qualityTier: cfg.id,
+        renderDistance: cfg.renderDistance,
+        pixelRatio: cfg.pixelRatio,
+        shadows: cfg.shadows,
+        shadowMapSize: cfg.shadowMapSize,
+        ao: cfg.ao,
+        bloom: cfg.bloom,
+        smaa: cfg.smaa,
+        lodBias: cfg.lodBias,
+      });
     },
     setColorGradeEnabled(on: boolean) {
       postfx.setGradeEnabled(on);

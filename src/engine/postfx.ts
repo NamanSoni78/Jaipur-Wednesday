@@ -55,6 +55,7 @@ export interface PostFXSystem {
   setBloom(on: boolean): void;
   setBloomStrength(strength: number): void;
   setBloomParams(params: BloomParams): void;
+  setSMAA(on: boolean): void;
   setColorGrade(params: ColorGradeParams): void;
   setGradeEnabled(on: boolean): void;
   dispose(): void;
@@ -214,7 +215,8 @@ export function createPostFX(
   composer.addPass(bloom);
 
   // SMAAPass operates in linear-srgb before OutputPass (Three.js contract)
-  composer.addPass(new SMAAPass());
+  const smaaPass = new SMAAPass();
+  composer.addPass(smaaPass);
 
   // Single ACESFilmic tone mapping + sRGB conversion
   const output = new OutputPass();
@@ -280,6 +282,9 @@ export function createPostFX(
       (u.uLift.value as THREE.Vector3).set(params.lift[0], params.lift[1], params.lift[2]);
       (u.uGain.value as THREE.Vector3).set(params.gain[0], params.gain[1], params.gain[2]);
       u.uVignette.value = params.vignette;
+    },
+    setSMAA(on: boolean) {
+      smaaPass.enabled = on;
     },
     setGradeEnabled(on: boolean) {
       gradePass.enabled = on;

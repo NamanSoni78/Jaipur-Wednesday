@@ -163,9 +163,113 @@ export interface LayerToggles {
   tanks: boolean;
 }
 
+export type QualityTier = "potato" | "low" | "high" | "ultra";
+
+export interface QualityTierConfig {
+  id: QualityTier;
+  label: string;
+  renderDistance: number;
+  r1MaxM: number;
+  r2MaxM: number;
+  /** 0 = full LOD (R1=lod0, R2=lod1, R3=lod2); 1 = shifted (R1=lod1, R2/R3=lod2) */
+  lodBias: 0 | 1;
+  pixelRatio: number;
+  shadows: boolean;
+  shadowMapSize: 1024 | 2048 | 4096;
+  ao: boolean;
+  bloom: boolean;
+  smaa: boolean;
+  grade: boolean;
+  texTileSize: 64 | 128;
+  texMaxLayers: number;
+  geoCacheMax: number;
+}
+
+/** W31 quality tiers — each tier switches real rendering & streaming strategy */
+export const QUALITY_TIERS: Record<QualityTier, QualityTierConfig> = {
+  potato: {
+    id: "potato",
+    label: "POTATO",
+    renderDistance: 700,
+    r1MaxM: 340,
+    r2MaxM: 600,
+    lodBias: 1,
+    pixelRatio: 0.75,
+    shadows: false,
+    shadowMapSize: 1024,
+    ao: false,
+    bloom: false,
+    smaa: false,
+    grade: false,
+    texTileSize: 64,
+    texMaxLayers: 256,
+    geoCacheMax: 600,
+  },
+  low: {
+    id: "low",
+    label: "LOW",
+    renderDistance: 1100,
+    r1MaxM: 440,
+    r2MaxM: 880,
+    lodBias: 1,
+    pixelRatio: 1.0,
+    shadows: true,
+    shadowMapSize: 1024,
+    ao: false,
+    bloom: true,
+    smaa: false,
+    grade: true,
+    texTileSize: 64,
+    texMaxLayers: 384,
+    geoCacheMax: 900,
+  },
+  high: {
+    id: "high",
+    label: "HIGH",
+    renderDistance: 1800,
+    r1MaxM: 580,
+    r2MaxM: 1250,
+    lodBias: 0,
+    pixelRatio: 1.5,
+    shadows: true,
+    shadowMapSize: 2048,
+    ao: true,
+    bloom: true,
+    smaa: true,
+    grade: true,
+    texTileSize: 64,
+    texMaxLayers: 512,
+    geoCacheMax: 1400,
+  },
+  ultra: {
+    id: "ultra",
+    label: "ULTRA",
+    renderDistance: 2400,
+    r1MaxM: 680,
+    r2MaxM: 1450,
+    lodBias: 0,
+    pixelRatio: 2.0,
+    shadows: true,
+    shadowMapSize: 4096,
+    ao: true,
+    bloom: true,
+    smaa: true,
+    grade: true,
+    texTileSize: 128,
+    texMaxLayers: 768,
+    geoCacheMax: 2200,
+  },
+};
+
 export interface EngineSettings {
   /** hours 0-24 */
   timeOfDay: number;
+  /** W31 quality tier preset */
+  qualityTier?: QualityTier;
+  /** W31 LOD bias (0 = normal, 1 = shifted +1 LOD) */
+  lodBias?: 0 | 1;
+  /** W31 SMAA toggle */
+  smaa?: boolean;
   /** render distance in meters (R3 radius), 1200-2600 */
   renderDistance: number;
   /** FogExp2 density 0.00006-0.0004 */
@@ -246,6 +350,8 @@ export interface LabParams {
   auto?: boolean;
   /** 60 s auto-orbit benchmark path (?bench=1) — logs + downloads JSON snapshot (W13) */
   bench?: boolean;
+  /** W31 quality tier override (?tier=potato|low|high|ultra) */
+  tier?: QualityTier;
 }
 
 // ---------------------------------------------------------------------------
