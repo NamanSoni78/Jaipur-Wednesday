@@ -1,0 +1,186 @@
+{
+  "id": "furniture.mora.chaistall_weathered",
+  "label": "Weathered Roadside Chai-Stall Mora",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "mora",
+    "stool",
+    "reed",
+    "weathered",
+    "street",
+    "chai_stall",
+    "class:default"
+  ],
+  "bbox": [
+    0.412,
+    0.382,
+    0.412
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mora_reed_a",
+      "color": "#9e845c",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/charpai_rope_a",
+      "color": "#594d42",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_reed",
+      "partColors": [
+        "#9e845c",
+        "#594d42"
+      ]
+    },
+    {
+      "name": "sun_grey",
+      "partColors": [
+        "#8f8370",
+        "#4d453d"
+      ]
+    },
+    {
+      "name": "chai_stained",
+      "partColors": [
+        "#8c704c",
+        "#544132"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.192,
+          0.037
+        ],
+        [
+          0.1705,
+          0.1184
+        ],
+        [
+          0.155,
+          0.185
+        ],
+        [
+          0.1736,
+          0.2516
+        ],
+        [
+          0.194,
+          0.3256
+        ],
+        [
+          0.198,
+          0.3552
+        ],
+        [
+          0.1822,
+          0.37
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.198,
+        0.198,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.372,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.206,
+        0.206,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.155,
+          0.185
+        ],
+        [
+          0.198,
+          0.37
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.155,
+          0.185
+        ],
+        [
+          0.198,
+          0.37
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Well-worn, slightly compressed roadside chai-tapri mora stool (~41cm dia x 38cm H) with dusty reed fibers and darkened rim binding."
+}

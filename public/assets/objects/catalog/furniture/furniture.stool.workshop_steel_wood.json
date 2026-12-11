@@ -1,0 +1,220 @@
+{
+  "id": "furniture.stool.workshop_steel_wood",
+  "label": "Workshop Steel Tubular Stool with Worn Wood Top",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "stool",
+    "workshop",
+    "steel",
+    "wood",
+    "industrial",
+    "commercial",
+    "class:default"
+  ],
+  "bbox": [
+    0.334,
+    0.536,
+    0.334
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mango_wood_a",
+      "color": "#7d5b3b",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#474c52",
+      "roughness": 0.74,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "grease_iron",
+      "partColors": [
+        "#7d5b3b",
+        "#474c52"
+      ]
+    },
+    {
+      "name": "factory_blue",
+      "partColors": [
+        "#7d5b3b",
+        "#3c5873"
+      ]
+    },
+    {
+      "name": "rusted_olive",
+      "partColors": [
+        "#7d5b3b",
+        "#566154"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.5,
+        0.026
+      ],
+      "pos": [
+        -0.14,
+        0.25,
+        0.14
+      ],
+      "mat": 1,
+      "rot": [
+        3.0,
+        0.0,
+        -3.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.5,
+        0.026
+      ],
+      "pos": [
+        -0.14,
+        0.25,
+        -0.14
+      ],
+      "mat": 1,
+      "rot": [
+        -3.0,
+        0.0,
+        -3.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.022,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.145
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.022,
+        0.28
+      ],
+      "pos": [
+        -0.145,
+        0.15,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.036,
+        0.33
+      ],
+      "pos": [
+        0.0,
+        0.515,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.5,
+        0.026
+      ],
+      "pos": [
+        -0.14,
+        0.25,
+        0.14
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.5,
+        0.026
+      ],
+      "pos": [
+        -0.14,
+        0.25,
+        -0.14
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.038,
+        0.33
+      ],
+      "pos": [
+        0.0,
+        0.515,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.04,
+        0.33
+      ],
+      "pos": [
+        0.0,
+        0.515,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.5,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Heavy welded angle-iron/tubular workshop stool with worn timber top (~34cm W x 34cm D x 53cm H). Used in Jaipur mechanic garages, tailor shops, and gem-polishing workshops."
+}

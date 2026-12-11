@@ -1,0 +1,377 @@
+{
+  "id": "furniture.chair.cane_antique_verandah",
+  "label": "Weathered Antique Verandah Cane Chair",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "chair",
+    "cane",
+    "antique",
+    "weathered",
+    "heritage",
+    "verandah",
+    "haveli",
+    "class:detail"
+  ],
+  "bbox": [
+    0.578,
+    1.018,
+    0.634
+  ],
+  "materials": [
+    {
+      "tex": "furniture/cane_rattan_a",
+      "color": "#8f6f48",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/cane_webbing_cutout",
+      "color": "#a8895e",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_patina",
+      "partColors": [
+        "#8f6f48",
+        "#a8895e"
+      ]
+    },
+    {
+      "name": "sun_greyed",
+      "partColors": [
+        "#8c8070",
+        "#a39684"
+      ]
+    },
+    {
+      "name": "dark_shellac",
+      "partColors": [
+        "#694828",
+        "#8c6b45"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.017,
+        0.015,
+        0.42
+      ],
+      "pos": [
+        -0.24,
+        0.21,
+        0.22
+      ],
+      "seg": 7,
+      "mat": 0,
+      "rot": [
+        4.0,
+        0.0,
+        -3.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.017,
+        0.015,
+        0.42
+      ],
+      "pos": [
+        -0.24,
+        0.21,
+        -0.22
+      ],
+      "seg": 7,
+      "mat": 0,
+      "rot": [
+        -5.0,
+        0.0,
+        -3.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.036,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.25,
+          0.43,
+          -0.22
+        ],
+        [
+          -0.26,
+          0.72,
+          -0.25
+        ],
+        [
+          -0.18,
+          0.94,
+          -0.28
+        ],
+        [
+          0.0,
+          1.0,
+          -0.29
+        ],
+        [
+          0.18,
+          0.94,
+          -0.28
+        ],
+        [
+          0.26,
+          0.72,
+          -0.25
+        ],
+        [
+          0.25,
+          0.43,
+          -0.22
+        ]
+      ],
+      "r": 0.017,
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.255
+      ],
+      "mat": 1,
+      "rot": [
+        -7.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.25,
+          0.42,
+          0.2
+        ],
+        [
+          -0.27,
+          0.62,
+          0.16
+        ],
+        [
+          -0.27,
+          0.64,
+          -0.22
+        ]
+      ],
+      "r": 0.016,
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.2
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        -0.2
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.42,
+        0.034
+      ],
+      "pos": [
+        -0.24,
+        0.21,
+        0.22
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.42,
+        0.034
+      ],
+      "pos": [
+        -0.24,
+        0.21,
+        -0.22
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.04,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.56,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.26
+      ],
+      "mat": 1,
+      "rot": [
+        -7.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.22,
+        0.42
+      ],
+      "pos": [
+        -0.27,
+        0.54,
+        -0.02
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.44,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.56,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.26
+      ],
+      "mat": 1,
+      "rot": [
+        -7.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Aged high-arched antique verandah cane chair (~58cm W x 60cm D x 102cm H) with weathered patina and open cane webbing, evoking old Civil Lines Jaipur bungalows."
+}
