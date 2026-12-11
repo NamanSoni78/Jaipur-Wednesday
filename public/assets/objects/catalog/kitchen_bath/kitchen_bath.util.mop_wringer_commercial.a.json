@@ -1,0 +1,197 @@
+{
+  "id": "kitchen_bath.util.mop_wringer_commercial.a",
+  "label": "Commercial Yellow Wheeled Mop Wringer Bucket",
+  "category": "kitchen_bath",
+  "tags": [
+    "util",
+    "mop",
+    "wringer",
+    "commercial",
+    "cleaning",
+    "class:default"
+  ],
+  "bbox": [
+    0.456,
+    0.852,
+    0.384
+  ],
+  "materials": [
+    {
+      "tex": "kitchen_bath/plastic_bucket_a",
+      "color": "#e0a81e",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#1c1e22",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#e2e5e8",
+      "roughness": 0.28,
+      "metalness": 0.88
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.34,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.022
+      ],
+      "pos": [
+        0.16,
+        0.032,
+        0.14
+      ],
+      "mat": 1,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.022
+      ],
+      "pos": [
+        0.16,
+        0.032,
+        -0.14
+      ],
+      "mat": 1,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.24,
+        0.24
+      ],
+      "pos": [
+        -0.09,
+        0.48,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.38
+      ],
+      "pos": [
+        -0.16,
+        0.64,
+        0.1
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        18.0,
+        0.0,
+        12.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.09
+      ],
+      "pos": [
+        -0.2,
+        0.8,
+        0.16
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        18.0,
+        0.0,
+        12.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.34,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.24,
+        0.24
+      ],
+      "pos": [
+        -0.09,
+        0.48,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.34,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Yellow commercial wheeled mop wringer bucket with side-press lever for hotels, hospitals, and offices."
+}
