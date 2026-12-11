@@ -36,6 +36,10 @@ import type { MaterialLibrary } from "./materials";
 import type { WaterSystem } from "./water";
 import type { Heightfield } from "./heightfield";
 import { resolveUrl } from "./manifest";
+import {
+  Part2Loader,
+  type Part2Suppression,
+} from "../game/objects/part2Loader";
 
 /* ------------------------------ constants ------------------------------ */
 
@@ -189,6 +193,12 @@ export class ChunkStreamer {
   private pendingList: ChunkRec[] = [];
   private readonly proto = buildPropPrototypes();
 
+  /** P2 (PART2-WORLD-SPEC §9): handmade-world runtime. No zones → no-ops. */
+  private readonly part2: Part2Loader;
+  /** true once part2 zones.json settled (or timed out) — dispatch() waits for
+   *  it so a zone-owned chunk never builds procedural layers it must hide */
+  private part2Settled = false;
+
   private layers: LayerToggles;
   private nextWorker = 0;
   private readonly maxInFlight: number;
@@ -278,6 +288,16 @@ export class ChunkStreamer {
       };
       this.workers.push(worker);
     }
+
+    // P2 (SPEC §9): init() fetches /world/part2/zones.json once — an absent
+    // index resolves immediately (zero behavior change when no zones exist).
+    this.part2 = new Part2Loader((layer) => this.layerVisible(layer));
+    void this.part2
+      .init()
+      .catch(() => undefined)
+      .then(() => {
+        this.part2Settled = true;
+      });
   }
 
   /* ---------------------------- public API ---------------------------- */
@@ -500,6 +520,7 @@ export class ChunkStreamer {
     this.pendingList = [];
     for (const w of this.workers) w.terminate();
     this.workers.length = 0;
+    this.part2.dispose();
     this.proto.treeTrunk.dispose();
     this.proto.treeCanopy.dispose();
     this.proto.pole.dispose();
@@ -704,6 +725,9 @@ export class ChunkStreamer {
   }
 
   private dispatch(): void {
+    // P2: hold dispatch only until the part2 zone index settles (≤ 4 s
+    // timeout inside Part2Loader.init) — after that, streaming always runs
+    if (!this.part2Settled) return;
     while (this.inFlight.size < this.maxInFlight && this.pendingList.length > 0) {
       const rec = this.pendingList.shift();
       if (!rec) return;
@@ -715,6 +739,8 @@ export class ChunkStreamer {
       const worker = this.workers[this.nextWorker];
       this.nextWorker = (this.nextWorker + 1) % this.workers.length;
       worker.postMessage({ type: "build", i: rec.i, j: rec.j, ring: rec.wantedRing });
+      // P2: overlap the handmade placement fetch with the worker build
+      this.part2.prefetchChunk(rec.i, rec.j);
     }
   }
 
@@ -824,6 +850,9 @@ export class ChunkStreamer {
   /** builds the full chunk group from a worker result */
   private buildGroup(d: WorkerDone): THREE.Group | null {
     const castShadows = d.ring === 1;
+    // P2 (SPEC §9): when a part2 zone owns this chunk, suppress the
+    // procedural layers it replaces — the handmade placements take over
+    const sup: Part2Suppression | null = this.part2.suppressionFor(d.i, d.j);
     const group = new THREE.Group();
     group.name = `c${d.i}_${d.j}_r${d.ring}`;
     group.userData.chunk = true;
@@ -832,21 +861,27 @@ export class ChunkStreamer {
     if (ground) group.add(ground);
 
     // buildings + roofs share the "buildings" layer toggle
-    const buildings = this.makeMesh(
-      d.buildings,
-      this.materials.buildings,
-      "buildings",
-      castShadows,
-      true,
-    );
+    const buildings = sup?.buildings
+      ? null
+      : this.makeMesh(
+          d.buildings,
+          this.materials.buildings,
+          "buildings",
+          castShadows,
+          true,
+        );
     if (buildings) group.add(buildings);
-    const roofs = this.makeMesh(d.roofs, this.materials.roofs, "buildings", castShadows, true);
+    const roofs = sup?.buildings
+      ? null
+      : this.makeMesh(d.roofs, this.materials.roofs, "buildings", castShadows, true);
     if (roofs) {
       roofs.userData.layerKey = "roofs";
       group.add(roofs);
     }
 
-    const roads = this.makeMesh(d.roads, this.materials.roads, "roads", false, true);
+    const roads = sup?.roads
+      ? null
+      : this.makeMesh(d.roads, this.materials.roads, "roads", false, true);
     if (roads) group.add(roads);
 
     if (d.water) {
@@ -867,97 +902,122 @@ export class ChunkStreamer {
     const sOne = this._s;
     const pos = this._p;
 
-    const trunk = this.makeInstanced(
-      this.proto.treeTrunk,
-      this.materials.treeTrunk,
-      p.trees,
-      5,
-      "trees",
-      castShadows,
-      (rec, base) => {
-        const kindScale = TREE_KIND_SCALE[Math.min(3, Math.max(0, rec[base + 4] | 0))];
-        const sc = rec[base + 3] || 1;
-        pos.set(rec[base], rec[base + 1], rec[base + 2]);
-        sOne.set(sc * kindScale[0], sc * kindScale[1], sc * kindScale[2]);
-        this._m.compose(pos, q, sOne);
-      },
-    );
+    const trunk =
+      sup?.trees
+        ? null
+        : this.makeInstanced(
+            this.proto.treeTrunk,
+            this.materials.treeTrunk,
+            p.trees,
+            5,
+            "trees",
+            castShadows,
+            (rec, base) => {
+              const kindScale = TREE_KIND_SCALE[Math.min(3, Math.max(0, rec[base + 4] | 0))];
+              const sc = rec[base + 3] || 1;
+              pos.set(rec[base], rec[base + 1], rec[base + 2]);
+              sOne.set(sc * kindScale[0], sc * kindScale[1], sc * kindScale[2]);
+              this._m.compose(pos, q, sOne);
+            },
+          );
     if (trunk) group.add(trunk);
-    const canopy = this.makeInstanced(
-      this.proto.treeCanopy,
-      this.materials.treeCanopy,
-      p.trees,
-      5,
-      "trees",
-      castShadows,
-      (rec, base) => {
-        const kindScale = TREE_KIND_SCALE[Math.min(3, Math.max(0, rec[base + 4] | 0))];
-        const sc = rec[base + 3] || 1;
-        pos.set(rec[base], rec[base + 1], rec[base + 2]);
-        sOne.set(sc * kindScale[0], sc * kindScale[1], sc * kindScale[2]);
-        this._m.compose(pos, q, sOne);
-      },
-    );
+    const canopy =
+      sup?.trees
+        ? null
+        : this.makeInstanced(
+            this.proto.treeCanopy,
+            this.materials.treeCanopy,
+            p.trees,
+            5,
+            "trees",
+            castShadows,
+            (rec, base) => {
+              const kindScale = TREE_KIND_SCALE[Math.min(3, Math.max(0, rec[base + 4] | 0))];
+              const sc = rec[base + 3] || 1;
+              pos.set(rec[base], rec[base + 1], rec[base + 2]);
+              sOne.set(sc * kindScale[0], sc * kindScale[1], sc * kindScale[2]);
+              this._m.compose(pos, q, sOne);
+            },
+          );
     if (canopy) group.add(canopy);
 
-    const pole = this.makeInstanced(
-      this.proto.pole,
-      this.materials.pole,
-      p.lights,
-      3,
-      "lights",
-      false,
-      (rec, base) => {
-        pos.set(rec[base], rec[base + 1], rec[base + 2]);
-        sOne.set(1, 1, 1);
-        this._m.compose(pos, q, sOne);
-      },
-    );
+    const pole =
+      sup?.lights
+        ? null
+        : this.makeInstanced(
+            this.proto.pole,
+            this.materials.pole,
+            p.lights,
+            3,
+            "lights",
+            false,
+            (rec, base) => {
+              pos.set(rec[base], rec[base + 1], rec[base + 2]);
+              sOne.set(1, 1, 1);
+              this._m.compose(pos, q, sOne);
+            },
+          );
     if (pole) group.add(pole);
-    const bulb = this.makeInstanced(
-      this.proto.bulb,
-      this.materials.bulb,
-      p.lights,
-      3,
-      "lights",
-      false,
-      (rec, base) => {
-        pos.set(rec[base], rec[base + 1], rec[base + 2]);
-        sOne.set(1, 1, 1);
-        this._m.compose(pos, q, sOne);
-      },
-    );
+    const bulb =
+      sup?.lights
+        ? null
+        : this.makeInstanced(
+            this.proto.bulb,
+            this.materials.bulb,
+            p.lights,
+            3,
+            "lights",
+            false,
+            (rec, base) => {
+              pos.set(rec[base], rec[base + 1], rec[base + 2]);
+              sOne.set(1, 1, 1);
+              this._m.compose(pos, q, sOne);
+            },
+          );
     if (bulb) group.add(bulb);
 
-    const tank = this.makeInstanced(
-      this.proto.tank,
-      this.materials.tank,
-      p.tanks,
-      3,
-      "tanks",
-      false,
-      (rec, base) => {
-        pos.set(rec[base], rec[base + 1], rec[base + 2]);
-        sOne.set(1, 1, 1);
-        this._m.compose(pos, q, sOne);
-      },
-    );
+    const tank =
+      sup?.tanks
+        ? null
+        : this.makeInstanced(
+            this.proto.tank,
+            this.materials.tank,
+            p.tanks,
+            3,
+            "tanks",
+            false,
+            (rec, base) => {
+              pos.set(rec[base], rec[base + 1], rec[base + 2]);
+              sOne.set(1, 1, 1);
+              this._m.compose(pos, q, sOne);
+            },
+          );
     if (tank) group.add(tank);
 
-    const chhatri = this.makeInstanced(
-      this.proto.chhatri,
-      this.materials.chhatri,
-      p.chhatris,
-      3,
-      "buildings",
-      castShadows,
-      (rec, base) => {
-        pos.set(rec[base], rec[base + 1], rec[base + 2]);
-        sOne.set(1, 1, 1);
-        this._m.compose(pos, q, sOne);
-      },
-    );
+    const chhatri =
+      sup?.chhatris
+        ? null
+        : this.makeInstanced(
+            this.proto.chhatri,
+            this.materials.chhatri,
+            p.chhatris,
+            3,
+            "buildings",
+            castShadows,
+            (rec, base) => {
+              pos.set(rec[base], rec[base + 1], rec[base + 2]);
+              sOne.set(1, 1, 1);
+              this._m.compose(pos, q, sOne);
+            },
+          );
     if (chhatri) group.add(chhatri);
+
+    // P2: handmade placements — one InstancedMesh per (recipe × variant ×
+    // material part), attached as DIRECT children so disposeGroup() frees
+    // their instance buffers while the shared cached geometries survive.
+    // Resolves as a microtask when prefetched, after the fetch otherwise
+    // (progressive zone load); a chunk streamed out mid-fetch attaches nothing.
+    if (sup) void this.part2.attachChunkGroup(group, d.i, d.j, d.ring);
 
     if (group.children.length === 0) return null;
     return group;

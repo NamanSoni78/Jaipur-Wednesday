@@ -1,0 +1,13 @@
+{
+  "id": "z_test_sample",
+  "name": "Loader E2E Sample — Amer Road frontage (loader verification only, removed after QA)",
+  "rect": [13, 13, 13, 13],
+  "chunks": ["c13_13"],
+  "replaces": {
+    "buildings": true,
+    "trees": true,
+    "streetLights": true,
+    "props": true
+  },
+  "authorNotes": "Engine-loader end-to-end test zone authored by the P2-LOADER engineer — NOT a real handmade zone and not a zone-agent deliverable. One chunk (c13_13), 32 hand-authored placements along the real Amer Road segment that crosses it, used to prove: zones.json index loading, procedural-layer suppression, instanced batching per (recipe x variant), variant instance tints, ring-LOD rebuilds, chunk dispose, and the no-zones fallback. All placements have src 'new' (nothing replaces a procedural footprint, so coverage gate G2 does not apply). Deleted from public/world/part2 after verification; the authored files + bake script + screenshots are kept in research/qa/part2-loader-sample/."
+}
