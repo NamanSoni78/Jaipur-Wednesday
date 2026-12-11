@@ -1,0 +1,105 @@
+{
+  "id": "rooftop.life.floor.china_mosaic_3m",
+  "label": "China-Mosaic Heat-Proof Terrace Patch 3x3m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "life",
+    "floor",
+    "waterproofing",
+    "class:default"
+  ],
+  "bbox": [
+    3.004,
+    0.024,
+    3.004
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/china_mosaic_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#9e9a92",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.02,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.98,
+        2.98
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.02,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.02,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Indian terrace surface/waterproofing module (3.0x3.0m, rooftop/china_mosaic_a). China mosaic & tar patches define Jaipur aerial rooftops."
+}

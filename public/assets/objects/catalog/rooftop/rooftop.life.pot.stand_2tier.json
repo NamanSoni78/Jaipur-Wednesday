@@ -1,0 +1,491 @@
+{
+  "id": "rooftop.life.pot.stand_2tier",
+  "label": "2-Tier Iron Terrace Plant Stand with 4 Pots",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "life",
+    "pots",
+    "plants",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.104,
+    1.192,
+    0.664
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/terracotta_pot_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/potted_foliage_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/marigold_foliage_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#e496a4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/sandstone_jaipur_a",
+      "color": "#e2b494",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#d8d6ce",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.16
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        -0.16
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.64,
+        0.035
+      ],
+      "pos": [
+        -0.52,
+        0.32,
+        -0.3
+      ],
+      "mat": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.3,
+        0.035
+      ],
+      "pos": [
+        -0.52,
+        0.15,
+        0.3
+      ],
+      "mat": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        -0.3,
+        0.4,
+        0.16
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.36
+      ],
+      "pos": [
+        -0.3,
+        0.67,
+        0.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.36
+      ],
+      "pos": [
+        -0.3,
+        0.67,
+        0.16
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        0.3,
+        0.4,
+        0.16
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.36
+      ],
+      "pos": [
+        0.3,
+        0.67,
+        0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.36
+      ],
+      "pos": [
+        0.3,
+        0.67,
+        0.16
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        -0.3,
+        0.74,
+        -0.16
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.36
+      ],
+      "pos": [
+        -0.3,
+        1.01,
+        -0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.36
+      ],
+      "pos": [
+        -0.3,
+        1.01,
+        -0.16
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        0.3,
+        0.74,
+        -0.16
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.36
+      ],
+      "pos": [
+        0.3,
+        1.01,
+        -0.16
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.36
+      ],
+      "pos": [
+        0.3,
+        1.01,
+        -0.16
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.16
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        -0.16
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        -0.3,
+        0.4,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        0.3,
+        0.4,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        -0.3,
+        0.74,
+        -0.16
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        0.3,
+        0.74,
+        -0.16
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.16
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        -0.16
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        -0.3,
+        0.4,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        0.3,
+        0.4,
+        0.16
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        -0.3,
+        0.74,
+        -0.16
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.09,
+        0.22
+      ],
+      "pos": [
+        0.3,
+        0.74,
+        -0.16
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur rooftop potted greenery / Tulsi Vrindavan (stand4). Reference: Indian home terraces & sacred basil planters."
+}

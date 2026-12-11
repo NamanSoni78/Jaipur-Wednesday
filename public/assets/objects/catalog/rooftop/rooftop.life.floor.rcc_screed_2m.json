@@ -1,0 +1,105 @@
+{
+  "id": "rooftop.life.floor.rcc_screed_2m",
+  "label": "Bare Weathered RCC Screed Floor Patch 2x2m",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "life",
+    "floor",
+    "waterproofing",
+    "class:default"
+  ],
+  "bbox": [
+    2.004,
+    0.024,
+    2.004
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#9e9a92",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.02,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.98,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.02,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.02,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Indian terrace surface/waterproofing module (2.0x2.0m, rooftop/concrete_rcc_a). China mosaic & tar patches define Jaipur aerial rooftops."
+}

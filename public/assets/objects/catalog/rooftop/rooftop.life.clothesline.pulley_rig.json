@@ -1,0 +1,164 @@
+{
+  "id": "rooftop.life.clothesline.pulley_rig",
+  "label": "Rooftop Pulley Clothesline Rigging Post",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "life",
+    "clothesline",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.244,
+    2.042,
+    0.244
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#d6dce0",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/bamboo_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/concrete_rcc_a",
+      "color": "#bcb8ae",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#363a3e",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.028,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.05,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.92,
+        0.06
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.028,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.08,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.028,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Indian rooftop clothesline hardware (pulley, poles + taut wire only; hanging clothes live in W21). Reference: Jaipur terraces."
+}

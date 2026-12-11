@@ -1,0 +1,187 @@
+{
+  "id": "rooftop.life.pot.bucket_planter",
+  "label": "Recycled Paint-Bucket Terrace Planter",
+  "category": "rooftop",
+  "tags": [
+    "rooftop",
+    "exterior",
+    "life",
+    "pots",
+    "plants",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.384,
+    0.722,
+    0.384
+  ],
+  "materials": [
+    {
+      "tex": "rooftop/terracotta_pot_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/potted_foliage_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/marigold_foliage_cutout",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#e496a4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/sandstone_jaipur_a",
+      "color": "#e2b494",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#d8d6ce",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_asianpaints",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#e4e2dc",
+        null
+      ]
+    },
+    {
+      "name": "blue_bucket",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#38689c",
+        null
+      ]
+    },
+    {
+      "name": "yellow_bucket",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#d8a832",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.13,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.13,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.13,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 5
+    }
+  ],
+  "notes": "Jaipur rooftop potted greenery / Tulsi Vrindavan (bucket1). Reference: Indian home terraces & sacred basil planters."
+}
