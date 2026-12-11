@@ -1,0 +1,196 @@
+{
+  "id": "interior_arch.floor.border_inlay_1m.a",
+  "label": "Marble & Sandstone Floor Border Strip 1m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "floor",
+    "border",
+    "heritage",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.045,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/tile_border_inlay_a",
+      "color": "#ffffff",
+      "roughness": 0.32,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/granite_black_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "tex": "interior_arch/ips_concrete_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_aged",
+      "partColors": [
+        "#e8decb",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_matte",
+      "partColors": [
+        "#d2cdc4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "deep_patina",
+      "partColors": [
+        "#c4bdb2",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.024,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.018,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.033,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.019,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.0335,
+        0.115
+      ],
+      "mat": 1,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.024,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.018,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.033,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.024,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.018,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.033,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "1m x 25cm inlaid geometric floor border strip flanked by black granite edge bands."
+}

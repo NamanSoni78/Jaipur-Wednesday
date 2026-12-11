@@ -1,0 +1,260 @@
+{
+  "id": "interior_arch.floor.mosaic_bw_brass_1m.a",
+  "label": "Black-White Terrazzo Mosaic with Brass Strips 1m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "floor",
+    "mosaic",
+    "terrazzo",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.045,
+    1.0
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/mosaic_divider_a",
+      "color": "#ffffff",
+      "roughness": 0.36,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/ips_concrete_a",
+      "color": "#a8a49c",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "color": "#cfa43a",
+      "roughness": 0.28,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_aged",
+      "partColors": [
+        "#e8decb",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_matte",
+      "partColors": [
+        "#d2cdc4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "deep_patina",
+      "partColors": [
+        "#c4bdb2",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.024,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.992,
+        0.018,
+        0.992
+      ],
+      "pos": [
+        0.0,
+        0.033,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.004,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.043,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.004,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.043,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.004,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.043,
+        0.495
+      ],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        0.004,
+        1.0
+      ],
+      "pos": [
+        0.495,
+        0.043,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.024,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.992,
+        0.018,
+        0.992
+      ],
+      "pos": [
+        0.0,
+        0.033,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.024,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.992,
+        0.018,
+        0.992
+      ],
+      "pos": [
+        0.0,
+        0.033,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "snapN": [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    "snapS": [
+      0.0,
+      0.0,
+      0.5
+    ],
+    "snapE": [
+      0.5,
+      0.0,
+      0.0
+    ],
+    "snapW": [
+      -0.5,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "1m x 1m classic 1970s-90s Jaipur cast-in-situ black-white marble chip terrazzo with raised brass divider strips."
+}
