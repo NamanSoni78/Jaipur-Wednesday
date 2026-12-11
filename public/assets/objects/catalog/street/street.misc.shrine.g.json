@@ -1,0 +1,406 @@
+{
+  "id": "street.misc.shrine.g",
+  "label": "Stepped-Plinth Shiva Lingam Chabutra with Trishul",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shrine",
+    "temple",
+    "shiva",
+    "class:detail"
+  ],
+  "bbox": [
+    1.26,
+    1.74,
+    1.26
+  ],
+  "materials": [
+    {
+      "tex": "street/stone_sandstone_jaipur_a",
+      "color": "#c4846c",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/marble_shrine_a",
+      "color": "#ebe7df",
+      "roughness": 0.35,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#26282c",
+      "roughness": 0.25,
+      "metalness": 0.15
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dcb236",
+      "roughness": 0.25,
+      "metalness": 0.9
+    },
+    {
+      "tex": "street/terracotta_pot_a",
+      "color": "#b85636",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ffaa22",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9218",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sandstone_black_lingam",
+      "partColors": [
+        "#c4846c",
+        "#ebe7df",
+        "#26282c",
+        "#dcb236",
+        "#b85636",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "marble_chabutra",
+      "partColors": [
+        "#e8e4dc",
+        "#f2eee6",
+        "#26282c",
+        "#dcb236",
+        "#b85636",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "kota_stone_shrine",
+      "partColors": [
+        "#848a84",
+        "#dcd8d0",
+        "#222428",
+        "#dcb236",
+        "#b85636",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "pink_plinth",
+      "partColors": [
+        "#d27e86",
+        "#ebe7df",
+        "#26282c",
+        "#dcb236",
+        "#b85636",
+        "#ffaa22"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.22,
+        1.26
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.22,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.28,
+        0.14
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.51,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.24
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1,
+          0.0
+        ],
+        [
+          0.105,
+          0.18
+        ],
+        [
+          0.095,
+          0.3
+        ],
+        [
+          0.06,
+          0.36
+        ],
+        [
+          0.0,
+          0.38
+        ]
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.016,
+        1.18
+      ],
+      "seg": 6,
+      "pos": [
+        0.32,
+        1.03,
+        -0.22
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.16
+      ],
+      "seg": 6,
+      "pos": [
+        0.32,
+        1.66,
+        -0.22
+      ],
+      "mat": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.2,
+          1.58,
+          -0.22
+        ],
+        [
+          0.22,
+          1.44,
+          -0.22
+        ],
+        [
+          0.32,
+          1.4,
+          -0.22
+        ],
+        [
+          0.42,
+          1.44,
+          -0.22
+        ],
+        [
+          0.44,
+          1.58,
+          -0.22
+        ]
+      ],
+      "r": 0.012,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.08,
+          0.06
+        ],
+        [
+          0.07,
+          0.13
+        ],
+        [
+          0.045,
+          0.17
+        ],
+        [
+          0.06,
+          0.2
+        ]
+      ],
+      "seg": 7,
+      "pos": [
+        -0.32,
+        0.44,
+        0.18
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.024,
+        0.026
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.233,
+        0.52
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.036
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.262,
+        0.52
+      ],
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.22,
+        1.26
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.22,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.28,
+        0.14
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.51,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.22,
+        1.26
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.22,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.28,
+      0.52
+    ]
+  },
+  "notes": "Reference: Jaipur roadside banyan/pipal stepped sandstone-and-marble Shiva lingam chabutra (1.26x1.74x1.26m) with carved yoni-peeth, black-stone lingam, tall brass trishul, jal-kalash, and glowing diya."
+}

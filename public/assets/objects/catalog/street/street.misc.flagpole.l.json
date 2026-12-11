@@ -1,0 +1,391 @@
+{
+  "id": "street.misc.flagpole.l",
+  "label": "Twin Bunting-Line Poles with Overhead Cord",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "flagpole",
+    "festival",
+    "bunting",
+    "class:default"
+  ],
+  "bbox": [
+    3.64,
+    3.632,
+    0.44
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#9c968e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#4e6d8c",
+      "roughness": 0.58,
+      "metalness": 0.5
+    },
+    {
+      "tex": "street/burlap_sack_a",
+      "color": "#d8ccb0",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e87818",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#d63232",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "diwali_saffron_red",
+      "partColors": [
+        "#9c968e",
+        "#4e6d8c",
+        "#d8ccb0",
+        "#e87818",
+        "#d63232"
+      ]
+    },
+    {
+      "name": "tricolour_festive",
+      "partColors": [
+        "#9c968e",
+        "#dcdad2",
+        "#d8ccb0",
+        "#f0821e",
+        "#1e8242"
+      ]
+    },
+    {
+      "name": "jaipur_pink_gold",
+      "partColors": [
+        "#a49a90",
+        "#9c4850",
+        "#d8ccb0",
+        "#d86b7c",
+        "#e4a824"
+      ]
+    },
+    {
+      "name": "wedding_marigold",
+      "partColors": [
+        "#9c968e",
+        "#2e5e3c",
+        "#d8ccb0",
+        "#f0a018",
+        "#e05818"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.22,
+        0.34
+      ],
+      "seg": 7,
+      "pos": [
+        -1.6,
+        0.17,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.032,
+        3.25
+      ],
+      "seg": 7,
+      "pos": [
+        -1.6,
+        1.94,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "seg": 5,
+      "pos": [
+        -1.6,
+        3.59,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.6,
+          3.42,
+          0.0
+        ],
+        [
+          -0.8,
+          3.06,
+          0.0
+        ],
+        [
+          0.0,
+          2.92,
+          0.0
+        ],
+        [
+          0.8,
+          3.06,
+          0.0
+        ],
+        [
+          1.6,
+          3.42,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.12,
+          0.0
+        ],
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.0,
+          -0.26
+        ]
+      ],
+      "depth": 0.008,
+      "pos": [
+        -1.05,
+        3.16,
+        -0.004
+      ],
+      "mat": 3
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.12,
+          0.0
+        ],
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.0,
+          -0.26
+        ]
+      ],
+      "depth": 0.008,
+      "pos": [
+        -0.52,
+        2.99,
+        -0.004
+      ],
+      "mat": 4
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.12,
+          0.0
+        ],
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.0,
+          -0.26
+        ]
+      ],
+      "depth": 0.008,
+      "pos": [
+        0.0,
+        2.92,
+        -0.004
+      ],
+      "mat": 3
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.12,
+          0.0
+        ],
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.0,
+          -0.26
+        ]
+      ],
+      "depth": 0.008,
+      "pos": [
+        0.52,
+        2.99,
+        -0.004
+      ],
+      "mat": 4
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.12,
+          0.0
+        ],
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.0,
+          -0.26
+        ]
+      ],
+      "depth": 0.008,
+      "pos": [
+        1.05,
+        3.16,
+        -0.004
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.22,
+        0.34
+      ],
+      "seg": 4,
+      "pos": [
+        -1.6,
+        0.17,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.032,
+        3.25
+      ],
+      "seg": 4,
+      "pos": [
+        -1.6,
+        1.94,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.6,
+          3.42,
+          0.0
+        ],
+        [
+          -0.8,
+          3.06,
+          0.0
+        ],
+        [
+          0.0,
+          2.92,
+          0.0
+        ],
+        [
+          0.8,
+          3.06,
+          0.0
+        ],
+        [
+          1.6,
+          3.42,
+          0.0
+        ]
+      ],
+      "r": 0.008,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.22,
+        0.34
+      ],
+      "seg": 4,
+      "pos": [
+        -1.6,
+        0.17,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Reference: Jaipur festival / election / bazaar street twin 3.5m bunting poles in concrete-filled drum bases spanned by a sagging overhead cord with triangular cloth pennants."
+}

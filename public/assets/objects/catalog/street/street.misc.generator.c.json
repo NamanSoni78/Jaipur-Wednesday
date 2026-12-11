@@ -1,0 +1,318 @@
+{
+  "id": "street.misc.generator.c",
+  "label": "Compact Portable Shopfront Petrol Generator",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "generator",
+    "shopfront",
+    "portable",
+    "class:default"
+  ],
+  "bbox": [
+    0.672,
+    0.512,
+    0.512
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#b82c26",
+      "roughness": 0.45,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#2e3238",
+      "roughness": 0.65,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9ca4ac",
+      "roughness": 0.4,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.35
+    }
+  ],
+  "variants": [
+    {
+      "name": "honda_red",
+      "partColors": [
+        "#b82c26",
+        "#2e3238",
+        "#9ca4ac",
+        null
+      ]
+    },
+    {
+      "name": "birla_blue",
+      "partColors": [
+        "#285a94",
+        "#2e3238",
+        "#9ca4ac",
+        null
+      ]
+    },
+    {
+      "name": "worksite_yellow",
+      "partColors": [
+        "#d49e22",
+        "#2e3238",
+        "#9ca4ac",
+        null
+      ]
+    },
+    {
+      "name": "forest_green",
+      "partColors": [
+        "#2b6a40",
+        "#2e3238",
+        "#9ca4ac",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.66
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.016,
+        0.24
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.66
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.496,
+        0.24
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.48
+      ],
+      "seg": 5,
+      "pos": [
+        -0.32,
+        0.256,
+        0.24
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.48
+      ],
+      "seg": 5,
+      "pos": [
+        -0.32,
+        0.256,
+        -0.24
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.14,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.416,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.26,
+        0.34
+      ],
+      "pos": [
+        -0.04,
+        0.176,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.26,
+        0.34
+      ],
+      "pos": [
+        0.28,
+        0.196,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.66
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.016,
+        0.24
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.14,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.416,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.26,
+        0.34
+      ],
+      "pos": [
+        -0.04,
+        0.176,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.26,
+        0.34
+      ],
+      "pos": [
+        0.28,
+        0.196,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.66
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.016,
+        0.24
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 1,
+      "mirror": "z",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.14,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.416,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.26,
+        0.34
+      ],
+      "pos": [
+        -0.04,
+        0.176,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Reference: Jaipur bazaar shopfront 2.5kVA portable petrol generator in tubular steel roll-cage (0.68x0.55x0.52m) with top fuel tank and front outlet panel."
+}

@@ -1,0 +1,381 @@
+{
+  "id": "street.misc.stagebarrier.h",
+  "label": "Twin-Tier Crowd Control Rail",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "crowd_control",
+    "stage",
+    "class:default"
+  ],
+  "bbox": [
+    2.17,
+    1.264,
+    0.68
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#929aa2",
+      "roughness": 0.44,
+      "metalness": 0.8
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#4a545e",
+      "roughness": 0.58,
+      "metalness": 0.68
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#929aa2",
+        "#4a545e"
+      ]
+    },
+    {
+      "name": "industrial_blue",
+      "partColors": [
+        "#4a6e92",
+        "#364452"
+      ]
+    },
+    {
+      "name": "painted_white",
+      "partColors": [
+        "#e2dfd6",
+        "#586068"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#7e848a",
+        "#44484e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.04,
+        0.68
+      ],
+      "pos": [
+        -0.98,
+        0.02,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.42,
+        0.04
+      ],
+      "pos": [
+        -0.98,
+        0.2,
+        0.16
+      ],
+      "rot": [
+        -35.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.42,
+        0.04
+      ],
+      "pos": [
+        -0.98,
+        0.2,
+        -0.16
+      ],
+      "rot": [
+        35.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        1.22
+      ],
+      "seg": 6,
+      "pos": [
+        -1.06,
+        0.63,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.18
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.61,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.16
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        1.24,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.14
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.14
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.32,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.04,
+        0.68
+      ],
+      "pos": [
+        -0.98,
+        0.02,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        1.22
+      ],
+      "seg": 4,
+      "pos": [
+        -1.06,
+        0.63,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.18
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.61,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.16
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.24,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.14
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.14
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.32,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        2.16
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.24,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.14
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.14
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.32,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Heavy 2.16x1.26m twin-tier galvanized steel crowd control rail with triangulated A-feet and mid-stanchion."
+}

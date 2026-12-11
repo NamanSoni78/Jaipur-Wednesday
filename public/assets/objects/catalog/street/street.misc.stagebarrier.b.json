@@ -1,0 +1,325 @@
+{
+  "id": "street.misc.stagebarrier.b",
+  "label": "Modular Pipe-Frame Dais Railing",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "crowd_control",
+    "stage",
+    "class:default"
+  ],
+  "bbox": [
+    1.964,
+    1.072,
+    0.54
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9ca4ac",
+      "roughness": 0.45,
+      "metalness": 0.8
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#525c66",
+      "roughness": 0.58,
+      "metalness": 0.68
+    }
+  ],
+  "variants": [
+    {
+      "name": "galv_steel",
+      "partColors": [
+        "#9ca4ac",
+        "#525c66"
+      ]
+    },
+    {
+      "name": "police_yellow",
+      "partColors": [
+        "#d4a628",
+        "#484c52"
+      ]
+    },
+    {
+      "name": "civic_white",
+      "partColors": [
+        "#e2dfd6",
+        "#586068"
+      ]
+    },
+    {
+      "name": "royal_blue",
+      "partColors": [
+        "#3a5e8c",
+        "#424a52"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.54
+      ],
+      "seg": 6,
+      "pos": [
+        -0.82,
+        0.022,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.04
+      ],
+      "seg": 6,
+      "pos": [
+        -0.96,
+        0.54,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.96
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.94
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.86
+      ],
+      "seg": 5,
+      "pos": [
+        -0.64,
+        0.61,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.86
+      ],
+      "seg": 5,
+      "pos": [
+        -0.32,
+        0.61,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.86
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.61,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.54
+      ],
+      "seg": 4,
+      "pos": [
+        -0.82,
+        0.022,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.04
+      ],
+      "seg": 4,
+      "pos": [
+        -0.96,
+        0.54,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.96
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.94
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.86
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.61,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.96
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.94
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Standard Indian civic event modular 2.0m galvanized pipe-frame crowd railing with transverse T-feet and vertical picket bars."
+}

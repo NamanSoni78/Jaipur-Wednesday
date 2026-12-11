@@ -1,0 +1,316 @@
+{
+  "id": "street.misc.flagpole.b",
+  "label": "5m Municipal Steel Flag Pole with Pulley",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "flagpole",
+    "civic",
+    "municipal",
+    "class:default"
+  ],
+  "bbox": [
+    0.46,
+    5.155,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#e6e2d8",
+      "roughness": 0.55,
+      "metalness": 0.5
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#a8a49c",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/burlap_sack_a",
+      "color": "#d6ccb4",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c8a030",
+      "roughness": 0.35,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "municipal_white",
+      "partColors": [
+        "#e6e2d8",
+        "#a8a49c",
+        "#d6ccb4",
+        "#c8a030"
+      ]
+    },
+    {
+      "name": "silver_galv",
+      "partColors": [
+        "#c6cbd0",
+        "#9c9890",
+        "#d6ccb4",
+        "#b8b8b8"
+      ]
+    },
+    {
+      "name": "civic_blue_base",
+      "partColors": [
+        "#e0e4e8",
+        "#5a7a9a",
+        "#d6ccb4",
+        "#c8a030"
+      ]
+    },
+    {
+      "name": "ochre_washed",
+      "partColors": [
+        "#dfd5bc",
+        "#b09678",
+        "#cfc2a6",
+        "#c8a030"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.36,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.16
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.055,
+        4.55
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.06
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        5.02,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.08,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        4.98,
+        0.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        5.1,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.16,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        1.35,
+        0.065
+      ],
+      "mat": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          1.35,
+          0.075
+        ],
+        [
+          0.0,
+          3.2,
+          0.085
+        ],
+        [
+          0.0,
+          4.97,
+          0.095
+        ],
+        [
+          0.0,
+          4.97,
+          0.065
+        ],
+        [
+          0.0,
+          1.35,
+          0.06
+        ]
+      ],
+      "r": 0.008,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.36,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.16
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.055,
+        4.55
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.36,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.055,
+        4.55
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.055,
+        4.55
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Jaipur Nagar Nigam 5m tapered painted steel flag pole on concrete collar base with top pulley truck, halyard cord, cleat at 1.35m, and brass finial."
+}

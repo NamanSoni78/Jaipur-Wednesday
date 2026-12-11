@@ -1,0 +1,284 @@
+{
+  "id": "street.misc.shrine.f",
+  "label": "Saffron-Cloth Draped Pipal-Tree Stone Altar",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shrine",
+    "temple",
+    "under_tree",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    0.79,
+    1.2
+  ],
+  "materials": [
+    {
+      "tex": "street/stone_sandstone_jaipur_a",
+      "color": "#c2866e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e86414",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/marigold_garland_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4a834",
+      "roughness": 0.3,
+      "metalness": 0.86
+    },
+    {
+      "tex": "street/terracotta_pot_a",
+      "color": "#b85636",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ffaa22",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9218",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "saffron_sandstone",
+      "partColors": [
+        "#c2866e",
+        "#e86414",
+        null,
+        "#d4a834",
+        "#b85636",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "red_cloth_kota",
+      "partColors": [
+        "#848882",
+        "#c8281e",
+        null,
+        "#d4a834",
+        "#b85636",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "marigold_yellow_cloth",
+      "partColors": [
+        "#c2866e",
+        "#e49e1c",
+        null,
+        "#d4a834",
+        "#b85636",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "whitewashed_saffron",
+      "partColors": [
+        "#ded8cc",
+        "#e86414",
+        null,
+        "#d4a834",
+        "#b85636",
+        "#ffaa22"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.56,
+        0.6,
+        0.28
+      ],
+      "seg": 8,
+      "smooth": false,
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.26,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        -0.06
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.13,
+        0.26
+      ],
+      "seg": 7,
+      "pos": [
+        0.0,
+        0.66,
+        -0.1
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.05,
+          0.0
+        ],
+        [
+          0.075,
+          0.06
+        ],
+        [
+          0.065,
+          0.12
+        ],
+        [
+          0.04,
+          0.16
+        ],
+        [
+          0.055,
+          0.19
+        ]
+      ],
+      "seg": 7,
+      "pos": [
+        0.24,
+        0.28,
+        0.16
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.07,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.17
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.024,
+        0.026
+      ],
+      "seg": 6,
+      "pos": [
+        -0.16,
+        0.293,
+        0.22
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.036
+      ],
+      "seg": 5,
+      "pos": [
+        -0.16,
+        0.322,
+        0.22
+      ],
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.56,
+        0.6,
+        0.28
+      ],
+      "seg": 4,
+      "smooth": false,
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.26,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.41,
+        -0.06
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.56,
+        0.6,
+        0.28
+      ],
+      "seg": 4,
+      "smooth": false,
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      -0.16,
+      0.34,
+      0.22
+    ]
+  },
+  "notes": "Reference: Jaipur pipal/banyan tree-base octagonal sandstone devotional altar (1.2x0.8x1.2m) draped in saffron cloth with brass lota, marigold trim, and glowing diya."
+}

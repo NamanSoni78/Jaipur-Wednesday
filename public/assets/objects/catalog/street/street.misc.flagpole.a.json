@@ -1,0 +1,313 @@
+{
+  "id": "street.misc.flagpole.a",
+  "label": "3m Shopfront Angled Flag Pole with Tricolour",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "flagpole",
+    "civic",
+    "shopfront",
+    "class:default"
+  ],
+  "bbox": [
+    0.16,
+    2.534,
+    2.394
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d4d8",
+      "roughness": 0.45,
+      "metalness": 0.75
+    },
+    {
+      "tex": "street/india_flag_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#c8a232",
+      "roughness": 0.35,
+      "metalness": 0.8
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#4a4e54",
+      "roughness": 0.65,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#d0d4d8",
+        null,
+        "#c8a232",
+        "#4a4e54"
+      ]
+    },
+    {
+      "name": "white_enamel",
+      "partColors": [
+        "#e8e4da",
+        null,
+        "#d4aa38",
+        "#3a4a5a"
+      ]
+    },
+    {
+      "name": "jaipur_pink_bracket",
+      "partColors": [
+        "#d8d8d8",
+        null,
+        "#c8a232",
+        "#a84c4c"
+      ]
+    },
+    {
+      "name": "green_shop",
+      "partColors": [
+        "#cfd4d0",
+        null,
+        "#c8a232",
+        "#2d5a3c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.32,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -1.1817
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -1.1317
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        3.0
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        1.3091,
+        -0.1775
+      ],
+      "rot": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.045
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        2.4881,
+        0.8117
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        1.9381,
+        0.7467
+      ],
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.04
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        2.2981,
+        0.6567
+      ],
+      "rot": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.04
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        1.8381,
+        0.2667
+      ],
+      "rot": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.32,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -1.1817
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        3.0
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.3091,
+        -0.1775
+      ],
+      "rot": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        1.9381,
+        0.7467
+      ],
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.32,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -1.1817
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        3.0
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        1.3091,
+        -0.1775
+      ],
+      "rot": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        1.9381,
+        0.7467
+      ],
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Reference: MI Road / Johari Bazaar shopfront 3m steel angled flag pole mounted on wall flange at 40° with brass ball finial and Indian tricolour (street/india_flag_a, double-sided)."
+}

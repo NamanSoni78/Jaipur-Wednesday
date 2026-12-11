@@ -1,0 +1,363 @@
+{
+  "id": "street.misc.shrine.j",
+  "label": "Mini Donation-Box & Diya-Shelf Tree-Base Shrine",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shrine",
+    "temple",
+    "under_tree",
+    "class:default"
+  ],
+  "bbox": [
+    0.821,
+    1.063,
+    0.64
+  ],
+  "materials": [
+    {
+      "tex": "street/stone_kota_wet_a",
+      "color": "#828882",
+      "roughness": 0.75,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#b83024",
+      "roughness": 0.55,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/marigold_garland_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/terracotta_pot_a",
+      "color": "#b85636",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ffaa22",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9218",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4aa34",
+      "roughness": 0.3,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_hundi",
+      "partColors": [
+        "#828882",
+        "#b83024",
+        null,
+        "#b85636",
+        "#ffaa22",
+        "#d4aa34"
+      ]
+    },
+    {
+      "name": "saffron_hundi",
+      "partColors": [
+        "#828882",
+        "#d86a18",
+        null,
+        "#b85636",
+        "#ffaa22",
+        "#d4aa34"
+      ]
+    },
+    {
+      "name": "temple_yellow",
+      "partColors": [
+        "#8a867e",
+        "#d4a024",
+        null,
+        "#b85636",
+        "#ffaa22",
+        "#d4aa34"
+      ]
+    },
+    {
+      "name": "civic_blue_box",
+      "partColors": [
+        "#828882",
+        "#2e5c8c",
+        null,
+        "#b85636",
+        "#ffaa22",
+        "#d4aa34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.14,
+        0.64
+      ],
+      "pos": [
+        -0.01,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.44,
+        0.28
+      ],
+      "pos": [
+        -0.19,
+        0.36,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.04,
+        0.32
+      ],
+      "pos": [
+        -0.19,
+        0.59,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.02,
+        0.03
+      ],
+      "pos": [
+        -0.19,
+        0.62,
+        0.02
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.88,
+        0.04
+      ],
+      "pos": [
+        0.13,
+        0.58,
+        -0.18
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.88,
+        0.04
+      ],
+      "pos": [
+        0.33,
+        0.58,
+        -0.18
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0.23,
+        0.68,
+        -0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.04,
+        0.32
+      ],
+      "pos": [
+        0.23,
+        1.02,
+        -0.06
+      ],
+      "rot": [
+        8.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.07,
+        0.04
+      ],
+      "pos": [
+        0.23,
+        0.96,
+        0.1
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.024,
+        0.026
+      ],
+      "seg": 6,
+      "pos": [
+        0.17,
+        0.713,
+        -0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.036
+      ],
+      "seg": 5,
+      "pos": [
+        0.17,
+        0.742,
+        -0.02
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.024,
+        0.026
+      ],
+      "seg": 6,
+      "pos": [
+        0.29,
+        0.713,
+        -0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.036
+      ],
+      "seg": 5,
+      "pos": [
+        0.29,
+        0.742,
+        -0.02
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.14,
+        0.64
+      ],
+      "pos": [
+        -0.01,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.44,
+        0.28
+      ],
+      "pos": [
+        -0.19,
+        0.36,
+        0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.14,
+        0.64
+      ],
+      "pos": [
+        -0.01,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.44,
+        0.28
+      ],
+      "pos": [
+        -0.19,
+        0.36,
+        0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.23,
+      0.76,
+      -0.02
+    ]
+  },
+  "notes": "Reference: Jaipur tree-base devotion station (0.8x1.06x0.64m) with stone base, painted metal donation hundi box, marigold-trimmed sheltered diya shelf, and twin glowing diyas."
+}

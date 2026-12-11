@@ -1,0 +1,482 @@
+{
+  "id": "street.misc.flagpole.c",
+  "label": "7m Civic Flag Pole on Stepped Masonry Plinth",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "flagpole",
+    "civic",
+    "plinth",
+    "class:detail"
+  ],
+  "bbox": [
+    2.77,
+    7.25,
+    1.6
+  ],
+  "materials": [
+    {
+      "tex": "street/stone_sandstone_jaipur_a",
+      "color": "#c98b74",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#eceae4",
+      "roughness": 0.5,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/india_flag_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4aa38",
+      "roughness": 0.3,
+      "metalness": 0.85
+    },
+    {
+      "tex": "street/burlap_sack_a",
+      "color": "#d8ceb8",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#c98b74",
+        "#eceae4",
+        null,
+        "#d4aa38",
+        "#d8ceb8"
+      ]
+    },
+    {
+      "name": "pink_plaster",
+      "partColors": [
+        "#d6868e",
+        "#f0eee8",
+        null,
+        "#d4aa38",
+        "#d8ceb8"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e0dacd",
+        "#d8dde2",
+        null,
+        "#c8a030",
+        "#d8ceb8"
+      ]
+    },
+    {
+      "name": "kota_grey",
+      "partColors": [
+        "#8d928c",
+        "#eceae4",
+        null,
+        "#d4aa38",
+        "#d8ceb8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.24,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.24,
+        1.16
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.3,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.06,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.81,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.2,
+        0.05
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.865,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.24,
+        0.14
+      ],
+      "pos": [
+        0.09,
+        0.99,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.24,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.99,
+        0.09
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.072,
+        6.1
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        3.92,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.065,
+        0.07
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        6.98,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.08,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        6.94,
+        0.06
+      ],
+      "mat": 3
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.04,
+          0.0
+        ],
+        [
+          0.065,
+          0.06
+        ],
+        [
+          0.055,
+          0.11
+        ],
+        [
+          0.02,
+          0.16
+        ],
+        [
+          0.004,
+          0.24
+        ]
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        7.01,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.18,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.85,
+        0.08
+      ],
+      "mat": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          1.85,
+          0.09
+        ],
+        [
+          0.0,
+          4.5,
+          0.095
+        ],
+        [
+          0.0,
+          6.93,
+          0.1
+        ],
+        [
+          0.0,
+          6.93,
+          0.07
+        ],
+        [
+          0.0,
+          1.85,
+          0.07
+        ]
+      ],
+      "r": 0.009,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.35,
+        0.9
+      ],
+      "pos": [
+        0.71,
+        6.42,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.24,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.24,
+        1.16
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.3,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.072,
+        6.1
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        3.92,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.35,
+        0.9
+      ],
+      "pos": [
+        0.71,
+        6.42,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.24,
+        1.6
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.24,
+        1.16
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.3,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.072,
+        6.1
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        3.92,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.35,
+        0.9
+      ],
+      "pos": [
+        0.71,
+        6.42,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Reference: Jaipur Collectorate / civic chowk 7m tapered steel flag pole on a 3-tier Jaipur sandstone plinth with gusseted flange, halyard, brass finial, and tricolour."
+}

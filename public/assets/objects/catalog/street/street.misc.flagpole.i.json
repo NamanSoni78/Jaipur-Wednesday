@@ -1,0 +1,365 @@
+{
+  "id": "street.misc.flagpole.i",
+  "label": "Concrete-Plinth School Flag Pole",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "flagpole",
+    "school",
+    "civic",
+    "class:default"
+  ],
+  "bbox": [
+    1.695,
+    5.57,
+    1.22
+  ],
+  "materials": [
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#e4ded2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/brick_masonry_worn_a",
+      "color": "#a64c3e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#eceae4",
+      "roughness": 0.5,
+      "metalness": 0.5
+    },
+    {
+      "tex": "street/india_flag_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#cfa232",
+      "roughness": 0.35,
+      "metalness": 0.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_terracotta",
+      "partColors": [
+        "#e4ded2",
+        "#a64c3e",
+        "#eceae4",
+        null,
+        "#cfa232"
+      ]
+    },
+    {
+      "name": "ochre_white",
+      "partColors": [
+        "#e8dfc8",
+        "#c88838",
+        "#f0eee8",
+        null,
+        "#cfa232"
+      ]
+    },
+    {
+      "name": "school_blue_trim",
+      "partColors": [
+        "#e4e4e0",
+        "#3a628a",
+        "#eceae4",
+        null,
+        "#cfa232"
+      ]
+    },
+    {
+      "name": "weathered_cement",
+      "partColors": [
+        "#c6c2b8",
+        "#8c5446",
+        "#d8d6ce",
+        null,
+        "#b89028"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.22,
+        1.2
+      ],
+      "pos": [
+        -0.2375,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.06,
+        1.22
+      ],
+      "pos": [
+        -0.2375,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.26,
+        0.76
+      ],
+      "pos": [
+        -0.2375,
+        0.38,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.05,
+        0.78
+      ],
+      "pos": [
+        -0.2375,
+        0.51,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.05,
+        4.95
+      ],
+      "seg": 8,
+      "pos": [
+        -0.2375,
+        3.0,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.05
+      ],
+      "seg": 6,
+      "pos": [
+        -0.2375,
+        5.52,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.14,
+        0.045
+      ],
+      "pos": [
+        -0.2375,
+        1.45,
+        0.06
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        0.7
+      ],
+      "pos": [
+        0.3225,
+        5.08,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.22,
+        1.2
+      ],
+      "pos": [
+        -0.2375,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.06,
+        1.22
+      ],
+      "pos": [
+        -0.2375,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.26,
+        0.76
+      ],
+      "pos": [
+        -0.2375,
+        0.38,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.05,
+        0.78
+      ],
+      "pos": [
+        -0.2375,
+        0.51,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.05,
+        4.95
+      ],
+      "seg": 4,
+      "pos": [
+        -0.2375,
+        3.0,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        0.7
+      ],
+      "pos": [
+        0.3225,
+        5.08,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.22,
+        1.2
+      ],
+      "pos": [
+        -0.2375,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.06,
+        1.22
+      ],
+      "pos": [
+        -0.2375,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.26,
+        0.76
+      ],
+      "pos": [
+        -0.2375,
+        0.38,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.05,
+        4.95
+      ],
+      "seg": 4,
+      "pos": [
+        -0.2375,
+        3.0,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.05,
+        0.7
+      ],
+      "pos": [
+        0.3225,
+        5.08,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Reference: Rajasthan government school assembly ground 5.5m flag pole on 2-tier whitewashed concrete plinth with terracotta-red painted edge bands and hoisted tricolour."
+}

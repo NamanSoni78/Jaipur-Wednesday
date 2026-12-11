@@ -1,0 +1,358 @@
+{
+  "id": "street.misc.hoarding.h",
+  "label": "Rusted Abandoned Bent Steel Frame",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "hoarding",
+    "weathered",
+    "abandoned",
+    "class:default"
+  ],
+  "bbox": [
+    2.711,
+    2.806,
+    0.354
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#784228",
+      "roughness": 0.88,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_burnt_drum_a",
+      "color": "#5c4a3e",
+      "roughness": 0.84,
+      "metalness": 0.5
+    },
+    {
+      "tex": "street/concrete_paan_stained_a",
+      "color": "#928c84",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "deep_rust",
+      "partColors": [
+        "#784228",
+        "#5c4a3e",
+        "#928c84"
+      ]
+    },
+    {
+      "name": "oxidized_orange",
+      "partColors": [
+        "#8c4e28",
+        "#684e3e",
+        "#8e8880"
+      ]
+    },
+    {
+      "name": "burnt_iron",
+      "partColors": [
+        "#58382a",
+        "#463e3a",
+        "#88847c"
+      ]
+    },
+    {
+      "name": "peeling_blue_rust",
+      "partColors": [
+        "#5e6872",
+        "#784228",
+        "#928c84"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.22,
+        0.32
+      ],
+      "pos": [
+        -1.12,
+        0.11,
+        -0.0166
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        2.65
+      ],
+      "seg": 7,
+      "pos": [
+        -1.12,
+        1.48,
+        -0.0166
+      ],
+      "rot": [
+        2.0,
+        0.0,
+        -2.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        2.55
+      ],
+      "seg": 7,
+      "pos": [
+        1.16,
+        1.42,
+        0.0434
+      ],
+      "rot": [
+        -4.0,
+        0.0,
+        -7.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.34,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.02,
+        1.28,
+        0.0034
+      ],
+      "rot": [
+        0.0,
+        2.0,
+        -4.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.32,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.06,
+        2.64,
+        0.0234
+      ],
+      "rot": [
+        2.0,
+        -1.0,
+        -6.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.42,
+        0.045
+      ],
+      "pos": [
+        -0.2,
+        1.88,
+        0.0334
+      ],
+      "rot": [
+        6.0,
+        0.0,
+        38.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.22,
+        0.32
+      ],
+      "pos": [
+        -1.12,
+        0.11,
+        -0.0166
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        2.65
+      ],
+      "seg": 4,
+      "pos": [
+        -1.12,
+        1.48,
+        -0.0166
+      ],
+      "rot": [
+        2.0,
+        0.0,
+        -2.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        2.55
+      ],
+      "seg": 4,
+      "pos": [
+        1.16,
+        1.42,
+        0.0434
+      ],
+      "rot": [
+        -4.0,
+        0.0,
+        -7.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.34,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.02,
+        1.28,
+        0.0034
+      ],
+      "rot": [
+        0.0,
+        2.0,
+        -4.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.32,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.06,
+        2.64,
+        0.0234
+      ],
+      "rot": [
+        2.0,
+        -1.0,
+        -6.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.42,
+        0.045
+      ],
+      "pos": [
+        -0.2,
+        1.88,
+        0.0334
+      ],
+      "rot": [
+        6.0,
+        0.0,
+        38.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.22,
+        0.32
+      ],
+      "pos": [
+        -1.12,
+        0.11,
+        -0.0166
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        2.65
+      ],
+      "seg": 4,
+      "pos": [
+        -1.12,
+        1.48,
+        -0.0166
+      ],
+      "rot": [
+        2.0,
+        0.0,
+        -2.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        2.55
+      ],
+      "seg": 4,
+      "pos": [
+        1.16,
+        1.42,
+        0.0434
+      ],
+      "rot": [
+        -4.0,
+        0.0,
+        -7.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Weathered rusted 2.3x1.4m abandoned roadside steel signboard frame with leaning post and broken diagonal strut."
+}

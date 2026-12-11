@@ -1,0 +1,392 @@
+{
+  "id": "street.misc.generator.a",
+  "label": "Green Silent-Canopy DG Generator Trolley",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "generator",
+    "equipment",
+    "trolley",
+    "class:detail"
+  ],
+  "bbox": [
+    0.992,
+    1.57,
+    1.901
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2b6e3f",
+      "roughness": 0.48,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#363a40",
+      "roughness": 0.65,
+      "metalness": 0.72
+    },
+    {
+      "tex": "street/rubber_tire_a",
+      "color": "#26282a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#98a0a8",
+      "roughness": 0.4,
+      "metalness": 0.82
+    },
+    {
+      "tex": "street/control_cabinet_a",
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.35
+    }
+  ],
+  "variants": [
+    {
+      "name": "kirloskar_green",
+      "partColors": [
+        "#2b6e3f",
+        "#363a40",
+        "#26282a",
+        "#98a0a8",
+        null
+      ]
+    },
+    {
+      "name": "mahindra_yellow",
+      "partColors": [
+        "#c89422",
+        "#363a40",
+        "#26282a",
+        "#98a0a8",
+        null
+      ]
+    },
+    {
+      "name": "civic_blue",
+      "partColors": [
+        "#2b5a8a",
+        "#363a40",
+        "#26282a",
+        "#98a0a8",
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#6c747c",
+        "#363a40",
+        "#26282a",
+        "#98a0a8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.08,
+        1.36
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.27
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.78,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.27
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.07,
+        1.28
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        -0.27
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.44,
+        0.42
+      ],
+      "pos": [
+        0.37,
+        0.74,
+        -0.49
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.42,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        -0.9
+      ],
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.28
+      ],
+      "seg": 8,
+      "pos": [
+        0.18,
+        1.26,
+        0.05
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.22
+      ],
+      "seg": 6,
+      "pos": [
+        0.18,
+        1.46,
+        0.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.92
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.24,
+        -0.45
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.26,
+        0.05
+      ],
+      "pos": [
+        -0.28,
+        0.13,
+        0.25
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.68
+      ],
+      "seg": 5,
+      "pos": [
+        -0.2,
+        0.48,
+        0.65
+      ],
+      "rot": [
+        58.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.44
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.66,
+        0.93
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        0.1
+      ],
+      "seg": 10,
+      "pos": [
+        -0.44,
+        0.24,
+        -0.45
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1248,
+        0.1248,
+        0.112
+      ],
+      "seg": 8,
+      "pos": [
+        -0.44,
+        0.24,
+        -0.45
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.08,
+        1.36
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.27
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.78,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.27
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.07,
+        1.28
+      ],
+      "pos": [
+        0.0,
+        1.12,
+        -0.27
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.08,
+        1.36
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.27
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.78,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.27
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Reference: Kirloskar / Mahindra 10kVA green acoustic-canopy diesel generator on 2-wheel street trolley (1.0x1.58x1.88m) with side louvers, exhaust stack, control panel, and towbar."
+}

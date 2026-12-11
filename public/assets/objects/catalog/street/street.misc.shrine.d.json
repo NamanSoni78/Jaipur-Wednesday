@@ -1,0 +1,406 @@
+{
+  "id": "street.misc.shrine.d",
+  "label": "Terracotta-Tile Sloped-Roof Roadside Shrine",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "shrine",
+    "temple",
+    "terracotta",
+    "class:detail"
+  ],
+  "bbox": [
+    1.622,
+    1.921,
+    1.4
+  ],
+  "materials": [
+    {
+      "tex": "street/brick_masonry_worn_a",
+      "color": "#a85c48",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/terracotta_pot_a",
+      "color": "#b85234",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/wood_slat_weathered_a",
+      "color": "#785436",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e44c18",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d4aa34",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ffaa22",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9218",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brick_terracotta",
+      "partColors": [
+        "#a85c48",
+        "#b85234",
+        "#785436",
+        "#e44c18",
+        "#d4aa34",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "lime_washed_base",
+      "partColors": [
+        "#dfd8cc",
+        "#b85234",
+        "#785436",
+        "#e44c18",
+        "#d4aa34",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "jaipur_pink_base",
+      "partColors": [
+        "#d47c84",
+        "#b04c32",
+        "#785436",
+        "#e44c18",
+        "#d4aa34",
+        "#ffaa22"
+      ]
+    },
+    {
+      "name": "ochre_rural",
+      "partColors": [
+        "#c89660",
+        "#a6482c",
+        "#6c4a2e",
+        "#d83618",
+        "#d4aa34",
+        "#ffaa22"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.28,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.88,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        1.24,
+        0.09
+      ],
+      "pos": [
+        -0.54,
+        0.9,
+        0.44
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        1.24,
+        0.09
+      ],
+      "pos": [
+        -0.54,
+        0.9,
+        -0.46
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.08,
+        1.38
+      ],
+      "pos": [
+        -0.38,
+        1.66,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        26.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        1.4
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        1.86,
+        0.0
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.2,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        -0.22
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1,
+          0.0
+        ],
+        [
+          0.12,
+          0.14
+        ],
+        [
+          0.08,
+          0.26
+        ],
+        [
+          0.0,
+          0.34
+        ]
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.48,
+        -0.24
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.2
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        1.64,
+        0.24
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.065,
+        0.12
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        1.48,
+        0.24
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.024,
+        0.026
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.293,
+        0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.036
+      ],
+      "seg": 5,
+      "pos": [
+        0.0,
+        0.322,
+        0.26
+      ],
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.28,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.88,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.08,
+        1.38
+      ],
+      "pos": [
+        -0.38,
+        1.66,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        26.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.2,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        -0.22
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.28,
+        1.18
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.88,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        -0.46
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.34,
+      0.26
+    ]
+  },
+  "notes": "Reference: Suburban Jaipur / village-edge roadside shrine (1.56x1.92x1.4m) with brick plinth, 4 timber posts, pitched terracotta-tiled gabled roof, hanging brass bell, and glowing diya."
+}

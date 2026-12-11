@@ -1,0 +1,431 @@
+{
+  "id": "street.misc.flagpole.g",
+  "label": "Twin-Flag Ceremonial Stand on Plinth",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "flagpole",
+    "ceremonial",
+    "civic",
+    "class:default"
+  ],
+  "bbox": [
+    2.76,
+    3.62,
+    0.58
+  ],
+  "materials": [
+    {
+      "tex": "street/stone_sandstone_jaipur_a",
+      "color": "#c98b74",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d6aa36",
+      "roughness": 0.32,
+      "metalness": 0.85
+    },
+    {
+      "tex": "street/india_flag_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e46a18",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "sandstone_saffron",
+      "partColors": [
+        "#c98b74",
+        "#d6aa36",
+        null,
+        "#e46a18"
+      ]
+    },
+    {
+      "name": "marble_crimson",
+      "partColors": [
+        "#eae6de",
+        "#d6aa36",
+        null,
+        "#b22828"
+      ]
+    },
+    {
+      "name": "pink_royal_blue",
+      "partColors": [
+        "#d6868e",
+        "#d0d4d8",
+        null,
+        "#2a4e8c"
+      ]
+    },
+    {
+      "name": "kota_marigold",
+      "partColors": [
+        "#8d928c",
+        "#d6aa36",
+        null,
+        "#d8921e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.22,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.24,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        3.1
+      ],
+      "seg": 7,
+      "pos": [
+        -0.38,
+        1.96,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        3.1
+      ],
+      "seg": 7,
+      "pos": [
+        0.38,
+        1.96,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.036,
+        0.14
+      ],
+      "seg": 6,
+      "pos": [
+        -0.6,
+        3.55,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.036,
+        0.14
+      ],
+      "seg": 6,
+      "pos": [
+        0.6,
+        3.55,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.56
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.56
+      ],
+      "pos": [
+        -0.96,
+        3.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.56
+      ],
+      "pos": [
+        0.96,
+        3.05,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.22,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.24,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        3.1
+      ],
+      "seg": 4,
+      "pos": [
+        -0.38,
+        1.96,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        3.1
+      ],
+      "seg": 4,
+      "pos": [
+        0.38,
+        1.96,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.56
+      ],
+      "pos": [
+        -0.96,
+        3.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.56
+      ],
+      "pos": [
+        0.96,
+        3.05,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.22,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.24,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        3.1
+      ],
+      "seg": 4,
+      "pos": [
+        -0.38,
+        1.96,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.028,
+        3.1
+      ],
+      "seg": 4,
+      "pos": [
+        0.38,
+        1.96,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.56
+      ],
+      "pos": [
+        -0.96,
+        3.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.56
+      ],
+      "pos": [
+        0.96,
+        3.05,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Reference: Jaipur government/festival gate twin-flag ceremonial stand on stepped sandstone plinth with splayed brass poles, spear finials, tricolour, and ceremonial banner."
+}
