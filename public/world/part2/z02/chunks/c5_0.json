@@ -13,7 +13,7 @@
       "rotY": 151.1,
       "scale": 1.0,
       "src": "rd0",
-      "why": "South-west footpath segment stitching z01 c4_0 rd1 across x=-2000 onto the steep NW corner slope of c5_0."
+      "why": "SW corner footpath module stitching z01 c4_0 rd1 across x=-2000 onto the steep NW flank of c5_0."
     },
     {
       "ref": "roads.seg.1l_5m_plain",
@@ -26,33 +26,46 @@
       "rotY": 151.1,
       "scale": 1.0,
       "src": "rd0",
-      "why": "Northern terminal footpath module carrying rd0 cleanly to the z=-4000 world edge."
+      "why": "Northern terminal footpath module carrying OSM trail rd0 cleanly within 2 m of the z=-4000 world edge."
     },
     {
       "ref": "roads.side.guard_stone_single",
       "variant": "chuna_red_crown",
       "pos": [
-        -1993.4,
-        132.98,
-        -3987.2
+        -1993.2,
+        133.16,
+        -3986.8
       ],
       "rotY": 62.4,
       "scale": 0.96,
       "src": "new",
-      "why": "Whitewashed red-crown trail marker flanking the downhill eastern shoulder of rd0 near the z01 border."
+      "why": "Whitewashed red-crown trail guard stone flanking the downhill eastern shoulder of rd0 near x=-2000."
+    },
+    {
+      "ref": "roads.side.guard_stone_single",
+      "variant": "weathered_dusty",
+      "pos": [
+        -1988.6,
+        132.19,
+        -3995.4
+      ],
+      "rotY": 241.7,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Weathered border guard stone marking the final north exit of the ridge footpath toward the world boundary."
     },
     {
       "ref": "vegetation.rock.stacked_cairn",
       "variant": "aravalli_ochre",
       "pos": [
-        -1989.1,
-        132.8,
-        -3992.6
+        -1987.4,
+        133.97,
+        -3990.3
       ],
       "rotY": 184.5,
-      "scale": 1.05,
+      "scale": 1.06,
       "src": "new",
-      "why": "Trekker wayfinding cairn stacked from quartzite slabs beside the NW ridge footpath exit."
+      "why": "Trekker wayfinding cairn stacked from flat ochre quartzite slabs beside the NW ridge trail corner."
     },
     {
       "ref": "vegetation.rock.boulder_crag_3m",
@@ -68,116 +81,363 @@
       "why": "Weathered quartzite crag jutting from the 21-degree NW slope just upslope of the rd0 corner."
     },
     {
-      "ref": "vegetation.tree.kikar.crooked",
-      "variant": "pre_monsoon_dry",
-      "pos": [
-        -1963.4,
-        146.15,
-        -3961.9
-      ],
-      "rotY": 214.2,
-      "scale": 0.94,
-      "src": "tr1",
-      "why": "Wind-bent kikar clinging to shallow soil on the exposed NW escarpment above the corner trail."
-    },
-    {
       "ref": "vegetation.cactus.thor_cluster",
       "variant": "sun_stressed",
       "pos": [
-        -1971.2,
-        146.81,
-        -3951.4
+        -1982.4,
+        139.96,
+        -3973.1
       ],
       "rotY": 112.7,
       "scale": 1.03,
       "src": "new",
-      "why": "Thor euphorbia cluster rooted in fractured rock ledges along the dry NW slope."
+      "why": "Sun-stressed thor euphorbia cluster rooted in fractured rock ledges beside the NW trail ascent."
     },
     {
       "ref": "vegetation.bush.ber_thorny",
-      "variant": "dusty_olive",
+      "variant": "pre_monsoon_dry",
       "pos": [
-        -1952.8,
-        152.92,
-        -3944.7
+        -1967.8,
+        140.44,
+        -3985.6
       ],
       "rotY": 298.1,
       "scale": 0.91,
       "src": "new",
-      "why": "Low thorny ber scrub anchoring loose scree below the 181 m northern plateau rim."
+      "why": "Low thorny ber scrub anchoring loose gravel scree along the upper NW border slope."
     },
     {
-      "ref": "vegetation.tree.neem.dry_sparse",
+      "ref": "vegetation.tree.kikar.crooked",
       "variant": "dusty_olive",
       "pos": [
-        -1938.5,
-        166.11,
-        -3918.2
+        -1961.4,
+        146.01,
+        -3964.2
       ],
-      "rotY": 74.6,
-      "scale": 1.02,
-      "src": "tr4",
-      "why": "Sparse ridge-edge neem tolerating drying westerly gusts along cell 0_0 to 0_1 transition."
+      "rotY": 214.2,
+      "scale": 0.95,
+      "src": "tr1",
+      "why": "Wind-bent kikar clinging to shallow soil on the exposed NW escarpment above the corner trail."
     },
     {
-      "ref": "vegetation.rock.boulder_large_aravalli",
+      "ref": "vegetation.rock.boulder_angular",
       "variant": "iron_brown",
       "pos": [
-        -1968.9,
-        166.31,
-        -3874.5
+        -1986.3,
+        142.36,
+        -3956.8
       ],
-      "rotY": 148.3,
-      "scale": 1.11,
+      "rotY": 76.3,
+      "scale": 1.07,
       "src": "new",
-      "why": "Iron-stained Aravalli quartzite slab exposed on the 22.6-degree NW flank of cell 0_1."
+      "why": "Sharp iron-stained quartzite block wedged into the steep western drop above z01."
+    },
+    {
+      "ref": "vegetation.cactus.prickly_single",
+      "variant": "desert_olive",
+      "pos": [
+        -1979.1,
+        145.92,
+        -3948.4
+      ],
+      "rotY": 164.9,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Solitary prickly pear pad gripping dry talus on the 21-degree NW escarpment."
     },
     {
       "ref": "vegetation.tree.kikar.dry_scrub",
       "variant": "pre_monsoon_dry",
       "pos": [
-        -1954.1,
-        179.03,
-        -3858.6
+        -1947.2,
+        142.7,
+        -3981.7
+      ],
+      "rotY": 331.5,
+      "scale": 0.89,
+      "src": "tr2",
+      "why": "Stunted scrub kikar hunkered against north-westerly gusts near the northern chunk rim."
+    },
+    {
+      "ref": "vegetation.grass.dry_med",
+      "variant": "dry_straw",
+      "pos": [
+        -1953.6,
+        149.69,
+        -3953.9
+      ],
+      "rotY": 44.8,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Sun-cured straw grass tuft threading between exposed rock shelves in cell 0_0."
+    },
+    {
+      "ref": "vegetation.tree.neem.dry_sparse",
+      "variant": "dusty_olive",
+      "pos": [
+        -1936.8,
+        160.19,
+        -3936.4
+      ],
+      "rotY": 88.2,
+      "scale": 1.02,
+      "src": "tr4",
+      "why": "Sparse ridge-edge neem tolerating drying gusts along the transition toward the northern plateau."
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1924.7,
+        150.46,
+        -3971.2
+      ],
+      "rotY": 203.6,
+      "scale": 1.11,
+      "src": "new",
+      "why": "Weathered talus rubble spilled downslope from the 181 m northern shelf rim."
+    },
+    {
+      "ref": "vegetation.bush.wild_low",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1916.4,
+        162.05,
+        -3949.8
+      ],
+      "rotY": 127.4,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Low arid scrub hugging the upper scree apron on the eastern edge of cell 0_0."
+    },
+    {
+      "ref": "vegetation.tree.kikar.sapling",
+      "variant": "fresh_green",
+      "pos": [
+        -1929.3,
+        168.99,
+        -3919.6
+      ],
+      "rotY": 259.1,
+      "scale": 0.97,
+      "src": "tr5",
+      "why": "Young kikar sapling regenerating in a sheltered rocky pocket below the 0_0/0_1 saddle."
+    },
+    {
+      "ref": "vegetation.rock.boulder_split_pair",
+      "variant": "dusty_grey",
+      "pos": [
+        -1971.5,
+        152.58,
+        -3922.8
+      ],
+      "rotY": 19.5,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Fissured twin quartzite boulders fracturing along the steep NW contour in lower cell 0_0."
+    },
+    {
+      "ref": "vegetation.tree.dead.snag_b",
+      "variant": "sun_bleached",
+      "pos": [
+        -1948.9,
+        163.63,
+        -3912.3
+      ],
+      "rotY": 312.0,
+      "scale": 0.92,
+      "src": "new",
+      "why": "Bleached deadwood snag marking an old lightning strike on the exposed western shoulder."
+    },
+    {
+      "ref": "vegetation.rock.boulder_large_aravalli",
+      "variant": "iron_brown",
+      "pos": [
+        -1974.2,
+        162.6,
+        -3878.6
+      ],
+      "rotY": 148.3,
+      "scale": 1.12,
+      "src": "new",
+      "why": "Massive iron-brown Aravalli slab protruding from the 22.6-degree NW flank of cell 0_1."
+    },
+    {
+      "ref": "vegetation.cactus.thor_single",
+      "variant": "dusty_sage",
+      "pos": [
+        -1984.7,
+        163.59,
+        -3869.2
+      ],
+      "rotY": 274.1,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Tall sage-green thor column rooting beside the western escarpment cliff band."
+    },
+    {
+      "ref": "vegetation.tree.kikar.umbrella",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1953.8,
+        177.45,
+        -3862.4
       ],
       "rotY": 319.4,
-      "scale": 0.89,
+      "scale": 0.96,
       "src": "tr9",
-      "why": "Stunted scrub kikar rooting between quartzite fissures on the sun-baked western brow."
+      "why": "Flat-crowned umbrella kikar anchoring the sun-baked western brow of cell 0_1."
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "variant": "dusty_olive",
+      "pos": [
+        -1964.3,
+        180.07,
+        -3847.9
+      ],
+      "rotY": 92.6,
+      "scale": 0.94,
+      "src": "new",
+      "why": "Spiny ber shrub forming a dry thicket ring beneath the western escarpment crags."
     },
     {
       "ref": "vegetation.cactus.prickly_cluster",
       "variant": "desert_olive",
       "pos": [
-        -1961.7,
-        185.3,
-        -3836.2
+        -1981.6,
+        180.36,
+        -3836.5
       ],
       "rotY": 51.9,
       "scale": 1.06,
       "src": "new",
-      "why": "Prickly pear clump colonizing rocky talus near the 183 m western contour."
+      "why": "Prickly pear clump colonizing rocky scree near the 183 m western contour."
+    },
+    {
+      "ref": "vegetation.rock.boulder_crag_3m",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1932.4,
+        179.26,
+        -3882.1
+      ],
+      "rotY": 218.7,
+      "scale": 1.11,
+      "src": "new",
+      "why": "Stepped ochre crag jutting from the dry ridge rib between cell 0_1 and plateau 1_1."
+    },
+    {
+      "ref": "vegetation.tree.neem.dry_sparse",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1919.6,
+        186.5,
+        -3864.8
+      ],
+      "rotY": 13.4,
+      "scale": 1.01,
+      "src": "tr10",
+      "why": "Wind-thinned neem marking the upper rocky margin where the 0_1 scarp meets the 191 m shelf."
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "variant": "dusty_olive",
+      "pos": [
+        -1941.7,
+        187.35,
+        -3841.3
+      ],
+      "rotY": 176.2,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Brittle winter scrub dotting the shallow quartzite soil on mid-cell 0_1."
+    },
+    {
+      "ref": "vegetation.grass.dry_patch",
+      "variant": "dry_straw",
+      "pos": [
+        -1926.8,
+        189.59,
+        -3832.7
+      ],
+      "rotY": 285.9,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Patch of parched Aravalli grass carpeting a narrow bench on the 0_1 ridge rib."
+    },
+    {
+      "ref": "vegetation.tree.kikar.crooked",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1958.2,
+        192.44,
+        -3817.4
+      ],
+      "rotY": 67.8,
+      "scale": 0.93,
+      "src": "tr11",
+      "why": "Crooked kikar leaning out over the western drop near the south edge of cell 0_1."
+    },
+    {
+      "ref": "vegetation.rock.stone_cluster",
+      "variant": "dusty_grey",
+      "pos": [
+        -1972.9,
+        191.54,
+        -3812.6
+      ],
+      "rotY": 199.3,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Loose cluster of weathered grey quartzite stones tumbling down the steep NW rim."
+    },
+    {
+      "ref": "vegetation.tree.broken.stump_a",
+      "variant": "weathered_ochre",
+      "pos": [
+        -1914.2,
+        188.94,
+        -3818.9
+      ],
+      "rotY": 342.1,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Weathered kikar stump cut decades ago along the old ridge-rim woodcutter track."
+    },
+    {
+      "ref": "vegetation.cactus.barrel_cluster",
+      "variant": "sun_stressed",
+      "pos": [
+        -1943.5,
+        192.04,
+        -3808.2
+      ],
+      "rotY": 118.5,
+      "scale": 0.99,
+      "src": "new",
+      "why": "Low barrel cactus cluster tucked against sun-warmed bedrock ledges."
     },
     {
       "ref": "vegetation.tree.sheesham.crooked",
       "variant": "dusty_olive",
       "pos": [
-        -1934.6,
-        192.25,
+        -1936.4,
+        192.43,
         -3784.3
       ],
       "rotY": 166.8,
-      "scale": 0.97,
+      "scale": 0.98,
       "src": "tr14",
-      "why": "Leaning sheesham taking advantage of gentler 10-degree NE aspect near the 195.8 m high knob."
+      "why": "Leaning sheesham thriving on the gentler 10-degree NE aspect of the 195.8 m high knob."
     },
     {
       "ref": "vegetation.tree.amaltas.slender",
       "variant": "warm_amber",
       "pos": [
-        -1948.3,
-        196.35,
-        -3741.8
+        -1952.7,
+        196.89,
+        -3744.6
       ],
       "rotY": 243.5,
       "scale": 1.04,
@@ -188,14 +448,144 @@
       "ref": "vegetation.tree.neem.young",
       "variant": "fresh_green",
       "pos": [
-        -1922.9,
-        189.44,
-        -3732.4
+        -1921.8,
+        189.08,
+        -3732.9
       ],
       "rotY": 19.2,
-      "scale": 0.93,
+      "scale": 0.94,
       "src": "tr23",
-      "why": "Young neem regenerating in the lee of the 196 m knoll before the ground drops into the central nullah."
+      "why": "Young neem regenerating in the sheltered lee of the 196 m knoll above the central nullah."
+    },
+    {
+      "ref": "vegetation.rock.boulder_large_aravalli",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1978.4,
+        197.73,
+        -3771.2
+      ],
+      "rotY": 304.6,
+      "scale": 1.13,
+      "src": "new",
+      "why": "Ochre summit boulder anchoring the western brow of the 195.8 m high point."
+    },
+    {
+      "ref": "vegetation.tree.kikar.mature_wide",
+      "variant": "dusty_olive",
+      "pos": [
+        -1964.1,
+        195.98,
+        -3782.7
+      ],
+      "rotY": 83.4,
+      "scale": 1.05,
+      "src": "tr15",
+      "why": "Wide-canopy kikar shading the stony crown of the western ridge knob."
+    },
+    {
+      "ref": "vegetation.bush.lantana.low",
+      "variant": "soft_pink",
+      "pos": [
+        -1944.9,
+        193.81,
+        -3766.3
+      ],
+      "rotY": 152.8,
+      "scale": 0.92,
+      "src": "new",
+      "why": "Soft-pink blooming lantana colonizing the sunlit clearing on cell 0_2."
+    },
+    {
+      "ref": "vegetation.tree.gulmohar.compact",
+      "variant": "late_orange",
+      "pos": [
+        -1916.3,
+        190.96,
+        -3769.5
+      ],
+      "rotY": 271.0,
+      "scale": 0.97,
+      "src": "tr17",
+      "why": "Compact Palash-flame accent tree glowing along the eastern shoulder of the 196 m knob."
+    },
+    {
+      "ref": "vegetation.grass.mixed_med",
+      "variant": "mixed_jaipur",
+      "pos": [
+        -1933.2,
+        192.65,
+        -3752.1
+      ],
+      "rotY": 41.7,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Mixed dry hill grass waving between boulders on the gentle upper shoulder."
+    },
+    {
+      "ref": "vegetation.rock.boulder_twin",
+      "variant": "dusty_grey",
+      "pos": [
+        -1973.8,
+        200.46,
+        -3734.5
+      ],
+      "rotY": 188.4,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Twin weathered sandstone boulders perched above the western escarpment break."
+    },
+    {
+      "ref": "vegetation.bush.thorny_scrub",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1984.2,
+        198.64,
+        -3751.8
+      ],
+      "rotY": 329.1,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Thorny ridge scrub stabilizing loose gravel on the exposed western rim of cell 0_2."
+    },
+    {
+      "ref": "vegetation.tree.sheesham.young",
+      "variant": "dusty_olive",
+      "pos": [
+        -1941.6,
+        194.16,
+        -3718.4
+      ],
+      "rotY": 107.3,
+      "scale": 0.91,
+      "src": "tr21",
+      "why": "Young sheesham rising along the southern slope transition toward cell 0_3."
+    },
+    {
+      "ref": "vegetation.litter.amaltas_petals",
+      "variant": "autumn_gold",
+      "pos": [
+        -1956.9,
+        198.72,
+        -3736.2
+      ],
+      "rotY": 226.8,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Scattered golden amaltas petals drifting beneath the flowering slender tree on cell 0_2."
+    },
+    {
+      "ref": "vegetation.tree.kikar.roadside_low",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1981.3,
+        202.97,
+        -3714.9
+      ],
+      "rotY": 54.6,
+      "scale": 0.88,
+      "src": "tr22",
+      "why": "Low wind-pruned kikar crouching along the rocky western ridge crest."
     },
     {
       "ref": "vegetation.rock.boulder_crag_3m",
@@ -208,7 +598,7 @@
       "rotY": 284.7,
       "scale": 1.12,
       "src": "new",
-      "why": "Bold ochre quartzite crag crowning the steep 27.5-degree SE drop in the SW corner of c5_0."
+      "why": "Bold ochre quartzite crag crowning the steep 27.5-degree SE drop in the SW corner."
     },
     {
       "ref": "vegetation.tree.kikar.crooked",
@@ -221,11 +611,11 @@
       "rotY": 108.6,
       "scale": 0.91,
       "src": "tr28",
-      "why": "Gnarled kikar gripping the rocky SE-facing scarp above the southern boundary."
+      "why": "Gnarled kikar gripping the rocky SE-facing scarp above the southern chunk boundary."
     },
     {
-      "ref": "vegetation.cactus.thor_single",
-      "variant": "dusty_sage",
+      "ref": "vegetation.cactus.thor_cluster",
+      "variant": "sun_stressed",
       "pos": [
         -1957.8,
         175.84,
@@ -234,7 +624,7 @@
       "rotY": 201.3,
       "scale": 1.07,
       "src": "new",
-      "why": "Upright thor column thriving on sun-drenched scree along the steep SW wall."
+      "why": "Dense thor cactus clump thriving on sun-drenched scree along the steep SW wall."
     },
     {
       "ref": "vegetation.tree.dead.skeletal_a",
@@ -250,6 +640,123 @@
       "why": "Sun-bleached dead snag standing sentinel on the eroded SE scarp lip."
     },
     {
+      "ref": "vegetation.rock.boulder_split_pair",
+      "variant": "iron_brown",
+      "pos": [
+        -1981.7,
+        197.7,
+        -3684.6
+      ],
+      "rotY": 46.2,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Fractured iron-brown quartzite pair anchoring the upper SW escarpment lip."
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1976.3,
+        186.79,
+        -3652.4
+      ],
+      "rotY": 173.9,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Dry thorny ber thicket wedged into rock crevices on the 27-degree SW bluff."
+    },
+    {
+      "ref": "vegetation.cactus.prickly_cluster",
+      "variant": "blue_green",
+      "pos": [
+        -1984.9,
+        175.58,
+        -3629.7
+      ],
+      "rotY": 89.4,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Blue-green prickly pear colony spreading across sun-baked SW talus."
+    },
+    {
+      "ref": "vegetation.tree.neem.dry_sparse",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1923.6,
+        177.24,
+        -3679.2
+      ],
+      "rotY": 248.1,
+      "scale": 0.98,
+      "src": "tr26",
+      "why": "Sparse neem enduring shallow soil on the steep SE shoulder above the lower nullah."
+    },
+    {
+      "ref": "vegetation.rock.boulder_angular",
+      "variant": "dusty_grey",
+      "pos": [
+        -1938.9,
+        188.85,
+        -3691.4
+      ],
+      "rotY": 131.5,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Angular grey quartzite block wedged into the steep upper wall of cell 0_3."
+    },
+    {
+      "ref": "vegetation.bush.wild_low",
+      "variant": "dusty_olive",
+      "pos": [
+        -1912.7,
+        165.47,
+        -3658.3
+      ],
+      "rotY": 22.8,
+      "scale": 0.89,
+      "src": "new",
+      "why": "Low hardy shrub marking the transition from dry SW scarp down toward cell 1_3."
+    },
+    {
+      "ref": "vegetation.grass.dry_small",
+      "variant": "dry_straw",
+      "pos": [
+        -1966.2,
+        167.57,
+        -3614.8
+      ],
+      "rotY": 315.7,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Sparse straw-colored grass blades clinging to the steep southern border scree."
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1945.8,
+        163.89,
+        -3616.2
+      ],
+      "rotY": 64.3,
+      "scale": 1.01,
+      "src": "new",
+      "why": "Scree rubble accumulated at the foot of the steep ochre cliff rib near z=-3616."
+    },
+    {
+      "ref": "vegetation.tree.kikar.dry_scrub",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1916.5,
+        151.93,
+        -3614.7
+      ],
+      "rotY": 193.6,
+      "scale": 0.92,
+      "src": "tr31",
+      "why": "Scrub kikar holding loose gravel along the southern edge of the SW escarpment."
+    },
+    {
       "ref": "vegetation.tree.sheesham.spreading",
       "variant": "dusty_olive",
       "pos": [
@@ -260,7 +767,7 @@
       "rotY": 44.1,
       "scale": 1.09,
       "src": "tr35",
-      "why": "Broad spreading sheesham anchoring the level 4.8-degree northern plateau in cell 1_0."
+      "why": "Broad spreading sheesham anchoring Grove 1 on the level 4.8-degree northern plateau."
     },
     {
       "ref": "vegetation.tree.neem.mature",
@@ -286,7 +793,7 @@
       "rotY": 276.4,
       "scale": 0.98,
       "src": "tr46",
-      "why": "Flowering amaltas accenting the gentle northern plateau glade."
+      "why": "Flowering amaltas accenting the gentle eastern edge of northern plateau Grove 1."
     },
     {
       "ref": "vegetation.bush.lantana.low",
@@ -315,6 +822,123 @@
       "why": "Flat-topped quartzite boulder resting on the gently sloping northern shelf."
     },
     {
+      "ref": "vegetation.tree.neem.young",
+      "variant": "dusty_olive",
+      "pos": [
+        -1886.5,
+        162.23,
+        -3981.3
+      ],
+      "rotY": 318.2,
+      "scale": 0.94,
+      "src": "tr33",
+      "why": "Young neem sapling thickening the northern perimeter of plateau Grove 1."
+    },
+    {
+      "ref": "vegetation.tree.kikar.mature_wide",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1853.8,
+        175.18,
+        -3982.6
+      ],
+      "rotY": 114.9,
+      "scale": 1.07,
+      "src": "tr37",
+      "why": "Wide mature kikar sheltering the windswept northern lip of cell 1_0."
+    },
+    {
+      "ref": "vegetation.tree.sheesham.young",
+      "variant": "fresh_green",
+      "pos": [
+        -1814.7,
+        175.99,
+        -3978.4
+      ],
+      "rotY": 227.6,
+      "scale": 0.91,
+      "src": "tr48",
+      "why": "Young sheesham bridging northern plateau Grove 1 eastward into cell 2_0."
+    },
+    {
+      "ref": "vegetation.bush.multi_clump",
+      "variant": "dusty_olive",
+      "pos": [
+        -1884.1,
+        177.74,
+        -3941.7
+      ],
+      "rotY": 36.5,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Multi-stemmed woodland shrub framing the western edge of the northern plateau glade."
+    },
+    {
+      "ref": "vegetation.litter.neem_circle",
+      "variant": "dry_ochre",
+      "pos": [
+        -1846.8,
+        181.27,
+        -3938.1
+      ],
+      "rotY": 141.2,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Crisp dry neem leaf ring carpeting the shaded ground beneath the mature plateau tree."
+    },
+    {
+      "ref": "vegetation.grass.dry_patch",
+      "variant": "mixed_jaipur",
+      "pos": [
+        -1822.3,
+        181.33,
+        -3932.6
+      ],
+      "rotY": 263.8,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Mixed dry woodland grass filling a sunny pocket on the SE side of cell 1_0."
+    },
+    {
+      "ref": "vegetation.tree.neem.sapling",
+      "variant": "fresh_green",
+      "pos": [
+        -1872.6,
+        183.73,
+        -3916.9
+      ],
+      "rotY": 72.4,
+      "scale": 0.95,
+      "src": "tr43",
+      "why": "Neem sapling sprouting along the gentle rise from cell 1_0 onto the 191 m plateau."
+    },
+    {
+      "ref": "vegetation.tree.amaltas.young",
+      "variant": "lemon_cascade",
+      "pos": [
+        -1816.4,
+        184.66,
+        -3914.2
+      ],
+      "rotY": 301.7,
+      "scale": 0.93,
+      "src": "tr49",
+      "why": "Young lemon-blooming amaltas brightening the eastern margin of cell 1_0."
+    },
+    {
+      "ref": "vegetation.tree.broken.hollow_stump",
+      "variant": "dusty_brown",
+      "pos": [
+        -1864.7,
+        182.12,
+        -3951.2
+      ],
+      "rotY": 183.5,
+      "scale": 0.99,
+      "src": "new",
+      "why": "Hollow weathered stump providing shelter for forest birds inside Grove 1."
+    },
+    {
       "ref": "vegetation.tree.neem.old_spreading",
       "variant": "dusty_olive",
       "pos": [
@@ -325,7 +949,7 @@
       "rotY": 311.8,
       "scale": 1.12,
       "src": "tr52",
-      "why": "Veteran spreading neem crowning the 191.8 m NW plateau of cell 1_1."
+      "why": "Veteran spreading neem crowning Grove 2 on the 191.8 m NW plateau of cell 1_1."
     },
     {
       "ref": "vegetation.tree.gulmohar.compact",
@@ -365,6 +989,136 @@
       "scale": 1.04,
       "src": "new",
       "why": "Fallen timber log decaying at the upper lip of the 1_2 drainage headwall."
+    },
+    {
+      "ref": "vegetation.tree.sheesham.tall",
+      "variant": "dusty_olive",
+      "pos": [
+        -1843.2,
+        185.66,
+        -3884.7
+      ],
+      "rotY": 238.9,
+      "scale": 1.08,
+      "src": "tr55",
+      "why": "Tall straight-trunked sheesham rising above the northern edge of Grove 2."
+    },
+    {
+      "ref": "vegetation.tree.neem.mature",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1884.6,
+        189.07,
+        -3826.4
+      ],
+      "rotY": 48.3,
+      "scale": 1.02,
+      "src": "tr54",
+      "why": "Mature neem anchoring the SW rim of the 191.8 m shelf before it dips toward the nullah."
+    },
+    {
+      "ref": "vegetation.tree.gulmohar.young",
+      "variant": "peak_flame",
+      "pos": [
+        -1818.9,
+        194.76,
+        -3836.2
+      ],
+      "rotY": 159.7,
+      "scale": 0.95,
+      "src": "tr64",
+      "why": "Young fiery Palash-orange tree punctuating the eastern side of the 1_1 plateau."
+    },
+    {
+      "ref": "vegetation.bush.lantana.sprawling",
+      "variant": "peak_bloom",
+      "pos": [
+        -1864.3,
+        190.07,
+        -3857.8
+      ],
+      "rotY": 292.4,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Vibrant lantana thicket weaving between the veteran neem and Palash canopy."
+    },
+    {
+      "ref": "vegetation.litter.gulmohar_petals",
+      "variant": "autumn_gold",
+      "pos": [
+        -1841.4,
+        193.3,
+        -3843.6
+      ],
+      "rotY": 15.8,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Fallen orange blossom scatter carpeting the soil beneath the plateau flame tree."
+    },
+    {
+      "ref": "vegetation.rock.boulder_rounded",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1868.7,
+        186.24,
+        -3883.2
+      ],
+      "rotY": 204.5,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Sun-warmed rounded quartzite boulder resting on the gentle NW plateau crest."
+    },
+    {
+      "ref": "vegetation.grass.dry_med",
+      "variant": "dry_straw",
+      "pos": [
+        -1831.8,
+        191.94,
+        -3858.4
+      ],
+      "rotY": 112.1,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Dry golden grass tussock growing across the open glade of cell 1_1."
+    },
+    {
+      "ref": "vegetation.tree.kikar.sapling",
+      "variant": "dusty_olive",
+      "pos": [
+        -1812.6,
+        189.38,
+        -3888.5
+      ],
+      "rotY": 347.2,
+      "scale": 0.89,
+      "src": "tr65",
+      "why": "Young kikar sapling colonizing stony ground near the NE corner of cell 1_1."
+    },
+    {
+      "ref": "vegetation.bush.dusty_med",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1834.5,
+        190.17,
+        -3817.9
+      ],
+      "rotY": 81.6,
+      "scale": 0.94,
+      "src": "new",
+      "why": "Dusty medium shrub fringing the upper rim of the incised central nullah."
+    },
+    {
+      "ref": "vegetation.tree.dead.snag_a",
+      "variant": "charred_grey",
+      "pos": [
+        -1889.2,
+        185.17,
+        -3889.7
+      ],
+      "rotY": 219.3,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Fire-scarred grey snag standing at the NW lip of the upper plateau."
     },
     {
       "ref": "vegetation.tree.arjuna.broad",
@@ -458,6 +1212,149 @@
       "why": "Tall sarkanda reeds lining the seasonal trickle exiting the nullah mouth."
     },
     {
+      "ref": "vegetation.tree.peepal.mature",
+      "variant": "monsoon_deep",
+      "pos": [
+        -1884.7,
+        174.37,
+        -3748.2
+      ],
+      "rotY": 165.4,
+      "scale": 1.09,
+      "src": "tr68",
+      "why": "Mature peepal rooting deeply into the shaded western bank of the NW nullah pocket."
+    },
+    {
+      "ref": "vegetation.tree.jamun.courtyard",
+      "variant": "fresh_green",
+      "pos": [
+        -1828.3,
+        173.75,
+        -3778.6
+      ],
+      "rotY": 318.7,
+      "scale": 1.01,
+      "src": "tr78",
+      "why": "Lush jamun thriving in seasonal seepage at the upper NE head of nullah cell 1_2."
+    },
+    {
+      "ref": "vegetation.tree.pilkhan.young",
+      "variant": "dusty_olive",
+      "pos": [
+        -1856.2,
+        178.17,
+        -3786.9
+      ],
+      "rotY": 74.2,
+      "scale": 0.96,
+      "src": "tr72",
+      "why": "Young pilkhan fig expanding the shaded riverine canopy along the upper nullah headwall."
+    },
+    {
+      "ref": "vegetation.tree.date_palm.single",
+      "variant": "monsoon_lush",
+      "pos": [
+        -1876.9,
+        160.3,
+        -3718.5
+      ],
+      "rotY": 203.1,
+      "scale": 1.04,
+      "src": "tr69",
+      "why": "Wild khajoor date palm leaning gracefully above the damp lower bank of cell 1_2."
+    },
+    {
+      "ref": "vegetation.bamboo.arching",
+      "variant": "fresh_green",
+      "pos": [
+        -1814.6,
+        161.97,
+        -3754.8
+      ],
+      "rotY": 129.6,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Arching green bamboo culms overhanging the eastern feeder gully of the nullah."
+    },
+    {
+      "ref": "vegetation.rock.boulder_mossy",
+      "variant": "iron_brown",
+      "pos": [
+        -1835.4,
+        148.55,
+        -3724.7
+      ],
+      "rotY": 264.8,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Damp iron-brown stream boulder wedged beside the pilkhan roots in the nullah throat."
+    },
+    {
+      "ref": "vegetation.moss.rock_cap",
+      "variant": "damp_dark",
+      "pos": [
+        -1864.8,
+        167.39,
+        -3754.2
+      ],
+      "rotY": 33.5,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Dark damp moss cushion thriving in perpetual shade beneath the broad arjuna."
+    },
+    {
+      "ref": "vegetation.tree.broken.fallen_log_a",
+      "variant": "dusty_brown",
+      "pos": [
+        -1818.2,
+        145.81,
+        -3718.9
+      ],
+      "rotY": 191.4,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Moss-streaked fallen branch wedged across a monsoon scour channel in lower 1_2."
+    },
+    {
+      "ref": "vegetation.litter.peepal_drift",
+      "variant": "parched_brown",
+      "pos": [
+        -1877.3,
+        166.8,
+        -3738.4
+      ],
+      "rotY": 87.9,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Thick drift of fallen peepal leaves accumulating in a damp eddy below the western bank."
+    },
+    {
+      "ref": "vegetation.tree.arjuna.young",
+      "variant": "fresh_green",
+      "pos": [
+        -1888.4,
+        185.85,
+        -3784.1
+      ],
+      "rotY": 342.6,
+      "scale": 0.94,
+      "src": "tr67",
+      "why": "Young arjuna sapling colonizing the upper western moisture trough of cell 1_2."
+    },
+    {
+      "ref": "vegetation.reed.sarkanda_green",
+      "variant": "dusty_olive",
+      "pos": [
+        -1842.1,
+        146.51,
+        -3713.8
+      ],
+      "rotY": 154.3,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Sarkanda reed clump anchoring moist silt where the nullah opens toward cell 1_3."
+    },
+    {
       "ref": "vegetation.tree.jamun.broad",
       "variant": "monsoon_deep",
       "pos": [
@@ -523,6 +1420,136 @@
       "why": "Crisp dry leaf drift collecting in the sheltered lee of the lower nullah grove."
     },
     {
+      "ref": "vegetation.tree.pilkhan.heritage_hero",
+      "variant": "monsoon_deep",
+      "pos": [
+        -1881.5,
+        154.42,
+        -3683.4
+      ],
+      "rotY": 25.8,
+      "scale": 1.05,
+      "src": "tr86",
+      "why": "Monumental heritage pilkhan fig anchoring the cool western mouth of the lower nullah basin."
+    },
+    {
+      "ref": "vegetation.tree.arjuna.tall",
+      "variant": "dusty_olive",
+      "pos": [
+        -1815.8,
+        137.76,
+        -3681.9
+      ],
+      "rotY": 244.1,
+      "scale": 1.06,
+      "src": "tr92",
+      "why": "Tall riverine arjuna standing along the eastern alluvial bank of cell 1_3."
+    },
+    {
+      "ref": "vegetation.tree.peepal.sapling",
+      "variant": "fresh_green",
+      "pos": [
+        -1846.2,
+        141.97,
+        -3688.3
+      ],
+      "rotY": 139.6,
+      "scale": 0.96,
+      "src": "tr90",
+      "why": "Young peepal sapling sprouting in rich monsoon silt below the 1_2 gorge exit."
+    },
+    {
+      "ref": "vegetation.tree.jamun.young",
+      "variant": "monsoon_deep",
+      "pos": [
+        -1864.9,
+        136.93,
+        -3617.2
+      ],
+      "rotY": 327.4,
+      "scale": 0.93,
+      "src": "tr98",
+      "why": "Young jamun extending the riverine grove southward toward the c5_1 valley border."
+    },
+    {
+      "ref": "vegetation.tree.date_palm.twin",
+      "variant": "dusty_green",
+      "pos": [
+        -1816.7,
+        138.19,
+        -3619.6
+      ],
+      "rotY": 88.2,
+      "scale": 1.01,
+      "src": "tr101",
+      "why": "Twin wild date palms marking a damp groundwater pocket near the SE corner of cell 1_3."
+    },
+    {
+      "ref": "vegetation.bamboo.green_young",
+      "variant": "monsoon_lush",
+      "pos": [
+        -1884.3,
+        150.57,
+        -3656.1
+      ],
+      "rotY": 196.5,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Young green bamboo shoots crowding the shaded western bank of the alluvial basin."
+    },
+    {
+      "ref": "vegetation.reed.sarkanda_green",
+      "variant": "dry_straw",
+      "pos": [
+        -1854.6,
+        139.32,
+        -3647.8
+      ],
+      "rotY": 42.9,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Sun-tipped sarkanda reeds framing the dry gravel bar in the middle of cell 1_3."
+    },
+    {
+      "ref": "vegetation.rock.boulder_mossy",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1868.4,
+        144.98,
+        -3661.2
+      ],
+      "rotY": 279.1,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Moss-trimmed ochre boulder embedded in the damp silt beneath the broad jamun."
+    },
+    {
+      "ref": "vegetation.grass.tall_wild",
+      "variant": "monsoon_green",
+      "pos": [
+        -1835.8,
+        138.24,
+        -3674.5
+      ],
+      "rotY": 152.0,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Lush tall valley grass thriving in residual moisture along the lower nullah floor."
+    },
+    {
+      "ref": "vegetation.rock.stepping_path",
+      "variant": "dusty_grey",
+      "pos": [
+        -1848.7,
+        138.9,
+        -3663.9
+      ],
+      "rotY": 64.7,
+      "scale": 0.99,
+      "src": "new",
+      "why": "Natural flat quartzite slabs forming an informal dry-season crossing over the nullah bed."
+    },
+    {
       "ref": "vegetation.tree.neem.mature",
       "variant": "dusty_olive",
       "pos": [
@@ -533,7 +1560,7 @@
       "rotY": 254.9,
       "scale": 1.05,
       "src": "tr106",
-      "why": "Mature neem anchoring the 9.9-degree north-facing woodland slope of cell 2_0."
+      "why": "Mature neem anchoring Grove 3 on the 9.9-degree north-facing woodland slope of cell 2_0."
     },
     {
       "ref": "vegetation.tree.sheesham.young",
@@ -546,7 +1573,7 @@
       "rotY": 33.7,
       "scale": 0.91,
       "src": "tr112",
-      "why": "Young sheesham sapling cluster pushing upward on the cooler 191 m northern aspect."
+      "why": "Young sheesham rising on the cooler 191 m northern aspect of cell 2_0."
     },
     {
       "ref": "vegetation.tree.pilkhan.spring_flush",
@@ -562,6 +1589,162 @@
       "why": "Bronze-flushing pilkhan adding seasonal color contrast along the upper northern flank."
     },
     {
+      "ref": "vegetation.tree.sheesham.spreading",
+      "variant": "dusty_olive",
+      "pos": [
+        -1784.6,
+        190.42,
+        -3936.9
+      ],
+      "rotY": 97.4,
+      "scale": 1.08,
+      "src": "tr104",
+      "why": "Broad spreading sheesham bridging the northern plateau woodland from cell 1_0 into 2_0."
+    },
+    {
+      "ref": "vegetation.tree.amaltas.mature",
+      "variant": "warm_amber",
+      "pos": [
+        -1754.9,
+        180.38,
+        -3983.2
+      ],
+      "rotY": 216.5,
+      "scale": 1.01,
+      "src": "tr108",
+      "why": "Warm-amber flowering amaltas brightening the northern rim of Grove 3."
+    },
+    {
+      "ref": "vegetation.tree.kikar.mature_wide",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1716.4,
+        190.28,
+        -3976.8
+      ],
+      "rotY": 341.2,
+      "scale": 1.06,
+      "src": "tr115",
+      "why": "Wide-crowned kikar guarding the drier eastern shoulder where cell 2_0 rises toward the 3_0 crag."
+    },
+    {
+      "ref": "vegetation.tree.neem.young",
+      "variant": "monsoon_deep",
+      "pos": [
+        -1761.2,
+        194.45,
+        -3918.7
+      ],
+      "rotY": 145.8,
+      "scale": 0.95,
+      "src": "tr110",
+      "why": "Young neem thickening the understory along the southern edge of northern Grove 3."
+    },
+    {
+      "ref": "vegetation.bush.lantana.sprawling",
+      "variant": "warm_gold",
+      "pos": [
+        -1736.5,
+        188.46,
+        -3964.3
+      ],
+      "rotY": 62.9,
+      "scale": 0.94,
+      "src": "new",
+      "why": "Golden-flowering lantana sprawling across a sunny gap in the north-facing woods."
+    },
+    {
+      "ref": "vegetation.rock.boulder_sandstone",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1782.1,
+        176.58,
+        -3984.7
+      ],
+      "rotY": 284.3,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Ochre sandstone block half-buried along the gentle northern woodland margin."
+    },
+    {
+      "ref": "vegetation.litter.neem_circle",
+      "variant": "parched_brown",
+      "pos": [
+        -1766.4,
+        187.83,
+        -3961.9
+      ],
+      "rotY": 19.6,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Dry brown neem leaf circle gathered around the base of the mature Grove 3 tree."
+    },
+    {
+      "ref": "vegetation.grass.dry_patch",
+      "variant": "dry_straw",
+      "pos": [
+        -1727.8,
+        191.74,
+        -3949.5
+      ],
+      "rotY": 173.4,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Sun-cured meadow grass patch linking the northern flank trees toward the NE summit slope."
+    },
+    {
+      "ref": "vegetation.bush.multi_clump",
+      "variant": "dusty_olive",
+      "pos": [
+        -1786.3,
+        192.88,
+        -3916.2
+      ],
+      "rotY": 308.7,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Dense multi-clump shrub sheltering the transition from cell 2_0 into the 2_1 hillside."
+    },
+    {
+      "ref": "vegetation.tree.gulmohar.compact",
+      "variant": "late_orange",
+      "pos": [
+        -1746.2,
+        192.49,
+        -3924.8
+      ],
+      "rotY": 118.1,
+      "scale": 0.97,
+      "src": "tr114",
+      "why": "Compact Palash-orange tree punctuating the lower edge of the northern woodland slope."
+    },
+    {
+      "ref": "vegetation.tree.broken.stump_a",
+      "variant": "sun_bleached",
+      "pos": [
+        -1714.9,
+        192.71,
+        -3951.4
+      ],
+      "rotY": 237.5,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Sun-bleached remnant stump left along the rocky rise toward the 208 m NE high point."
+    },
+    {
+      "ref": "vegetation.rock.boulder_flat_sit",
+      "variant": "dusty_grey",
+      "pos": [
+        -1758.7,
+        192.76,
+        -3941.6
+      ],
+      "rotY": 54.2,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Flat grey quartzite slab resting in dappled shade inside northern Grove 3."
+    },
+    {
       "ref": "vegetation.tree.kikar.mature_wide",
       "variant": "dusty_olive",
       "pos": [
@@ -572,7 +1755,7 @@
       "rotY": 77.6,
       "scale": 1.09,
       "src": "tr124",
-      "why": "Wide-canopy kikar holding the 20.7-degree east-facing hillside in cell 2_1."
+      "why": "Wide-canopy kikar holding Grove 4 on the 20.7-degree east-facing hillside of cell 2_1."
     },
     {
       "ref": "vegetation.rock.boulder_split_pair",
@@ -599,6 +1782,162 @@
       "scale": 0.96,
       "src": "new",
       "why": "Sprawling dry deciduous thicket carpeting the stony transition into cell 2_2."
+    },
+    {
+      "ref": "vegetation.tree.sheesham.crooked",
+      "variant": "dusty_olive",
+      "pos": [
+        -1786.5,
+        193.8,
+        -3882.4
+      ],
+      "rotY": 314.2,
+      "scale": 1.03,
+      "src": "tr120",
+      "why": "Crooked sheesham leaning eastward down the upper 2_1 flank below plateau 1_1."
+    },
+    {
+      "ref": "vegetation.tree.neem.dry_sparse",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1721.8,
+        174.16,
+        -3879.6
+      ],
+      "rotY": 42.7,
+      "scale": 0.97,
+      "src": "tr127",
+      "why": "Sparse dry neem clinging to shallow soil on the eastern rib of cell 2_1."
+    },
+    {
+      "ref": "vegetation.tree.gulmohar.leaning",
+      "variant": "late_orange",
+      "pos": [
+        -1748.6,
+        185.5,
+        -3886.3
+      ],
+      "rotY": 198.4,
+      "scale": 1.01,
+      "src": "tr123",
+      "why": "Leaning Palash-orange canopy catching morning sun across the concave 2_1 slope."
+    },
+    {
+      "ref": "vegetation.rock.boulder_crag_3m",
+      "variant": "iron_brown",
+      "pos": [
+        -1784.2,
+        189.24,
+        -3834.9
+      ],
+      "rotY": 89.5,
+      "scale": 1.11,
+      "src": "new",
+      "why": "Iron-stained quartzite crag jutting from the dry ridge rib separating 1_1 and 2_1."
+    },
+    {
+      "ref": "vegetation.cactus.thor_single",
+      "variant": "sun_stressed",
+      "pos": [
+        -1776.4,
+        186.28,
+        -3818.2
+      ],
+      "rotY": 227.8,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Solitary thor cactus emerging from cracked quartzite above the south-facing scarp."
+    },
+    {
+      "ref": "vegetation.tree.amaltas.slender",
+      "variant": "golden_shower",
+      "pos": [
+        -1714.7,
+        171.33,
+        -3826.8
+      ],
+      "rotY": 351.3,
+      "scale": 0.95,
+      "src": "tr129",
+      "why": "Slender golden amaltas brightening the lower eastern bench of cell 2_1."
+    },
+    {
+      "ref": "vegetation.tree.dead.snag_b",
+      "variant": "weathered_ochre",
+      "pos": [
+        -1758.9,
+        180.53,
+        -3844.1
+      ],
+      "rotY": 124.6,
+      "scale": 0.92,
+      "src": "new",
+      "why": "Weathered ochre snag standing bare among the mid-slope boulders of cell 2_1."
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "variant": "dusty_olive",
+      "pos": [
+        -1732.4,
+        173.73,
+        -3864.8
+      ],
+      "rotY": 286.9,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Thorny ber bush anchoring loose scree on the 20-degree east-facing slope."
+    },
+    {
+      "ref": "vegetation.grass.mixed_med",
+      "variant": "dry_straw",
+      "pos": [
+        -1718.5,
+        166.78,
+        -3851.3
+      ],
+      "rotY": 61.2,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Dry hillside grass tussock thriving in shallow pockets near the 2_1/3_1 boundary."
+    },
+    {
+      "ref": "vegetation.tree.kikar.sapling",
+      "variant": "fresh_green",
+      "pos": [
+        -1788.1,
+        191.33,
+        -3856.7
+      ],
+      "rotY": 172.5,
+      "scale": 0.89,
+      "src": "tr122",
+      "why": "Young kikar sapling sprouting in the sheltered lee of the upper western ridge rib."
+    },
+    {
+      "ref": "vegetation.rock.boulder_angular",
+      "variant": "dusty_grey",
+      "pos": [
+        -1741.3,
+        178.93,
+        -3814.6
+      ],
+      "rotY": 309.4,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Angular grey quartzite block resting at the lip of the steep south-facing drop."
+    },
+    {
+      "ref": "vegetation.litter.gulmohar_petals",
+      "variant": "dry_ochre",
+      "pos": [
+        -1744.2,
+        182.24,
+        -3881.5
+      ],
+      "rotY": 15.7,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Scattered dry petals blown downslope from the leaning Palash tree in Grove 4."
     },
     {
       "ref": "vegetation.rock.boulder_large_aravalli",
@@ -640,6 +1979,162 @@
       "why": "Thor cactus clump thriving on bare quartzite ledges across the sun-baked south wall."
     },
     {
+      "ref": "vegetation.rock.boulder_crag_3m",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1786.4,
+        178.73,
+        -3783.2
+      ],
+      "rotY": 112.5,
+      "scale": 1.1,
+      "src": "new",
+      "why": "Ochre crag formation crowning the rocky shoulder east of the central nullah."
+    },
+    {
+      "ref": "vegetation.tree.kikar.crooked",
+      "variant": "dusty_olive",
+      "pos": [
+        -1752.7,
+        176.07,
+        -3784.8
+      ],
+      "rotY": 247.3,
+      "scale": 0.94,
+      "src": "tr130",
+      "why": "Wind-bent kikar gripping shallow fractures near the upper rim of cell 2_2."
+    },
+    {
+      "ref": "vegetation.cactus.prickly_cluster",
+      "variant": "desert_olive",
+      "pos": [
+        -1779.2,
+        154.45,
+        -3741.5
+      ],
+      "rotY": 58.6,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Prickly pear colony rooting along sun-heated talus above the lower valley."
+    },
+    {
+      "ref": "vegetation.tree.kikar.umbrella",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1716.8,
+        169.09,
+        -3779.4
+      ],
+      "rotY": 184.2,
+      "scale": 1.03,
+      "src": "tr133",
+      "why": "Umbrella kikar shading the drier western margin of the eastern bench approach."
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "variant": "dusty_olive",
+      "pos": [
+        -1724.6,
+        161.61,
+        -3761.2
+      ],
+      "rotY": 302.1,
+      "scale": 0.92,
+      "src": "new",
+      "why": "Spiny ber shrub clinging to loose sandstone scree on the 26-degree south wall."
+    },
+    {
+      "ref": "vegetation.tree.dead.skeletal_b",
+      "variant": "sun_bleached",
+      "pos": [
+        -1766.3,
+        144.89,
+        -3719.8
+      ],
+      "rotY": 94.7,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Bleached skeletal tree standing stark against the sun-baked south-facing rock rib."
+    },
+    {
+      "ref": "vegetation.rock.boulder_split_pair",
+      "variant": "dusty_grey",
+      "pos": [
+        -1714.9,
+        144.89,
+        -3724.5
+      ],
+      "rotY": 221.8,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Split grey quartzite boulders marking the lower eastern break of cell 2_2."
+    },
+    {
+      "ref": "vegetation.bush.wild_low",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1741.8,
+        166.88,
+        -3766.4
+      ],
+      "rotY": 136.5,
+      "scale": 0.89,
+      "src": "new",
+      "why": "Low arid scrub filling a thin soil crack between mid-slope boulders."
+    },
+    {
+      "ref": "vegetation.cactus.prickly_single",
+      "variant": "sun_stressed",
+      "pos": [
+        -1788.5,
+        143.92,
+        -3716.2
+      ],
+      "rotY": 274.0,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Sun-stressed prickly pear pad perched at the dry eastern lip of the 1_2/2_2 divide."
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "variant": "iron_brown",
+      "pos": [
+        -1733.2,
+        142.5,
+        -3714.9
+      ],
+      "rotY": 43.9,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Tumbled iron-brown scree rubble pooling at the foot of the steep south scarp."
+    },
+    {
+      "ref": "vegetation.tree.kikar.dry_scrub",
+      "variant": "dusty_olive",
+      "pos": [
+        -1782.6,
+        163.85,
+        -3758.7
+      ],
+      "rotY": 165.4,
+      "scale": 0.91,
+      "src": "tr134",
+      "why": "Scrub kikar enduring intense midday heat along the western brow of cell 2_2."
+    },
+    {
+      "ref": "vegetation.grass.trampled_sparse",
+      "variant": "dry_straw",
+      "pos": [
+        -1718.3,
+        152.41,
+        -3743.8
+      ],
+      "rotY": 291.2,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Sparse trampled grass along a faint wildlife game trail traversing cell 2_2."
+    },
+    {
       "ref": "vegetation.tree.arjuna.tall",
       "variant": "monsoon_deep",
       "pos": [
@@ -650,7 +2145,7 @@
       "rotY": 82.4,
       "scale": 1.08,
       "src": "tr138",
-      "why": "Tall arjuna catching runoff along the lower NW-facing valley flank of cell 2_3."
+      "why": "Tall arjuna anchoring Grove 5 along the lower NW-facing valley flank of cell 2_3."
     },
     {
       "ref": "vegetation.tree.peepal.young",
@@ -676,7 +2171,163 @@
       "rotY": 115.6,
       "scale": 1.06,
       "src": "new",
-      "why": "Dry tall savanna grass swaying along the lower valley bench."
+      "why": "Dry tall savanna grass swaying along the lower valley bench of cell 2_3."
+    },
+    {
+      "ref": "vegetation.tree.jamun.courtyard",
+      "variant": "monsoon_deep",
+      "pos": [
+        -1784.5,
+        138.24,
+        -3686.3
+      ],
+      "rotY": 318.2,
+      "scale": 1.03,
+      "src": "tr136",
+      "why": "Shade-loving jamun extending the riverine canopy eastward from lower nullah cell 1_3."
+    },
+    {
+      "ref": "vegetation.tree.sheesham.spreading",
+      "variant": "dusty_olive",
+      "pos": [
+        -1746.8,
+        140.39,
+        -3681.7
+      ],
+      "rotY": 164.9,
+      "scale": 1.09,
+      "src": "tr140",
+      "why": "Spreading sheesham forming the upper canopy tier of lower-valley Grove 5."
+    },
+    {
+      "ref": "vegetation.tree.neem.mature",
+      "variant": "fresh_green",
+      "pos": [
+        -1716.4,
+        145.75,
+        -3668.2
+      ],
+      "rotY": 29.5,
+      "scale": 1.04,
+      "src": "tr146",
+      "why": "Mature neem framing the eastern margin of cell 2_3 below the steep 3_3 slope."
+    },
+    {
+      "ref": "vegetation.bamboo.dry_clump",
+      "variant": "golden_dry",
+      "pos": [
+        -1776.3,
+        142.92,
+        -3634.6
+      ],
+      "rotY": 211.4,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Golden dry bamboo clump rustling along the sheltered western drainage toe."
+    },
+    {
+      "ref": "vegetation.rock.boulder_mossy",
+      "variant": "dusty_grey",
+      "pos": [
+        -1761.9,
+        143.25,
+        -3648.5
+      ],
+      "rotY": 74.8,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Moss-flecked boulder tucked beneath the cool arjuna-peepal canopy of Grove 5."
+    },
+    {
+      "ref": "vegetation.tree.broken.fallen_log_a",
+      "variant": "weathered_ochre",
+      "pos": [
+        -1728.7,
+        157.29,
+        -3626.4
+      ],
+      "rotY": 339.1,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Weathered fallen trunk resting along the lower valley contour near z=-3626."
+    },
+    {
+      "ref": "vegetation.bush.lantana.low",
+      "variant": "soft_pink",
+      "pos": [
+        -1744.2,
+        143.31,
+        -3661.3
+      ],
+      "rotY": 148.6,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Soft-pink lantana shrub dotting the dappled understory of cell 2_3."
+    },
+    {
+      "ref": "vegetation.tree.amaltas.young",
+      "variant": "warm_amber",
+      "pos": [
+        -1715.8,
+        163.39,
+        -3621.7
+      ],
+      "rotY": 263.4,
+      "scale": 0.94,
+      "src": "tr148",
+      "why": "Young amber-blooming amaltas brightening the SE corner of the lower valley bench."
+    },
+    {
+      "ref": "vegetation.litter.peepal_drift",
+      "variant": "dry_ochre",
+      "pos": [
+        -1738.9,
+        148.68,
+        -3641.8
+      ],
+      "rotY": 52.3,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Dry ochre peepal leaf drift collecting beneath the young valley peepal."
+    },
+    {
+      "ref": "vegetation.tree.date_palm.wild_short",
+      "variant": "dusty_green",
+      "pos": [
+        -1786.2,
+        144.52,
+        -3614.5
+      ],
+      "rotY": 189.7,
+      "scale": 0.96,
+      "src": "tr142",
+      "why": "Short wild khajoor palm marking groundwater seepage near the southern chunk edge."
+    },
+    {
+      "ref": "vegetation.bush.multi_clump",
+      "variant": "dusty_olive",
+      "pos": [
+        -1721.5,
+        142.16,
+        -3688.9
+      ],
+      "rotY": 103.2,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Multi-stemmed native shrub anchoring soil at the base of the 2_2 south scarp."
+    },
+    {
+      "ref": "vegetation.rock.boulder_rounded",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1764.1,
+        150.18,
+        -3616.8
+      ],
+      "rotY": 294.6,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Rounded ochre valley boulder half-embedded in alluvial silt near the southern edge."
     },
     {
       "ref": "vegetation.rock.boulder_crag_3m",
@@ -718,6 +2369,162 @@
       "why": "Fire-scarred grey snag left from past dry-season hill fires on the upper 3_0 slope."
     },
     {
+      "ref": "vegetation.rock.boulder_large_aravalli",
+      "variant": "iron_brown",
+      "pos": [
+        -1684.7,
+        203.0,
+        -3978.4
+      ],
+      "rotY": 118.3,
+      "scale": 1.12,
+      "src": "new",
+      "why": "Massive iron-brown quartzite massif crowning the western lip of the 208 m summit."
+    },
+    {
+      "ref": "vegetation.cactus.thor_cluster",
+      "variant": "sun_stressed",
+      "pos": [
+        -1674.2,
+        202.55,
+        -3951.6
+      ],
+      "rotY": 236.9,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Sun-stressed thor euphorbia clinging to fractured rock ledges below the NE crest."
+    },
+    {
+      "ref": "vegetation.rock.boulder_hillock",
+      "variant": "dusty_grey",
+      "pos": [
+        -1622.6,
+        225.94,
+        -3979.3
+      ],
+      "rotY": 342.4,
+      "scale": 1.11,
+      "src": "new",
+      "why": "Grey quartzite hillock anchoring the rugged NE corner of c5_0 bordering c6_0."
+    },
+    {
+      "ref": "vegetation.tree.kikar.crooked",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1682.4,
+        193.53,
+        -3932.8
+      ],
+      "rotY": 74.1,
+      "scale": 0.93,
+      "src": "tr150",
+      "why": "Crooked kikar bracing against ridge winds along the steep western flank of cell 3_0."
+    },
+    {
+      "ref": "vegetation.cactus.prickly_cluster",
+      "variant": "desert_olive",
+      "pos": [
+        -1616.8,
+        213.71,
+        -3956.4
+      ],
+      "rotY": 195.7,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Prickly pear clump thriving on dry scree near the eastern chunk border at 205 m."
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "variant": "dusty_olive",
+      "pos": [
+        -1644.7,
+        221.74,
+        -3982.5
+      ],
+      "rotY": 28.6,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Brittle winter scrub tucking into a wind-scoured cleft near the northern summit rim."
+    },
+    {
+      "ref": "vegetation.tree.neem.dry_sparse",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1619.4,
+        189.56,
+        -3921.6
+      ],
+      "rotY": 157.8,
+      "scale": 0.99,
+      "src": "tr154",
+      "why": "Sparse neem marking the rocky southern break where the NE bluff descends toward 3_1."
+    },
+    {
+      "ref": "vegetation.rock.boulder_split_pair",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1668.5,
+        186.32,
+        -3916.9
+      ],
+      "rotY": 279.3,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Split ochre boulders fracturing along the 28-degree south-facing scarp of cell 3_0."
+    },
+    {
+      "ref": "vegetation.cactus.barrel_cluster",
+      "variant": "dusty_sage",
+      "pos": [
+        -1632.1,
+        197.52,
+        -3931.4
+      ],
+      "rotY": 91.5,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Low dusty-sage barrel cactus wedged in sun-baked quartzite crevices."
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "variant": "dusty_grey",
+      "pos": [
+        -1688.3,
+        199.28,
+        -3954.2
+      ],
+      "rotY": 214.0,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Weathered scree rubble spilling down the western shoulder of the 208 m peak."
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1654.6,
+        204.83,
+        -3944.8
+      ],
+      "rotY": 328.2,
+      "scale": 0.94,
+      "src": "new",
+      "why": "Thorny ber shrub stabilizing loose talus mid-face on the steep NE bluff."
+    },
+    {
+      "ref": "vegetation.grass.dry_small",
+      "variant": "dry_straw",
+      "pos": [
+        -1628.9,
+        219.23,
+        -3966.7
+      ],
+      "rotY": 141.9,
+      "scale": 1.01,
+      "src": "new",
+      "why": "Parched summit grass tufts catching hot afternoon sun along the high rock rib."
+    },
+    {
       "ref": "vegetation.tree.gulmohar.leaning",
       "variant": "scarlet_bloom",
       "pos": [
@@ -728,7 +2535,7 @@
       "rotY": 134.8,
       "scale": 1.02,
       "src": "tr158",
-      "why": "Leaning scarlet-bloom Palash accent brightening the mid-slope amphitheater of cell 3_1."
+      "why": "Leaning scarlet-bloom Palash accent anchoring Grove 6 in the mid-slope amphitheater of 3_1."
     },
     {
       "ref": "vegetation.tree.neem.young",
@@ -745,6 +2552,175 @@
     },
     {
       "ref": "vegetation.tree.sheesham.spreading",
+      "variant": "dusty_olive",
+      "pos": [
+        -1683.6,
+        168.95,
+        -3882.7
+      ],
+      "rotY": 47.2,
+      "scale": 1.08,
+      "src": "tr156",
+      "why": "Spreading sheesham shading the upper NW bench of amphitheater Grove 6."
+    },
+    {
+      "ref": "vegetation.tree.neem.mature",
+      "variant": "monsoon_deep",
+      "pos": [
+        -1646.2,
+        169.1,
+        -3884.1
+      ],
+      "rotY": 189.5,
+      "scale": 1.05,
+      "src": "tr160",
+      "why": "Mature neem catching runoff draining off the steep 3_0 bluff above."
+    },
+    {
+      "ref": "vegetation.tree.amaltas.mature",
+      "variant": "golden_shower",
+      "pos": [
+        -1616.9,
+        163.56,
+        -3874.3
+      ],
+      "rotY": 312.6,
+      "scale": 1.01,
+      "src": "tr165",
+      "why": "Golden-shower amaltas brightening the eastern woodland transition toward c6_0."
+    },
+    {
+      "ref": "vegetation.tree.kikar.mature_wide",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1679.4,
+        160.5,
+        -3824.8
+      ],
+      "rotY": 83.9,
+      "scale": 1.07,
+      "src": "tr159",
+      "why": "Wide mature kikar framing the lower western lip of the 3_1 amphitheater."
+    },
+    {
+      "ref": "vegetation.tree.gulmohar.compact",
+      "variant": "peak_flame",
+      "pos": [
+        -1618.5,
+        153.76,
+        -3819.6
+      ],
+      "rotY": 221.4,
+      "scale": 0.96,
+      "src": "tr166",
+      "why": "Compact flame-orange Palash accent glowing at the SE threshold of cell 3_1."
+    },
+    {
+      "ref": "vegetation.bush.lantana.bank",
+      "variant": "warm_gold",
+      "pos": [
+        -1654.8,
+        157.01,
+        -3851.2
+      ],
+      "rotY": 14.7,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Broad lantana bank carpeting the sunlit floor of the mid-slope amphitheater."
+    },
+    {
+      "ref": "vegetation.litter.gulmohar_petals",
+      "variant": "autumn_gold",
+      "pos": [
+        -1664.1,
+        160.02,
+        -3859.3
+      ],
+      "rotY": 162.8,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Fallen scarlet and gold petals pooling beneath the leaning Grove 6 flame tree."
+    },
+    {
+      "ref": "vegetation.rock.boulder_flat_sit",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1638.7,
+        160.71,
+        -3864.9
+      ],
+      "rotY": 297.1,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Flat ochre boulder overlooking the sheltered 3_1 woodland bowl."
+    },
+    {
+      "ref": "vegetation.grass.dry_patch",
+      "variant": "mixed_jaipur",
+      "pos": [
+        -1686.2,
+        161.8,
+        -3849.4
+      ],
+      "rotY": 72.3,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Mixed dry meadow grass filling an open sun pocket on the western edge of 3_1."
+    },
+    {
+      "ref": "vegetation.tree.sheesham.young",
+      "variant": "fresh_green",
+      "pos": [
+        -1649.3,
+        151.22,
+        -3818.2
+      ],
+      "rotY": 196.4,
+      "scale": 0.92,
+      "src": "tr162",
+      "why": "Young sheesham regenerating along the gentle slope leading into eastern plateau 3_2."
+    },
+    {
+      "ref": "vegetation.tree.broken.snapped_a",
+      "variant": "dusty_brown",
+      "pos": [
+        -1614.2,
+        156.23,
+        -3848.7
+      ],
+      "rotY": 338.5,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Wind-snapped deadwood trunk lying near the eastern border of cell 3_1."
+    },
+    {
+      "ref": "vegetation.bush.dusty_med",
+      "variant": "dusty_olive",
+      "pos": [
+        -1671.5,
+        158.61,
+        -3839.6
+      ],
+      "rotY": 119.8,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Medium native shrub layering the understory between the flame tree and wide kikar."
+    },
+    {
+      "ref": "vegetation.tree.neem.sapling",
+      "variant": "fresh_green",
+      "pos": [
+        -1624.6,
+        172.19,
+        -3891.8
+      ],
+      "rotY": 44.1,
+      "scale": 0.94,
+      "src": "tr164",
+      "why": "Neem sapling sprouting in rich colluvium washed down from the 3_0 summit bluff."
+    },
+    {
+      "ref": "vegetation.tree.sheesham.spreading",
       "variant": "monsoon_deep",
       "pos": [
         -1662.1,
@@ -754,7 +2730,7 @@
       "rotY": 21.7,
       "scale": 1.11,
       "src": "tr170",
-      "why": "Lush spreading sheesham shading the flat 3.5-degree eastern plateau shelf in cell 3_2."
+      "why": "Lush spreading sheesham anchoring Grove 7 on the flat 3.5-degree eastern plateau shelf."
     },
     {
       "ref": "vegetation.tree.amaltas.park",
@@ -796,56 +2772,368 @@
       "why": "Mixed dry meadow grass carpeting the eastern clearing before the c6_0 border."
     },
     {
+      "ref": "vegetation.tree.neem.old_spreading",
+      "variant": "dusty_olive",
+      "pos": [
+        -1684.6,
+        157.95,
+        -3784.2
+      ],
+      "rotY": 237.6,
+      "scale": 1.12,
+      "src": "tr168",
+      "why": "Veteran spreading neem crowning the NW rim of eastern tableland Grove 7."
+    },
+    {
+      "ref": "vegetation.tree.kikar.mature_wide",
+      "variant": "dusty_olive",
+      "pos": [
+        -1618.4,
+        149.41,
+        -3786.5
+      ],
+      "rotY": 115.3,
+      "scale": 1.08,
+      "src": "tr179",
+      "why": "Wide mature kikar anchoring Grove 8 along the NE tableland transition into c6_0."
+    },
+    {
+      "ref": "vegetation.tree.gulmohar.mature",
+      "variant": "late_orange",
+      "pos": [
+        -1679.8,
+        145.23,
+        -3734.9
+      ],
+      "rotY": 348.2,
+      "scale": 1.06,
+      "src": "tr171",
+      "why": "Mature orange-flame Palash tree illuminating the western side of the 145 m bench."
+    },
+    {
+      "ref": "vegetation.tree.neem.mature",
+      "variant": "fresh_green",
+      "pos": [
+        -1616.7,
+        147.1,
+        -3726.4
+      ],
+      "rotY": 64.8,
+      "scale": 1.03,
+      "src": "tr180",
+      "why": "Mature neem continuing the dense eastern tableland canopy seamlessly toward c6_0."
+    },
+    {
+      "ref": "vegetation.tree.sheesham.tall",
+      "variant": "dusty_olive",
+      "pos": [
+        -1644.3,
+        148.06,
+        -3787.1
+      ],
+      "rotY": 193.5,
+      "scale": 1.09,
+      "src": "tr173",
+      "why": "Tall straight-trunked sheesham rising along the northern margin of the flat 3_2 shelf."
+    },
+    {
+      "ref": "vegetation.tree.amaltas.slender",
+      "variant": "warm_amber",
+      "pos": [
+        -1664.8,
+        144.6,
+        -3714.6
+      ],
+      "rotY": 281.9,
+      "scale": 0.96,
+      "src": "tr172",
+      "why": "Slender amber amaltas fringing the southern lip of the eastern tableland before cell 3_3."
+    },
+    {
+      "ref": "vegetation.bush.lantana.sprawling",
+      "variant": "peak_bloom",
+      "pos": [
+        -1632.1,
+        147.01,
+        -3771.5
+      ],
+      "rotY": 42.6,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Bright lantana thicket thriving in dappled sunlight between the sheesham and wide kikar."
+    },
+    {
+      "ref": "vegetation.litter.amaltas_petals",
+      "variant": "dry_ochre",
+      "pos": [
+        -1638.9,
+        144.53,
+        -3741.7
+      ],
+      "rotY": 176.4,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Ring of fallen yellow amaltas blossoms beneath the park amaltas in Grove 7."
+    },
+    {
+      "ref": "vegetation.litter.neem_circle",
+      "variant": "parched_brown",
+      "pos": [
+        -1681.2,
+        155.06,
+        -3777.8
+      ],
+      "rotY": 312.0,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Dry neem leaf circle tucked beneath the veteran spreading neem on the 3_2 bench."
+    },
+    {
+      "ref": "vegetation.tree.neem.young",
+      "variant": "dusty_olive",
+      "pos": [
+        -1638.4,
+        146.02,
+        -3716.9
+      ],
+      "rotY": 98.7,
+      "scale": 0.93,
+      "src": "tr177",
+      "why": "Young neem filling the mid-age canopy tier along the southern border of Grove 8."
+    },
+    {
       "ref": "vegetation.rock.boulder_hillock",
       "variant": "dusty_grey",
       "pos": [
-        -1666.4,
-        154.11,
-        -3669.3
+        -1686.5,
+        151.24,
+        -3756.3
       ],
-      "rotY": 226.7,
+      "rotY": 219.4,
       "scale": 1.09,
       "src": "new",
-      "why": "Massive quartzite hillock wedged into the steep 31.6-degree NW wall of cell 3_3."
+      "why": "Low weathered grey boulder hillock anchoring the western edge of the flat 3_2 bench."
     },
     {
-      "ref": "vegetation.tree.kikar.sapling",
-      "variant": "fresh_green",
+      "ref": "vegetation.tree.broken.hollow_stump",
+      "variant": "weathered_ochre",
       "pos": [
-        -1638.7,
-        172.31,
-        -3648.5
+        -1656.2,
+        145.69,
+        -3751.4
       ],
-      "rotY": 93.5,
-      "scale": 0.92,
+      "rotY": 13.8,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Hollow weathered stump resting in the quiet center of the 145 m eastern glade."
+    },
+    {
+      "ref": "vegetation.grass.tall_wild",
+      "variant": "dry_straw",
+      "pos": [
+        -1614.8,
+        146.66,
+        -3748.9
+      ],
+      "rotY": 256.3,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Tall golden meadow grass edging the c6_0 eastern woodland corridor."
+    },
+    {
+      "ref": "vegetation.rock.boulder_crag_3m",
+      "variant": "iron_brown",
+      "pos": [
+        -1664.8,
+        154.86,
+        -3668.4
+      ],
+      "rotY": 146.2,
+      "scale": 1.12,
+      "src": "new",
+      "why": "Steep iron-brown quartzite crag jutting from the 31.6-degree NW flank of cell 3_3."
+    },
+    {
+      "ref": "vegetation.tree.kikar.crooked",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1638.2,
+        170.25,
+        -3652.7
+      ],
+      "rotY": 284.5,
+      "scale": 0.94,
       "src": "tr184",
-      "why": "Young kikar sapling pioneering fractured scree on the steep SE corner slope."
+      "why": "Crooked ridge kikar clinging to shallow fractures on the steep SE corner slope."
+    },
+    {
+      "ref": "vegetation.tree.neem.dry_sparse",
+      "variant": "dusty_olive",
+      "pos": [
+        -1682.9,
+        147.33,
+        -3684.1
+      ],
+      "rotY": 53.8,
+      "scale": 0.99,
+      "src": "tr182",
+      "why": "Sparse neem anchoring the upper NW break where the 3_3 cliff rises from cell 2_3."
+    },
+    {
+      "ref": "vegetation.cactus.thor_cluster",
+      "variant": "dusty_sage",
+      "pos": [
+        -1652.6,
+        175.7,
+        -3634.9
+      ],
+      "rotY": 197.4,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Thor euphorbia clump colonizing fractured quartzite ledges on the 31-degree slope."
+    },
+    {
+      "ref": "vegetation.rock.boulder_large_aravalli",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1621.4,
+        159.8,
+        -3678.5
+      ],
+      "rotY": 329.1,
+      "scale": 1.11,
+      "src": "new",
+      "why": "Massive ochre Aravalli boulder wedged into the steep eastern flank bordering c6_0."
+    },
+    {
+      "ref": "vegetation.tree.kikar.umbrella",
+      "variant": "dusty_olive",
+      "pos": [
+        -1674.3,
+        174.15,
+        -3626.8
+      ],
+      "rotY": 88.6,
+      "scale": 1.02,
+      "src": "tr185",
+      "why": "Umbrella kikar shading the lower rocky scree skirt near the southern boundary."
+    },
+    {
+      "ref": "vegetation.rock.boulder_twin",
+      "variant": "dusty_grey",
+      "pos": [
+        -1646.9,
+        151.78,
+        -3686.2
+      ],
+      "rotY": 216.3,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Twin grey quartzite blocks perched along the steep break below plateau 3_2."
+    },
+    {
+      "ref": "vegetation.bush.thorny_scrub",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1618.7,
+        182.03,
+        -3638.4
+      ],
+      "rotY": 112.9,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Thorny scrub anchoring loose gravel along the steep SE corner contour."
+    },
+    {
+      "ref": "vegetation.tree.dead.snag_a",
+      "variant": "sun_bleached",
+      "pos": [
+        -1686.1,
+        159.12,
+        -3648.3
+      ],
+      "rotY": 347.0,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Sun-bleached deadwood snag standing on the rocky lip above lower valley cell 2_3."
     },
     {
       "ref": "vegetation.cactus.prickly_single",
-      "variant": "sun_stressed",
+      "variant": "blue_green",
       "pos": [
-        -1621.8,
-        186.18,
-        -3631.4
+        -1632.8,
+        192.48,
+        -3616.5
       ],
-      "rotY": 347.2,
-      "scale": 1.04,
-      "src": "new",
-      "why": "Solitary prickly cactus perched on sun-baked rock near the 168 m SE rim."
-    },
-    {
-      "ref": "vegetation.rock.rubble_pile",
-      "variant": "aravalli_ochre",
-      "pos": [
-        -1654.2,
-        181.78,
-        -3624.6
-      ],
-      "rotY": 141.9,
+      "rotY": 67.4,
       "scale": 0.98,
       "src": "new",
-      "why": "Eroded quartzite scree pile spilling down the 31-degree slope toward c5_1."
+      "why": "Blue-green prickly pear thriving on dry scree near the SE border at z=-3616."
+    },
+    {
+      "ref": "vegetation.tree.sheesham.young",
+      "variant": "dusty_olive",
+      "pos": [
+        -1614.9,
+        192.91,
+        -3618.2
+      ],
+      "rotY": 241.7,
+      "scale": 0.91,
+      "src": "tr188",
+      "why": "Young sheesham rooting in a narrow soil pocket on the SE corner shoulder."
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "variant": "pre_monsoon_dry",
+      "pos": [
+        -1662.4,
+        185.49,
+        -3614.7
+      ],
+      "rotY": 158.2,
+      "scale": 0.92,
+      "src": "new",
+      "why": "Spiny ber shrub framing the rocky southern border transition toward c5_1."
+    },
+    {
+      "ref": "vegetation.rock.boulder_angular",
+      "variant": "iron_brown",
+      "pos": [
+        -1636.5,
+        160.14,
+        -3671.8
+      ],
+      "rotY": 29.4,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Sharp iron-brown quartzite slab protruding from the 31.6-degree NW-facing wall."
+    },
+    {
+      "ref": "vegetation.grass.dry_med",
+      "variant": "dry_straw",
+      "pos": [
+        -1679.2,
+        153.02,
+        -3664.5
+      ],
+      "rotY": 273.6,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Dry golden grass tuft gripping thin scree soil mid-slope in cell 3_3."
+    },
+    {
+      "ref": "vegetation.rock.stone_cluster",
+      "variant": "aravalli_ochre",
+      "pos": [
+        -1651.3,
+        164.15,
+        -3656.9
+      ],
+      "rotY": 134.1,
+      "scale": 1.01,
+      "src": "new",
+      "why": "Scattered ochre scree stones below the central 3_3 quartzite crag."
     }
   ]
 }

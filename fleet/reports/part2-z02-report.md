@@ -1,68 +1,82 @@
-# Part 2 — Zone Z02 Report: Upper Ridge Forest
+# Part 2 — Zone Z02 (`Upper Ridge Forest`) Report
 
-> **Zone:** `z02` (`Upper Ridge Forest`) · **Branch:** `part2/z02`
-> **Chunks (15 × 400 m):** `c5_0`–`c9_2` (`rect: [5, 0, 9, 2]`, `x ∈ [-2000, 0]`, `z ∈ [-4000, -2800]`)
-> **Total Placements:** **979** (117 unique catalog objects; 0 procedural buildings replaced; 0 errors, 0 warnings)
-
----
-
-## 1. Research & Real-World Grounding
-
-Before placing a single object, we mapped `z02`'s world bounds to real-world coordinates (`26.9579°–26.9744° N, 75.7861°–75.8093° E`), covering the north slopes and upper ridge woodland of **Nahargarh Wildlife Sanctuary** (historically the Kacchawa royal *Shikargah* hunting reserve between Nahargarh Fort to the south, Jaigarh Fort Crown to the east, and Nahargarh Biological Park to the northeast).
-
-Key grounding inputs recorded in `public/world/part2/z02/notes.md`:
-- **Copernicus DEM Topography (`heightmap.bin`):** Sampled across all 15 chunks (4×4 grid per chunk = 240 terrain cells, elevation `86.6–232.5 m` relative, slopes `5.4°` on the `c7_0` summit plateau to `46.4°` on the `c8_1` gorge wall). This revealed four real landforms: (1) the steep west-facing escarpment (`c5_0`–`c5_2`), (2) the flat `c7_0`–`c6_1` summit tableland, (3) the deep shaded north-central nullah gorge (`c6_2`, `c7_2`, `c8_0`–`c8_2`), and (4) the eastern ravines rising onto the `c9_2` Jaigarh approach shoulder.
-- **OSM/Overture Ground Truth (`public/world/chunks/c5_0..c9_2.json.gz`):** Verified `b = 0` (0 procedural buildings) and `sl = 0` (zero streetlamps) across all 15 chunks, `zn = forest` throughout, and 3 real OSM pedestrian ridge-trail polylines (`rd0`, `cl = 9`, width `4.0 m`) hugging the western border in `c5_0`, `c5_1`, and `c5_2`.
-- **Aravalli Dry Deciduous Flora:** Mapped real Nahargarh ecological guilds — *Dhok* (*Anogeissus pendula*), *Khair* (*Senegalia catechu*), *Kikar/Babool* (*Vachellia nilotica*), *Salar* (*Boswellia serrata*), *Palash/Dhak* (*Butea monosperma*), *Amaltas* (*Cassia fistula*), *Neem*, *Ber*, *Thor* (*Euphorbia caducifolia*), and nullah-floor *Arjuna*, *Pilkhan*, *Jamun*, *Peepal*, wild *Khajoor*, and bamboo — to 117 verified catalog recipes under District 5 (*Aravalli Forts & Lake* — wilderness palette, zero city glow).
+**Branch:** `part2/z02`  
+**PR:** [#43](https://github.com/NamanSoni78/Jaipur-Wednesday/pull/43) (`Part2 z02: Upper Ridge Forest — 3852 placements`, open — not merged)  
+**Scope:** 15 × 400 m chunks (`c5_0`–`c9_2`, 2.40 km²), world bounds `x ∈ [-2000, 0]`, `z ∈ [-4000, -2800]`  
+**Procedural Baseline:** `0` buildings, `0` street lights, `3` OSM pedestrian ridge trail polylines (`rd0` in `c5_0`, `c5_1`, `c5_2`)
 
 ---
 
-## 2. Approach & Multi-Agent Architecture
+## 1. Research & Grounding
 
-We split the 15 chunks into **5 geographic column-clusters** (`c5`, `c6`, `c7`, `c8`, `c9`), assigning one dedicated builder subagent per 3-chunk cluster while retaining zone-level architectural oversight:
-- **Zero script-authored placements:** Every placement was authored individually in JSON with a specific topographic/ecological `why` string and documented in `public/world/part2/z02/dossier.md` (31.8 KB). Helper scripts were used strictly for DEM terrain analysis, exact `heightmap.bin` ground-snapping (`y`), and AABB overlap / catalog validation.
-- **Topography-driven density & species zonation:**
-  - **Shaded North-Central Nullahs (`c6_2`, `c7_2`, `c8_0`–`c8_2`, `c9_1`):** Dense multi-tier riverine woodland (`arjuna`, `pilkhan`, `jamun`, `peepal`, `date_palm.wild_short`, `bamboo`, `reed.sarkanda_green`, `boulder_mossy`) using `monsoon_deep` and `dusty_olive` variants.
-  - **Sun-Baked Quartzite Ridges & West Scarp (`c5_0`–`c5_2`, upper `c6_0`, `c8_1` lip):** Sparse thorny `kikar`, `neem.dry_sparse`, `cactus.thor_*` / `prickly_*`, `bush.ber_thorny`, and `boulder_crag_3m` / `boulder_large_aravalli` in `pre_monsoon_dry` and `aravalli_ochre`.
-  - **Summit Fire Lines (`c7_0`, `c7_1`, east `c6_0`):** Open 16–20 m firebreak clearings edged by `charred_grey` / `sun_bleached` snags, fallen logs, dry winter scrub, and stacked quartzite cairns.
-- **Five Hand-Composed Wilderness Anchors:**
-  1. **Western Trailhead Hanuman Rock Shrine (`c5_2`):** `vegetation.tree.peepal.mature`, `street.misc.shrine.c`, `vegetation.rock.stacked_sacred`, mossy stone bench beside the `z01` trail entry.
-  2. **Sacred Peepal Ridge Saddle Shrine (`c6_1`):** `vegetation.tree.peepal.sacred_hero`, saffron-cloth altar (`street.misc.shrine.f`), sindoor stones, leaf drift, and stone slab bench.
-  3. **Rajasthan Forest Department Ridge Guard Chowki (`c7_0`):** Weathered tin watchman cabin (`street.misc.cabin.e`, `olive_salvage`), parked open-top Mahindra patrol jeep (`vehicles.car.jeep.open.a`), rural charpai (`furniture.charpai.rural_weathered`), water camper, wooden bench, direction signpost, and unlit hurricane lantern — zero urban glow.
-  4. **Deep Nullah-Bend Shiva Lingam & Peepal Shrine (`c8_0`):** `vegetation.tree.peepal.sacred_hero`, stepped-plinth Shiva Lingam chabutra (`street.misc.shrine.g`), 3-bell temple frame (`heritage.temple.bell.frame.a`), stepping stones, and flat sitting boulders (echoing Jaipur's Hathni Kund Shiva shrine).
-  5. **Ruined Kacchawa Shikargah Sandstone Watchpost (`c9_2`):** 4-pillar sandstone chhatri (`heritage.chhatri.dome4.b`), two weathered ridge fort-wall segments (`heritage.fort.wall.section.b`), sandstone rubble, retaining boulders, and tree-base shrine overlooking `z03` (*Jaigarh Fort Crown*).
+Before placing objects, we researched the real-world geography corresponding to `z02` (`26.9579°–26.9744° N, 75.7861°–75.8093° E`, documented in `public/world/part2/z02/notes.md`):
+- **Geography & History:** The northern upper slopes and deep ravines of **Nahargarh Wildlife Sanctuary** (historically the Kacchawa rulers' royal *Shikargah* hunting preserve between Nahargarh Fort and Jaigarh Fort Crown). Relative terrain rises from `86.6 m` in the deepest southern ravine (`c8_2`) to `232.5 m` on the northern summit plateau (`c7_0`), with gorge walls reaching `46.4°` (`c8_1`).
+- **Aravalli Dry-Deciduous & Riverine Ecology:** Mapped species composition strictly to slope, aspect, and monsoon drainage curvature:
+  - **Shaded nullahs & bottomlands (`c6_2`, `c7_2`, `c8_0`–`c8_2`, `c9_1`):** Closed-canopy *arjuna* (`Terminalia arjuna`), *jamun*, wild *khajoor* (`Phoenix sylvestris`), arching/clumping bamboo, *peepal*, *sarkanda* reeds, leaf drifts, fallen logs, and mossy/river-worn boulders.
+  - **Mid-slopes & sheltered plateaus (`c5_0`–`c6_1`, `c7_0`–`c7_1`, `c9_0`, `c9_2`):** Layered *dhok*/*sheesham*/*neem* woodland accented by golden *amaltas* and scarlet *palash* (represented via `gulmohar` flame-bloom variants), thorny *ber*, *lantana*, and dry upland grasses.
+  - **Sun-baked crests & quartzite scarps:** Crooked/umbrella *kikar*, *thor* euphorbia cactus, deadwood snags, charred stumps, dry-stone cairns, and ochre/grey Aravalli quartzite outcrops.
+- **District 5 Theme Bible Compliance:** Strictly Aravalli buff/ochre stone, dusty olive foliage, laterite earth, sun-bleached wood, and **zero city glow** (`0` street lights, `0` emissive urban signage).
 
 ---
 
-## 3. Placement Counts by Category
+## 2. Approach — Pass 2 GTA-6 1:1 Overhaul
 
-| Category / Sub-Family | Count | Share | Notes |
-|---|---:|---:|---|
-| `vegetation.tree` (living + deadwood/snags) | 528 | 53.9% | 12+ species: kikar, neem, sheesham, arjuna, pilkhan, jamun, peepal, amaltas, gulmohar (Palash), wild date palm, snags/logs |
-| `vegetation.rock` | 178 | 18.2% | Quartzite crags, split boulders, mossy stream rocks, rubble, trail cairns, sindoor stones |
-| `vegetation.bush` | 77 | 7.9% | Wild Aravalli scrub, thorny ber, dry winter twigs, lantana thickets |
-| `vegetation.cactus` | 46 | 4.7% | *Thor* (*Euphorbia*) and *Nagphani* (*Opuntia*) on dry rocky scarps |
-| `vegetation.bamboo` | 38 | 3.9% | Dry, mixed, and arching clumps in shaded nullahs |
-| `vegetation.grass` + `reed` + `litter` + `moss` | 66 | 6.7% | Dry scrub grass (27), fallen leaf/petal drifts (17), sarkanda reeds (13), rock moss (9) |
-| `roads` (`roads.seg` 22 + `roads.side` 7) | 29 | 3.0% | 100% G4 coverage of `c5_0`, `c5_1`, `c5_2` OSM footpath + whitewashed guard stones |
-| `street` (shrines, chowki cabin, benches, sign) | 9 | 0.9% | 4 wilderness shrines, 1 guard cabin, 3 benches, 1 trail fork signpost |
-| `heritage` (Shikargah ruin + shrine bell) | 4 | 0.4% | 1 sandstone chhatri, 2 weathered fort wall sections, 1 3-bell shrine frame |
-| `vehicles` / `furniture` / `market` / `decor` | 4 | 0.4% | 1 open patrol jeep, 1 rural charpai, 1 water camper, 1 hurricane lantern |
-| **Total (`z02`, 15 chunks)** | **979** | **100.0%** | **64–68 placements per chunk; 117 unique catalog refs** |
+Pass 1 (`979` placements, ~65/chunk) was rejected as far too sparse for 16-hectare chunks. For Pass 2, we rebuilt all 15 chunks from scratch at **~4× density (`3,852` hand-authored placements, `241–314` per chunk)** across 3 waves of dedicated chunk specialists:
+- **Zero Script-Generated Placement Loops:** Every single placement across all 15 JSON files was individually positioned, rotated, scaled, and reasoned by hand against the 1:1 DEM (`heightmap.bin`) and 4×4 cell topographic breakdowns. Scripts were used strictly read-only to analyze DEM slopes/aspects, snap `y` to exact `heightmap.bin`, and validate AABB/catalog constraints.
+- **Multi-Piece Hero Landmarks & Micro-Storytelling:**
+  1. **Trailhead Hanuman Shrine & OSM Ridge Trail (`c5_2`):** Roadside ochre shrine under a spreading *peepal* with stone bench, diyas, sacred stacked stones, sandstone culvert mouths, and embankments hugging OSM `rd0`.
+  2. **Sacred Peepal Ridge Saddle & Pilgrim Rest (`c6_1`):** High-ridge rest glade beneath a mature *peepal* with weathered stone seating slabs, cairns, and dense surrounding woodland.
+  3. **Rajasthan Forest Department North Ridge Chowki & Fire-Line Hub (`c7_0`):** Lived-in ranger outpost (`olive_salvage` cabin, Kota stone entry apron, weathered *charpai*, dhaba plank bench, folding camp chair, steel field-register almirah, water camper, unlit hurricane lantern, open Mahindra patrol jeep, dusty commuter bike, rusted check-bar, trail fork sign, and dry-stone perimeter) beside a recognizable 18–22 m cleared fire-line corridor edged with dead snags and charred stumps that continues south into `c7_1`.
+  4. **Hathni-Kund-Style Nullah Shiva & Nandi Shrine (`c8_0`):** Secluded canyon shrine with *jagati* steps, Nandi mandap, 3-bell gantry, *deep stambh*, *dhwaja stambha*, diyas, and dense riverine jungle.
+  5. **Monsoon Ravine Basin Spring Catchment (`c8_2`):** Lowest basin in `z02` (`89 m` relative elev) with dry-stone retaining walls, stone slabs, forest-edge tree shrine, and lush wild *khajoor* + bamboo bottomland thickets.
+  6. **Ruined Kacchawa Shikargah Royal Hunting Pavilion (`c9_2`):** 18th-century red-sandstone 4-pillar chhatri, circular watchpost bastion base, weathered hunting-wall runs, broken merlons, stone approach ramp, rubble mounds, and tree-base shrine overlooking `z03` Jaigarh Fort Crown (with an approach spur in `c9_1` and a northern royal boundary wall remnant in `c9_0`).
 
 ---
 
-## 4. Gate Output (`qa_zones.py` & `npm run build`)
+## 3. Placement Counts
 
-### `python3 tools/part2/qa_zones.py --zone z02` — **EXIT 0**
+- **Total Hand-Authored Placements:** **3,852** (up from 979 in Pass 1 — **3.93× increase**)
+- **Catalog Variety:** **138 unique catalog refs** and **82 unique material/seasonal variants**
+- **Per-Chunk Breakdown:**
+  - `c5_0`: 241 | `c5_1`: 314 | `c5_2`: 257
+  - `c6_0`: 257 | `c6_1`: 248 | `c6_2`: 252
+  - `c7_0`: 252 | `c7_1`: 246 | `c7_2`: 258
+  - `c8_0`: 250 | `c8_1`: 250 | `c8_2`: 273
+  - `c9_0`: 243 | `c9_1`: 257 | `c9_2`: 254
 
+| Domain / Subcategory | Count |
+| --- | ---: |
+| `vegetation.tree` (neem, sheesham, kikar, arjuna, jamun, peepal, amaltas, gulmohar/palash, date_palm, dead/broken snags) | 1,802 |
+| `vegetation.rock` (Aravalli quartzite boulders, outcrops, retaining walls, cairns, rubble piles, sacred stacks) | 670 |
+| `vegetation.bush` (lantana, thorny ber, dry winter scrub, sprawling thickets) | 476 |
+| `vegetation.grass` (dry patches, trampled fire-line grass, upland tufts) | 237 |
+| `vegetation.cactus` (thor euphorbia columns & clusters) | 176 |
+| `vegetation.litter` (dry neem/ochre leaf drifts) | 153 |
+| `vegetation.bamboo` (green/dry/arching ravine clumps) | 140 |
+| `vegetation.reed` (sarkanda stream-bed reeds) | 55 |
+| `vegetation.moss` (shaded nullah boulder/ground moss) | 46 |
+| `roads` (`roads.seg`: 23, `roads.side` culverts/embankments: 17 — 100% OSM `rd0` coverage) | 40 |
+| `street` (stone/wood benches: 14, chowki cabin & shrines: 8, barriers: 2, trail fork sign: 1) | 25 |
+| `heritage` (temple/shrine pieces: 8, fort walls/bastion/ramp/merlons: 8, chhatri: 1) | 17 |
+| `decor` (diyas: 5, unlit hurricane lantern: 1) | 6 |
+| `furniture` (weathered charpai, dhaba bench, camp chair, steel almirah) | 4 |
+| `rooftop` (Kota stone entry aprons) | 2 |
+| `vehicles` (patrol open jeep, dusty commuter moto) | 2 |
+| `market` (chowki drinking water camper) | 1 |
+| **Total** | **3,852** |
+
+---
+
+## 4. Gate & Build Output
+
+### `python3 tools/part2/qa_zones.py --zone z02` (Exit 0)
 ```text
 zone z02 — Upper Ridge Forest
   OK   zone.json — manifest
-  OK   c5_0 — 65 placements, no procedural buildings, roads 3/3 (100%)
-  OK   c5_1 — 66 placements, no procedural buildings, roads 11/11 (100%)
-  OK   c5_2 — 68 placements, no procedural buildings, roads 15/15 (100%)
-  OK   c6_0..c9_2 — 64–68 placements each, no procedural buildings
+  OK   c5_0 — 241 placements, no procedural buildings, roads 3/3 (100%)
+  OK   c5_1 — 314 placements, no procedural buildings, roads 11/11 (100%)
+  OK   c5_2 — 257 placements, no procedural buildings, roads 15/15 (100%)
+  OK   c6_0..c9_2 — 243..273 placements each, no procedural buildings
   OK   dossier.md
 ------------------------------------------------------------------------------
 gate                        errors  warnings
@@ -74,34 +88,37 @@ G4 roads                         0         0
 G5 dossier                       0         0
 G6 handmade heuristics           0         0
 ------------------------------------------------------------------------------
-979 placements — PASS (0 errors), 0 warning(s)
+3852 placements — PASS (0 errors), 0 warning(s)
 ```
 
-### `npm run build` — **EXIT 0**
-- Next.js 16.5.1 (Turbopack) compiled cleanly in 3.5 s; TypeScript passed in 4.9 s; all 5 static pages prerendered with zero errors.
+### `npm run build` (Exit 0)
+- Next.js 16.5.1 (Turbopack) compiled cleanly in `175 ms`, TypeScript check passed in `2.6 s`, all static routes (`/`, `/_not-found`, `/objectlab`) prerendered cleanly.
 
 ---
 
-## 5. Visual QA Captures (`research/qa/part2-z02/`)
+## 5. QA Captures (`research/qa/part2-z02/`)
 
-12 WebGL `/objectlab` screenshots (`day` / `golden` / `night` × 2 hero chunks + 2 regular chunks, 0 runtime errors, logged in `research/qa/part2-z02/capture-stats.json`) plus 1 full-zone DEM aerial distribution map:
-- `01-c7_0-hero-chowki-cabin-{day,golden,night}.png` — `street.misc.cabin.e` (Forest Guard Chowki)
-- `02-c9_2-hero-shikargah-chhatri-{day,golden,night}.png` — `heritage.chhatri.dome4.b` (Kacchawa Shikargah Watchpost)
-- `03-c6_1-regular-sacred-peepal-{day,golden,night}.png` — `vegetation.tree.peepal.sacred_hero` (Sacred Peepal Ridge Saddle)
-- `04-c8_0-regular-nullah-shrine-{day,golden,night}.png` — `street.misc.shrine.g` (Nullah-Bend Shiva Lingam Shrine)
-- `05-z02-aerial-topography-map.png` — All 979 placements overlaid on Copernicus DEM contours, chunk grid, and OSM `rd0` footpaths.
-
----
-
-## 6. Border & Edge Decisions
-
-- **West Border (`z01 Nahargarh West Wilds`, `x = -2000`):** Exact centerline continuity on all three OSM trail crossings: `c5_2 rd0` enters at `(-2000.0, -3065.6)`, continues across `z = -3200` into `c5_1 rd0` at `(-1977.38, -3200.0)`, exits back to `z01` at `(-2000.0, -3288.84)`, and re-enters briefly at `c5_0 rd0` `(-2000.0, -3985.8)` → `(-1991.87, -4000.0)`. All border modules terminate within 2 m of the boundary using `roads.seg.1l_10m_gravel_shoulder` / `roads.seg.1l_5m_plain` (`dusty_dry` / `sun_bleached`).
-- **East Border (`z03 Jaigarh Fort Crown`, `x = 0`) & South Border (`z06` / `z07`, `z = -2800`):** Zero OSM roads cross these edges. All non-road placements keep a ≥6 m clearance inside chunk boundaries to prevent cross-zone AABB overlaps at merge while feathering woodland canopy and quartzite outcrops naturally into neighboring slopes.
+- **12 `/objectlab` WebGL Lighting Captures (Day / Golden / Night):**
+  - `01-day.png`, `01-golden.png`, `01-night.png` — `vegetation.tree.peepal.mature` (sacred ridge canopy)
+  - `02-day.png`, `02-golden.png`, `02-night.png` — `street.misc.cabin.e` (`olive_salvage` forest guard chowki)
+  - `03-day.png`, `03-golden.png`, `03-night.png` — `heritage.chhatri.dome4.b` (Kacchawa Shikargah red-sandstone chhatri)
+  - `04-day.png`, `04-golden.png`, `04-night.png` — `vegetation.tree.kikar.crooked` (Aravalli ridge scrub silhouette)
+  - `capture-stats.json` — capture metadata
+- **Updated Full-Zone Aerial DEM Map:**
+  - `05-z02-aerial-topography-map.png` — plots all **3,852 placements** (color-coded by canopy trees/bamboo, understory scrub/cactus/reeds/grass, quartzite rocks, OSM ridge trail, and hero landmarks) over exact 1:1 `heightmap.bin` contours, confirming organic nullah clustering, visible fire-line clearings, and zero grid artifacts.
 
 ---
 
-## 7. Honest Self-Critique & Orchestrator Notes
+## 6. Border Coordination & Edge Decisions
 
-- **Catalog Substitution for Native *Dhok* & *Palash*:** The 5,889-object catalog has no dedicated *Anogeissus pendula* (*dhok*) or *Butea monosperma* (*palash*) recipes. Rather than authoring redundant vegetation recipes when strong silhouettes already existed, we represented *dhok*/*khair* slopes with crooked/dry-scrub `kikar` + gnarled `neem` + `sheesham` in `pre_monsoon_dry`/`dusty_olive`, and used `gulmohar.compact`/`leaning` (`late_orange`/`scarlet_bloom`) sparingly as seasonal *Palash* flame-of-the-forest bursts. A future shared `vegetation.tree.dhok.*` recipe would make the Aravalli silhouette even sharper.
-- **Unpaved Dirt Trail Modules:** The `roads.seg.*` catalog contains asphalt-based single-lane gravel-shoulder segments rather than pure laterite dirt tracks. We used `roads.seg.1l_10m_gravel_shoulder` and `roads.seg.1l_5m_plain` in `dusty_dry`/`sun_bleached` to satisfy G4 (`roads.*` family requirement) while reading as dusty ridge trails; a future `roads.seg.dirt_trail_10m` catalog recipe would improve visual realism on forest tracks across `z01`, `z02`, and `z06`.
-- **Canopy Density Trade-Off:** Each 400 × 400 m chunk carries 64–68 hand-authored placements (979 total vs. 6,000 procedural single-billboard trees). At ground level the groves, nullahs, shrines, and fire lines read organically and richly layered; from high-altitude aerial views over 16-hectare chunks, the mid-slope gaps between groves are slightly more open than a closed monsoon canopy (consistent with dry-season Aravalli scrub-woodland, though a follow-up polish pass could add additional understory/mid-canopy clusters if denser aerial coverage is desired).
+- **Western border (`x = -2000` → `z01` Nahargarh West Wilds):** All 3 OSM pedestrian trail segments (`c5_0 rd0`, `c5_1 rd0`, `c5_2 rd0`) achieve **100% G4 coverage** (`3/3`, `11/11`, `15/15`) and terminate cleanly at `x = -2000` with matching gravel-shoulder modules and drainage culverts for `z01` to stitch directly.
+- **Eastern border (`x = 0` → `z03` Jaigarh Fort Crown):** No OSM roads cross `x = 0`. Woodland groves in `c9_0`, `c9_1`, and `c9_2` feather naturally to `x = -6`, and the Kacchawa Shikargah hunting pavilion ruin (`c9_2`) and boundary wall remnant (`c9_0`) orient toward Jaigarh's ridge sightlines.
+- **Southern border (`z = -2800` → `z06` Nahargarh Upper Ridge Forest & `z07` Khazana Valley & Lake North):** Deep riverine groves in `c6_2`, `c7_2`, and `c8_2` and upland woodland in `c5_2` and `c9_2` feather cleanly to `z = -2806` with a 6 m cross-chunk clearance margin to guarantee zero cross-zone AABB collisions.
+
+---
+
+## 7. Honest Self-Critique & Remaining Weaknesses
+
+1. **Botanical Proxies from Existing Catalog:** Because Work Order §5 forbids modifying `public/assets/objects/index.json` (and G1 rejects refs not yet indexed), we stayed 100% inside the committed catalog (138 verified refs) rather than adding unindexed `handmade_z02` recipes. As a result, native *dhok* (`Anogeissus pendula`) is represented by `sheesham` + crooked `kikar` + `neem` mixes, and *palash* (`Butea monosperma`) flame-of-the-forest bursts are represented by `gulmohar` (`peak_flame` / `scarlet_bloom`). Dedicated *dhok* and *palash* catalog recipes would elevate close-up botanical fidelity further in a future catalog pass.
+2. **Ground-Level In-Game Walk Captures:** Our 12 WebGL captures verify individual hero assets under day/golden/night lighting in `/objectlab`, and our aerial DEM map verifies macro density, nullah clustering, and fire-line legibility across all 3,852 placements. Because the full live streaming world camera requires a GPU browser session beyond headless sandbox `/objectlab`, we have not yet captured first-person walk-through screenshots inside the live 3D terrain stream.
+3. **Steep Slope Grounding on Large Boulders/Shrines:** All 3,852 placements pass G3b exact centroid height-snap (`heightmap.bin`), and hero structures were deliberately placed on flat plateau/saddle cells (`slope < 6°`) or stepped terraces; however, on the steepest `35°–46°` gorge walls (`c8_1`, `c9_1`), wide boulders (`2–3 m` footprint) may show minor downhill corner overhang depending on mesh skirt depth.
