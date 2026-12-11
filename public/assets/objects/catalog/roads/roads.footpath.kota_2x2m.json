@@ -1,0 +1,151 @@
+{
+  "id": "roads.footpath.kota_2x2m",
+  "label": "Kota Stone Footpath Slab 2m × 2m",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "footpath",
+    "kota-stone",
+    "exterior",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.16,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/kota_slab_a",
+      "color": "#b4baa9",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c4beb3",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#cfc5b4",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_damp",
+      "partColors": [
+        "#8c8982",
+        null
+      ]
+    },
+    {
+      "name": "warm_sandstone",
+      "partColors": [
+        "#d6a492",
+        null
+      ]
+    },
+    {
+      "name": "aged_grey",
+      "partColors": [
+        "#a8a49c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.15,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.154,
+        2.0
+      ],
+      "pos": [
+        0.925,
+        0.077,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.15,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.154,
+        2.0
+      ],
+      "pos": [
+        0.925,
+        0.077,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.15,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Rajasthani honed greenish-grey Kota stone footpath module (2.0m × 2.0m, H=150mm flush with road kerb)."
+}

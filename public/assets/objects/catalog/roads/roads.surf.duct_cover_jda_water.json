@@ -1,0 +1,90 @@
+{
+  "id": "roads.surf.duct_cover_jda_water",
+  "label": "JDA Water Valve Chamber Cover (0.7m × 0.7m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "utility",
+    "water",
+    "jda",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.76, 0.048, 0.76],
+  "materials": [
+    {
+      "tex": "roads/manhole_jda_a",
+      "color": "#a49b8e",
+      "roughness": 0.66,
+      "metalness": 0.62
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b8b2a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#78746e",
+        null
+      ]
+    },
+    {
+      "name": "rusted_monsoon",
+      "partColors": [
+        "#8c5c44",
+        null
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#a39886",
+        null
+      ]
+    },
+    {
+      "name": "dark_tarred",
+      "partColors": [
+        "#4c4a48",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.76, 0.03, 0.76],
+      "pos": [0, 0.015, 0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.64, 0.028, 0.64],
+      "pos": [0, 0.034, 0],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.76, 0.045, 0.76],
+      "pos": [0, 0.0225, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.76, 0.045, 0.76],
+      "pos": [0, 0.0225, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur Development Authority (JDA) cast-iron water main sluice valve cover (SVG 'JDA WATER' texture)."
+}

@@ -1,0 +1,89 @@
+{
+  "id": "roads.surf.duct_cover_concrete_slab",
+  "label": "Precast Concrete Cable Trench Cover Slab (1.0m × 0.5m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "utility",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [1.0, 0.052, 0.5],
+  "materials": [
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c0bab0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#8c877d",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#8c897e",
+        null
+      ]
+    },
+    {
+      "name": "dry_dusty",
+      "partColors": [
+        "#c2b8a6",
+        null
+      ]
+    },
+    {
+      "name": "mossy_concrete",
+      "partColors": [
+        "#7e8774",
+        null
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#c8968a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [1.0, 0.05, 0.5],
+      "pos": [0, 0.025, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.052, 0.08],
+      "pos": [-0.36, 0.026, 0],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [1.0, 0.05, 0.5],
+      "pos": [0, 0.025, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [1.0, 0.05, 0.5],
+      "pos": [0, 0.025, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Removable precast concrete utility duct slab with twin lifting finger notches, common along Jaipur footpaths."
+}

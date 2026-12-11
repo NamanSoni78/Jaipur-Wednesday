@@ -1,0 +1,118 @@
+{
+  "id": "roads.surf.drain_stepped_drop",
+  "label": "Stepped Concrete Drain Drop Cascade (2m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "drainage",
+    "nali",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.56, 0.4, 2.0],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#9e998e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#bcb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#262520",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#8c897e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dry_dusty",
+      "partColors": [
+        "#c2b8a6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mossy_concrete",
+      "partColors": [
+        "#7e8774",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#c8968a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.56, 0.18, 1.0],
+      "pos": [0, 0.09, -0.5],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.56, 0.06, 1.0],
+      "pos": [0, 0.03, 0.5],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.4, 1.0],
+      "pos": [-0.23, 0.2, -0.5],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.28, 1.0],
+      "pos": [-0.23, 0.14, 0.5],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.56, 0.4, 1.0],
+      "pos": [0, 0.2, -0.5],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.56, 0.28, 1.0],
+      "pos": [0, 0.14, 0.5],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.56, 0.36, 2.0],
+      "pos": [0, 0.18, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "2m stepped energy-dissipating concrete drain drop (120mm vertical step) for sloped Jaipur hill-foothill streets."
+}

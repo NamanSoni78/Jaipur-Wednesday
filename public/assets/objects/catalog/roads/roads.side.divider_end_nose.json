@@ -1,0 +1,97 @@
+{
+  "id": "roads.side.divider_end_nose",
+  "label": "Tapered Road Divider End Nose (Reflective)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "divider",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.96, 0.36, 1.08],
+  "materials": [
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#e4e0d6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff4422",
+      "emissive": "#ff2200",
+      "emissiveIntensity": 2.0,
+      "roughness": 0.25,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_white_red",
+      "partColors": [
+        "#e6e2d8",
+        "#ff3322"
+      ]
+    },
+    {
+      "name": "yellow_black_amber",
+      "partColors": [
+        "#e2b022",
+        "#ffaa11"
+      ]
+    },
+    {
+      "name": "dusty_worn",
+      "partColors": [
+        "#c2baa8",
+        "#cc3322"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [0.36, 0.48, 0.36],
+      "pos": [0.0, 0.18, 0.06],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.96, 0.36, 0.6],
+      "pos": [0.0, 0.18, -0.24],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.18, 0.12, 0.04],
+      "pos": [0.0, 0.24, 0.5],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [0.36, 0.48, 0.36],
+      "pos": [0.0, 0.18, 0.06],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.96, 0.36, 0.6],
+      "pos": [0.0, 0.18, -0.24],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [0.42, 0.48, 0.36],
+      "pos": [0.0, 0.18, -0.04],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Rounded reflective median end nose capping 1.0m Jaipur central dividers at intersections and U-turn gaps."
+}

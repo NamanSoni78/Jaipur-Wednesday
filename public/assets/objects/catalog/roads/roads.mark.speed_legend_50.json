@@ -1,0 +1,79 @@
+{
+  "id": "roads.mark.speed_legend_50",
+  "label": "Painted Speed Limit Legend '50' Decal",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "marking",
+    "decal",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "speed-legend"
+  ],
+  "bbox": [2.2, 0.02, 2.4],
+  "materials": [
+    {
+      "tex": "roads/legend_50_cutout",
+      "color": "#ece7da",
+      "roughness": 0.84,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_thermoplastic",
+      "partColors": [
+        "#f0ede4"
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#d6cfc0"
+      ]
+    },
+    {
+      "name": "heavily_faded",
+      "partColors": [
+        "#afa89a"
+      ]
+    },
+    {
+      "name": "yellow_alt",
+      "partColors": [
+        "#e0ad26"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [2.2, 2.4],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [2.2, 2.4],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [2.2, 2.4],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Painted '50' km/h road surface speed legend decal (2.2m × 2.4m) with SVG alpha cutout."
+}

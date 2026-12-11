@@ -1,0 +1,130 @@
+{
+  "id": "roads.surf.pothole_cluster",
+  "label": "Pothole Cluster & Broken Tarmac Set (3.2m × 2.2m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "pothole",
+    "weathered",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [2.7172, 0.022, 2.0326],
+  "materials": [
+    {
+      "tex": "roads/pothole_a_cutout",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.45
+    },
+    {
+      "tex": "roads/gravel_edge_a",
+      "color": "#bba98e",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_gravel",
+      "partColors": [
+        "#ffffff",
+        "#c7b698"
+      ]
+    },
+    {
+      "name": "monsoon_muddy",
+      "partColors": [
+        "#a8a094",
+        "#756a5c"
+      ]
+    },
+    {
+      "name": "red_dust",
+      "partColors": [
+        "#e0c8b0",
+        "#c29274"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [1.25, 1.05],
+      "pos": [-0.6381, 0.008, -0.3423],
+      "rot": [-90, 0, 12],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.95, 0.8],
+      "pos": [0.7619, 0.008, 0.4577],
+      "rot": [-90, 0, -24],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.7, 0.65],
+      "pos": [0.1619, 0.008, -0.5423],
+      "rot": [-90, 0, 40],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.22, 0.022, 0.16],
+      "pos": [-0.0381, 0.011, 0.2577],
+      "rot": [0, 18, 0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.18, 0.018, 0.14],
+      "pos": [0.4319, 0.009, -0.1423],
+      "rot": [0, -35, 0],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [1.25, 1.05],
+      "pos": [-0.6381, 0.008, -0.3423],
+      "rot": [-90, 0, 12],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.95, 0.8],
+      "pos": [0.7619, 0.008, 0.4577],
+      "rot": [-90, 0, -24],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.7, 0.65],
+      "pos": [0.1619, 0.008, -0.5423],
+      "rot": [-90, 0, 40],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [1.25, 1.05],
+      "pos": [-0.6381, 0.008, -0.3423],
+      "rot": [-90, 0, 12],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.95, 0.8],
+      "pos": [0.7619, 0.008, 0.4577],
+      "rot": [-90, 0, -24],
+      "mat": 0
+    }
+  ],
+  "notes": "Cluster of 3 irregular Jaipur post-monsoon potholes with loose broken tarmac chunks."
+}

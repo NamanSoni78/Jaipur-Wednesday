@@ -1,0 +1,112 @@
+{
+  "id": "roads.surf.speed_bump_yb_3_5m",
+  "label": "Yellow-Black Speed Breaker (3.5m Wide)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "speed-bump",
+    "exterior",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [3.5, 0.11, 0.5],
+  "materials": [
+    {
+      "tex": "roads/speed_bump_yb_a",
+      "color": "#f0e8d8",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/asphalt_fresh_a",
+      "color": "#4e4c49",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_yellow_black",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "scuffed_dusty",
+      "partColors": [
+        "#cfc5b2",
+        null
+      ]
+    },
+    {
+      "name": "faded_old",
+      "partColors": [
+        "#a89f8e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [3.5, 0.045, 0.5],
+      "pos": [0, 0.0225, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    },
+    {
+      "op": "box",
+      "size": [3.42, 0.045, 0.3],
+      "pos": [0, 0.0675, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    },
+    {
+      "op": "box",
+      "size": [3.34, 0.02, 0.16],
+      "pos": [0, 0.1, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [3.5, 0.045, 0.5],
+      "pos": [0, 0.0225, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    },
+    {
+      "op": "box",
+      "size": [3.42, 0.045, 0.3],
+      "pos": [0, 0.0675, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [3.5, 0.09, 0.48],
+      "pos": [0, 0.045, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [3, 1]
+      }
+    }
+  ],
+  "notes": "IRC yellow-and-black raised speed breaker (3.5m × 0.50m × 110mm high) common across Jaipur colonies and school zones."
+}

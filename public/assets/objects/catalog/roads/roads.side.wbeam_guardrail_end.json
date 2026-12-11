@@ -1,0 +1,105 @@
+{
+  "id": "roads.side.wbeam_guardrail_end",
+  "label": "W-Beam Guardrail Fishtail End Terminal",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "barrier",
+    "guardrail",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.28, 0.82, 1.085],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b6bcc2",
+      "roughness": 0.42,
+      "metalness": 0.78
+    },
+    {
+      "tex": "roads/cast_iron_a",
+      "color": "#6e6c6a",
+      "roughness": 0.65,
+      "metalness": 0.65
+    },
+    {
+      "color": "#ff3322",
+      "emissive": "#ff2200",
+      "emissiveIntensity": 1.6,
+      "roughness": 0.25,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized",
+      "partColors": [
+        "#bec4ca",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow_hazard",
+      "partColors": [
+        "#e2b022",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rusted",
+      "partColors": [
+        "#8f6d54",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.1, 0.82, 0.1],
+      "pos": [-0.02, 0.41, -0.4425],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.3, 0.85],
+      "pos": [0.04, 0.62, -0.0925],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [0.14, 0.14, 0.3],
+      "pos": [0.0, 0.62, 0.3475],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.14, 0.04],
+      "pos": [0.0, 0.62, 0.4975],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.14, 0.82, 0.9],
+      "pos": [-0.02, 0.41, -0.0925],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.14, 0.82, 0.9],
+      "pos": [-0.02, 0.41, -0.0925],
+      "mat": 0
+    }
+  ],
+  "notes": "Rounded bullnose end terminal for W-beam highway crash barriers with red reflective plate."
+}

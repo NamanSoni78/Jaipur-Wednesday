@@ -1,0 +1,405 @@
+{
+  "id": "roads.seg.2l_7m_10m_zebra_fresh",
+  "label": "Two-Lane Road 7m × 10m (Fresh Zebra Crossing)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "segment",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "two-lane",
+    "crossing"
+  ],
+  "bbox": [
+    7.3,
+    0.15,
+    10.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/asphalt_jaipur_a",
+      "color": "#b8b3aa",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#e0dcd2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e4dfd2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#dca424",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/zebra_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_kerb",
+      "partColors": [
+        "#b2ada3",
+        "#d98c96",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        7.0,
+        0.04,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        10.0
+      ],
+      "pos": [
+        -3.575,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        -1.25
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        1.25
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        3.75
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        7.0,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        -3.2
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        7.0,
+        0.04,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        10.0
+      ],
+      "pos": [
+        -3.575,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        -1.25
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        1.25
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        3.75
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        7.0,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        -3.2
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        7.0,
+        0.04,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.15,
+        10.0
+      ],
+      "pos": [
+        -3.575,
+        0.075,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        7.0,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        -3.2
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 4
+    }
+  ],
+  "anchors": {
+    "start": [
+      0.0,
+      0.04,
+      -5.0
+    ],
+    "end": [
+      0.0,
+      0.04,
+      5.0
+    ]
+  },
+  "notes": "Two-lane 7.0m road with freshly painted white zebra crossing and black-white crossing kerbs; 10m flush module."
+}

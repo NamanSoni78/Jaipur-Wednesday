@@ -1,0 +1,138 @@
+{
+  "id": "roads.side.divider_planter_5m",
+  "label": "Jaipur Sandstone Median Planter Box (5m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "divider",
+    "planter",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [1.0, 0.6, 5.0],
+  "materials": [
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d88e92",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/soil_planter_a",
+      "color": "#bfa784",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#e2ddd2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df8e94",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "partColors": [
+        "#b86454",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e6dfd2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_plaster",
+      "partColors": [
+        "#d4a44e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [1.0, 0.14, 5.0],
+      "pos": [0, 0.07, 0],
+      "mat": 2,
+      "uv": {
+        "scale": [1, 5]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.14, 0.46, 5.0],
+      "pos": [-0.43, 0.37, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.72, 0.38, 5.0],
+      "pos": [0, 0.33, 0],
+      "mat": 1,
+      "uv": {
+        "scale": [1, 2]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [1.0, 0.14, 5.0],
+      "pos": [0, 0.07, 0],
+      "mat": 2,
+      "uv": {
+        "scale": [1, 5]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.14, 0.46, 5.0],
+      "pos": [-0.43, 0.37, 0],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.72, 0.38, 5.0],
+      "pos": [0, 0.33, 0],
+      "mat": 1,
+      "uv": {
+        "scale": [1, 2]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [1.0, 0.58, 5.0],
+      "pos": [0, 0.29, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur JLN Marg / MI Road 1.0m-wide sandstone median planter box (5m flush module) with BW base kerb and sandy soil bed."
+}

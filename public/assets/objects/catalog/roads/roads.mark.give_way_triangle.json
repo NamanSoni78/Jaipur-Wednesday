@@ -1,0 +1,80 @@
+{
+  "id": "roads.mark.give_way_triangle",
+  "label": "Give-Way Inverted Triangle Marking Decal",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "marking",
+    "decal",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "give-way",
+    "junction"
+  ],
+  "bbox": [1.4, 0.02, 2.0],
+  "materials": [
+    {
+      "tex": "roads/giveway_tri_cutout",
+      "color": "#ece7da",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_thermoplastic",
+      "partColors": [
+        "#f0ede4"
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#d6cfc0"
+      ]
+    },
+    {
+      "name": "heavily_faded",
+      "partColors": [
+        "#afa89a"
+      ]
+    },
+    {
+      "name": "yellow_alt",
+      "partColors": [
+        "#e0ad26"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [1.4, 2.0],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [1.4, 2.0],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [1.4, 2.0],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "IRC inverted white give-way triangle road marking (1.4m × 2.0m) for roundabout & priority entries."
+}

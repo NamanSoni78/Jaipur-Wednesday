@@ -1,0 +1,103 @@
+{
+  "id": "roads.surf.rumble_strip_yellow_3_5m",
+  "label": "Rumble Strip Set — 5 Bars (3.5m Lane, Yellow)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "rumble-strip",
+    "exterior",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [3.5, 0.02, 2.2],
+  "materials": [
+    {
+      "color": "#e2ad22",
+      "roughness": 0.76,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_thermoplastic",
+      "partColors": [
+        "#f0be28"
+      ]
+    },
+    {
+      "name": "worn_scuffed",
+      "partColors": [
+        "#b89644"
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#cca248"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [3.5, 0.018, 0.14],
+      "pos": [0, 0.009, -1.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.5, 0.018, 0.14],
+      "pos": [0, 0.009, -0.5],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.5, 0.018, 0.14],
+      "pos": [0, 0.009, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.5, 0.018, 0.14],
+      "pos": [0, 0.009, 0.5],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.5, 0.018, 0.14],
+      "pos": [0, 0.009, 1.0],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [3.5, 0.018, 0.14],
+      "pos": [0, 0.009, -1.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.5, 0.018, 0.14],
+      "pos": [0, 0.009, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.5, 0.018, 0.14],
+      "pos": [0, 0.009, 1.0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [3.5, 2.2],
+      "pos": [0, 0.01, 0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Set of 5 raised thermoplastic rumble bars (3.5m wide, 18mm high, 500mm pitch) for highway/junction speed reduction."
+}

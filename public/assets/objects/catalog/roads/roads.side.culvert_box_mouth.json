@@ -1,0 +1,145 @@
+{
+  "id": "roads.side.culvert_box_mouth",
+  "label": "RCC Box Culvert Mouth with Wingwalls (3.2m Wide)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "culvert",
+    "drainage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [3.4082, 1.78, 1.44],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d48d8d",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#141414",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c0bab0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_sandstone",
+      "partColors": [
+        "#a8a296",
+        "#d68e90",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "all_concrete",
+      "partColors": [
+        "#b4aea2",
+        "#c0bab0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_stained",
+      "partColors": [
+        "#858278",
+        "#b87872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [3.2, 0.14, 1.4],
+      "pos": [0.0, 0.07, 0.02],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.42, 0.36],
+      "pos": [0.0, 1.45, -0.5],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [0.8, 1.1, 0.36],
+      "pos": [-1.2, 0.69, -0.5],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [1.6, 1.1, 0.3],
+      "pos": [0.0, 0.69, -0.54],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [0.24, 1.15, 1.1],
+      "pos": [-1.42, 0.64, 0.07],
+      "rot": [0, 18, 0],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [3.3, 0.12, 0.44],
+      "pos": [0.0, 1.72, -0.5],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [3.2, 0.14, 1.4],
+      "pos": [0.0, 0.07, 0.02],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [3.2, 0.42, 0.36],
+      "pos": [0.0, 1.45, -0.5],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [0.8, 1.1, 0.36],
+      "pos": [-1.2, 0.69, -0.5],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [1.6, 1.1, 0.3],
+      "pos": [0.0, 0.69, -0.54],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [3.2, 1.72, 0.9],
+      "pos": [0.0, 0.86, -0.18],
+      "mat": 0
+    }
+  ],
+  "notes": "IRC reinforced-concrete box culvert headwall (1.6m × 1.1m opening) with angled wingwalls and apron slab for Jaipur nullahs."
+}

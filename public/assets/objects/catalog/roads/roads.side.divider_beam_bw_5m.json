@@ -1,0 +1,93 @@
+{
+  "id": "roads.side.divider_beam_bw_5m",
+  "label": "Painted Black-White Road Divider Beam (5m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "divider",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.46, 0.4, 5.0],
+  "materials": [
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#e4e0d6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b8b2a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_white",
+      "partColors": [
+        "#e6e2d8",
+        null
+      ]
+    },
+    {
+      "name": "yellow_white",
+      "partColors": [
+        "#e0b638",
+        null
+      ]
+    },
+    {
+      "name": "dusty_worn",
+      "partColors": [
+        "#c4bba8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.46, 0.34, 5.0],
+      "pos": [0, 0.17, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 5]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.36, 0.06, 5.0],
+      "pos": [0, 0.37, 0],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.46, 0.34, 5.0],
+      "pos": [0, 0.17, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 5]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.36, 0.06, 5.0],
+      "pos": [0, 0.37, 0],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.46, 0.4, 5.0],
+      "pos": [0, 0.2, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur urban avenue 400mm high painted concrete central divider beam (5m flush module)."
+}

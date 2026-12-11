@@ -1,0 +1,118 @@
+{
+  "id": "roads.surf.drain_tee",
+  "label": "Open Drain Channel — T-Junction",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "drainage",
+    "nali",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [1.08, 0.28, 1.4],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#9e998e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#bcb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#262520",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#8c897e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dry_dusty",
+      "partColors": [
+        "#c2b8a6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mossy_concrete",
+      "partColors": [
+        "#7e8774",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#c8968a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.56, 0.06, 1.4],
+      "pos": [-0.26, 0.03, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.52, 0.06, 0.56],
+      "pos": [0.28, 0.03, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.28, 1.4],
+      "pos": [-0.49, 0.14, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.28, 0.42],
+      "pos": [-0.03, 0.14, -0.49],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [0.52, 0.28, 0.1],
+      "pos": [0.28, 0.14, -0.23],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [1.08, 0.28, 1.4],
+      "pos": [0.0, 0.14, 0.0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [1.08, 0.28, 1.4],
+      "pos": [0.0, 0.14, 0.0],
+      "mat": 0
+    }
+  ],
+  "notes": "T-junction concrete drain node merging a side gali nali into a main roadside storm channel."
+}

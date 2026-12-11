@@ -1,0 +1,124 @@
+{
+  "id": "roads.surf.drain_covered_slab_2m",
+  "label": "Slab-Covered Concrete Drain Channel (2m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "drainage",
+    "nali",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.58, 0.3, 2.0],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#9e998e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#bcb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#262520",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#8c897e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dry_dusty",
+      "partColors": [
+        "#c2b8a6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mossy_concrete",
+      "partColors": [
+        "#7e8774",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#c8968a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.56, 0.06, 2.0],
+      "pos": [0, 0.03, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.24, 2.0],
+      "pos": [-0.23, 0.12, 0],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [0.58, 0.06, 0.94],
+      "pos": [0, 0.27, -0.5],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.58, 0.06, 0.94],
+      "pos": [0, 0.27, 0.5],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.56, 0.06, 2.0],
+      "pos": [0, 0.03, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.24, 2.0],
+      "pos": [-0.23, 0.12, 0],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [0.58, 0.06, 2.0],
+      "pos": [0, 0.27, 0],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.58, 0.3, 2.0],
+      "pos": [0, 0.15, 0],
+      "mat": 1
+    }
+  ],
+  "notes": "Jaipur roadside nali topped with removable 1m precast concrete cover slabs with 60mm stormwater intake gaps (2m module)."
+}

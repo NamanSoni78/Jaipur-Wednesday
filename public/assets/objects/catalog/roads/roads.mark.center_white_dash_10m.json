@@ -1,0 +1,118 @@
+{
+  "id": "roads.mark.center_white_dash_10m",
+  "label": "White Dashed Centerline Decal (10m, 2.5m Pitch)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "marking",
+    "decal",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "centerline"
+  ],
+  "bbox": [0.12, 0.02, 10.0],
+  "materials": [
+    {
+      "color": "#e4dfd2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_thermoplastic",
+      "partColors": [
+        "#f0ede4"
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#d6cfc0"
+      ]
+    },
+    {
+      "name": "heavily_faded",
+      "partColors": [
+        "#afa89a"
+      ]
+    },
+    {
+      "name": "yellow_alt",
+      "partColors": [
+        "#e0ad26"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [0.12, 1.2],
+      "pos": [0.0, 0.006, -3.75],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.2],
+      "pos": [0.0, 0.006, -1.25],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.2],
+      "pos": [0.0, 0.006, 1.25],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.2],
+      "pos": [0.0, 0.006, 3.75],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [0.12, 1.2],
+      "pos": [0.0, 0.006, -3.75],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.2],
+      "pos": [0.0, 0.006, -1.25],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.2],
+      "pos": [0.0, 0.006, 1.25],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [0.12, 1.2],
+      "pos": [0.0, 0.006, 3.75],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [0.12, 10.0],
+      "pos": [0.0, 0.006, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "IRC white thermoplastic dashed lane/centerline decal (10m module, 1.2m dash / 1.3m gap = 2.5m seamless tiling pitch)."
+}

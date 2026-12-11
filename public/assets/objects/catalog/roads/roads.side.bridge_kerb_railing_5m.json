@@ -1,0 +1,169 @@
+{
+  "id": "roads.side.bridge_kerb_railing_5m",
+  "label": "Road-Bridge Kerb & Steel Safety Railing (5m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "roadside",
+    "bridge",
+    "railing",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.52, 1.12, 5.0],
+  "materials": [
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c0bab0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#aeb5bc",
+      "roughness": 0.42,
+      "metalness": 0.78
+    },
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#e2ddd2",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_concrete",
+      "partColors": [
+        "#c0bab0",
+        "#b8bec4",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_painted",
+      "partColors": [
+        "#d68e92",
+        "#e4dfd2",
+        null
+      ]
+    },
+    {
+      "name": "weathered_flyover",
+      "partColors": [
+        "#9c968c",
+        "#8a8f94",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.42, 0.28, 5.0],
+      "pos": [-0.03, 0.14, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.28, 5.0],
+      "pos": [0.19, 0.14, 0.0],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [0.06, 0.06, 5.0],
+      "pos": [-0.11, 1.08, 0.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.05, 0.05, 5.0],
+      "pos": [-0.11, 0.68, 0.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.84, 0.08],
+      "pos": [-0.11, 0.7, -2.1],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.84, 0.08],
+      "pos": [-0.11, 0.7, -0.7],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.84, 0.08],
+      "pos": [-0.11, 0.7, 0.7],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.84, 0.08],
+      "pos": [-0.11, 0.7, 2.1],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.42, 0.28, 5.0],
+      "pos": [-0.03, 0.14, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.28, 5.0],
+      "pos": [0.19, 0.14, 0.0],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [0.06, 0.06, 5.0],
+      "pos": [-0.11, 1.08, 0.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.05, 0.05, 5.0],
+      "pos": [-0.11, 0.68, 0.0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.84, 0.08],
+      "pos": [-0.11, 0.7, -2.1],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.84, 0.08],
+      "pos": [-0.11, 0.7, 2.1],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.46, 0.28, 5.0],
+      "pos": [-0.03, 0.14, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.08, 0.82, 5.0],
+      "pos": [-0.11, 0.7, 0.0],
+      "mat": 1
+    }
+  ],
+  "notes": "Jaipur flyover/road-bridge raised 280mm concrete crash kerb with 1.1m galvanized twin-rail pedestrian/vehicle parapet (5m flush module)."
+}

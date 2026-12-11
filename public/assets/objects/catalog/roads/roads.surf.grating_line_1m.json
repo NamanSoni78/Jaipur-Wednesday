@@ -1,0 +1,95 @@
+{
+  "id": "roads.surf.grating_line_1m",
+  "label": "Linear Storm Drain Grating (1m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "drainage",
+    "grating",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.36, 0.042, 1.0],
+  "materials": [
+    {
+      "tex": "roads/grating_line_a",
+      "color": "#9c968e",
+      "roughness": 0.64,
+      "metalness": 0.68
+    },
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#9a958b",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#78746e",
+        null
+      ]
+    },
+    {
+      "name": "rusted_monsoon",
+      "partColors": [
+        "#8c5c44",
+        null
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#a39886",
+        null
+      ]
+    },
+    {
+      "name": "dark_tarred",
+      "partColors": [
+        "#4c4a48",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.36, 0.035, 1.0],
+      "pos": [0, 0.0175, 0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.26, 0.04, 0.96],
+      "pos": [0, 0.022, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.36, 0.04, 1.0],
+      "pos": [0, 0.02, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 2]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.36, 0.04, 1.0],
+      "pos": [0, 0.02, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Slotted cast-iron linear roadside stormwater trench grating (1m × 0.36m) in concrete channel frame."
+}

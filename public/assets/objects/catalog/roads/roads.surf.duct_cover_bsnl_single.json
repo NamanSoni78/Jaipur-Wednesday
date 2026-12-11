@@ -1,0 +1,90 @@
+{
+  "id": "roads.surf.duct_cover_bsnl_single",
+  "label": "BSNL Telecom Duct Cover — Single (0.8m × 0.6m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "utility",
+    "telecom",
+    "bsnl",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.88, 0.048, 0.68],
+  "materials": [
+    {
+      "tex": "roads/manhole_bsnl_a",
+      "color": "#a69e92",
+      "roughness": 0.66,
+      "metalness": 0.62
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b8b2a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#78746e",
+        null
+      ]
+    },
+    {
+      "name": "rusted_monsoon",
+      "partColors": [
+        "#8c5c44",
+        null
+      ]
+    },
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#a39886",
+        null
+      ]
+    },
+    {
+      "name": "dark_tarred",
+      "partColors": [
+        "#4c4a48",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.88, 0.03, 0.68],
+      "pos": [0, 0.015, 0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.76, 0.028, 0.56],
+      "pos": [0, 0.034, 0],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.88, 0.045, 0.68],
+      "pos": [0, 0.0225, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.88, 0.045, 0.68],
+      "pos": [0, 0.0225, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Authentic Indian BSNL cast-iron roadside telecom cable duct cover (SVG 'BSNL TELECOM' embossed texture) in concrete surround."
+}

@@ -1,0 +1,95 @@
+{
+  "id": "roads.surf.pothole_medium",
+  "label": "Monsoon Road Pothole with Loose Gravel (1.4m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "pothole",
+    "weathered",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [1.4, 0.02, 1.19],
+  "materials": [
+    {
+      "tex": "roads/pothole_a_cutout",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.45
+    },
+    {
+      "tex": "roads/gravel_edge_a",
+      "color": "#bba98e",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_gravel",
+      "partColors": [
+        "#ffffff",
+        "#c7b698"
+      ]
+    },
+    {
+      "name": "monsoon_muddy",
+      "partColors": [
+        "#a8a094",
+        "#756a5c"
+      ]
+    },
+    {
+      "name": "red_dust",
+      "partColors": [
+        "#e0c8b0",
+        "#c29274"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [1.4, 1.19],
+      "pos": [0, 0.008, 0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.252, 0.018, 0.196],
+      "pos": [0.476, 0.009, 0.252],
+      "rot": [0, 28, 0],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.196, 0.015, 0.168],
+      "pos": [-0.42, 0.0075, -0.308],
+      "rot": [0, -18, 0],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [1.4, 1.19],
+      "pos": [0, 0.008, 0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [1.4, 1.19],
+      "pos": [0, 0.008, 0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur post-monsoon asphalt pothole (1.4m) with broken aggregate interior and scattered gravel chunks along rim."
+}

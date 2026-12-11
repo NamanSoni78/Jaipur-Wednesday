@@ -1,0 +1,97 @@
+{
+  "id": "roads.surf.patch_tar_fresh_large",
+  "label": "Fresh Bitumen Tar Repair Patch (3.0m × 2.0m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "patch",
+    "weathered",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [3.14, 0.02, 2.14],
+  "materials": [
+    {
+      "tex": "roads/asphalt_fresh_a",
+      "color": "#4a4949",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/asphalt_cracked_a",
+      "color": "#6e685e",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [3.0, 0.014, 2.0],
+      "pos": [0, 0.007, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 1]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [3.14, 2.14],
+      "pos": [0, 0.004, 0],
+      "rot": [-90, 0, 0],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [3.0, 0.014, 2.0],
+      "pos": [0, 0.007, 0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 1]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [3.0, 2.0],
+      "pos": [0, 0.008, 0],
+      "rot": [-90, 0, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Slightly proud (14mm) rectangular bituminous road repair patch (3.0m × 2.0m) with cracked perimeter seam."
+}

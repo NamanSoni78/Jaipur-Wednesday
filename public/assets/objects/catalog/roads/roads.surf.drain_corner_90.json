@@ -1,0 +1,122 @@
+{
+  "id": "roads.surf.drain_corner_90",
+  "label": "Open Drain Channel — 90° Corner Junction",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "drainage",
+    "nali",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [1.0, 0.28, 1.0],
+  "materials": [
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#9e998e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#bcb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#262520",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#8c897e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dry_dusty",
+      "partColors": [
+        "#c2b8a6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mossy_concrete",
+      "partColors": [
+        "#7e8774",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#c8968a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.56, 0.06, 1.0],
+      "pos": [-0.22, 0.03, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.44, 0.06, 0.56],
+      "pos": [0.28, 0.03, 0.22],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.28, 1.0],
+      "pos": [-0.45, 0.14, 0.0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.9, 0.28, 0.1],
+      "pos": [0.05, 0.14, 0.45],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.28, 0.44],
+      "pos": [0.01, 0.14, -0.28],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.44, 0.28, 0.1],
+      "pos": [0.28, 0.14, -0.01],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [1.0, 0.28, 1.0],
+      "pos": [0.0, 0.14, 0.0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [1.0, 0.28, 1.0],
+      "pos": [0.0, 0.14, 0.0],
+      "mat": 0
+    }
+  ],
+  "notes": "90-degree L-corner piece for joining Jaipur open U-shape roadside storm drain channels."
+}

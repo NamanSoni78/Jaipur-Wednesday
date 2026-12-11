@@ -1,0 +1,96 @@
+{
+  "id": "roads.surf.manhole_square_concrete",
+  "label": "Precast Square Concrete Manhole Cover (750mm)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "surface",
+    "manhole",
+    "utility",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [0.84, 0.068, 0.84],
+  "materials": [
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#bcb6aa",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/cast_iron_a",
+      "color": "#78736c",
+      "roughness": 0.65,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "damp_silt",
+      "partColors": [
+        "#8c897e",
+        null
+      ]
+    },
+    {
+      "name": "dry_dusty",
+      "partColors": [
+        "#c2b8a6",
+        null
+      ]
+    },
+    {
+      "name": "mossy_concrete",
+      "partColors": [
+        "#7e8774",
+        null
+      ]
+    },
+    {
+      "name": "aged_sandstone",
+      "partColors": [
+        "#c8968a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [0.84, 0.04, 0.84],
+      "pos": [0, 0.02, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.72, 0.03, 0.72],
+      "pos": [0, 0.045, 0],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [0.1, 0.012, 0.04],
+      "pos": [-0.26, 0.062, 0],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [0.84, 0.055, 0.84],
+      "pos": [0, 0.0275, 0],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [0.84, 0.055, 0.84],
+      "pos": [0, 0.0275, 0],
+      "mat": 0
+    }
+  ],
+  "notes": "Heavy precast RCC square inspection chamber cover (750mm) with dual iron lifting loops."
+}

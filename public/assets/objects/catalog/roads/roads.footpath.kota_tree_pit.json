@@ -1,0 +1,233 @@
+{
+  "id": "roads.footpath.kota_tree_pit",
+  "label": "Kota Stone Footpath with Tree Pit (2.4m × 3m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "footpath",
+    "tree-pit",
+    "exterior",
+    "infrastructure",
+    "class:default"
+  ],
+  "bbox": [
+    2.4,
+    0.22,
+    3.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/kota_slab_a",
+      "color": "#b4baa9",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/soil_planter_a",
+      "color": "#bda582",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d68e90",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#cfc5b4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_damp",
+      "partColors": [
+        "#8c8982",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_sandstone",
+      "partColors": [
+        "#d6a492",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_grey",
+      "partColors": [
+        "#a8a49c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.15,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        -1.0
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.15,
+        1.0
+      ],
+      "pos": [
+        -0.85,
+        0.075,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.21,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.105,
+        -0.54
+      ],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.21,
+        1.0
+      ],
+      "pos": [
+        -0.54,
+        0.105,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.15,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        -1.0
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.15,
+        1.0
+      ],
+      "pos": [
+        -0.85,
+        0.075,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.21,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.105,
+        -0.54
+      ],
+      "mat": 2,
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.4,
+        0.15,
+        3.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "treeBase": [
+      0.0,
+      0.08,
+      0.0
+    ]
+  },
+  "notes": "Kota Stone footpath module (2.4m × 3m) with 1.0m × 1.0m recessed tree pit and Jaipur sandstone coping collar; anchor treeBase at center."
+}

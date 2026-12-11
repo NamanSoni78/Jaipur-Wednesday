@@ -1,0 +1,163 @@
+{
+  "id": "roads.footpath.wall_edge_drain_5m",
+  "label": "Footpath-to-Wall Edge Gutter Strip (5m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "footpath",
+    "transition",
+    "drainage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.5,
+    0.18,
+    5.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d8908e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b5afa4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#8f8a80",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#cfc5b4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_damp",
+      "partColors": [
+        "#8c8982",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_sandstone",
+      "partColors": [
+        "#d6a492",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_grey",
+      "partColors": [
+        "#a8a49c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.1,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.18,
+        5.0
+      ],
+      "pos": [
+        -0.19,
+        0.09,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.15,
+        5.0
+      ],
+      "pos": [
+        0.19,
+        0.075,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.1,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.18,
+        5.0
+      ],
+      "pos": [
+        -0.19,
+        0.09,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.16,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "5m concrete stormwater gutter strip seated between a Jaipur footpath and compound boundary wall."
+}

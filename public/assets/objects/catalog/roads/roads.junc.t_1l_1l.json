@@ -1,0 +1,232 @@
+{
+  "id": "roads.junc.t_1l_1l",
+  "label": "T-Junction: Single-Lane 3.5m × 3.5m",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "junction",
+    "t-junction",
+    "exterior",
+    "infrastructure",
+    "class:default",
+    "single-lane"
+  ],
+  "bbox": [8.15, 0.15, 9.5],
+  "materials": [
+    {
+      "tex": "roads/asphalt_jaipur_a",
+      "color": "#b8b3aa",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c8c2b6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e4dfd2",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#dca424",
+      "roughness": 0.76,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_blacktop",
+      "partColors": [
+        "#7c7b7d",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#d6ccb8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_wet",
+      "partColors": [
+        "#67676d",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#c6beb0",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_kerb",
+      "partColors": [
+        "#b2ada3",
+        "#d98c96",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [3.5, 0.04, 9.5],
+      "pos": [-2.175, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 4]
+      }
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.04, 3.5],
+      "pos": [1.825, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 1]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 9.5],
+      "pos": [-4.0, 0.075, 0.0],
+      "mat": 1,
+      "uv": {
+        "scale": [1, 4]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.0],
+      "pos": [-0.35, 0.075, -3.25],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.15, 0.15],
+      "pos": [1.825, 0.075, -1.825],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.0],
+      "pos": [-0.35, 0.075, 3.25],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.15, 0.15],
+      "pos": [1.825, 0.075, 1.825],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [0.32, 3.22],
+      "pos": [0.225, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [3.5, 0.04, 9.5],
+      "pos": [-2.175, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 4]
+      }
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.04, 3.5],
+      "pos": [1.825, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 1]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 9.5],
+      "pos": [-4.0, 0.075, 0.0],
+      "mat": 1,
+      "uv": {
+        "scale": [1, 4]
+      }
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.0],
+      "pos": [-0.35, 0.075, -3.25],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.15, 0.15],
+      "pos": [1.825, 0.075, -1.825],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [0.15, 0.15, 3.0],
+      "pos": [-0.35, 0.075, 3.25],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.15, 0.15],
+      "pos": [1.825, 0.075, 1.825],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [0.32, 3.22],
+      "pos": [0.225, 0.044, 0.0],
+      "rot": [-90, 0, 0],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [3.5, 0.04, 9.5],
+      "pos": [-2.175, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [1, 4]
+      }
+    },
+    {
+      "op": "box",
+      "size": [4.5, 0.04, 3.5],
+      "pos": [1.825, 0.02, 0.0],
+      "mat": 0,
+      "uv": {
+        "scale": [2, 1]
+      }
+    }
+  ],
+  "anchors": {
+    "main_north": [-2.175, 0.04, -4.75],
+    "main_south": [-2.175, 0.04, 4.75],
+    "side_east": [4.075, 0.04, 0.0]
+  },
+  "notes": "Flush Jaipur T-junction (3.5m main + 3.5m side arm) with 150mm kerbs, stop line, and snapping anchors."
+}

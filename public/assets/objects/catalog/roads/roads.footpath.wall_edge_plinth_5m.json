@@ -1,0 +1,148 @@
+{
+  "id": "roads.footpath.wall_edge_plinth_5m",
+  "label": "Footpath-to-Wall Transition Plinth Strip (5m)",
+  "category": "roads",
+  "tags": [
+    "roads",
+    "footpath",
+    "transition",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.46,
+    0.3,
+    5.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/sandstone_pink_a",
+      "color": "#d8908e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#b5afa4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_drain_a",
+      "color": "#8f8a80",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_jaipur",
+      "partColors": [
+        "#cfc5b4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "monsoon_damp",
+      "partColors": [
+        "#8c8982",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_sandstone",
+      "partColors": [
+        "#d6a492",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_grey",
+      "partColors": [
+        "#a8a49c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.15,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.3,
+        5.0
+      ],
+      "pos": [
+        -0.115,
+        0.15,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.15,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.3,
+        5.0
+      ],
+      "pos": [
+        -0.115,
+        0.15,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.28,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "5m footpath-to-boundary-wall transition strip with raised Jaipur sandstone plinth skirt preventing dust/rain seepage."
+}
