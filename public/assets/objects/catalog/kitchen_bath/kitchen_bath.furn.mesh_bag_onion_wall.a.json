@@ -1,0 +1,334 @@
+{
+  "id": "kitchen_bath.furn.mesh_bag_onion_wall.a",
+  "label": "Hanging Onion Mesh Bag",
+  "category": "kitchen_bath",
+  "tags": [
+    "kitchen",
+    "mesh_bag",
+    "onion",
+    "hanging",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.236,
+    0.457,
+    0.236
+  ],
+  "materials": [
+    {
+      "tex": "kitchen_bath/onion_mesh_cutout",
+      "color": "#e6582c",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "kitchen_bath/plastic_bucket_a",
+      "color": "#8a2644",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "kitchen_bath/chrome_worn_a",
+      "color": "#eef2f5",
+      "roughness": 0.18,
+      "metalness": 0.95
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#202124",
+      "roughness": 0.42,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "onion_orange",
+      "partColors": [
+        "#e6582c",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "crimson_mesh",
+      "partColors": [
+        "#c83232",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellow_net",
+      "partColors": [
+        "#d8a428",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.045,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        -0.085
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        -0.06
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        -0.02
+      ],
+      "mat": 3,
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.01
+        ],
+        [
+          0.08,
+          0.028
+        ],
+        [
+          0.115,
+          0.095
+        ],
+        [
+          0.105,
+          0.19
+        ],
+        [
+          0.072,
+          0.275
+        ],
+        [
+          0.022,
+          0.335
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 12
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        -0.035,
+        0.085,
+        0.025
+      ],
+      "mat": 1,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.04
+      ],
+      "pos": [
+        0.04,
+        0.09,
+        -0.015
+      ],
+      "mat": 1,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.155,
+        0.02
+      ],
+      "mat": 1,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.036
+      ],
+      "pos": [
+        -0.025,
+        0.21,
+        -0.02
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.045,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        -0.085
+      ],
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.01
+        ],
+        [
+          0.08,
+          0.028
+        ],
+        [
+          0.115,
+          0.095
+        ],
+        [
+          0.105,
+          0.19
+        ],
+        [
+          0.072,
+          0.275
+        ],
+        [
+          0.022,
+          0.335
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.045,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        -0.085
+      ],
+      "mat": 2
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.01
+        ],
+        [
+          0.08,
+          0.028
+        ],
+        [
+          0.115,
+          0.095
+        ],
+        [
+          0.105,
+          0.19
+        ],
+        [
+          0.072,
+          0.275
+        ],
+        [
+          0.022,
+          0.335
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    }
+  ],
+  "notes": "Wall-hung red-orange plastic mesh bag suspended from a steel hook, bulging with purple-red onions inside."
+}

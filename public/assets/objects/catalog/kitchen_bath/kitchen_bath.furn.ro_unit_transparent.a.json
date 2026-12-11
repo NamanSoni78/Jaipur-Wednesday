@@ -1,0 +1,322 @@
+{
+  "id": "kitchen_bath.furn.ro_unit_transparent.a",
+  "label": "RO Purifier with Clear Water Tank",
+  "category": "kitchen_bath",
+  "tags": [
+    "kitchen",
+    "water_filter",
+    "ro_purifier",
+    "transparent",
+    "wall_mounted",
+    "class:default"
+  ],
+  "bbox": [
+    0.376,
+    0.514,
+    0.328
+  ],
+  "materials": [
+    {
+      "tex": "kitchen_bath/plastic_bucket_a",
+      "color": "#f2f4f6",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "tex": "kitchen_bath/glass_jar_a",
+      "color": "#c8e4f4",
+      "roughness": 0.12,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.4,
+      "side": "double"
+    },
+    {
+      "tex": "kitchen_bath/glass_jar_a",
+      "color": "#3898e0",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.72,
+      "side": "double"
+    },
+    {
+      "tex": "kitchen_bath/ro_front_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.26,
+      "metalness": 0.05
+    },
+    {
+      "tex": "kitchen_bath/chrome_worn_a",
+      "color": "#eef2f5",
+      "roughness": 0.18,
+      "metalness": 0.95
+    },
+    {
+      "color": "#24e478",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#24e478",
+      "emissiveIntensity": 2.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_clear",
+      "partColors": [
+        "#f2f4f6",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_accent",
+      "partColors": [
+        "#d8e6f2",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver_grey",
+      "partColors": [
+        "#dadde0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.26,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.22,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.124
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.016,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.13
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.024,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.354,
+        0.23,
+        0.224
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.155,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.01,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.135
+      ],
+      "mat": 4,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.006,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.062,
+        0.154
+      ],
+      "mat": 4,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.26,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.024,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.354,
+        0.23,
+        0.224
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.155,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.26,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.354,
+        0.23,
+        0.224
+      ],
+      "pos": [
+        0.0,
+        0.135,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.33,
+        0.155,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Wall-mounted RO water purifier featuring a transparent lower storage tank with visible blue purified water level."
+}

@@ -1,0 +1,254 @@
+{
+  "id": "kitchen_bath.furn.prep_table_steel.a",
+  "label": "Commercial Steel Prep Table (1.2m)",
+  "category": "kitchen_bath",
+  "tags": [
+    "kitchen",
+    "dhaba",
+    "prep_table",
+    "steel",
+    "commercial",
+    "class:default"
+  ],
+  "bbox": [
+    1.206,
+    0.964,
+    0.626
+  ],
+  "materials": [
+    {
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#e2e5e8",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dadd",
+      "roughness": 0.32,
+      "metalness": 0.85
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#202124",
+      "roughness": 0.42,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "polished_steel",
+      "partColors": [
+        "#e2e5e8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dhaba_worn",
+      "partColors": [
+        "#c4c8cc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "matte_commercial",
+      "partColors": [
+        "#cfd4d8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.038,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.841,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.1,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.91,
+        -0.301
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.81
+      ],
+      "pos": [
+        0.555,
+        0.415,
+        0.265
+      ],
+      "mat": 1,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.81
+      ],
+      "pos": [
+        0.555,
+        0.415,
+        -0.265
+      ],
+      "mat": 1,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        0.025
+      ],
+      "pos": [
+        0.555,
+        0.0125,
+        0.265
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        0.025
+      ],
+      "pos": [
+        0.555,
+        0.0125,
+        -0.265
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.024,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.025,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.81,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.038,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.841,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.024,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.038,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.841,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.024,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "top": [
+      0.0,
+      0.86,
+      0.0
+    ]
+  },
+  "notes": "1.2m commercial dhaba stainless steel prep table with 10cm splash lip, tubular legs, rubber feet, and lower storage shelf."
+}
