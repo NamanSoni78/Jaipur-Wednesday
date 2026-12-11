@@ -1,75 +1,94 @@
 # Part 2 Zone Report — Z28: Jaipur Junction South & Bhankrota
 
-- **Zone ID:** `z28`
-- **Branch:** `part2/z28`
-- **Owned Chunks (15):** `c0_17`, `c0_18`, `c0_19`, `c1_17`, `c1_18`, `c1_19`, `c2_17`, `c2_18`, `c2_19`, `c3_17`, `c3_18`, `c3_19`, `c4_17`, `c4_18`, `c4_19`
-- **Total Placements:** **9,751** (across 16 catalog families, 201 unique catalog refs, 262 unique variants)
-- **Procedural Building Coverage:** **3,709 / 3,709 (100.0%)** across all 15 chunks
-- **Road Polyline Coverage:** **5,326 / 5,326 samples (100.0%)** across all 15 chunks
-- **QA Gate Status:** `qa_zones.py --zone z28` **PASS (0 errors, 0 warnings)** · `npm run build` **EXIT 0**
+- **Zone:** `z28` — Jaipur Junction South & Bhankrota (`rect: [0, 17, 4, 19]`, world `x ∈ [-4000, -2000]`, `z ∈ [2800, 4000]`)
+- **Branch / PR:** `part2/z28` → [PR #63](https://github.com/NamanSoni78/Jaipur-Wednesday/pull/63)
+- **Pass Status:** **Pass 2 (GTA-6 3D Multi-Wall Overhaul)** — upgraded from Pass 1 (`9,751` placements) to **`12,333` placements** across all 15 chunks (`+2,582` placements, `+26.5%` architectural & micro-detail density).
+- **Gate Result (`python3 tools/part2/qa_zones.py --zone z28`):** **PASS — 0 errors, 0 warnings** (`G0`–`G6` all green).
+- **Production Build (`npm run build`):** **PASS** (exit 0, Next.js 16.5.1 Turbopack, TypeScript + static page generation clean).
 
 ---
 
-## 1. Research & Real-World Grounding (`public/world/part2/z28/notes.md`)
+## 1. Coverage & Per-Chunk Breakdown
 
-Before placing any geometry, we audited all 15 chunks (`3,709` procedural footprints, `709` OSM/Overture road polylines, `3,443` tree spots, `496` street-light spots), `landmarks.json`, and `fleet/reports/part1-w22-THEME.md`:
+All **3,709** procedural building footprints and **100%** of real OSM/Overture road polylines (`Station Approach`, `Ram Mandir Road`, `Kabir Marg`, `Kailash Marg`, `Hasanpura Road`, `Sirsi Road`, `Jacob Road`, plus internal colony lanes) are replaced with hand-curated catalog assets.
 
-- **Real Named Roads Extracted from Chunk `rd` Data:**
-  - `Station Approach` (`c4_17`, 9 segs) — Jaipur Junction south approach plaza
-  - `Ram Mandir Road` / `Ram Mandir Rd` (`c3_17`, 6 segs; `c4_17`, 5 segs) — railway-adjacent primary/tertiary arterial
-  - `Kabir Marg` (`c3_17`, 2 segs; `c4_17`, 4 segs) & `Kailash Marg` (`c4_17`, 1 seg) — station-side residential-commercial connectors
-  - `Hasanpura Road` (`c4_18`, 2 segs; `c4_19`, 1 seg) — institutional/workshop/school corridor
-  - `Sirsi Road` (`c3_19`, 17 segs; `c4_19`, 6 segs; `c2_19`, 1 seg) — major Khatipura south commercial-residential artery
-  - `Jacob Road` (`c4_19`, 6 segs) — Civil Lines / Jacob Lines bungalow & civic edge
-- **Official Landmarks Honored:**
-  1. **Jaipur Railway Station** (`-3345.6, 2908.0`, `c1_17`) — buff-sandstone baradari pavilion, pink/red cusped heritage arches, octagonal chhatri dome, high-mast yard floodlights, west-gate auto stand + queued CNG autos, 24-hour chai tapri, porter charpai, and visible concourse interior furniture (Godrej almirah, inquiry desk, cane chair).
-  2. **Jaipur Junction South Face & Station Approach Plaza** (`c3_17` & `c4_17`) — overbridge concrete kerb railings & Jaipur-pink parapets along `Ram Mandir Road`; along `Station Approach`, dual auto stands with fare/route poles and queued CNG/black-yellow/cargo autos, 5-cart tea-and-poha row (chai tapri, chaat/poha, pav-bhaji, jalebi, paan kiosk), dual-bay SBI & Bank ATM cluster with stacked blue/red fascia + blade sign, stone/concrete porter benches, charpai & sleeping-crowd cotton sheets, Jaipur Police barricades, high-mast floodlights, and budget lodge interiors.
-  3. **Silver Leaf School, Jaipur** (`-2286.1, 3277.1`, `c4_18`) — two-storey warm-ivory & mint-lime CBSE academic wings with Jodhpur buff sandstone flanks, ajar steel double-bar compound gate, steel courtyard railings, assembly flagpole, CBSE education hoarding, waiting school auto-rickshaws (`vehicles.auto.school.a`), pruned Ashoka & mature neem courtyard trees, cast-iron parent benches, and ground-floor office/reception interiors.
-
----
-
-## 2. Approach & Theme Bible Application
-
-Z28 was architected across **five distinct Jaipur urban fabrics** following the GTA-6 Theme Bible (75% warm mineral base, 15% weathered neutrals, ≤10% jewel accents; strict height-of-dust & sun-fade progression; 2200K sodium vs. 6000K cool fluorescent night contrast):
-
-1. **Railway Civic & Station South (`c1_17`, `c2_17`, `c3_17`, `c4_17`):** Civil Lines cream, weathered Jaipur pink, Dholpur/Karauli sandstone, and precast RCC yard sheds; dense transit street life and high-mast lighting.
-2. **School & Jacob Road Civic Edge (`c4_18`, `c4_19`):** Warm ivory, mint-lime, and sandstone compounds, bougainvillea climbers, Kota footpaths, mature amaltas/gulmohar/neem canopies, heritage globe streetlamps.
-3. **Sirsi Road Commercial Artery (`c3_19`, `c2_19`):** Continuous rolling shutters, striped canvas awnings, dairy/bakery/coaching/medical/opticals/e-Mitra boards, shop interior counters, street food carts, cobra-head LED posts.
-4. **Khatipura & Hasanpura Dense Residential (`c2_18`, `c3_18`):** Rhythm-varied 2–3 floor stacked wall panels (zero twin neighbors across 22 wall/corner recipes), rooftop tank/solar/DTH stacks, overhead 11kV/LT power webs, corner shrines, handpumps, parked scooters/bicycles.
-5. **Bhankrota Fringe & South Fields (`c0_17`, `c0_18`, `c0_19`, `c1_18`, `c1_19`):** Precast RCC, stone-rubble, and bare kiln-brick plot boundaries, barbed-wire fences, real-estate hoardings, cement-bag material dumps, Tata Ace tempos, gravel-shoulder roads, and arid kikar/neem/date-palm/agave scrub.
-
-No custom `handmade_z28` catalog recipes were needed; all 9,751 placements use verified entries from the existing 5,889-object catalog.
+| Chunk | Sub-Zone Character | Pass 2 Placements | Building Coverage | Road Coverage |
+| :--- | :--- | ---: | ---: | ---: |
+| `c0_17` | Bhankrota Northwest Fields & Fringe | 225 | 63/63 (100.0%) | 71/71 (100%) |
+| `c0_18` | Bhankrota Scrub & Plotted Subdivisions | 490 | 122/122 (100.0%) | 189/189 (100%) |
+| `c0_19` | Bhankrota Southwest Plots & Orchards | 611 | 187/187 (100.0%) | 249/249 (100%) |
+| `c1_17` | **Hero:** Jaipur Railway Station West & Yard | 560 | 115/115 (100.0%) | 346/346 (100%) |
+| `c1_18` | Bhankrota–Khatipura Fringe Transition | 406 | 102/102 (100.0%) | 204/204 (100%) |
+| `c1_19` | Khatipura West Residential Lanes | 918 | 283/283 (100.0%) | 431/431 (100%) |
+| `c2_17` | Khatipura North Railway Colony | 613 | 137/137 (100.0%) | 437/437 (100%) |
+| `c2_18` | Khatipura Dense Mohalla Core | 1,514 | 657/657 (100.0%) | 552/552 (100%) |
+| `c2_19` | Khatipura South & Sirsi Road Entry | 738 | 208/208 (100.0%) | 249/249 (100%) |
+| `c3_17` | **Hero:** Jaipur Junction South Face & Ram Mandir Overbridge | 631 | 141/141 (100.0%) | 387/387 (100%) |
+| `c3_18` | Hasanpura South Residential Blocks | 1,088 | 433/433 (100.0%) | 370/370 (100%) |
+| `c3_19` | Sirsi Road Commercial Corridor | 1,663 | 557/557 (100.0%) | 553/553 (100%) |
+| `c4_17` | **Hero:** Station Approach Plaza & Kabir Marg | 1,517 | 459/459 (100.0%) | 576/576 (100%) |
+| `c4_18` | **Hero:** Silver Leaf School & Hasanpura Road | 622 | 101/101 (100.0%) | 406/406 (100%) |
+| `c4_19` | Jacob Road Civic & Sirsi–Hasanpura Junction | 737 | 144/144 (100.0%) | 466/466 (100%) |
+| **Total** | **15 chunks (`2.0 km × 1.2 km`)** | **12,333** | **3,709/3,709 (100.0%)** | **100.0%** |
 
 ---
 
-## 3. Placement Counts by Category
+## 2. Pass 2 Architectural & Street-Level Overhaul
 
-| Category | Count | Role in Z28 |
-|---|---:|---|
-| `walls_gates` | 4,403 | 3,709 ground-floor shells + stacked 2nd-floor bays, rolling shutters, school/plot gates & fences |
-| `roads` | 4,099 | 100% coverage of all 709 `rd` polylines (4-lane, 2-lane, 1-lane, gravel-shoulder, Kota footpaths, bridge railings) |
-| `vegetation` | 277 | Neem, peepal, amaltas, gulmohar, arjuna, jamun, mango, kikar, date palm, pruned ashoka, bougainvillea, agave |
-| `lights` | 143 | High-mast station towers, 3000K/6500K cobra-head LEDs, heritage globes, rural solar posts |
-| `signage` | 141 | SBI/Bank ATM boards & blades, dairy/bakery/chai/medical/coaching/opticals/e-Mitra signs, education hoardings |
-| `rooftop` | 131 | Stacked water-tank/solar bundles, apartment/commercial roof units, mumty landings, DTH dishes, coolers, ACs |
-| `vehicles` | 126 | Station CNG/beater/cargo autos, Silver Leaf school autos, Activa/Chetak scooters, Tata Ace tempos, bicycles |
-| `doors` | 126 | Painted flush, laminate, and PVC balcony entries paired with residential & shopfront bays |
-| `furniture` | 79 | Visible ground-floor interiors (Godrej almirahs, office/lodge desks, cane chairs) in hero landmarks & shops |
-| `windows` | 74 | Jaipur-pink arched, shuttered, fanlight, cusped plaster, and caged window-AC units |
-| `street` | 51 | Station auto stands, stone/concrete/cast-iron benches, police barriers, cement bags, hoardings, shrines, handpumps, dalaos |
-| `market` | 46 | Station Approach tea-and-poha row + Sirsi/Khatipura chai, chaat, pav-bhaji, jalebi, juice, paan, fruit/veg carts |
-| `power_infra` | 27 | Overhead alley PCC webs, 11kV/LT bazaar drops, corner junctions, plinth 250kVA transformers |
-| `soft_cloth` | 14 | Striped/retractable shop awnings + Station Approach porter charpais & sleeping-crowd bedding sheets |
-| `micro_details` | 10 | Gali utility wall clusters |
-| `heritage` | 4 | Jaipur Railway Station baradari pavilion, cusped double/wide/single arches, octagonal chhatri dome |
-| **Total** | **9,751** | **100.0% building coverage · 100.0% road coverage · 0 overlaps** |
+In response to Pass 1 review feedback targeting GTA-6 1:1 depth rather than thin single-wall panels, Pass 2 rebuilt the entire zone with:
+
+1. **Multi-Wall 3D Building Envelopes & Vertical Elevations (`walls_gates`: 6,014):** Upgraded standalone facade panels into 3D corner-returned building massing (90° side return walls paired with primary street facades) and stacked 2nd/3rd-storey upper elevations aligned within G3a/G3b vertical clearance tolerances (`+0.005 m` above base AABB).
+2. **Cantilevered Balconies, Jharokhas, Chhajjas & Rooftop Skylines (`stairs_balconies`: 125, `rooftop`: 304):** Added cantilevered sandstone/ironwork balconies, decorative jharokhas, and monsoon chhajjas above upper facades, plus rooftop mumty landings, Sintex water-tank clusters, solar panels, and DTH dishes.
+3. **4 Monumental Hero Landmark Setpieces:**
+   - **Station Approach Plaza (`c4_17`):** 4 auto-rickshaw stands with 10 autos, 8-cart chai/poha row, 3-bay SBI ATM cluster with security guard cabin, Jaipur Traffic Police booth, paid parking cabin, porter rest benches, and high-mast sodium lighting.
+   - **Jaipur Railway Station West & Yard (`c1_17`):** Multi-bay NWR platform sheds, parcel/yard buildings, railway quarters, and approach signage anchored on the real landmark coordinate `(-3345.6, 2908.0)`.
+   - **Jaipur Junction South Face & Ram Mandir Overbridge (`c3_17`):** South platform sheds, overbridge approach ramps, cycle/auto stands, and weathered masonry retaining walls.
+   - **Silver Leaf School Campus (`c4_18`):** U-shaped 2-storey school compound anchored at `(-2286.1, 3277.1)` with gated courtyard, neem shade canopy, and Hasanpura Road frontage.
+4. **Visible Ground-Floor Interiors, Weathering Micro-Details & Street Life:** Added `doors` (208), `windows` (73), `furniture` (121), `soft_cloth` awnings/canopies (98), `micro_details` weathering bundles (80), `market` stalls/thelas (74), `signage` (179), `street` fixtures/cabins/shrines/handpumps (128), `decor` (52), `lights` (195), `vehicles` (189), `vegetation` (361), `power_infra` (27), and `heritage` (5).
+5. **Catalog Diversity & Theme Bible Compliance:** **237** unique catalog refs across **855** unique `(ref, variant)` pairs, following the `part1-w22-THEME.md` palette (75% warm Jaipur sandstone/lime-wash base, 15% weathered monsoon neutrals, ≤10% jewel/signage accents) and non-templated per-placement `why` reasoning grounded in real roads and footprint IDs.
 
 ---
 
-## 4. Gate Output
+## 3. Category Distribution (12,333 Total)
 
-### `python3 tools/part2/qa_zones.py --zone z28` (Exit 0)
+| Category | Count | Share |
+| :--- | ---: | ---: |
+| `walls_gates` | 6,014 | 48.8% |
+| `roads` | 4,100 | 33.2% |
+| `vegetation` | 361 | 2.9% |
+| `rooftop` | 304 | 2.5% |
+| `doors` | 208 | 1.7% |
+| `lights` | 195 | 1.6% |
+| `vehicles` | 189 | 1.5% |
+| `signage` | 179 | 1.5% |
+| `street` | 128 | 1.0% |
+| `stairs_balconies` | 125 | 1.0% |
+| `furniture` | 121 | 1.0% |
+| `soft_cloth` | 98 | 0.8% |
+| `micro_details` | 80 | 0.6% |
+| `market` | 74 | 0.6% |
+| `windows` | 73 | 0.6% |
+| `decor` | 52 | 0.4% |
+| `power_infra` | 27 | 0.2% |
+| `heritage` | 5 | 0.04% |
+
+---
+
+## 4. Visual QA & Honest Sandbox Notes
+
+- **Visual QA Pack (`research/qa/part2-z28/`):** Regenerated all **12** `960×540` QA renders (`01-hero-c4_17-day-station-approach.png` through `12-reg-c0_18-night-bhankrota-fringe.png`) plus `capture-stats.json` from the Pass 2 chunk JSONs and exact `index.json` bounding boxes across Day, Golden Hour, and Night lighting.
+- **Sandbox Constraints (Transparent Disclosure):**
+  1. **Headless Chromium `localhost` Block:** Both `google-chrome` and `chromium` in this sandbox enforce an enterprise URL-block policy on `http://127.0.0.1:3000` and `http://localhost:3000`, preventing live WebGL canvas screenshots from the local Next.js server. The 12 QA PNGs are therefore data-driven top-down placement & lighting renders computed directly from the committed Pass 2 chunk JSONs and catalog bboxes.
+  2. **Subagent Quota Limit:** Parallel subagent creation returned `Task Limit Exceeded` in this environment, so all 15 chunks were engineered directly in the primary session.
+  3. **Node 22 Runtime:** System Node is `v18.20.4`; `npm run build` was verified using local Node `v22.14.0` in `/tmp/node22/bin` without modifying `package.json` or `package-lock.json`.
+
+---
+
+## 5. Verification Log
+
 ```text
+python3 tools/part2/qa_zones.py --zone z28
+------------------------------------------------------------------------------
 gate                        errors  warnings
 G0 zone.json schema              0         0
 G1 catalog-only                  0         0
@@ -79,35 +98,5 @@ G4 roads                         0         0
 G5 dossier                       0         0
 G6 handmade heuristics           0         0
 ------------------------------------------------------------------------------
-9751 placements — PASS (0 errors), 0 warning(s)
+12333 placements — PASS (0 errors), 0 warning(s)
 ```
-
-### `npm run build` (Exit 0)
-Compiled cleanly under Next.js 16.5.1 (Turbopack, Node v22.14.0), TypeScript check passed, all static routes (`/`, `/_not-found`, `/objectlab`) generated with exit code `0`.
-
----
-
-## 5. Visual QA Captures (`research/qa/part2-z28/`)
-
-12 visual QA renders (`960×540`) plus `capture-stats.json` covering day, golden-hour, and night palettes across hero chunks (`c4_17`, `c1_17`, `c4_18`, `c3_17`) and regular chunks (`c3_19`, `c0_18`, `c2_18`):
-- `01-hero-c4_17-day-station-approach.png` / `02-hero-c4_17-golden-station-approach.png` / `03-hero-c4_17-night-station-approach.png`
-- `04-hero-c1_17-day-railway-station.png` / `05-hero-c4_18-golden-silver-leaf-school.png` / `06-hero-c3_17-night-south-overbridge.png`
-- `07-reg-c3_19-day-sirsi-road.png` / `08-reg-c3_19-golden-sirsi-road.png` / `09-reg-c3_19-night-sirsi-road.png`
-- `10-reg-c0_18-day-bhankrota-fringe.png` / `11-reg-c2_18-golden-khatipura-core.png` / `12-reg-c0_18-night-bhankrota-fringe.png`
-
----
-
-## 6. Edge Decisions & Border Coordination
-
-- **North border (`z = 2800`, neighbor `z26` Ajmer Road & Science Park):** Road centerlines in `c1_17`, `c2_17`, `c3_17` (`Ram Mandir Road`), and `c4_17` (`Kailash Marg`) are covered up to within 2 m of `z = 2800`; non-road buildings are inset ≥ 2 m from internal seams to prevent cross-zone AABB clashes.
-- **East border (`x = -2000`, neighbors `z27` Ganga Jamuna & C-Scheme South and `z29` Sanganer & Airport South):** `Station Approach` (`c4_17`), `Hasanpura Road` (`c4_18`, `c4_19`), `Jacob Road` (`c4_19`), and `Sirsi Road` (`c4_19`) continue to within 2 m of `x = -2000`.
-- **West (`x = -4000`) & South (`z = 4000`) borders:** World map perimeter edges; roads and Bhankrota field plots terminate cleanly inside chunk bounds.
-
----
-
-## 7. Honest Notes & Remaining Weaknesses
-
-1. **Headless Browser Policy on Localhost:** Both `google-chrome` and `chromium` in this sandbox carry a read-only enterprise URL blocklist blocking `http://localhost:3000` / `http://127.0.0.1:3000` ("This page is blocked"). Consequently, the 12 screenshots in `research/qa/part2-z28/` are data-driven placement-and-lighting QA renders generated directly from our Z28 chunk JSONs and `index.json` bboxes rather than live Three.js WebGL frames. A polish agent or reviewer with unblocked local WebGL can re-shoot live in-game frames using the exact viewports recorded in `capture-stats.json`.
-2. **Subagent Quota Constraint:** Five initial cluster subagents failed immediately with `Task Limit Exceeded` due to platform background-task quota; all 15 chunks were therefore authored directly in the primary session using a zone-wide spatial AABB grid to preserve cross-chunk integrity.
-3. **Dense Footprint Envelopes:** Because `walls_gates` catalog panels are modular (`3 m × 0.29 m`), very large railway yard footprints (e.g., `175 m × 73 m` in `c3_17` or `271 m × 118 m` workshop in `c4_18`) are represented by key frontage bays, stacked upper storeys, overbridge parapets, and landmark hero accents rather than fully enclosed 4-wall roofed halls (keeping instance budgets reasonable while maintaining 100% `src` coverage).
-4. **Upstream `qa_zones.py` Edge Case:** Procedural chunk `c4_17` contains several footprints (`b445`–`b450`) whose `p` polygon is stored as nested `[x, z]` lists rather than flat numbers; `tools/part2/qa_zones.py` line 655 would throw a `TypeError` if any of those were left uncovered. Achieving 100.0% building coverage cleanly avoided touching `qa_zones.py`.
