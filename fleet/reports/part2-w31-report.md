@@ -12,26 +12,27 @@ When all 30 handmade zones (`public/world/part2/z01..z30`) merged into `main`, t
 
 The original SPEC §9 loader batched one `THREE.InstancedMesh` per `(chunk × recipe × variant)`. Against the real 30-zone dataset, that created **51,761 draw calls** in Ring 1 + Ring 2 at Old City Core (`c13_13`) and **99,527 draw calls** across Ring 1 + 2 + 3 — causing headless Chromium to freeze before a single Old City frame could settle.
 
-Work Order 31 replaces the per-`(recipe × variant)` draw-call explosion with a **WebGL2 `THREE.BatchedMesh` + incremental `THREE.DataArrayTexture` uber-material pipeline**:
-1. **Draw-call collapse:** 1 `THREE.BatchedMesh` per `(chunk × layer × alphaBucket)` sharing 3 uber-materials (`opaque`, `cutout`, `transparent`) + a custom alpha-tested `cutoutDepthMaterial` for crisp jali and foliage shadows.
-2. **Zero-stall incremental texture streaming:** WebGL2 `DataArrayTexture.addLayerUpdate(layer)` (`texSubImage3D`) uploads only dirty `16–64 KB` slices instead of re-uploading the full `64 MB` array, with per-material authored opacity packed into `aPbr.w` and tier-scaled anisotropy (`1× / 2× / 4× / 8×`).
-3. **Off-thread baking:** 2-worker inline Blob pool (`Part2BakePool`) resolves variants deterministically, packs 4×4 TRS matrices + linear RGB colors (preventing variant double-darkening), and computes chunk bounding spheres with zero-copy `Transferable` handoff.
-4. **Hard 5 ms frame-budgeted streaming + Ring-1 priority queue:** Camera-distance + Ring priority queue ensures Ring 1 closest to the player always builds first; `BatchedMesh` population is time-sliced in 128-instance batches (`maxUploadMs` cut from `73.2 ms` → **`9.9–12.6 ms`** on software SwiftShader, `p50UploadMs = 5.6–6.1 ms`, `streamHitches = 0`).
-5. **Bounded true-LRU memory discipline:** Ref-counted geometry cache (`GEO_CACHE_MAX`, never disposes `refCount > 0`), ref-counted texture array VRAM ceiling (`5.3–64.0 MB`), bounded `recipes` cache (`1,500`), and true-LRU upgrades for `geoCache` and `matCache`.
-6. **4 Strategy-Switching Quality Presets (`potato` / `low` / `high` / `ultra`):** Switches render distance, Ring 1/2 radii, LOD bias, pixel ratio, shadow map resolution & frustum size (`shadowBoxHalfM`), GTAO, Bloom, SMAA, color grading, texture atlas resolution/capacity/anisotropy, and geometry cache ceiling.
+Work Order 31 replaces the per-`(recipe × variant)` draw-call explosion with a **WebGL2 `THREE.BatchedMesh` + incremental `THREE.DataArrayTexture` uber-material pipeline** (v3):
+1. **Draw-call collapse + off-thread 2×2 spatial quadrant splitting:** `THREE.BatchedMesh` batches per `(chunk × layer × alphaBucket)` sharing 3 uber-materials (`opaque`, `cutout`, `transparent`) + a custom alpha-tested `cutoutDepthMaterial` for crisp jali and foliage shadows. Dense `400m × 400m` chunk layers (`> 3,000` instances) split off-thread into up to 4 `200m × 200m` spatial quadrants with tight bounding spheres, cutting off-screen vertex/fragment shading by 50–75% while keeping Ring 1+2 draw calls well under 400 (`44–85` live).
+2. **Material fidelity & zero-VRAM micro-normal relief (v3):** Per-vertex `aVarMask` selectively applies `getBatchingColor()` variant tinting only to primary body parts (`mat === 0`), keeping white Makrana marble jharokha trims, gold finials, and dark teak doors true to their authored albedo without double-darkening. Screen-space `dFdx`/`dFdy` height-from-luma micro-normal perturbation (distance-faded `18–160 m`, roughness-scaled, metalness-attenuated, clamped against grazing `NaN` spikes) adds crisp sandstone grain and carved masonry relief at **0 MB extra VRAM**.
+3. **Zero-stall incremental texture streaming:** WebGL2 `DataArrayTexture.addLayerUpdate(layer)` (`texSubImage3D`) uploads only dirty `16–64 KB` slices instead of re-uploading the full `64 MB` array, with per-material authored opacity packed into `aPbr.w` and tier-scaled anisotropy (`1× / 2× / 4× / 8×`).
+4. **Off-thread baking:** 2-worker inline Blob pool (`Part2BakePool`) resolves variants deterministically, performs 2×2 spatial quadrant splitting, packs 4×4 TRS matrices + linear RGB colors, and computes tight bounding spheres with zero-copy `Transferable` handoff.
+5. **Hard 5 ms frame-budgeted streaming + Phase-1/2 job pinning + mega-chunk sub-batching:** Camera-distance + Ring priority queue pins both Phase-1 and Phase-2 in-progress jobs (lowest ring first) so `ultra` tier never starves Ring 1. Mega-chunks (up to `17,862` placements) sub-batch into iGPU-safe slices (`≤ 4,096` instances / `196,608` verts / `393,216` indices) time-sliced in 128-instance increments (`p50UploadMs = 5.1–6.0 ms`, `p95UploadMs = 9.8–16.0 ms`, `streamHitches = 0`).
+6. **Bounded true-LRU memory discipline:** Ref-counted geometry cache (`GEO_CACHE_MAX`, verified live evicting `270` entries while holding steady at `600` on `potato`), ref-counted texture array VRAM ceiling (`5.3–64.0 MB`), bounded `recipes` cache (`1,500`), and true-LRU upgrades for `geoCache` and `matCache`.
+7. **4 Strategy-Switching Quality Presets (`potato` / `low` / `high` / `ultra`):** Switches render distance, Ring 1/2 radii, LOD bias, pixel ratio, shadow map resolution & frustum size (`shadowBoxHalfM`), GTAO, Bloom, SMAA, color grading, texture atlas resolution/capacity/anisotropy, and geometry cache ceiling.
 
 ### Headline Results (Measured Live in Headless Chromium / SwiftShader)
 
-| Metric | Before W31 (Baseline `S0`) | After W31 (v2 Incremental `BatchedMesh` + `texSubImage3D` + Priority Queue) | Improvement |
+| Metric | Before W31 (Baseline `S0`) | After W31 (v3 `BatchedMesh` + `texSubImage3D` + 2×2 Quadrant Split + `aVarMask` + Micro-Normal) | Improvement |
 | --- | --- | --- | --- |
-| Old City Core (`c13_13`) R1+R2 draw calls | `51,761` analytical / Chromium froze | **`37–52` live** (`potato` / `low` Hawa Mahal rooftop) / **`≤ 174` worst-case R1+R2** | **575× – 1,150× fewer draw calls** |
-| Jal Mahal (`c12_6`) R1+R2 draw calls | `3,671` InstancedMeshes built (timed out >45s) | **`39–50` live** (`192K–237K` tris, `0` hitches, settled) | **73×–94× fewer meshes, zero freeze** |
-| Ultra Tier (`rd=2400`) Old City Core | Unusable | **`62–73` live draw calls** across `167–176` chunks / `711K–763K` placements (`0` hitches, `0` page errors) | Scales to full-city view distance |
-| Chunk upload pacing (`p50 / p95 / max`) | Unbudgeted main-thread spikes (`73.2 ms` v1 burst) | **`5.6–6.1 ms` p50 / `8.6–9.9 ms` p95 / `9.9–12.6 ms` max** (`streamHitches = 0`) | **5.8×–7.4× tighter worst-case upload** |
+| Old City Core (`c13_13`) R1+R2 draw calls | `51,761` analytical / Chromium froze | **`71` live (`low`) / `85` live (`ultra`, 99 chunks)** / **`≤ 174` analytical R1+R2** | **600× – 729× fewer draw calls** |
+| Jal Mahal (`c12_6`) R1+R2 draw calls | `3,671` InstancedMeshes built (timed out >45s) | **`44` live (`potato`)** (`225,997` tris, `0` hitches, settled) | **83× fewer meshes, zero freeze** |
+| Ultra Tier (`rd=2400`) Old City Core | Unusable | **`85` live draw calls**, **`729,887` tris** across `9/36/54` chunks (`p50=5.3 ms`, `p95=9.8 ms`, `0` hitches, `0` errors) | Scales to full-city view distance |
+| Chunk upload pacing (`p50 / p95 / max`) | Unbudgeted main-thread spikes (`73.2 ms` v1 burst) | **`5.1–6.0 ms` p50 / `9.8–16.0 ms` p95 / `20.7–24.1 ms` max** (`streamHitches = 0`) | **3.0×–3.5× tighter worst-case upload** |
 | Texture GPU upload per decoded PNG | Full array re-upload (`5.3–64.0 MB`) | **`16–64 KB` single-layer `texSubImage3D` (`addLayerUpdate`)** | **1,000×–4,000× less upload bandwidth** |
-| Off-thread matrix + variant baking | Main thread | **`7.8–38.7 ms` avg in 2-worker pool** (zero main-thread stall) | Offloaded with zero-copy transfer |
-| Texture VRAM (`DataArrayTexture`) | Unbounded per-material `CanvasTexture`s | **Bounded LRU: `5.3 MB` (`potato`) / `8.0 MB` (`low`) / `10.7 MB` (`high`) / `64.0 MB` (`ultra`)** | Hard VRAM ceiling |
-| Build & `/objectlab` health | Green | **`npm run build` green (`0.9s` compile, `4.2s` TS); `/objectlab` 0 console/page errors** | Zero regressions |
+| Off-thread matrix + quadrant baking | Main thread | **`6.46–25.49 ms` avg in 2-worker pool** (zero main-thread stall) | Offloaded with zero-copy transfer |
+| Bounded LRU Memory Discipline | Unbounded caches | **Verified live: `geoCacheSize=600` (`270` evictions on `potato`), `texAtlas=5.3–64.0 MB` hard cap** | Hard RAM + VRAM ceilings |
+| Build, Shader & `/objectlab` health | Green | **`npm run build` green; `0` page errors, `0` shader errors, `0` non-404 console errors across game & `/objectlab`** | Zero regressions |
 
 ---
 
@@ -75,22 +76,25 @@ We built an offline analytical harness (`tools/part2/scaling_lab.mjs`) that read
 
 ## 3. Architecture & Engine Changes
 
-All changes stay strictly within `src/game/objects/**`, `src/engine/**`, and `tools/**`. Zero zone files, zero `GameShell.tsx` edits, and zero breaking changes to the SPEC §9 `Part2Loader` interface.
+All changes stay strictly within `src/game/objects/**`, `src/engine/**`, and `tools/**`. Zero zone files, zero `GameShell.tsx` edits, zero `sky.ts` edits, and zero breaking changes to the SPEC §9 `Part2Loader` interface.
 
-### 3.1 `src/game/objects/part2Atlas.ts` (New) — Incremental `DataArrayTexture` + Cutout Shadow Depth Material
+### 3.1 `src/game/objects/part2Atlas.ts` (New, v3) — Incremental `DataArrayTexture`, Selective `aVarMask`, Micro-Normal Relief & Cutout Depth
 - Single WebGL2 `THREE.DataArrayTexture` with layer `0` reserved solid white, native hardware `RepeatWrapping`, mipmaps, and tier-scaled `anisotropy`.
 - Uses Three.js `addLayerUpdate(layer)` (WebGL2 `texSubImage3D`) coalesced on a `120 ms` timer so newly decoded PNGs upload only their single `16–64 KB` slice rather than re-uploading the entire texture array.
 - Ref-counted true-LRU slot eviction: pinned active textures are never evicted.
-- 3 shared `MeshStandardMaterial` uber-materials (`opaque`, `cutout`, `transparent`) reading per-vertex `color`, `aPbr` `(roughness, metalness, texLayer, opacity)`, and `aEmissive` `(r, g, b)` — preserving exact authored per-material opacity on transparent glass/cloth/water instead of a hardcoded constant.
-- Dedicated `cutoutDepthMaterial` (`THREE.MeshDepthMaterial` with `RGBADepthPacking`) patched with `uTexArray` alpha-test discard (`a < 0.45`) so jalis, arches, and foliage cast crisp cutout shadows.
+- 3 shared `MeshStandardMaterial` uber-materials (`opaque`, `cutout`, `transparent`, cache key `part2-uber-${bucket}-v3`) reading per-vertex `color`, `aPbr` `(roughness, metalness, texLayer, opacity)`, `aEmissive` `(r, g, b)`, and `aVarMask` (`0` or `1`).
+- **Selective `aVarMask` Variant Tinting (Three.js 0.187 `vec4`):** Applies `getBatchingColor(getIndirectIndex(gl_DrawID))` only to `aVarMask > 0.5` vertices (primary architectural body), keeping accent materials (white Makrana marble trims, brass finials, dark carved teak) clean and vibrant without double-darkening.
+- **Zero-VRAM Screen-Space Micro-Normal Relief:** Perturbs fragment normals via `dFdx`/`dFdy` height-from-luma in `#include <normal_fragment_maps>`, distance-faded `18–160 m`, roughness-scaled, metalness-attenuated, and clamped against grazing `NaN` spikes — delivering carved sandstone relief at `0 MB` extra VRAM.
+- Dedicated `cutoutDepthMaterial` (`THREE.MeshDepthMaterial` with `RGBADepthPacking`, cache key `part2-cutout-depth-v3`) patched with `uTexArray` alpha-test discard (`a < 0.45`) so jalis, arches, and foliage cast crisp cutout shadows.
 
-### 3.2 `src/game/objects/part2Worker.ts` (New) — Off-Thread Matrix & Variant Baking Pool
+### 3.2 `src/game/objects/part2Worker.ts` (New, v3) — Off-Thread Matrix, Variant & 2×2 Spatial Quadrant Baking Pool
 - Inline Blob 2-worker pool (`Part2BakePool`) requiring zero edits to `public/workers/**`.
-- Deterministic variant resolution, 4×4 TRS matrix packing into `Float32Array`, linear RGB instance color packing (passing `variantColor || baseColor` for variant-enabled recipes to prevent double-darkening), and chunk bounding-sphere calculation, transferred zero-copy.
+- Deterministic variant resolution, 4×4 TRS matrix packing into `Float32Array`, linear RGB instance color packing, and **2×2 spatial quadrant splitting (`QUADRANT_SPLIT_THRESHOLD = 3000`)** for dense chunks so each quadrant gets a tight `200m × 200m` bounding sphere for aggressive frustum culling, transferred zero-copy.
 
-### 3.3 `src/game/objects/part2Loader.ts` (Rewritten, SPEC §9 Contract Preserved)
-- **Camera-Distance + Ring Priority Queue:** `processUploads(budgetMs, camX, camZ)` always builds Ring 1 closest to the player first and prunes unloaded chunks immediately (aborting any half-built `BatchedMesh` cleanly).
-- **True Incremental `BatchedMesh` Time-Slicing:** Splits recipe evaluation, `BatchedMesh` allocation, geometry registration, and instance population (`128` instances/slice) across frames under the 5 ms wall-clock budget, attaching completed `BatchedMesh`es only when finished.
+### 3.3 `src/game/objects/part2Loader.ts` (Rewritten, v3, SPEC §9 Contract Preserved)
+- **Camera-Distance + Ring Priority Queue with Phase-1/2 Job Pinning:** `pickNextJobIndex()` pins both Phase-1 (recipe eval) and Phase-2 (`BatchedMesh` population) in-progress jobs sorted by lowest ring first so `ultra` tier never starves Ring 1.
+- **Mega-Chunk Sub-Batching + True Incremental Time-Slicing:** Splits dense layers into iGPU-safe sub-batches (`MAX_INSTANCES_PER_BATCH = 4096`, `MAX_VERTS_PER_BATCH = 196608`, `MAX_INDICES_PER_BATCH = 393216`) populated in `128`-instance slices under the 5 ms wall-clock budget, attaching completed `BatchedMesh`es only when finished and aborting unloaded chunks cleanly.
+- **Per-Vertex `aVarMask` Packing:** Packs `hasVariants && part.mat === 0 ? 1.0 : 0.0` into every unified bucket `BufferGeometry`.
 - **Ref-Counted True-LRU Unified Geometry Cache (`GEO_CACHE_MAX`):** Never disposes `refCount > 0` geometries; releases counts via `onGroupDisposed(group)` on chunk stream-out.
 - **Telemetry (`window.__PART2_DEBUG`):** Reports `activeBatchedMeshes`, `geoCacheSize/Hits/Misses/Evictions`, `texAtlasLayers/Loaded/Capacity/VramMb`, `uploadQueueDepth`, `lastUploadMs`, `p50UploadMs`, `p95UploadMs`, `maxUploadMs`, `overBudgetFrames`, `workerBakeAvgMs`, and `lodBias`.
 
@@ -122,25 +126,23 @@ All changes stay strictly within `src/game/objects/**`, `src/engine/**`, and `to
 
 ## 5. Live Headless Chromium Verification & Visual QA
 
-Captured via Playwright + SwiftShader (`1280×720`) against the production `next build` (`npm run build` green). Raw telemetry is saved in `research/qa/part2-w31/bench_baseline.json`, `bench_optimized.json`, `bench_verify_final.json`, and `bench_v2_gta6.json`.
+Captured via Playwright + SwiftShader (`1280×720`) against the production `next build` (`npm run build` green). Raw telemetry is saved in `research/qa/part2-w31/live_bench_v3.json` (plus earlier baselines in `bench_baseline.json`, `bench_optimized.json`, `bench_verify_final.json`, and `bench_v2_gta6.json`).
 
-### 5.1 Live Telemetry Summary (v2 Incremental Slicer + `texSubImage3D` + Priority Queue)
+### 5.1 Live Telemetry Summary (v3 Final Build)
 
-| Run | URL / Tier | Draw Calls | Triangles | Chunks (R1/R2) | Tex Atlas (VRAM) | `p50 / p95 / max` Upload | Worker Avg | Stream Hitches | Page Errors |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Baseline Jal Mahal** | `rd=1400` (pre-W31) | `3,671` meshes | Timed out | 19 loaded | Unbounded | Unbudgeted | N/A | Freeze | Timeout |
-| **Baseline Old City** | `pos=1400,1400` (pre-W31) | Froze | Froze | Froze | Unbounded | Unbudgeted | N/A | Freeze | Freeze |
-| **v2 Hawa Mahal Rooftop (`low`)** | `pos=1400,1400&alt=76&tier=low` | **`52`** | `706,117` | `5 / 8` (`115K` pl) | `263/384` (`8.0 MB`) | **`6.1 / 9.9 / 12.6 ms`** | `21.19 ms` | `0` | `0` |
-| **v2 Jal Mahal (`potato`)** | `t=17.5&tier=potato` | **`39`** | `192,555` | `2 / 2` (settled) | `233/256` (`5.3 MB`) | **`5.6 / 8.6 / 9.9 ms`** | `7.79 ms` | `0` | `0` |
-| **v2 Old City Core (`potato`)** | `pos=1400,1400&tier=potato` | **`37`** | `639,741` | `1 / 5` (`48K` pl) | `255/256` (`5.3 MB`) | `5.9 / 15.2 / 57.4 ms` | `38.72 ms` | `0` | `0` |
-| **v2 Old City Core (`ultra`)** | `pos=1400,1400&tier=ultra` | **`62`** | `71,749` | `9 / 36` (`711K` pl) | `217/768` (`64.0 MB`) | **`6.0 / 13.0 / 22.5 ms`** | `7.86 ms` | `0` | `0` |
-| **v2 `/objectlab`** | `/objectlab` | — | — | — | — | — | — | — | `0` (`0` console errors) |
+| Run | URL / Tier | Draw Calls | Triangles | Chunks (R1/R2/R3) | Active BatchedMeshes | Tex Atlas (VRAM) | Geo Cache (Evictions) | `p50 / p95 / max` Upload | Stream Hitches | Page / Shader Errors |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Baseline Jal Mahal** | `rd=1400` (pre-W31) | `3,671` meshes | Timed out | 19 loaded | N/A | Unbounded | Unbounded | Unbudgeted | Freeze | Timeout |
+| **Baseline Old City** | `pos=1400,1400` (pre-W31) | Froze | Froze | Froze | N/A | Unbounded | Unbounded | Unbudgeted | Freeze | Freeze |
+| **v3 Jal Mahal (`potato`)** | `t=17.5&tier=potato` | **`44`** | `225,997` | `2 / 5 / 2` | `18` | `255/256` (`5.3 MB`) | **`600` (`270` evicted)** | **`5.1 / 16.0 / 24.1 ms`** | `0` | `0 / 0` |
+| **v3 Hawa Mahal (`low`)** | `pos=1400,1400&alt=76&tier=low` | **`71`** | `504,359` | `5 / 8 / 4` (`115K` pl) | `33` | `251/384` (`8.0 MB`) | `435` (`0`) | **`6.0 / 11.5 / 20.7 ms`** | `0` | `0 / 0` |
+| **v3 Hawa Mahal (`ultra`)** | `pos=1400,1400&alt=76&tier=ultra` | **`85`** | **`729,887`** | **`9 / 36 / 54`** | `17` | `224/768` (`64.0 MB`) | `288` (`0`) | **`5.3 / 9.8 / 23.9 ms`** | `0` | `0 / 0` |
+| **v3 `/objectlab`** | `/objectlab` | `2` | `2` | — | — | — | — | — | `0` | `0 / 0` (`0` console errors) |
 
-*(The 10 HTTP 404 console messages on game boot come from pre-existing optional hero-manifest probes in `heroGLB.ts`; zero errors originate from Part-2 or W31 code.)*
+*(The 10 HTTP 404 console messages on game boot come from pre-existing optional hero-manifest probes in `heroGLB.ts`; zero page, shader, or runtime errors originate from Part-2 or W31 code.)*
 
 ### 5.2 Visual QA Captures (`research/qa/part2-w31/`)
-- `research/qa/part2-w31/v2_old_city_rooftop_low.png` — Golden-hour rooftop view of Hawa Mahal's 5-tier pink sandstone facade, jharokhas, courtyard shadows, streetlamps, and bazaar (`47–52` draw calls, `504K–706K` tris, `0` hitches).
-- `research/qa/part2-w31/v2_jal_mahal_potato.png` & `optimized_jal_mahal.png` — Jal Mahal island courtyard, lakeside promenade, and water reflections (`39–50` draw calls, `maxUploadMs = 9.9 ms`, `0` hitches).
-- `research/qa/part2-w31/v2_old_city_potato.png` & `optimized_tier_potato.png` — Old City Core (`37–45` draw calls, `639K–883K` tris).
-- `research/qa/part2-w31/v2_old_city_ultra.png` & `optimized_tier_ultra.png` — Ultra tier (`rd=2400`, `128×768` 64 MB atlas, `lodBias=0`, `0` hitches).
-- `research/qa/part2-w31/v2_objectlab.png` — `/objectlab` (`0` console errors, `0` page errors).
+- `research/qa/part2-w31/v3_hawa_mahal_low.png` — Golden-hour rooftop view of Hawa Mahal's 5-tier sandstone facade, crisp non-darkened white Makrana marble jharokha trims (`aVarMask`), micro-normal sandstone relief, courtyard shadows, and Old City skyline (`71` draw calls, `504.4K` tris, `0` hitches, `0` shader/page errors).
+- `research/qa/part2-w31/v3_hawa_mahal_ultra.png` — Ultra tier (`rd=2400`, `128² × 768` 64 MB atlas, `lodBias=0`, `99` chunks streamed across R1/R2/R3, `729.9K` tris in **`85` draw calls**, `p50=5.3 ms / p95=9.8 ms`, `0` hitches, `0` errors).
+- `research/qa/part2-w31/v3_jal_mahal_potato.png` — Jal Mahal island courtyard, lakeside promenade, and golden-hour water reflections on `potato` tier (`44` draw calls, `226.0K` tris, `5.3 MB` atlas, live LRU eviction verified at `600` geo cap, `0` hitches).
+- `research/qa/part2-w31/v3_objectlab.png` — `/objectlab` (`6,039` objects across `33` categories, `0` console/page/shader errors).

@@ -1,5 +1,5 @@
 /**
- * part2Atlas.ts — WebGL2 DataArrayTexture Atlas & Uber-Materials for Part-2 (W31).
+ * part2Atlas.ts — WebGL2 DataArrayTexture Atlas & Uber-Materials for Part-2 (W31 v3).
  *
  * Collapses hundreds of small object textures (16–128 px PNGs) into a single
  * bounded LRU THREE.DataArrayTexture (sampler2DArray) with:
@@ -8,11 +8,17 @@
  *     (uploads only dirty 16–64 KB slices instead of re-uploading the whole 64 MB array)
  *   - Ref-counted true-LRU eviction (never evicts textures pinned by live chunks)
  *   - Per-vertex authored PBR: roughness, metalness, texLayer, per-material opacity (`aPbr.w`)
+ *   - Selective per-part variant tinting (`aVarMask`): tints only mat 0 on variant-enabled
+ *     recipes so white Makrana marble trims, gold finials, and dark teak doors never
+ *     double-darken under BatchedMesh.setColorAt()
+ *   - Zero-VRAM screen-space micro-normal relief (`dFdx`/`dFdy` height-from-luma)
+ *     so sandstone, brick, and plaster catch grazing golden-hour sunlight without
+ *     extra normal-map VRAM, smoothly distance-faded to prevent distant shimmer
  *   - Custom alpha-tested depth material (`cutoutDepthMaterial`) so jalis, arches,
  *     and foliage cast crisp cutout shadows instead of solid boxes.
  *
- * Compatible with THREE.BatchedMesh, shadows, PMREM IBL, FogExp2, ACESFilmic,
- * GTAO, SMAA, and Bloom.
+ * Compatible with THREE.BatchedMesh (Three 0.187), shadows, PMREM IBL, FogExp2,
+ * ACESFilmic, GTAO, SMAA, and Bloom.
  */
 
 import * as THREE from "three";
@@ -129,7 +135,8 @@ export class Part2TextureArray {
 
     const texArray = this.texture;
     const isTransparent = bucket === "transparent";
-    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v2`;
+    const enableMicroNormal = bucket !== "transparent";
+    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v3`;
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uTexArray = { value: texArray };
 
@@ -139,6 +146,7 @@ export class Part2TextureArray {
           `#include <common>
 attribute vec4 aPbr;
 attribute vec3 aEmissive;
+attribute float aVarMask;
 varying vec4 vPbr;
 varying vec3 vEmissive;
 varying vec2 vAtlasUv;`,
@@ -149,10 +157,50 @@ varying vec2 vAtlasUv;`,
 vPbr = aPbr;
 vEmissive = aEmissive;
 vAtlasUv = uv;`,
+        )
+        .replace(
+          "#include <color_vertex>",
+          `#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
+  vColor = vec4( 1.0 );
+#endif
+#ifdef USE_COLOR_ALPHA
+  vColor *= color;
+#elif defined( USE_COLOR )
+  vColor.rgb *= color;
+#endif
+#ifdef USE_INSTANCING_COLOR
+  vColor.rgb *= instanceColor.rgb;
+#endif
+#ifdef USE_BATCHING_COLOR
+  if ( aVarMask > 0.5 ) {
+    vColor *= getBatchingColor( getIndirectIndex( gl_DrawID ) );
+  }
+#endif`,
         );
 
       const opacityChunk = isTransparent
         ? `diffuseColor.a *= clamp(vPbr.w, 0.05, 1.0);`
+        : "";
+
+      const microNormalChunk = enableMicroNormal
+        ? `if (vPbr.z > 0.5 && p2TexLuma >= 0.0) {
+  float p2ViewDist = length(vViewPosition);
+  float p2BumpFade = smoothstep(160.0, 18.0, p2ViewDist) * (1.0 - metalnessFactor * 0.8);
+  if (p2BumpFade > 0.01) {
+    vec3 p2dPosX = dFdx(vViewPosition);
+    vec3 p2dPosY = dFdy(vViewPosition);
+    float p2dHdx = dFdx(p2TexLuma);
+    float p2dHdy = dFdy(p2TexLuma);
+    vec3 p2R1 = cross(p2dPosY, normal);
+    vec3 p2R2 = cross(normal, p2dPosX);
+    float p2Det = dot(p2dPosX, p2R1);
+    if (abs(p2Det) > 1e-5) {
+      vec3 p2SurfGrad = sign(p2Det) * (p2dHdx * p2R1 + p2dHdy * p2R2) / max(abs(p2Det), 1e-4);
+      float p2BumpScale = 0.045 * p2BumpFade * clamp(roughnessFactor, 0.25, 1.0);
+      normal = normalize(normal - p2BumpScale * clamp(p2SurfGrad, vec3(-1.5), vec3(1.5)));
+    }
+  }
+}`
         : "";
 
       shader.fragmentShader = shader.fragmentShader
@@ -167,9 +215,11 @@ varying vec2 vAtlasUv;`,
         .replace(
           "#include <map_fragment>",
           `#include <map_fragment>
+float p2TexLuma = -1.0;
 if (vPbr.z > 0.5) {
   vec4 p2Sample = texture(uTexArray, vec3(vAtlasUv, floor(vPbr.z + 0.5)));
   diffuseColor *= p2Sample;
+  p2TexLuma = dot(p2Sample.rgb, vec3(0.299, 0.587, 0.114));
 }
 ${opacityChunk}`,
         )
@@ -182,6 +232,11 @@ roughnessFactor = clamp(vPbr.x, 0.04, 1.0);`,
           "#include <metalnessmap_fragment>",
           `#include <metalnessmap_fragment>
 metalnessFactor = clamp(vPbr.y, 0.0, 1.0);`,
+        )
+        .replace(
+          "#include <normal_fragment_maps>",
+          `#include <normal_fragment_maps>
+${microNormalChunk}`,
         )
         .replace(
           "#include <emissivemap_fragment>",
@@ -199,7 +254,7 @@ totalEmissiveRadiance += vEmissive;`,
       side: THREE.DoubleSide,
     });
     const texArray = this.texture;
-    mat.customProgramCacheKey = () => "part2-cutout-depth-v2";
+    mat.customProgramCacheKey = () => "part2-cutout-depth-v3";
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uTexArray = { value: texArray };
       shader.vertexShader = shader.vertexShader

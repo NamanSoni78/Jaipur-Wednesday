@@ -1,17 +1,22 @@
 /**
- * part2Loader.ts — Part-2 handmade-world runtime (PART2-WORLD-SPEC §9, W31 Scale Architecture).
+ * part2Loader.ts — Part-2 handmade-world runtime (PART2-WORLD-SPEC §9, W31 v3 Scale Architecture).
  *
  * Loads `public/world/part2/zones.json` and, for every chunk owned by a part2
  * zone, builds the handmade placements as WebGL2 THREE.BatchedMeshes sharing a
  * single bounded LRU DataArrayTexture atlas + 3 uber-materials (opaque, cutout,
  * transparent) — reducing draw calls from 50,000+ to < 200 at Ring 1+2 combined
  * while preserving 100% of handmade placements, PBR roughness/metalness/opacity,
- * emissives, variants, cutout shadows, and textures.
+ * emissives, selective mat-0 variants (aVarMask), micro-normal relief, cutout
+ * shadows, and textures.
  *
- * Key scale invariants:
- *   - Camera-distance + Ring priority upload queue (Ring 1 closest to player always builds first)
- *   - True incremental BatchedMesh assembly (192-instance time slices under the 5 ms budget)
- *   - Off-thread 2-worker matrix/variant/bounding-sphere bake pool (zero-copy Transferable)
+ * Key v3 scale invariants:
+ *   - Camera-distance + Ring priority upload queue with Phase-1 & Phase-2 job pinning
+ *     (Ring 1 closest to player always completes first even on Ultra's 175-chunk load)
+ *   - Mega-chunk sub-batching (≤ 4,096 instances / ≤ 196,608 verts per BatchedMesh)
+ *     + off-thread 2×2 spatial quadrant splitting (> 3,000 pl) for iGPU-safe < 4 ms
+ *     allocations and 50–75% tighter frustum culling inside dense Old City chunks
+ *   - True incremental BatchedMesh assembly (128-instance time slices under 5 ms budget)
+ *   - Off-thread 2-worker matrix/variant/quadrant/sphere bake pool (zero-copy Transferable)
  *   - Ref-counted true-LRU geometry + texture caches (zero GPU use-after-free)
  *
  * Contract with src/engine/chunkStreamer.ts (SPEC §9 — preserved):
@@ -48,6 +53,10 @@ const CHUNK_SIZE_M = 400;
 const CHUNK_ORIGIN_M = -4000;
 /** instances populated per budget check inside BatchedMesh assembly */
 const INSTANCE_SLICE_STEP = 128;
+/** sub-batch caps keep BatchedMesh allocation < 4 ms and within mobile/iGPU MAX_TEXTURE_SIZE */
+const MAX_INSTANCES_PER_BATCH = 4096;
+const MAX_VERTS_PER_BATCH = 196608;
+const MAX_INDICES_PER_BATCH = 393216;
 const BUCKETS: readonly Part2Bucket[] = ["opaque", "cutout", "transparent"];
 
 /* ---------------------------------------------------------------------------
@@ -182,6 +191,7 @@ interface CachedRecipeGeo {
 interface ActiveBucketGroup {
   geoEntry: CachedRecipeGeo;
   geo: THREE.BufferGeometry;
+  instOffset: number;
   count: number;
   matrices: Float32Array;
   colors: Float32Array;
@@ -191,6 +201,7 @@ interface ActiveBucketGroup {
 /** Stateful incremental BatchedMesh builder so dense layers never exceed 5 ms */
 interface ActiveBucketBuild {
   layer: Part2LayerKey;
+  quadrant: number;
   bucket: Part2Bucket;
   bm: THREE.BatchedMesh;
   groups: ActiveBucketGroup[];
@@ -199,6 +210,9 @@ interface ActiveBucketBuild {
   retainedGeoKeys: string[];
   retainedTexIds: string[];
   sphere: [number, number, number, number];
+  /** cursor position in layerData.groups after this sub-batch completes */
+  nextGroupOffset: number;
+  nextGroupInstOffset: number;
 }
 
 interface PendingUpload {
@@ -214,9 +228,11 @@ interface PendingUpload {
   /** Phase 1: incremental recipe prep cursor */
   prepLayerIdx: number;
   prepGroupIdx: number;
-  /** Phase 2: incremental (layer × bucket) BatchedMesh build cursor */
+  /** Phase 2: incremental (layer × bucket × sub-batch) BatchedMesh build cursor */
   buildLayerIdx: number;
   buildBucketIdx: number;
+  buildGroupOffset: number;
+  buildGroupInstOffset: number;
   activeBuild: ActiveBucketBuild | null;
   /** recipes needed for this chunk (already loaded into memory) */
   recipes: Map<string, PlaceableRecipe>;
@@ -443,6 +459,8 @@ export class Part2Loader {
       prepGroupIdx: 0,
       buildLayerIdx: 0,
       buildBucketIdx: 0,
+      buildGroupOffset: 0,
+      buildGroupInstOffset: 0,
       activeBuild: null,
       recipes: entry.recipes,
     });
@@ -456,7 +474,13 @@ export class Part2Loader {
     return shifted as Lod;
   }
 
-  /** Pick highest-priority job: already-started build first, else closest Ring 1 → 2 → 3 */
+  /**
+   * Pick highest-priority job:
+   *   1) Any job with an active in-progress BatchedMesh build (finish to release scratch refs)
+   *   2) Any job already started in Phase 1 or Phase 2 (preferring lowest ring) — prevents
+   *      Ring-1 starvation when Ultra tier floods the queue with 150+ chunks
+   *   3) Closest Ring 1 → Ring 2 → Ring 3 chunk to camera
+   */
   private pickNextJobIndex(camX?: number, camZ?: number): number {
     // Prune stale unloaded jobs first and release any half-built BatchedMesh
     for (let idx = this.uploadQueue.length - 1; idx >= 0; idx--) {
@@ -468,21 +492,38 @@ export class Part2Loader {
     }
     if (this.uploadQueue.length === 0) return -1;
 
-    // If a job already has an in-progress BatchedMesh build, finish it first so
-    // it doesn't hold temporary buffers across dozens of frames.
+    // 1. Active BatchedMesh assembly takes strict priority
     for (let idx = 0; idx < this.uploadQueue.length; idx++) {
       if (this.uploadQueue[idx].activeBuild !== null) return idx;
     }
 
+    // 2. Pin already-started Phase-1/Phase-2 jobs (lowest ring first) so Ring 1 finishes promptly
+    let startedIdx = -1;
+    let startedRing = 99;
+    for (let idx = 0; idx < this.uploadQueue.length; idx++) {
+      const q = this.uploadQueue[idx];
+      const started =
+        q.prepLayerIdx > 0 ||
+        q.prepGroupIdx > 0 ||
+        q.buildLayerIdx > 0 ||
+        q.buildBucketIdx > 0 ||
+        q.buildGroupOffset > 0;
+      if (started && q.ring < startedRing) {
+        startedRing = q.ring;
+        startedIdx = idx;
+      }
+    }
+    if (startedIdx >= 0) return startedIdx;
+
     if (camX === undefined || camZ === undefined) return 0;
 
+    // 3. Otherwise pick closest Ring 1 → Ring 2 → Ring 3 chunk
     let bestIdx = 0;
     let bestScore = Infinity;
     for (let idx = 0; idx < this.uploadQueue.length; idx++) {
       const q = this.uploadQueue[idx];
       const dx = q.cx - camX;
       const dz = q.cz - camZ;
-      // Ring 1 strictly prioritized over Ring 2 over Ring 3, then Euclidean distance
       const score = (q.ring - 1) * 1e9 + (dx * dx + dz * dz);
       if (score < bestScore) {
         bestScore = score;
@@ -506,7 +547,7 @@ export class Part2Loader {
   /**
    * Drain pending Part-2 chunk uploads within the caller's remaining wall-clock
    * frame budget (ms). Time-slices both recipe evaluation and BatchedMesh
-   * instance population (192 instances/slice) so even 17,862-placement chunks
+   * instance population (128 instances/slice) so even 17,862-placement chunks
    * stay strictly within the 5 ms wall-clock frame budget.
    */
   processUploads(budgetMs: number, camX?: number, camZ?: number): number {
@@ -548,7 +589,7 @@ export class Part2Loader {
 
       if (!prepComplete) break;
 
-      // Phase 2: Incrementally assemble BatchedMeshes per (layer × bucket) in 192-instance slices
+      // Phase 2: Incrementally assemble BatchedMeshes per (layer × bucket × sub-batch)
       let chunkDone = false;
       while (job.buildLayerIdx < job.baked.layers.length) {
         if (performance.now() - start >= budgetMs) break;
@@ -558,7 +599,9 @@ export class Part2Loader {
           const bucket = BUCKETS[job.buildBucketIdx];
           job.activeBuild = this.beginBucketBuild(job, layerData, bucket);
           if (!job.activeBuild) {
-            // Empty bucket — advance immediately
+            // Empty bucket (or finished all sub-batches) — advance bucket/layer
+            job.buildGroupOffset = 0;
+            job.buildGroupInstOffset = 0;
             job.buildBucketIdx++;
             if (job.buildBucketIdx >= BUCKETS.length) {
               job.buildBucketIdx = 0;
@@ -573,16 +616,26 @@ export class Part2Loader {
         // Step the active BatchedMesh build within remaining budget
         const finishedBucket = this.stepBucketBuild(job, job.activeBuild, start, budgetMs);
         if (finishedBucket) {
-          const bm = this.finalizeBucketBuild(job, job.activeBuild);
+          const ab = job.activeBuild;
+          const bm = this.finalizeBucketBuild(job, ab);
           job.parent.add(bm);
           this.debug.meshesBuilt++;
           this.debug.activeBatchedMeshes++;
           job.activeBuild = null;
 
-          job.buildBucketIdx++;
-          if (job.buildBucketIdx >= BUCKETS.length) {
-            job.buildBucketIdx = 0;
-            job.buildLayerIdx++;
+          const layerData = job.baked.layers[job.buildLayerIdx];
+          if (ab.nextGroupOffset < layerData.groups.length) {
+            // More sub-batches remain in this (layer, bucket)
+            job.buildGroupOffset = ab.nextGroupOffset;
+            job.buildGroupInstOffset = ab.nextGroupInstOffset;
+          } else {
+            job.buildGroupOffset = 0;
+            job.buildGroupInstOffset = 0;
+            job.buildBucketIdx++;
+            if (job.buildBucketIdx >= BUCKETS.length) {
+              job.buildBucketIdx = 0;
+              job.buildLayerIdx++;
+            }
           }
         } else {
           // Budget exhausted mid-bucket — resume cleanly next frame
@@ -634,40 +687,91 @@ export class Part2Loader {
     let maxInstances = 0;
     const groups: ActiveBucketGroup[] = [];
 
-    for (const grp of layerData.groups) {
+    let gIdx = job.buildGroupOffset;
+    let gInstOff = job.buildGroupInstOffset;
+
+    while (gIdx < layerData.groups.length) {
+      const grp = layerData.groups[gIdx];
       const recipe = job.recipes.get(grp.recipeId);
-      if (!recipe) continue;
+      if (!recipe) {
+        gIdx++;
+        gInstOff = 0;
+        continue;
+      }
       const geoEntry = this.getOrBuildRecipeGeo(recipe, job.lod);
       const geo = geoEntry.buckets[bucket];
-      if (!geo) continue;
+      if (!geo) {
+        gIdx++;
+        gInstOff = 0;
+        continue;
+      }
       const posAttr = geo.getAttribute("position");
       const idxAttr = geo.getIndex();
-      if (!posAttr || !idxAttr) continue;
+      if (!posAttr || !idxAttr) {
+        gIdx++;
+        gInstOff = 0;
+        continue;
+      }
 
-      maxVerts += posAttr.count;
-      maxIndices += idxAttr.count;
-      maxInstances += grp.count;
+      const vCount = posAttr.count;
+      const iCount = idxAttr.count;
+      const remainingInGroup = grp.count - gInstOff;
+      if (remainingInGroup <= 0) {
+        gIdx++;
+        gInstOff = 0;
+        continue;
+      }
+
+      // If we already packed at least one group and adding this group would exceed
+      // sub-batch caps, close this sub-batch here and resume at gIdx next sub-batch.
+      if (
+        groups.length > 0 &&
+        (maxVerts + vCount > MAX_VERTS_PER_BATCH ||
+          maxIndices + iCount > MAX_INDICES_PER_BATCH ||
+          maxInstances >= MAX_INSTANCES_PER_BATCH)
+      ) {
+        break;
+      }
+
+      const roomInst = Math.max(1, MAX_INSTANCES_PER_BATCH - maxInstances);
+      const take = Math.min(remainingInGroup, roomInst);
+
+      maxVerts += vCount;
+      maxIndices += iCount;
+      maxInstances += take;
       groups.push({
         geoEntry,
         geo,
-        count: grp.count,
+        instOffset: gInstOff,
+        count: take,
         matrices: grp.matrices,
         colors: grp.colors,
         geoId: -1,
       });
+
+      gInstOff += take;
+      if (gInstOff >= grp.count) {
+        gIdx++;
+        gInstOff = 0;
+      } else {
+        // Group split across sub-batches — stop here
+        break;
+      }
     }
 
     if (maxInstances === 0 || maxVerts === 0 || maxIndices === 0) return null;
 
     const mat = this.atlas.materials[bucket];
     const bm = new THREE.BatchedMesh(maxInstances, maxVerts, maxIndices, mat);
-    bm.name = `p2:${job.key}:${layerData.layer}:${bucket}:r${job.ring}`;
+    const qTag = layerData.quadrant >= 0 ? `:q${layerData.quadrant}` : "";
+    bm.name = `p2:${job.key}:${layerData.layer}${qTag}:${bucket}:r${job.ring}`;
     bm.perObjectFrustumCulled = false;
     bm.sortObjects = false;
     bm.frustumCulled = true;
 
     return {
       layer: layerData.layer,
+      quadrant: layerData.quadrant,
       bucket,
       bm,
       groups,
@@ -676,6 +780,8 @@ export class Part2Loader {
       retainedGeoKeys: [],
       retainedTexIds: [],
       sphere: layerData.sphere,
+      nextGroupOffset: gIdx,
+      nextGroupInstOffset: gInstOff,
     };
   }
 
@@ -700,10 +806,11 @@ export class Part2Loader {
 
       const endK = Math.min(ag.count, ab.instIdx + INSTANCE_SLICE_STEP);
       for (let k = ab.instIdx; k < endK; k++) {
+        const srcIdx = ag.instOffset + k;
         const instId = bm.addInstance(ag.geoId);
-        _tmpMat4.fromArray(ag.matrices, k * 16);
+        _tmpMat4.fromArray(ag.matrices, srcIdx * 16);
         bm.setMatrixAt(instId, _tmpMat4);
-        const ci = k * 3;
+        const ci = srcIdx * 3;
         _tmpColor.setRGB(ag.colors[ci], ag.colors[ci + 1], ag.colors[ci + 2]);
         bm.setColorAt(instId, _tmpColor);
       }
@@ -878,7 +985,8 @@ export class Part2Loader {
   /**
    * Evaluate a recipe at `lod` and merge its parts per alpha bucket (opaque,
    * cutout, transparent) into single BufferGeometries with baked vertex color,
-   * aPbr (roughness, metalness, texLayer, opacity), and aEmissive (r, g, b).
+   * aPbr (roughness, metalness, texLayer, opacity), aEmissive (r, g, b),
+   * and aVarMask (1.0 on variant-enabled mat 0 so non-0 trims never double-tint).
    */
   private getOrBuildRecipeGeo(recipe: PlaceableRecipe, lod: Lod): CachedRecipeGeo {
     const key = `${recipe.id}|lod${lod}`;
@@ -894,11 +1002,11 @@ export class Part2Loader {
     const ev = evaluateGeometry(recipe, lod);
     const byBucket: Record<
       Part2Bucket,
-      { pos: number[]; nor: number[]; uv: number[]; col: number[]; pbr: number[]; em: number[]; idx: number[] }
+      { pos: number[]; nor: number[]; uv: number[]; col: number[]; pbr: number[]; em: number[]; vm: number[]; idx: number[] }
     > = {
-      opaque: { pos: [], nor: [], uv: [], col: [], pbr: [], em: [], idx: [] },
-      cutout: { pos: [], nor: [], uv: [], col: [], pbr: [], em: [], idx: [] },
-      transparent: { pos: [], nor: [], uv: [], col: [], pbr: [], em: [], idx: [] },
+      opaque: { pos: [], nor: [], uv: [], col: [], pbr: [], em: [], vm: [], idx: [] },
+      cutout: { pos: [], nor: [], uv: [], col: [], pbr: [], em: [], vm: [], idx: [] },
+      transparent: { pos: [], nor: [], uv: [], col: [], pbr: [], em: [], vm: [], idx: [] },
     };
 
     const texIds = new Set<string>();
@@ -909,7 +1017,8 @@ export class Part2Loader {
       const bucket = bucketForMaterial(spec);
       const dst = byBucket[bucket];
 
-      if (hasVariants && part.mat === 0) {
+      const isVariantSlot = hasVariants && part.mat === 0;
+      if (isVariantSlot) {
         _tmpColor.setRGB(1, 1, 1);
       } else {
         _tmpColor.set(spec.color ?? "#ffffff");
@@ -917,6 +1026,7 @@ export class Part2Loader {
       const cr = _tmpColor.r;
       const cg = _tmpColor.g;
       const cb = _tmpColor.b;
+      const varMask = isVariantSlot ? 1.0 : 0.0;
 
       const rough = spec.roughness ?? 0.85;
       const metal = spec.metalness ?? 0.0;
@@ -945,6 +1055,7 @@ export class Part2Loader {
         dst.col.push(cr, cg, cb);
         dst.pbr.push(rough, metal, texLayer, opacity);
         dst.em.push(er, eg, eb);
+        dst.vm.push(varMask);
       }
       for (let ii = 0; ii < part.indices.length; ii++) {
         dst.idx.push(vBase + part.indices[ii]);
@@ -962,6 +1073,7 @@ export class Part2Loader {
       g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(d.col), 3));
       g.setAttribute("aPbr", new THREE.BufferAttribute(new Float32Array(d.pbr), 4));
       g.setAttribute("aEmissive", new THREE.BufferAttribute(new Float32Array(d.em), 3));
+      g.setAttribute("aVarMask", new THREE.BufferAttribute(new Float32Array(d.vm), 1));
       g.setIndex(new THREE.BufferAttribute(new Uint32Array(d.idx), 1));
       g.computeBoundingSphere();
       buckets[b] = g;
