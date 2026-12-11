@@ -537,20 +537,19 @@
     },
     {
       "ref": "roads.side.culvert_box_mouth",
-      "variant": "concrete_sandstone",
       "pos": [
         -2207.8,
         112.37,
         -2566.5
       ],
       "rotY": 148.0,
-      "scale": 1.02,
+      "scale": 1.0,
       "src": "new",
-      "why": "Stone-and-concrete box culvert mouth channeling seasonal monsoon nalla flow beneath rd0"
+      "why": "Stone-and-concrete box culvert inlet channeling monsoon nalla runoff beneath rd0",
+      "variant": "concrete_sandstone"
     },
     {
       "ref": "roads.side.culvert_pipe_mouth",
-      "variant": "weathered_ochre",
       "pos": [
         -2190.8,
         107.53,
@@ -559,24 +558,63 @@
       "rotY": 328.0,
       "scale": 1.0,
       "src": "new",
-      "why": "Downstream stone culvert outfall discharging seasonal runoff toward the valley trough"
+      "why": "Weathered-ochre culvert pipe outfall discharging nalla water toward the lower valley",
+      "variant": "weathered_ochre"
+    },
+    {
+      "ref": "roads.side.culvert_pipe_twin",
+      "pos": [
+        -2221.4,
+        107.36,
+        -2572.6
+      ],
+      "rotY": 142.0,
+      "scale": 0.94,
+      "src": "new",
+      "why": "Twin sandstone drainage culvert mouth relieving overflow west of the main nalla crossing",
+      "variant": "jaipur_sandstone"
+    },
+    {
+      "ref": "roads.surf.drain_culvert_outfall",
+      "pos": [
+        -2215.8,
+        106.17,
+        -2581.4
+      ],
+      "rotY": 215.0,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Damp silt-stained culvert outfall apron feeding into the wildlife waterhole channel",
+      "variant": "damp_silt"
     },
     {
       "ref": "roads.side.embankment_stone_pitching_5m",
-      "variant": "rocky_aravalli",
       "pos": [
-        -2217.5,
-        107.68,
-        -2574.8
+        -2218.72,
+        106.7,
+        -2577.54
       ],
       "rotY": 58.0,
-      "scale": 0.95,
+      "scale": 1.0,
       "src": "new",
-      "why": "Stone embankment pitching armoring the west nalla bank beside the culvert"
+      "why": "Dry-stone Aravalli embankment pitching armoring the trail shoulder above the nalla",
+      "variant": "rocky_aravalli"
+    },
+    {
+      "ref": "roads.side.embankment_stone_pitching_5m",
+      "pos": [
+        -2201.4,
+        108.1,
+        -2584.2
+      ],
+      "rotY": 56.0,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Second ochre stone-pitched embankment retaining the eastern culvert shoulder",
+      "variant": "dry_rajasthan_ochre"
     },
     {
       "ref": "roads.side.guard_stone_single",
-      "variant": "weathered_dusty",
       "pos": [
         -2211.2,
         108.8,
@@ -585,11 +623,11 @@
       "rotY": 58.0,
       "scale": 1.0,
       "src": "new",
-      "why": "Weathered sandstone guard stone marking the nalla culvert approach"
+      "why": "Weathered dusty guard stone marking the western nalla drop-off along rd0",
+      "variant": "weathered_dusty"
     },
     {
       "ref": "roads.side.guard_stone_single",
-      "variant": "chuna_red_crown",
       "pos": [
         -2194.6,
         111.61,
@@ -598,397 +636,2387 @@
       "rotY": 58.0,
       "scale": 1.0,
       "src": "new",
-      "why": "Red-crowned forest guard stone marking the east lip of the nalla crossing"
+      "why": "Chuna-red crowned guard stone marking the eastern culvert bridge head",
+      "variant": "chuna_red_crown"
     },
     {
       "ref": "heritage.mosque.hauz.tank.a",
-      "variant": "aged_ochre",
       "pos": [
         -2231.5,
         101.25,
         -2594.2
       ],
       "rotY": 24.0,
-      "scale": 1.05,
+      "scale": 1.08,
       "src": "new",
-      "why": "Masonry wildlife waterhole basin retaining monsoon water for leopards and nilgai in the nalla hollow"
+      "why": "Aged-ochre masonry wildlife waterhole basin collecting seasonal monsoon nalla flow",
+      "variant": "aged_ochre"
     },
     {
       "ref": "heritage.water.kund.wall.a",
-      "variant": "buff_sandstone",
       "pos": [
         -2236.8,
         101.84,
         -2597.5
       ],
       "rotY": 114.0,
-      "scale": 0.98,
+      "scale": 1.05,
       "src": "new",
-      "why": "Low buff-sandstone check-dam retaining wall impounding seasonal runoff behind the waterhole"
+      "why": "Buff-sandstone check-dam retaining wall impounding the western side of the waterhole",
+      "variant": "buff_sandstone"
+    },
+    {
+      "ref": "heritage.water.kund.wall.a",
+      "pos": [
+        -2233.2,
+        102.13,
+        -2601.8
+      ],
+      "rotY": 24.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "South-west aged-ochre check-dam wing wall anchoring the johad embankment",
+      "variant": "aged_ochre"
+    },
+    {
+      "ref": "heritage.water.ghat.steps.a",
+      "pos": [
+        -2225.2,
+        101.57,
+        -2595.4
+      ],
+      "rotY": 294.0,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Stepped sandstone ghat descent letting sanctuary wildlife reach low-season water",
+      "variant": "aged_ochre"
+    },
+    {
+      "ref": "heritage.water.kund.spout.gomukh.a",
+      "pos": [
+        -2235.19,
+        101.14,
+        -2591.66
+      ],
+      "rotY": 114.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Weathered sandstone gomukh water spout channeling nalla seepage into the johad",
+      "variant": "buff_sandstone"
+    },
+    {
+      "ref": "vegetation.mound.silt_wet",
+      "pos": [
+        -2227.8,
+        102.26,
+        -2588.6
+      ],
+      "rotY": 38.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Wet monsoon silt mound deposited along the north-east waterhole margin",
+      "variant": "damp_silt"
+    },
+    {
+      "ref": "vegetation.mound.silt_wet",
+      "pos": [
+        -2237.4,
+        101.22,
+        -2591.2
+      ],
+      "rotY": 142.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Pale riverbed silt bank washed down the seasonal nalla inlet",
+      "variant": "riverbed_pale"
+    },
+    {
+      "ref": "vegetation.mound.silt_wet",
+      "pos": [
+        -2222.2,
+        101.53,
+        -2599.6
+      ],
+      "rotY": 224.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Damp silt bench bordering the stepped waterhole spillway",
+      "variant": "damp_silt"
+    },
+    {
+      "ref": "vegetation.pebble.river_patch",
+      "pos": [
+        -2225.4,
+        103.04,
+        -2586.8
+      ],
+      "rotY": 64.0,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Water-worn grey river cobble patch lining the nalla inflow bed",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.pebble.river_patch",
+      "pos": [
+        -2230.2,
+        101.88,
+        -2600.8
+      ],
+      "rotY": 178.0,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Ochre river pebble shoal along the southern waterhole overflow margin",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.moss.shaded_carpet",
+      "pos": [
+        -2228.05,
+        101.84,
+        -2590.21
+      ],
+      "rotY": 29.0,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Shaded olive moss carpet clinging to the damp masonry waterhole edge",
+      "variant": "monsoon_olive"
+    },
+    {
+      "ref": "vegetation.moss.rock_cap",
+      "pos": [
+        -2224.2,
+        102.05,
+        -2591.0
+      ],
+      "rotY": 115.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Damp dark moss cap growing on cool nalla bank stones",
+      "variant": "damp_dark"
     },
     {
       "ref": "vegetation.rock.boulder_mossy",
-      "variant": "dusty_grey",
       "pos": [
         -2225.4,
         101.69,
         -2591.8
       ],
       "rotY": 162.0,
-      "scale": 1.06,
+      "scale": 1.05,
       "src": "new",
-      "why": "Damp mossy gneiss boulder edging the wildlife waterhole drinking apron"
+      "why": "Moss-draped gneiss boulder flanking the wildlife waterhole drinking apron",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.rock.boulder_mossy",
+      "pos": [
+        -2238.38,
+        101.48,
+        -2594.47
+      ],
+      "rotY": 48.0,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Ochre mossy boulder wedged against the check-dam retaining wall",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.rock.boulder_mossy",
+      "pos": [
+        -2220.4,
+        102.09,
+        -2593.6
+      ],
+      "rotY": 241.0,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Water-smoothed mossy boulder beside the ghat steps of the johad",
+      "variant": "dusty_grey"
     },
     {
       "ref": "vegetation.reed.river_reeds",
-      "variant": "dusty_olive",
       "pos": [
         -2227.6,
         101.66,
         -2599.2
       ],
       "rotY": 47.0,
-      "scale": 1.04,
+      "scale": 1.06,
       "src": "new",
-      "why": "Cluster of wild nalla reeds thriving on the damp waterhole embankment"
+      "why": "Dense river reeds framing the southern lip of the wildlife waterhole",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.reed.river_reeds",
+      "pos": [
+        -2233.4,
+        101.75,
+        -2587.8
+      ],
+      "rotY": 134.0,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Fresh monsoon-green river reeds sprouting in the nalla inflow silt",
+      "variant": "monsoon_green"
+    },
+    {
+      "ref": "vegetation.reed.river_reeds",
+      "pos": [
+        -2219.8,
+        103.46,
+        -2588.4
+      ],
+      "rotY": 256.0,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Cluster of river reeds lining the culvert outfall drainage channel",
+      "variant": "dusty_olive"
     },
     {
       "ref": "vegetation.reed.sarkanda_green",
-      "variant": "monsoon_green",
       "pos": [
-        -2235.2,
-        101.55,
-        -2588.4
+        -2235.88,
+        101.56,
+        -2587.98
       ],
       "rotY": 198.0,
-      "scale": 1.02,
+      "scale": 1.08,
       "src": "new",
-      "why": "Tall sarkanda grass screening the western edge of the leopard waterhole"
+      "why": "Tall green sarkanda grass tussock sheltering wildlife at the waterhole",
+      "variant": "monsoon_green"
+    },
+    {
+      "ref": "vegetation.reed.sarkanda_green",
+      "pos": [
+        -2224.2,
+        101.74,
+        -2602.6
+      ],
+      "rotY": 82.0,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Olive sarkanda plume stand along the south-east johad spillway",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.reed.sarkanda_dry",
+      "pos": [
+        -2240.8,
+        102.24,
+        -2598.6
+      ],
+      "rotY": 312.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Sun-dried sarkanda reeds on the upper check-dam bank",
+      "variant": "dry_straw"
+    },
+    {
+      "ref": "vegetation.reed.fountain_grass",
+      "pos": [
+        -2217.2,
+        101.99,
+        -2596.4
+      ],
+      "rotY": 164.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Arching wild fountain grass bordering the lower nalla bench",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.grass.monsoon_lush",
+      "pos": [
+        -2229.6,
+        102.52,
+        -2586.4
+      ],
+      "rotY": 92.0,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Lush moisture-fed grass tuft beside the nalla silt apron",
+      "variant": "monsoon_green"
+    },
+    {
+      "ref": "vegetation.grass.monsoon_lush",
+      "pos": [
+        -2221.94,
+        101.59,
+        -2601.62
+      ],
+      "rotY": 218.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Thick damp-hollow grass flanking the ghat approach",
+      "variant": "dusty_olive"
     },
     {
       "ref": "vegetation.tree.peepal.mature",
-      "variant": "dusty_olive",
       "pos": [
         -2244.8,
         100.93,
         -2586.5
       ],
       "rotY": 83.0,
-      "scale": 1.06,
+      "scale": 1.08,
       "src": "new",
-      "why": "Mature valley peepal casting deep shade over the wildlife waterhole"
+      "why": "Mature riparian peepal casting deep shade across the western waterhole bank",
+      "variant": "dusty_olive"
     },
     {
       "ref": "vegetation.tree.arjuna.broad",
-      "variant": "monsoon_deep",
       "pos": [
         -2222.4,
         102.09,
         -2608.6
       ],
       "rotY": 214.0,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Broad riparian arjuna tree rooted in the moist nalla drainage hollow",
+      "variant": "monsoon_deep"
+    },
+    {
+      "ref": "vegetation.tree.arjuna.buttressed",
+      "pos": [
+        -2238.4,
+        103.36,
+        -2609.2
+      ],
+      "rotY": 127.0,
       "scale": 1.04,
       "src": "new",
-      "why": "Broad riparian arjuna rooted in the moist nalla drainage channel"
+      "why": "Buttressed arjuna sentinel anchoring the downstream check-dam bank",
+      "variant": "dusty_olive"
     },
     {
       "ref": "vegetation.tree.jamun.broad",
-      "variant": "dusty_olive",
       "pos": [
         -2256.3,
         102.61,
         -2564.2
       ],
       "rotY": 132.0,
-      "scale": 1.02,
+      "scale": 1.05,
       "src": "new",
-      "why": "Spreading wild jamun thriving along the seasonal stream terrace"
+      "why": "Broad wild jamun shading the upper nalla ravine west of the culvert",
+      "variant": "monsoon_deep"
+    },
+    {
+      "ref": "vegetation.tree.jamun.young",
+      "pos": [
+        -2246.2,
+        103.69,
+        -2604.8
+      ],
+      "rotY": 318.0,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Young wild jamun sapling thriving in the johad seepage zone",
+      "variant": "dusty_olive"
     },
     {
       "ref": "vegetation.tree.neem.old_spreading",
-      "variant": "dusty_olive",
       "pos": [
         -2186.5,
         101.95,
         -2618.4
       ],
       "rotY": 39.0,
-      "scale": 1.05,
+      "scale": 1.08,
       "src": "new",
-      "why": "Old spreading neem shading the northern nalla bend of rd0"
-    },
-    {
-      "ref": "vegetation.tree.date_palm.wild_short",
-      "variant": "dusty_green",
-      "pos": [
-        -2214.2,
-        102.09,
-        -2621.8
-      ],
-      "rotY": 174.0,
-      "scale": 0.98,
-      "src": "new",
-      "why": "Wild Aravalli date palm growing along the moist nalla seepage line"
+      "why": "Old spreading valley neem overlooking the eastern culvert outfall",
+      "variant": "dusty_olive"
     },
     {
       "ref": "vegetation.tree.sheesham.spreading",
-      "variant": "dusty_olive",
       "pos": [
         -2274.6,
         101.92,
         -2532.4
       ],
       "rotY": 289.0,
-      "scale": 1.01,
-      "src": "new",
-      "why": "Spreading sheesham anchoring the lower western valley bank"
-    },
-    {
-      "ref": "vegetation.rock.boulder_crag_3m",
-      "variant": "aravalli_ochre",
-      "pos": [
-        -2372.4,
-        180.76,
-        -2718.6
-      ],
-      "rotY": 52.0,
-      "scale": 1.12,
-      "src": "new",
-      "why": "High quartzite crag anchoring the 196m north-west ridge spur"
-    },
-    {
-      "ref": "vegetation.rock.boulder_large_aravalli",
-      "variant": "dusty_grey",
-      "pos": [
-        -2038.6,
-        156.45,
-        -2584.2
-      ],
-      "rotY": 146.0,
-      "scale": 1.09,
-      "src": "new",
-      "why": "Large Aravalli gneiss outcrop crowning the 166m eastern spur"
-    },
-    {
-      "ref": "vegetation.rock.boulder_split_pair",
-      "variant": "iron_brown",
-      "pos": [
-        -2084.5,
-        158.71,
-        -2518.7
-      ],
-      "rotY": 231.0,
       "scale": 1.05,
       "src": "new",
-      "why": "Split iron-stained boulders overlooking the southern valley floor"
+      "why": "Spreading hill sheesham lining the upper nalla headwater draw",
+      "variant": "dusty_olive"
     },
     {
-      "ref": "vegetation.tree.kikar.mature_wide",
-      "variant": "dusty_olive",
+      "ref": "vegetation.tree.date_palm.wild_short",
       "pos": [
-        -2324.8,
-        96.55,
-        -2462.3
+        -2214.2,
+        102.09,
+        -2621.8
       ],
-      "rotY": 94.0,
-      "scale": 1.02,
+      "rotY": 174.0,
+      "scale": 1.0,
       "src": "new",
-      "why": "Wide mature kikar bordering the southern trail entry from c4_4"
+      "why": "Wild short date palm rising from the sandy nalla wash south of the waterhole",
+      "variant": "dusty_green"
     },
     {
-      "ref": "vegetation.tree.kikar.dry_scrub",
-      "variant": "pre_monsoon_dry",
+      "ref": "vegetation.tree.date_palm.twin",
       "pos": [
-        -2302.5,
-        99.55,
-        -2484.2
+        -2249.6,
+        101.82,
+        -2574.8
       ],
-      "rotY": 208.0,
-      "scale": 0.95,
-      "src": "new",
-      "why": "Dry dhok-kikar scrub lining the gravel trail climb"
-    },
-    {
-      "ref": "vegetation.tree.neem.mature",
-      "variant": "dusty_olive",
-      "pos": [
-        -2242.6,
-        121.11,
-        -2498.4
-      ],
-      "rotY": 316.0,
-      "scale": 1.03,
-      "src": "new",
-      "why": "Mature neem shading the bend before the nalla crossing"
-    },
-    {
-      "ref": "vegetation.tree.kikar.umbrella",
-      "variant": "pre_monsoon_dry",
-      "pos": [
-        -2148.4,
-        104.45,
-        -2642.8
-      ],
-      "rotY": 63.0,
-      "scale": 0.97,
-      "src": "new",
-      "why": "Umbrella kikar flanking the mid-slope trail rise"
-    },
-    {
-      "ref": "vegetation.tree.neem.gnarled",
-      "variant": "dusty_olive",
-      "pos": [
-        -2118.6,
-        104.96,
-        -2694.2
-      ],
-      "rotY": 184.0,
-      "scale": 1.01,
-      "src": "new",
-      "why": "Gnarled hillside neem overlooking the upper valley bend"
-    },
-    {
-      "ref": "vegetation.tree.kikar.roadside_low",
-      "variant": "pre_monsoon_dry",
-      "pos": [
-        -2083.6,
-        108.98,
-        -2753.2
-      ],
-      "rotY": 257.0,
-      "scale": 0.93,
-      "src": "new",
-      "why": "Low roadside kikar bordering the climb toward c4_2 escarpment"
-    },
-    {
-      "ref": "vegetation.tree.kikar.crooked",
-      "variant": "dusty_olive",
-      "pos": [
-        -2316.5,
-        138.46,
-        -2648.9
-      ],
-      "rotY": 112.0,
+      "rotY": 54.0,
       "scale": 0.96,
       "src": "new",
-      "why": "Crooked kikar gripping the rocky north-west valley flank"
+      "why": "Twin wild date palms marking the moist nalla seep above the johad",
+      "variant": "dusty_green"
     },
     {
-      "ref": "vegetation.tree.jamun.young",
-      "variant": "dusty_olive",
+      "ref": "vegetation.bamboo.dry_clump",
       "pos": [
-        -2268.4,
-        114.57,
-        -2634.2
+        -2242.5,
+        101.68,
+        -2594.2
       ],
-      "rotY": 42.0,
-      "scale": 0.94,
+      "rotY": 144.0,
+      "scale": 0.98,
       "src": "new",
-      "why": "Young wild jamun established along the upper nalla headwaters"
+      "why": "Clump of dry-olive sanctuary bamboo screening the western check-dam wing",
+      "variant": "dusty_olive"
     },
     {
-      "ref": "vegetation.bush.ber_thorny",
-      "variant": "pre_monsoon_dry",
+      "ref": "vegetation.litter.peepal_drift",
       "pos": [
-        -2162.8,
-        121.79,
-        -2564.3
+        -2240.76,
+        101.86,
+        -2581.18
       ],
-      "rotY": 168.0,
-      "scale": 1.04,
+      "rotY": 62.0,
+      "scale": 1.05,
       "src": "new",
-      "why": "Thorny wild ber shrub growing on the rocky eastern slope"
-    },
-    {
-      "ref": "vegetation.bush.sprawling_thicket",
-      "variant": "dusty_olive",
-      "pos": [
-        -2098.4,
-        115.59,
-        -2652.1
-      ],
-      "rotY": 294.0,
-      "scale": 1.02,
-      "src": "new",
-      "why": "Sprawling thorny scrub thicket screening the eastern trail margin"
-    },
-    {
-      "ref": "vegetation.cactus.thor_cluster",
-      "variant": "desert_olive",
-      "pos": [
-        -2056.2,
-        139.95,
-        -2618.4
-      ],
-      "rotY": 79.0,
-      "scale": 1.06,
-      "src": "new",
-      "why": "Thor cactus cluster thriving on the dry 160m eastern spur"
+      "why": "Dry-ochre peepal leaf drift carpeting the shady riparian hollow",
+      "variant": "dry_ochre"
     },
     {
       "ref": "vegetation.tree.broken.fallen_log_a",
-      "variant": "weathered_ochre",
       "pos": [
-        -2286.3,
-        108.64,
-        -2582.7
+        -2231.4,
+        102.53,
+        -2607.2
       ],
-      "rotY": 137.0,
-      "scale": 0.96,
+      "rotY": 156.0,
+      "scale": 1.02,
       "src": "new",
-      "why": "Weathered fallen tree trunk lying beside the upper nalla bank"
+      "why": "Monsoon-washed timber log lodged across the downstream waterhole spillway",
+      "variant": "weathered_ochre"
+    },
+    {
+      "ref": "vegetation.rock.boulder_flat_sit",
+      "pos": [
+        -2218.6,
+        104.42,
+        -2585.8
+      ],
+      "rotY": 72.0,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Flat trekker observation boulder overlooking the wildlife waterhole from the trail",
+      "variant": "aravalli_ochre"
     },
     {
       "ref": "vegetation.rock.stacked_cairn",
-      "variant": "aravalli_ochre",
       "pos": [
         -2054.8,
         111.01,
         -2788.6
       ],
       "rotY": 26.0,
-      "scale": 1.02,
+      "scale": 1.05,
       "src": "new",
-      "why": "Trailside stone cairn marking the transition up to c4_2 escarpment"
+      "why": "Valley trail boundary cairn marking the ascent into the c4_2 escarpment",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.tree.kikar.umbrella",
+      "pos": [
+        -2066.43,
+        113.87,
+        -2738.18
+      ],
+      "rotY": 187.9,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Broad umbrella kikar casting dappled shade over the dry Aravalli understory",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.litter.neem_circle",
+      "pos": [
+        -2299.81,
+        107.42,
+        -2422.67
+      ],
+      "rotY": 31.3,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Dry-ochre fallen leaf ring beneath a mature Aravalli shade tree",
+      "variant": "dry_ochre"
+    },
+    {
+      "ref": "vegetation.litter.neem_circle",
+      "pos": [
+        -2098.93,
+        106.74,
+        -2722.59
+      ],
+      "rotY": 260.0,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Dry-ochre fallen leaf ring beneath a mature Aravalli shade tree",
+      "variant": "parched_brown"
+    },
+    {
+      "ref": "vegetation.rock.boulder_flat_sit",
+      "pos": [
+        -2145.0,
+        105.35,
+        -2633.84
+      ],
+      "rotY": 205.8,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Flat Aravalli gneiss resting boulder tucked beside the sanctuary trekking trail",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.rock.stacked_border",
+      "pos": [
+        -2188.03,
+        107.25,
+        -2593.09
+      ],
+      "rotY": 347.5,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Low dry-stacked stone border edging the hillside side of the footpath",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.grass.tall_wild",
+      "pos": [
+        -2317.07,
+        100.42,
+        -2423.1
+      ],
+      "rotY": 53.7,
+      "scale": 0.9,
+      "src": "new",
+      "why": "Tall wind-rippled wild savanna grass bordering the sanctuary footpath",
+      "variant": "dry_straw"
     },
     {
       "ref": "vegetation.grass.dry_patch",
-      "variant": "dry_straw",
       "pos": [
-        -2184.6,
-        129.69,
-        -2536.2
+        -2052.72,
+        112.87,
+        -2781.63
       ],
-      "rotY": 153.0,
-      "scale": 1.07,
+      "rotY": 221.9,
+      "scale": 1.02,
       "src": "new",
-      "why": "Parched grass patch on the sunny south-facing hillside"
+      "why": "Sun-cured dry straw grass patch blanketing the rocky Aravalli floor",
+      "variant": "mixed_jaipur"
+    },
+    {
+      "ref": "vegetation.rock.boulder_flat_sit",
+      "pos": [
+        -2188.79,
+        113.34,
+        -2576.2
+      ],
+      "rotY": 208.6,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Flat Aravalli gneiss resting boulder tucked beside the sanctuary trekking trail",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.rock.boulder_flat_sit",
+      "pos": [
+        -2243.72,
+        104.64,
+        -2560.25
+      ],
+      "rotY": 163.1,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Flat Aravalli gneiss resting boulder tucked beside the sanctuary trekking trail",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.litter.neem_circle",
+      "pos": [
+        -2259.18,
+        110.28,
+        -2510.14
+      ],
+      "rotY": 239.2,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Dry-ochre fallen leaf ring beneath a mature Aravalli shade tree",
+      "variant": "dry_ochre"
+    },
+    {
+      "ref": "vegetation.tree.kikar.mature_wide",
+      "pos": [
+        -2121.41,
+        109.66,
+        -2642.34
+      ],
+      "rotY": 289.6,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Mature wide-crowned kikar anchoring the dense mid-slope sanctuary woodland",
+      "variant": "dusty_olive"
     },
     {
       "ref": "vegetation.bush.dry_winter",
-      "variant": "pre_monsoon_dry",
       "pos": [
-        -2346.2,
-        120.75,
-        -2542.8
+        -2288.65,
+        102.87,
+        -2491.73
       ],
-      "rotY": 224.0,
-      "scale": 1.01,
+      "rotY": 178.5,
+      "scale": 1.05,
       "src": "new",
-      "why": "Dry winter scrub bush tucked below the western scree slope"
+      "why": "Parched winter scrub bush dotting the exposed rocky slope",
+      "variant": "dusty_olive"
     },
     {
-      "ref": "vegetation.tree.dead.snag_a",
-      "variant": "sun_bleached",
+      "ref": "vegetation.rock.stepping_single",
       "pos": [
-        -2126.8,
-        159.5,
-        -2474.5
+        -2112.92,
+        110.51,
+        -2653.79
       ],
-      "rotY": 311.0,
+      "rotY": 16.9,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Single flat trailside stepping stone embedded in the dusty footpath verge",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.grass.dry_med",
+      "pos": [
+        -2089.62,
+        108.77,
+        -2723.33
+      ],
+      "rotY": 340.6,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Medium dry winter grass clump tucked beside weathered boulders",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.boulder_flat_sit",
+      "pos": [
+        -2091.16,
+        108.37,
+        -2726.12
+      ],
+      "rotY": 63.8,
+      "scale": 0.9,
+      "src": "new",
+      "why": "Flat Aravalli gneiss resting boulder tucked beside the sanctuary trekking trail",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "pos": [
+        -2137.46,
+        107.41,
+        -2628.34
+      ],
+      "rotY": 33.6,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Parched winter scrub bush dotting the exposed rocky slope",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.boulder_flat_sit",
+      "pos": [
+        -2132.48,
+        107.91,
+        -2631.94
+      ],
+      "rotY": 345.6,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Flat Aravalli gneiss resting boulder tucked beside the sanctuary trekking trail",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.tree.kikar.roadside_low",
+      "pos": [
+        -2115.02,
+        109.35,
+        -2656.78
+      ],
+      "rotY": 213.3,
+      "scale": 0.89,
+      "src": "new",
+      "why": "Low thorny kikar brushing the outer dusty verge of the trekking corridor",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.bush.sprawling_thicket",
+      "pos": [
+        -2104.32,
+        111.28,
+        -2663.16
+      ],
+      "rotY": 28.5,
+      "scale": 0.9,
+      "src": "new",
+      "why": "Sprawling dry-forest thicket bridging boulders and kikar trunks",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.grass.trampled_sparse",
+      "pos": [
+        -2276.7,
+        103.46,
+        -2510.48
+      ],
+      "rotY": 123.6,
       "scale": 0.95,
       "src": "new",
-      "why": "Sun-bleached dead snag standing on the dry southern spur"
+      "why": "Sparse wildlife-trampled grass along a dusty game trail",
+      "variant": "dry_straw"
+    },
+    {
+      "ref": "vegetation.rock.stacked_border",
+      "pos": [
+        -2103.63,
+        106.28,
+        -2717.52
+      ],
+      "rotY": 293.7,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Low dry-stacked stone border edging the hillside side of the footpath",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.grass.trampled_sparse",
+      "pos": [
+        -2314.47,
+        100.82,
+        -2428.4
+      ],
+      "rotY": 314.3,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Sparse wildlife-trampled grass along a dusty game trail",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.grass.dry_med",
+      "pos": [
+        -2161.09,
+        103.61,
+        -2623.28
+      ],
+      "rotY": 257.7,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Medium dry winter grass clump tucked beside weathered boulders",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.grass.dry_med",
+      "pos": [
+        -2292.17,
+        110.78,
+        -2430.36
+      ],
+      "rotY": 64.2,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Medium dry winter grass clump tucked beside weathered boulders",
+      "variant": "dry_straw"
+    },
+    {
+      "ref": "vegetation.bush.thorny_scrub",
+      "pos": [
+        -2029.54,
+        134.91,
+        -2693.51
+      ],
+      "rotY": 8.6,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Tangled thorny scrub bush carpeting the dry rocky hillside",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.neem.old_spreading",
+      "pos": [
+        -2323.37,
+        103.14,
+        -2516.14
+      ],
+      "rotY": 247.1,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Old spreading landmark neem shading the sandy Aravalli foothill plain",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.sheesham.young",
+      "pos": [
+        -2194.37,
+        149.25,
+        -2461.65
+      ],
+      "rotY": 159.6,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Slender young sheesham growing along the seasonal rainwater runnel",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.grass.trampled_sparse",
+      "pos": [
+        -2177.45,
+        150.07,
+        -2470.39
+      ],
+      "rotY": 81.8,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Sparse wildlife-trampled grass along a dusty game trail",
+      "variant": "dry_straw"
+    },
+    {
+      "ref": "vegetation.tree.jamun.young",
+      "pos": [
+        -2088.53,
+        113.82,
+        -2678.42
+      ],
+      "rotY": 267.9,
+      "scale": 1.01,
+      "src": "new",
+      "why": "Young jamun tree rooted in moist foothill wash soil",
+      "variant": "monsoon_deep"
+    },
+    {
+      "ref": "vegetation.litter.neem_circle",
+      "pos": [
+        -2204.26,
+        101.98,
+        -2601.24
+      ],
+      "rotY": 225.8,
+      "scale": 0.9,
+      "src": "new",
+      "why": "Dry-ochre fallen leaf ring beneath a mature Aravalli shade tree",
+      "variant": "dry_ochre"
+    },
+    {
+      "ref": "vegetation.grass.dry_med",
+      "pos": [
+        -2240.26,
+        121.43,
+        -2764.71
+      ],
+      "rotY": 10.6,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Medium dry winter grass clump tucked beside weathered boulders",
+      "variant": "dry_straw"
+    },
+    {
+      "ref": "vegetation.tree.date_palm.single",
+      "pos": [
+        -2317.67,
+        99.04,
+        -2439.87
+      ],
+      "rotY": 230.7,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Solitary wild date palm silhouetted against the rocky Aravalli foothills",
+      "variant": "sun_parched"
+    },
+    {
+      "ref": "vegetation.tree.neem.mature",
+      "pos": [
+        -2346.04,
+        127.78,
+        -2563.44
+      ],
+      "rotY": 47.1,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Mature dusty-olive neem rising above the surrounding dhok-kikar canopy",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.stone_cluster",
+      "pos": [
+        -2029.48,
+        125.18,
+        -2463.28
+      ],
+      "rotY": 348.2,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Cluster of loose quartzite scree stones scattered across the dry hillside",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.tree.kikar.mature_wide",
+      "pos": [
+        -2173.03,
+        106.49,
+        -2712.87
+      ],
+      "rotY": 24.6,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Wide-canopied kikar anchoring the dry foothill woodland belt",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.neem.young",
+      "pos": [
+        -2370.91,
+        117.16,
+        -2494.8
+      ],
+      "rotY": 217.8,
+      "scale": 1.1,
+      "src": "new",
+      "why": "Young wild neem establishing along the sheltered lee-side trail bench",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.sheesham.young",
+      "pos": [
+        -2372.57,
+        166.07,
+        -2637.26
+      ],
+      "rotY": 109.7,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Slender young sheesham growing along the seasonal rainwater runnel",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.boulder_twin",
+      "pos": [
+        -2371.82,
+        182.24,
+        -2699.68
+      ],
+      "rotY": 106.5,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Paired weathered gneiss boulders resting on the mid-ridge scree apron",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.rock.stone_cluster",
+      "pos": [
+        -2132.64,
+        104.14,
+        -2712.36
+      ],
+      "rotY": 268.0,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Cluster of loose quartzite scree stones scattered across the dry hillside",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "pos": [
+        -2121.17,
+        106.3,
+        -2747.82
+      ],
+      "rotY": 312.9,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Thorny wild ber thicket forming dense Aravalli leopard-reserve understory",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.kikar.roadside_low",
+      "pos": [
+        -2330.06,
+        102.98,
+        -2505.35
+      ],
+      "rotY": 110.4,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Low roadside kikar framing the dusty trailhead verge",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "pos": [
+        -2392.81,
+        192.33,
+        -2723.43
+      ],
+      "rotY": 168.6,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Parched winter scrub bush dotting the exposed rocky slope",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.boulder_retaining",
+      "pos": [
+        -2160.5,
+        148.99,
+        -2487.19
+      ],
+      "rotY": 49.1,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Heavy retaining gneiss boulder wedged into the steep hill slope",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.tree.kikar.umbrella",
+      "pos": [
+        -2009.4,
+        105.71,
+        -2439.95
+      ],
+      "rotY": 316.9,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Spreading umbrella kikar shading the open sandy scrub plain",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.kikar.dry_scrub",
+      "pos": [
+        -2290.8,
+        121.59,
+        -2629.42
+      ],
+      "rotY": 105.4,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Dense Aravalli dhok-kikar scrub canopy clothing the mid-elevation slope",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.stone_cluster",
+      "pos": [
+        -2125.62,
+        156.57,
+        -2454.83
+      ],
+      "rotY": 42.3,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Cluster of loose quartzite scree stones scattered across the dry hillside",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.rock.boulder_rounded",
+      "pos": [
+        -2228.28,
+        103.58,
+        -2625.63
+      ],
+      "rotY": 128.3,
+      "scale": 1.11,
+      "src": "new",
+      "why": "Sun-baked rounded Aravalli boulder embedded in dry rocky scrub",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "pos": [
+        -2165.19,
+        103.17,
+        -2628.09
+      ],
+      "rotY": 32.6,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Parched winter scrub bush dotting the exposed rocky slope",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.boulder_twin",
+      "pos": [
+        -2342.65,
+        100.44,
+        -2473.45
+      ],
+      "rotY": 282.2,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Paired weathered gneiss boulders resting on the mid-ridge scree apron",
+      "variant": "iron_brown"
+    },
+    {
+      "ref": "vegetation.tree.kikar.umbrella",
+      "pos": [
+        -2369.15,
+        106.67,
+        -2442.24
+      ],
+      "rotY": 5.4,
+      "scale": 1.1,
+      "src": "new",
+      "why": "Spreading umbrella kikar shading the open sandy scrub plain",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.cactus.thor_cluster",
+      "pos": [
+        -2204.27,
+        153.3,
+        -2421.46
+      ],
+      "rotY": 340.6,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Columnar Euphorbia thor cactus cluster rooted in sun-baked rock fissures",
+      "variant": "dusty_sage"
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "pos": [
+        -2161.79,
+        103.33,
+        -2635.25
+      ],
+      "rotY": 285.4,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Parched winter scrub bush dotting the exposed rocky slope",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.sheesham.young",
+      "pos": [
+        -2145.93,
+        152.15,
+        -2488.02
+      ],
+      "rotY": 293.7,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Slender young sheesham growing along the seasonal rainwater runnel",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.tree.kikar.mature_wide",
+      "pos": [
+        -2059.04,
+        135.82,
+        -2457.4
+      ],
+      "rotY": 43.3,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Mature wide-crowned kikar anchoring the dense mid-slope sanctuary woodland",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.bush.sprawling_thicket",
+      "pos": [
+        -2260.74,
+        111.06,
+        -2504.52
+      ],
+      "rotY": 233.6,
+      "scale": 0.9,
+      "src": "new",
+      "why": "Sprawling dry-forest thicket bridging boulders and kikar trunks",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "pos": [
+        -2190.9,
+        156.42,
+        -2418.68
+      ],
+      "rotY": 90.9,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Natural talus rubble scree collected at the base of a rocky outcrop",
+      "variant": "iron_brown"
+    },
+    {
+      "ref": "vegetation.tree.neem.mature",
+      "pos": [
+        -2029.06,
+        104.63,
+        -2420.22
+      ],
+      "rotY": 162.0,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Mature foothill neem growing along the warm alluvial piedmont",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.jamun.young",
+      "pos": [
+        -2343.23,
+        104.65,
+        -2495.59
+      ],
+      "rotY": 181.0,
+      "scale": 0.89,
+      "src": "new",
+      "why": "Young jamun tree rooted in moist foothill wash soil",
+      "variant": "monsoon_deep"
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "pos": [
+        -2169.06,
+        115.45,
+        -2790.04
+      ],
+      "rotY": 277.8,
+      "scale": 1.12,
+      "src": "new",
+      "why": "Parched winter scrub bush dotting the exposed rocky slope",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.kikar.umbrella",
+      "pos": [
+        -2201.57,
+        147.59,
+        -2463.0
+      ],
+      "rotY": 312.9,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Broad umbrella kikar casting dappled shade over the dry Aravalli understory",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.boulder_angular",
+      "pos": [
+        -2265.68,
+        106.55,
+        -2600.91
+      ],
+      "rotY": 57.9,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Angular talus quartzite block shed from the upper Aravalli escarpment",
+      "variant": "iron_brown"
+    },
+    {
+      "ref": "vegetation.tree.neem.old_spreading",
+      "pos": [
+        -2220.11,
+        107.65,
+        -2672.52
+      ],
+      "rotY": 317.6,
+      "scale": 1.13,
+      "src": "new",
+      "why": "Old spreading landmark neem shading the sandy Aravalli foothill plain",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.tree.kikar.mature_wide",
+      "pos": [
+        -2086.77,
+        152.96,
+        -2536.65
+      ],
+      "rotY": 144.1,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Mature wide-crowned kikar anchoring the dense mid-slope sanctuary woodland",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.kikar.umbrella",
+      "pos": [
+        -2054.26,
+        124.0,
+        -2699.9
+      ],
+      "rotY": 189.7,
+      "scale": 0.9,
+      "src": "new",
+      "why": "Broad umbrella kikar casting dappled shade over the dry Aravalli understory",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.litter.twigs_and_leaves",
+      "pos": [
+        -2107.47,
+        105.31,
+        -2732.44
+      ],
+      "rotY": 146.8,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Fallen dry twigs and leaf litter beneath the dhok-kikar woodland canopy",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.tree.date_palm.wild_short",
+      "pos": [
+        -2147.77,
+        111.41,
+        -2769.27
+      ],
+      "rotY": 186.5,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Wild short Rajasthani date palm dotting the sandy piedmont wash",
+      "variant": "dusty_green"
+    },
+    {
+      "ref": "vegetation.cactus.thor_hedge",
+      "pos": [
+        -2363.14,
+        174.85,
+        -2683.11
+      ],
+      "rotY": 25.4,
+      "scale": 1.12,
+      "src": "new",
+      "why": "Natural linear thor cactus ridge growing along a fractured rock ledge",
+      "variant": "desert_olive"
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "pos": [
+        -2115.2,
+        152.35,
+        -2517.23
+      ],
+      "rotY": 250.6,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Thorny wild ber thicket forming dense Aravalli leopard-reserve understory",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.sheesham.crooked",
+      "pos": [
+        -2348.5,
+        124.06,
+        -2549.05
+      ],
+      "rotY": 64.4,
+      "scale": 1.1,
+      "src": "new",
+      "why": "Crooked hill sheesham leaning out over the rocky valley draw",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.stone_cluster",
+      "pos": [
+        -2138.92,
+        118.18,
+        -2586.88
+      ],
+      "rotY": 133.0,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Cluster of loose quartzite scree stones scattered across the dry hillside",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.tree.peepal.young",
+      "pos": [
+        -2387.12,
+        111.0,
+        -2415.18
+      ],
+      "rotY": 248.6,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Young wild peepal emerging beside a sheltered foothill boulder",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.kikar.sapling",
+      "pos": [
+        -2309.49,
+        148.68,
+        -2709.41
+      ],
+      "rotY": 175.2,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Young regenerating kikar sapling emerging through thorny sanctuary scrub",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.stone_single",
+      "pos": [
+        -2323.3,
+        135.66,
+        -2627.04
+      ],
+      "rotY": 271.9,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Loose angular quartzite cobble resting on the dry hillside floor",
+      "variant": "iron_brown"
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "pos": [
+        -2285.86,
+        129.21,
+        -2672.57
+      ],
+      "rotY": 65.2,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Natural talus rubble scree collected at the base of a rocky outcrop",
+      "variant": "iron_brown"
+    },
+    {
+      "ref": "vegetation.cactus.thor_single",
+      "pos": [
+        -2374.77,
+        164.37,
+        -2792.18
+      ],
+      "rotY": 322.6,
+      "scale": 1.13,
+      "src": "new",
+      "why": "Solitary spiny thor cactus standing sentinel on the arid gneiss slope",
+      "variant": "sun_stressed"
+    },
+    {
+      "ref": "vegetation.rock.boulder_twin",
+      "pos": [
+        -2078.33,
+        110.56,
+        -2746.52
+      ],
+      "rotY": 276.7,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Paired weathered gneiss boulders resting on the mid-ridge scree apron",
+      "variant": "iron_brown"
+    },
+    {
+      "ref": "vegetation.rock.boulder_twin",
+      "pos": [
+        -2272.68,
+        129.73,
+        -2750.73
+      ],
+      "rotY": 169.2,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Paired weathered gneiss boulders resting on the mid-ridge scree apron",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.tree.sheesham.young",
+      "pos": [
+        -2341.81,
+        168.43,
+        -2723.68
+      ],
+      "rotY": 103.8,
+      "scale": 1.01,
+      "src": "new",
+      "why": "Slender young sheesham growing along the seasonal rainwater runnel",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "pos": [
+        -2089.37,
+        108.52,
+        -2735.82
+      ],
+      "rotY": 109.7,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Thorny wild ber thicket forming dense Aravalli leopard-reserve understory",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.cactus.thor_cluster",
+      "pos": [
+        -2167.3,
+        102.83,
+        -2661.03
+      ],
+      "rotY": 117.2,
+      "scale": 0.89,
+      "src": "new",
+      "why": "Columnar Euphorbia thor cactus cluster rooted in sun-baked rock fissures",
+      "variant": "dusty_sage"
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "pos": [
+        -2133.64,
+        117.69,
+        -2592.41
+      ],
+      "rotY": 326.9,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Natural talus rubble scree collected at the base of a rocky outcrop",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "pos": [
+        -2281.96,
+        120.2,
+        -2637.8
+      ],
+      "rotY": 73.5,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Natural talus rubble scree collected at the base of a rocky outcrop",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.rock.stone_single",
+      "pos": [
+        -2116.74,
+        114.79,
+        -2623.07
+      ],
+      "rotY": 174.5,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Loose angular quartzite cobble resting on the dry hillside floor",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.tree.neem.mature",
+      "pos": [
+        -2231.75,
+        114.02,
+        -2699.79
+      ],
+      "rotY": 302.2,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Mature foothill neem growing along the warm alluvial piedmont",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.bush.wild_low",
+      "pos": [
+        -2184.83,
+        111.15,
+        -2739.87
+      ],
+      "rotY": 210.7,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Low wild Aravalli shrub hugging the dusty trail verge",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.boulder_retaining",
+      "pos": [
+        -2386.89,
+        189.11,
+        -2716.95
+      ],
+      "rotY": 175.4,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Heavy retaining gneiss boulder wedged into the steep hill slope",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.bush.thorny_scrub",
+      "pos": [
+        -2255.03,
+        101.91,
+        -2572.57
+      ],
+      "rotY": 46.7,
+      "scale": 0.9,
+      "src": "new",
+      "why": "Tangled thorny scrub bush carpeting the dry rocky hillside",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.boulder_angular",
+      "pos": [
+        -2013.52,
+        146.98,
+        -2675.9
+      ],
+      "rotY": 80.3,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Angular talus quartzite block shed from the upper Aravalli escarpment",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.bush.wild_low",
+      "pos": [
+        -2228.85,
+        144.2,
+        -2423.22
+      ],
+      "rotY": 120.6,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Low wild Aravalli shrub hugging the dusty trail verge",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.weed.dry_dead_weeds",
+      "pos": [
+        -2217.44,
+        144.43,
+        -2451.77
+      ],
+      "rotY": 153.3,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Parched dry weeds sprouting along the dusty rocky trail shoulder",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.cactus.thor_single",
+      "pos": [
+        -2327.77,
+        161.61,
+        -2720.15
+      ],
+      "rotY": 230.1,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Solitary spiny thor cactus standing sentinel on the arid gneiss slope",
+      "variant": "desert_olive"
+    },
+    {
+      "ref": "vegetation.litter.neem_circle",
+      "pos": [
+        -2075.05,
+        120.15,
+        -2674.94
+      ],
+      "rotY": 98.0,
+      "scale": 0.88,
+      "src": "new",
+      "why": "Dry-ochre fallen leaf ring beneath a mature Aravalli shade tree",
+      "variant": "parched_brown"
+    },
+    {
+      "ref": "vegetation.weed.dry_dead_weeds",
+      "pos": [
+        -2312.16,
+        110.33,
+        -2554.41
+      ],
+      "rotY": 241.5,
+      "scale": 1.01,
+      "src": "new",
+      "why": "Parched dry weeds sprouting along the dusty rocky trail shoulder",
+      "variant": "dry_straw"
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "pos": [
+        -2182.85,
+        146.21,
+        -2483.22
+      ],
+      "rotY": 232.3,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Natural talus rubble scree collected at the base of a rocky outcrop",
+      "variant": "iron_brown"
+    },
+    {
+      "ref": "vegetation.grass.trampled_sparse",
+      "pos": [
+        -2333.69,
+        152.55,
+        -2662.15
+      ],
+      "rotY": 261.4,
+      "scale": 1.11,
+      "src": "new",
+      "why": "Sparse wildlife-trampled grass along a dusty game trail",
+      "variant": "dry_straw"
+    },
+    {
+      "ref": "vegetation.bush.wild_low",
+      "pos": [
+        -2203.4,
+        114.28,
+        -2744.8
+      ],
+      "rotY": 256.2,
+      "scale": 0.88,
+      "src": "new",
+      "why": "Low wild Aravalli shrub hugging the dusty trail verge",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.bush.dusty_med",
+      "pos": [
+        -2349.61,
+        169.29,
+        -2739.03
+      ],
+      "rotY": 343.7,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Medium dusty scrub bush thriving in arid gravelly soil",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.bush.dusty_med",
+      "pos": [
+        -2149.79,
+        109.02,
+        -2750.49
+      ],
+      "rotY": 331.3,
+      "scale": 1.13,
+      "src": "new",
+      "why": "Medium dusty scrub bush thriving in arid gravelly soil",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.stacked_cairn",
+      "pos": [
+        -2342.37,
+        129.8,
+        -2575.27
+      ],
+      "rotY": 291.5,
+      "scale": 0.88,
+      "src": "new",
+      "why": "Stacked sanctuary fire-break and ridge-crest orientation cairn",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.cactus.thor_hedge",
+      "pos": [
+        -2387.69,
+        157.13,
+        -2587.88
+      ],
+      "rotY": 79.7,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Natural linear thor cactus ridge growing along a fractured rock ledge",
+      "variant": "desert_olive"
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "pos": [
+        -2041.4,
+        122.21,
+        -2446.9
+      ],
+      "rotY": 324.1,
+      "scale": 1.12,
+      "src": "new",
+      "why": "Parched winter scrub bush dotting the exposed rocky slope",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.boulder_rounded",
+      "pos": [
+        -2337.76,
+        96.51,
+        -2426.81
+      ],
+      "rotY": 311.7,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Sun-baked rounded Aravalli boulder embedded in dry rocky scrub",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.grass.trampled_sparse",
+      "pos": [
+        -2058.95,
+        156.29,
+        -2509.2
+      ],
+      "rotY": 137.1,
+      "scale": 0.88,
+      "src": "new",
+      "why": "Sparse wildlife-trampled grass along a dusty game trail",
+      "variant": "dry_straw"
+    },
+    {
+      "ref": "vegetation.rock.stone_cluster",
+      "pos": [
+        -2045.31,
+        144.61,
+        -2619.65
+      ],
+      "rotY": 51.3,
+      "scale": 0.93,
+      "src": "new",
+      "why": "Cluster of loose quartzite scree stones scattered across the dry hillside",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.grass.dry_patch",
+      "pos": [
+        -2191.77,
+        110.98,
+        -2729.83
+      ],
+      "rotY": 125.4,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Sun-cured dry straw grass patch blanketing the rocky Aravalli floor",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.cactus.thor_single",
+      "pos": [
+        -2254.2,
+        124.69,
+        -2786.98
+      ],
+      "rotY": 212.6,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Solitary spiny thor cactus standing sentinel on the arid gneiss slope",
+      "variant": "desert_olive"
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "pos": [
+        -2152.53,
+        110.97,
+        -2763.43
+      ],
+      "rotY": 311.2,
+      "scale": 0.9,
+      "src": "new",
+      "why": "Parched winter scrub bush dotting the exposed rocky slope",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.agave.small",
+      "pos": [
+        -2372.47,
+        181.79,
+        -2695.29
+      ],
+      "rotY": 3.8,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Hardy wild agave rosette wedged between sun-bleached boulders",
+      "variant": "desert_olive"
+    },
+    {
+      "ref": "vegetation.grass.trampled_sparse",
+      "pos": [
+        -2054.59,
+        139.42,
+        -2623.1
+      ],
+      "rotY": 77.7,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Sparse wildlife-trampled grass along a dusty game trail",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.bush.sprawling_thicket",
+      "pos": [
+        -2186.18,
+        102.42,
+        -2656.05
+      ],
+      "rotY": 64.2,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Sprawling dry-forest thicket bridging boulders and kikar trunks",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.boulder_twin",
+      "pos": [
+        -2258.16,
+        104.17,
+        -2598.04
+      ],
+      "rotY": 320.7,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Paired weathered gneiss boulders resting on the mid-ridge scree apron",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.tree.kikar.sapling",
+      "pos": [
+        -2284.48,
+        132.04,
+        -2785.07
+      ],
+      "rotY": 124.5,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Young regenerating kikar sapling emerging through thorny sanctuary scrub",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.tree.neem.dry_sparse",
+      "pos": [
+        -2380.97,
+        182.87,
+        -2733.23
+      ],
+      "rotY": 39.3,
+      "scale": 0.95,
+      "src": "new",
+      "why": "Sparse sun-baked ridge neem surviving on thin quartzite soil",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.boulder_twin",
+      "pos": [
+        -2320.59,
+        97.97,
+        -2479.15
+      ],
+      "rotY": 308.7,
+      "scale": 1.08,
+      "src": "new",
+      "why": "Paired weathered gneiss boulders resting on the mid-ridge scree apron",
+      "variant": "iron_brown"
+    },
+    {
+      "ref": "vegetation.rock.boulder_twin",
+      "pos": [
+        -2022.26,
+        159.74,
+        -2549.74
+      ],
+      "rotY": 45.4,
+      "scale": 0.99,
+      "src": "new",
+      "why": "Paired weathered gneiss boulders resting on the mid-ridge scree apron",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.bush.thorny_scrub",
+      "pos": [
+        -2312.84,
+        111.61,
+        -2558.09
+      ],
+      "rotY": 33.2,
+      "scale": 0.98,
+      "src": "new",
+      "why": "Tangled thorny scrub bush carpeting the dry rocky hillside",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.stacked_cairn",
+      "pos": [
+        -2174.92,
+        139.95,
+        -2507.64
+      ],
+      "rotY": 280.2,
+      "scale": 0.89,
+      "src": "new",
+      "why": "Stacked sanctuary fire-break and ridge-crest orientation cairn",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.cactus.thor_hedge",
+      "pos": [
+        -2174.25,
+        148.59,
+        -2479.71
+      ],
+      "rotY": 175.8,
+      "scale": 1.09,
+      "src": "new",
+      "why": "Natural linear thor cactus ridge growing along a fractured rock ledge",
+      "variant": "sun_stressed"
+    },
+    {
+      "ref": "vegetation.rock.boulder_angular",
+      "pos": [
+        -2295.47,
+        100.29,
+        -2494.68
+      ],
+      "rotY": 82.1,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Angular talus quartzite block shed from the upper Aravalli escarpment",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.tree.neem.old_spreading",
+      "pos": [
+        -2388.01,
+        114.8,
+        -2432.62
+      ],
+      "rotY": 2.0,
+      "scale": 0.92,
+      "src": "new",
+      "why": "Old spreading landmark neem shading the sandy Aravalli foothill plain",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.bush.dusty_med",
+      "pos": [
+        -2346.96,
+        97.02,
+        -2420.97
+      ],
+      "rotY": 185.8,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Medium dusty scrub bush thriving in arid gravelly soil",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.boulder_angular",
+      "pos": [
+        -2117.58,
+        112.09,
+        -2634.45
+      ],
+      "rotY": 117.5,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Angular talus quartzite block shed from the upper Aravalli escarpment",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "pos": [
+        -2270.21,
+        110.41,
+        -2613.44
+      ],
+      "rotY": 127.8,
+      "scale": 1.01,
+      "src": "new",
+      "why": "Natural talus rubble scree collected at the base of a rocky outcrop",
+      "variant": "iron_brown"
+    },
+    {
+      "ref": "vegetation.bush.sprawling_thicket",
+      "pos": [
+        -2184.0,
+        112.81,
+        -2757.1
+      ],
+      "rotY": 342.8,
+      "scale": 1.03,
+      "src": "new",
+      "why": "Sprawling dry-forest thicket bridging boulders and kikar trunks",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.tree.neem.young",
+      "pos": [
+        -2096.23,
+        146.2,
+        -2549.82
+      ],
+      "rotY": 94.9,
+      "scale": 0.94,
+      "src": "new",
+      "why": "Young wild neem establishing along the sheltered lee-side trail bench",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.tree.kikar.sapling",
+      "pos": [
+        -2190.24,
+        117.55,
+        -2788.72
+      ],
+      "rotY": 234.2,
+      "scale": 0.97,
+      "src": "new",
+      "why": "Young regenerating kikar sapling emerging through thorny sanctuary scrub",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.neem.young",
+      "pos": [
+        -2107.2,
+        161.5,
+        -2471.52
+      ],
+      "rotY": 254.6,
+      "scale": 0.99,
+      "src": "new",
+      "why": "Young wild neem establishing along the sheltered lee-side trail bench",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.tree.kikar.sapling",
+      "pos": [
+        -2141.0,
+        131.92,
+        -2550.22
+      ],
+      "rotY": 192.9,
+      "scale": 0.87,
+      "src": "new",
+      "why": "Young regenerating kikar sapling emerging through thorny sanctuary scrub",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.tree.neem.young",
+      "pos": [
+        -2035.89,
+        151.54,
+        -2607.65
+      ],
+      "rotY": 180.2,
+      "scale": 0.92,
+      "src": "new",
+      "why": "Young wild neem establishing along the sheltered lee-side trail bench",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.bush.ber_thorny",
+      "pos": [
+        -2301.72,
+        115.97,
+        -2589.35
+      ],
+      "rotY": 74.2,
+      "scale": 1.05,
+      "src": "new",
+      "why": "Thorny wild ber thicket forming dense Aravalli leopard-reserve understory",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.bush.dry_winter",
+      "pos": [
+        -2356.05,
+        103.75,
+        -2468.34
+      ],
+      "rotY": 244.7,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Parched winter scrub bush dotting the exposed rocky slope",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.tree.sheesham.young",
+      "pos": [
+        -2178.4,
+        116.65,
+        -2571.83
+      ],
+      "rotY": 128.8,
+      "scale": 0.91,
+      "src": "new",
+      "why": "Slender young sheesham growing along the seasonal rainwater runnel",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.bush.dusty_med",
+      "pos": [
+        -2165.67,
+        117.73,
+        -2573.06
+      ],
+      "rotY": 186.6,
+      "scale": 0.94,
+      "src": "new",
+      "why": "Medium dusty scrub bush thriving in arid gravelly soil",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.rock.boulder_rounded",
+      "pos": [
+        -2175.07,
+        155.13,
+        -2414.05
+      ],
+      "rotY": 275.8,
+      "scale": 0.88,
+      "src": "new",
+      "why": "Sun-baked rounded Aravalli boulder embedded in dry rocky scrub",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.tree.neem.mature",
+      "pos": [
+        -2253.86,
+        118.4,
+        -2683.33
+      ],
+      "rotY": 300.5,
+      "scale": 0.99,
+      "src": "new",
+      "why": "Mature dusty-olive neem rising above the surrounding dhok-kikar canopy",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.rubble_pile",
+      "pos": [
+        -2120.53,
+        104.65,
+        -2717.44
+      ],
+      "rotY": 212.4,
+      "scale": 0.96,
+      "src": "new",
+      "why": "Natural talus rubble scree collected at the base of a rocky outcrop",
+      "variant": "dusty_grey"
+    },
+    {
+      "ref": "vegetation.litter.twigs_and_leaves",
+      "pos": [
+        -2068.12,
+        127.31,
+        -2429.48
+      ],
+      "rotY": 349.0,
+      "scale": 1.01,
+      "src": "new",
+      "why": "Fallen dry twigs and leaf litter beneath the dhok-kikar woodland canopy",
+      "variant": "dry_ochre"
+    },
+    {
+      "ref": "vegetation.tree.kikar.sapling",
+      "pos": [
+        -2327.46,
+        121.4,
+        -2570.99
+      ],
+      "rotY": 92.6,
+      "scale": 1.1,
+      "src": "new",
+      "why": "Young regenerating kikar sapling emerging through thorny sanctuary scrub",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.tree.jamun.courtyard",
+      "pos": [
+        -2347.99,
+        98.82,
+        -2451.28
+      ],
+      "rotY": 295.1,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Wild foothill jamun thriving in a shallow seasonal drainage depression",
+      "variant": "monsoon_deep"
+    },
+    {
+      "ref": "vegetation.tree.kikar.sapling",
+      "pos": [
+        -2013.8,
+        156.8,
+        -2631.59
+      ],
+      "rotY": 74.7,
+      "scale": 1.0,
+      "src": "new",
+      "why": "Young regenerating kikar sapling emerging through thorny sanctuary scrub",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.rock.stacked_cairn",
+      "pos": [
+        -2145.43,
+        118.94,
+        -2580.93
+      ],
+      "rotY": 40.3,
+      "scale": 1.04,
+      "src": "new",
+      "why": "Stacked sanctuary fire-break and ridge-crest orientation cairn",
+      "variant": "aravalli_ochre"
+    },
+    {
+      "ref": "vegetation.bush.thorny_scrub",
+      "pos": [
+        -2066.89,
+        123.78,
+        -2675.89
+      ],
+      "rotY": 28.5,
+      "scale": 1.07,
+      "src": "new",
+      "why": "Tangled thorny scrub bush carpeting the dry rocky hillside",
+      "variant": "pre_monsoon_dry"
+    },
+    {
+      "ref": "vegetation.bush.sprawling_thicket",
+      "pos": [
+        -2241.67,
+        111.7,
+        -2663.5
+      ],
+      "rotY": 266.0,
+      "scale": 1.02,
+      "src": "new",
+      "why": "Sprawling dry-forest thicket bridging boulders and kikar trunks",
+      "variant": "dusty_olive"
+    },
+    {
+      "ref": "vegetation.cactus.thor_cluster",
+      "pos": [
+        -2313.66,
+        140.47,
+        -2788.37
+      ],
+      "rotY": 197.4,
+      "scale": 0.99,
+      "src": "new",
+      "why": "Columnar Euphorbia thor cactus cluster rooted in sun-baked rock fissures",
+      "variant": "sun_stressed"
+    },
+    {
+      "ref": "vegetation.tree.kikar.dry_scrub",
+      "pos": [
+        -2225.37,
+        115.24,
+        -2715.36
+      ],
+      "rotY": 63.5,
+      "scale": 1.06,
+      "src": "new",
+      "why": "Dense Aravalli dhok-kikar scrub canopy clothing the mid-elevation slope",
+      "variant": "dusty_olive"
     }
   ]
 }
