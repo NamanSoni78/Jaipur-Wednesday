@@ -1,0 +1,278 @@
+{
+  "id": "glass.special.skywalk.floor.a",
+  "label": "Structural Skywalk Glass Floor Deck Panel (200x200cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "skywalk",
+    "floor",
+    "architectural",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.18,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#ccece6",
+      "roughness": 0.12,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.44,
+      "side": "front"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3a4046",
+      "roughness": 0.5,
+      "metalness": 0.68
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c8d0d6",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_charcoal",
+      "partColors": [
+        "#ccece6",
+        "#3a4046",
+        "#c8d0d6"
+      ]
+    },
+    {
+      "name": "blue_tinted",
+      "partColors": [
+        "#b8dff6",
+        "#2c3238",
+        "#d0d8de"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.13,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.065,
+        0.955
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.13,
+        1.82
+      ],
+      "pos": [
+        -0.955,
+        0.065,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.11,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.065,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.11,
+        1.84
+      ],
+      "pos": [
+        0,
+        0.065,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.04
+      ],
+      "pos": [
+        -0.46,
+        0.145,
+        0.46
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.04
+      ],
+      "pos": [
+        -0.46,
+        0.145,
+        -0.46
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.032,
+        1.96
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.13,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.065,
+        0.955
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.13,
+        1.82
+      ],
+      "pos": [
+        -0.955,
+        0.065,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.11,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.065,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.11,
+        1.84
+      ],
+      "pos": [
+        0,
+        0.065,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.032,
+        1.96
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.13,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.065,
+        0.955
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.032,
+        1.96
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "walkSurface": [
+      0,
+      0.176,
+      0
+    ]
+  },
+  "notes": "Walkable 2m x 2m structural triple-laminated skywalk glass floor panel with steel I-beam sub-grid and stainless spider mounts."
+}

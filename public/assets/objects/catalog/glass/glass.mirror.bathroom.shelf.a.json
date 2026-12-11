@@ -1,0 +1,244 @@
+{
+  "id": "glass.mirror.bathroom.shelf.a",
+  "label": "Bathroom Mirror with Glass Toiletry Shelf",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "bathroom",
+    "shelf",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.55,
+    0.72,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_silver_a",
+      "color": "#e6eff4",
+      "roughness": 0.05,
+      "metalness": 0.95
+    },
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#cdeae2",
+      "roughness": 0.06,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.42,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dce2e6",
+      "roughness": 0.18,
+      "metalness": 0.94
+    }
+  ],
+  "variants": [
+    {
+      "name": "chrome_clear",
+      "partColors": [
+        null,
+        "#cdeae2",
+        "#dce2e6"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        null,
+        "#b8d0d8",
+        "#2a2e32"
+      ]
+    },
+    {
+      "name": "brass_luxury",
+      "partColors": [
+        null,
+        "#cdeae2",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.62,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.4,
+        -0.068
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.014
+      ],
+      "pos": [
+        -0.22,
+        0.67,
+        -0.062
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.014
+      ],
+      "pos": [
+        -0.22,
+        0.13,
+        -0.062
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.01,
+        0.13
+      ],
+      "pos": [
+        0,
+        0.03,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.035,
+        0.04
+      ],
+      "pos": [
+        -0.18,
+        0.03,
+        -0.055
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.065,
+        0.06
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.035
+      ],
+      "pos": [
+        -0.22,
+        0.048,
+        0.06
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.62,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.4,
+        -0.068
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.01,
+        0.13
+      ],
+      "pos": [
+        0,
+        0.03,
+        0.005
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.62,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.4,
+        -0.068
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.36,
+      -0.075
+    ]
+  },
+  "notes": "Everyday Indian bathroom mirror (55x72cm) paired with a 10mm tempered glass toiletry shelf and chrome anti-fall guard rail."
+}

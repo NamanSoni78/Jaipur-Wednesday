@@ -1,0 +1,289 @@
+{
+  "id": "glass.window.pane.nightglow.a",
+  "label": "Warm-Lit Night Window Glass Set (120x150cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "emissive",
+    "night",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    1.5,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e6f2fa",
+      "roughness": 0.06,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#4a525a",
+      "roughness": 0.34,
+      "metalness": 0.82
+    },
+    {
+      "tex": "glass/pane_frosted_a",
+      "color": "#ffdfaa",
+      "roughness": 0.4,
+      "metalness": 0.0,
+      "emissive": "#ffb85c",
+      "emissiveIntensity": 2.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_tungsten",
+      "partColors": [
+        null,
+        "#4a525a",
+        "#ffdfaa"
+      ]
+    },
+    {
+      "name": "cool_tubelight",
+      "partColors": [
+        null,
+        "#c2cad0",
+        "#d8eeff"
+      ]
+    },
+    {
+      "name": "amber_diwali",
+      "partColors": [
+        null,
+        "#564336",
+        "#ffaa44"
+      ]
+    },
+    {
+      "name": "soft_cream",
+      "partColors": [
+        null,
+        "#e8e4da",
+        "#fff0cc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.5,
+        0.06
+      ],
+      "pos": [
+        -0.585,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.485,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.44,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.75,
+        0.004
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.14,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.75,
+        -0.022
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.44,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.75,
+        0.016
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.5,
+        0.06
+      ],
+      "pos": [
+        -0.585,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.485,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.44,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.75,
+        0.004
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.14,
+        1.44
+      ],
+      "pos": [
+        0,
+        0.75,
+        -0.022
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.44,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.75,
+        0.016
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.5,
+        0.06
+      ],
+      "pos": [
+        -0.585,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.44,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.75,
+        0.016
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.75,
+      0
+    ]
+  },
+  "notes": "Two-layer residential window glazing (120x150cm): clear single-sided front glass over a recessed warm-emissive interior diffuser plane so Part-2 facades show real interior glow through reflective glass at dusk/night."
+}

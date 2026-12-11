@@ -1,0 +1,471 @@
+{
+  "id": "glass.func.chai.glasses.a",
+  "label": "Tea-Stall Carrier of 6 Cutting-Chai Glasses",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "chai",
+    "street_food",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    0.16,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e8f4f6",
+      "roughness": 0.06,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.44,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8c0c6",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_steel_rack",
+      "partColors": [
+        "#e8f4f6",
+        "#b8c0c6"
+      ]
+    },
+    {
+      "name": "amber_chai_filled",
+      "partColors": [
+        "#d4985a",
+        "#b8c0c6"
+      ]
+    },
+    {
+      "name": "brass_rack",
+      "partColors": [
+        "#e8f4f6",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.008,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.004,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.008,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.055,
+        0.11
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        0.008,
+        0.22
+      ],
+      "pos": [
+        -0.17,
+        0.055,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.17,
+          0.055,
+          0
+        ],
+        [
+          -0.14,
+          0.135,
+          0
+        ],
+        [
+          0,
+          0.155,
+          0
+        ],
+        [
+          0.14,
+          0.135,
+          0
+        ],
+        [
+          0.17,
+          0.055,
+          0
+        ]
+      ],
+      "r": 0.005,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        -0.105,
+        0.052,
+        -0.055
+      ],
+      "seg": 8,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        -0.105,
+        0.052,
+        0.055
+      ],
+      "seg": 8,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.0,
+        0.052,
+        -0.055
+      ],
+      "seg": 8,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.0,
+        0.052,
+        0.055
+      ],
+      "seg": 8,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.105,
+        0.052,
+        -0.055
+      ],
+      "seg": 8,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.105,
+        0.052,
+        0.055
+      ],
+      "seg": 8,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.008,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.004,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        -0.105,
+        0.052,
+        -0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        -0.105,
+        0.052,
+        0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.0,
+        0.052,
+        -0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.0,
+        0.052,
+        0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.105,
+        0.052,
+        -0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.105,
+        0.052,
+        0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.008,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.004,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        -0.105,
+        0.052,
+        -0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        -0.105,
+        0.052,
+        0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.0,
+        0.052,
+        -0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.0,
+        0.052,
+        0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.105,
+        0.052,
+        -0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.023,
+        0.088
+      ],
+      "pos": [
+        0.105,
+        0.052,
+        0.055
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "base": [
+      0,
+      0,
+      0
+    ]
+  },
+  "notes": "Iconic Jaipur tapri wire carrier tray holding 6 faceted cutting-chai glasses (36x16x24cm). Reference: Sahu Chai / Gulab Ji Chaiwala, MI Road."
+}

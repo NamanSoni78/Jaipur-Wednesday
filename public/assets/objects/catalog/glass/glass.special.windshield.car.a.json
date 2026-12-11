@@ -1,0 +1,217 @@
+{
+  "id": "glass.special.windshield.car.a",
+  "label": "Car Laminated Front Windshield Glass (142x78cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "windshield",
+    "vehicle",
+    "class:default"
+  ],
+  "bbox": [
+    1.42,
+    0.78,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#d4eef4",
+      "roughness": 0.04,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.38,
+      "side": "front"
+    },
+    {
+      "color": "#202326",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "glass/pane_tinted_grey_a",
+      "color": "#324454",
+      "roughness": 0.06,
+      "metalness": 0.14,
+      "transparent": true,
+      "opacity": 0.68,
+      "side": "front"
+    }
+  ],
+  "variants": [
+    {
+      "name": "oem_clear_green",
+      "partColors": [
+        "#d4eef4",
+        "#202326",
+        "#324454"
+      ]
+    },
+    {
+      "name": "tinted_grey",
+      "partColors": [
+        "#a2b2be",
+        "#202326",
+        "#26303a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.84,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "rot": [
+        -28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.12,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.7,
+        -0.155
+      ],
+      "rot": [
+        -28,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.75,
+        -0.175
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.03,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.03,
+        0.17
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.84,
+        0.02
+      ],
+      "pos": [
+        -0.69,
+        0.39,
+        0
+      ],
+      "rot": [
+        -28,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.84,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "rot": [
+        -28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.12,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.7,
+        -0.155
+      ],
+      "rot": [
+        -28,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.84,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "rot": [
+        -28,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.39,
+      0
+    ]
+  },
+  "notes": "Standard Indian hatchback/sedan (Swift/Alto/Dzire scale) raked laminated front windshield glass (142x78cm) with black ceramic frit border and upper sun-tint strip."
+}

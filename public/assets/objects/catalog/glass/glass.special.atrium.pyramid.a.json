@@ -1,0 +1,221 @@
+{
+  "id": "glass.special.atrium.pyramid.a",
+  "label": "Pyramidal Glass Atrium Skylight Lantern (220x86cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "atrium",
+    "skylight",
+    "architectural",
+    "class:default"
+  ],
+  "bbox": [
+    2.2,
+    0.86,
+    2.2
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_sky_blue_a",
+      "color": "#d2ecff",
+      "roughness": 0.05,
+      "metalness": 0.16,
+      "transparent": true,
+      "opacity": 0.4,
+      "side": "front"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3a4046",
+      "roughness": 0.5,
+      "metalness": 0.68
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d8de",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_blue",
+      "partColors": [
+        "#d2ecff",
+        "#3a4046",
+        "#d0d8de"
+      ]
+    },
+    {
+      "name": "white_clear",
+      "partColors": [
+        "#e6f5fa",
+        "#eae6dc",
+        "#d0d8de"
+      ]
+    },
+    {
+      "name": "bronze_warm",
+      "partColors": [
+        "#dfcab4",
+        "#544236",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.06,
+        1.05
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.12,
+        2.0
+      ],
+      "pos": [
+        -1.05,
+        0.06,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        1.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "rot": [
+        0,
+        22.5,
+        0
+      ],
+      "seg": 8,
+      "capped": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.12,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.83,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.06,
+        1.05
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cone",
+      "size": [
+        1.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "rot": [
+        0,
+        22.5,
+        0
+      ],
+      "seg": 4,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.06,
+        1.05
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "cone",
+      "size": [
+        1.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "rot": [
+        0,
+        22.5,
+        0
+      ],
+      "seg": 4,
+      "capped": false,
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "base": [
+      0,
+      0,
+      0
+    ]
+  },
+  "notes": "Architectural 2.2m square pyramidal glass skylight lantern using a 4-sided glass pyramid cone with steel curb and apex cap."
+}

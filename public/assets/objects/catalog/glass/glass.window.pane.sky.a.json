@@ -1,0 +1,246 @@
+{
+  "id": "glass.window.pane.sky.a",
+  "label": "Sky-Reflective Blue Window Pane (120x150cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "reflective",
+    "modern",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    1.5,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_sky_blue_a",
+      "color": "#d4ecff",
+      "roughness": 0.06,
+      "metalness": 0.14,
+      "transparent": true,
+      "opacity": 0.45,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#4a525a",
+      "roughness": 0.34,
+      "metalness": 0.82
+    },
+    {
+      "color": "#282b2e",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sky_cobalt",
+      "partColors": [
+        "#c8e4ff",
+        "#4a525a",
+        null
+      ]
+    },
+    {
+      "name": "sky_cyan",
+      "partColors": [
+        "#bceef4",
+        "#c2cad0",
+        null
+      ]
+    },
+    {
+      "name": "sky_silver_blue",
+      "partColors": [
+        "#dce8f2",
+        "#32363b",
+        null
+      ]
+    },
+    {
+      "name": "sky_emerald",
+      "partColors": [
+        "#a8e0d2",
+        "#524136",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.5,
+        0.045
+      ],
+      "pos": [
+        -0.589,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.156,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.489,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.156,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        1.456,
+        0.0324
+      ],
+      "pos": [
+        -0.574,
+        0.75,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.008,
+        0.0324
+      ],
+      "pos": [
+        0,
+        1.474,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.008,
+        0.0324
+      ],
+      "pos": [
+        0,
+        0.026,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.44,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.5,
+        0.045
+      ],
+      "pos": [
+        -0.589,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.44,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.5,
+        0.045
+      ],
+      "pos": [
+        -0.589,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.44,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.75,
+      0
+    ]
+  },
+  "notes": "Modern Jaipur default sky-reflective Saint-Gobain style blue solar-control window pane (120x150cm). Ubiquitous across Malviya Nagar, Mansarovar, and Tonk Road apartments."
+}

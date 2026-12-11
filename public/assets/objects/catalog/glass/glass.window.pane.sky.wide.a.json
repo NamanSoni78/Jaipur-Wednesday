@@ -1,0 +1,275 @@
+{
+  "id": "glass.window.pane.sky.wide.a",
+  "label": "Sky-Reflective 3-Bay Window Pane (180x150cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "reflective",
+    "modern",
+    "wide",
+    "class:default"
+  ],
+  "bbox": [
+    1.8,
+    1.5,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_sky_blue_a",
+      "color": "#d4ecff",
+      "roughness": 0.06,
+      "metalness": 0.14,
+      "transparent": true,
+      "opacity": 0.45,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#3c4248",
+      "roughness": 0.34,
+      "metalness": 0.82
+    },
+    {
+      "color": "#282b2e",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "anodized_silver",
+      "partColors": [
+        null,
+        "#c2cad0",
+        null
+      ]
+    },
+    {
+      "name": "powder_white",
+      "partColors": [
+        null,
+        "#e8e4da",
+        null
+      ]
+    },
+    {
+      "name": "bronze_dark",
+      "partColors": [
+        null,
+        "#524136",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        null,
+        "#32363b",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.5,
+        0.05
+      ],
+      "pos": [
+        -0.889,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.756,
+        0.022,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.489,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.756,
+        0.022,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        1.456,
+        0.036
+      ],
+      "pos": [
+        -0.874,
+        0.75,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.008,
+        0.036
+      ],
+      "pos": [
+        0,
+        1.474,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        0.008,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.026,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.019799999999999998,
+        1.456,
+        0.046000000000000006
+      ],
+      "pos": [
+        -0.29266666666666663,
+        0.75,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.019799999999999998,
+        1.456,
+        0.046000000000000006
+      ],
+      "pos": [
+        0.29266666666666674,
+        0.75,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        1.44,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.5,
+        0.05
+      ],
+      "pos": [
+        -0.889,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        1.44,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.5,
+        0.05
+      ],
+      "pos": [
+        -0.889,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.74,
+        1.44,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.75,
+      0
+    ]
+  },
+  "notes": "Wide 180x150cm three-bay sky-reflective blue glazing unit with slim aluminum mullions for modern Jaipur residential balconies and offices."
+}

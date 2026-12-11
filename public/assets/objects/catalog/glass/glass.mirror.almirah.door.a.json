@@ -1,0 +1,207 @@
+{
+  "id": "glass.mirror.almirah.door.a",
+  "label": "Steel Almirah Mirrored Door Panel (50x185cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "almirah",
+    "door",
+    "furniture",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.5,
+    1.85,
+    0.08
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_silver_a",
+      "color": "#e6eff4",
+      "roughness": 0.05,
+      "metalness": 0.95
+    },
+    {
+      "tex": "glass/almirah_steel_a",
+      "color": "#7e8a92",
+      "roughness": 0.42,
+      "metalness": 0.58
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dce2e6",
+      "roughness": 0.18,
+      "metalness": 0.94
+    }
+  ],
+  "variants": [
+    {
+      "name": "godrej_grey",
+      "partColors": [
+        null,
+        "#7e8a92",
+        "#dce2e6"
+      ]
+    },
+    {
+      "name": "mint_green",
+      "partColors": [
+        null,
+        "#8eb29e",
+        "#dce2e6"
+      ]
+    },
+    {
+      "name": "maroon_bridal",
+      "partColors": [
+        null,
+        "#7c2e38",
+        "#d4b040"
+      ]
+    },
+    {
+      "name": "cream_beige",
+      "partColors": [
+        null,
+        "#d8cfb8",
+        "#dce2e6"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d48496",
+        "#dce2e6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        1.84,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        1.38,
+        0.012
+      ],
+      "pos": [
+        0,
+        1.0,
+        0.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.31,
+        1.35
+      ],
+      "pos": [
+        0,
+        1.0,
+        0.025
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.14,
+        0.012
+      ],
+      "pos": [
+        -0.2,
+        0.92,
+        0.022
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.09
+      ],
+      "pos": [
+        -0.2,
+        0.92,
+        0.034
+      ],
+      "seg": 6,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        1.84,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        1.38,
+        0.012
+      ],
+      "pos": [
+        0,
+        1.0,
+        0.018
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        1.84,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "hingeR": [
+      0.24,
+      0.92,
+      0
+    ]
+  },
+  "notes": "Iconic Indian Godrej-style powder-coated steel almirah door panel (50x185cm) with recessed full-length dressing mirror and chrome turn handle."
+}

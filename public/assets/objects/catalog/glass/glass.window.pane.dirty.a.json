@@ -1,0 +1,288 @@
+{
+  "id": "glass.window.pane.dirty.a",
+  "label": "Dusty Streaked Window Glass Pane (120x120cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "dirty",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    1.2,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_dirty_cutout",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.92,
+      "side": "front"
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#9c6b43",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4a4238",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_natural",
+      "partColors": [
+        null,
+        "#9c6b43",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "indigo_heritage",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        null,
+        "#e5dfd0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.589,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.156,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.189,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.156,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        1.156,
+        0.0324
+      ],
+      "pos": [
+        -0.574,
+        0.6,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.008,
+        0.0324
+      ],
+      "pos": [
+        0,
+        1.174,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.008,
+        0.0324
+      ],
+      "pos": [
+        0,
+        0.026,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.019799999999999998,
+        1.156,
+        0.0414
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.589,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.156,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.189,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.156,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.589,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.6,
+      0
+    ]
+  },
+  "notes": "Lived-in Jaipur dust-film & monsoon-grime streaked window glass (120x120cm) using SVG RGBA cutout alpha map over translucent glass. Reference: dusty old-city bazaar upper floors."
+}

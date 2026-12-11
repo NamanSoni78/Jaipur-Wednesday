@@ -1,0 +1,232 @@
+{
+  "id": "glass.mirror.bathroom.demist.a",
+  "label": "Backlit LED Demisting Bathroom Mirror (75x60cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "bathroom",
+    "emissive",
+    "modern",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.75,
+    0.6,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_demist_a",
+      "color": "#eef6fa",
+      "roughness": 0.06,
+      "metalness": 0.9
+    },
+    {
+      "color": "#fff5dc",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#ffe0a4",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#42484e",
+      "roughness": 0.18,
+      "metalness": 0.94
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_3000k",
+      "partColors": [
+        null,
+        "#fff5dc",
+        "#42484e"
+      ]
+    },
+    {
+      "name": "cool_6000k",
+      "partColors": [
+        null,
+        "#e2f4ff",
+        "#42484e"
+      ]
+    },
+    {
+      "name": "neutral_4000k",
+      "partColors": [
+        null,
+        "#f8f8f4",
+        "#b8c0c6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.51,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.008
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.022,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.582,
+        -0.004
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.022,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.018,
+        -0.004
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.56,
+        0.016
+      ],
+      "pos": [
+        -0.354,
+        0.3,
+        -0.004
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.59,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.004
+      ],
+      "pos": [
+        0,
+        0.08,
+        0.018
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.51,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.008
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.59,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.012
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.51,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.3,
+        -0.008
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.59,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.3,
+        0.012
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.3,
+      -0.022
+    ],
+    "lightEmit": [
+      0,
+      0.3,
+      0.02
+    ]
+  },
+  "notes": "Modern Jaipur hotel/apartment backlit LED demisting bathroom mirror (75x60cm) with glowing perimeter halo and touch sensor dot."
+}

@@ -1,0 +1,379 @@
+{
+  "id": "glass.showcase.jewelry.wall.a",
+  "label": "Wall-Mounted Lockable Jewelry Glass Case (100x85cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "showcase",
+    "jewelry",
+    "wall",
+    "commercial",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.85,
+    0.28
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e4f4fa",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.3,
+      "side": "front"
+    },
+    {
+      "tex": "glass/frame_sheesham_a",
+      "color": "#5c3620",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "glass/counter_velvet_a",
+      "color": "#822234",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "glass/frame_brass_ornate_a",
+      "color": "#c9a227",
+      "roughness": 0.28,
+      "metalness": 0.9
+    },
+    {
+      "color": "#fff4d8",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffcf88",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham_ruby",
+      "partColors": [
+        null,
+        "#5c3620",
+        "#822234",
+        "#c9a227",
+        null
+      ]
+    },
+    {
+      "name": "ivory_emerald",
+      "partColors": [
+        null,
+        "#eae4d6",
+        "#1c5e40",
+        "#c9a227",
+        null
+      ]
+    },
+    {
+      "name": "charcoal_cream",
+      "partColors": [
+        null,
+        "#2c3035",
+        "#e4dcc8",
+        "#d4b040",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.85,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.425,
+        -0.125
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.92,
+        0.77
+      ],
+      "pos": [
+        0,
+        0.425,
+        -0.108
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.85,
+        0.26
+      ],
+      "pos": [
+        -0.48,
+        0.425,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.83,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.008,
+        0.21
+      ],
+      "pos": [
+        0,
+        0.28,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.008,
+        0.21
+      ],
+      "pos": [
+        0,
+        0.56,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.77,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.425,
+        0.125
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.02
+      ],
+      "pos": [
+        0.4,
+        0.425,
+        0.132
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.014,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.8,
+        0.06
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.85,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.425,
+        -0.125
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.85,
+        0.26
+      ],
+      "pos": [
+        -0.48,
+        0.425,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.83,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.77,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.425,
+        0.125
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.85,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.425,
+        -0.125
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.85,
+        0.26
+      ],
+      "pos": [
+        -0.48,
+        0.425,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.83,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.04,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "mount": [
+      0,
+      0.425,
+      -0.14
+    ],
+    "lightEmit": [
+      0,
+      0.8,
+      0.06
+    ]
+  },
+  "notes": "Wall-mounted lockable Jaipur bangle/jewelry shadow-box display case (100x85x28cm) with velvet backer, 2 glass shelves, brass lock, and interior LED bar."
+}

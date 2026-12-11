@@ -1,0 +1,378 @@
+{
+  "id": "glass.window.pane.arched.a",
+  "label": "Mughal Arched Fanlight Glass Pane (100x140cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "arched",
+    "heritage",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    1.4,
+    0.05
+  ],
+  "materials": [
+    {
+      "tex": "glass/stained_jaali_b",
+      "color": "#ffffff",
+      "roughness": 0.12,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.72,
+      "side": "front"
+    },
+    {
+      "tex": "glass/frame_sheesham_a",
+      "color": "#6e4226",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "glass/frame_brass_ornate_a",
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham_brown",
+      "partColors": [
+        null,
+        "#6e4226",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d97b8f",
+        "#d4b040"
+      ]
+    },
+    {
+      "name": "sandstone",
+      "partColors": [
+        null,
+        "#c6a47c",
+        "#b08e30"
+      ]
+    },
+    {
+      "name": "white_heritage",
+      "partColors": [
+        null,
+        "#ebe4d6",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.46,
+          0.0
+        ],
+        [
+          0.46,
+          0.0
+        ],
+        [
+          0.46,
+          0.86
+        ],
+        [
+          0.42,
+          1.04
+        ],
+        [
+          0.3,
+          1.2
+        ],
+        [
+          0.14,
+          1.31
+        ],
+        [
+          0.0,
+          1.36
+        ],
+        [
+          -0.14,
+          1.31
+        ],
+        [
+          -0.3,
+          1.2
+        ],
+        [
+          -0.42,
+          1.04
+        ],
+        [
+          -0.46,
+          0.86
+        ]
+      ],
+      "depth": 0.012,
+      "pos": [
+        0,
+        0.02,
+        -0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        -0.48,
+        0.45,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.032,
+        0.042
+      ],
+      "pos": [
+        0,
+        0.88,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.84,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.046
+      ],
+      "pos": [
+        0,
+        0.88,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.46,
+          0.0
+        ],
+        [
+          0.46,
+          0.0
+        ],
+        [
+          0.46,
+          0.86
+        ],
+        [
+          0.42,
+          1.04
+        ],
+        [
+          0.3,
+          1.2
+        ],
+        [
+          0.14,
+          1.31
+        ],
+        [
+          0.0,
+          1.36
+        ],
+        [
+          -0.14,
+          1.31
+        ],
+        [
+          -0.3,
+          1.2
+        ],
+        [
+          -0.42,
+          1.04
+        ],
+        [
+          -0.46,
+          0.86
+        ]
+      ],
+      "depth": 0.012,
+      "pos": [
+        0,
+        0.02,
+        -0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        -0.48,
+        0.45,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.04,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.032,
+        0.042
+      ],
+      "pos": [
+        0,
+        0.88,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.46,
+          0.0
+        ],
+        [
+          0.46,
+          0.0
+        ],
+        [
+          0.46,
+          0.86
+        ],
+        [
+          0.42,
+          1.04
+        ],
+        [
+          0.3,
+          1.2
+        ],
+        [
+          0.14,
+          1.31
+        ],
+        [
+          0.0,
+          1.36
+        ],
+        [
+          -0.14,
+          1.31
+        ],
+        [
+          -0.3,
+          1.2
+        ],
+        [
+          -0.42,
+          1.04
+        ],
+        [
+          -0.46,
+          0.86
+        ]
+      ],
+      "depth": 0.012,
+      "pos": [
+        0,
+        0.02,
+        -0.006
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.7,
+      0
+    ]
+  },
+  "notes": "Pointed Mughal/Rajput arched stained-glass window pane (100x140cm) using extruded arch silhouette + timber stiles and brass springline rosette. Reference: City Palace & Amer haveli fanlights."
+}

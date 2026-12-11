@@ -1,0 +1,338 @@
+{
+  "id": "glass.showcase.optician.case.a",
+  "label": "Optician & Watch Shop Stepped Glass Showcase (120x105cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "showcase",
+    "commercial",
+    "shop",
+    "emissive",
+    "class:detail"
+  ],
+  "bbox": [
+    1.2,
+    1.05,
+    0.52
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#eef8fc",
+      "roughness": 0.04,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.28,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#343a40",
+      "roughness": 0.36,
+      "metalness": 0.78
+    },
+    {
+      "tex": "glass/counter_marble_a",
+      "color": "#f2f0ec",
+      "roughness": 0.3,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d8de",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "color": "#eef8ff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#d8f0ff",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_white",
+      "partColors": [
+        null,
+        "#343a40",
+        "#f2f0ec",
+        "#d0d8de",
+        null
+      ]
+    },
+    {
+      "name": "white_modern",
+      "partColors": [
+        null,
+        "#e8e4dc",
+        "#f6f4f0",
+        "#d0d8de",
+        null
+      ]
+    },
+    {
+      "name": "wood_ivory",
+      "partColors": [
+        null,
+        "#8e623c",
+        "#f2f0ec",
+        "#c9a227",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.58,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.29,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.02,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.59,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.05,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.625,
+        0.14
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.11,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.655,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.17,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.685,
+        -0.14
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.46,
+        0.018
+      ],
+      "pos": [
+        -0.588,
+        0.81,
+        0.248
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.46,
+        0.018
+      ],
+      "pos": [
+        -0.588,
+        0.81,
+        -0.248
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.66,
+        -0.254
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.014,
+        0.022
+      ],
+      "pos": [
+        0,
+        1.02,
+        0.2
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.46,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.8099999999999999,
+        0.245
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        0.46,
+        0.48
+      ],
+      "pos": [
+        -0.585,
+        0.8099999999999999,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.01,
+        0.5
+      ],
+      "pos": [
+        0,
+        1.0350000000000001,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.46,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.8099999999999999,
+        -0.245
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.58,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.29,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.58,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.29,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.46,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.81,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "counterTop": [
+      0,
+      1.05,
+      0
+    ],
+    "lightEmit": [
+      0,
+      1.02,
+      0.2
+    ]
+  },
+  "notes": "Commercial optician / watch-shop glass showcase counter (120x105x52cm) with 3-step display risers, rear lock, and cool-white display LED."
+}

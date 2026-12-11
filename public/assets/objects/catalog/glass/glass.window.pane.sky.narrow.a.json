@@ -1,0 +1,246 @@
+{
+  "id": "glass.window.pane.sky.narrow.a",
+  "label": "Sky-Reflective Narrow Window Pane (60x120cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "reflective",
+    "narrow",
+    "class:default"
+  ],
+  "bbox": [
+    0.6,
+    1.2,
+    0.04
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_sky_blue_a",
+      "color": "#d4ecff",
+      "roughness": 0.06,
+      "metalness": 0.14,
+      "transparent": true,
+      "opacity": 0.45,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#4a525a",
+      "roughness": 0.34,
+      "metalness": 0.82
+    },
+    {
+      "color": "#282b2e",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "anodized_silver",
+      "partColors": [
+        null,
+        "#c2cad0",
+        null
+      ]
+    },
+    {
+      "name": "powder_white",
+      "partColors": [
+        null,
+        "#e8e4da",
+        null
+      ]
+    },
+    {
+      "name": "bronze_dark",
+      "partColors": [
+        null,
+        "#524136",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        null,
+        "#32363b",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.04
+      ],
+      "pos": [
+        -0.289,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5559999999999999,
+        0.022,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.189,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5559999999999999,
+        0.022,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        1.156,
+        0.0288
+      ],
+      "pos": [
+        -0.27399999999999997,
+        0.6,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5399999999999999,
+        0.008,
+        0.0288
+      ],
+      "pos": [
+        0,
+        1.174,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5399999999999999,
+        0.008,
+        0.0288
+      ],
+      "pos": [
+        0,
+        0.026,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5399999999999999,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.04
+      ],
+      "pos": [
+        -0.289,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5399999999999999,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.04
+      ],
+      "pos": [
+        -0.289,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5399999999999999,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.6,
+      0
+    ]
+  },
+  "notes": "Narrow 60x120cm sky-reflective blue stairwell/corridor glazing pane for Jaipur multi-storey flats."
+}

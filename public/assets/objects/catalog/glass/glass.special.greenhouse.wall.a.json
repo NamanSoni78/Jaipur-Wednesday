@@ -1,0 +1,266 @@
+{
+  "id": "glass.special.greenhouse.wall.a",
+  "label": "Greenhouse Modular Glass Wall Panel (200x220cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "greenhouse",
+    "architectural",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    2.2,
+    0.1
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e4f6ea",
+      "roughness": 0.08,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.38,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c2cac6",
+      "roughness": 0.36,
+      "metalness": 0.78
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3a5a42",
+      "roughness": 0.5,
+      "metalness": 0.68
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver_alu",
+      "partColors": [
+        "#e4f6ea",
+        "#c2cac6",
+        "#3a5a42"
+      ]
+    },
+    {
+      "name": "botanical_green",
+      "partColors": [
+        "#e4f6ea",
+        "#3a5a42",
+        "#2c4632"
+      ]
+    },
+    {
+      "name": "colonial_white",
+      "partColors": [
+        "#eef6f0",
+        "#eae6dc",
+        "#d4cfc4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.28,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.92,
+        0.08
+      ],
+      "pos": [
+        -0.975,
+        1.24,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.175,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.88,
+        0.05
+      ],
+      "pos": [
+        -0.32,
+        1.22,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.028,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.028,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.54,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        1.88,
+        0.01
+      ],
+      "pos": [
+        0,
+        1.22,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.28,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.92,
+        0.08
+      ],
+      "pos": [
+        -0.975,
+        1.24,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.175,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        1.88,
+        0.01
+      ],
+      "pos": [
+        0,
+        1.22,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.28,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        1.88,
+        0.01
+      ],
+      "pos": [
+        0,
+        1.22,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0,
+      0,
+      0
+    ]
+  },
+  "notes": "Modular 200x220cm nursery greenhouse glass wall bay with 3x3 aluminum glazing grid and dwarf kick-base."
+}

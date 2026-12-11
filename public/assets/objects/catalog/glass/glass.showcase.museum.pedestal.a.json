@@ -1,0 +1,314 @@
+{
+  "id": "glass.showcase.museum.pedestal.a",
+  "label": "Museum Artifact Glass Vitrine Pedestal (70x165cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "showcase",
+    "museum",
+    "heritage",
+    "emissive",
+    "class:detail"
+  ],
+  "bbox": [
+    0.7,
+    1.65,
+    0.7
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#eef8fc",
+      "roughness": 0.04,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.26,
+      "side": "front"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#c8bfae",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#2a2e34",
+      "roughness": 0.36,
+      "metalness": 0.78
+    },
+    {
+      "color": "#fff5de",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffdfaa",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "sandstone_plinth",
+      "partColors": [
+        null,
+        "#c8bfae",
+        "#2a2e34",
+        null
+      ]
+    },
+    {
+      "name": "charcoal_gallery",
+      "partColors": [
+        null,
+        "#32363c",
+        "#1e2024",
+        null
+      ]
+    },
+    {
+      "name": "ivory_palace",
+      "partColors": [
+        null,
+        "#e8e2d4",
+        "#c9a227",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.82,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.41,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.03,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.835,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.89,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        0,
+        1.62,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.015,
+        0.46
+      ],
+      "pos": [
+        0,
+        1.585,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.74,
+        0.012
+      ],
+      "pos": [
+        -0.33,
+        1.22,
+        0.33
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.74,
+        0.012
+      ],
+      "pos": [
+        -0.33,
+        1.22,
+        -0.33
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.67,
+        0.74,
+        0.01
+      ],
+      "pos": [
+        0,
+        1.22,
+        0.33
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        0.74,
+        0.65
+      ],
+      "pos": [
+        -0.33,
+        1.22,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.67,
+        0.01,
+        0.67
+      ],
+      "pos": [
+        0,
+        1.585,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.67,
+        0.74,
+        0.01
+      ],
+      "pos": [
+        0,
+        1.22,
+        -0.33
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.82,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.41,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.85,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.67,
+        0.74,
+        0.67
+      ],
+      "pos": [
+        0,
+        1.22,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.06,
+        0.7
+      ],
+      "pos": [
+        0,
+        1.62,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0,
+      0,
+      0
+    ],
+    "artifact": [
+      0,
+      0.93,
+      0
+    ],
+    "lightEmit": [
+      0,
+      1.58,
+      0
+    ]
+  },
+  "notes": "Museum glass vitrine on sandstone plinth (70x165x70cm) with overhead diffused light canopy. Reference: Albert Hall Museum & City Palace Museum, Jaipur."
+}

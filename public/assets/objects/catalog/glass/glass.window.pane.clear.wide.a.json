@@ -1,0 +1,288 @@
+{
+  "id": "glass.window.pane.clear.wide.a",
+  "label": "Clear Twin-Bay Window Glass Pane (150x120cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "clear",
+    "wide",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    1.2,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e4f4fa",
+      "roughness": 0.06,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.32,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8c0c6",
+      "roughness": 0.34,
+      "metalness": 0.82
+    },
+    {
+      "color": "#282b2e",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_ice",
+      "partColors": [
+        "#e4f4fa",
+        "#c2cad0",
+        null
+      ]
+    },
+    {
+      "name": "aqua_green",
+      "partColors": [
+        "#bce4da",
+        "#b0b8be",
+        null
+      ]
+    },
+    {
+      "name": "cool_blue",
+      "partColors": [
+        "#b8daf4",
+        "#32363b",
+        null
+      ]
+    },
+    {
+      "name": "warm_champagne",
+      "partColors": [
+        "#eee0cc",
+        "#524136",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.739,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.456,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.189,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.456,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        1.156,
+        0.0324
+      ],
+      "pos": [
+        -0.724,
+        0.6,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.008,
+        0.0324
+      ],
+      "pos": [
+        0,
+        1.174,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.008,
+        0.0324
+      ],
+      "pos": [
+        0,
+        0.026,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.019799999999999998,
+        1.156,
+        0.0414
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.739,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.456,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.189,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.456,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.045
+      ],
+      "pos": [
+        -0.739,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        1.14,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.6,
+      0
+    ]
+  },
+  "notes": "Standard 150x120cm twin-bay clear window glazing set with center mullion bar for Jaipur apartment living-room openings."
+}

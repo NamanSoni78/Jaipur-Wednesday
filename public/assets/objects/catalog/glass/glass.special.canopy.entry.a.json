@@ -1,0 +1,222 @@
+{
+  "id": "glass.special.canopy.entry.a",
+  "label": "Cantilevered Glass Entrance Rain Canopy (220x115cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "special",
+    "canopy",
+    "exterior",
+    "commercial",
+    "architectural",
+    "class:default"
+  ],
+  "bbox": [
+    2.2,
+    0.65,
+    1.15
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#d2eef6",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.38,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d8de",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_ss",
+      "partColors": [
+        "#d2eef6",
+        "#d0d8de"
+      ]
+    },
+    {
+      "name": "sky_blue_ss",
+      "partColors": [
+        "#a8d8f8",
+        "#d0d8de"
+      ]
+    },
+    {
+      "name": "smoked_charcoal",
+      "partColors": [
+        "#8494a2",
+        "#32383e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.12,
+        -0.54
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.18,
+        0.018,
+        1.12
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.0
+      ],
+      "rot": [
+        5,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.03
+      ],
+      "pos": [
+        -0.76,
+        0.58,
+        -0.54
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.76,
+          0.58,
+          -0.53
+        ],
+        [
+          -0.76,
+          0.08,
+          0.32
+        ]
+      ],
+      "r": 0.011,
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.036
+      ],
+      "pos": [
+        -0.76,
+        0.07,
+        0.32
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.12,
+        -0.54
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.18,
+        0.018,
+        1.12
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.0
+      ],
+      "rot": [
+        5,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.12,
+        -0.54
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.18,
+        0.018,
+        1.12
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.0
+      ],
+      "rot": [
+        5,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "wallMount": [
+      0,
+      0.12,
+      -0.56
+    ]
+  },
+  "notes": "Modern cantilevered 2.2m x 1.15m laminated glass building-entrance rain canopy suspended by stainless steel spider tension rods."
+}

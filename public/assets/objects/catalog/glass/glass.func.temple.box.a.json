@@ -1,0 +1,283 @@
+{
+  "id": "glass.func.temple.box.a",
+  "label": "Temple Glass & Brass Offering Box (Daan-Patra)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "temple",
+    "religious",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    0.52,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#eef6fa",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "front"
+    },
+    {
+      "tex": "glass/frame_brass_ornate_a",
+      "color": "#c9a227",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#b83024",
+      "roughness": 0.52,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "brass_vermilion",
+      "partColors": [
+        null,
+        "#c9a227",
+        "#b83024"
+      ]
+    },
+    {
+      "name": "brass_saffron",
+      "partColors": [
+        null,
+        "#c9a227",
+        "#d97a20"
+      ]
+    },
+    {
+      "name": "steel_maroon",
+      "partColors": [
+        null,
+        "#c4ccd2",
+        "#7a222c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.022,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.508,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.42,
+        0.022
+      ],
+      "pos": [
+        -0.198,
+        0.26,
+        0.158
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.42,
+        0.022
+      ],
+      "pos": [
+        -0.198,
+        0.26,
+        -0.158
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.06,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.44,
+        0.172
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.41,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.26,
+        0.16
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        0.41,
+        0.3
+      ],
+      "pos": [
+        -0.198,
+        0.26,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.41,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.26,
+        0.16
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        0.41,
+        0.3
+      ],
+      "pos": [
+        -0.198,
+        0.26,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.05,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "slot": [
+      0,
+      0.52,
+      0
+    ]
+  },
+  "notes": "Jaipur mandir tabletop transparent glass-and-brass donation box (daan-patra, 42x52x34cm) with top offering slot and front padlock hasp."
+}

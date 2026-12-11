@@ -1,0 +1,212 @@
+{
+  "id": "glass.func.block.run.a",
+  "label": "Glass Block Wall Run 6x3 (120x60cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "block",
+    "wall",
+    "architectural",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    0.6,
+    0.09
+  ],
+  "materials": [
+    {
+      "tex": "glass/glass_block_a",
+      "color": "#d8eef4",
+      "roughness": 0.14,
+      "metalness": 0.06,
+      "transparent": true,
+      "opacity": 0.64,
+      "side": "front"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d6d8d4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_white_grout",
+      "partColors": [
+        "#d8eef4",
+        "#d6d8d4"
+      ]
+    },
+    {
+      "name": "blue_blocks",
+      "partColors": [
+        "#94d4e8",
+        "#d6d8d4"
+      ]
+    },
+    {
+      "name": "jaipur_pink_surround",
+      "partColors": [
+        "#d8eef4",
+        "#d97b8f"
+      ]
+    },
+    {
+      "name": "amber_blocks",
+      "partColors": [
+        "#e8c488",
+        "#d6d8d4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.6,
+        0.09
+      ],
+      "pos": [
+        -0.585,
+        0.3,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.03,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.585,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.03,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.54,
+        0.076
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          3
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.6,
+        0.09
+      ],
+      "pos": [
+        -0.585,
+        0.3,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.54,
+        0.076
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.6,
+        0.09
+      ],
+      "pos": [
+        -0.585,
+        0.3,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.54,
+        0.076
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          3
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.3,
+      0
+    ]
+  },
+  "notes": "Horizontal 6x3 glass-block partition/clerestory wall run (120x60cm) using UV-tiled glass_block_a inside a mortar surround."
+}

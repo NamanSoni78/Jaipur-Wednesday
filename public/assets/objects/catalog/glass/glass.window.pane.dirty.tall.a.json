@@ -1,0 +1,260 @@
+{
+  "id": "glass.window.pane.dirty.tall.a",
+  "label": "Dusty Haveli Casement Glass Pane (90x150cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "window",
+    "pane",
+    "dirty",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.9,
+    1.5,
+    0.045
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_dirty_cutout",
+      "color": "#ebe0cc",
+      "roughness": 0.25,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.92,
+      "side": "front"
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#8a5a38",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#3b3026",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_natural",
+      "partColors": [
+        null,
+        "#9c6b43",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "indigo_heritage",
+      "partColors": [
+        null,
+        "#33527a",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        null,
+        "#e5dfd0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.5,
+        0.045
+      ],
+      "pos": [
+        -0.439,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.856,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.489,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.856,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        1.456,
+        0.0324
+      ],
+      "pos": [
+        -0.424,
+        0.75,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.008,
+        0.0324
+      ],
+      "pos": [
+        0,
+        1.474,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.008,
+        0.0324
+      ],
+      "pos": [
+        0,
+        0.026,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.856,
+        0.019799999999999998,
+        0.0414
+      ],
+      "pos": [
+        0,
+        1.12,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.44,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.5,
+        0.045
+      ],
+      "pos": [
+        -0.439,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.44,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.5,
+        0.045
+      ],
+      "pos": [
+        -0.439,
+        0.75,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.44,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "center": [
+      0,
+      0.75,
+      0
+    ]
+  },
+  "notes": "Tall 90x150cm dusty old-city timber-beaded casement pane with weathered wood sash and transom bar."
+}

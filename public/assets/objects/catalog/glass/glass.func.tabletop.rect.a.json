@@ -1,0 +1,221 @@
+{
+  "id": "glass.func.tabletop.rect.a",
+  "label": "Beveled Tempered Glass Coffee Table Top (120x70cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "functional",
+    "tabletop",
+    "furniture",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    0.04,
+    0.7
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#ccece4",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.44,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d0d8de",
+      "roughness": 0.22,
+      "metalness": 0.92
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_green_edge",
+      "partColors": [
+        "#ccece4",
+        "#d0d8de"
+      ]
+    },
+    {
+      "name": "smoked_grey",
+      "partColors": [
+        "#7e8c98",
+        "#343a40"
+      ]
+    },
+    {
+      "name": "tinted_bronze",
+      "partColors": [
+        "#b48c6e",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.012
+      ],
+      "pos": [
+        -0.46,
+        0.006,
+        0.24
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.012
+      ],
+      "pos": [
+        -0.46,
+        0.006,
+        -0.24
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.014,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.019,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.006,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.029,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.012
+      ],
+      "pos": [
+        -0.46,
+        0.006,
+        0.24
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.014,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.019,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.006,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.029,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.012
+      ],
+      "pos": [
+        -0.46,
+        0.006,
+        0.24
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.014,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.019,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.006,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.029,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "surface": [
+      0,
+      0.032,
+      0
+    ]
+  },
+  "notes": "Drop-on 12mm tempered glass coffee tabletop (120x70cm) with 4 stainless rubber-suction spacer pucks."
+}

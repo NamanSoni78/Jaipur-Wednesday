@@ -1,0 +1,259 @@
+{
+  "id": "glass.showcase.terrarium.wardian.a",
+  "label": "Pitched-Roof Wardian Glass Terrarium (42x52cm)",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "showcase",
+    "terrarium",
+    "decor",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    0.52,
+    0.32
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#e4f6fa",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#2a2e32",
+      "roughness": 0.36,
+      "metalness": 0.78
+    },
+    {
+      "tex": "glass/terrarium_soil_a",
+      "color": "#a8b498",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "matte_black",
+      "partColors": [
+        null,
+        "#2a2e32",
+        "#a8b498"
+      ]
+    },
+    {
+      "name": "antique_brass",
+      "partColors": [
+        null,
+        "#c9a227",
+        "#a8b498"
+      ]
+    },
+    {
+      "name": "colonial_white",
+      "partColors": [
+        null,
+        "#eae6dc",
+        "#9cb08c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.26,
+        0.012
+      ],
+      "pos": [
+        -0.2,
+        0.21,
+        0.15
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.26,
+        0.012
+      ],
+      "pos": [
+        -0.2,
+        0.21,
+        -0.15
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.505,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.26,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.21,
+        0.152
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.006,
+        0.26,
+        0.3
+      ],
+      "pos": [
+        -0.202,
+        0.21,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.006,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.425,
+        0.08
+      ],
+      "rot": [
+        46,
+        0,
+        0
+      ],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.06,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "base": [
+      0,
+      0,
+      0
+    ]
+  },
+  "notes": "Victorian/Wardian house-shaped pitched-roof glass terrarium (42x52x32cm) with dark metal frame and moss soil bed."
+}

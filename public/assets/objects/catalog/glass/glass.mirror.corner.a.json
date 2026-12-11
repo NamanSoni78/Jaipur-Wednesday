@@ -1,0 +1,319 @@
+{
+  "id": "glass.mirror.corner.a",
+  "label": "Corner Wall Mirror with Triangular Shelf",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "mirror",
+    "corner",
+    "bathroom",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.5,
+    0.8,
+    0.38
+  ],
+  "materials": [
+    {
+      "tex": "glass/mirror_silver_a",
+      "color": "#e6eff4",
+      "roughness": 0.05,
+      "metalness": 0.95
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#8c5c38",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#cdeae2",
+      "roughness": 0.06,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.42,
+      "side": "front"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#dce2e6",
+      "roughness": 0.18,
+      "metalness": 0.94
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_corner",
+      "partColors": [
+        null,
+        "#8c5c38",
+        null,
+        "#dce2e6"
+      ]
+    },
+    {
+      "name": "white_corner",
+      "partColors": [
+        null,
+        "#eae6dc",
+        null,
+        "#dce2e6"
+      ]
+    },
+    {
+      "name": "walnut_corner",
+      "partColors": [
+        null,
+        "#563826",
+        null,
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0.0
+        ],
+        [
+          0.24,
+          0.0
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "depth": 0.025,
+      "pos": [
+        0,
+        0.77,
+        0.09
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0.0
+        ],
+        [
+          0.24,
+          0.0
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "depth": 0.025,
+      "pos": [
+        0,
+        0.06,
+        0.09
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.7,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.43,
+        0.09
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.64
+      ],
+      "pos": [
+        0,
+        0.43,
+        0.103
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.01,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.13
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        -0.15,
+        0.04,
+        0.1
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0.0
+        ],
+        [
+          0.24,
+          0.0
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "depth": 0.025,
+      "pos": [
+        0,
+        0.77,
+        0.09
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0.0
+        ],
+        [
+          0.24,
+          0.0
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "depth": 0.025,
+      "pos": [
+        0,
+        0.06,
+        0.09
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.7,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.43,
+        0.09
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.24,
+          0.0
+        ],
+        [
+          0.24,
+          0.0
+        ],
+        [
+          0.0,
+          0.24
+        ]
+      ],
+      "depth": 0.025,
+      "pos": [
+        0,
+        0.77,
+        0.09
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.7,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.43,
+        0.09
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "corner": [
+      0,
+      0.4,
+      -0.14
+    ]
+  },
+  "notes": "Space-saving corner-mounted washbasin/entryway mirror (50x80cm) with triangular corner carcass and front glass toiletry ledge."
+}

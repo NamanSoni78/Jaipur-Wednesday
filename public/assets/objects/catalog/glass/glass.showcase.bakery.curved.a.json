@@ -1,0 +1,378 @@
+{
+  "id": "glass.showcase.bakery.curved.a",
+  "label": "Mithai & Bakery Curved-Front Glass Display Case",
+  "category": "glass",
+  "tags": [
+    "glass",
+    "showcase",
+    "bakery",
+    "mithai",
+    "commercial",
+    "jaipur",
+    "emissive",
+    "class:detail"
+  ],
+  "bbox": [
+    1.5,
+    1.26,
+    0.74
+  ],
+  "materials": [
+    {
+      "tex": "glass/pane_clear_a",
+      "color": "#eef8fc",
+      "roughness": 0.05,
+      "metalness": 0.08,
+      "transparent": true,
+      "opacity": 0.28,
+      "side": "front"
+    },
+    {
+      "tex": "glass/bakery_wood_a",
+      "color": "#b88248",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#cfd6dc",
+      "roughness": 0.22,
+      "metalness": 0.92
+    },
+    {
+      "color": "#fff2cc",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffc86a",
+      "emissiveIntensity": 2.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "honey_wood_ss",
+      "partColors": [
+        null,
+        "#b88248",
+        "#cfd6dc",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_halwai",
+      "partColors": [
+        null,
+        "#d47c8e",
+        "#cfd6dc",
+        null
+      ]
+    },
+    {
+      "name": "maroon_royal",
+      "partColors": [
+        null,
+        "#7a2a32",
+        "#c9a227",
+        null
+      ]
+    },
+    {
+      "name": "modern_charcoal",
+      "partColors": [
+        null,
+        "#2c3238",
+        "#cfd6dc",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.56,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.28,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.16,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.36
+      ],
+      "mat": 2
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.36,
+          0
+        ],
+        [
+          0.36,
+          0
+        ],
+        [
+          0.35,
+          0.22
+        ],
+        [
+          0.27,
+          0.44
+        ],
+        [
+          0.14,
+          0.62
+        ],
+        [
+          -0.04,
+          0.69
+        ],
+        [
+          -0.36,
+          0.69
+        ]
+      ],
+      "depth": 0.03,
+      "pos": [
+        -0.745,
+        0.56,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.02,
+        0.56
+      ],
+      "pos": [
+        0,
+        0.6,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.016,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.82,
+        -0.06
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.016,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.04,
+        -0.12
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.24,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.68,
+        0.35
+      ],
+      "rot": [
+        -8,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.25,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.9,
+        0.29
+      ],
+      "rot": [
+        -28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.24,
+        0.01
+      ],
+      "pos": [
+        0,
+        1.11,
+        0.16
+      ],
+      "rot": [
+        -52,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.01,
+        0.34
+      ],
+      "pos": [
+        0,
+        1.24,
+        -0.18
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.66,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.9,
+        -0.35
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        0,
+        1.22,
+        -0.08
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.38,
+        0.012,
+        0.02
+      ],
+      "pos": [
+        0,
+        1.02,
+        -0.02
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.56,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.28,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.56,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.28,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.68,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.9,
+        -0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "floor": [
+      0,
+      0,
+      0
+    ],
+    "lightEmit": [
+      0,
+      1.22,
+      -0.08
+    ]
+  },
+  "notes": "Iconic Jaipur halwai/bakery curved-front refrigerated glass mithai display showcase (150x126x74cm, LMB / Rawat / Kanji Sweets style) with 3-facet curved front glass, 3 tiered SS trays, and warm LED strips."
+}
