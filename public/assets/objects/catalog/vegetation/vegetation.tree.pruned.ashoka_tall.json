@@ -1,0 +1,334 @@
+{
+  "id": "vegetation.tree.pruned.ashoka_tall",
+  "label": "Tall Columnar Ashoka Tree (7.2m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "pruned",
+    "exterior",
+    "street",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.546,
+    6.342,
+    2.294
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        null,
+        "#a5c998",
+        "#a5c998"
+      ]
+    },
+    {
+      "name": "dusty_median",
+      "partColors": [
+        null,
+        "#c9c496",
+        "#c9c496"
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        null,
+        "#bad9a8",
+        "#bad9a8"
+      ]
+    },
+    {
+      "name": "summer_dry",
+      "partColors": [
+        null,
+        "#d4c38a",
+        "#d4c38a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        1.6
+      ],
+      "pos": [
+        0,
+        0.8,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.66,
+        4.76
+      ],
+      "pos": [
+        0,
+        3.952,
+        0
+      ],
+      "seg": 9,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.38,
+        4.299
+      ],
+      "pos": [
+        0.037,
+        3.483,
+        0.075
+      ],
+      "rot": [
+        2.297,
+        0,
+        0.961
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.406,
+        4.718
+      ],
+      "pos": [
+        0.035,
+        3.528,
+        0.029
+      ],
+      "rot": [
+        2.611,
+        90,
+        -7.67
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.399,
+        4.241
+      ],
+      "pos": [
+        -0.033,
+        3.581,
+        -0.05
+      ],
+      "rot": [
+        -9.45,
+        45,
+        -0.005
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.461,
+        4.643
+      ],
+      "pos": [
+        0.0,
+        3.614,
+        -0.009
+      ],
+      "rot": [
+        13.981,
+        135,
+        -4.692
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.17,
+        1.17
+      ],
+      "pos": [
+        0.0,
+        4.902,
+        0.0
+      ],
+      "rot": [
+        78,
+        80,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.879,
+        3.665
+      ],
+      "pos": [
+        0.384,
+        3.947,
+        0.068
+      ],
+      "rot": [
+        -8.497,
+        127,
+        -2.373
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        1.6
+      ],
+      "pos": [
+        0,
+        0.8,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.66,
+        4.76
+      ],
+      "pos": [
+        0,
+        3.952,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        4.592
+      ],
+      "pos": [
+        0.0,
+        3.728,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.44,
+        4.408
+      ],
+      "pos": [
+        0.0,
+        3.728,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        1.6
+      ],
+      "pos": [
+        0,
+        0.8,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        4.76
+      ],
+      "pos": [
+        0.0,
+        3.84,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.44,
+        4.57
+      ],
+      "pos": [
+        0.0,
+        3.84,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Mature 7.2m columnar Ashoka lining Jaipur villa boundaries and school compounds."
+}

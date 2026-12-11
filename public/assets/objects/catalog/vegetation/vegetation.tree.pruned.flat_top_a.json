@@ -1,0 +1,350 @@
+{
+  "id": "vegetation.tree.pruned.flat_top_a",
+  "label": "Flat-Top Pruned Median Tree (4.5m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "pruned",
+    "exterior",
+    "street",
+    "class:vegetation"
+  ],
+  "bbox": [
+    3.36,
+    4.662,
+    2.873
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#ebe5d8",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#b84a39",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        null,
+        "#a5c998",
+        "#a5c998",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_median",
+      "partColors": [
+        null,
+        "#c9c496",
+        "#c9c496",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        null,
+        "#bad9a8",
+        "#bad9a8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "summer_dry",
+      "partColors": [
+        null,
+        "#d4c38a",
+        "#d4c38a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        1.15
+      ],
+      "pos": [
+        0,
+        0.575,
+        0
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.12,
+        0.14
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.11,
+        1.25
+      ],
+      "pos": [
+        0,
+        1.775,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.144,
+        0.884,
+        1.296
+      ],
+      "pos": [
+        0,
+        3.156,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.437,
+        1.849
+      ],
+      "pos": [
+        -0.103,
+        3.101,
+        -0.046
+      ],
+      "rot": [
+        -13.473,
+        0,
+        4.61
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.514,
+        1.85
+      ],
+      "pos": [
+        0.062,
+        3.072,
+        -0.147
+      ],
+      "rot": [
+        -2.235,
+        90,
+        3.648
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.456,
+        1.819
+      ],
+      "pos": [
+        0.104,
+        3.182,
+        0.153
+      ],
+      "rot": [
+        2.717,
+        45,
+        -0.424
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.562,
+        1.846
+      ],
+      "pos": [
+        0.104,
+        3.182,
+        -0.025
+      ],
+      "rot": [
+        -10.218,
+        135,
+        5.215
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.028,
+        2.028
+      ],
+      "pos": [
+        0.0,
+        3.66,
+        0.0
+      ],
+      "rot": [
+        78,
+        52,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.793,
+        1.419
+      ],
+      "pos": [
+        0.706,
+        3.401,
+        0.049
+      ],
+      "rot": [
+        -12.728,
+        4,
+        -6.073
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        2.4
+      ],
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        1.144,
+        0.884,
+        1.296
+      ],
+      "pos": [
+        0,
+        3.156,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        2.4
+      ],
+      "pos": [
+        0,
+        1.2,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.6,
+        1.8
+      ],
+      "pos": [
+        0.0,
+        3.156,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.496,
+        1.728
+      ],
+      "pos": [
+        0.0,
+        3.156,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Flat-sheared municipal median tree trimmed under streetlights."
+}

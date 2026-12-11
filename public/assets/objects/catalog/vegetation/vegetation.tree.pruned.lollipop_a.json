@@ -1,0 +1,332 @@
+{
+  "id": "vegetation.tree.pruned.lollipop_a",
+  "label": "Roadside Lollipop Pruned Tree (4.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "pruned",
+    "exterior",
+    "street",
+    "class:vegetation"
+  ],
+  "bbox": [
+    2.394,
+    4.742,
+    2.38
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        null,
+        "#a5c998",
+        "#a5c998"
+      ]
+    },
+    {
+      "name": "dusty_median",
+      "partColors": [
+        null,
+        "#c9c496",
+        "#c9c496"
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        null,
+        "#bad9a8",
+        "#bad9a8"
+      ]
+    },
+    {
+      "name": "summer_dry",
+      "partColors": [
+        null,
+        "#d4c38a",
+        "#d4c38a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.3
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.924
+      ],
+      "pos": [
+        0,
+        3.182,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.047,
+        2.123
+      ],
+      "pos": [
+        0.078,
+        3.198,
+        0.119
+      ],
+      "rot": [
+        -3.473,
+        0,
+        4.822
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.985,
+        2.015
+      ],
+      "pos": [
+        -0.042,
+        3.243,
+        0.019
+      ],
+      "rot": [
+        -2.851,
+        90,
+        -3.282
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.061,
+        1.966
+      ],
+      "pos": [
+        0.111,
+        3.171,
+        -0.114
+      ],
+      "rot": [
+        -10.733,
+        45,
+        6.236
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.069,
+        1.978
+      ],
+      "pos": [
+        -0.034,
+        3.155,
+        0.111
+      ],
+      "rot": [
+        -11.758,
+        135,
+        -7.878
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.716,
+        1.716
+      ],
+      "pos": [
+        0.0,
+        3.77,
+        0.0
+      ],
+      "rot": [
+        78,
+        69,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.434,
+        1.482
+      ],
+      "pos": [
+        0.578,
+        3.382,
+        0.347
+      ],
+      "rot": [
+        16.1,
+        141,
+        -2.12
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.14,
+        2.3
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.924
+      ],
+      "pos": [
+        0,
+        3.182,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        2.1
+      ],
+      "pos": [
+        0.0,
+        3.182,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.112,
+        2.016
+      ],
+      "pos": [
+        0.0,
+        3.182,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        2.3
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        2.1
+      ],
+      "pos": [
+        0.0,
+        3.182,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.112,
+        2.016
+      ],
+      "pos": [
+        0.0,
+        3.182,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Neatly rounded roadside lollipop-pruned street tree common in Jaipur residential colonies."
+}

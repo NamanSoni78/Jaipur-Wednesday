@@ -1,0 +1,302 @@
+{
+  "id": "vegetation.tree.broken.snapped_b",
+  "label": "Wind-Broken Roadside Tree",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "dead",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    5.22,
+    2.705,
+    2.604
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bark_dry_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/dry_twigs_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#ffffff",
+        "#d8d0c4"
+      ]
+    },
+    {
+      "name": "charred_grey",
+      "partColors": [
+        "#9e968e",
+        "#9e948a"
+      ]
+    },
+    {
+      "name": "dusty_brown",
+      "partColors": [
+        "#c7b299",
+        "#b8a088"
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#d4be96",
+        "#c2aa84"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.24,
+        2.2
+      ],
+      "pos": [
+        -0.8,
+        1.161,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.17,
+        0.45
+      ],
+      "pos": [
+        -0.8,
+        2.481,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -18
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.16,
+        2.8
+      ],
+      "pos": [
+        0.45,
+        1.011,
+        0.08
+      ],
+      "rot": [
+        0,
+        0,
+        -68
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.07,
+        1.353
+      ],
+      "pos": [
+        1.405,
+        0.909,
+        0.169
+      ],
+      "rot": [
+        13.373,
+        0,
+        5.255
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.121,
+        1.427
+      ],
+      "pos": [
+        1.565,
+        0.888,
+        0.123
+      ],
+      "rot": [
+        -7.439,
+        90,
+        -2.616
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.032,
+        1.394
+      ],
+      "pos": [
+        1.429,
+        0.856,
+        0.035
+      ],
+      "rot": [
+        10.409,
+        45,
+        0.479
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.118,
+        1.389
+      ],
+      "pos": [
+        1.555,
+        0.901,
+        0.228
+      ],
+      "rot": [
+        10.466,
+        135,
+        -2.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.716,
+        1.716
+      ],
+      "pos": [
+        1.5,
+        1.303,
+        0.1
+      ],
+      "rot": [
+        78,
+        15,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.24,
+        2.2
+      ],
+      "pos": [
+        -0.8,
+        1.161,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.16,
+        2.8
+      ],
+      "pos": [
+        0.45,
+        1.011,
+        0.08
+      ],
+      "rot": [
+        0,
+        0,
+        -68
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        1.4
+      ],
+      "pos": [
+        1.5,
+        0.911,
+        0.1
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.24,
+        2.2
+      ],
+      "pos": [
+        -0.8,
+        1.161,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.16,
+        2.8
+      ],
+      "pos": [
+        0.45,
+        1.011,
+        0.08
+      ],
+      "rot": [
+        0,
+        0,
+        -68
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Splintered roadside tree trunk after high dust-storm winds."
+}

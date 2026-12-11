@@ -1,0 +1,384 @@
+{
+  "id": "vegetation.tree.pruned.ashoka_ww",
+  "label": "Whitewashed Columnar Ashoka (6.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tree",
+    "pruned",
+    "exterior",
+    "street",
+    "class:vegetation"
+  ],
+  "bbox": [
+    1.96,
+    5.65,
+    2.552
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#ebe5d8",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#b84a39",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        null,
+        "#a5c998",
+        "#a5c998",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_median",
+      "partColors": [
+        null,
+        "#c9c496",
+        "#c9c496",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        null,
+        "#bad9a8",
+        "#bad9a8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "summer_dry",
+      "partColors": [
+        null,
+        "#d4c38a",
+        "#d4c38a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.14,
+        0.75
+      ],
+      "pos": [
+        0,
+        0.375,
+        0
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.12,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.11,
+        0.75
+      ],
+      "pos": [
+        0,
+        1.125,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.616,
+        4.165
+      ],
+      "pos": [
+        0,
+        3.558,
+        0
+      ],
+      "seg": 9,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.328,
+        4.074
+      ],
+      "pos": [
+        0.031,
+        3.37,
+        0.009
+      ],
+      "rot": [
+        -9.648,
+        0,
+        5.765
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.286,
+        4.045
+      ],
+      "pos": [
+        0.067,
+        3.286,
+        0.023
+      ],
+      "rot": [
+        10.51,
+        90,
+        7.706
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.345,
+        3.907
+      ],
+      "pos": [
+        -0.014,
+        3.386,
+        -0.043
+      ],
+      "rot": [
+        2.472,
+        45,
+        -6.506
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.351,
+        4.016
+      ],
+      "pos": [
+        0.049,
+        3.228,
+        0.06
+      ],
+      "rot": [
+        7.901,
+        135,
+        6.258
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.092,
+        1.092
+      ],
+      "pos": [
+        0.0,
+        4.389,
+        0.0
+      ],
+      "rot": [
+        78,
+        30,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.986,
+        3.039
+      ],
+      "pos": [
+        0.339,
+        3.688,
+        0.228
+      ],
+      "rot": [
+        -6.511,
+        149,
+        -9.462
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        1.5
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.616,
+        4.165
+      ],
+      "pos": [
+        0,
+        3.558,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        4.018
+      ],
+      "pos": [
+        0.0,
+        3.362,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        3.857
+      ],
+      "pos": [
+        0.0,
+        3.362,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        1.5
+      ],
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        4.165
+      ],
+      "pos": [
+        0.0,
+        3.46,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        3.998
+      ],
+      "pos": [
+        0.0,
+        3.46,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Whitewashed-base Ashoka tree along civic avenue medians."
+}
