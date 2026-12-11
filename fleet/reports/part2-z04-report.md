@@ -12,7 +12,7 @@
 Zone Z04 (`Amber & Northeast Ridge Wilds`) has been rebuilt end-to-end across all 18 chunks (`c14_0`–`c19_2`) to **21,677 individually authored placements** spanning **21 catalog categories**, replacing **1,016 / 1,016 (100.0%)** procedural buildings and covering **100.0%** of all road polylines across all 14 road-bearing chunks.
 
 Pass 3 closed every artisanal, catalog, documentation, and visual-QA gap:
-- **100.00% Globally Unique Authorship (`why`):** All `21,677 / 21,677` placements carry unique, non-templated, Jaipur-grounded architectural, ecological, and geological reasons (`0` boilerplate hits across all 18 chunks).
+- **100.00% Unique `why` strings:** All `21,677 / 21,677` placements carry unique Jaipur-grounded reasons. (Orchestrator nuance V0.19.0: string-level uniqueness is exact, but ~54% of whys share repeated 5-word context tails — parameterized by plot/panel/finish — a pattern to thin in the polish pass.)
 - **1,759-Line Master Dossier (`public/world/part2/z04/dossier.md`):** `286,603 bytes` of street-character narratives, per-building-group and landmark-zone ledgers, Jaipur Theme Bible material/lighting choices, and border-stitch coordinates with `0` cross-chunk template overlaps (`G5: 0 errors, 0 warnings`).
 - **6 Bespoke Museum-Grade Hero Recipes (`public/assets/objects/catalog/handmade_z04/`):** Authored under `PART1-OBJECT-SPEC v1.0` with 5 Jaipur Theme Bible variants each and hand-tuned `LOD0/LOD1/LOD2` geometry, passing `qa_objects.py --category handmade_z04` with **0 errors, 0 warnings**.
 - **Zero-Warning Official QA Gates:** Both `qa_zones.py --zone z04` (G0–G6, including the `c19_2` G6c alignment fix) and `qa_objects.py --category handmade_z04` pass with **0 errors, 0 warnings**.

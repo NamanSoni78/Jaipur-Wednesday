@@ -39,7 +39,7 @@ Reclaimed Dravyavati Riverfront Bird Park with sandstone baradari pavilion, step
 - Total: 1664 (294b, 854r, 128t, 31l)
 
 ## c3_11 — North Western Railway Jaipur North Yards Core
-Five continuous broad-gauge ballast sidings under 25kV AC OHE portals, colour-light signal gantries, high-mast floodlights, three 20m corrugated freight sheds, and a precast RCC yard boundary wall. Anchored along North Western Railway Jaipur North Yards Core local lanes.
+Five continuous broad-gauge ballast siding decks, high-mast floodlights, yard crew cabins, and a precast RCC yard boundary wall. Anchored along North Western Railway Jaipur North Yards Core local lanes. (Orchestrator correction V0.19.0: no OHE portals, signal gantries or freight sheds are placed — the sidings read as ballast service lanes; rail-side track/OHE composition is rework scope.)
 - Total: 851 (119b, 474r, 7t, 36l)
 
 ## c3_12 — NWR Freight Apron & Shastri Nagar Rail Edge

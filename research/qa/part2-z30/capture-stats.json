@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "zone": "z30",
+ "generated_by": "orchestrator (V0.19.0 integration)",
+ "note": "Spec requires 12 captures (day/golden/night x 2 hero + 2 regular chunks). This zone delivered 10: 6 in-engine 1280x720 HUD renders (c10 Statue Circle golden+night, c11 Central Park golden+night, c12 Tonk/Surya day, c14 Anandpuri day) + 4 ObjectLab single-asset showcases (plaza, hospital, bungalow, showroom). The 2 missing day-triples are recorded as a QA shortfall for the polish pass (work31-35 scope); no stats telemetry was produced by the zone agent.",
+ "captures": [
+  {
+   "file": "c10_statue_circle_golden.png",
+   "kind": "in-engine"
+  },
+  {
+   "file": "c10_statue_circle_night.png",
+   "kind": "in-engine"
+  },
+  {
+   "file": "c11_central_park_golden.png",
+   "kind": "in-engine"
+  },
+  {
+   "file": "c11_central_park_night.png",
+   "kind": "in-engine"
+  },
+  {
+   "file": "c12_tonk_surya_day.png",
+   "kind": "in-engine"
+  },
+  {
+   "file": "c14_anandpuri_day.png",
+   "kind": "in-engine"
+  },
+  {
+   "file": "obj_cscheme_bungalow.png",
+   "kind": "objectlab"
+  },
+  {
+   "file": "obj_showroom_glass_3f.png",
+   "kind": "objectlab"
+  },
+  {
+   "file": "obj_statue_circle_plaza.png",
+   "kind": "objectlab"
+  },
+  {
+   "file": "obj_surya_hospital.png",
+   "kind": "objectlab"
+  }
+ ],
+ "shortfall": {
+  "missing_day_triples": [
+   "c10 Statue Circle day",
+   "c11 Central Park day"
+  ],
+  "count": 10,
+  "required": 12
+ }
+}

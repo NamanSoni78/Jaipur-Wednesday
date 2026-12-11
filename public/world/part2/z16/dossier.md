@@ -157,3 +157,234 @@ Occupying Z16's southeast corner (`X:[2400,2800], Z:[400,800]`, elevation 45.8 m
 - **Full-3D `handmade_z16` architecture (936 buildings, 96.3% G2 — 936/972 parcels; 0 flat walls):** Eight tightly graduated multi-storey recipes pack the dense parcel grid without a single AABB collision: `townhouse_3f.a` (523), `bazaar.mohalla_haveli.a` (128), `townhouse_4f.a` (86), `compact_house_2f.a` (72), `bazaar.corner_4f.a` (53), `gali_house_2f.a` (53), `kiosk_shop_1f.a` (16), and `bazaar.shophouse_3f.a` (5). Thirty-six sub-2.5 m interstitial slivers wedged between angled five-metre lanes remain clear as pedestrian chowklets and turning clearance.
 - **Courtyard saplings, bazaar lighting & dense lane life (10 vegetation, 67 lights, 32 vehicles/carts):** Ten compact dry-foliage neem and kikar saplings occupy rare open pocket corners in this treeless procedural core. Sixty-seven JMC short-cobra LED and bazaar-sodium posts cover 95.7% of `sl` anchors, while 32 tucked-in Activa and Chetak scooters, commuter motorcycles, CNG autos, milk delivery bicycles, vegetable/fruit vendor carts, and evening chaat stalls bring lived-in density to the narrow eastern mohallas.
 
+
+
+---
+
+## Demolition Audit Addendum (orchestrator, V0.19.0)
+
+The fleet review audited this zone's `213` G2 demolition warnings against the real
+road polylines and chunk borders in the source data. Classification:
+
+- **166** × UNCLASSIFIED
+- **26** × chunk-border plot straddling the seam
+- **18** × real road centerline (class-5 carriageway) passes through the plot
+- **2** × real road centerline (class-6 carriageway) passes through the plot
+- **1** × real road centerline (class-3 carriageway) passes through the plot
+
+<details><summary>Per-plot audit</summary>
+
+- `b21` (c12_9, 4.3x6.6 m, 3F) @ (851, -11): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b186` (c12_9, 13.6x7.5 m, 4F) @ (1154, -193): UNCLASSIFIED — needs review
+- `b237` (c12_9, 4.9x5.1 m, 2F) @ (946, -308): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b260` (c12_9, 4.9x13.3 m, 3F) @ (860, -375): UNCLASSIFIED — needs review
+- `b322` (c12_9, 10.8x7.4 m, 3F) @ (909, -256): UNCLASSIFIED — needs review
+- `b338` (c12_9, 6.5x10.1 m, 3F) @ (853, -178): UNCLASSIFIED — needs review
+- `b414` (c12_9, 6.4x12.9 m, 3F) @ (1044, -176): UNCLASSIFIED — needs review
+- `b436` (c12_9, 2.7x7.6 m, 4F) @ (1163, -284): UNCLASSIFIED — needs review
+- `b472` (c12_9, 5.0x5.4 m, 3F) @ (1087, -294): UNCLASSIFIED — needs review
+- `b556` (c12_9, 11.1x7.2 m, 3F) @ (1185, -326): UNCLASSIFIED — needs review
+- `b106` (c12_10, 4.0x5.4 m, 2F) @ (965, 167): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b207` (c12_10, 10.4x10.8 m, 3F) @ (1042, 115): UNCLASSIFIED — needs review
+- `b105` (c12_11, 5.6x3.2 m, 5F) @ (1008, 537): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b131` (c12_11, 3.6x5.0 m, 2F) @ (852, 471): UNCLASSIFIED — needs review
+- `b4` (c13_9, 6.0x6.0 m, 3F) @ (1282, -21): UNCLASSIFIED — needs review
+- `b8` (c13_9, 5.2x13.0 m, 3F) @ (1241, -74): UNCLASSIFIED — needs review
+- `b86` (c13_9, 6.0x8.3 m, 3F) @ (1315, -85): UNCLASSIFIED — needs review
+- `b122` (c13_9, 3.8x5.7 m, 4F) @ (1357, -130): UNCLASSIFIED — needs review
+- `b200` (c13_9, 16.7x8.5 m, 3F) @ (1518, -81): UNCLASSIFIED — needs review
+- `b335` (c13_9, 5.6x3.6 m, 5F) @ (1246, -308): UNCLASSIFIED — needs review
+- `b45` (c13_10, 6.7x3.9 m, 3F) @ (1265, 306): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b73` (c13_10, 7.5x19.0 m, 3F) @ (1298, 334): UNCLASSIFIED — needs review
+- `b77` (c13_10, 6.4x16.5 m, 3F) @ (1285, 310): UNCLASSIFIED — needs review
+- `b104` (c13_10, 6.2x17.8 m, 5F) @ (1593, 342): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b173` (c13_10, 5.4x5.1 m, 5F) @ (1422, 274): UNCLASSIFIED — needs review
+- `b244` (c13_10, 9.2x14.2 m, 5F) @ (1431, 102): UNCLASSIFIED — needs review
+- `b275` (c13_10, 4.6x14.4 m, 4F) @ (1593, 280): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b278` (c13_10, 5.1x5.3 m, 5F) @ (1552, 261): real road centerline (class-3 carriageway) passes through the plot — road precedence
+- `b98` (c13_11, 5.6x6.7 m, 4F) @ (1383, 695): UNCLASSIFIED — needs review
+- `b109` (c13_11, 4.1x7.8 m, 3F) @ (1356, 703): UNCLASSIFIED — needs review
+- `b152` (c13_11, 5.9x6.8 m, 3F) @ (1281, 440): UNCLASSIFIED — needs review
+- `b223` (c13_11, 4.3x5.0 m, 3F) @ (1260, 606): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b232` (c13_11, 3.3x4.0 m, 3F) @ (1292, 601): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b236` (c13_11, 4.2x12.5 m, 4F) @ (1317, 610): UNCLASSIFIED — needs review
+- `b244` (c13_11, 4.3x5.9 m, 4F) @ (1308, 666): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b372` (c13_11, 4.9x5.2 m, 3F) @ (1546, 481): UNCLASSIFIED — needs review
+- `b399` (c13_11, 7.0x4.6 m, 3F) @ (1479, 532): UNCLASSIFIED — needs review
+- `b422` (c13_11, 3.8x5.2 m, 3F) @ (1501, 632): UNCLASSIFIED — needs review
+- `b451` (c13_11, 6.6x3.8 m, 3F) @ (1476, 468): UNCLASSIFIED — needs review
+- `b84` (c14_9, 5.9x3.5 m, 5F) @ (1774, -80): UNCLASSIFIED — needs review
+- `b129` (c14_9, 8.3x5.2 m, 3F) @ (1726, -59): UNCLASSIFIED — needs review
+- `b131` (c14_9, 6.4x4.5 m, 4F) @ (1718, -62): UNCLASSIFIED — needs review
+- `b203` (c14_9, 4.4x5.2 m, 5F) @ (1791, -105): UNCLASSIFIED — needs review
+- `b205` (c14_9, 4.5x3.7 m, 4F) @ (1793, -95): real road centerline (class-6 carriageway) passes through the plot — road precedence
+- `b348` (c14_9, 4.8x8.4 m, 3F) @ (1937, -378): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b378` (c14_9, 3.3x6.3 m, 3F) @ (1980, -150): UNCLASSIFIED — needs review
+- `b397` (c14_9, 5.6x7.0 m, 4F) @ (1969, -131): UNCLASSIFIED — needs review
+- `b431` (c14_9, 7.6x8.6 m, 5F) @ (1944, -96): UNCLASSIFIED — needs review
+- `b132` (c14_10, 4.6x3.1 m, 4F) @ (1800, 152): UNCLASSIFIED — needs review
+- `b145` (c14_10, 3.5x3.9 m, 3F) @ (1800, 147): UNCLASSIFIED — needs review
+- `b188` (c14_10, 4.8x4.6 m, 3F) @ (1884, 260): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b280` (c14_10, 6.2x4.9 m, 4F) @ (1842, 311): UNCLASSIFIED — needs review
+- `b320` (c14_10, 5.5x2.3 m, 3F) @ (1752, 399): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b353` (c14_10, 3.1x5.1 m, 5F) @ (1735, 361): UNCLASSIFIED — needs review
+- `b357` (c14_10, 5.2x5.2 m, 3F) @ (1742, 395): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b423` (c14_10, 4.4x6.0 m, 3F) @ (1967, 309): UNCLASSIFIED — needs review
+- `b515` (c14_10, 7.9x11.1 m, 3F) @ (1902, 66): UNCLASSIFIED — needs review
+- `b10` (c14_11, 3.5x9.4 m, 4F) @ (1674, 777): UNCLASSIFIED — needs review
+- `b13` (c14_11, 5.3x5.2 m, 3F) @ (1670, 780): UNCLASSIFIED — needs review
+- `b159` (c14_11, 10.2x4.2 m, 3F) @ (1700, 683): UNCLASSIFIED — needs review
+- `b199` (c14_11, 4.2x5.9 m, 3F) @ (1648, 531): UNCLASSIFIED — needs review
+- `b221` (c14_11, 7.5x4.3 m, 3F) @ (1684, 600): UNCLASSIFIED — needs review
+- `b250` (c14_11, 2.5x4.0 m, 3F) @ (1707, 595): UNCLASSIFIED — needs review
+- `b293` (c14_11, 3.8x5.7 m, 3F) @ (1675, 504): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b340` (c14_11, 4.5x4.4 m, 4F) @ (1934, 478): UNCLASSIFIED — needs review
+- `b415` (c14_11, 6.5x3.8 m, 3F) @ (1718, 434): UNCLASSIFIED — needs review
+- `b416` (c14_11, 3.2x5.9 m, 4F) @ (1723, 457): UNCLASSIFIED — needs review
+- `b435` (c14_11, 5.4x5.1 m, 3F) @ (1749, 512): UNCLASSIFIED — needs review
+- `b455` (c14_11, 4.1x3.8 m, 5F) @ (1783, 540): UNCLASSIFIED — needs review
+- `b458` (c14_11, 4.4x7.0 m, 4F) @ (1763, 514): UNCLASSIFIED — needs review
+- `b474` (c14_11, 7.6x5.0 m, 3F) @ (1783, 524): UNCLASSIFIED — needs review
+- `b492` (c14_11, 4.8x2.8 m, 3F) @ (1819, 505): UNCLASSIFIED — needs review
+- `b559` (c14_11, 3.2x6.0 m, 5F) @ (1864, 564): UNCLASSIFIED — needs review
+- `b660` (c14_11, 4.4x4.0 m, 3F) @ (1800, 714): UNCLASSIFIED — needs review
+- `b721` (c14_11, 7.0x1.6 m, 4F) @ (1976, 799): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b749` (c14_11, 3.6x3.7 m, 3F) @ (1932, 604): UNCLASSIFIED — needs review
+- `b833` (c14_11, 4.2x4.0 m, 4F) @ (1962, 560): UNCLASSIFIED — needs review
+- `b11` (c14_9, 8.0x7.0 m, 4F) @ (2012, -166): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b23` (c15_9, 4.5x12.2 m, 3F) @ (2060, -116): UNCLASSIFIED — needs review
+- `b35` (c15_9, 4.0x6.3 m, 4F) @ (2030, -98): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b56` (c15_9, 7.3x5.3 m, 4F) @ (2141, -19): UNCLASSIFIED — needs review
+- `b72` (c15_9, 7.5x8.6 m, 4F) @ (2208, -23): UNCLASSIFIED — needs review
+- `b81` (c15_9, 6.6x8.9 m, 3F) @ (2235, -21): UNCLASSIFIED — needs review
+- `b86` (c15_9, 4.1x5.8 m, 3F) @ (2233, -6): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b157` (c15_9, 5.1x5.5 m, 5F) @ (2137, -181): UNCLASSIFIED — needs review
+- `b181` (c15_9, 3.4x6.7 m, 3F) @ (2080, -210): UNCLASSIFIED — needs review
+- `b209` (c15_9, 6.9x7.0 m, 3F) @ (2059, -193): UNCLASSIFIED — needs review
+- `b268` (c15_9, 5.5x4.2 m, 3F) @ (2061, -283): UNCLASSIFIED — needs review
+- `b312` (c15_9, 7.5x6.3 m, 4F) @ (2089, -258): UNCLASSIFIED — needs review
+- `b370` (c15_9, 10.9x11.3 m, 4F) @ (2271, -293): UNCLASSIFIED — needs review
+- `b407` (c15_9, 8.2x9.5 m, 4F) @ (2211, -284): UNCLASSIFIED — needs review
+- `b478` (c15_9, 5.3x6.8 m, 4F) @ (2255, -16): UNCLASSIFIED — needs review
+- `b479` (c15_9, 4.9x5.2 m, 3F) @ (2255, -6): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b484` (c15_9, 5.5x6.7 m, 5F) @ (2289, -21): UNCLASSIFIED — needs review
+- `b520` (c15_9, 6.7x3.3 m, 3F) @ (2317, -151): UNCLASSIFIED — needs review
+- `b527` (c15_9, 5.5x4.4 m, 4F) @ (2331, -156): UNCLASSIFIED — needs review
+- `b562` (c15_9, 5.7x5.2 m, 5F) @ (2379, -99): UNCLASSIFIED — needs review
+- `b586` (c15_9, 7.5x6.9 m, 4F) @ (2385, -263): UNCLASSIFIED — needs review
+- `b618` (c15_9, 4.4x4.8 m, 4F) @ (2386, -197): UNCLASSIFIED — needs review
+- `b631` (c15_9, 4.7x5.3 m, 5F) @ (2347, -200): UNCLASSIFIED — needs review
+- `b645` (c15_9, 8.2x5.7 m, 3F) @ (2318, -300): UNCLASSIFIED — needs review
+- `b676` (c15_8, 10.2x9.9 m, 5F) @ (2378, -387): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b218` (?, 7.1x4.2 m, 3F) @ (2150, 134): UNCLASSIFIED — needs review
+- `b235` (?, 11.2x7.1 m, 3F) @ (2105, 166): UNCLASSIFIED — needs review
+- `b295` (c14_10, 3.2x6.9 m, 3F) @ (2002, 262): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b381` (c14_10, 2.8x4.7 m, 4F) @ (2001, 341): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b391` (c14_10, 3.3x4.8 m, 3F) @ (2017, 354): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b404` (c14_10, 6.0x7.0 m, 3F) @ (2028, 76): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b415` (?, 5.3x7.5 m, 4F) @ (2054, 59): UNCLASSIFIED — needs review
+- `b486` (c15_9, 3.9x4.8 m, 4F) @ (2194, 16): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b511` (?, 7.5x5.2 m, 4F) @ (2258, 35): UNCLASSIFIED — needs review
+- `b542` (c15_9, 6.0x5.8 m, 3F) @ (2357, 13): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b549` (c15_9, 4.2x8.2 m, 4F) @ (2349, 28): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b564` (c16_10, 4.7x4.8 m, 4F) @ (2385, 224): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b587` (c16_10, 4.2x4.5 m, 4F) @ (2376, 246): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b616` (?, 8.2x9.2 m, 3F) @ (2332, 48): UNCLASSIFIED — needs review
+- `b622` (c15_9, 3.7x3.7 m, 4F) @ (2333, 16): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b721` (?, 3.1x6.3 m, 4F) @ (2184, 95): UNCLASSIFIED — needs review
+- `b762` (?, 7.0x5.1 m, 5F) @ (2220, 174): UNCLASSIFIED — needs review
+- `b784` (?, 17.2x8.3 m, 4F) @ (2239, 228): UNCLASSIFIED — needs review
+- `b790` (?, 5.4x5.2 m, 4F) @ (2235, 280): UNCLASSIFIED — needs review
+- `b816` (?, 6.4x2.9 m, 4F) @ (2254, 364): UNCLASSIFIED — needs review
+- `b850` (?, 4.8x6.5 m, 3F) @ (2305, 298): UNCLASSIFIED — needs review
+- `b853` (?, 4.8x4.7 m, 4F) @ (2299, 295): UNCLASSIFIED — needs review
+- `b875` (c16_10, 5.3x7.5 m, 3F) @ (2397, 389): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b9` (c14_11, 4.5x8.1 m, 4F) @ (2022, 730): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b80` (?, 3.6x7.6 m, 3F) @ (2054, 716): UNCLASSIFIED — needs review
+- `b116` (?, 3.5x4.8 m, 3F) @ (2069, 713): UNCLASSIFIED — needs review
+- `b129` (?, 2.9x4.5 m, 3F) @ (2109, 762): UNCLASSIFIED — needs review
+- `b147` (?, 5.6x4.7 m, 5F) @ (2383, 748): UNCLASSIFIED — needs review
+- `b205` (?, 4.3x3.1 m, 3F) @ (2109, 710): UNCLASSIFIED — needs review
+- `b218` (?, 4.2x4.4 m, 3F) @ (2173, 737): UNCLASSIFIED — needs review
+- `b301` (?, 13.0x4.8 m, 3F) @ (2122, 548): UNCLASSIFIED — needs review
+- `b378` (?, 3.7x6.0 m, 5F) @ (2213, 660): UNCLASSIFIED — needs review
+- `b437` (?, 4.6x8.0 m, 5F) @ (2253, 404): UNCLASSIFIED — needs review
+- `b444` (?, 5.6x4.8 m, 3F) @ (2227, 402): UNCLASSIFIED — needs review
+- `b507` (?, 4.5x5.4 m, 3F) @ (2149, 420): UNCLASSIFIED — needs review
+- `b509` (?, 5.8x12.9 m, 3F) @ (2157, 416): UNCLASSIFIED — needs review
+- `b510` (?, 5.0x8.9 m, 3F) @ (2155, 405): UNCLASSIFIED — needs review
+- `b586` (?, 5.0x5.4 m, 3F) @ (2387, 584): UNCLASSIFIED — needs review
+- `b588` (?, 6.1x6.0 m, 3F) @ (2380, 578): UNCLASSIFIED — needs review
+- `b12` (c16_9, 7.5x5.4 m, 3F) @ (2591, -16): UNCLASSIFIED — needs review
+- `b24` (c16_9, 9.6x10.6 m, 3F) @ (2570, -5): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b45` (c16_9, 4.9x5.0 m, 5F) @ (2496, -51): UNCLASSIFIED — needs review
+- `b91` (c16_9, 4.5x5.8 m, 4F) @ (2472, -47): UNCLASSIFIED — needs review
+- `b95` (c16_9, 3.4x5.3 m, 4F) @ (2457, -77): UNCLASSIFIED — needs review
+- `b133` (c16_9, 5.0x5.3 m, 4F) @ (2441, -182): UNCLASSIFIED — needs review
+- `b190` (c16_9, 4.5x4.7 m, 3F) @ (2501, -338): UNCLASSIFIED — needs review
+- `b309` (c16_9, 8.2x7.2 m, 5F) @ (2656, -194): UNCLASSIFIED — needs review
+- `b310` (c16_9, 10.5x10.7 m, 4F) @ (2646, -188): UNCLASSIFIED — needs review
+- `b313` (c16_9, 7.3x6.0 m, 5F) @ (2643, -181): UNCLASSIFIED — needs review
+- `b414` (c16_9, 3.4x4.4 m, 4F) @ (2796, -270): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b426` (c16_9, 6.3x15.1 m, 3F) @ (2758, -285): UNCLASSIFIED — needs review
+- `b434` (c16_9, 6.5x10.2 m, 4F) @ (2796, -328): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b442` (c16_9, 8.6x7.3 m, 3F) @ (2766, -152): UNCLASSIFIED — needs review
+- `b448` (c16_9, 4.1x4.3 m, 5F) @ (2732, -113): UNCLASSIFIED — needs review
+- `b83` (c16_10, 6.0x7.0 m, 4F) @ (2430, 212): UNCLASSIFIED — needs review
+- `b96` (c16_10, 3.1x4.5 m, 4F) @ (2409, 208): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b97` (c16_10, 3.7x5.3 m, 4F) @ (2410, 214): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b120` (c16_10, 7.4x6.2 m, 3F) @ (2416, 395): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b221` (c16_10, 4.2x5.1 m, 3F) @ (2596, 319): UNCLASSIFIED — needs review
+- `b235` (c16_10, 5.0x4.1 m, 3F) @ (2623, 324): UNCLASSIFIED — needs review
+- `b245` (c16_10, 4.7x4.2 m, 3F) @ (2609, 335): UNCLASSIFIED — needs review
+- `b252` (c16_10, 4.7x4.9 m, 5F) @ (2589, 286): UNCLASSIFIED — needs review
+- `b266` (c16_10, 7.1x3.7 m, 4F) @ (2642, 292): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b299` (c16_10, 5.8x4.2 m, 3F) @ (2734, 398): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b395` (c16_10, 5.6x4.7 m, 3F) @ (2643, 63): UNCLASSIFIED — needs review
+- `b402` (c16_10, 5.6x4.2 m, 4F) @ (2672, 146): UNCLASSIFIED — needs review
+- `b427` (c16_10, 4.2x4.1 m, 3F) @ (2703, 95): UNCLASSIFIED — needs review
+- `b531` (c16_10, 3.0x6.9 m, 4F) @ (2591, 226): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b563` (c16_10, 4.4x11.5 m, 4F) @ (2542, 127): real road centerline (class-5 carriageway) passes through the plot — road precedence
+- `b564` (c16_10, 4.4x3.6 m, 3F) @ (2537, 124): UNCLASSIFIED — needs review
+- `b593` (c16_10, 3.9x8.3 m, 5F) @ (2514, 217): real road centerline (class-6 carriageway) passes through the plot — road precedence
+- `b595` (c16_10, 6.2x6.8 m, 3F) @ (2524, 224): UNCLASSIFIED — needs review
+- `b606` (c16_10, 5.0x6.6 m, 3F) @ (2494, 221): UNCLASSIFIED — needs review
+- `b666` (c15_9, 4.4x7.3 m, 3F) @ (2422, 16): chunk-border plot straddling the seam — kept open for border stitching sightlines
+- `b686` (c16_10, 4.6x7.0 m, 5F) @ (2735, 58): UNCLASSIFIED — needs review
+- `b37` (?, 5.8x6.2 m, 5F) @ (2639, 754): UNCLASSIFIED — needs review
+- `b64` (?, 2.6x5.0 m, 4F) @ (2666, 678): UNCLASSIFIED — needs review
+- `b133` (?, 6.3x4.4 m, 4F) @ (2564, 731): UNCLASSIFIED — needs review
+- `b138` (?, 4.0x6.4 m, 5F) @ (2575, 757): UNCLASSIFIED — needs review
+- `b144` (?, 6.1x2.8 m, 5F) @ (2544, 726): UNCLASSIFIED — needs review
+- `b162` (?, 4.4x5.0 m, 4F) @ (2545, 667): UNCLASSIFIED — needs review
+- `b165` (?, 8.1x13.6 m, 3F) @ (2528, 643): UNCLASSIFIED — needs review
+- `b194` (?, 7.6x3.5 m, 4F) @ (2499, 796): UNCLASSIFIED — needs review
+- `b207` (?, 6.0x3.0 m, 3F) @ (2533, 741): UNCLASSIFIED — needs review
+- `b229` (?, 8.4x7.2 m, 3F) @ (2426, 773): UNCLASSIFIED — needs review
+- `b233` (?, 7.1x6.5 m, 4F) @ (2436, 773): UNCLASSIFIED — needs review
+- `b245` (?, 10.7x6.7 m, 4F) @ (2464, 773): UNCLASSIFIED — needs review
+- `b246` (?, 7.6x3.5 m, 4F) @ (2490, 797): UNCLASSIFIED — needs review
+- `b251` (?, 4.9x4.2 m, 3F) @ (2449, 740): UNCLASSIFIED — needs review
+- `b257` (?, 4.0x7.9 m, 5F) @ (2434, 737): UNCLASSIFIED — needs review
+- `b308` (?, 8.6x10.1 m, 3F) @ (2411, 604): UNCLASSIFIED — needs review
+- `b347` (?, 4.4x4.6 m, 4F) @ (2432, 539): UNCLASSIFIED — needs review
+- `b363` (?, 8.7x7.8 m, 3F) @ (2459, 531): UNCLASSIFIED — needs review
+- `b367` (?, 4.4x5.1 m, 3F) @ (2461, 554): UNCLASSIFIED — needs review
+- `b463` (?, 3.4x7.0 m, 3F) @ (2492, 435): UNCLASSIFIED — needs review
+- `b504` (?, 5.5x6.1 m, 3F) @ (2548, 520): UNCLASSIFIED — needs review
+- `b556` (?, 6.6x7.1 m, 4F) @ (2687, 552): UNCLASSIFIED — needs review
+- `b561` (?, 5.4x6.0 m, 4F) @ (2653, 497): UNCLASSIFIED — needs review
+- `b594` (?, 3.0x6.9 m, 4F) @ (2605, 483): UNCLASSIFIED — needs review
+- `b672` (?, 7.4x4.7 m, 3F) @ (2761, 471): UNCLASSIFIED — needs review
+- `b677` (?, 4.1x6.2 m, 3F) @ (2749, 461): UNCLASSIFIED — needs review
+- `b740` (?, 5.3x5.7 m, 3F) @ (2783, 538): UNCLASSIFIED — needs review
+- `b748` (?, 6.7x4.3 m, 3F) @ (2789, 578): UNCLASSIFIED — needs review
+- `b769` (?, 7.3x5.6 m, 4F) @ (2728, 547): UNCLASSIFIED — needs review
+- `b781` (?, 5.5x5.0 m, 3F) @ (2763, 606): UNCLASSIFIED — needs review
+- `b785` (?, 5.2x6.4 m, 3F) @ (2760, 578): UNCLASSIFIED — needs review
+- `b789` (?, 4.8x6.7 m, 5F) @ (2794, 627): UNCLASSIFIED — needs review
+- `b825` (?, 5.3x5.7 m, 4F) @ (2706, 551): UNCLASSIFIED — needs review
+- `b838` (?, 5.8x5.3 m, 4F) @ (2693, 591): UNCLASSIFIED — needs review
+- `b850` (?, 5.3x2.6 m, 5F) @ (2695, 631): UNCLASSIFIED — needs review
+- `b952` (?, 5.7x4.2 m, 3F) @ (2714, 792): UNCLASSIFIED — needs review
+</details>

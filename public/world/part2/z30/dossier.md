@@ -205,7 +205,7 @@ Every procedural footprint (`b0`–`b143`) is replaced 1:1 with full-3D `handmad
 
 - **Canopy Trees (`135` trees across `22` species/variants):** Grounded in real `tr` coordinates along Tonk Road, Surya Hospitals, and interior lanes—blending tall avenue neem, boulevard amaltas, arjuna, jamun, compact gulmohar, sheesham, silver oak, avenue palms, and pruned ashoka trees.
 - **Lighting & Traffic Control:** `36` streetlights (`sl` provenance along Tonk Road LED cobra masts, Surya Hospitals twin/single heritage globes, and side-street 3000K/sodium lamps), `6` Jaipur Traffic Police signal masts plus `2` controller cabinets regulating the JLN cross-connector, Surya Hospitals junction, and Gandhi Nagar arterial.
-- **Transit, Street Furniture & Parked Fleet:** `4` JCTSL bus shelters (`busstop.a/b/c/e`), `2` CNG auto stands, `1` JCTSL route pole, `4` benches, `4` twin wastebins, `12` commercial/medical/Metro signs, and `21` parked vehicles (2× 108 ambulances, 7 cars/SUVs/taxis, 4 CNG auto-rickshaws, 4 scooters, and 4 motorcycles).
+- **Transit, Street Furniture & Parked Fleet:** `4` JCTSL bus shelters (`busstop.a/b/c/e`), `2` CNG auto stands, `1` JCTSL route pole, `4` benches, `4` twin wastebins, `12` commercial/medical/Metro signs, and `21` parked vehicles (2× `ambulance.108.a` emergency ambulances, 7 cars/SUVs/taxis, 4 CNG auto-rickshaws, 4 scooters, and 4 motorcycles).
 
 ---
 
@@ -268,7 +268,7 @@ Although raw Overture `rd` polylines in `c13_19` carry blank string names (`""`)
 
 - **158-Tree Canopy (`tr` Ground Truth + Avenue Shade):** Drawn from the chunk's `235` real tree coordinates, `158` multi-species trees form continuous shade arches along `rd31`, `rd21`, `rd17`, `rd39`, and `rd49` — blending **neem** (`32`), **amaltas** (`29`), **peepal** (`23`), **gulmohar** (`22`), **sheesham** (`13`), **arjuna** (`13`), **jamun** (`10`), **palm** (`8`), and **date palm** (`8`), complemented by `16` marigold, rose, hibiscus, hedge, and bougainvillea plot-edge accents.
 - **Graduated Street Lighting (`43/44` Real `sl` Coordinates):** Cool `6500K` tall cobra and twin sodium fixtures line the Tonk Road institutional boulevard (`X < 1355`), stepping down to warm `3000K` LEDs, classic sodium posts, solar park lights, and heritage globe lamps across Bapu Nagar's residential streets.
-- **Lived-In Neighborhood Details:** `7` commuter bus stops and auto stands serve the boulevard and `rd31`; `18` cast-iron and concrete benches tuck beneath avenue shade; `36` parked vehicles (`14` cars including government Ambassadors and modern hatchbacks, `14` Activa/Chetak/Splendor/Enfield two-wheelers, and `8` Jaipur CNG autos, 108 ambulances, and a mini-bus) animate curbside pockets; `18` clinic, diagnostic lab, doctor, advocate, CA, ATM, e-Mitra, and chai signboards plus `18` low compound walls, sliding gates, and Jaipur crenellated copings anchor the streetscape.
+- **Lived-In Neighborhood Details:** `7` commuter bus stops and auto stands serve the boulevard and `rd31`; `18` cast-iron and concrete benches tuck beneath avenue shade; `36` parked vehicles (`14` cars including government Ambassadors and modern hatchbacks, `14` Activa/Chetak/Splendor/Enfield two-wheelers, and `8` Jaipur CNG autos, `108`-livery ambulances, and a mini-bus) animate curbside pockets; `18` clinic, diagnostic lab, doctor, advocate, CA, ATM, e-Mitra, and chai signboards plus `18` low compound walls, sliding gates, and Jaipur crenellated copings anchor the streetscape.
 
 ---
 

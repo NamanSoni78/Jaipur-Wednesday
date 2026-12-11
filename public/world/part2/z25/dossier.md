@@ -467,3 +467,32 @@ Scope: `c17_13`, `c17_14`, `c17_15`, `c18_13` (31,082 total placements; zero G1/
 
 - **298 Full 4-Wall Colony Residences (`3,902` building placements; `313/318` plots = `98.4%`):** Expanding from 1,754 to **4,607 placements (+2,853)**, **298 homes** are upgraded to complete 4-wall ground enclosures (1,192 ground walls) with **990 second-floor walls**, **543 solid roof/ceiling slabs**, 275 interior support piers, 283 sandstone/jaali/brick parapets, and 360 rooftop tanks, coolers, and clotheslines. Varied warm-ivory limewash, sun-faded rose, terracotta brick, and buff sandstone finishes keep every street vista organically distinct. Five edge plots (`b73`, `b229`, `b238`, `b243`, `b285`) pinched along the eastern world boundary and curving colony lanes are left open for clean road/canopy clearance.
 - **Canopy-Shaded Lanes & Street Life (`207` placements):** Ninety-four mature neem, peepal, arjuna, and amaltas trees shade 52 warm 2200K sodium lamps, 16 verandah and courtyard benches, 14 JVVNL PCC poles with 14 overhead wire spans, 10 neighborhood vendor rehris, and 7 parked scooters and autos.
+
+
+---
+
+## Orchestrator Integration Addendum (V0.19.0 merge — 2026-12-11)
+
+The fleet review found this zone's eight bespoke `handmade_z25` recipes authored but
+never deployed — including the Galtaji monkeys. The orchestrator hand-placed all ten
+records (positions from the dossier's documented Galtaji composition; AABB-verified,
+ground-snapped, gate-clean):
+
+1. `water.galtaji.kund_basin` (`jaipur_pink_emerald`) at (3820.8, 1363.8) `c19_13` —
+   the olive-green water of Lower Galta Kund beneath the cusped colonnade gallery.
+2. `temple.galtaji.gaumukh_spout` (`makrana_marble_pink`) at (3836.4, 1376.7) `c19_13` —
+   spring inlet feeding Upper Surya Kund above the crisscross baoli.
+3. `temple.galtaji.surya_mandap` (`jaipur_pink`) at (3947.8, 1247.2) `c19_13` — dawn
+   aditya pavilion on the Surya Mandir north terrace.
+4. `wildlife.monkey.macaque_sitting` (`tawny_adult`) at (3824.3, 1380.8) and
+   (`golden_juvenile`) at (3829.8, 1376.9) — Galwar Bagh troop at the Galta Kund
+   platform and baoli steps.
+5. `wildlife.monkey.langur_watch` (`silver_grey`) at (3959.6, 1251.2) on the Surya
+   Mandir ridge crag, (`sun_bleached`) at (3842.9, 1373.5) at the Surya Kund chhatri.
+6. `temple.galli.neem_shrine` (`marble_vermilion_hanuman`) at (3275.0, 1978.0) `c18_14` —
+   Bapu Nagar lane-bend Hanuman shrine under a young neem.
+7. `street.bapu_nagar.cycle_repair_wall` (`blue_pump_yellow_board`) at (3285.1, 1998.2)
+   and `street.bapu_nagar.tailor_board` (`blue_board_saffron_kurta`) at (3289.1, 2004.2)
+   `c18_14` — galli-mouth trades the dossier describes.
+
+Zone placement count is now 108,270; `qa_zones.py --zone z25` exits 0 (0 errors).

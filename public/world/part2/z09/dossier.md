@@ -164,3 +164,18 @@ Before placing a single object, we projected `z09`'s world rectangle (`x ∈ [-4
 - **Labour Chowk Chai Tapri & Workshop Hub (`b113` @ `-2148, -1034`):** The social heart of the worker basti—chai tapri with crate stacks, brick-supported wooden plank bench, paan cabin, night-lit egg-bhurji cart, 3-matka bamboo pyau, vermilion Hanuman shrine, brick dalao waste enclosure, Sharma Chai signboard, and waiting CNG/beater autos.
 - **High-Density Basti Anti-Repetition Craft (1,102 footprints):** Rather than stamping uniform blocks across SW/SE lanes, we drew from 35+ compact wall, corner, collapsible-grill, narrow-shutter, tin-cabin, and double-godown-door recipes with organic ±5° orientation jitter and selective 2nd-storey plaster stacks on 2f–3f tenements—keeping every tight gali visually varied with zero AABB collisions and zero handmade-ness flags.
 - **Dual-border stitching:** South border lanes (`rd6` et al.) terminate cleanly within 2 m of `z = -800` (`z13`), and eastern lanes approach `x = -2000` (`z10`).
+
+
+---
+
+## Demolition Audit Addendum (orchestrator, V0.19.0)
+
+The fleet review audited this zone's `1` G2 demolition warnings against the real
+road polylines and chunk borders in the source data. Classification:
+
+- **1** × real road centerline (class-5 carriageway) passes through the plot
+
+<details><summary>Per-plot audit</summary>
+
+- `b98` (c1_6, 5.7x5.3 m, 1F) @ (-3454, -1249): real road centerline (class-5 carriageway) passes through the plot — road precedence
+</details>

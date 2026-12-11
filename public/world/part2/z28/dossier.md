@@ -25,7 +25,7 @@ Southwest orchard and plotted fringe along the world boundary, mixing walled res
 
 ## c1_17 — Jaipur Railway Station West & Yard
 
-Hero landmark chunk anchoring Jaipur Railway Station West (`-3345.6, 2908.0`) with NWR red-sandstone concourse bays, rooftop chhatris, massive multi-bay yard sheds, parcel tempos, and high-mast yard lighting.
+Hero landmark chunk anchoring Jaipur Railway Station West (`-3345.6, 2908.0`) with NWR red-sandstone concourse bays, rooftop chhatris, parcel tempos, and high-mast yard lighting. (Orchestrator correction V0.19.0: no multi-bay yard sheds are placed — rail-side track/platform composition is rework scope.)
 
 - **Roads & density (c1_17):** unnamed Bhankrota/Khatipura colony lanes | **1256** placements (115/115 footprints = 100.0%), top categories: walls_gates=462, roads=351, vegetation=135, rooftop=62, signage=47, soft_cloth=39, doors=31, windows=27, furniture=23, stairs_balconies=18.
 - **Edge handoff (c1_17):** North edge (z=2800) meets z26 Ajmer Road & Science Park across the NWR yard; east edge continues tracks into c2_17.
@@ -67,10 +67,10 @@ South Khatipura residential pockets meeting the westernmost stub of Sirsi Road, 
 
 ## c3_17 — Jaipur Junction South Face & Ram Mandir Rd
 
-Hero landmark chunk for Jaipur Junction's south face and Ram Mandir Road overbridge: concrete retaining piers, giant south platform sheds, sodium overpass lamps, and commuter hawker rows.
+Hero landmark chunk for Jaipur Junction's south face and Ram Mandir Road overbridge: concrete retaining piers, sodium overpass lamps, and commuter hawker rows. (Orchestrator correction V0.19.0: south platform sheds were claimed in the draft but not placed — see rework order.)
 
 - **Roads & density (c3_17):** Kabir Marg, Ram Mandir Rd, Ram Mandir Road | **1208** placements (141/141 footprints = 100.0%), top categories: walls_gates=463, roads=380, rooftop=69, signage=59, soft_cloth=46, doors=42, windows=33, furniture=31, lights=23, micro_details=23.
-- **Edge handoff (c3_17):** North border (z=2800) stitches Ram Mandir Road and NWR south platform sheds into z26; east edge feeds Station Approach in c4_17.
+- **Edge handoff (c3_17):** North border (z=2800) stitches Ram Mandir Road and the south rail-side approach into z26; east edge feeds Station Approach in c4_17. (No platform sheds placed — rework scope.)
 
 ## c3_18 — Hasanpura South Residential Blocks
 

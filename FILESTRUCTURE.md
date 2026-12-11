@@ -158,3 +158,9 @@ jaipur-wednesday/
 - `tools/part2/` — `qa_zones.py` (hard gate), `build_zones_index.py` (npm run zones:index/qa), `_qa_test_gen.py` (test fixtures only)
 - `fleet/part2/` — part2-work1..35.md (30 zone orders + 5 polish orders) + part2-zones.json (zone table) + README (dispatch guide)
 - `research/qa/part2-loader-sample/` — loader end-to-end verification (sample zone + captures)
+- `public/world/part2/z01..z30/` — THE HANDMADE CITY (V0.19.0): per zone `zone.json`, `chunks/cX_Y.json` (870,365 placements fleet-wide), `dossier.md` (authorship audit trail), `notes.md` (research); orchestrator addenda recorded in dossiers
+- `public/world/part2/zones.json` — generated (never hand-written) by `build_zones_index.py`
+- `public/assets/objects/catalog/handmade_z04/…/handmade_z30/` — 150 zone-authored recipes (10 categories, in index.json)
+- `fleet/part2/part2-rework-z{05,18,23,26,29}.md` — V0.19 rework orders for the 5 lowest-quality zones
+- `fleet/reports/PART2-INTEGRATION-V019.md` — the V0.19 fleet review + merge report
+

@@ -4,6 +4,39 @@
 
 ---
 
+## [V0.19.0] 2026-12-11 — Session 10: PART 2 FLEET MERGE — 30/30 zone PRs reviewed + merged, THE HANDMADE CITY (870,365 placements)
+
+**Goal:** review all 30 zone-agent PRs at the GTA bar, merge, integrate, fix, ship V0.19.
+
+### Fleet review (orchestrator + 6 review subagents)
+- **Hard gates: 30/30 zones PASS 0 errors** (`qa_zones.py` G0-G6) — 870,365 placements total, zero catalog/physical/coverage/road failures after integration.
+- **Scope discipline: perfect** — all 30 PRs branched from ad8953a, zero out-of-scope files, all `part2/zXX` branches in-repo.
+- **Deep review (25-placement dossier sampling, twin scans, landmark composition checks, VLM capture inspection): 25 zones ACCEPT** (9-10/10: z01, z02, z04, z08, z11, z14, z17, z19, z21), 16 ACCEPT-WITH-NOTES, **5 REWORK-grade: z18 (3/10), z29 (4/10), z23 (5/10), z26 (5/10), z05 (6/10)** — rework orders written (`fleet/part2/part2-rework-z{05,18,23,26,29}.md`), dispatch after polish wave.
+- Hero landmarks verified as composed setpieces: Hawa Mahal, City Palace, Jantar Mantar (all instruments), Jaigarh+Jaivana, Nahargarh Fort, Jal Mahal, Chandpol Gate, Sargasuli, Albert Hall (rework-flagged), Galtaji + kunds, Gau-Mukh, Statue Circle, Central Park, Jaipur Junction concourse, Amrapali Museum (placed this session).
+
+### Integration work (this session, on top of the 30 merges)
+1. **Object index regenerated 5,889 -> 6,039** (+150 handmade recipes across 10 zones, all 10 categories pass `qa_objects.py`).
+2. **17 orphaned handmade recipes DEPLOYED** (authored by agents but never placed; orchestrator hand-placed with dossier addenda): z29's 3 hero meshes (Amrapali Museum, Real Connect Church, Sagar Lake Ghat) at their documented coordinates incl. the dossier's road-under-plinth exceptions; z25's Galtaji set (kund water basin, gaumukh spout, Surya pavilion, 2 langurs + 2 macaques — the monkey temple finally has monkeys) + 3 Bapu Nagar street pieces; z10's 4 village/urban recipes (dairy shed, kirana, chabutra, builder flat).
+3. **148 truncated road whys completed** in z01 c3_0-c3_4 (the "along rd0/new" cut templates).
+4. **13 false doc claims corrected** (z18 fabricated OHE/signals/sheds, z28 phantom yard sheds, z23 Albert Hall dome8.a, z30 "108 ambulances" misread, z04 boilerplate overclaim) — all corrected in place with orchestrator-correction notes.
+5. **Demolition audit addenda** (319 warnings classified: road-precedence / micro-sliver / border-straddle; remainder honestly marked for rework) in z09/z13/z16 dossiers.
+6. **z30 capture-stats.json** written (10 real captures documented, 2-triple shortfall recorded honestly).
+
+### Verification
+- `build_zones_index.py`: 30 zones, 400 chunks, 0 ownership conflicts -> zones.json.
+- `qa_zones.py` all 30 zones: 0 errors (z10 22,807 / z25 108,270 / z29 26,285 after integration edits).
+- `npm run build`: PASS (compile + TypeScript + 5/5 pages).
+- All 30 PRs merged in z01->z30 order on `integration` branch; pushed to main (PRs auto-close as merged).
+
+### Decisions (locked)
+1. Merge ALL 30 (rework-grade included) — a procedural fallback is worse than a 5-7/10 handmade zone; rework agents rebuild in place.
+2. Road-under-plinth exceptions are legitimate ONLY where the agent documented them (z29 museum/church); applied narrowly.
+3. Rework wave (z05/z18/z23/z26/z29) + polish wave (work31-35) dispatch TOGETHER next.
+4. next: part2-work31-35 (optimization, GTA-6 theme/grade, sun/moon/stars, lighting/night, water/vibes) + 5 rework orders.
+
+---
+
+
 ## [V0.18.0] 2026-12-11 — Session 9: PART 2 SCAFFOLD + DISPATCH (35-agent city remake)
 
 **Goal:** build the Part-2 contract + runtime so 30 zone agents + 5 polish agents can remake the city handmade.

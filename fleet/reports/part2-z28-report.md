@@ -43,7 +43,7 @@ All **3,709** procedural building footprints, **100%** of real OSM/Overture road
 4. **4 Monumental Hero Landmark Setpieces:**
    - **Station Approach Plaza (`c4_17`, 197 placements in hero frame):** Jaipur Junction south sandstone arcade & heritage chhatris, sleeping-crowd charpais & porter rest benches, Jaipur Traffic Police booth + steel barricades, Sulabh Shauchalaya & paid parking cabins, 3-bay SBI ATM cluster + guard cabin, 8-cart chai/poha/chaat/sugarcane row with awnings & stools, 14 queued autos & parcel tempos, roadside Hanuman shrine under peepal shade, and high-mast sodium lighting.
    - **Jaipur Railway Station West & Yard (`c1_17`, 132 placements in hero frame):** Red-sandstone NWR concourse bays crowned with heritage chhatris & utility clusters at `(-3345.6, 2908.0)` plus yard tempos, benches, and high-mast lamps.
-   - **Jaipur Junction South Face & Ram Mandir Overbridge (`c3_17`, 189 placements in hero frame):** Retaining piers, overpass sodium lamps, south platform sheds, and under-overbridge auto/hawker activity.
+   - **Jaipur Junction South Face & Ram Mandir Overbridge (`c3_17`, 189 placements in hero frame):** Retaining piers, overpass sodium lamps, and under-overbridge auto/hawker activity. (Correction V0.19.0: south platform sheds claimed earlier were never placed — platforms/tracks/signals remain rework scope for this zone.)
    - **Silver Leaf School Campus (`c4_18`, 81 placements in hero frame):** U-shaped 2-storey classroom wings at `(-2286.1, 3277.1)` with courtyard flagpole, cusped entrance arch, waiting school autos, benches, and neem canopy.
 
 ---

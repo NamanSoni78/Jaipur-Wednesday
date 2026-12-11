@@ -18,7 +18,7 @@ Pass 1 used single wall panels from the base catalog on building footprints, spa
    - **1,691** full-3D buildings & civic landmarks (`handmade_z30.*`) replacing the 1,708 procedural footprints (99.1% coverage).
    - **2,793** continuous road segments & footpaths (`roads.*`) achieving **100.0% G4 coverage** on every chunk.
    - **1,216** trees, flowerbeds, hedges & bougainvillea trellises (`vegetation.*`) — nearly 8× Pass 1 density.
-   - **334** streetlights (`lights.*`), **244** parked vehicles including 108 ambulances at Surya Hospitals (`vehicles.*`), **189** benches/signals/shelters (`street.*`), **105** signage (`signage.*`), **46** heritage wall/gate accents (`walls_gates.*`), and **31** market stalls (`market.*`).
+   - **334** streetlights (`lights.*`), **244** parked vehicles including 5 `ambulance.108.a` emergency ambulances at Surya Hospitals (`vehicles.*`) — '108' is the ambulance asset's emergency-service name, not a count (orchestrator correction V0.19.0), **189** benches/signals/shelters (`street.*`), **105** signage (`signage.*`), **46** heritage wall/gate accents (`walls_gates.*`), and **31** market stalls (`market.*`).
 
 ## Per-Chunk Summary
 
@@ -26,7 +26,7 @@ Pass 1 used single wall panels from the base catalog on building footprints, spa
 |---|---|---:|---:|---:|
 | `c10_19` | Statue Circle (`statue_circle_plaza.a` + `jai_singh_marble.a`), Bhagwandas Rd, C-Scheme West | 949 | 100.0% (111/111) | 100% (397/397) |
 | `c11_19` | Central Park (`national_flag_mast.a`, `musical_fountain.a`, jogging pavilions, Stone Park sculptures) | 904 | 100.0% (166/166) | 100% (363/363) |
-| `c12_19` | Surya Hospitals (`surya_hospital.a` + 108 ambulances), Tonk Rd 4-lane showrooms, Metro Orange Line piers | 670 | 100.0% (144/144) | 100% (431/431) |
+| `c12_19` | Surya Hospitals (`surya_hospital.a` + 5 ambulances), Tonk Rd 4-lane showrooms, Metro Orange Line piers | 670 | 100.0% (144/144) | 100% (431/431) |
 | `c13_19` | East Tonk Rd / Bapu Nagar civic-residential transition & avenue canopy | 979 | 100.0% (175/175) | 100% (512/512) |
 | `c14_19` | Anandpuri Park (`jogging_pavilion.a`, stone sculpture, grove) & Moti Doongri Rd shophouses | 966 | 99.1% (346/349) | 100% (361/361) |
 | `c15_19` | Adarsh Nagar West (`Bhag Singh Rd`, `Adarsh Nagar Marg`) shophouses & townhouses | 1,139 | 96.8% (358/370) | 100% (494/494) |

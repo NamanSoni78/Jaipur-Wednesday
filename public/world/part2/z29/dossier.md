@@ -502,3 +502,27 @@ Covering the southern C-Scheme residential grid bisected by the tree-lined east-
 - **Commuter Transit & Community Street Life**: Anchored wider intersections with JCTSL commuter bus shelters, e-rickshaw and CNG auto stands, canopied pyau water kiosks, Kota-stone roadside shrines, PHED handpumps, and twin litter bins (`47` civic props), complemented by `106` bungalow compound walls/gates and `8` corner chai and produce carts.
 - **Suburban Shade Canopy & Parked Fleet**: Balanced the lower building density of the southern fringe with `24` avenue neem, broad jamun, scarlet gulmohar, golden amaltas, and bougainvillea plantings alongside `96` parked CNG autos, cargo three-wheelers, Splendor/Enfield motorcycles, Activa scooters, and family sedans.
 
+
+
+---
+
+## Orchestrator Integration Addendum (V0.19.0 merge — 2026-12-11)
+
+The fleet review found three of the five hero setpieces documented in the dossier but
+never placed (the meshes existed only in `catalog/handmade_z29/`). The orchestrator
+placed all three at the dossier's own documented coordinates, completing the composed
+precincts:
+
+1. `handmade_z29.hero.amrapali_museum` (`sandstone_official`, rotY 186.9) at
+   (-615.3, 3269.9) `c8_18` — the documented Panch Batti position, facing north onto
+   Ashok Marg. Applying the dossier's own plinth exception ("the mansion sits cleanly
+   on its plinth"; "1 sample beneath the museum footprint stays un-paved"), the road
+   tile and tactile paver under the footprint were removed.
+2. `handmade_z29.hero.real_connect_church` (`mission_white`, rotY 90) at
+   (-912.6, 3349.3) `c7_18` — inside the 15-prop mission compound ring, portico facing
+   the Church Road driveway; the service tile under the nave removed (plinth exception).
+3. `handmade_z29.hero.sagar_lake_ghat` (`aravalli_ghat`) at (-996.5, 3543.2) `c7_18` —
+   the stepped kund tank completing the 24-prop aarti yard.
+
+Zone placement count is now 26,285 (3 heroes added, 2 road tiles + 1 paver removed under
+the plinths); `qa_zones.py --zone z29` exits 0 (0 errors).

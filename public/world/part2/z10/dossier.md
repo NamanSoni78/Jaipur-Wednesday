@@ -197,3 +197,25 @@ Following quality review of Pass 1 (8,593 placements / 13 categories), every chu
   - `lights` expanded to **425** (glowing evening shopfront strip lights, awning pendants, gate bollards, colony lamps & ridge hex lanterns).
   - `power_infra` expanded to **334** (PCC poles, wall cable tangles, broadband ONT boxes, JVVNL transformers, kunda webs & 5G telecom sectors).
   - `vehicles` expanded to **449**, `decor` to **266** (desert coolers, lamps, devotional accents), `soft_cloth` to **231** (hanging clotheslines, blockprint curtains, car covers), and `street` to **195** (dalao waste bays, handpumps, benches, barriers).
+
+
+---
+
+## Orchestrator Integration Addendum (V0.19.0 merge — 2026-12-11)
+
+The fleet review found this zone's four bespoke `handmade_z10` recipes authored but
+never deployed. The orchestrator hand-placed all four (each position chosen from the
+dossier's own documented intent and the surrounding composition; AABB-verified, ground
+snapped, gate-clean):
+
+1. `handmade_z10.village.kishan_bagh_dairy_shed` (variant `brick_gi_blue`) at
+   (-1781.5, -1222.5) in `c5_6` — the buffalo-milking shed for the Papad Ke Hanuman Ji
+   village dairy compound the b0/b1 fodder walls enclose.
+2. `handmade_z10.shrine.jhotwara_hanuman_chabutra` (`vermilion_sindoor`) at
+   (-1795.5, -1226.0) in `c5_6` — Tuesday-offering street shrine at the dairy-lane bend.
+3. `handmade_z10.shop.naya_khera_kirana` (`coaching_yellow`) at (-1927.7, -754.7) in
+   `c5_8` — corner kirana & coaching-materials bay at the Coaching Chowk pavement.
+4. `handmade_z10.flat.jhotwara_3fl_balcony` (`mint_jhotwara`) at (-1664.4, -702.1) in
+   `c5_8` — 2010s RCC builder-flat infill on the clearest empty gali pocket.
+
+Zone placement count is now 22,807; `qa_zones.py --zone z10` exits 0 (0 errors).
