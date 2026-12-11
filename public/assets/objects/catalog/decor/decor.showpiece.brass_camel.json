@@ -1,0 +1,182 @@
+{
+  "id": "decor.showpiece.brass_camel",
+  "label": "Rajasthani Brass Desert Camel Figurine",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "showpiece",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.22,
+    0.09
+  ],
+  "materials": [
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#a82c2c",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/fabric_brocade_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "brass_red",
+      "partColors": [
+        "#c9a227",
+        "#a82c2c"
+      ]
+    },
+    {
+      "name": "antique_bronze",
+      "partColors": [
+        "#82683a",
+        "#2e6858"
+      ]
+    },
+    {
+      "name": "painted_wood",
+      "partColors": [
+        "#8a5430",
+        "#d97b8f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.06,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.032
+      ],
+      "pos": [
+        -0.005,
+        0.148,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.01,
+        0.09
+      ],
+      "pos": [
+        -0.04,
+        0.045,
+        0.018
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.01,
+        0.09
+      ],
+      "pos": [
+        -0.04,
+        0.045,
+        -0.018
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        0.08
+      ],
+      "pos": [
+        0.068,
+        0.155,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -25
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.025,
+        0.025
+      ],
+      "pos": [
+        0.09,
+        0.195,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.18,
+        0.06
+      ],
+      "pos": [
+        0.02,
+        0.09,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.18,
+        0.06
+      ],
+      "pos": [
+        0.02,
+        0.09,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Handcrafted Rajasthani brass camel showpiece with embroidered saddle blanket."
+}

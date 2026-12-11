@@ -1,0 +1,123 @@
+{
+  "id": "decor.books.encyclopaedia_set",
+  "label": "Hardcover Encyclopaedia Volume Set",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "books",
+    "class:default"
+  ],
+  "bbox": [
+    0.46,
+    0.3,
+    0.2
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/book_spines_row"
+    },
+    {
+      "color": "#efe8d6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "multicolor",
+      "partColors": [
+        "#ffffff",
+        "#efe8d6",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "aged_sepia",
+      "partColors": [
+        "#e2d4b8",
+        "#e6dcc4",
+        "#8a703c"
+      ]
+    },
+    {
+      "name": "crimson_bound",
+      "partColors": [
+        "#d8a8a8",
+        "#efe8d6",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3696,
+        0.26,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3696,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.087
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.378,
+        0.26,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.378,
+        0.26,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Bookshelf filler prop: hardcover encyclopaedia volume set."
+}

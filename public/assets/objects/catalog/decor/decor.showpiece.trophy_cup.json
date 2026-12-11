@@ -1,0 +1,174 @@
+{
+  "id": "decor.showpiece.trophy_cup",
+  "label": "Golden Sports / Academic Trophy Cup",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "showpiece",
+    "class:default"
+  ],
+  "bbox": [
+    0.18,
+    0.26,
+    0.14
+  ],
+  "materials": [
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#2a2420",
+      "roughness": 0.4,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#d4d8de",
+      "roughness": 0.2,
+      "metalness": 0.92,
+      "tex": "samples/steel_brush_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "gold_cup",
+      "partColors": [
+        "#c9a227",
+        "#2a2420",
+        null
+      ]
+    },
+    {
+      "name": "silver_cup",
+      "partColors": [
+        "#cfd4da",
+        "#2a2420",
+        null
+      ]
+    },
+    {
+      "name": "bronze_cup",
+      "partColors": [
+        "#b87248",
+        "#5a3820",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.095,
+        0.06,
+        0.095
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.014,
+          0.04
+        ],
+        [
+          0.052,
+          0.11
+        ],
+        [
+          0.062,
+          0.18
+        ],
+        [
+          0.056,
+          0.185
+        ]
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.07,
+        0.014
+      ],
+      "pos": [
+        -0.07,
+        0.18,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.095,
+        0.06,
+        0.095
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.03,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "25cm Indian school/cricket tournament trophy cup on wooden plinth."
+}

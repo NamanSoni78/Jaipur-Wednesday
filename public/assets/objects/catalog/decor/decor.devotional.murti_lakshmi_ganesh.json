@@ -1,0 +1,172 @@
+{
+  "id": "decor.devotional.murti_lakshmi_ganesh",
+  "label": "Brass Lakshmi-Ganesh Twin Idol Set",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "devotional",
+    "class:detail"
+  ],
+  "bbox": [
+    0.3,
+    0.24,
+    0.16
+  ],
+  "materials": [
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#8f2424",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/fabric_brocade_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "gold_brass",
+      "partColors": [
+        "#c9a227",
+        "#8f2424"
+      ]
+    },
+    {
+      "name": "antique_bronze",
+      "partColors": [
+        "#8a6c38",
+        "#7a2424"
+      ]
+    },
+    {
+      "name": "silver_plated",
+      "partColors": [
+        "#d4d8de",
+        "#8f2424"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.03,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.048,
+          0.0
+        ],
+        [
+          0.042,
+          0.04
+        ],
+        [
+          0.038,
+          0.11
+        ],
+        [
+          0.024,
+          0.16
+        ],
+        [
+          0.0,
+          0.18
+        ]
+      ],
+      "pos": [
+        -0.07,
+        0.03,
+        0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.008
+      ],
+      "pos": [
+        -0.07,
+        0.13,
+        -0.04
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.03,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.048,
+        0.17
+      ],
+      "pos": [
+        -0.07,
+        0.115,
+        0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.2,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Diwali & daily-pooja brass Lakshmi-Ganesh twin murtis on velvet-covered pedestal."
+}

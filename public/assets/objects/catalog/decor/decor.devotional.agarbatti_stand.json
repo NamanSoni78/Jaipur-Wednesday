@@ -1,0 +1,164 @@
+{
+  "id": "decor.devotional.agarbatti_stand",
+  "label": "Wooden Agarbatti Stand with Burning Sticks",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "devotional",
+    "class:default"
+  ],
+  "bbox": [
+    0.28,
+    0.22,
+    0.08
+  ],
+  "materials": [
+    {
+      "color": "#6b4428",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#3a322c",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff5522",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff5522",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham",
+      "partColors": [
+        "#6b4428",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "brass",
+      "partColors": [
+        "#c9a227",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta",
+      "partColors": [
+        "#b85c3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.014,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.007,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0025,
+        0.0025,
+        0.2
+      ],
+      "pos": [
+        0.01,
+        0.095,
+        0.006
+      ],
+      "rot": [
+        0,
+        0,
+        52
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0025,
+        0.0025,
+        0.18
+      ],
+      "pos": [
+        0.02,
+        0.085,
+        -0.006
+      ],
+      "rot": [
+        0,
+        0,
+        44
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.006
+      ],
+      "pos": [
+        -0.07,
+        0.155,
+        0.006
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.016,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.016,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Boat-shaped wooden ash-catcher incense stand with two burning agarbatti sticks."
+}

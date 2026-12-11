@@ -1,0 +1,130 @@
+{
+  "id": "decor.vase.copper_amphora",
+  "label": "Hammered Copper Amphora Vase",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "vase",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.38,
+    0.22
+  ],
+  "materials": [
+    {
+      "color": "#b86b40",
+      "roughness": 0.34,
+      "metalness": 0.86,
+      "tex": "decor/brass_hammered_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "copper",
+      "partColors": [
+        "#b86b40"
+      ]
+    },
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "patina_green",
+      "partColors": [
+        "#588878"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.1,
+          0.14
+        ],
+        [
+          0.095,
+          0.24
+        ],
+        [
+          0.045,
+          0.32
+        ],
+        [
+          0.06,
+          0.37
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 14,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.1,
+          0.14
+        ],
+        [
+          0.095,
+          0.24
+        ],
+        [
+          0.045,
+          0.32
+        ],
+        [
+          0.06,
+          0.37
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.0792,
+        0.0924,
+        0.3572
+      ],
+      "pos": [
+        0,
+        0.1786,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Hammered copper decorative amphora vase."
+}

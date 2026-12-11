@@ -1,0 +1,269 @@
+{
+  "id": "decor.potplant.mini_cactus_pot",
+  "label": "Mini Clay Cactus Desk Pot",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "plant",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.22,
+    0.21,
+    0.22
+  ],
+  "materials": [
+    {
+      "color": "#c26440",
+      "roughness": 0.78,
+      "metalness": 0.05,
+      "tex": "decor/terracotta_a"
+    },
+    {
+      "color": "#3e2e20",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.75,
+      "metalness": 0.0,
+      "tex": "decor/indoor_leaf_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#dfd4be",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#c26440",
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#c46642",
+        null,
+        "#e8f2dc",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "ceramic_ivory",
+      "partColors": [
+        "#efeae0",
+        null,
+        "#d8f0d0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.0407,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0495,
+        0.0495,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.072,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1672,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.1295,
+        0
+      ],
+      "rot": [
+        10,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1672,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.1295,
+        0
+      ],
+      "rot": [
+        10,
+        45,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1672,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.1295,
+        0
+      ],
+      "rot": [
+        10,
+        90,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1672,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.1295,
+        0
+      ],
+      "rot": [
+        10,
+        135,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.0413,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1628,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.1295,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1628,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.1295,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.0413,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1584,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.1295,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Small terracotta desk cactus pot."
+}

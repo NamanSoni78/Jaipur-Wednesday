@@ -1,0 +1,181 @@
+{
+  "id": "decor.devotional.camphor_holder",
+  "label": "Brass Camphor (Kapoor) Aarti Holder",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "devotional",
+    "class:default"
+  ],
+  "bbox": [
+    0.2,
+    0.09,
+    0.1
+  ],
+  "materials": [
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#b83228",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ffbb44",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9922",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#c9a227",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper",
+      "partColors": [
+        "#b86c42",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_bronze",
+      "partColors": [
+        "#7a623a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.028,
+          0.0
+        ],
+        [
+          0.014,
+          0.025
+        ],
+        [
+          0.038,
+          0.055
+        ],
+        [
+          0.042,
+          0.068
+        ],
+        [
+          0.038,
+          0.07
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.1
+      ],
+      "pos": [
+        0.065,
+        0.055,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        82
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.028,
+          0.0
+        ],
+        [
+          0.014,
+          0.025
+        ],
+        [
+          0.038,
+          0.055
+        ],
+        [
+          0.042,
+          0.068
+        ],
+        [
+          0.038,
+          0.07
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.0405,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Handheld brass camphor-burning aarti lamp with glowing flame."
+}

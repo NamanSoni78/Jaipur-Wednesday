@@ -1,0 +1,196 @@
+{
+  "id": "decor.potplant.brass_urli",
+  "label": "Brass Urli Bowl with Floating Marigolds",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "plant",
+    "devotional",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.14,
+    0.38
+  ],
+  "materials": [
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#2c6878",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.72
+    },
+    {
+      "color": "#f59a1f",
+      "roughness": 0.75,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d42b2b",
+      "roughness": 0.75,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "brass_marigold",
+      "partColors": [
+        "#c9a227",
+        "#2c6878",
+        "#f59a1f",
+        "#d42b2b"
+      ]
+    },
+    {
+      "name": "copper_lotus",
+      "partColors": [
+        "#b86c42",
+        "#2c6878",
+        "#e87898",
+        "#ffbe26"
+      ]
+    },
+    {
+      "name": "antique_gold",
+      "partColors": [
+        "#9c7c32",
+        "#2c6878",
+        "#ffbe26",
+        "#f58a1f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.09,
+          0.0
+        ],
+        [
+          0.165,
+          0.04
+        ],
+        [
+          0.175,
+          0.095
+        ],
+        [
+          0.185,
+          0.108
+        ],
+        [
+          0.165,
+          0.112
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.085,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.022
+      ],
+      "pos": [
+        -0.06,
+        0.098,
+        0.04
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.02
+      ],
+      "pos": [
+        0,
+        0.098,
+        -0.06
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        0.02,
+        0.098,
+        0.02
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.175,
+        0.12,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.175,
+        0.12,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Welcoming Jaipur foyer/living-room hammered brass Urli bowl filled with water and floating marigold & rose blossoms."
+}

@@ -1,0 +1,490 @@
+{
+  "id": "decor.mandir.cabinet_floor",
+  "label": "Two-Door Cabinet-Base Wooden Home Mandir",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "devotional",
+    "mandir",
+    "heritage",
+    "class:detail"
+  ],
+  "bbox": [
+    0.76,
+    1.32,
+    0.48
+  ],
+  "materials": [
+    {
+      "color": "#684226",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.7,
+      "metalness": 0.0,
+      "tex": "decor/mandir_arch_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#ffbb44",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9922",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "color": "#8f2424",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/fabric_brocade_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#684226",
+        "#c9a227",
+        "#ffffff",
+        null,
+        "#8f2424"
+      ]
+    },
+    {
+      "name": "teak_honey",
+      "partColors": [
+        "#8c5a32",
+        "#c9a227",
+        "#ffffff",
+        null,
+        "#8f2424"
+      ]
+    },
+    {
+      "name": "makrana_ivory",
+      "partColors": [
+        "#efeae0",
+        "#c9a227",
+        "#f5ebd4",
+        null,
+        "#a82a2a"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#d9a521",
+        "#f5d4dc",
+        null,
+        "#7a2424"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.42,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.21,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5904,
+        0.012,
+        0.3432
+      ],
+      "pos": [
+        0,
+        0.426,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6768,
+        0.58,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.71,
+        -0.205
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        0.58
+      ],
+      "pos": [
+        -0.3096,
+        0.71,
+        0.176
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        0.58
+      ],
+      "pos": [
+        -0.3096,
+        0.71,
+        -0.176
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6192,
+        0.493
+      ],
+      "pos": [
+        0,
+        0.7448,
+        0.1848
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.04,
+        0.46
+      ],
+      "pos": [
+        0,
+        1.02,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.95,
+        0.11
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.443,
+        0.0968
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "pos": [
+        0,
+        0.465,
+        0.0968
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.045,
+          0.0
+        ],
+        [
+          0.04,
+          0.03
+        ],
+        [
+          0.028,
+          0.09
+        ],
+        [
+          0.035,
+          0.13
+        ],
+        [
+          0.018,
+          0.17
+        ],
+        [
+          0.0,
+          0.19
+        ]
+      ],
+      "pos": [
+        0,
+        0.432,
+        -0.0528
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.015
+      ],
+      "pos": [
+        -0.1296,
+        0.273,
+        0.232
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3024,
+        0.2856,
+        0.015
+      ],
+      "pos": [
+        -0.1584,
+        0.2016,
+        0.222
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5184,
+        0.06,
+        0.3168
+      ],
+      "pos": [
+        0,
+        1.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.2016,
+          0.0
+        ],
+        [
+          0.1728,
+          0.06
+        ],
+        [
+          0.0864,
+          0.14
+        ],
+        [
+          0.02,
+          0.19
+        ],
+        [
+          0.0,
+          0.21
+        ]
+      ],
+      "pos": [
+        0,
+        1.09,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.27,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.42,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.21,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6768,
+        0.58,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.71,
+        -0.205
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.58,
+        0.04
+      ],
+      "pos": [
+        -0.3096,
+        0.71,
+        0.176
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.05,
+        0.46
+      ],
+      "pos": [
+        0,
+        1.025,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.14,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.49,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.2304,
+        0.24
+      ],
+      "pos": [
+        0,
+        1.16,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        1.0,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.2448,
+        0.24
+      ],
+      "pos": [
+        0,
+        1.14,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0,
+      0.48,
+      0.0968
+    ]
+  },
+  "notes": "Floor-standing wooden mandir with lower storage cabinet for incense, matchboxes, and pooja books."
+}

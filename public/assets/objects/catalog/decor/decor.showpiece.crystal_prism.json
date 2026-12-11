@@ -1,0 +1,130 @@
+{
+  "id": "decor.showpiece.crystal_prism",
+  "label": "Glass Paperweight & Crystal Display Prism",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "showpiece",
+    "class:default"
+  ],
+  "bbox": [
+    0.18,
+    0.12,
+    0.1
+  ],
+  "materials": [
+    {
+      "color": "#d8eef8",
+      "roughness": 0.05,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.58
+    },
+    {
+      "color": "#5a3820",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_crystal",
+      "partColors": [
+        "#d8eef8",
+        "#5a3820"
+      ]
+    },
+    {
+      "name": "amber_crystal",
+      "partColors": [
+        "#f0c878",
+        "#5a3820"
+      ]
+    },
+    {
+      "name": "emerald_crystal",
+      "partColors": [
+        "#78c8a0",
+        "#5a3820"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.018,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.009,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        -0.04,
+        0.054,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.036,
+        0.085
+      ],
+      "pos": [
+        0.042,
+        0.06,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.09,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Study-desk glass dome paperweight paired with a faceted crystal pyramid on wooden base."
+}

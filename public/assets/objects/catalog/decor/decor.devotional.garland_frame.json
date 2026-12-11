@@ -1,0 +1,166 @@
+{
+  "id": "decor.devotional.garland_frame",
+  "label": "Framed Portrait with Marigold Mala Garland",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "devotional",
+    "art",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    0.48,
+    0.08
+  ],
+  "materials": [
+    {
+      "color": "#684226",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "tex": "decor/photo_family_sepia"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/toran_marigold_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_sepia",
+      "partColors": [
+        "#684226",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "gold_frame",
+      "partColors": [
+        "#c9a227",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut_frame",
+      "partColors": [
+        "#4a2e1a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.46,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.016
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.026
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.46,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.016
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.026
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.46,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Deeply authentic Indian home wall fixture: framed elder/deity portrait draped with a marigold mala garland."
+}
