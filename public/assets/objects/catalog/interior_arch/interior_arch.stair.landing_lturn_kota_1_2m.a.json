@@ -1,0 +1,169 @@
+{
+  "id": "interior_arch.stair.landing_lturn_kota_1_2m.a",
+  "label": "L-Turn Square Stair Landing 1.2m (Kota)",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "stair",
+    "landing",
+    "structural",
+    "corner",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    1.22,
+    0.18,
+    1.22
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/kota_green_a",
+      "color": "#ffffff",
+      "roughness": 0.34,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/plaster_interior_a",
+      "color": "#ece6d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#cfa43a",
+      "roughness": 0.28,
+      "metalness": 0.9
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_aged",
+      "partColors": [
+        "#e6dcc8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_worn",
+      "partColors": [
+        "#cfc9be",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.03,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.155,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.008,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.172,
+        0.58
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.008,
+        1.18
+      ],
+      "pos": [
+        0.58,
+        0.172,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.03,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.155,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "1.2m x 1.2m 90-degree L-turn stairwell mid-landing slab in kota."
+}
