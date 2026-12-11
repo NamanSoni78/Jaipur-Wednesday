@@ -1,0 +1,356 @@
+{
+  "id": "handmade_z18.rail.signal_colourlight.a",
+  "label": "Indian Railways 4-Aspect Colour-Light Signal Post",
+  "category": "handmade_z18",
+  "tags": [
+    "class:detail",
+    "rail",
+    "signal",
+    "nwr",
+    "z18"
+  ],
+  "bbox": [
+    1.1,
+    6.2,
+    1.1
+  ],
+  "materials": [
+    {
+      "tex": "power_infra/concrete_plinth_a",
+      "color": "#9d988e",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "power_infra/galv_steel_a",
+      "color": "#8e9498",
+      "roughness": 0.52,
+      "metalness": 0.78
+    },
+    {
+      "color": "#1e2022",
+      "roughness": 0.6,
+      "metalness": 0.45
+    },
+    {
+      "color": "#28d45c",
+      "emissive": "#1de856",
+      "emissiveIntensity": 2.6,
+      "roughness": 0.2,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e63c2e",
+      "emissive": "#ff3824",
+      "emissiveIntensity": 2.4,
+      "roughness": 0.2,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f0eadc",
+      "roughness": 0.75,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_green",
+      "partColors": [
+        "#9d988e",
+        "#8e9498",
+        "#1e2022",
+        "#28d45c",
+        "#3a1e1c",
+        "#f0eadc"
+      ]
+    },
+    {
+      "name": "danger_red",
+      "partColors": [
+        "#9d988e",
+        "#8e9498",
+        "#1e2022",
+        "#1c3624",
+        "#e63c2e",
+        "#f0eadc"
+      ]
+    },
+    {
+      "name": "caution_amber",
+      "partColors": [
+        "#9d988e",
+        "#8e9498",
+        "#1e2022",
+        "#f5a623",
+        "#402618",
+        "#f0eadc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.55,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        5.45
+      ],
+      "pos": [
+        0.0,
+        3.27,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        4.8,
+        0.04
+      ],
+      "pos": [
+        -0.18,
+        2.95,
+        -0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        4.8,
+        0.04
+      ],
+      "pos": [
+        0.18,
+        2.95,
+        -0.22
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.06,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        4.15,
+        -0.14
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.55,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        5.2,
+        0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.55,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        3.45,
+        0.14
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        5.65,
+        0.39
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        5.22,
+        0.39
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        4.79,
+        0.39
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.55,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        5.45
+      ],
+      "pos": [
+        0.0,
+        3.27,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.06,
+        0.66
+      ],
+      "pos": [
+        0.0,
+        4.15,
+        -0.14
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.55,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        5.2,
+        0.16
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.55,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        5.45
+      ],
+      "pos": [
+        0.0,
+        3.27,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.55,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        5.2,
+        0.16
+      ],
+      "mat": 2
+    }
+  ]
+}
