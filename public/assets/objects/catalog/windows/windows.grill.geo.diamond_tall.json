@@ -1,0 +1,451 @@
+{
+  "id": "windows.grill.geo.diamond_tall",
+  "label": "Tall Diamond-Mesh Stairwell Grill",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "window",
+    "grill",
+    "geometric",
+    "metal",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.86,
+    1.7,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#2f6d73",
+      "roughness": 0.52,
+      "metalness": 0.65
+    },
+    {
+      "tex": "windows/grill_diamond_mesh_cutout",
+      "color": "#285d63",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#4a4e52",
+      "roughness": 0.42,
+      "metalness": 0.82
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6d73",
+        "#285d63",
+        "#4a4e52"
+      ]
+    },
+    {
+      "name": "enamel_black",
+      "partColors": [
+        "#282c30",
+        "#22262a",
+        "#4e5256"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2e5941",
+        "#264c37",
+        "#4a4e52"
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        "#2e4a73",
+        "#253d60",
+        "#4e5256"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c76e7e",
+        "#a95c6b",
+        "#524a4c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.7,
+        0.044
+      ],
+      "pos": [
+        -0.394,
+        0.85,
+        0.034
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.684,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        1.646,
+        0.018
+      ],
+      "pos": [
+        -0.376,
+        0.823,
+        0.02
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.738,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        1.639,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.738,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.007,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.756,
+        1.636
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.034
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.026,
+        0.0374
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.022,
+        0.0308
+      ],
+      "pos": [
+        0.0,
+        1.275,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.07
+      ],
+      "pos": [
+        -0.399,
+        0.306,
+        -0.023
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.399,
+        0.306,
+        -0.052
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.07
+      ],
+      "pos": [
+        -0.399,
+        0.85,
+        -0.023
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.399,
+        0.85,
+        -0.052
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.07
+      ],
+      "pos": [
+        -0.399,
+        1.394,
+        -0.023
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.399,
+        1.394,
+        -0.052
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.7,
+        0.044
+      ],
+      "pos": [
+        -0.394,
+        0.85,
+        0.034
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.684,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.756,
+        1.636
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.034
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.022,
+        0.0308
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.034
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.7,
+        0.044
+      ],
+      "pos": [
+        -0.394,
+        0.85,
+        0.034
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.684,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.756,
+        1.636
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        0.034
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          5
+        ]
+      }
+    }
+  ],
+  "notes": "Tall stairwell diamond-mesh window grill with dual horizontal bracing transoms and 6 mounting brackets."
+}

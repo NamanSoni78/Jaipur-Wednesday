@@ -1,0 +1,537 @@
+{
+  "id": "windows.grill.scroll.finial_tall",
+  "label": "Finial-Topped Heritage Scrollwork Grill",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "heritage",
+    "residential",
+    "window",
+    "grill",
+    "scrollwork",
+    "metal",
+    "class:detail"
+  ],
+  "bbox": [
+    1.2,
+    1.66,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#282c30",
+      "roughness": 0.52,
+      "metalness": 0.65
+    },
+    {
+      "tex": "windows/grill_scrollwork_b_cutout",
+      "color": "#22262a",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8964c",
+      "roughness": 0.35,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_brass",
+      "partColors": [
+        "#282c30",
+        "#22262a",
+        "#b8964c"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2e5941",
+        "#264c37",
+        "#b8964c"
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6d73",
+        "#285d63",
+        "#c4a35a"
+      ]
+    },
+    {
+      "name": "enamel_white",
+      "partColors": [
+        "#ded8ca",
+        "#ccc6b8",
+        "#b8964c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.46,
+        0.034
+      ],
+      "pos": [
+        -0.564,
+        0.73,
+        0.042
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.096,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.444,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.096,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.096,
+        1.396
+      ],
+      "pos": [
+        0.0,
+        0.73,
+        0.042
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.08
+      ],
+      "pos": [
+        -0.0,
+        1.5,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.02
+      ],
+      "pos": [
+        -0.0,
+        1.55,
+        0.042
+      ],
+      "mat": 2,
+      "seg": 5
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.09
+      ],
+      "pos": [
+        -0.0,
+        1.605,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.08
+      ],
+      "pos": [
+        -0.24,
+        1.5,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.02
+      ],
+      "pos": [
+        -0.24,
+        1.55,
+        0.042
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.09
+      ],
+      "pos": [
+        -0.24,
+        1.605,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.08
+      ],
+      "pos": [
+        -0.48,
+        1.5,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.02
+      ],
+      "pos": [
+        -0.48,
+        1.55,
+        0.042
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.09
+      ],
+      "pos": [
+        -0.48,
+        1.605,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.08
+      ],
+      "pos": [
+        -0.569,
+        0.292,
+        -0.01
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.569,
+        0.292,
+        -0.044
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.08
+      ],
+      "pos": [
+        -0.569,
+        1.168,
+        -0.01
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.569,
+        1.168,
+        -0.044
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.46,
+        0.034
+      ],
+      "pos": [
+        -0.564,
+        0.73,
+        0.042
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.096,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.444,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.096,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.096,
+        1.396
+      ],
+      "pos": [
+        0.0,
+        0.73,
+        0.042
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.16
+      ],
+      "pos": [
+        -0.0,
+        1.54,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.16
+      ],
+      "pos": [
+        -0.24,
+        1.54,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.16
+      ],
+      "pos": [
+        -0.48,
+        1.54,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        1.46,
+        0.034
+      ],
+      "pos": [
+        -0.563,
+        0.73,
+        0.042
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.092,
+        0.034,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.443,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.092,
+        0.034,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.017,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.096,
+        1.396
+      ],
+      "pos": [
+        0.0,
+        0.73,
+        0.042
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.026,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.54,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.026,
+        0.16
+      ],
+      "pos": [
+        -0.46,
+        1.54,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Ornate Jaipur heritage scrollwork window grill topped with 5 cast-iron spearhead finials and brass-toned collars."
+}

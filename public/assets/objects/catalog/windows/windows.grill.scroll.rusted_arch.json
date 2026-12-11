@@ -1,0 +1,329 @@
+{
+  "id": "windows.grill.scroll.rusted_arch",
+  "label": "Weathered Rusted Scrollwork Grill",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "heritage",
+    "window",
+    "grill",
+    "scrollwork",
+    "metal",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.12,
+    1.36,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#824932",
+      "roughness": 0.84,
+      "metalness": 0.48
+    },
+    {
+      "tex": "windows/grill_scrollwork_b_cutout",
+      "color": "#6c3c2a",
+      "roughness": 0.85,
+      "metalness": 0.48,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#523a30",
+      "roughness": 0.84,
+      "metalness": 0.48
+    }
+  ],
+  "variants": [
+    {
+      "name": "oxide_rust",
+      "partColors": [
+        "#824932",
+        "#6c3c2a",
+        "#523a30"
+      ]
+    },
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#5c4b42",
+        "#4a3c35",
+        "#3b322e"
+      ]
+    },
+    {
+      "name": "chipped_teal_rust",
+      "partColors": [
+        "#4a6668",
+        "#3e5557",
+        "#7a4a34"
+      ]
+    },
+    {
+      "name": "red_primer",
+      "partColors": [
+        "#914034",
+        "#783429",
+        "#5c392e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.36,
+        0.034
+      ],
+      "pos": [
+        -0.524,
+        0.68,
+        0.036
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.344,
+        0.036
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.036
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.016,
+        1.296
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.036
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.072
+      ],
+      "pos": [
+        -0.529,
+        0.272,
+        -0.012
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.529,
+        0.272,
+        -0.042
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.072
+      ],
+      "pos": [
+        -0.529,
+        1.088,
+        -0.012
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.529,
+        1.088,
+        -0.042
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.36,
+        0.034
+      ],
+      "pos": [
+        -0.524,
+        0.68,
+        0.036
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.344,
+        0.036
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.036
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.016,
+        1.296
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.036
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        1.36,
+        0.034
+      ],
+      "pos": [
+        -0.523,
+        0.68,
+        0.036
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.012,
+        0.034,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.343,
+        0.036
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.012,
+        0.034,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.017,
+        0.036
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.016,
+        1.296
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.036
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Corroded old-city wrought-iron scrollwork grill with oxidized rust patina and forged holdfast lugs."
+}

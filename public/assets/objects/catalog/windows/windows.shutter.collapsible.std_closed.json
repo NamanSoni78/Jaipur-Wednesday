@@ -1,0 +1,391 @@
+{
+  "id": "windows.shutter.collapsible.std_closed",
+  "label": "Standard Collapsible Window Gate (Closed)",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "residential",
+    "commercial",
+    "window",
+    "shutter",
+    "collapsible",
+    "gate",
+    "metal",
+    "closed",
+    "class:default"
+  ],
+  "bbox": [
+    1.25,
+    1.5,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#8c949a",
+      "roughness": 0.5,
+      "metalness": 0.72
+    },
+    {
+      "tex": "windows/grill_collapsible_gate_cutout",
+      "color": "#767e85",
+      "roughness": 0.52,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#484e54",
+      "roughness": 0.45,
+      "metalness": 0.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver_grey",
+      "partColors": [
+        "#8c949a",
+        "#767e85",
+        "#484e54"
+      ]
+    },
+    {
+      "name": "enamel_black",
+      "partColors": [
+        "#2c3035",
+        "#23262a",
+        "#4a4f54"
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6d73",
+        "#275c61",
+        "#3e464a"
+      ]
+    },
+    {
+      "name": "oxide_red",
+      "partColors": [
+        "#8a3e34",
+        "#73332a",
+        "#4a3530"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2e5941",
+        "#254a35",
+        "#3d4540"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        1.478,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.412,
+        0.0527
+      ],
+      "pos": [
+        -0.604,
+        0.75,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.166,
+        1.412
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.412,
+        0.026
+      ],
+      "pos": [
+        -0.3887,
+        0.75,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.412,
+        0.026
+      ],
+      "pos": [
+        -0.1943,
+        0.75,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.412,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.412,
+        0.026
+      ],
+      "pos": [
+        0.1943,
+        0.75,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.412,
+        0.026
+      ],
+      "pos": [
+        0.3887,
+        0.75,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.22,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.11,
+        0.044
+      ],
+      "pos": [
+        -0.05,
+        0.72,
+        0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        1.478,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.412,
+        0.0527
+      ],
+      "pos": [
+        -0.604,
+        0.75,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.166,
+        1.412
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.22,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.01
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        1.478,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.412,
+        0.0527
+      ],
+      "pos": [
+        -0.604,
+        0.75,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.166,
+        1.412
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "notes": "Indian MS scissor-lattice collapsible window security gate (closed) with top/bottom U-channel tracks, vertical picket bars, and central lock plate."
+}

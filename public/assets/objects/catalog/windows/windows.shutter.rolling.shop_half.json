@@ -1,0 +1,354 @@
+{
+  "id": "windows.shutter.rolling.shop_half",
+  "label": "Standard Shop Rolling Shutter (Half-Open)",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "commercial",
+    "bazaar",
+    "shop",
+    "window",
+    "shutter",
+    "rolling",
+    "metal",
+    "open",
+    "class:default"
+  ],
+  "bbox": [
+    2.2,
+    2.45,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "windows/rolling_shutter_slats_a",
+      "color": "#76828a",
+      "roughness": 0.54,
+      "metalness": 0.68
+    },
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#5f6a72",
+      "roughness": 0.56,
+      "metalness": 0.68
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#3a4045",
+      "roughness": 0.48,
+      "metalness": 0.78
+    }
+  ],
+  "variants": [
+    {
+      "name": "bazaar_grey",
+      "partColors": [
+        "#76828a",
+        "#5f6a72",
+        "#3a4045"
+      ]
+    },
+    {
+      "name": "shop_blue",
+      "partColors": [
+        "#38628a",
+        "#2d5173",
+        "#2b3845"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c77a88",
+        "#ab6673",
+        "#5c3f45"
+      ]
+    },
+    {
+      "name": "shop_green",
+      "partColors": [
+        "#386b52",
+        "#2d5742",
+        "#283d33"
+      ]
+    },
+    {
+      "name": "marigold_yellow",
+      "partColors": [
+        "#c99438",
+        "#ab7d2d",
+        "#4d3e28"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        2.28,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.21,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        2.13,
+        0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.35,
+        0.33
+      ],
+      "pos": [
+        -1.09,
+        2.28,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.11,
+        0.075
+      ],
+      "pos": [
+        -1.06,
+        1.055,
+        -0.105
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.11,
+        0.018
+      ],
+      "pos": [
+        -1.031,
+        1.055,
+        -0.0625
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        1.095,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        1.6025,
+        -0.105
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.5,
+          3.8
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.08,
+        0.042,
+        0.056
+      ],
+      "pos": [
+        0.0,
+        1.039,
+        -0.091
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.02,
+        0.044
+      ],
+      "pos": [
+        -0.58,
+        1.071,
+        -0.071
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.059,
+        -0.073
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.02,
+        0.04
+      ],
+      "pos": [
+        -0.96,
+        0.01,
+        -0.075
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        2.28,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.11,
+        0.075
+      ],
+      "pos": [
+        -1.06,
+        1.055,
+        -0.105
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        1.095,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        1.6025,
+        -0.105
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.5,
+          3.8
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.08,
+        0.042,
+        0.056
+      ],
+      "pos": [
+        0.0,
+        1.039,
+        -0.091
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        2.28,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.11,
+        0.075
+      ],
+      "pos": [
+        -1.06,
+        1.055,
+        -0.105
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        1.095,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        1.6025,
+        -0.105
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.5,
+          3.8
+        ]
+      }
+    }
+  ],
+  "notes": "Standard 2.2m Jaipur shop rolling shutter raised halfway (morning opening / midday sun shade), showing bottom angle bar, handles, and side channels."
+}

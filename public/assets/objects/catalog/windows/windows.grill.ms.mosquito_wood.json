@@ -1,0 +1,339 @@
+{
+  "id": "windows.grill.ms.mosquito_wood",
+  "label": "Teak-Framed Mosquito Mesh Screen",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "heritage",
+    "residential",
+    "window",
+    "grill",
+    "screen",
+    "wood",
+    "class:default"
+  ],
+  "bbox": [
+    1.16,
+    1.36,
+    0.07
+  ],
+  "materials": [
+    {
+      "tex": "windows/teak_weathered_a",
+      "color": "#825536",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/grill_mosquito_mesh_cutout",
+      "color": "#50565c",
+      "roughness": 0.65,
+      "metalness": 0.5,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8964c",
+      "roughness": 0.35,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_teak",
+      "partColors": [
+        "#825536",
+        "#50565c",
+        "#b8964c"
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#543522",
+        "#484e54",
+        "#b8964c"
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#2f6b70",
+        "#4a5256",
+        "#a88844"
+      ]
+    },
+    {
+      "name": "colonial_green",
+      "partColors": [
+        "#2e5941",
+        "#4a524c",
+        "#b8964c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        1.36,
+        0.046
+      ],
+      "pos": [
+        -0.556,
+        0.68,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.064,
+        0.048,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        1.336,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.064,
+        0.048,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.064,
+        1.264
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.064,
+        0.034,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.612,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.09,
+        0.022
+      ],
+      "pos": [
+        0.544,
+        0.612,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.07,
+        0.018
+      ],
+      "pos": [
+        -0.572,
+        0.2992,
+        0.022
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.07,
+        0.018
+      ],
+      "pos": [
+        -0.572,
+        1.0608,
+        0.022
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        1.36,
+        0.046
+      ],
+      "pos": [
+        -0.556,
+        0.68,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.064,
+        0.048,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        1.336,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.064,
+        0.048,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.064,
+        1.264
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.064,
+        0.034,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.612,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.36,
+        0.044
+      ],
+      "pos": [
+        -0.555,
+        0.68,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.05,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.335,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.05,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.064,
+        1.264
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          7
+        ]
+      }
+    }
+  ],
+  "notes": "Traditional weathered teak-framed wire-jali mosquito screen with brass pull handle and butt hinges."
+}

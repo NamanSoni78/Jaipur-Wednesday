@@ -1,0 +1,565 @@
+{
+  "id": "windows.grill.scroll.finial_wide",
+  "label": "Wide Finial-Topped Bungalow Scroll Grill",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "heritage",
+    "residential",
+    "window",
+    "grill",
+    "scrollwork",
+    "metal",
+    "class:detail"
+  ],
+  "bbox": [
+    1.72,
+    1.56,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#2e5941",
+      "roughness": 0.52,
+      "metalness": 0.65
+    },
+    {
+      "tex": "windows/grill_scrollwork_a_cutout",
+      "color": "#264c37",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b8964c",
+      "roughness": 0.35,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2e5941",
+        "#264c37",
+        "#b8964c"
+      ]
+    },
+    {
+      "name": "black_brass",
+      "partColors": [
+        "#282c30",
+        "#22262a",
+        "#b8964c"
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6d73",
+        "#285d63",
+        "#c4a35a"
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        "#2e4a73",
+        "#253d60",
+        "#b8964c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.38,
+        0.034
+      ],
+      "pos": [
+        -0.824,
+        0.69,
+        0.042
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.616,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.364,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.616,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        1.316,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.616,
+        1.316
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.042
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.07
+      ],
+      "pos": [
+        -0.0,
+        1.415,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.0,
+        1.46,
+        0.042
+      ],
+      "mat": 2,
+      "seg": 5
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.085
+      ],
+      "pos": [
+        -0.0,
+        1.51,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.07
+      ],
+      "pos": [
+        -0.36,
+        1.415,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.36,
+        1.46,
+        0.042
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.085
+      ],
+      "pos": [
+        -0.36,
+        1.51,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.07
+      ],
+      "pos": [
+        -0.72,
+        1.415,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "capped": true,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.72,
+        1.46,
+        0.042
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.085
+      ],
+      "pos": [
+        -0.72,
+        1.51,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.08
+      ],
+      "pos": [
+        -0.829,
+        0.276,
+        -0.01
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.829,
+        0.276,
+        -0.044
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.08
+      ],
+      "pos": [
+        -0.829,
+        1.104,
+        -0.01
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.829,
+        1.104,
+        -0.044
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.38,
+        0.034
+      ],
+      "pos": [
+        -0.824,
+        0.69,
+        0.042
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.616,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.364,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.616,
+        0.032,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        1.316,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.616,
+        1.316
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.042
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.15
+      ],
+      "pos": [
+        -0.0,
+        1.455,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.15
+      ],
+      "pos": [
+        -0.36,
+        1.455,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.15
+      ],
+      "pos": [
+        -0.72,
+        1.455,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 5,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        1.38,
+        0.034
+      ],
+      "pos": [
+        -0.823,
+        0.69,
+        0.042
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.612,
+        0.034,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.363,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.612,
+        0.034,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.017,
+        0.042
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.616,
+        1.316
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.042
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.026,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        1.455,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.026,
+        0.15
+      ],
+      "pos": [
+        -0.7,
+        1.455,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Wide twin-bay Civil Lines bungalow wrought-iron scrollwork grill with center mullion and 5 spearhead crest finials."
+}

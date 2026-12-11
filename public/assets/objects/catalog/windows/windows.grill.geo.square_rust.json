@@ -1,0 +1,400 @@
+{
+  "id": "windows.grill.geo.square_rust",
+  "label": "Rusted Square-Grid Iron Grill",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "window",
+    "grill",
+    "geometric",
+    "metal",
+    "heritage",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.12,
+    1.26,
+    0.12
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#824932",
+      "roughness": 0.84,
+      "metalness": 0.48
+    },
+    {
+      "tex": "windows/grill_square_grid_cutout",
+      "color": "#6e3d2a",
+      "roughness": 0.85,
+      "metalness": 0.48,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#593324",
+      "roughness": 0.84,
+      "metalness": 0.48
+    }
+  ],
+  "variants": [
+    {
+      "name": "oxide_rust",
+      "partColors": [
+        "#824932",
+        "#6c3c2a",
+        "#523a30"
+      ]
+    },
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#5c4b42",
+        "#4a3c35",
+        "#3b322e"
+      ]
+    },
+    {
+      "name": "chipped_teal_rust",
+      "partColors": [
+        "#4a6668",
+        "#3e5557",
+        "#7a4a34"
+      ]
+    },
+    {
+      "name": "red_primer",
+      "partColors": [
+        "#914034",
+        "#783429",
+        "#5c392e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.26,
+        0.044
+      ],
+      "pos": [
+        -0.524,
+        0.63,
+        0.034
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.244,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        1.206,
+        0.018
+      ],
+      "pos": [
+        -0.506,
+        0.603,
+        0.02
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.998,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        1.199,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.998,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.007,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.016,
+        1.196
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.034
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.022,
+        0.0308
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.07
+      ],
+      "pos": [
+        -0.529,
+        0.252,
+        -0.023
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.529,
+        0.252,
+        -0.052
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.07
+      ],
+      "pos": [
+        -0.529,
+        1.008,
+        -0.023
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.529,
+        1.008,
+        -0.052
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.26,
+        0.044
+      ],
+      "pos": [
+        -0.524,
+        0.63,
+        0.034
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.244,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.016,
+        1.196
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.034
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.022,
+        0.0308
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.034
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.26,
+        0.044
+      ],
+      "pos": [
+        -0.524,
+        0.63,
+        0.034
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        1.244,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.016,
+        0.032,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.034
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.016,
+        1.196
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.034
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Weathered rusted iron square-grid grill typical of older Jaipur residential blocks."
+}
