@@ -1,0 +1,334 @@
+{
+  "id": "vegetation.bush.flower.marigold_bush",
+  "label": "Marigold / Genda Border Bush",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "shrub",
+    "flowering",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.948,
+    0.782,
+    0.956
+  ],
+  "materials": [
+    {
+      "tex": "samples/bark_neem_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/marigold_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "peak_bloom",
+      "partColors": [
+        null,
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "warm_gold",
+      "partColors": [
+        null,
+        "#f5d9a8"
+      ]
+    },
+    {
+      "name": "soft_pink",
+      "partColors": [
+        null,
+        "#f0c2cc"
+      ]
+    },
+    {
+      "name": "dusty_summer",
+      "partColors": [
+        null,
+        "#d9cca8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.045,
+        0.293
+      ],
+      "pos": [
+        0,
+        0.143,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.843,
+        0.559
+      ],
+      "pos": [
+        -0.021,
+        0.346,
+        0.002
+      ],
+      "rot": [
+        11.681,
+        0,
+        4.655
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.848,
+        0.561
+      ],
+      "pos": [
+        0.004,
+        0.334,
+        0.015
+      ],
+      "rot": [
+        0.762,
+        90,
+        5.695
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.818,
+        0.55
+      ],
+      "pos": [
+        0.033,
+        0.349,
+        -0.009
+      ],
+      "rot": [
+        0.739,
+        45,
+        -4.275
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.826,
+        0.608
+      ],
+      "pos": [
+        0.047,
+        0.333,
+        -0.015
+      ],
+      "rot": [
+        3.248,
+        135,
+        -4.361
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.702,
+        0.702
+      ],
+      "pos": [
+        0.0,
+        0.502,
+        0.0
+      ],
+      "rot": [
+        78,
+        35,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.636,
+        0.426
+      ],
+      "pos": [
+        0.278,
+        0.371,
+        0.118
+      ],
+      "rot": [
+        5.7,
+        116,
+        -0.1
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.602,
+        0.422
+      ],
+      "pos": [
+        -0.148,
+        0.218,
+        0.164
+      ],
+      "rot": [
+        -9.832,
+        96,
+        9.498
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.045,
+        0.293
+      ],
+      "pos": [
+        0,
+        0.143,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.843,
+        0.559
+      ],
+      "pos": [
+        -0.021,
+        0.346,
+        0.002
+      ],
+      "rot": [
+        11.681,
+        0,
+        4.655
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.848,
+        0.561
+      ],
+      "pos": [
+        0.004,
+        0.334,
+        0.015
+      ],
+      "rot": [
+        0.762,
+        90,
+        5.695
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.818,
+        0.55
+      ],
+      "pos": [
+        0.033,
+        0.349,
+        -0.009
+      ],
+      "rot": [
+        0.739,
+        45,
+        -4.275
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.826,
+        0.608
+      ],
+      "pos": [
+        0.047,
+        0.333,
+        -0.015
+      ],
+      "rot": [
+        3.248,
+        135,
+        -4.361
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        0.585
+      ],
+      "pos": [
+        0.0,
+        0.359,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.864,
+        0.562
+      ],
+      "pos": [
+        0.0,
+        0.359,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Bushy festive saffron-orange Tagetes marigold plant cluster."
+}

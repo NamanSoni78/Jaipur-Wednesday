@@ -1,0 +1,144 @@
+{
+  "id": "vegetation.pot.growbag_med",
+  "label": "Medium 12-inch HDPE Grow Bag",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "growbag",
+    "rooftop",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.35,
+    0.33,
+    0.35
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/growbag_fabric_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "hdpe_green",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "orange_lining",
+      "partColors": [
+        "#c78852",
+        null
+      ]
+    },
+    {
+      "name": "dusty_black",
+      "partColors": [
+        "#5c615c",
+        null
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#9eb099",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.154,
+        0.163,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.165,
+        0.157,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.3,
+        0
+      ],
+      "seg": 9,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.138,
+        0.138,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.295,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Medium rooftop vegetable grow bag common on Jaipur terraces."
+}

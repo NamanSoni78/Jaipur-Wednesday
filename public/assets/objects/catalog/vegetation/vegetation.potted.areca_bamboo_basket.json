@@ -1,0 +1,347 @@
+{
+  "id": "vegetation.potted.areca_bamboo_basket",
+  "label": "Areca Palm in Woven Bamboo Basket",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    1.153,
+    1.688,
+    1.081
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bamboo_weave_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/palm_frond_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.173,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.155,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.355,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.837,
+        1.242
+      ],
+      "pos": [
+        0.033,
+        0.937,
+        0.014
+      ],
+      "rot": [
+        -4.004,
+        0,
+        0.384
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.869,
+        1.24
+      ],
+      "pos": [
+        0.052,
+        0.909,
+        0.003
+      ],
+      "rot": [
+        -9.873,
+        90,
+        4.727
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.915,
+        1.233
+      ],
+      "pos": [
+        0.023,
+        0.899,
+        0.02
+      ],
+      "rot": [
+        -11.159,
+        45,
+        -3.727
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.915,
+        1.295
+      ],
+      "pos": [
+        -0.024,
+        0.971,
+        0.011
+      ],
+      "rot": [
+        -7.308,
+        135,
+        -3.119
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.718,
+        0.718
+      ],
+      "pos": [
+        0.0,
+        1.29,
+        0.0
+      ],
+      "rot": [
+        78,
+        63,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.523,
+        0.912
+      ],
+      "pos": [
+        0.26,
+        0.931,
+        0.0
+      ],
+      "rot": [
+        -7.662,
+        8,
+        -6.21
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.173,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.837,
+        1.242
+      ],
+      "pos": [
+        0.033,
+        0.937,
+        0.014
+      ],
+      "rot": [
+        -4.004,
+        0,
+        0.384
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.869,
+        1.24
+      ],
+      "pos": [
+        0.052,
+        0.909,
+        0.003
+      ],
+      "rot": [
+        -9.873,
+        90,
+        4.727
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.915,
+        1.233
+      ],
+      "pos": [
+        0.023,
+        0.899,
+        0.02
+      ],
+      "rot": [
+        -11.159,
+        45,
+        -3.727
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.18,
+        0.173,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.92,
+        1.25
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.883,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Boho café Areca palm seated in a woven bamboo cover pot."
+}

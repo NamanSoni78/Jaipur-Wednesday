@@ -1,0 +1,358 @@
+{
+  "id": "vegetation.potted.croton_cement",
+  "label": "Croton in Cement Planter",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.992,
+    1.276,
+    0.871
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/cement_planter_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/lantana_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.405,
+        0.37,
+        0.405
+      ],
+      "pos": [
+        0,
+        0.185,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.059,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.391,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.189,
+        0.189,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.395,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.742,
+        0.78
+      ],
+      "pos": [
+        0.044,
+        0.817,
+        -0.033
+      ],
+      "rot": [
+        -13.099,
+        0,
+        -1.642
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.679,
+        0.862
+      ],
+      "pos": [
+        0.038,
+        0.795,
+        -0.033
+      ],
+      "rot": [
+        1.979,
+        90,
+        5.459
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.701,
+        0.814
+      ],
+      "pos": [
+        0.013,
+        0.763,
+        0.033
+      ],
+      "rot": [
+        -8.523,
+        45,
+        -6.766
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.672,
+        0.828
+      ],
+      "pos": [
+        0.009,
+        0.795,
+        0.006
+      ],
+      "rot": [
+        10.03,
+        135,
+        0.219
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.577,
+        0.577
+      ],
+      "pos": [
+        0.0,
+        1.027,
+        0.0
+      ],
+      "rot": [
+        78,
+        30,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.496,
+        0.532
+      ],
+      "pos": [
+        0.205,
+        0.726,
+        0.025
+      ],
+      "rot": [
+        5.612,
+        2,
+        -7.608
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.42,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.21,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.742,
+        0.78
+      ],
+      "pos": [
+        0.044,
+        0.817,
+        -0.033
+      ],
+      "rot": [
+        -13.099,
+        0,
+        -1.642
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.679,
+        0.862
+      ],
+      "pos": [
+        0.038,
+        0.795,
+        -0.033
+      ],
+      "rot": [
+        1.979,
+        90,
+        5.459
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.701,
+        0.814
+      ],
+      "pos": [
+        0.013,
+        0.763,
+        0.033
+      ],
+      "rot": [
+        -8.523,
+        45,
+        -6.766
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.42,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.21,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.74,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.791,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.71,
+        0.806
+      ],
+      "pos": [
+        0.0,
+        0.791,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Commercial entrance croton in a weathered concrete planter."
+}

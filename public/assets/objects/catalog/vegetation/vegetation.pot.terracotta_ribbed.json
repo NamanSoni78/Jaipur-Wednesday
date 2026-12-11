@@ -1,0 +1,156 @@
+{
+  "id": "vegetation.pot.terracotta_ribbed",
+  "label": "Ribbed Decorative Clay Pot (0.40m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "terracotta",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.436,
+    0.39,
+    0.436
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.136,
+          0.002
+        ],
+        [
+          0.184,
+          0.319
+        ],
+        [
+          0.208,
+          0.334
+        ],
+        [
+          0.208,
+          0.378
+        ],
+        [
+          0.176,
+          0.38
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.172,
+        0.172,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.355,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.136,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.136,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Wheel-ribbed decorative clay planter."
+}

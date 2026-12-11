@@ -1,0 +1,368 @@
+{
+  "id": "vegetation.potted.chandni_urn",
+  "label": "Chandni in Sandstone Urn",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.932,
+    1.518,
+    0.872
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/sandstone_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/tulsi_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.127,
+          0.002
+        ],
+        [
+          0.097,
+          0.099
+        ],
+        [
+          0.23,
+          0.341
+        ],
+        [
+          0.166,
+          0.533
+        ],
+        [
+          0.202,
+          0.62
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.198,
+        0.198,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.595,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.79,
+        0.778
+      ],
+      "pos": [
+        0.031,
+        0.987,
+        0.0
+      ],
+      "rot": [
+        11.304,
+        0,
+        -4.612
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.713,
+        0.758
+      ],
+      "pos": [
+        0.002,
+        0.981,
+        0.018
+      ],
+      "rot": [
+        0.695,
+        90,
+        0.153
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.731,
+        0.844
+      ],
+      "pos": [
+        -0.032,
+        0.979,
+        -0.007
+      ],
+      "rot": [
+        -4.226,
+        45,
+        -1.603
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.747,
+        0.841
+      ],
+      "pos": [
+        0.01,
+        1.004,
+        -0.039
+      ],
+      "rot": [
+        -13.096,
+        135,
+        -7.552
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.608,
+        0.608
+      ],
+      "pos": [
+        0.0,
+        1.212,
+        0.0
+      ],
+      "rot": [
+        78,
+        50,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.446,
+        0.594
+      ],
+      "pos": [
+        0.239,
+        1.015,
+        0.112
+      ],
+      "rot": [
+        -17.029,
+        142,
+        5.356
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.207,
+        0.138,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.79,
+        0.778
+      ],
+      "pos": [
+        0.031,
+        0.987,
+        0.0
+      ],
+      "rot": [
+        11.304,
+        0,
+        -4.612
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.713,
+        0.758
+      ],
+      "pos": [
+        0.002,
+        0.981,
+        0.018
+      ],
+      "rot": [
+        0.695,
+        90,
+        0.153
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.731,
+        0.844
+      ],
+      "pos": [
+        -0.032,
+        0.979,
+        -0.007
+      ],
+      "rot": [
+        -4.226,
+        45,
+        -1.603
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.207,
+        0.138,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.78,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.982,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.749,
+        0.787
+      ],
+      "pos": [
+        0.0,
+        0.982,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Ornamental Chandni planted in a carved Rajasthan sandstone urn."
+}

@@ -1,0 +1,366 @@
+{
+  "id": "vegetation.potted.cypress_pot",
+  "label": "Golden Cypress in Hexagonal Pot",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.67,
+    1.474,
+    0.716
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/kikar_foliage_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.162,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 6,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.205,
+        0.205,
+        0.053
+      ],
+      "pos": [
+        0,
+        0.353,
+        0
+      ],
+      "seg": 6,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.163,
+        0.163,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.355,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.546,
+        1.055
+      ],
+      "pos": [
+        -0.01,
+        0.817,
+        -0.018
+      ],
+      "rot": [
+        -13.981,
+        0,
+        -4.645
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.496,
+        1.021
+      ],
+      "pos": [
+        0.001,
+        0.85,
+        0.017
+      ],
+      "rot": [
+        10.43,
+        90,
+        -3.08
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.536,
+        1.109
+      ],
+      "pos": [
+        -0.015,
+        0.897,
+        0.031
+      ],
+      "rot": [
+        -12.877,
+        45,
+        4.532
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.526,
+        1.131
+      ],
+      "pos": [
+        0.032,
+        0.826,
+        0.032
+      ],
+      "rot": [
+        8.359,
+        135,
+        -1.958
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.421,
+        0.421
+      ],
+      "pos": [
+        0.0,
+        1.179,
+        0.0
+      ],
+      "rot": [
+        78,
+        55,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.335,
+        0.809
+      ],
+      "pos": [
+        0.136,
+        0.826,
+        0.05
+      ],
+      "rot": [
+        5.215,
+        117,
+        9.298
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.162,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 6,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.546,
+        1.055
+      ],
+      "pos": [
+        -0.01,
+        0.817,
+        -0.018
+      ],
+      "rot": [
+        -13.981,
+        0,
+        -4.645
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.496,
+        1.021
+      ],
+      "pos": [
+        0.001,
+        0.85,
+        0.017
+      ],
+      "rot": [
+        10.43,
+        90,
+        -3.08
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.536,
+        1.109
+      ],
+      "pos": [
+        -0.015,
+        0.897,
+        0.031
+      ],
+      "rot": [
+        -12.877,
+        45,
+        4.532
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.162,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0
+      ],
+      "seg": 5,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.54,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.871,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.518,
+        1.056
+      ],
+      "pos": [
+        0.0,
+        0.871,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Conical ornamental cypress sapling flanking residential gates."
+}

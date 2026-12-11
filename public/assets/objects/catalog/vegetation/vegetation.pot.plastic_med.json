@@ -1,0 +1,151 @@
+{
+  "id": "vegetation.pot.plastic_med",
+  "label": "Medium Colored Plastic Pot (0.32m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "plastic",
+    "balcony",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    0.31,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta_red",
+      "partColors": [
+        "#c45b43",
+        null
+      ]
+    },
+    {
+      "name": "garden_green",
+      "partColors": [
+        "#4c7a4c",
+        null
+      ]
+    },
+    {
+      "name": "bazaar_blue",
+      "partColors": [
+        "#3a6b99",
+        null
+      ]
+    },
+    {
+      "name": "marigold_yellow",
+      "partColors": [
+        "#d9a326",
+        null
+      ]
+    },
+    {
+      "name": "faded_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.109,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.17,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.285,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.138,
+        0.138,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.109,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.109,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Molded plastic terrace flower pot in Jaipur bazaar colors."
+}

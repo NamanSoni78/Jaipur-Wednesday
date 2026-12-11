@@ -1,0 +1,149 @@
+{
+  "id": "vegetation.planter.sandstone_pedestal",
+  "label": "Carved Jaipur Sandstone Pedestal Planter",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "planter",
+    "cement",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.56,
+    0.79,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/sandstone_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_raw",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a96",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e8e2d5",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_paint",
+      "partColors": [
+        "#c77355",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.149,
+          0.002
+        ],
+        [
+          0.113,
+          0.125
+        ],
+        [
+          0.27,
+          0.429
+        ],
+        [
+          0.194,
+          0.671
+        ],
+        [
+          0.238,
+          0.78
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.232,
+        0.232,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.755,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.243,
+        0.162,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.243,
+        0.162,
+        0.78
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Hand-chiseled pink-buff Rajasthan sandstone urn planter for heritage hotels & palaces."
+}

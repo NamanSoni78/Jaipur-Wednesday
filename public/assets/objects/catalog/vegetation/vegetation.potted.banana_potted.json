@@ -1,0 +1,362 @@
+{
+  "id": "vegetation.potted.banana_potted",
+  "label": "Dwarf Banana in Large Cement Pot",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    1.067,
+    1.776,
+    1.134
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/cement_planter_a",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/banana_leaf_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.17,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.265,
+        0.265,
+        0.046
+      ],
+      "pos": [
+        0,
+        0.437,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.215,
+        0.215,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.435,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.955,
+        1.187
+      ],
+      "pos": [
+        -0.002,
+        1.001,
+        0.046
+      ],
+      "rot": [
+        13.847,
+        0,
+        -2.281
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.892,
+        1.22
+      ],
+      "pos": [
+        0.018,
+        1.006,
+        -0.001
+      ],
+      "rot": [
+        8.645,
+        90,
+        2.574
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.894,
+        1.118
+      ],
+      "pos": [
+        0.009,
+        1.03,
+        -0.052
+      ],
+      "rot": [
+        -7.5,
+        45,
+        -3.279
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.923,
+        1.161
+      ],
+      "pos": [
+        -0.043,
+        1.042,
+        -0.003
+      ],
+      "rot": [
+        -4.025,
+        135,
+        5.509
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.741,
+        0.741
+      ],
+      "pos": [
+        0.0,
+        1.333,
+        0.0
+      ],
+      "rot": [
+        78,
+        79,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.63,
+        0.927
+      ],
+      "pos": [
+        0.239,
+        1.133,
+        0.013
+      ],
+      "rot": [
+        -8.125,
+        153,
+        -0.53
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.17,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.955,
+        1.187
+      ],
+      "pos": [
+        -0.002,
+        1.001,
+        0.046
+      ],
+      "rot": [
+        13.847,
+        0,
+        -2.281
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.892,
+        1.22
+      ],
+      "pos": [
+        0.018,
+        1.006,
+        -0.001
+      ],
+      "rot": [
+        8.645,
+        90,
+        2.574
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.894,
+        1.118
+      ],
+      "pos": [
+        0.009,
+        1.03,
+        -0.052
+      ],
+      "rot": [
+        -7.5,
+        45,
+        -3.279
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.17,
+        0.46
+      ],
+      "pos": [
+        0,
+        0.23,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.95,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.997,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.912,
+        1.152
+      ],
+      "pos": [
+        0.0,
+        0.997,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Broad-leaved ornamental dwarf banana for resort patios."
+}

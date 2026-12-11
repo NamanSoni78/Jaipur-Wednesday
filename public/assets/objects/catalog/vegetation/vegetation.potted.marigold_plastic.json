@@ -1,0 +1,362 @@
+{
+  "id": "vegetation.potted.marigold_plastic",
+  "label": "Marigold in Colored Plastic Pot",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.545,
+    0.718,
+    0.531
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/marigold_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta_red",
+      "partColors": [
+        "#c45b43",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "garden_green",
+      "partColors": [
+        "#4c7a4c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "bazaar_blue",
+      "partColors": [
+        "#3a6b99",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold_yellow",
+      "partColors": [
+        "#d9a326",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_pink",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.095,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.148,
+        0.148,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.247,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.12,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.235,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.467,
+        0.441
+      ],
+      "pos": [
+        0.023,
+        0.452,
+        -0.01
+      ],
+      "rot": [
+        11.516,
+        0,
+        -1.625
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.436,
+        0.442
+      ],
+      "pos": [
+        -0.006,
+        0.441,
+        -0.012
+      ],
+      "rot": [
+        4.241,
+        90,
+        1.732
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.436,
+        0.453
+      ],
+      "pos": [
+        0.009,
+        0.461,
+        0.019
+      ],
+      "rot": [
+        12.297,
+        45,
+        -2.081
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.436,
+        0.447
+      ],
+      "pos": [
+        -0.006,
+        0.442,
+        0.024
+      ],
+      "rot": [
+        7.696,
+        135,
+        5.388
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.374,
+        0.374
+      ],
+      "pos": [
+        0.0,
+        0.571,
+        0.0
+      ],
+      "rot": [
+        78,
+        23,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.283,
+        0.324
+      ],
+      "pos": [
+        0.15,
+        0.402,
+        0.003
+      ],
+      "rot": [
+        -13.079,
+        102,
+        4.047
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.095,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.467,
+        0.441
+      ],
+      "pos": [
+        0.023,
+        0.452,
+        -0.01
+      ],
+      "rot": [
+        11.516,
+        0,
+        -1.625
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.436,
+        0.442
+      ],
+      "pos": [
+        -0.006,
+        0.441,
+        -0.012
+      ],
+      "rot": [
+        4.241,
+        90,
+        1.732
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.436,
+        0.453
+      ],
+      "pos": [
+        0.009,
+        0.461,
+        0.019
+      ],
+      "rot": [
+        12.297,
+        45,
+        -2.081
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.14,
+        0.095,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.48,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.447,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.461,
+        0.422
+      ],
+      "pos": [
+        0.0,
+        0.447,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Cheerful balcony marigold in a plastic pot."
+}

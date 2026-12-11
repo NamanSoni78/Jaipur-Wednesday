@@ -1,0 +1,147 @@
+{
+  "id": "vegetation.pot.plastic_square",
+  "label": "Square Plastic Balcony Planter (0.34m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "plastic",
+    "balcony",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    0.331,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta_red",
+      "partColors": [
+        "#c45b43",
+        null
+      ]
+    },
+    {
+      "name": "garden_green",
+      "partColors": [
+        "#4c7a4c",
+        null
+      ]
+    },
+    {
+      "name": "bazaar_blue",
+      "partColors": [
+        "#3a6b99",
+        null
+      ]
+    },
+    {
+      "name": "marigold_yellow",
+      "partColors": [
+        "#d9a326",
+        null
+      ]
+    },
+    {
+      "name": "faded_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.313,
+        0.282,
+        0.313
+      ],
+      "pos": [
+        0,
+        0.141,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.045,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.298,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.146,
+        0.146,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.295,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.32,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.32,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Square colored plastic planter for apartment railings and ledges."
+}

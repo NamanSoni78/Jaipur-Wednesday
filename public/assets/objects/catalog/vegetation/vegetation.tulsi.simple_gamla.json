@@ -1,0 +1,371 @@
+{
+  "id": "vegetation.tulsi.simple_gamla",
+  "label": "Holy Tulsi in Clay Gamla",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tulsi",
+    "vrindavan",
+    "heritage",
+    "courtyard",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.518,
+    0.835,
+    0.595
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/tulsi_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#c99a2e",
+      "roughness": 0.32,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a98",
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ece6d8",
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_red",
+      "partColors": [
+        "#c76a4a",
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "marigold_ochre",
+      "partColors": [
+        "#d9a448",
+        null,
+        "#ffffff",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.116,
+          0.002
+        ],
+        [
+          0.156,
+          0.286
+        ],
+        [
+          0.177,
+          0.299
+        ],
+        [
+          0.177,
+          0.338
+        ],
+        [
+          0.15,
+          0.34
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.146,
+        0.146,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.315,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.429,
+        0.431
+      ],
+      "pos": [
+        0.01,
+        0.534,
+        -0.008
+      ],
+      "rot": [
+        -10.095,
+        0,
+        6.876
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.445,
+        0.455
+      ],
+      "pos": [
+        -0.024,
+        0.525,
+        0.021
+      ],
+      "rot": [
+        9.998,
+        90,
+        2.451
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.402,
+        0.473
+      ],
+      "pos": [
+        0.001,
+        0.53,
+        0.023
+      ],
+      "rot": [
+        1.591,
+        45,
+        6.871
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.409,
+        0.475
+      ],
+      "pos": [
+        -0.013,
+        0.511,
+        0.007
+      ],
+      "rot": [
+        -10.842,
+        135,
+        5.035
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.343,
+        0.343
+      ],
+      "pos": [
+        0.0,
+        0.661,
+        0.0
+      ],
+      "rot": [
+        78,
+        50,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.313,
+        0.335
+      ],
+      "pos": [
+        0.118,
+        0.496,
+        0.036
+      ],
+      "rot": [
+        1.727,
+        40,
+        -3.046
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.116,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.429,
+        0.431
+      ],
+      "pos": [
+        0.01,
+        0.534,
+        -0.008
+      ],
+      "rot": [
+        -10.095,
+        0,
+        6.876
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.445,
+        0.455
+      ],
+      "pos": [
+        -0.024,
+        0.525,
+        0.021
+      ],
+      "rot": [
+        9.998,
+        90,
+        2.451
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.402,
+        0.473
+      ],
+      "pos": [
+        0.001,
+        0.53,
+        0.023
+      ],
+      "rot": [
+        1.591,
+        45,
+        6.871
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.116,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.532,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.422,
+        0.442
+      ],
+      "pos": [
+        0.0,
+        0.532,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Simple terracotta flower pot holding a thriving sacred Tulsi plant with purple manjari spikes."
+}

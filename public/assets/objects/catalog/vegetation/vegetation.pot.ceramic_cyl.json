@@ -1,0 +1,136 @@
+{
+  "id": "vegetation.pot.ceramic_cyl",
+  "label": "Glazed Ceramic Cylinder Planter (0.34m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "ceramic",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    0.45,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/ceramic_glazed_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_blue",
+      "partColors": [
+        "#3a6ea5",
+        null
+      ]
+    },
+    {
+      "name": "turquoise_glaze",
+      "partColors": [
+        "#3f8f96",
+        null
+      ]
+    },
+    {
+      "name": "ivory_crackle",
+      "partColors": [
+        "#f0e8d8",
+        null
+      ]
+    },
+    {
+      "name": "mustard_glaze",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_glaze",
+      "partColors": [
+        "#c46348",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.163,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.146,
+        0.146,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.415,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.163,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.163,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Modern glazed stoneware cylinder pot for cafés and interiors."
+}

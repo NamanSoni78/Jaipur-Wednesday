@@ -1,0 +1,177 @@
+{
+  "id": "vegetation.hedge.stepped",
+  "label": "Stepped Decorative Hedge (1.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "garden",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.42,
+    1.06,
+    0.5
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        "#c7c496",
+        "#c7c496",
+        null
+      ]
+    },
+    {
+      "name": "monsoon_trimmed",
+      "partColors": [
+        "#9cc495",
+        "#9cc495",
+        null
+      ]
+    },
+    {
+      "name": "fresh_park",
+      "partColors": [
+        "#b4d6a3",
+        "#b4d6a3",
+        null
+      ]
+    },
+    {
+      "name": "dry_summer",
+      "partColors": [
+        "#d4c38e",
+        "#d4c38e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.65,
+        0.45
+      ],
+      "pos": [
+        -0.35,
+        0.325,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        1.05,
+        0.45
+      ],
+      "pos": [
+        0.35,
+        0.525,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.3,
+        0.8
+      ],
+      "pos": [
+        0,
+        0.48,
+        0.24
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.65,
+        0.45
+      ],
+      "pos": [
+        -0.35,
+        0.325,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        1.05,
+        0.45
+      ],
+      "pos": [
+        0.35,
+        0.525,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.65,
+        0.45
+      ],
+      "pos": [
+        -0.35,
+        0.325,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        1.05,
+        0.45
+      ],
+      "pos": [
+        0.35,
+        0.525,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Two-tier stepped garden hedge for sloped compound borders."
+}

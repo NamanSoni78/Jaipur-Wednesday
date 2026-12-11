@@ -1,0 +1,368 @@
+{
+  "id": "vegetation.potted.bougainvillea_sandstone",
+  "label": "Bougainvillea in Sandstone Urn",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "potted",
+    "plant",
+    "exterior",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    1.15,
+    1.66,
+    1.04
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/sandstone_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/bougainvillea_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.132,
+          0.002
+        ],
+        [
+          0.101,
+          0.102
+        ],
+        [
+          0.24,
+          0.352
+        ],
+        [
+          0.173,
+          0.55
+        ],
+        [
+          0.211,
+          0.64
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.206,
+        0.206,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.615,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.899
+      ],
+      "pos": [
+        -0.004,
+        1.003,
+        0.032
+      ],
+      "rot": [
+        -11.728,
+        0,
+        4.856
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.882,
+        0.87
+      ],
+      "pos": [
+        0.005,
+        1.072,
+        -0.02
+      ],
+      "rot": [
+        -0.044,
+        90,
+        -6.819
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.837,
+        0.907
+      ],
+      "pos": [
+        0.022,
+        1.018,
+        -0.039
+      ],
+      "rot": [
+        5.365,
+        45,
+        -2.315
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.922
+      ],
+      "pos": [
+        0.029,
+        1.027,
+        -0.032
+      ],
+      "rot": [
+        2.058,
+        135,
+        2.357
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.718,
+        0.718
+      ],
+      "pos": [
+        0.0,
+        1.291,
+        0.0
+      ],
+      "rot": [
+        78,
+        54,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.65,
+        0.71
+      ],
+      "pos": [
+        0.218,
+        0.987,
+        0.031
+      ],
+      "rot": [
+        -12.035,
+        175,
+        -3.881
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.216,
+        0.144,
+        0.64
+      ],
+      "pos": [
+        0,
+        0.32,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.899
+      ],
+      "pos": [
+        -0.004,
+        1.003,
+        0.032
+      ],
+      "rot": [
+        -11.728,
+        0,
+        4.856
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.882,
+        0.87
+      ],
+      "pos": [
+        0.005,
+        1.072,
+        -0.02
+      ],
+      "rot": [
+        -0.044,
+        90,
+        -6.819
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.837,
+        0.907
+      ],
+      "pos": [
+        0.022,
+        1.018,
+        -0.039
+      ],
+      "rot": [
+        5.365,
+        45,
+        -2.315
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.216,
+        0.144,
+        0.64
+      ],
+      "pos": [
+        0,
+        0.32,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.92,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        1.039,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.883,
+        0.864
+      ],
+      "pos": [
+        0.0,
+        1.039,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Heritage hotel entrance sandstone urn overflowing with bougainvillea."
+}

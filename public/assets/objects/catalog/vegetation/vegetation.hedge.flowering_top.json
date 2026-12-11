@@ -1,0 +1,221 @@
+{
+  "id": "vegetation.hedge.flowering_top",
+  "label": "Flowering-Top Bougainvillea Hedge (1.2m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "hedge",
+    "flowering",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.22,
+    1.205,
+    0.57
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/hedge_dense_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/bougainvillea_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "magenta_crown",
+      "partColors": [
+        "#a5c295",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "coral_crown",
+      "partColors": [
+        "#b5c498",
+        "#f5c2a8"
+      ]
+    },
+    {
+      "name": "white_crown",
+      "partColors": [
+        "#9ebf92",
+        "#f2ede4"
+      ]
+    },
+    {
+      "name": "dusty_red",
+      "partColors": [
+        "#c4bf94",
+        "#e89ca0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.85,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.15,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "rot": [
+        -15,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.15,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "rot": [
+        15,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.55,
+        0.55
+      ],
+      "pos": [
+        -0.35,
+        0.92,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.85,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.15,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "rot": [
+        -15,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.15,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "rot": [
+        15,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.85,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.15,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.92,
+        0
+      ],
+      "rot": [
+        -15,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Trimmed roadside divider hedge bursting with bougainvillea flowers along the top."
+}

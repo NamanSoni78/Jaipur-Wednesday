@@ -1,0 +1,151 @@
+{
+  "id": "vegetation.pot.plastic_small",
+  "label": "Small Plastic Nursery Pot (0.20m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "plastic",
+    "balcony",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.232,
+    0.19,
+    0.232
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta_red",
+      "partColors": [
+        "#c45b43",
+        null
+      ]
+    },
+    {
+      "name": "garden_green",
+      "partColors": [
+        "#4c7a4c",
+        null
+      ]
+    },
+    {
+      "name": "bazaar_blue",
+      "partColors": [
+        "#3a6b99",
+        null
+      ]
+    },
+    {
+      "name": "marigold_yellow",
+      "partColors": [
+        "#d9a326",
+        null
+      ]
+    },
+    {
+      "name": "faded_pink",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.068,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.106,
+        0.106,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.171,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.086,
+        0.086,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.155,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.068,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.068,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Lightweight colorful plastic balcony nursery pot."
+}

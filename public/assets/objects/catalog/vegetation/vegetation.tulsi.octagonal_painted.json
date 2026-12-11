@@ -1,0 +1,402 @@
+{
+  "id": "vegetation.tulsi.octagonal_painted",
+  "label": "Octagonal Painted Tulsi Vrindavan",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "tulsi",
+    "vrindavan",
+    "heritage",
+    "courtyard",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.74,
+    1.322,
+    0.74
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#f0d9d0",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/tulsi_leaves_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#c99a2e",
+      "roughness": 0.32,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a98",
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ece6d8",
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_red",
+      "partColors": [
+        "#c76a4a",
+        null,
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "marigold_ochre",
+      "partColors": [
+        "#d9a448",
+        null,
+        "#ffffff",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.325,
+        0.36,
+        0.151
+      ],
+      "pos": [
+        0,
+        0.076,
+        0
+      ],
+      "seg": 8,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.255,
+        0.267,
+        0.538
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "seg": 8,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.319,
+        0.278,
+        0.151
+      ],
+      "pos": [
+        0,
+        0.764,
+        0
+      ],
+      "seg": 8,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.244,
+        0.244,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.045,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.462,
+        0.278
+      ],
+      "rot": [
+        180,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.417,
+        0.473
+      ],
+      "pos": [
+        0.011,
+        1.037,
+        0.021
+      ],
+      "rot": [
+        13.798,
+        0,
+        5.252
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.423,
+        0.45
+      ],
+      "pos": [
+        -0.024,
+        1.069,
+        -0.001
+      ],
+      "rot": [
+        -3.361,
+        90,
+        -0.334
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.403,
+        0.473
+      ],
+      "pos": [
+        -0.01,
+        1.046,
+        0.014
+      ],
+      "rot": [
+        -6.831,
+        45,
+        -4.934
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.46
+      ],
+      "pos": [
+        0.005,
+        1.027,
+        0.02
+      ],
+      "rot": [
+        -12.548,
+        135,
+        -4.653
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.343,
+        0.343
+      ],
+      "pos": [
+        0.0,
+        1.176,
+        0.0
+      ],
+      "rot": [
+        78,
+        25,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.285,
+        0.308
+      ],
+      "pos": [
+        0.088,
+        1.036,
+        0.041
+      ],
+      "rot": [
+        -6.402,
+        78,
+        7.441
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.325,
+        0.84
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.417,
+        0.473
+      ],
+      "pos": [
+        0.011,
+        1.037,
+        0.021
+      ],
+      "rot": [
+        13.798,
+        0,
+        5.252
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.423,
+        0.45
+      ],
+      "pos": [
+        -0.024,
+        1.069,
+        -0.001
+      ],
+      "rot": [
+        -3.361,
+        90,
+        -0.334
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.403,
+        0.473
+      ],
+      "pos": [
+        -0.01,
+        1.046,
+        0.014
+      ],
+      "rot": [
+        -6.831,
+        45,
+        -4.934
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.29,
+        0.325,
+        0.84
+      ],
+      "pos": [
+        0,
+        0.42,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        1.047,
+        0.0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.422,
+        0.442
+      ],
+      "pos": [
+        0.0,
+        1.047,
+        0.0
+      ],
+      "rot": [
+        -12,
+        70,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Octagonal plastered Tulsi pedestal painted in Jaipur pink, marigold, or chuna white."
+}

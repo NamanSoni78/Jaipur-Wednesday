@@ -1,0 +1,156 @@
+{
+  "id": "vegetation.pot.terracotta_stained",
+  "label": "Moss-Stained Monsoon Clay Pot",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "terracotta",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.416,
+    0.37,
+    0.416
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_clay",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "kiln_fresh",
+      "partColors": [
+        "#e89c78",
+        null
+      ]
+    },
+    {
+      "name": "chuna_washed",
+      "partColors": [
+        "#e8dfd0",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_paint",
+      "partColors": [
+        "#d97b8f",
+        null
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#d4a872",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.129,
+          0.002
+        ],
+        [
+          0.175,
+          0.302
+        ],
+        [
+          0.198,
+          0.317
+        ],
+        [
+          0.198,
+          0.358
+        ],
+        [
+          0.167,
+          0.36
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.163,
+        0.163,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.335,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.129,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.129,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Old weathered clay gamla with dark monsoon damp streaks."
+}

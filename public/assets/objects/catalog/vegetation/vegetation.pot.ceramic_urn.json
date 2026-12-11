@@ -1,0 +1,157 @@
+{
+  "id": "vegetation.pot.ceramic_urn",
+  "label": "Glazed Ceramic Heritage Urn (0.58m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pot",
+    "ceramic",
+    "interior",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.4,
+    0.59,
+    0.4
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/ceramic_glazed_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_blue",
+      "partColors": [
+        "#3a6ea5",
+        null
+      ]
+    },
+    {
+      "name": "turquoise_glaze",
+      "partColors": [
+        "#3f8f96",
+        null
+      ]
+    },
+    {
+      "name": "ivory_crackle",
+      "partColors": [
+        "#f0e8d8",
+        null
+      ]
+    },
+    {
+      "name": "mustard_glaze",
+      "partColors": [
+        "#d9a441",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_glaze",
+      "partColors": [
+        "#c46348",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.105,
+          0.002
+        ],
+        [
+          0.08,
+          0.093
+        ],
+        [
+          0.19,
+          0.319
+        ],
+        [
+          0.137,
+          0.499
+        ],
+        [
+          0.167,
+          0.58
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.163,
+        0.163,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.555,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.171,
+        0.114,
+        0.58
+      ],
+      "pos": [
+        0,
+        0.29,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.171,
+        0.114,
+        0.58
+      ],
+      "pos": [
+        0,
+        0.29,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Turned glazed ceramic accent urn for verandas and hotel lobbies."
+}
