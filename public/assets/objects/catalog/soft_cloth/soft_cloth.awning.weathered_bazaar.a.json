@@ -1,0 +1,307 @@
+{
+  "id": "soft_cloth.awning.weathered_bazaar.a",
+  "label": "Sun-Faded Patched Bazaar Awning on Bamboo Poles",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "awning",
+    "bazaar",
+    "weathered",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.26,
+    2.5981,
+    1.4443
+  ],
+  "materials": [
+    {
+      "tex": "soft_cloth/canvas_tarp_a",
+      "color": "#cfc2a4",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#745434",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "soft_cloth/cotton_washed_a",
+      "color": "#9a4430",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "patched_khaki",
+      "partColors": [
+        "#cfc2a4",
+        null,
+        "#9a4430"
+      ]
+    },
+    {
+      "name": "patched_blue",
+      "partColors": [
+        "#7a94b0",
+        null,
+        "#c88630"
+      ]
+    },
+    {
+      "name": "patched_ecru",
+      "partColors": [
+        "#d8ceb8",
+        null,
+        "#387478"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.028,
+        2.1
+      ],
+      "pos": [
+        -1.05,
+        1.05,
+        0.62
+      ],
+      "rot": [
+        4,
+        0,
+        -2
+      ],
+      "seg": 5,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.25
+      ],
+      "pos": [
+        0,
+        2.08,
+        0.62
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        1.48
+      ],
+      "pos": [
+        0,
+        2.34,
+        -0.02
+      ],
+      "rot": [
+        -70,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.44
+      ],
+      "pos": [
+        0.42,
+        2.36,
+        0.04
+      ],
+      "rot": [
+        -70,
+        0,
+        6
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.028,
+        2.1
+      ],
+      "pos": [
+        -1.05,
+        1.05,
+        0.62
+      ],
+      "rot": [
+        4,
+        0,
+        -2
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.25
+      ],
+      "pos": [
+        0,
+        2.08,
+        0.62
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        1.48
+      ],
+      "pos": [
+        0,
+        2.34,
+        -0.02
+      ],
+      "rot": [
+        -70,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.44
+      ],
+      "pos": [
+        0.42,
+        2.36,
+        0.04
+      ],
+      "rot": [
+        -70,
+        0,
+        6
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.028,
+        2.1
+      ],
+      "pos": [
+        -1.05,
+        1.05,
+        0.62
+      ],
+      "rot": [
+        4,
+        0,
+        -2
+      ],
+      "seg": 3,
+      "mat": 1,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        2.25
+      ],
+      "pos": [
+        0,
+        2.08,
+        0.62
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 3,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.2,
+        1.48
+      ],
+      "pos": [
+        0,
+        2.34,
+        -0.02
+      ],
+      "rot": [
+        -70,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.44
+      ],
+      "pos": [
+        0.42,
+        2.36,
+        0.04
+      ],
+      "rot": [
+        -70,
+        0,
+        6
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Ref: Lived-in Old Jaipur bazaar cloth awning propped on tilted bamboo poles with a visible stitched repair patch."
+}

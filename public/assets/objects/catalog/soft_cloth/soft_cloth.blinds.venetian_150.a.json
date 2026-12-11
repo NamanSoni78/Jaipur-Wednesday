@@ -1,0 +1,286 @@
+{
+  "id": "soft_cloth.blinds.venetian_150.a",
+  "label": "Wide Office Venetian Blinds (1.5m, Half-Raised)",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "blinds",
+    "office",
+    "window",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    1.51,
+    1.4775,
+    0.076
+  ],
+  "materials": [
+    {
+      "color": "#dedad0",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "tex": "soft_cloth/blinds_slat_a"
+    },
+    {
+      "color": "#c8c4bc",
+      "roughness": 0.4,
+      "metalness": 0.6,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "tex": "soft_cloth/jute_weave_a",
+      "color": "#d8d2c6",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "off_white",
+      "partColors": [
+        "#dedad0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_wood",
+      "partColors": [
+        "#b88a56",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "office_grey",
+      "partColors": [
+        "#a6abb0",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.045,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.925,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.025,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.4,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.72
+      ],
+      "pos": [
+        -0.66,
+        1.09,
+        0.028
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.55
+      ],
+      "pos": [
+        0.66,
+        1.17,
+        0.025
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.045,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.925,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.025,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.4,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.72
+      ],
+      "pos": [
+        -0.66,
+        1.09,
+        0.028
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.55
+      ],
+      "pos": [
+        0.66,
+        1.17,
+        0.025
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.045,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        1.05
+      ],
+      "pos": [
+        0,
+        0.925,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.025,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.4,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.72
+      ],
+      "pos": [
+        -0.66,
+        1.09,
+        0.028
+      ],
+      "seg": 3,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.55
+      ],
+      "pos": [
+        0.66,
+        1.17,
+        0.025
+      ],
+      "seg": 3,
+      "mat": 2,
+      "capped": false
+    }
+  ],
+  "notes": "Ref: Standard 1.5m horizontal venetian window blinds with headrail, bottom bar, and tilt wand."
+}

@@ -1,0 +1,260 @@
+{
+  "id": "soft_cloth.mat.chataai_roll_single.a",
+  "label": "Rolled Chataai Floor Mat Tied with Cord",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "mat",
+    "chataai",
+    "rolled",
+    "interior",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    0.163,
+    0.168
+  ],
+  "materials": [
+    {
+      "tex": "soft_cloth/bamboo_mat_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "soft_cloth/chataai_mat_a",
+      "color": "#ffffff",
+      "roughness": 0.93,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "soft_cloth/jute_weave_a",
+      "color": "#988464",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_straw",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_straw",
+      "partColors": [
+        "#d4c2a0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_reed",
+      "partColors": [
+        "#e2caa0",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        1.18
+      ],
+      "pos": [
+        0,
+        0.079,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.079,
+        0.079,
+        0.03
+      ],
+      "pos": [
+        -0.28,
+        0.079,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        1.19
+      ],
+      "pos": [
+        0,
+        0.079,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        1.18
+      ],
+      "pos": [
+        0,
+        0.079,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.079,
+        0.079,
+        0.03
+      ],
+      "pos": [
+        -0.28,
+        0.079,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        1.19
+      ],
+      "pos": [
+        0,
+        0.079,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        1.18
+      ],
+      "pos": [
+        0,
+        0.079,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 3,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.079,
+        0.079,
+        0.03
+      ],
+      "pos": [
+        -0.28,
+        0.079,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 3,
+      "mat": 2,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        1.19
+      ],
+      "pos": [
+        0,
+        0.079,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 3,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "notes": "Ref: 1.18m rolled chataai mat tied with jute cord, ready to lean in a corner or veranda."
+}

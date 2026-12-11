@@ -1,0 +1,512 @@
+{
+  "id": "soft_cloth.play.football_goal.a",
+  "label": "Portable Street Football Goal with Net (2.4x1.6m)",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "play",
+    "football",
+    "goal",
+    "net",
+    "park",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.46,
+    1.6429,
+    0.9398
+  ],
+  "materials": [
+    {
+      "color": "#e4e0d6",
+      "roughness": 0.45,
+      "metalness": 0.55,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "tex": "soft_cloth/net_badminton_cutout",
+      "color": "#f2eee4",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double",
+      "alphaTest": 0.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_goal",
+      "partColors": [
+        "#e4e0d6",
+        "#f2eee4"
+      ]
+    },
+    {
+      "name": "yellow_goal",
+      "partColors": [
+        "#c89634",
+        "#f2eee4"
+      ]
+    },
+    {
+      "name": "weathered_park",
+      "partColors": [
+        "#b8b4aa",
+        "#dcd4c4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        1.6
+      ],
+      "pos": [
+        -1.2,
+        0.8129,
+        0.42
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.44
+      ],
+      "pos": [
+        0,
+        1.6129,
+        0.42
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.82
+      ],
+      "pos": [
+        -1.2,
+        0.8129,
+        -0.02
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        -1.2,
+        0.0329,
+        0.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.42
+      ],
+      "pos": [
+        0,
+        0.0329,
+        -0.44
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.8
+      ],
+      "pos": [
+        0,
+        0.8129,
+        -0.02
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        1.56
+      ],
+      "pos": [
+        -1.2,
+        0.7929,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        1.6
+      ],
+      "pos": [
+        -1.2,
+        0.8129,
+        0.42
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.44
+      ],
+      "pos": [
+        0,
+        1.6129,
+        0.42
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.82
+      ],
+      "pos": [
+        -1.2,
+        0.8129,
+        -0.02
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        -1.2,
+        0.0329,
+        0.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.42
+      ],
+      "pos": [
+        0,
+        0.0329,
+        -0.44
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.8
+      ],
+      "pos": [
+        0,
+        0.8129,
+        -0.02
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        1.56
+      ],
+      "pos": [
+        -1.2,
+        0.7929,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        1.6
+      ],
+      "pos": [
+        -1.2,
+        0.8129,
+        0.42
+      ],
+      "seg": 3,
+      "mat": 0,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.44
+      ],
+      "pos": [
+        0,
+        1.6129,
+        0.42
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 3,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.82
+      ],
+      "pos": [
+        -1.2,
+        0.8129,
+        -0.02
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "seg": 3,
+      "mat": 0,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.88
+      ],
+      "pos": [
+        -1.2,
+        0.0329,
+        0.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 3,
+      "mat": 0,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        2.42
+      ],
+      "pos": [
+        0,
+        0.0329,
+        -0.44
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 3,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.38,
+        1.8
+      ],
+      "pos": [
+        0,
+        0.8129,
+        -0.02
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        1.56
+      ],
+      "pos": [
+        -1.2,
+        0.7929,
+        0.0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Ref: 2.4m x 1.6m portable park/colony football goal with white painted steel pipes and alpha-cutout knotted mesh net."
+}

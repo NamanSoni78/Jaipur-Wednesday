@@ -1,0 +1,282 @@
+{
+  "id": "soft_cloth.wedding.gate_arch_simple.a",
+  "label": "Neighborhood Shaadi Draped Gate Arch (2.8m)",
+  "category": "soft_cloth",
+  "tags": [
+    "soft_cloth",
+    "wedding",
+    "arch",
+    "gate",
+    "celebration",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    2.85,
+    2.975,
+    0.346
+  ],
+  "materials": [
+    {
+      "tex": "soft_cloth/satin_festive_a",
+      "color": "#d97b8f",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "soft_cloth/satin_festive_a",
+      "color": "#e6dcc8",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "soft_cloth/marigold_garland_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_cream",
+      "partColors": [
+        "#d97b8f",
+        "#e6dcc8",
+        null
+      ]
+    },
+    {
+      "name": "crimson_marigold",
+      "partColors": [
+        "#942834",
+        "#e09024",
+        null
+      ]
+    },
+    {
+      "name": "teal_gold",
+      "partColors": [
+        "#387478",
+        "#c89634",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.14,
+        2.55
+      ],
+      "pos": [
+        -1.28,
+        1.275,
+        0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.28,
+          2.52,
+          0
+        ],
+        [
+          -0.85,
+          2.75,
+          0
+        ],
+        [
+          0,
+          2.84,
+          0
+        ],
+        [
+          0.85,
+          2.75,
+          0
+        ],
+        [
+          1.28,
+          2.52,
+          0
+        ]
+      ],
+      "r": 0.13,
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.26,
+          2.48,
+          0.1
+        ],
+        [
+          0,
+          2.78,
+          0.12
+        ],
+        [
+          1.26,
+          2.48,
+          0.1
+        ]
+      ],
+      "r": 0.048,
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.14,
+        2.55
+      ],
+      "pos": [
+        -1.28,
+        1.275,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.28,
+          2.52,
+          0
+        ],
+        [
+          -0.85,
+          2.75,
+          0
+        ],
+        [
+          0,
+          2.84,
+          0
+        ],
+        [
+          0.85,
+          2.75,
+          0
+        ],
+        [
+          1.28,
+          2.52,
+          0
+        ]
+      ],
+      "r": 0.13,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.26,
+          2.48,
+          0.1
+        ],
+        [
+          0,
+          2.78,
+          0.12
+        ],
+        [
+          1.26,
+          2.48,
+          0.1
+        ]
+      ],
+      "r": 0.048,
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.14,
+        2.55
+      ],
+      "pos": [
+        -1.28,
+        1.275,
+        0
+      ],
+      "seg": 3,
+      "mat": 0,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.28,
+          2.52,
+          0
+        ],
+        [
+          0,
+          2.84,
+          0
+        ],
+        [
+          1.28,
+          2.52,
+          0
+        ]
+      ],
+      "r": 0.13,
+      "seg": 3,
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -1.26,
+          2.48,
+          0.1
+        ],
+        [
+          0,
+          2.78,
+          0.12
+        ],
+        [
+          1.26,
+          2.48,
+          0.1
+        ]
+      ],
+      "r": 0.048,
+      "seg": 3,
+      "mat": 2
+    }
+  ],
+  "notes": "Ref: Compact 2.8m W x 2.95m H residential lane wedding welcome arch with cloth-wrapped poles and marigold swag."
+}
