@@ -1,0 +1,217 @@
+{
+  "id": "walls_gates.fence.steel_railing_squares.3m",
+  "label": "Square-Grid Steel Railing Fence Panel (3m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "fence",
+    "railing",
+    "steel",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.2,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2a2e34",
+      "roughness": 0.48,
+      "metalness": 0.72
+    },
+    {
+      "tex": "walls_gates/gate_jaali_geo_cutout",
+      "color": "#383e44",
+      "roughness": 0.48,
+      "metalness": 0.74,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#c8c2b6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_black",
+      "partColors": [
+        "#282c30",
+        "#343a40",
+        null
+      ]
+    },
+    {
+      "name": "park_green",
+      "partColors": [
+        "#284834",
+        "#345c44",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_royal_blue",
+      "partColors": [
+        "#28446c",
+        "#345684",
+        null
+      ]
+    },
+    {
+      "name": "oxide_maroon",
+      "partColors": [
+        "#682a28",
+        "#7c3634",
+        null
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#6e4634",
+        "#7e523c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.2,
+        0.05
+      ],
+      "pos": [
+        -1.475,
+        0.6,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        1.0
+      ],
+      "pos": [
+        0,
+        0.64,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.12
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.2
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "Modular Jaipur geometric square-grid steel railing fence panel (3m). Tiles edge-to-edge on boundary dwarf walls or standalone concrete kerbs."
+}

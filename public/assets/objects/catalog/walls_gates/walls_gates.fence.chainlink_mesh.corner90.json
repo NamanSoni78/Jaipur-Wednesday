@@ -1,0 +1,240 @@
+{
+  "id": "walls_gates.fence.chainlink_mesh.corner90",
+  "label": "Chain-Link Fence 90-Deg Corner",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "fence",
+    "chainlink",
+    "mesh",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.14,
+    1.8,
+    1.14
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#8e969e",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "walls_gates/fence_chainlink_cutout",
+      "color": "#c8d0d6",
+      "roughness": 0.48,
+      "metalness": 0.75,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#c4cacf",
+      "roughness": 0.65,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_silver",
+      "partColors": [
+        "#b8c0c6",
+        "#c6ced4",
+        null
+      ]
+    },
+    {
+      "name": "pvc_green",
+      "partColors": [
+        "#2e5a3a",
+        "#3a6e48",
+        null
+      ]
+    },
+    {
+      "name": "rusted_weathered",
+      "partColors": [
+        "#785440",
+        "#8a624c",
+        null
+      ]
+    },
+    {
+      "name": "painted_grey",
+      "partColors": [
+        "#6c7278",
+        "#888e94",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        1.8
+      ],
+      "pos": [
+        -0.52,
+        0.9,
+        -0.52
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.04,
+        1.72
+      ],
+      "pos": [
+        0,
+        0.9,
+        -0.52
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.04,
+        1.72
+      ],
+      "pos": [
+        -0.52,
+        0.9,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        1.8
+      ],
+      "pos": [
+        -0.52,
+        0.9,
+        -0.52
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.04,
+        1.72
+      ],
+      "pos": [
+        0,
+        0.9,
+        -0.52
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.04,
+        1.72
+      ],
+      "pos": [
+        -0.52,
+        0.9,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.04,
+        1.72
+      ],
+      "pos": [
+        0,
+        0.9,
+        -0.52
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.04,
+        1.72
+      ],
+      "pos": [
+        -0.52,
+        0.9,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          4
+        ]
+      }
+    }
+  ],
+  "notes": "Galvanized diamond chain-link perimeter fence (corner90) on steel/concrete posts. Common around Jaipur JDA parks, schools, and empty plots."
+}

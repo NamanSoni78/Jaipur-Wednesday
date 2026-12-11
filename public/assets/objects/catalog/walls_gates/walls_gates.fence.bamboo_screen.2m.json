@@ -1,0 +1,200 @@
+{
+  "id": "walls_gates.fence.bamboo_screen.2m",
+  "label": "Tied Bamboo Pole Perimeter Fence (2m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "fence",
+    "bamboo",
+    "rural",
+    "nursery",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    1.65,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/bamboo_fence_a",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/wood_gate_aged_a",
+      "color": "#8c6e46",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "golden_natural",
+      "partColors": [
+        "#ffffff",
+        "#8c7048"
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#d8ceb8",
+        "#9a8a6e"
+      ]
+    },
+    {
+      "name": "aged_brown",
+      "partColors": [
+        "#b4926a",
+        "#6e5238"
+      ]
+    },
+    {
+      "name": "fresh_greenish",
+      "partColors": [
+        "#b8c88a",
+        "#788450"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.042,
+        1.65
+      ],
+      "pos": [
+        -0.95,
+        0.825,
+        0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.25,
+        0.035
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        2.0
+      ],
+      "pos": [
+        0,
+        1.4,
+        0.035
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.59,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.825,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.59,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.825,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.4,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        1.65,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.825,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    }
+  ],
+  "notes": "Traditional tied bamboo pole fence screen (2m) with structural binder culms. Seen around Jaipur plant nurseries, roadside dhabas, and outskirts plots."
+}

@@ -1,0 +1,205 @@
+{
+  "id": "walls_gates.fence.bamboo_screen.corner90",
+  "label": "Bamboo Perimeter Fence 90-Deg Corner",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "fence",
+    "bamboo",
+    "rural",
+    "nursery",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.14,
+    1.65,
+    1.14
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/bamboo_fence_a",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/wood_gate_aged_a",
+      "color": "#8c6e46",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "golden_natural",
+      "partColors": [
+        "#ffffff",
+        "#8c7048"
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#d8ceb8",
+        "#9a8a6e"
+      ]
+    },
+    {
+      "name": "aged_brown",
+      "partColors": [
+        "#b4926a",
+        "#6e5238"
+      ]
+    },
+    {
+      "name": "fresh_greenish",
+      "partColors": [
+        "#b8c88a",
+        "#788450"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        1.65
+      ],
+      "pos": [
+        -0.52,
+        0.825,
+        -0.52
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        1.59,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.825,
+        -0.52
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.59,
+        1.04
+      ],
+      "pos": [
+        -0.52,
+        0.825,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        1.59,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.825,
+        -0.52
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.59,
+        1.04
+      ],
+      "pos": [
+        -0.52,
+        0.825,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        1.59,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.825,
+        -0.52
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.59,
+        1.04
+      ],
+      "pos": [
+        -0.52,
+        0.825,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "notes": "Traditional tied bamboo pole fence screen (corner90) with structural binder culms. Seen around Jaipur plant nurseries, roadside dhabas, and outskirts plots."
+}

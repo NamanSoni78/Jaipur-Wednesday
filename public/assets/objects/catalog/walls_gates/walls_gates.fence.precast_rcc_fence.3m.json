@@ -1,0 +1,222 @@
+{
+  "id": "walls_gates.fence.precast_rcc_fence.3m",
+  "label": "Precast RCC Fence Posts & Slotted Slabs (3m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "fence",
+    "precast",
+    "rcc",
+    "concrete",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.8,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#d4d0c8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#b4aea4",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#dcd8d0",
+        "#beb8ae"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#b4aea4",
+        "#9c968c"
+      ]
+    },
+    {
+      "name": "lime_washed",
+      "partColors": [
+        "#ebe5d8",
+        "#d4cec0"
+      ]
+    },
+    {
+      "name": "jaipur_pink_wash",
+      "partColors": [
+        "#e2a0aa",
+        "#cc8c96"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.8,
+        0.14
+      ],
+      "pos": [
+        -1.43,
+        0.9,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.92,
+        0.28,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.92,
+        0.28,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.64,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.92,
+        0.28,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.06,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.92,
+        0.28,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.48,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.8,
+        0.14
+      ],
+      "pos": [
+        -1.43,
+        0.9,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.32,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.4,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.32,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.28,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.8,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Precast RCC slotted fence posts with spaced concrete planks (3m). Widely used on Jaipur agricultural/JDA boundary plots."
+}

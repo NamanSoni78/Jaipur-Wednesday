@@ -1,0 +1,198 @@
+{
+  "id": "walls_gates.fence.chainlink_mesh.rusted_sagging_3m",
+  "label": "Rusted Weathered Chain-Link Fence (3m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "fence",
+    "chainlink",
+    "mesh",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.75,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#74503c",
+      "roughness": 0.8,
+      "metalness": 0.72
+    },
+    {
+      "tex": "walls_gates/fence_chainlink_cutout",
+      "color": "#8c6e5c",
+      "roughness": 0.48,
+      "metalness": 0.75,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#c4cacf",
+      "roughness": 0.65,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_silver",
+      "partColors": [
+        "#b8c0c6",
+        "#c6ced4",
+        null
+      ]
+    },
+    {
+      "name": "pvc_green",
+      "partColors": [
+        "#2e5a3a",
+        "#3a6e48",
+        null
+      ]
+    },
+    {
+      "name": "rusted_weathered",
+      "partColors": [
+        "#785440",
+        "#8a624c",
+        null
+      ]
+    },
+    {
+      "name": "painted_grey",
+      "partColors": [
+        "#6c7278",
+        "#888e94",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        1.67
+      ],
+      "pos": [
+        -1.47,
+        0.835,
+        0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.65,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.94,
+        1.61
+      ],
+      "pos": [
+        0,
+        0.835,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        -1.43,
+        0.05,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.67,
+        0.05
+      ],
+      "pos": [
+        -1.47,
+        0.835,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.67
+      ],
+      "pos": [
+        0,
+        0.835,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          4
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.75
+      ],
+      "pos": [
+        0,
+        0.875,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          4
+        ]
+      }
+    }
+  ],
+  "notes": "Galvanized diamond chain-link perimeter fence (rusted_sagging_3m) on steel/concrete posts. Common around Jaipur JDA parks, schools, and empty plots."
+}

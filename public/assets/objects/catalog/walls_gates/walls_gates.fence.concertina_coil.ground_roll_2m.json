@@ -1,0 +1,227 @@
+{
+  "id": "walls_gates.fence.concertina_coil.ground_roll_2m",
+  "label": "Ground-Mounted Concertina Barrier Roll (2m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "fence",
+    "concertina",
+    "razor_wire",
+    "security",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.85,
+    0.62
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/fence_concertina_cutout",
+      "color": "#d4dce2",
+      "roughness": 0.3,
+      "metalness": 0.88,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#586066",
+      "roughness": 0.55,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "stainless_steel",
+      "partColors": [
+        "#d4dce2",
+        "#586066"
+      ]
+    },
+    {
+      "name": "galvanized_matte",
+      "partColors": [
+        "#adb5bc",
+        "#4a5258"
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#8a6854",
+        "#644434"
+      ]
+    },
+    {
+      "name": "dark_security",
+      "partColors": [
+        "#788088",
+        "#2a2e32"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.7225,
+        0.035
+      ],
+      "pos": [
+        -0.92,
+        0.357,
+        0.1
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.7225,
+        0.035
+      ],
+      "pos": [
+        -0.92,
+        0.357,
+        -0.1
+      ],
+      "rot": [
+        -22,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.77
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "rot": [
+        35,
+        0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.77
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "rot": [
+        -35,
+        0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.79
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "rot": [
+        30,
+        0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.79
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "rot": [
+        -30,
+        0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.77
+      ],
+      "pos": [
+        0,
+        0.425,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "Coiled stainless-steel concertina razor-wire security barrier (ground_roll_2m) on Y-brackets using crossed double-sided alpha-cutout planes for 360-deg coil volume."
+}
