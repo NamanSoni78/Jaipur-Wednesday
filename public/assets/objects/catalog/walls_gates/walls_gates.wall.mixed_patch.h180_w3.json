@@ -1,0 +1,286 @@
+{
+  "id": "walls_gates.wall.mixed_patch.h180_w3",
+  "label": "Mixed Brick & Cement-Patch Boundary Wall (1.8m H x 3m W)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "boundary",
+    "exterior",
+    "modular",
+    "mixed_patch",
+    "class:default",
+    "weathered"
+  ],
+  "bbox": [
+    3.0,
+    1.8,
+    0.29
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/mixed_brick_plaster_a",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a89e94",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#bab4aa",
+      "roughness": 0.91,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "grey_patch",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "pink_repatch",
+      "partColors": [
+        "#e0aeb6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lime_repatch",
+      "partColors": [
+        "#e4dfd2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_rust",
+      "partColors": [
+        "#d4b8a4",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.18,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.03,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.195,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.54,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.36,
+        0.242
+      ],
+      "pos": [
+        0.36,
+        0.46,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.29
+      ],
+      "pos": [
+        0,
+        1.76,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.18,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.54,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.95,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.29
+      ],
+      "pos": [
+        0,
+        1.76,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.72,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.86,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.29
+      ],
+      "pos": [
+        0,
+        1.76,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "snapLeft": [
+      -1.5,
+      0.0,
+      0.0
+    ],
+    "snapRight": [
+      1.5,
+      0.0,
+      0.0
+    ],
+    "topCenter": [
+      0.0,
+      1.8,
+      0.0
+    ]
+  },
+  "notes": "Jaipur street boundary wall module (1.8m tall x 3m wide, 23cm core / 29cm coping). Seamless edge-to-edge tiling for Part-2 compound runs. Reference: real Jaipur residential & old-city street compound walls (Bapu Nagar, Johari Bazaar, Civil Lines). Includes seepage plinth, body masonry/plaster, architectural relief band, and overhanging coping. LOD1 keeps plinth+body+coping; LOD2 keeps body+coping silhouette."
+}

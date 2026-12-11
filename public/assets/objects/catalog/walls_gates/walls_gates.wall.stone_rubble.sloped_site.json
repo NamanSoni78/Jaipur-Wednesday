@@ -1,0 +1,267 @@
+{
+  "id": "walls_gates.wall.stone_rubble.sloped_site",
+  "label": "Aravalli Stone Rubble Boundary Wall Sloped-Site (10.5-Deg Grade)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "sloped",
+    "hillside",
+    "exterior",
+    "stone_rubble",
+    "class:default"
+  ],
+  "bbox": [
+    3.04,
+    2.42,
+    0.38
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/stone_rubble_aravalli_a",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a69e90",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_buff_a",
+      "color": "#d4c2a4",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_buff",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_quartzite",
+      "partColors": [
+        "#c8cac6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ochre_stone",
+      "partColors": [
+        "#e6cfa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_moss",
+      "partColors": [
+        "#b8bea8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.22,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.56,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.25,
+        0.16,
+        0.32
+      ],
+      "pos": [
+        0.375,
+        1.86,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.16,
+        0.32
+      ],
+      "pos": [
+        0.75,
+        2.02,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.16,
+        0.32
+      ],
+      "pos": [
+        1.125,
+        2.18,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.02,
+        0.09,
+        0.38
+      ],
+      "pos": [
+        0,
+        2.08,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        10.5
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.78,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.89,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.36,
+        0.32
+      ],
+      "pos": [
+        0.75,
+        1.96,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.02,
+        0.09,
+        0.38
+      ],
+      "pos": [
+        0,
+        2.08,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        10.5
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.82,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.91,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.02,
+        0.09,
+        0.38
+      ],
+      "pos": [
+        0,
+        2.08,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        10.5
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Sloped-site boundary wall (3m span, rising ~55cm with continuous 10.5-deg inclined coping). Reference: Jaipur hillside compounds around Nahargarh/Amer Road."
+}

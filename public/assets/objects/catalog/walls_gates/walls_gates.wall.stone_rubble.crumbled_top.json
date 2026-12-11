@@ -1,0 +1,271 @@
+{
+  "id": "walls_gates.wall.stone_rubble.crumbled_top",
+  "label": "Aravalli Stone Rubble Boundary Wall Crumbled Top Section (3m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "damaged",
+    "weathered",
+    "exterior",
+    "stone_rubble",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    2.16,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/stone_rubble_aravalli_a",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a69e90",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_buff_a",
+      "color": "#d4c2a4",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_buff",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_quartzite",
+      "partColors": [
+        "#c8cac6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ochre_stone",
+      "partColors": [
+        "#e6cfa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_moss",
+      "partColors": [
+        "#b8bea8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.22,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.38,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.91,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.42,
+        0.3
+      ],
+      "pos": [
+        -0.975,
+        1.81,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.85,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        -1.075,
+        2.06,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.24,
+        0.3
+      ],
+      "pos": [
+        0.08,
+        1.72,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.44,
+        0.3
+      ],
+      "pos": [
+        1.06,
+        1.82,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        1.21,
+        2.08,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -4
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.6,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.8,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.48,
+        0.3
+      ],
+      "pos": [
+        -0.975,
+        1.84,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.48,
+        0.3
+      ],
+      "pos": [
+        1.06,
+        1.84,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.64,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.42,
+        0.3
+      ],
+      "pos": [
+        -1.0,
+        1.85,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Weathered 3m boundary wall with missing central coping and crumbled upper brick/plaster courses. Adds lived-in silhouette breakup along long Jaipur streets."
+}

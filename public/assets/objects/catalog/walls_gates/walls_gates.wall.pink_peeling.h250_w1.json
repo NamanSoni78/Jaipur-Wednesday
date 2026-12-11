@@ -1,0 +1,286 @@
+{
+  "id": "walls_gates.wall.pink_peeling.h250_w1",
+  "label": "Peeling Pink Plaster Compound Wall (2.5m H x 1m W)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "boundary",
+    "exterior",
+    "modular",
+    "pink_peeling",
+    "class:default",
+    "weathered"
+  ],
+  "bbox": [
+    1.0,
+    2.5,
+    0.29
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_pink_peeling_a",
+      "color": "#f0c8ce",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a8a094",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/brick_red_jaipur_a",
+      "color": "#c8b0a2",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "peeling_pink",
+      "partColors": [
+        "#d894a0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "peeling_ochre",
+      "partColors": [
+        "#cca060",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "peeling_teal",
+      "partColors": [
+        "#688c8c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "peeling_cream",
+      "partColors": [
+        "#dad2c2",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.24,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.03,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.255,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        2.18,
+        0.23
+      ],
+      "pos": [
+        0,
+        1.33,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.36,
+        0.242
+      ],
+      "pos": [
+        0.12,
+        0.52,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.29
+      ],
+      "pos": [
+        0,
+        2.46,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.24,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        2.18,
+        0.23
+      ],
+      "pos": [
+        0,
+        1.33,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.29
+      ],
+      "pos": [
+        0,
+        2.46,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        2.42,
+        0.23
+      ],
+      "pos": [
+        0,
+        1.21,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.29
+      ],
+      "pos": [
+        0,
+        2.46,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "snapLeft": [
+      -0.5,
+      0.0,
+      0.0
+    ],
+    "snapRight": [
+      0.5,
+      0.0,
+      0.0
+    ],
+    "topCenter": [
+      0.0,
+      2.5,
+      0.0
+    ]
+  },
+  "notes": "Jaipur street boundary wall module (2.5m tall x 1m wide, 23cm core / 29cm coping). Seamless edge-to-edge tiling for Part-2 compound runs. Reference: real Jaipur residential & old-city street compound walls (Bapu Nagar, Johari Bazaar, Civil Lines). Includes seepage plinth, body masonry/plaster, architectural relief band, and overhanging coping. LOD1 keeps plinth+body+coping; LOD2 keeps body+coping silhouette."
+}

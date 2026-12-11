@@ -1,0 +1,294 @@
+{
+  "id": "walls_gates.wall.precast_rcc.corner45_h220",
+  "label": "Precast RCC Panel Boundary Wall 45-Deg Splayed Corner (2.2m H)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "corner",
+    "corner45",
+    "exterior",
+    "precast_rcc",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    2.2,
+    1.04
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#dcd8d0",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#beb8ae",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#9e988e",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_painted",
+      "partColors": [
+        "#df9fa8",
+        "#d4949e",
+        null
+      ]
+    },
+    {
+      "name": "chuna_painted",
+      "partColors": [
+        "#e8e2d4",
+        "#ddd6c6",
+        null
+      ]
+    },
+    {
+      "name": "ochre_painted",
+      "partColors": [
+        "#d6aa5a",
+        "#c89c4e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.2,
+        0.18
+      ],
+      "pos": [
+        -0.52,
+        0.1,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.92,
+        0.14
+      ],
+      "pos": [
+        -0.52,
+        1.16,
+        -0.26
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        -0.51,
+        2.16,
+        -0.26
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.2,
+        0.18
+      ],
+      "pos": [
+        0.04,
+        0.1,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.92,
+        0.14
+      ],
+      "pos": [
+        0.04,
+        1.16,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        0.04,
+        2.16,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        2.2
+      ],
+      "pos": [
+        -0.28,
+        1.1,
+        -0.26
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        2.2
+      ],
+      "pos": [
+        0.36,
+        1.1,
+        0.3
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        2.12,
+        0.14
+      ],
+      "pos": [
+        -0.52,
+        1.06,
+        -0.26
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        2.12,
+        0.14
+      ],
+      "pos": [
+        0.04,
+        1.06,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        0.04,
+        2.16,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        2.2,
+        0.14
+      ],
+      "pos": [
+        -0.52,
+        1.1,
+        -0.26
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        2.2,
+        0.14
+      ],
+      "pos": [
+        0.04,
+        1.1,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "45-degree chamfered corner boundary wall module (2.2m tall). Reference: Jaipur JDA corner plots have mandatory 45-deg splayed boundary corners for road sightlines. Includes mitered piers, plinth, and coping."
+}

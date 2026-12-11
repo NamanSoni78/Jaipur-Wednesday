@@ -1,0 +1,309 @@
+{
+  "id": "walls_gates.wall.lime_white.h250_w3",
+  "label": "Lime-Washed Chuna White Boundary Wall (2.5m H x 3m W)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "boundary",
+    "exterior",
+    "modular",
+    "lime_white",
+    "class:default",
+    "residential"
+  ],
+  "bbox": [
+    3.0,
+    2.5,
+    0.29
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_chuna_white_a",
+      "color": "#f4efe2",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#c8beaa",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#d4ccc0",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#eee9dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#e6dcc4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "pale_ochre",
+      "partColors": [
+        "#dcc492",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "soft_jaipur",
+      "partColors": [
+        "#e4b8c0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mint_lime",
+      "partColors": [
+        "#c8dcd0",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.18,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.03,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.195,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.24,
+        0.23
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.055,
+        0.255
+      ],
+      "pos": [
+        0,
+        2.26,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        2.24,
+        0.26
+      ],
+      "pos": [
+        -1.45,
+        1.3,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.29
+      ],
+      "pos": [
+        0,
+        2.46,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.18,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.24,
+        0.23
+      ],
+      "pos": [
+        0,
+        1.3,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.29
+      ],
+      "pos": [
+        0,
+        2.46,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.42,
+        0.23
+      ],
+      "pos": [
+        0,
+        1.21,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.29
+      ],
+      "pos": [
+        0,
+        2.46,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "snapLeft": [
+      -1.5,
+      0.0,
+      0.0
+    ],
+    "snapRight": [
+      1.5,
+      0.0,
+      0.0
+    ],
+    "topCenter": [
+      0.0,
+      2.5,
+      0.0
+    ]
+  },
+  "notes": "Jaipur street boundary wall module (2.5m tall x 3m wide, 23cm core / 29cm coping). Seamless edge-to-edge tiling for Part-2 compound runs. Reference: real Jaipur residential & old-city street compound walls (Bapu Nagar, Johari Bazaar, Civil Lines). Includes seepage plinth, body masonry/plaster, architectural relief band, and overhanging coping. LOD1 keeps plinth+body+coping; LOD2 keeps body+coping silhouette."
+}

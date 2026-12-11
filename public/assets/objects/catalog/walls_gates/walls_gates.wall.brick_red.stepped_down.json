@@ -1,0 +1,268 @@
+{
+  "id": "walls_gates.wall.brick_red.stepped_down",
+  "label": "Exposed Red Clay Brick Boundary Wall Stepped-Down (2.5m to 1.8m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "stepped",
+    "hillside",
+    "exterior",
+    "brick_red",
+    "class:default"
+  ],
+  "bbox": [
+    3.04,
+    2.5,
+    0.29
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/brick_red_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a89c92",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/brick_red_jaipur_a",
+      "color": "#d4a694",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "kiln_red",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "burnt_terracotta",
+      "partColors": [
+        "#d8a898",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "soot_brick",
+      "partColors": [
+        "#b8a89e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_clay",
+      "partColors": [
+        "#e4c8b4",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.2,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        2.22,
+        0.23
+      ],
+      "pos": [
+        -1.0,
+        1.31,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.08,
+        0.29000000000000004
+      ],
+      "pos": [
+        -1.0,
+        2.46,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.87,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        1.135,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.08,
+        0.29000000000000004
+      ],
+      "pos": [
+        0.0,
+        2.11,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.52,
+        0.23
+      ],
+      "pos": [
+        1.0,
+        0.96,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.08,
+        0.29000000000000004
+      ],
+      "pos": [
+        1.0,
+        1.76,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        2.5,
+        0.23
+      ],
+      "pos": [
+        -1.0,
+        1.25,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        2.15,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        1.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.8,
+        0.23
+      ],
+      "pos": [
+        1.0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.29000000000000004
+      ],
+      "pos": [
+        -1.0,
+        2.46,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        2.5,
+        0.23
+      ],
+      "pos": [
+        -0.75,
+        1.25,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        1.95,
+        0.23
+      ],
+      "pos": [
+        0.75,
+        0.975,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "3-tier stepped-down boundary wall descending 2.5m -> 2.15m -> 1.8m across 3m for sloped Jaipur sites and driveway transitions."
+}

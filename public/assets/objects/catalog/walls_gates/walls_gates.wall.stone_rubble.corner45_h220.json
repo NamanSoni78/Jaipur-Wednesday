@@ -1,0 +1,294 @@
+{
+  "id": "walls_gates.wall.stone_rubble.corner45_h220",
+  "label": "Aravalli Stone Rubble Boundary Wall 45-Deg Splayed Corner (2.2m H)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "corner",
+    "corner45",
+    "exterior",
+    "stone_rubble",
+    "class:default"
+  ],
+  "bbox": [
+    1.5,
+    2.2,
+    1.04
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/stone_rubble_aravalli_a",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a69e90",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_buff_a",
+      "color": "#d4c2a4",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_buff",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_quartzite",
+      "partColors": [
+        "#c8cac6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ochre_stone",
+      "partColors": [
+        "#e6cfa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_moss",
+      "partColors": [
+        "#b8bea8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.2,
+        0.36
+      ],
+      "pos": [
+        -0.52,
+        0.1,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.92,
+        0.32
+      ],
+      "pos": [
+        -0.52,
+        1.16,
+        -0.26
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.08,
+        0.38
+      ],
+      "pos": [
+        -0.51,
+        2.16,
+        -0.26
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.2,
+        0.36
+      ],
+      "pos": [
+        0.04,
+        0.1,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.92,
+        0.32
+      ],
+      "pos": [
+        0.04,
+        1.16,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.08,
+        0.38
+      ],
+      "pos": [
+        0.04,
+        2.16,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.19,
+        2.2
+      ],
+      "pos": [
+        -0.28,
+        1.1,
+        -0.26
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.19,
+        0.19,
+        2.2
+      ],
+      "pos": [
+        0.36,
+        1.1,
+        0.3
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        2.12,
+        0.32
+      ],
+      "pos": [
+        -0.52,
+        1.06,
+        -0.26
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        2.12,
+        0.32
+      ],
+      "pos": [
+        0.04,
+        1.06,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.08,
+        0.38
+      ],
+      "pos": [
+        0.04,
+        2.16,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        2.2,
+        0.32
+      ],
+      "pos": [
+        -0.52,
+        1.1,
+        -0.26
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        2.2,
+        0.32
+      ],
+      "pos": [
+        0.04,
+        1.1,
+        0.02
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "45-degree chamfered corner boundary wall module (2.2m tall). Reference: Jaipur JDA corner plots have mandatory 45-deg splayed boundary corners for road sightlines. Includes mitered piers, plinth, and coping."
+}
