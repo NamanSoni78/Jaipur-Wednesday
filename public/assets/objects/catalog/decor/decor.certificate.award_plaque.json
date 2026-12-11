@@ -1,0 +1,238 @@
+{
+  "id": "decor.certificate.award_plaque",
+  "label": "Brass-Trimmed Award Plaque on Wood",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "certificate",
+    "wall",
+    "office",
+    "award",
+    "class:default"
+  ],
+  "bbox": [
+    0.264,
+    0.344,
+    0.062
+  ],
+  "materials": [
+    {
+      "tex": "decor/wood_sheesham_a",
+      "color": "#ffffff",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/brass_hammered_a",
+      "color": "#d4a83c",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "tex": "decor/certificate_diploma",
+      "color": "#e8d294",
+      "roughness": 0.58,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham_brass",
+      "partColors": [
+        null,
+        "#d4a83c",
+        "#e8d294"
+      ]
+    },
+    {
+      "name": "walnut_silver",
+      "partColors": [
+        "#4c2e1a",
+        "#cfd4da",
+        "#e6eaef"
+      ]
+    },
+    {
+      "name": "maroon_gold",
+      "partColors": [
+        "#6e1e24",
+        "#d6ab3c",
+        "#ebd698"
+      ]
+    },
+    {
+      "name": "ebony_brass",
+      "partColors": [
+        "#292624",
+        "#cfa235",
+        "#e8d294"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.34,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.23,
+        0.31,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.013
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.27,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.165,
+        0.019
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.023
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.022
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.006
+      ],
+      "pos": [
+        -0.088,
+        0.045,
+        0.023
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.006
+      ],
+      "pos": [
+        -0.088,
+        0.285,
+        0.023
+      ],
+      "seg": 4,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.34,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.27,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.165,
+        0.016
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.34,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.165,
+        0.015
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Chamber of Commerce / Rotary appreciation plaque (26x34cm): beveled sheesham backing, engraved hammered-brass plate, corner studs, and circular emblem medallion."
+}

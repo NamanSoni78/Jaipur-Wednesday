@@ -1,0 +1,357 @@
+{
+  "id": "decor.painting.corridor_vertical",
+  "label": "Narrow Vertical Corridor Painting",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "painting",
+    "art",
+    "wall",
+    "corridor",
+    "class:default"
+  ],
+  "bbox": [
+    0.344,
+    1.003,
+    0.036
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#efe7d8",
+      "roughness": 0.72,
+      "metalness": 0.04
+    },
+    {
+      "color": "#6b5038",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/art_pichwai_a",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/brass_hammered_a",
+      "color": "#ffffff",
+      "roughness": 0.34,
+      "metalness": 0.86
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_teak",
+      "partColors": [
+        null,
+        "#efe7d8",
+        null,
+        null,
+        "#c99f33"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d17688",
+        "#f2eadb",
+        null,
+        null,
+        "#c99f33"
+      ]
+    },
+    {
+      "name": "indigo_wood",
+      "partColors": [
+        "#2f4c73",
+        "#e8dfc8",
+        null,
+        null,
+        "#c99f33"
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#4f301b",
+        "#ede3ce",
+        null,
+        null,
+        "#c99f33"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3264,
+        0.9464,
+        0.0144
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.0088
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.96,
+        0.032
+      ],
+      "pos": [
+        -0.153,
+        0.48,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.272,
+        0.034,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.943,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.272,
+        0.034,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.017,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.892,
+        0.0176
+      ],
+      "pos": [
+        -0.125,
+        0.48,
+        0.0026
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.228,
+        0.022,
+        0.0176
+      ],
+      "pos": [
+        0.0,
+        0.915,
+        0.0026
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.228,
+        0.022,
+        0.0176
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0026
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.228,
+        0.848
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0004
+      ],
+      "mat": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.085,
+          0.96,
+          0.0
+        ],
+        [
+          0.0,
+          0.992,
+          0.0
+        ],
+        [
+          0.085,
+          0.96,
+          0.0
+        ]
+      ],
+      "r": 0.0025,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.994,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3264,
+        0.9464,
+        0.0144
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.0088
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.96,
+        0.032
+      ],
+      "pos": [
+        -0.153,
+        0.48,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.272,
+        0.034,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.943,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.272,
+        0.034,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.017,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.228,
+        0.848
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0004
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.96,
+        0.0272
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.228,
+        0.848
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.0138
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Tall slim 34x96cm vertical corridor/pillar painting with teak molding, cream mat, and top brass hanging wire."
+}

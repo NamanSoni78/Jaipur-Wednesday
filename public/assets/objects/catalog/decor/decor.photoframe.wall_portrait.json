@@ -1,0 +1,380 @@
+{
+  "id": "decor.photoframe.wall_portrait",
+  "label": "Wall Portrait Photo Frame",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "photoframe",
+    "wall",
+    "family",
+    "class:default"
+  ],
+  "bbox": [
+    0.284,
+    0.423,
+    0.03
+  ],
+  "materials": [
+    {
+      "tex": "decor/wood_sheesham_a",
+      "color": "#ffffff",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#f3ede0",
+      "roughness": 0.72,
+      "metalness": 0.04
+    },
+    {
+      "color": "#6b5038",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/photo_family_color",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8f2f5",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.24
+    },
+    {
+      "tex": "decor/brass_hammered_a",
+      "color": "#ffffff",
+      "roughness": 0.34,
+      "metalness": 0.86
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham",
+      "partColors": [
+        null,
+        "#f3ede0",
+        null,
+        null,
+        null,
+        "#c99f33"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#2c2e33",
+        "#f6f3ec",
+        null,
+        null,
+        null,
+        "#b8bcc2"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d17688",
+        "#f5efe2",
+        null,
+        null,
+        null,
+        "#c99f33"
+      ]
+    },
+    {
+      "name": "ivory_wood",
+      "partColors": [
+        "#eae2d2",
+        "#ffffff",
+        null,
+        null,
+        null,
+        "#c99f33"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.2688,
+        0.3688,
+        0.0117
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.0071
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.38,
+        0.026
+      ],
+      "pos": [
+        -0.126,
+        0.19,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.224,
+        0.028,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.366,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.224,
+        0.028,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.324,
+        0.0143
+      ],
+      "pos": [
+        -0.1,
+        0.19,
+        0.0021
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.176,
+        0.024,
+        0.0143
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0021
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.176,
+        0.024,
+        0.0143
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0021
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.176,
+        0.276
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0007
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.224,
+        0.324
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0047
+      ],
+      "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.07,
+          0.38,
+          0.0
+        ],
+        [
+          0.0,
+          0.412,
+          0.0
+        ],
+        [
+          0.07,
+          0.38,
+          0.0
+        ]
+      ],
+      "r": 0.0025,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.414,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 5,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.2688,
+        0.3688,
+        0.0117
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.0071
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.38,
+        0.026
+      ],
+      "pos": [
+        -0.126,
+        0.19,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.224,
+        0.028,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.366,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.224,
+        0.028,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.176,
+        0.276
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0007
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.38,
+        0.0221
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.176,
+        0.276
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0112
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Classic 28x38cm wall-hung portrait family photo frame with cream mat board, glass front, and brass wire hanger."
+}

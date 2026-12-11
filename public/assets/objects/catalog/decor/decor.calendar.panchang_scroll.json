@@ -1,0 +1,324 @@
+{
+  "id": "decor.calendar.panchang_scroll",
+  "label": "Rolled Panchang Wall Scroll Calendar",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "calendar",
+    "wall",
+    "heritage",
+    "devotional",
+    "class:default"
+  ],
+  "bbox": [
+    0.43,
+    0.787,
+    0.03
+  ],
+  "materials": [
+    {
+      "tex": "decor/calendar_wall_a",
+      "color": "#f5e3ba",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/fabric_brocade_a",
+      "color": "#c94a24",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/brass_hammered_a",
+      "color": "#ffffff",
+      "roughness": 0.34,
+      "metalness": 0.86
+    }
+  ],
+  "variants": [
+    {
+      "name": "saffron_parchment",
+      "partColors": [
+        "#f5e3ba",
+        null,
+        "#c94a24",
+        "#c99f33"
+      ]
+    },
+    {
+      "name": "kumkum_red",
+      "partColors": [
+        "#f2e6cc",
+        "#5a3820",
+        "#8c1e24",
+        "#d4a83c"
+      ]
+    },
+    {
+      "name": "marigold_scroll",
+      "partColors": [
+        "#f7e8c6",
+        null,
+        "#d98d24",
+        "#c99f33"
+      ]
+    },
+    {
+      "name": "ivory_gold",
+      "partColors": [
+        "#f5f0e2",
+        "#754c29",
+        "#b5852a",
+        "#cfa33a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.64,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.036,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.036,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.39
+      ],
+      "pos": [
+        0.0,
+        0.682,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.013
+      ],
+      "pos": [
+        -0.2,
+        0.682,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.39
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.013
+      ],
+      "pos": [
+        -0.2,
+        0.038,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.16,
+          0.69,
+          0.0
+        ],
+        [
+          0.0,
+          0.78,
+          0.0
+        ],
+        [
+          0.16,
+          0.69,
+          0.0
+        ]
+      ],
+      "r": 0.003,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.64,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.39
+      ],
+      "pos": [
+        0.0,
+        0.682,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.39
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.16,
+          0.69,
+          0.0
+        ],
+        [
+          0.0,
+          0.78,
+          0.0
+        ],
+        [
+          0.16,
+          0.69,
+          0.0
+        ]
+      ],
+      "r": 0.003,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.66,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Traditional Hindi Panchang wall scroll calendar (32x78cm) printed on saffron-tinted parchment with wooden rollers, brass end-knobs, and hanging cord."
+}

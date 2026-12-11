@@ -1,0 +1,407 @@
+{
+  "id": "decor.painting.phad_scroll",
+  "label": "Rajasthani Folk Phad Scroll Painting",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "painting",
+    "heritage",
+    "folk",
+    "art",
+    "wall",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.7675,
+    0.036
+  ],
+  "materials": [
+    {
+      "tex": "decor/art_phad_a",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/brass_hammered_a",
+      "color": "#ffffff",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "tex": "decor/fabric_brocade_a",
+      "color": "#b8322a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "vermilion_teak",
+      "partColors": [
+        null,
+        null,
+        "#c99f33",
+        "#b8322a"
+      ]
+    },
+    {
+      "name": "marigold_dark",
+      "partColors": [
+        null,
+        "#5c3b22",
+        "#d6ab3a",
+        "#d98d24"
+      ]
+    },
+    {
+      "name": "indigo_brass",
+      "partColors": [
+        null,
+        "#7a5436",
+        "#b88c2c",
+        "#2d4b73"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#6e472b",
+        "#cfa33a",
+        "#cf6e82"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.56,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.04,
+        0.009
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.04,
+        0.009
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.625,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.016,
+        0.028
+      ],
+      "pos": [
+        -0.484,
+        0.625,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.016,
+        0.028
+      ],
+      "pos": [
+        -0.484,
+        0.055,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.38,
+          0.635,
+          0.0
+        ],
+        [
+          0.0,
+          0.76,
+          0.0
+        ],
+        [
+          0.38,
+          0.635,
+          0.0
+        ]
+      ],
+      "r": 0.0035,
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.011,
+        0.042
+      ],
+      "pos": [
+        -0.36,
+        0.021,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.011,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.021,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.011,
+        0.042
+      ],
+      "pos": [
+        0.36,
+        0.021,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.56,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.625,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.38,
+          0.635,
+          0.0
+        ],
+        [
+          0.0,
+          0.76,
+          0.0
+        ],
+        [
+          0.38,
+          0.635,
+          0.0
+        ]
+      ],
+      "r": 0.0035,
+      "seg": 3,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.56,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.026,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.625,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.026,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.055,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Traditional Bhilwara/Shahpura Rajasthani Phad cloth scroll (86x56cm cloth, 98cm rollers) mounted on turned teak dowels with brass finials, brocade trim, hanging cord, and lower tassels."
+}
