@@ -1,0 +1,585 @@
+{
+  "id": "doors.flush.painted.shubh_labh",
+  "label": "Painted Door with Shubh Labh Decal",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "flush",
+    "painted",
+    "cultural",
+    "jaipur",
+    "main",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.98,
+    2.12,
+    0.15
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d97b8f",
+      "roughness": 0.6,
+      "metalness": 0.04
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#7a3b47",
+      "roughness": 0.66,
+      "metalness": 0.04
+    },
+    {
+      "tex": "doors/brass_aged_a",
+      "color": "#e6c770",
+      "roughness": 0.34,
+      "metalness": 0.88
+    },
+    {
+      "tex": "doors/decal_shubh_labh_cutout",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.1,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#49858c",
+        "#355d63",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_pink",
+      "partColors": [
+        "#c9736b",
+        "#7d403c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "colonial_cream",
+      "partColors": [
+        "#dfd3ba",
+        "#7c6750",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "slate_blue",
+      "partColors": [
+        "#4d6b88",
+        "#354a5e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "olive_sage",
+      "partColors": [
+        "#6e805d",
+        "#49563e",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        2.12,
+        0.11
+      ],
+      "pos": [
+        -0.456,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.844,
+        0.068,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        2.086,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.844,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.044,
+        -0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        2.008,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.026,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.052,
+        0.044
+      ],
+      "pos": [
+        -0.411,
+        1.026,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.052,
+        0.044
+      ],
+      "pos": [
+        0.411,
+        1.026,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.022,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        2.041,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.022,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        0.023
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.11,
+        0.11
+      ],
+      "pos": [
+        -0.26,
+        1.66,
+        0.023
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.19,
+        0.008
+      ],
+      "pos": [
+        0.337,
+        1.0,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.036
+      ],
+      "pos": [
+        0.337,
+        1.02,
+        0.042
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0.289,
+        1.02,
+        0.062
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.19,
+        0.008
+      ],
+      "pos": [
+        0.337,
+        1.0,
+        -0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.036
+      ],
+      "pos": [
+        0.337,
+        1.02,
+        -0.042
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0.289,
+        1.02,
+        -0.062
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.046,
+        0.007
+      ],
+      "pos": [
+        0.297,
+        1.24,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2024,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0.297,
+        1.24,
+        0.035
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.036,
+        0.026
+      ],
+      "pos": [
+        0.3762,
+        1.24,
+        0.035
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.048,
+        0.022
+      ],
+      "pos": [
+        0.231,
+        1.228,
+        0.042
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        1.48,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.414,
+        0.3,
+        0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.414,
+        1.02,
+        0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.414,
+        1.76,
+        0.025
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.844,
+        2.052,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.026,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        2.12,
+        0.11
+      ],
+      "pos": [
+        -0.456,
+        1.06,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.844,
+        0.068,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        2.086,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.16,
+        0.055
+      ],
+      "pos": [
+        0.337,
+        1.02,
+        0.038
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        0.024
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.844,
+        2.052,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.026,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        2.12,
+        0.0935
+      ],
+      "pos": [
+        0.0,
+        1.06,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.16,
+        0.04
+      ],
+      "pos": [
+        0.337,
+        1.02,
+        0.04
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.422,
+      0.05,
+      0.0
+    ],
+    "hingeLTop": [
+      -0.422,
+      2.002,
+      0.0
+    ],
+    "handle": [
+      0.337,
+      1.02,
+      0.062
+    ]
+  },
+  "notes": "0.98x2.12m Jaipur residential entrance flush door adorned with auspicious Shubh Labh decals on the upper panel, brass aldrop, lever lock, and peephole. Iconic detail across Jaipur Hindu households."
+}

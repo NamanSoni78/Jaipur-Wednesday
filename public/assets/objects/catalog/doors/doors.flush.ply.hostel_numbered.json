@@ -1,0 +1,569 @@
+{
+  "id": "doors.flush.ply.hostel_numbered",
+  "label": "Hostel Numbered Ply Door",
+  "category": "doors",
+  "tags": [
+    "doors",
+    "flush",
+    "ply",
+    "hostel",
+    "pg",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    0.88,
+    2.08,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "doors/ply_flush_a",
+      "color": "#c4a076",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "doors/teak_weathered_a",
+      "color": "#5f4128",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#d8dce0",
+      "roughness": 0.26,
+      "metalness": 0.9
+    },
+    {
+      "tex": "doors/paint_wear_handle_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.72,
+      "side": "double"
+    },
+    {
+      "tex": "doors/steel_painted_a",
+      "color": "#26466d",
+      "roughness": 0.45,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#d4b287",
+        "#6f4929",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "honey_sal",
+      "partColors": [
+        "#c89b66",
+        "#5c3b20",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ochre",
+      "partColors": [
+        "#cfa06e",
+        "#7a4e2b",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ash",
+      "partColors": [
+        "#b8a389",
+        "#5b4836",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.062,
+        2.08,
+        0.1
+      ],
+      "pos": [
+        -0.409,
+        1.04,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.062,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.049,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        2.01,
+        -0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.716,
+        1.978,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.009,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.018,
+        0.04
+      ],
+      "pos": [
+        -0.368,
+        1.009,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        2.018,
+        0.04
+      ],
+      "pos": [
+        0.368,
+        1.009,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.716,
+        0.02,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        2.008,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.716,
+        0.02,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.07,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        0.023
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.24,
+        0.34
+      ],
+      "pos": [
+        0.278,
+        0.98,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.028,
+        0.008
+      ],
+      "pos": [
+        0.288,
+        1.18,
+        0.023
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.034,
+        0.024
+      ],
+      "pos": [
+        0.336,
+        1.18,
+        0.032
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.15,
+        0.01
+      ],
+      "pos": [
+        0.298,
+        0.98,
+        0.052
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.298,
+        1.046,
+        0.034
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.298,
+        0.914,
+        0.034
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.15,
+        0.01
+      ],
+      "pos": [
+        0.298,
+        0.98,
+        -0.052
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.298,
+        1.046,
+        -0.034
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.018,
+        0.03
+      ],
+      "pos": [
+        0.298,
+        0.914,
+        -0.034
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.762,
+        0.12,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.37,
+        0.28,
+        0.023
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.37,
+        1.0,
+        0.023
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.095,
+        0.014
+      ],
+      "pos": [
+        -0.37,
+        1.72,
+        0.023
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        2.018,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.009,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.062,
+        2.08,
+        0.1
+      ],
+      "pos": [
+        -0.409,
+        1.04,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        0.062,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        2.049,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.16,
+        0.055
+      ],
+      "pos": [
+        0.298,
+        0.98,
+        0.036
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.07,
+        0.01
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        0.023
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.762,
+        0.12,
+        0.046
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.756,
+        2.018,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.009,
+        0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        2.08,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.16,
+        0.04
+      ],
+      "pos": [
+        0.298,
+        0.98,
+        0.038
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.07,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        1.58,
+        0.024
+      ],
+      "mat": 4
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.378,
+      0.05,
+      0.0
+    ],
+    "hingeLTop": [
+      -0.378,
+      1.968,
+      0.0
+    ],
+    "handle": [
+      0.298,
+      0.98,
+      0.053
+    ]
+  },
+  "notes": "0.88x2.08m student PG/hostel ply flush door with eye-level painted metal room-number plate, exterior padlock hasp & staple, handle wear grime, and bottom protective metal strip. Ubiquitous in Jaipur's Gopalpura Bypass & Mansarovar coaching belt."
+}
