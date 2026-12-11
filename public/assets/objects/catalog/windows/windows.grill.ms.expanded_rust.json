@@ -1,0 +1,343 @@
+{
+  "id": "windows.grill.ms.expanded_rust",
+  "label": "Rusted Expanded Metal Godown Grill",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "commercial",
+    "industrial",
+    "window",
+    "grill",
+    "metal",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    1.36,
+    1.26,
+    0.1
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#7d4832",
+      "roughness": 0.84,
+      "metalness": 0.48
+    },
+    {
+      "tex": "windows/grill_expanded_mesh_cutout",
+      "color": "#6b3c28",
+      "roughness": 0.86,
+      "metalness": 0.45,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#543326",
+      "roughness": 0.84,
+      "metalness": 0.48
+    }
+  ],
+  "variants": [
+    {
+      "name": "oxide_rust",
+      "partColors": [
+        "#824932",
+        "#6c3c2a",
+        "#523a30"
+      ]
+    },
+    {
+      "name": "weathered_iron",
+      "partColors": [
+        "#5c4b42",
+        "#4a3c35",
+        "#3b322e"
+      ]
+    },
+    {
+      "name": "chipped_teal_rust",
+      "partColors": [
+        "#4a6668",
+        "#3e5557",
+        "#7a4a34"
+      ]
+    },
+    {
+      "name": "red_primer",
+      "partColors": [
+        "#914034",
+        "#783429",
+        "#5c392e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.26,
+        0.038
+      ],
+      "pos": [
+        -0.642,
+        0.63,
+        0.028
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.248,
+        0.036,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        1.242,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.248,
+        0.036,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.248,
+        1.188
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.028
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        1.188,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.06
+      ],
+      "pos": [
+        -0.649,
+        0.2772,
+        -0.016
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.649,
+        0.2772,
+        -0.04
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.06
+      ],
+      "pos": [
+        -0.649,
+        0.9828,
+        -0.016
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.649,
+        0.9828,
+        -0.04
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.26,
+        0.038
+      ],
+      "pos": [
+        -0.642,
+        0.63,
+        0.028
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.248,
+        0.036,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        1.242,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.248,
+        0.036,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.248,
+        1.188
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.028
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          5,
+          4
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        1.26,
+        0.038
+      ],
+      "pos": [
+        -0.641,
+        0.63,
+        0.028
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.244,
+        0.038,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        1.241,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.244,
+        0.038,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.019,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.248,
+        1.188
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.028
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          5,
+          4
+        ]
+      }
+    }
+  ],
+  "notes": "Weathered rusted expanded metal godown/warehouse security grill with center vertical stiffener and forged wall lugs."
+}

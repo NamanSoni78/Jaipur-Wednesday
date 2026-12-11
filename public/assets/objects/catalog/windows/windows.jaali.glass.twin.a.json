@@ -1,0 +1,424 @@
+{
+  "id": "windows.jaali.glass.twin.a",
+  "label": "Twin-Panel Stained-Glass Inlay Jaali",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "stained_glass",
+    "inlay",
+    "class:detail",
+    "night_glow"
+  ],
+  "bbox": [
+    1.86,
+    1.56,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#cca57c",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_colored_glass_inlay_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0,
+      "emissive": "#ffaa44",
+      "emissiveIntensity": 1.15
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#a8825b",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/stained_glass_multi_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.0,
+      "emissive": "#ffbb55",
+      "emissiveIntensity": 1.35
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#cca57c",
+        "#ffffff",
+        "#a8825b",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "hawa_pink",
+      "partColors": [
+        "#d47f78",
+        "#fff5f2",
+        "#b2635d",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#ad5f45",
+        "#fff2e8",
+        "#884632",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "royal_ochre",
+      "partColors": [
+        "#c99652",
+        "#fff8ea",
+        "#a3763c",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "makrana_cream",
+      "partColors": [
+        "#e4dccb",
+        "#ffffff",
+        "#c6bca8",
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.35,
+        0.1584
+      ],
+      "pos": [
+        -0.8325,
+        0.775,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.78,
+        0.085,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        1.4425,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.06,
+        0.2208
+      ],
+      "pos": [
+        0.0,
+        1.53,
+        0.0048
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.075,
+        0.2256
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0048
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.0625,
+        0.1824
+      ],
+      "pos": [
+        -0.558,
+        0.0312,
+        0.0072
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.2625,
+        0.055
+      ],
+      "pos": [
+        -0.753,
+        0.7687,
+        -0.025
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.045,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.1595,
+        -0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.05,
+        0.1267
+      ],
+      "pos": [
+        0.0,
+        1.055,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.51,
+        0.8725
+      ],
+      "pos": [
+        0.0,
+        0.5837,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.51,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.24,
+        -0.015
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        1.2625,
+        0.1394
+      ],
+      "pos": [
+        0.0,
+        0.7687,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.03,
+        1.1425
+      ],
+      "pos": [
+        0.0,
+        0.7687,
+        0.0665
+      ],
+      "seg": 8,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.35,
+        0.1584
+      ],
+      "pos": [
+        -0.8325,
+        0.775,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.11,
+        0.216
+      ],
+      "pos": [
+        0.0,
+        1.505,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.075,
+        0.2208
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.55,
+        1.2625
+      ],
+      "pos": [
+        0.0,
+        0.7687,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        1.2625,
+        0.1346
+      ],
+      "pos": [
+        0.0,
+        0.7687,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.46,
+        0.1584
+      ],
+      "pos": [
+        -0.8325,
+        0.83,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.11,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        1.505,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.075,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.55,
+        1.2625
+      ],
+      "pos": [
+        0.0,
+        0.7687,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "notes": "Twin-panel sandstone colored-glass jaali paired with a stained_glass_multi_a upper transom and warm night glow."
+}

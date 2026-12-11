@@ -1,0 +1,430 @@
+{
+  "id": "windows.jaali.wood.pinjra.a",
+  "label": "Carved Teak Pinjra Bay Screen",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "wood",
+    "pinjra",
+    "mashrabiya",
+    "class:detail"
+  ],
+  "bbox": [
+    1.36,
+    1.56,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "windows/teak_weathered_a",
+      "color": "#7f583c",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_wood_jali_cutout",
+      "color": "#946b4c",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#14100d",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#5e3f2a",
+      "roughness": 0.74,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_teak",
+      "partColors": [
+        "#7f583c",
+        "#946b4c",
+        null,
+        "#5e3f2a"
+      ]
+    },
+    {
+      "name": "aged_sheesham",
+      "partColors": [
+        "#5c3d2a",
+        "#724e38",
+        null,
+        "#422b1d"
+      ]
+    },
+    {
+      "name": "honey_deodar",
+      "partColors": [
+        "#a4774a",
+        "#b88c5e",
+        null,
+        "#825b36"
+      ]
+    },
+    {
+      "name": "charred_walnut",
+      "partColors": [
+        "#4a3629",
+        "#604838",
+        null,
+        "#36271d"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.065,
+        0.3676
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.0162
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.13,
+        0.2686
+      ],
+      "pos": [
+        -0.5168,
+        0.065,
+        -0.0362
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.13,
+        0.2686
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        -0.0362
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.09,
+        0.3876
+      ],
+      "pos": [
+        0.0,
+        1.515,
+        -0.0062
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.065,
+        0.3276
+      ],
+      "pos": [
+        0.0,
+        1.44,
+        -0.0162
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        1.19,
+        0.085
+      ],
+      "pos": [
+        -0.6075,
+        0.815,
+        0.1051
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        1.19,
+        0.085
+      ],
+      "pos": [
+        -0.6075,
+        0.815,
+        -0.1375
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2426,
+        1.15
+      ],
+      "pos": [
+        -0.6075,
+        0.815,
+        -0.0162
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.0,
+          3.0
+        ]
+      },
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.13,
+        1.17
+      ],
+      "pos": [
+        0.0,
+        0.815,
+        0.1276
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.13,
+        1.17
+      ],
+      "pos": [
+        0.0,
+        0.815,
+        -0.17
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.14,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.29,
+        0.1176
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.03
+      ],
+      "pos": [
+        -0.575,
+        0.815,
+        0.1376
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.065,
+        0.3676
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.0162
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.09,
+        0.3676
+      ],
+      "pos": [
+        0.0,
+        1.515,
+        -0.0162
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        1.19,
+        0.3276
+      ],
+      "pos": [
+        -0.6075,
+        0.815,
+        -0.0162
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.13,
+        1.19
+      ],
+      "pos": [
+        0.0,
+        0.815,
+        0.1276
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.13,
+        1.19
+      ],
+      "pos": [
+        0.0,
+        0.815,
+        -0.17
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.07,
+        0.3276
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.0162
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.09,
+        0.3276
+      ],
+      "pos": [
+        0.0,
+        1.515,
+        -0.0162
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        1.19,
+        0.3276
+      ],
+      "pos": [
+        -0.6075,
+        0.815,
+        -0.0162
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.13,
+        1.19
+      ],
+      "pos": [
+        0.0,
+        0.815,
+        0.1276
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.13,
+        1.19
+      ],
+      "pos": [
+        0.0,
+        0.815,
+        -0.17
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Projecting carved teak Jaipur pinjra/mashrabiya bay window with wooden lattice returns and lower brackets."
+}

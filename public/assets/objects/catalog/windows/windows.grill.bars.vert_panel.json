@@ -1,0 +1,295 @@
+{
+  "id": "windows.grill.bars.vert_panel",
+  "label": "Slim Vertical Bar Cutout Grill Panel",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "residential",
+    "window",
+    "grill",
+    "metal",
+    "recess",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    1.2,
+    0.04
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#282c30",
+      "roughness": 0.52,
+      "metalness": 0.65
+    },
+    {
+      "tex": "windows/grill_vertical_bars_cutout",
+      "color": "#22262a",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6d73",
+        "#25585d"
+      ]
+    },
+    {
+      "name": "enamel_black",
+      "partColors": [
+        "#262a2e",
+        "#1e2226"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2e5941",
+        "#244734"
+      ]
+    },
+    {
+      "name": "marigold_ochre",
+      "partColors": [
+        "#b87d32",
+        "#966424"
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#dcd5c5",
+        "#bfb8a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.024
+      ],
+      "pos": [
+        -0.489,
+        0.6,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.956,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        1.189,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.956,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.956,
+        1.156
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.012
+      ],
+      "pos": [
+        -0.47,
+        0.03,
+        -0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.012
+      ],
+      "pos": [
+        -0.47,
+        1.17,
+        -0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.2,
+        0.024
+      ],
+      "pos": [
+        -0.489,
+        0.6,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.956,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        1.189,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.956,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.956,
+        1.156
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        1.2,
+        0.022
+      ],
+      "pos": [
+        -0.488,
+        0.6,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.952,
+        0.024,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        1.188,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.952,
+        0.024,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.956,
+        1.156
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "notes": "Slim recess-mount vertical bar grill panel designed to sit flush inside masonry window reveals, using double-sided alpha cutout."
+}

@@ -1,0 +1,312 @@
+{
+  "id": "windows.glassblock.6x3_wide",
+  "label": "6x3 Wide Clerestory Glass-Block Ribbon",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "glassblock",
+    "exterior",
+    "class:default",
+    "commercial",
+    "clerestory",
+    "wide"
+  ],
+  "bbox": [
+    1.29,
+    0.69,
+    0.204
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#b4b0a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/glass_block_grid_a",
+      "color": "#d4e8ec",
+      "roughness": 0.16,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.78
+    },
+    {
+      "color": "#d4e8ec",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.26,
+      "side": "double",
+      "tex": "windows/glass_block_grid_a"
+    },
+    {
+      "color": "#141210",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_clear",
+      "partColors": [
+        "#b4b0a6",
+        "#d4e8ec",
+        "#eef8fa",
+        null
+      ]
+    },
+    {
+      "name": "concrete_aqua",
+      "partColors": [
+        "#aba8a0",
+        "#9ad6dc",
+        "#bcecee",
+        null
+      ]
+    },
+    {
+      "name": "concrete_amber",
+      "partColors": [
+        "#b8ae9c",
+        "#e4b464",
+        "#f2cf88",
+        null
+      ]
+    },
+    {
+      "name": "plaster_cream_frosted",
+      "partColors": [
+        "#ddd5c5",
+        "#d8e2e4",
+        "#eef2f4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        -0.5975,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.6525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.036,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.57,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.132,
+        0.562
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.032
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3.0,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.14,
+        0.57
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        -0.5975,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.6525,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.57,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.14,
+        0.57
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        0.68,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.14,
+        0.57
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.072
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          1.5
+        ]
+      }
+    }
+  ],
+  "notes": "Wide 6x3 horizontal glass-block clerestory ribbon for clinics, shops, and stair halls."
+}

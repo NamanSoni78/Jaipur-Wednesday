@@ -1,0 +1,383 @@
+{
+  "id": "windows.jaali.stone.diamond.frieze",
+  "label": "Diamond Lattice Clerestory Frieze Jaali",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "ventilator",
+    "frieze",
+    "stone",
+    "class:default"
+  ],
+  "bbox": [
+    2.36,
+    0.52,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#cfa87e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_diamond_lattice_cutout",
+      "color": "#dcc09a",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#15110f",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#a8825b",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#cfa87e",
+        "#dcc09a",
+        null,
+        "#a9835d"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#b3664b",
+        "#c57f64",
+        null,
+        "#8e4d37"
+      ]
+    },
+    {
+      "name": "pink_chuna",
+      "partColors": [
+        "#d68780",
+        "#e3a39b",
+        null,
+        "#b66963"
+      ]
+    },
+    {
+      "name": "ochre_haveli",
+      "partColors": [
+        "#c99654",
+        "#dab074",
+        null,
+        "#a4773e"
+      ]
+    },
+    {
+      "name": "lime_whitewash",
+      "partColors": [
+        "#e3dac8",
+        "#ece5d6",
+        null,
+        "#c4b9a4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.075,
+        0.188
+      ],
+      "pos": [
+        0.0,
+        0.4825,
+        0.004
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.075,
+        0.188
+      ],
+      "pos": [
+        0.0,
+        0.0375,
+        0.004
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.37,
+        0.14
+      ],
+      "pos": [
+        -1.115,
+        0.26,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.14,
+        0.035,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.4275,
+        -0.03
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.14,
+        0.035,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.0925,
+        -0.03
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.12,
+        0.33
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          8.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.12,
+        0.33
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.06
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.37,
+        0.119
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.37,
+        0.119
+      ],
+      "pos": [
+        -0.535,
+        0.26,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.075,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.4825,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.075,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.0375,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.37,
+        0.14
+      ],
+      "pos": [
+        -1.115,
+        0.26,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.14,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          8.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.14,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.06
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.075,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.4825,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.36,
+        0.075,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0375,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.37,
+        0.14
+      ],
+      "pos": [
+        -1.115,
+        0.26,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.14,
+        0.37
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          8.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.14,
+        0.37
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.06
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "4-bay horizontal clerestory sandstone jaali frieze with diamond lattice cutout."
+}

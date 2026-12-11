@@ -1,0 +1,186 @@
+{
+  "id": "windows.sill.concrete.drip",
+  "label": "Cast Concrete Sloped Drip Window Sill",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "sill",
+    "concrete",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.28,
+    0.1,
+    0.25
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#aba59a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#cfc6b4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#aba59a",
+        "#cfc6b4"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#dcd6c8",
+        "#ebe5d8"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#cf8d96",
+        "#df9ea8"
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#c2a67a",
+        "#d4bc94"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.028,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        -0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.044,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.02,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.078,
+        0.02
+      ],
+      "mat": 0,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.02,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.088,
+        -0.095
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.01,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.028,
+        0.09
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.028,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        -0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.058,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.057,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.08,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Cast RCC weathered concrete window sill with sloped wash top and underside drip throat, standard on mid-century Jaipur apartments."
+}

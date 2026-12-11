@@ -1,0 +1,396 @@
+{
+  "id": "windows.exhaust.shop.cage",
+  "label": "Commercial Shop Exhaust Fan with Wire Cage",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "exhaust",
+    "fan",
+    "commercial",
+    "metal",
+    "street",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.56,
+    0.56,
+    0.28
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#485258",
+      "roughness": 0.56,
+      "metalness": 0.68
+    },
+    {
+      "tex": "windows/exhaust_fan_blades_cutout",
+      "color": "#30363c",
+      "roughness": 0.52,
+      "metalness": 0.68,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "windows/grill_square_grid_cutout",
+      "color": "#485258",
+      "roughness": 0.6,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#6e4836",
+      "roughness": 0.84,
+      "metalness": 0.55
+    },
+    {
+      "color": "#16181a",
+      "roughness": 0.9,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "industrial_slate",
+      "partColors": [
+        "#485258",
+        "#30363c",
+        "#485258",
+        "#6e4836",
+        null
+      ]
+    },
+    {
+      "name": "greasy_black",
+      "partColors": [
+        "#2c3034",
+        "#22262a",
+        "#2c3034",
+        "#644030",
+        null
+      ]
+    },
+    {
+      "name": "dhaba_blue",
+      "partColors": [
+        "#385c74",
+        "#2a4456",
+        "#385c74",
+        "#6e4836",
+        null
+      ]
+    },
+    {
+      "name": "rusted_steel",
+      "partColors": [
+        "#684a3c",
+        "#4c382e",
+        "#684a3c",
+        "#7c4c34",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.56,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.11
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.02
+      ],
+      "seg": 14,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.095
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.065,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.02
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.025,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.53,
+        0.12
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.025,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.12
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.52,
+        0.025
+      ],
+      "pos": [
+        -0.25,
+        0.28,
+        0.12
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.22
+      ],
+      "pos": [
+        -0.25,
+        0.53,
+        0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.025,
+        0.22
+      ],
+      "pos": [
+        -0.25,
+        0.03,
+        0.01
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.132
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.5
+      ],
+      "pos": [
+        -0.258,
+        0.28,
+        0.01
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          3
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.56,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.11
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.02
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.132
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.56,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.48,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.07
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Heavy-duty 18-inch Jaipur dhaba/sweet-shop commercial exhaust fan with deep steel shroud and protective square-grid wire cage."
+}

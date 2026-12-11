@@ -1,0 +1,527 @@
+{
+  "id": "windows.jaali.wood.shutter.closed.diag",
+  "label": "Closed Diagonal Wood Lattice Shutters",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "wood",
+    "shutter",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    1.42,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "windows/teak_weathered_a",
+      "color": "#7f583c",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_wood_diagonal_cutout",
+      "color": "#946b4c",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#15110e",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/teak_weathered_a",
+      "color": "#5e3f2a",
+      "roughness": 0.74,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#2f2c2a",
+      "roughness": 0.55,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_teak",
+      "partColors": [
+        "#7f583c",
+        "#946b4c",
+        null,
+        "#5e3f2a",
+        "#2f2c2a"
+      ]
+    },
+    {
+      "name": "aged_sheesham",
+      "partColors": [
+        "#5c3d2a",
+        "#724e38",
+        null,
+        "#422b1d",
+        "#2f2c2a"
+      ]
+    },
+    {
+      "name": "honey_deodar",
+      "partColors": [
+        "#a4774a",
+        "#b88c5e",
+        null,
+        "#825b36",
+        "#2f2c2a"
+      ]
+    },
+    {
+      "name": "charred_walnut",
+      "partColors": [
+        "#4a3629",
+        "#604838",
+        null,
+        "#36271d",
+        "#2f2c2a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        1.38,
+        0.12
+      ],
+      "pos": [
+        -0.5375,
+        0.71,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.085,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.3775,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.085,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.0425,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.99,
+        1.21
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.19,
+        0.038
+      ],
+      "pos": [
+        -0.0325,
+        0.71,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.19,
+        0.038
+      ],
+      "pos": [
+        -0.4625,
+        0.71,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.485,
+        0.06,
+        0.038
+      ],
+      "pos": [
+        -0.2475,
+        1.275,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.485,
+        0.06,
+        0.038
+      ],
+      "pos": [
+        -0.2475,
+        0.145,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.485,
+        0.045,
+        0.038
+      ],
+      "pos": [
+        -0.2475,
+        0.5672,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.395,
+        1.07
+      ],
+      "pos": [
+        -0.2475,
+        0.71,
+        0.02
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.19,
+        0.038
+      ],
+      "pos": [
+        0.0325,
+        0.71,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.19,
+        0.038
+      ],
+      "pos": [
+        0.4625,
+        0.71,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.485,
+        0.06,
+        0.038
+      ],
+      "pos": [
+        0.2475,
+        1.275,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.485,
+        0.06,
+        0.038
+      ],
+      "pos": [
+        0.2475,
+        0.145,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.485,
+        0.045,
+        0.038
+      ],
+      "pos": [
+        0.2475,
+        0.5672,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.395,
+        1.07
+      ],
+      "pos": [
+        0.2475,
+        0.71,
+        0.02
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.19,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.025,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.055
+      ],
+      "mat": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        1.38,
+        0.12
+      ],
+      "pos": [
+        -0.5375,
+        0.71,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.085,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.3775,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.085,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0425,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.99,
+        1.21
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.19,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        0.025
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.95,
+        1.15
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        0.02
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        1.38,
+        0.12
+      ],
+      "pos": [
+        -0.5375,
+        0.71,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.085,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        1.3775,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.085,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.0425,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.99,
+        1.21
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        0.02
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.99,
+        1.21
+      ],
+      "pos": [
+        0.0,
+        0.71,
+        -0.05
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Closed twin teak shutters with diagonal wooden jaali lattice and mid horizontal rail."
+}

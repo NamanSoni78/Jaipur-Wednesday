@@ -1,0 +1,585 @@
+{
+  "id": "windows.jaali.glass.karauli.arched",
+  "label": "Karauli Red Sandstone Arched Stained Jaali",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "stained_glass",
+    "inlay",
+    "class:detail",
+    "night_glow"
+  ],
+  "bbox": [
+    1.42,
+    1.8,
+    0.28
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#ad5f45",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_colored_glass_inlay_a",
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0,
+      "emissive": "#ffaa44",
+      "emissiveIntensity": 1.15
+    },
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#a8825b",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/stained_glass_multi_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.0,
+      "emissive": "#ffbb55",
+      "emissiveIntensity": 1.35
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#cca57c",
+        "#ffffff",
+        "#a8825b",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "hawa_pink",
+      "partColors": [
+        "#d47f78",
+        "#fff5f2",
+        "#b2635d",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#ad5f45",
+        "#fff2e8",
+        "#884632",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "royal_ochre",
+      "partColors": [
+        "#c99652",
+        "#fff8ea",
+        "#a3763c",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "makrana_cream",
+      "partColors": [
+        "#e4dccb",
+        "#ffffff",
+        "#c6bca8",
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.59,
+        0.1848
+      ],
+      "pos": [
+        -0.6125,
+        0.895,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.34,
+        0.085,
+        0.1848
+      ],
+      "pos": [
+        0.0,
+        1.6825,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.06,
+        0.2576
+      ],
+      "pos": [
+        0.0,
+        1.77,
+        0.0056
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.075,
+        0.2632
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0056
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.0625,
+        0.2128
+      ],
+      "pos": [
+        -0.3996,
+        0.0312,
+        0.0084
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.5025,
+        0.055
+      ],
+      "pos": [
+        -0.533,
+        0.8887,
+        -0.025
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.11,
+        0.045,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.1595,
+        -0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.11,
+        0.05,
+        0.1478
+      ],
+      "pos": [
+        0.0,
+        1.295,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.07,
+        1.1125
+      ],
+      "pos": [
+        0.0,
+        0.7037,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.07,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.48,
+        -0.015
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.565,
+          0.0
+        ],
+        [
+          -0.4972,
+          0.0952
+        ],
+        [
+          -0.4068,
+          0.1428
+        ],
+        [
+          -0.3503,
+          0.2176
+        ],
+        [
+          -0.2034,
+          0.2584
+        ],
+        [
+          -0.1243,
+          0.306
+        ],
+        [
+          0.0,
+          0.34
+        ],
+        [
+          0.1243,
+          0.306
+        ],
+        [
+          0.2034,
+          0.2584
+        ],
+        [
+          0.3503,
+          0.2176
+        ],
+        [
+          0.4068,
+          0.1428
+        ],
+        [
+          0.4972,
+          0.0952
+        ],
+        [
+          0.565,
+          0.0
+        ],
+        [
+          0.565,
+          0.38
+        ],
+        [
+          -0.565,
+          0.38
+        ]
+      ],
+      "depth": 0.07,
+      "bevel": false,
+      "pos": [
+        0.0,
+        1.3,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.03,
+        1.0425
+      ],
+      "pos": [
+        -0.545,
+        0.7188,
+        0.035
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.04,
+          0.0
+        ],
+        [
+          0.04,
+          0.025
+        ],
+        [
+          0.028,
+          0.045
+        ],
+        [
+          0.03,
+          0.06
+        ]
+      ],
+      "pos": [
+        -0.545,
+        0.1375,
+        0.035
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.026,
+          0.0
+        ],
+        [
+          0.036,
+          0.02
+        ],
+        [
+          0.044,
+          0.045
+        ],
+        [
+          0.044,
+          0.06
+        ]
+      ],
+      "pos": [
+        -0.545,
+        1.24,
+        0.035
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.59,
+        0.1848
+      ],
+      "pos": [
+        -0.6125,
+        0.895,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.11,
+        0.252
+      ],
+      "pos": [
+        0.0,
+        1.745,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.075,
+        0.2576
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.11,
+        1.5025
+      ],
+      "pos": [
+        0.0,
+        0.8887,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.565,
+          0.0
+        ],
+        [
+          -0.5085,
+          0.119
+        ],
+        [
+          -0.3842,
+          0.2244
+        ],
+        [
+          -0.1921,
+          0.2992
+        ],
+        [
+          0.0,
+          0.34
+        ],
+        [
+          0.1921,
+          0.2992
+        ],
+        [
+          0.3842,
+          0.2244
+        ],
+        [
+          0.5085,
+          0.119
+        ],
+        [
+          0.565,
+          0.0
+        ],
+        [
+          0.565,
+          0.38
+        ],
+        [
+          -0.565,
+          0.38
+        ]
+      ],
+      "depth": 0.055,
+      "bevel": false,
+      "pos": [
+        0.0,
+        1.3,
+        -0.0125
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        1.7,
+        0.1848
+      ],
+      "pos": [
+        -0.6125,
+        0.95,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.11,
+        0.1848
+      ],
+      "pos": [
+        0.0,
+        1.745,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.075,
+        0.1848
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.11,
+        1.5025
+      ],
+      "pos": [
+        0.0,
+        0.8887,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "notes": "Karauli red sandstone cusped-arch jaali combining colored-glass inlay and stained_glass_multi_a transom with night glow."
+}

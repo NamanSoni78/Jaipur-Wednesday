@@ -1,0 +1,299 @@
+{
+  "id": "windows.exhaust.bathroom.louver",
+  "label": "Louvered Plastic Bathroom Exhaust Fan",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "exhaust",
+    "fan",
+    "plastic",
+    "bathroom",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.3,
+    0.3,
+    0.14
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#ece8de",
+      "roughness": 0.46,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/exhaust_fan_blades_cutout",
+      "color": "#b8b4aa",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#202224",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "ivory_white",
+      "partColors": [
+        "#ece8de",
+        "#b8b4aa",
+        null
+      ]
+    },
+    {
+      "name": "sun_yellowed",
+      "partColors": [
+        "#dfd2a8",
+        "#b4a884",
+        null
+      ]
+    },
+    {
+      "name": "cool_grey",
+      "partColors": [
+        "#cfd4d8",
+        "#969ca0",
+        null
+      ]
+    },
+    {
+      "name": "pale_cream",
+      "partColors": [
+        "#e6dec8",
+        "#b2aa96",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.3,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.24,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.025
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.21,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.035
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.012,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.055
+      ],
+      "mat": 0,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.012,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.055
+      ],
+      "mat": 0,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.012,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.055
+      ],
+      "mat": 0,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.012,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.195,
+        0.055
+      ],
+      "mat": 0,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.012,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.055
+      ],
+      "mat": 0,
+      "rot": [
+        25.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.3,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.24,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.21,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.062
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.3,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.052
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Molded plastic bathroom ventilator fan with five angled exterior gravity louver slats over recessed fan blades."
+}

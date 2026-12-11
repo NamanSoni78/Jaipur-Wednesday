@@ -1,0 +1,363 @@
+{
+  "id": "windows.shutter.collapsible.narrow_closed",
+  "label": "Narrow Window Collapsible Gate (Closed)",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "residential",
+    "commercial",
+    "window",
+    "shutter",
+    "collapsible",
+    "gate",
+    "metal",
+    "closed",
+    "class:default"
+  ],
+  "bbox": [
+    0.9,
+    1.3,
+    0.1
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#8c949a",
+      "roughness": 0.5,
+      "metalness": 0.72
+    },
+    {
+      "tex": "windows/grill_collapsible_gate_cutout",
+      "color": "#767e85",
+      "roughness": 0.52,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#484e54",
+      "roughness": 0.45,
+      "metalness": 0.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "silver_grey",
+      "partColors": [
+        "#8c949a",
+        "#767e85",
+        "#484e54"
+      ]
+    },
+    {
+      "name": "enamel_black",
+      "partColors": [
+        "#2c3035",
+        "#23262a",
+        "#4a4f54"
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6d73",
+        "#275c61",
+        "#3e464a"
+      ]
+    },
+    {
+      "name": "oxide_red",
+      "partColors": [
+        "#8a3e34",
+        "#73332a",
+        "#4a3530"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2e5941",
+        "#254a35",
+        "#3d4540"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        1.278,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.212,
+        0.0527
+      ],
+      "pos": [
+        -0.429,
+        0.65,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.816,
+        1.212
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.212,
+        0.026
+      ],
+      "pos": [
+        -0.204,
+        0.65,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.212,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.212,
+        0.026
+      ],
+      "pos": [
+        0.204,
+        0.65,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.22,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.624,
+        0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.11,
+        0.044
+      ],
+      "pos": [
+        -0.05,
+        0.624,
+        0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        1.278,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.212,
+        0.0527
+      ],
+      "pos": [
+        -0.429,
+        0.65,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.816,
+        1.212
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.22,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.624,
+        0.01
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        1.278,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.044,
+        0.062
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.212,
+        0.0527
+      ],
+      "pos": [
+        -0.429,
+        0.65,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.816,
+        1.212
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Compact 0.9m narrow corridor/stairwell collapsible scissor-lattice MS gate with channel tracks and lock plate."
+}

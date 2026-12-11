@@ -1,0 +1,347 @@
+{
+  "id": "windows.shutter.rolling.bazaar_rust",
+  "label": "Weathered Rusty Bazaar Rolling Shutter",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "commercial",
+    "bazaar",
+    "shop",
+    "window",
+    "shutter",
+    "rolling",
+    "metal",
+    "closed",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    2.2,
+    2.45,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "windows/rolling_shutter_worn_a",
+      "color": "#7d6e64",
+      "roughness": 0.72,
+      "metalness": 0.55
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#6e4e3c",
+      "roughness": 0.82,
+      "metalness": 0.5
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#543a2c",
+      "roughness": 0.84,
+      "metalness": 0.48
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusty_grey",
+      "partColors": [
+        "#7d6e64",
+        "#6e4e3c",
+        "#543a2c"
+      ]
+    },
+    {
+      "name": "peeling_blue",
+      "partColors": [
+        "#4c6678",
+        "#704d3a",
+        "#4a382e"
+      ]
+    },
+    {
+      "name": "oxide_red",
+      "partColors": [
+        "#874b3a",
+        "#703c2e",
+        "#523228"
+      ]
+    },
+    {
+      "name": "dusty_ochre",
+      "partColors": [
+        "#9c7b4a",
+        "#755138",
+        "#4d392c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        2.28,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.21,
+        0.04,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        2.13,
+        0.16
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.35,
+        0.33
+      ],
+      "pos": [
+        -1.09,
+        2.28,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.11,
+        0.075
+      ],
+      "pos": [
+        -1.06,
+        1.055,
+        -0.105
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.11,
+        0.018
+      ],
+      "pos": [
+        -1.031,
+        1.055,
+        -0.0625
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        2.115,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        1.0925,
+        -0.105
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.5,
+          7.4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.08,
+        0.042,
+        0.056
+      ],
+      "pos": [
+        0.0,
+        0.019,
+        -0.091
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.02,
+        0.044
+      ],
+      "pos": [
+        -0.58,
+        0.051,
+        -0.071
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.08,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.039,
+        -0.073
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.02,
+        0.04
+      ],
+      "pos": [
+        -0.96,
+        0.01,
+        -0.075
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        2.28,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.11,
+        0.075
+      ],
+      "pos": [
+        -1.06,
+        1.055,
+        -0.105
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        2.115,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        1.0925,
+        -0.105
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.5,
+          7.4
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.08,
+        0.042,
+        0.056
+      ],
+      "pos": [
+        0.0,
+        0.019,
+        -0.091
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.34,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        2.28,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.11,
+        0.075
+      ],
+      "pos": [
+        -1.06,
+        1.055,
+        -0.105
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        2.115,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        1.0925,
+        -0.105
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.5,
+          7.4
+        ]
+      }
+    }
+  ],
+  "notes": "Aged, weathered, and rust-streaked old-city Jaipur bazaar rolling shutter with oxidized guide channels and padlock hasp."
+}

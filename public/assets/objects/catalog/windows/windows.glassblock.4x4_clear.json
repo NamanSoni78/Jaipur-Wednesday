@@ -1,0 +1,311 @@
+{
+  "id": "windows.glassblock.4x4_clear",
+  "label": "4x4 Clear Glass-Block Square Panel",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "glassblock",
+    "exterior",
+    "class:default",
+    "residential",
+    "modern"
+  ],
+  "bbox": [
+    0.91,
+    0.88,
+    0.204
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#b4b0a6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/glass_block_grid_a",
+      "color": "#d8ecee",
+      "roughness": 0.16,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.78
+    },
+    {
+      "color": "#d8ecee",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.26,
+      "side": "double",
+      "tex": "windows/glass_block_grid_a"
+    },
+    {
+      "color": "#141210",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "concrete_clear",
+      "partColors": [
+        "#b4b0a6",
+        "#d8ecee",
+        "#eef8fa",
+        null
+      ]
+    },
+    {
+      "name": "concrete_aqua",
+      "partColors": [
+        "#aba8a0",
+        "#9ad6dc",
+        "#bcecee",
+        null
+      ]
+    },
+    {
+      "name": "concrete_amber",
+      "partColors": [
+        "#b8ae9c",
+        "#e4b464",
+        "#f2cf88",
+        null
+      ]
+    },
+    {
+      "name": "plaster_cream_frosted",
+      "partColors": [
+        "#ddd5c5",
+        "#d8e2e4",
+        "#eef2f4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.87,
+        0.14
+      ],
+      "pos": [
+        -0.4075,
+        0.435,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.8425,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.036,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.76,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.752,
+        0.752
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        0.032
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.87,
+        0.14
+      ],
+      "pos": [
+        -0.4075,
+        0.435,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.8425,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.055,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.76,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        0.87,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.435,
+        0.072
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "notes": "4x4 clear glass-block panel recessed in a weathered concrete mortar frame with sill lip."
+}

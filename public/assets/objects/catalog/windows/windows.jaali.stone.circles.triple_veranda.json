@@ -1,0 +1,552 @@
+{
+  "id": "windows.jaali.stone.circles.triple_veranda",
+  "label": "Triple-Bay Interlocking Circles Veranda Screen",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "veranda",
+    "stone",
+    "class:detail"
+  ],
+  "bbox": [
+    2.64,
+    1.58,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#cfa87e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_interlock_circles_cutout",
+      "color": "#dcc09a",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#161210",
+      "roughness": 1.0,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#a8825b",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#cfa87e",
+        "#dcc09a",
+        null,
+        "#a9835d"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#b3664b",
+        "#c57f64",
+        null,
+        "#8e4d37"
+      ]
+    },
+    {
+      "name": "pink_chuna",
+      "partColors": [
+        "#d68780",
+        "#e3a39b",
+        null,
+        "#b66963"
+      ]
+    },
+    {
+      "name": "ochre_haveli",
+      "partColors": [
+        "#c99654",
+        "#dab074",
+        null,
+        "#a4773e"
+      ]
+    },
+    {
+      "name": "lime_whitewash",
+      "partColors": [
+        "#e3dac8",
+        "#ece5d6",
+        null,
+        "#c4b9a4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.58,
+        0.13,
+        0.1872
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.64,
+        0.065,
+        0.2256
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0048
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.32,
+        0.1584
+      ],
+      "pos": [
+        -1.22,
+        0.84,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.21,
+        0.1457
+      ],
+      "pos": [
+        -0.405,
+        0.785,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.065,
+        0.1663
+      ],
+      "pos": [
+        -0.405,
+        0.2125,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.065,
+        0.1663
+      ],
+      "pos": [
+        -0.405,
+        1.3575,
+        0.0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.036,
+        1.07
+      ],
+      "pos": [
+        -0.405,
+        0.785,
+        0.0697
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.56,
+        0.11,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        1.445,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.64,
+        0.08,
+        0.2304
+      ],
+      "pos": [
+        0.0,
+        1.54,
+        0.0048
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.09,
+        0.1968
+      ],
+      "pos": [
+        -1.0208,
+        0.045,
+        0.0096
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.09,
+        0.1968
+      ],
+      "pos": [
+        -0.405,
+        0.045,
+        0.0096
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        1.19
+      ],
+      "pos": [
+        -0.81,
+        0.785,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        1.19
+      ],
+      "pos": [
+        -0.81,
+        0.785,
+        -0.075
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        1.19
+      ],
+      "pos": [
+        0.0,
+        0.785,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        1.19
+      ],
+      "pos": [
+        0.0,
+        0.785,
+        -0.075
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        1.19
+      ],
+      "pos": [
+        0.81,
+        0.785,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.68,
+        1.19
+      ],
+      "pos": [
+        0.81,
+        0.785,
+        -0.075
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.64,
+        0.07,
+        0.2208
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.58,
+        0.13,
+        0.1824
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.32,
+        0.1584
+      ],
+      "pos": [
+        -1.22,
+        0.84,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.21,
+        0.1426
+      ],
+      "pos": [
+        -0.405,
+        0.785,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.64,
+        0.19,
+        0.2208
+      ],
+      "pos": [
+        0.0,
+        1.485,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        1.21
+      ],
+      "pos": [
+        0.0,
+        0.785,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        1.21
+      ],
+      "pos": [
+        0.0,
+        0.785,
+        -0.075
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.64,
+        0.18,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.64,
+        0.19,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        1.485,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        1.21,
+        0.1584
+      ],
+      "pos": [
+        -1.22,
+        0.785,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.21,
+        0.1346
+      ],
+      "pos": [
+        -0.405,
+        0.785,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        1.21
+      ],
+      "pos": [
+        0.0,
+        0.785,
+        -0.015
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.32,
+        1.21
+      ],
+      "pos": [
+        0.0,
+        0.785,
+        -0.075
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Wide 3-bay sandstone veranda jaali screen with interlocking circles lattice and stepped cornice."
+}

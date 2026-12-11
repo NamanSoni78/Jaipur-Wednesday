@@ -1,0 +1,297 @@
+{
+  "id": "windows.glassblock.5x4_alu_frame",
+  "label": "5x4 Aluminum-Framed Commercial Glass-Block Panel",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "glassblock",
+    "exterior",
+    "class:default",
+    "commercial",
+    "modern"
+  ],
+  "bbox": [
+    1.05,
+    0.86,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#c2c8cc",
+      "roughness": 0.36,
+      "metalness": 0.78
+    },
+    {
+      "tex": "windows/glass_block_grid_a",
+      "color": "#c4e0e6",
+      "roughness": 0.16,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.78
+    },
+    {
+      "color": "#c4e0e6",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.26,
+      "side": "double",
+      "tex": "windows/glass_block_grid_a"
+    },
+    {
+      "color": "#141210",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "clear_silver",
+      "partColors": [
+        "#c2c8cc",
+        "#d8ecee",
+        "#eef8fa",
+        null
+      ]
+    },
+    {
+      "name": "aqua_bronze",
+      "partColors": [
+        "#8c7658",
+        "#9cd8dc",
+        "#bcecee",
+        null
+      ]
+    },
+    {
+      "name": "amber_charcoal",
+      "partColors": [
+        "#3c4044",
+        "#e6b86a",
+        "#f4d08c",
+        null
+      ]
+    },
+    {
+      "name": "frosted_white",
+      "partColors": [
+        "#e4e2dc",
+        "#dce4e6",
+        "#eef2f4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.85,
+        0.14
+      ],
+      "pos": [
+        -0.4975,
+        0.425,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.8275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0225,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.76,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.5,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.942,
+        0.752
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0.032
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.5,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.95,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.85,
+        0.14
+      ],
+      "pos": [
+        -0.4975,
+        0.425,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.8275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.0225,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.76,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.5,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.95,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        -0.064
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.85,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.95,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.425,
+        0.072
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.5,
+          2.0
+        ]
+      }
+    }
+  ],
+  "notes": "5x4 glass-block panel framed in anodized aluminum channel for offices and showrooms."
+}

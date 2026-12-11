@@ -1,0 +1,481 @@
+{
+  "id": "windows.grill.geo.square_wide",
+  "label": "Wide 3D Square-Grid Security Grill",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "window",
+    "grill",
+    "geometric",
+    "metal",
+    "residential",
+    "class:detail"
+  ],
+  "bbox": [
+    1.8,
+    1.36,
+    0.16
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#2f6d73",
+      "roughness": 0.52,
+      "metalness": 0.65
+    },
+    {
+      "tex": "windows/grill_square_grid_cutout",
+      "color": "#285d63",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#4a4e52",
+      "roughness": 0.42,
+      "metalness": 0.82
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6d73",
+        "#285d63",
+        "#4a4e52"
+      ]
+    },
+    {
+      "name": "enamel_black",
+      "partColors": [
+        "#282c30",
+        "#22262a",
+        "#4e5256"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2e5941",
+        "#264c37",
+        "#4a4e52"
+      ]
+    },
+    {
+      "name": "indigo_blue",
+      "partColors": [
+        "#2e4a73",
+        "#253d60",
+        "#4e5256"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c76e7e",
+        "#a95c6b",
+        "#524a4c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.36,
+        0.052
+      ],
+      "pos": [
+        -0.862,
+        0.68,
+        0.054
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.688,
+        0.036,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        1.342,
+        0.054
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.688,
+        0.036,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.054
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        1.298,
+        0.018
+      ],
+      "pos": [
+        -0.842,
+        0.649,
+        0.04
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.67,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        1.291,
+        0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.67,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.007,
+        0.04
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.688,
+        1.288
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.054
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.288,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.054
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.688,
+        0.024,
+        0.039
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.054
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.075,
+        0.014
+      ],
+      "pos": [
+        -0.825,
+        0.055,
+        0.064
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.075,
+        0.014
+      ],
+      "pos": [
+        -0.825,
+        1.305,
+        0.064
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.106
+      ],
+      "pos": [
+        -0.869,
+        0.2448,
+        -0.025
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.869,
+        0.2448,
+        -0.072
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.106
+      ],
+      "pos": [
+        -0.869,
+        0.68,
+        -0.025
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.869,
+        0.68,
+        -0.072
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.026,
+        0.106
+      ],
+      "pos": [
+        -0.869,
+        1.1152,
+        -0.025
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.869,
+        1.1152,
+        -0.072
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.36,
+        0.052
+      ],
+      "pos": [
+        -0.862,
+        0.68,
+        0.054
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.688,
+        0.036,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        1.342,
+        0.054
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.688,
+        0.036,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.054
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.688,
+        1.288
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.054
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.288,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.054
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.36,
+        0.052
+      ],
+      "pos": [
+        -0.862,
+        0.68,
+        0.054
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.688,
+        0.036,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        1.342,
+        0.054
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.688,
+        0.036,
+        0.052
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.054
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.688,
+        1.288
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.054
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          5,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Wide 1.8m twin-bay square-grid security grill with deep steel box frame, vertical mullion, corner gussets, and 6 mounting brackets."
+}

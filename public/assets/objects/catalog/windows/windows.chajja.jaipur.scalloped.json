@@ -1,0 +1,350 @@
+{
+  "id": "windows.chajja.jaipur.scalloped",
+  "label": "Jaipur Pink Scalloped Window Chajja",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "chajja",
+    "plaster",
+    "jaipur_pink",
+    "heritage",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    1.54,
+    0.42,
+    0.6
+  ],
+  "materials": [
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d98290",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#f0e8da",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#cfa97e",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98290",
+        "#f0e8da",
+        "#cfa97e"
+      ]
+    },
+    {
+      "name": "johari_terracotta",
+      "partColors": [
+        "#c96d64",
+        "#ede2d2",
+        "#bf946a"
+      ]
+    },
+    {
+      "name": "ochre_gold",
+      "partColors": [
+        "#cfa05c",
+        "#f2e8d4",
+        "#b88a48"
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#e6ded0",
+        "#f6f2e8",
+        "#c8bea8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.29,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.045,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        -0.23
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.77,
+          0.11
+        ],
+        [
+          0.77,
+          0.11
+        ],
+        [
+          0.77,
+          0.04
+        ],
+        [
+          0.6738,
+          0.0
+        ],
+        [
+          0.5775,
+          0.04
+        ],
+        [
+          0.4812,
+          0.0
+        ],
+        [
+          0.385,
+          0.04
+        ],
+        [
+          0.2888,
+          0.0
+        ],
+        [
+          0.1925,
+          0.04
+        ],
+        [
+          0.0962,
+          0.0
+        ],
+        [
+          0.0,
+          0.04
+        ],
+        [
+          -0.0962,
+          0.0
+        ],
+        [
+          -0.1925,
+          0.04
+        ],
+        [
+          -0.2888,
+          0.0
+        ],
+        [
+          -0.385,
+          0.04
+        ],
+        [
+          -0.4813,
+          0.0
+        ],
+        [
+          -0.5775,
+          0.04
+        ],
+        [
+          -0.6738,
+          0.0
+        ],
+        [
+          -0.77,
+          0.04
+        ]
+      ],
+      "depth": 0.035,
+      "pos": [
+        0.0,
+        0.11,
+        0.255
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.06,
+          0.0
+        ],
+        [
+          0.1,
+          0.06
+        ],
+        [
+          0.18,
+          0.09
+        ],
+        [
+          0.24,
+          0.15
+        ],
+        [
+          0.36,
+          0.17
+        ],
+        [
+          0.44,
+          0.23
+        ],
+        [
+          0.46,
+          0.27
+        ],
+        [
+          0.0,
+          0.29
+        ]
+      ],
+      "depth": 0.065,
+      "pos": [
+        -0.62,
+        0.0,
+        -0.26
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.04,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        -0.25
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.05,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.29,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.09,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.165,
+        0.27
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.24,
+        0.4
+      ],
+      "pos": [
+        -0.62,
+        0.13,
+        -0.06
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.06,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.285,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.09,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.165,
+        0.27
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Signature Pink City scalloped window chajja with chuna-white cusped valance fringe and curved plaster end brackets."
+}

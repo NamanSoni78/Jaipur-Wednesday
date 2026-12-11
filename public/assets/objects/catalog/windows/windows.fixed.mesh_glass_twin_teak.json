@@ -1,0 +1,502 @@
+{
+  "id": "windows.fixed.mesh_glass_twin_teak",
+  "label": "Teak Twin-Sash Mosquito Mesh & Glass Combo",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "fixed",
+    "mesh",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.26,
+    1.36,
+    0.172
+  ],
+  "materials": [
+    {
+      "tex": "windows/teak_weathered_a",
+      "color": "#7a5234",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#8c603e",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c2dce0",
+      "roughness": 0.1,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.4,
+      "side": "double",
+      "tex": "windows/glass_tinted_dusty_a"
+    },
+    {
+      "tex": "windows/grill_mosquito_mesh_cutout",
+      "color": "#3a3e42",
+      "roughness": 0.7,
+      "metalness": 0.35,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#141210",
+      "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#c4a04e",
+      "roughness": 0.32,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_teak",
+      "partColors": [
+        "#7a5234",
+        "#8c603e",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#543624",
+        "#66422c",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "peeling_teal",
+      "partColors": [
+        "#4c7a82",
+        "#5e8e96",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_ochre",
+      "partColors": [
+        "#a67e46",
+        "#ba9056",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.35,
+        0.15
+      ],
+      "pos": [
+        -0.595,
+        0.675,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.06,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.06,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.13,
+        1.23
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        -0.069
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.545,
+        0.042,
+        0.026
+      ],
+      "pos": [
+        -0.2825,
+        1.269,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.545,
+        0.042,
+        0.026
+      ],
+      "pos": [
+        -0.2825,
+        0.081,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.146,
+        0.026
+      ],
+      "pos": [
+        -0.534,
+        0.675,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.146,
+        0.026
+      ],
+      "pos": [
+        -0.031,
+        0.675,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.525,
+        1.19
+      ],
+      "pos": [
+        -0.2825,
+        0.675,
+        -0.012
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.481,
+        1.146
+      ],
+      "pos": [
+        -0.2825,
+        0.675,
+        0.03
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          1.98,
+          4.3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.23,
+        0.123
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.545,
+        0.042,
+        0.026
+      ],
+      "pos": [
+        0.2825,
+        1.269,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.545,
+        0.042,
+        0.026
+      ],
+      "pos": [
+        0.2825,
+        0.081,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.146,
+        0.026
+      ],
+      "pos": [
+        0.031,
+        0.675,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.146,
+        0.026
+      ],
+      "pos": [
+        0.534,
+        0.675,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.525,
+        1.19
+      ],
+      "pos": [
+        0.2825,
+        0.675,
+        -0.012
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.085,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.042
+      ],
+      "mat": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.35,
+        0.15
+      ],
+      "pos": [
+        -0.595,
+        0.675,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.06,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.06,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.13,
+        1.23
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        -0.069
+      ],
+      "mat": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.535,
+        1.2
+      ],
+      "pos": [
+        -0.2825,
+        0.675,
+        0.028
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          1.98,
+          4.3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.23,
+        0.123
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.535,
+        1.2
+      ],
+      "pos": [
+        0.2825,
+        0.675,
+        0.016
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.25,
+        1.35,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.13,
+        1.23
+      ],
+      "pos": [
+        0.0,
+        0.675,
+        0.077
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.565,
+        1.23
+      ],
+      "pos": [
+        -0.2825,
+        0.675,
+        0.081
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Classic Jaipur teak twin-sash window pairing exterior mosquito mesh with interior glass panes."
+}

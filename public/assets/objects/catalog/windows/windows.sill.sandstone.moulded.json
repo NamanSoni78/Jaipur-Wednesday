@@ -1,0 +1,264 @@
+{
+  "id": "windows.sill.sandstone.moulded",
+  "label": "Jaipur Sandstone Moulded Corbel Sill",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "sill",
+    "sandstone",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.36,
+    0.18,
+    0.28
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8b48a",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_red_a",
+      "color": "#b47352",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d98996",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_buff",
+      "partColors": [
+        "#d8b48a",
+        "#b47352",
+        "#d98996"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#ba7a58",
+        "#9a5d3e",
+        "#c97a86"
+      ]
+    },
+    {
+      "name": "pink_washed",
+      "partColors": [
+        "#dc96a0",
+        "#c27d88",
+        "#e5a6b0"
+      ]
+    },
+    {
+      "name": "aged_ochre",
+      "partColors": [
+        "#cc9f66",
+        "#a87e48",
+        "#d4b48a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.042,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.159,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.028,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.124,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.03,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.095,
+        -0.04
+      ],
+      "mat": 2
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.04,
+          0.0
+        ],
+        [
+          0.09,
+          0.05
+        ],
+        [
+          0.14,
+          0.07
+        ],
+        [
+          0.15,
+          0.11
+        ],
+        [
+          0.0,
+          0.11
+        ]
+      ],
+      "depth": 0.07,
+      "pos": [
+        -0.52,
+        0.0,
+        -0.1
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.022,
+        0.04
+      ],
+      "pos": [
+        -0.3,
+        0.1,
+        0.06
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.022,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.06
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.045,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.157,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.03,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.11,
+        0.15
+      ],
+      "pos": [
+        -0.52,
+        0.055,
+        -0.025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.065,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.11,
+        0.15
+      ],
+      "pos": [
+        -0.52,
+        0.055,
+        -0.025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Jaipur sandstone window sill with stepped moulding, dentil blocks, and paired carved stone end corbels."
+}

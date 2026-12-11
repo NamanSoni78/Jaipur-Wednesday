@@ -1,0 +1,296 @@
+{
+  "id": "windows.grill.geo.wave_recess",
+  "label": "Slim Wave-Bar Cutout Panel",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "residential",
+    "window",
+    "grill",
+    "geometric",
+    "recess",
+    "metal",
+    "class:default"
+  ],
+  "bbox": [
+    1.06,
+    1.2,
+    0.03
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#282c30",
+      "roughness": 0.52,
+      "metalness": 0.65
+    },
+    {
+      "tex": "windows/grill_wave_bars_cutout",
+      "color": "#22262a",
+      "roughness": 0.55,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#2f6d73",
+        "#25585d"
+      ]
+    },
+    {
+      "name": "enamel_black",
+      "partColors": [
+        "#262a2e",
+        "#1e2226"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2e5941",
+        "#244734"
+      ]
+    },
+    {
+      "name": "marigold_ochre",
+      "partColors": [
+        "#b87d32",
+        "#966424"
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#dcd5c5",
+        "#bfb8a8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.2,
+        0.02
+      ],
+      "pos": [
+        -0.521,
+        0.6,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.024,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.191,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.024,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.009,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.024,
+        1.164
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.032,
+        0.01
+      ],
+      "pos": [
+        -0.506,
+        0.024,
+        -0.008
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.032,
+        0.01
+      ],
+      "pos": [
+        -0.506,
+        1.176,
+        -0.008
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.2,
+        0.02
+      ],
+      "pos": [
+        -0.521,
+        0.6,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.024,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.191,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.024,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.009,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.024,
+        1.164
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        1.2,
+        0.018
+      ],
+      "pos": [
+        -0.52,
+        0.6,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.02,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        1.19,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.02,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.024,
+        1.164
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          3
+        ]
+      }
+    }
+  ],
+  "notes": "Slim recess-mount wave-bar cutout panel for placing flush inside window frames."
+}

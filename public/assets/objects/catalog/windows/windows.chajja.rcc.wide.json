@@ -1,0 +1,277 @@
+{
+  "id": "windows.chajja.rcc.wide",
+  "label": "Wide Double-Window RCC Chajja",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "chajja",
+    "concrete",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.1,
+    0.32,
+    0.64
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#aaa49a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#dcd3c2",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d68490",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_plaster",
+      "partColors": [
+        "#aaa49a",
+        "#dcd3c2",
+        "#d68490"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#b89496",
+        "#d98894",
+        "#ece2d4"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#96928c",
+        "#bcb8b0",
+        "#a6a29a"
+      ]
+    },
+    {
+      "name": "ochre_wash",
+      "partColors": [
+        "#b8a282",
+        "#d8be8e",
+        "#c99654"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        0.07,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.01
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        0.1,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.29
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.27
+      ],
+      "mat": 0
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.48,
+          0.0
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ],
+      "depth": 0.055,
+      "pos": [
+        -0.92,
+        0.07,
+        -0.25
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.48,
+          0.0
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ],
+      "depth": 0.055,
+      "pos": [
+        0.0275,
+        0.07,
+        -0.25
+      ],
+      "mat": 0,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        0.07,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.01
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        0.1,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.29
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.15,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.27
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        0.085,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.195,
+        0.01
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        0.1,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.29
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Wide 2.1m RCC concrete sunshade spanning paired apartment windows, stiffened by three underside concrete ribs."
+}

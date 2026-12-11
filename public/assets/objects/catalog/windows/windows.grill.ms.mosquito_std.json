@@ -1,0 +1,339 @@
+{
+  "id": "windows.grill.ms.mosquito_std",
+  "label": "Framed Mosquito Mesh Window Screen",
+  "category": "windows",
+  "tags": [
+    "exterior",
+    "residential",
+    "modern",
+    "window",
+    "grill",
+    "screen",
+    "metal",
+    "class:default"
+  ],
+  "bbox": [
+    1.1,
+    1.3,
+    0.06
+  ],
+  "materials": [
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#b5bcc2",
+      "roughness": 0.36,
+      "metalness": 0.84
+    },
+    {
+      "tex": "windows/grill_mosquito_mesh_cutout",
+      "color": "#565c62",
+      "roughness": 0.6,
+      "metalness": 0.55,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#6e757c",
+      "roughness": 0.42,
+      "metalness": 0.82
+    }
+  ],
+  "variants": [
+    {
+      "name": "anodized_silver",
+      "partColors": [
+        "#b5bcc2",
+        "#565c62",
+        "#6e757c"
+      ]
+    },
+    {
+      "name": "bronze_anodized",
+      "partColors": [
+        "#78634d",
+        "#45403a",
+        "#5c4d3e"
+      ]
+    },
+    {
+      "name": "powder_white",
+      "partColors": [
+        "#e0dcd2",
+        "#666b70",
+        "#8e9296"
+      ]
+    },
+    {
+      "name": "charcoal_grey",
+      "partColors": [
+        "#383c40",
+        "#42474c",
+        "#585d62"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        1.3,
+        0.036
+      ],
+      "pos": [
+        -0.533,
+        0.65,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.032,
+        0.034,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.283,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.032,
+        0.034,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.017,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.032,
+        1.232
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.032,
+        0.026,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.07,
+        0.018
+      ],
+      "pos": [
+        -0.543,
+        0.26,
+        0.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.07,
+        0.018
+      ],
+      "pos": [
+        -0.543,
+        1.04,
+        0.018
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.09,
+        0.022
+      ],
+      "pos": [
+        0.515,
+        0.65,
+        0.018
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        1.3,
+        0.036
+      ],
+      "pos": [
+        -0.533,
+        0.65,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.032,
+        0.034,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.283,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.032,
+        0.034,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.017,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.032,
+        1.232
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.032,
+        0.026,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.3,
+        0.034
+      ],
+      "pos": [
+        -0.532,
+        0.65,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.028,
+        0.036,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        1.282,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.028,
+        0.036,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.032,
+        1.232
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          6,
+          7
+        ]
+      }
+    }
+  ],
+  "notes": "Standard Jaipur residential hinged aluminum mosquito-mesh jali window screen with center cross-rail, butt hinges, and pull handle."
+}

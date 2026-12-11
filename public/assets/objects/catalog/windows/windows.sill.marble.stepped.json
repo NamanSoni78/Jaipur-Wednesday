@@ -1,0 +1,239 @@
+{
+  "id": "windows.sill.marble.stepped",
+  "label": "Stepped Makrana Marble Weathering Sill",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "sill",
+    "marble",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.35,
+    0.12,
+    0.28
+  ],
+  "materials": [
+    {
+      "tex": "windows/marble_makrana_a",
+      "color": "#f2eee6",
+      "roughness": 0.32,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#d8d0c4",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#b5aa9c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "makrana_white",
+      "partColors": [
+        "#f2eee6",
+        "#d8d0c4",
+        "#b5aa9c"
+      ]
+    },
+    {
+      "name": "cream_veined",
+      "partColors": [
+        "#e8dec8",
+        "#cfc4ae",
+        "#a89c88"
+      ]
+    },
+    {
+      "name": "pink_tinged",
+      "partColors": [
+        "#ebd8d6",
+        "#d2bcb8",
+        "#b09692"
+      ]
+    },
+    {
+      "name": "aged_ivory",
+      "partColors": [
+        "#ded5c0",
+        "#c2b8a2",
+        "#968c78"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.03,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.038,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.049,
+        0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.032,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.084,
+        -0.055
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.014,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.072,
+        0.065
+      ],
+      "mat": 0,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.01,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.029,
+        0.105
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        -0.64,
+        0.065,
+        -0.09
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.03,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.038,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.049,
+        0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.032,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.084,
+        -0.055
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.05,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.035,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.078,
+        -0.055
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Two-tier stepped Makrana marble sill with raised inner water-bar and gently sloped front weathering apron."
+}

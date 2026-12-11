@@ -1,0 +1,311 @@
+{
+  "id": "windows.glassblock.4x5_sandstone",
+  "label": "4x5 Jaipur Sandstone-Framed Glass-Block Panel",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "glassblock",
+    "exterior",
+    "class:default",
+    "heritage",
+    "residential"
+  ],
+  "bbox": [
+    0.95,
+    1.11,
+    0.244
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d6ad88",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/glass_block_grid_a",
+      "color": "#e2c896",
+      "roughness": 0.16,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.78
+    },
+    {
+      "color": "#e2c896",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.26,
+      "side": "double",
+      "tex": "windows/glass_block_grid_a"
+    },
+    {
+      "color": "#141210",
+      "roughness": 0.98,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "pink_sandstone_clear",
+      "partColors": [
+        "#d6ad88",
+        "#d8ecee",
+        "#eef8fa",
+        null
+      ]
+    },
+    {
+      "name": "red_sandstone_amber",
+      "partColors": [
+        "#b67658",
+        "#e6b86a",
+        "#f2cf88",
+        null
+      ]
+    },
+    {
+      "name": "chuna_aqua",
+      "partColors": [
+        "#e2dcd0",
+        "#9cd8dc",
+        "#bcecee",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_frosted",
+      "partColors": [
+        "#d88896",
+        "#dce4e6",
+        "#eef2f4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        1.1,
+        0.18
+      ],
+      "pos": [
+        -0.4175,
+        0.55,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.075,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.0625,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.075,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.0375,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.036,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.95,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.752,
+        0.942
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.032
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          2.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        -0.084
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        1.1,
+        0.18
+      ],
+      "pos": [
+        -0.4175,
+        0.55,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.075,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        1.0625,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.075,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.0375,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.95,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        -0.012
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        -0.084
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.91,
+        1.1,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        -0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.55,
+        0.092
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.5
+        ]
+      }
+    }
+  ],
+  "notes": "4x5 glass-block infill framed in dressed Jaipur sandstone surround with projecting sill."
+}

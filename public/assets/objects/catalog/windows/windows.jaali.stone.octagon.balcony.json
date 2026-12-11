@@ -1,0 +1,335 @@
+{
+  "id": "windows.jaali.stone.octagon.balcony",
+  "label": "Sandstone Balcony Jaali Panel (Octagon)",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "jaali",
+    "heritage",
+    "exterior",
+    "balcony",
+    "parapet",
+    "stone",
+    "class:default"
+  ],
+  "bbox": [
+    1.56,
+    1.0,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#cfa87e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/jaali_octagon_cross_cutout",
+      "color": "#dcc09a",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#a9835d",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_sandstone",
+      "partColors": [
+        "#cfa87e",
+        "#dcc09a",
+        "#a9835d"
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#b3664b",
+        "#c57f64",
+        "#8e4d37"
+      ]
+    },
+    {
+      "name": "pink_chuna",
+      "partColors": [
+        "#d68780",
+        "#e3a39b",
+        "#b66963"
+      ]
+    },
+    {
+      "name": "ochre_haveli",
+      "partColors": [
+        "#c99654",
+        "#dab074",
+        "#a4773e"
+      ]
+    },
+    {
+      "name": "lime_whitewash",
+      "partColors": [
+        "#e3dac8",
+        "#ece5d6",
+        "#c4b9a4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.13,
+        0.1656
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.085,
+        0.1764
+      ],
+      "pos": [
+        0.0,
+        0.9575,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.785,
+        0.1404
+      ],
+      "pos": [
+        -0.695,
+        0.5225,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.05,
+        0.1548
+      ],
+      "pos": [
+        -0.695,
+        0.155,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.05,
+        0.1548
+      ],
+      "pos": [
+        -0.695,
+        0.89,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.045,
+        0.0756
+      ],
+      "pos": [
+        0.0,
+        0.1525,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.045,
+        0.0756
+      ],
+      "pos": [
+        0.0,
+        0.8925,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.24,
+        0.725
+      ],
+      "pos": [
+        0.0,
+        0.5225,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.13,
+        0.162
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.085,
+        0.1728
+      ],
+      "pos": [
+        0.0,
+        0.9575,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.785,
+        0.1368
+      ],
+      "pos": [
+        -0.695,
+        0.5225,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.765
+      ],
+      "pos": [
+        0.0,
+        0.5225,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.13,
+        0.1584
+      ],
+      "pos": [
+        0.0,
+        0.065,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.085,
+        0.1656
+      ],
+      "pos": [
+        0.0,
+        0.9575,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.785,
+        0.1332
+      ],
+      "pos": [
+        -0.695,
+        0.5225,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.26,
+        0.785
+      ],
+      "pos": [
+        0.0,
+        0.5225,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "notes": "Single-span sandstone balcony parapet screen with octagon-cross cutout and molded plinth."
+}
