@@ -1,0 +1,177 @@
+{
+  "id": "theme.overlay.rust.sill",
+  "label": "Window Sill Rust Bleed Decal",
+  "category": "theme",
+  "tags": [
+    "theme",
+    "overlay",
+    "decal",
+    "weathering",
+    "cutout",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    2.0,
+    0.04
+  ],
+  "materials": [
+    {
+      "tex": "theme/overlay_rust_sill_cutout",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "alphaTest": 0.45,
+      "side": "double"
+    },
+    {
+      "color": "#45403a",
+      "roughness": 0.85,
+      "metalness": 0.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "warm_dust",
+      "partColors": [
+        "#efe2cf",
+        null
+      ]
+    },
+    {
+      "name": "dark_wet",
+      "partColors": [
+        "#b8b2aa",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.96,
+        1.96
+      ],
+      "pos": [
+        0,
+        1.0,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.02,
+        0.016
+      ],
+      "pos": [
+        -0.94,
+        1.99,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.02,
+        0.016
+      ],
+      "pos": [
+        -0.94,
+        0.01,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.12,
+        0.016
+      ],
+      "pos": [
+        -0.99,
+        1.94,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.12,
+        0.016
+      ],
+      "pos": [
+        -0.99,
+        0.06,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.96,
+        1.96
+      ],
+      "pos": [
+        0,
+        1.0,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.02,
+        0.016
+      ],
+      "pos": [
+        -0.94,
+        0.01,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.96,
+        1.96
+      ],
+      "pos": [
+        0,
+        1.0,
+        0.012
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Rust runoff streaks under iron window grills and balcony railings."
+}

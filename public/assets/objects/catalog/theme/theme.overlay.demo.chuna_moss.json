@@ -1,0 +1,220 @@
+{
+  "id": "theme.overlay.demo.chuna_moss",
+  "label": "Layered Demo: Chuna Wall + Cracks + Corner Moss",
+  "category": "theme",
+  "tags": [
+    "theme",
+    "overlay",
+    "showcase",
+    "weathering",
+    "class:detail"
+  ],
+  "bbox": [
+    3.0,
+    2.5,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "theme/plaster_chuna_aged",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/overlay_cracks_hairline_cutout",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "alphaTest": 0.45,
+      "side": "double"
+    },
+    {
+      "tex": "theme/overlay_moss_corner_cutout",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "alphaTest": 0.45,
+      "side": "double"
+    },
+    {
+      "color": "#9e9386",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_stack",
+      "partColors": [
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "dusty_stack",
+      "partColors": [
+        "#f0e5d6",
+        "#e8ded0",
+        "#e8ded0",
+        "#b0a496"
+      ]
+    },
+    {
+      "name": "heavy_monsoon",
+      "partColors": [
+        "#dfd8ce",
+        "#c4beb5",
+        "#c4beb5",
+        "#8a8075"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.9,
+        2.24,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.32,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.2,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0,
+        2.46,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.24,
+        0.15
+      ],
+      "pos": [
+        -1.47,
+        1.32,
+        0
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.8,
+        2.16
+      ],
+      "pos": [
+        0,
+        1.32,
+        0.072
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.8,
+        2.16
+      ],
+      "pos": [
+        0,
+        1.32,
+        0.078
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.9,
+        2.24,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.32,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.2,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.8,
+        2.16
+      ],
+      "pos": [
+        0,
+        1.32,
+        0.072
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.5,
+        0.12
+      ],
+      "pos": [
+        0,
+        1.25,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Demonstrates hairline crack + corner moss layering on aged chuna plaster."
+}

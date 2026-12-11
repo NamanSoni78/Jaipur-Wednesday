@@ -1,0 +1,170 @@
+{
+  "id": "theme.floor.earth.dry_cracked",
+  "label": "Sun-Baked Cracked Clay Earth",
+  "category": "theme",
+  "tags": [
+    "theme",
+    "floor",
+    "master_material",
+    "ground",
+    "soil",
+    "earth",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.14,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "theme/ground_dry_earth_cracked",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "color": "#9e9488",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#6e655c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_master",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_dry",
+      "partColors": [
+        "#efe6d8",
+        "#b3a89a",
+        null
+      ]
+    },
+    {
+      "name": "post_monsoon",
+      "partColors": [
+        "#d9d4cc",
+        "#7d766d",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.98,
+        0.03,
+        1.98
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.08,
+        1.84
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.065,
+        -0.96
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.11,
+        1.84
+      ],
+      "pos": [
+        -0.96,
+        0.065,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.09,
+        1.86
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.07,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.1,
+        2.0
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Desiccation-cracked dry clay bed. Ref: Man Sagar dry shoreline."
+}
