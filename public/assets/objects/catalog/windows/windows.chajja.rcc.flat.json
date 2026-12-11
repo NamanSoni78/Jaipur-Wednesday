@@ -1,0 +1,221 @@
+{
+  "id": "windows.chajja.rcc.flat",
+  "label": "Flat RCC Concrete Window Chajja",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "chajja",
+    "concrete",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.44,
+    0.26,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#aaa49a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#dcd3c2",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plaster_pink_a",
+      "color": "#d68490",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_plaster",
+      "partColors": [
+        "#aaa49a",
+        "#dcd3c2",
+        "#d68490"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#b89496",
+        "#d98894",
+        "#ece2d4"
+      ]
+    },
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#96928c",
+        "#bcb8b0",
+        "#a6a29a"
+      ]
+    },
+    {
+      "name": "ochre_wash",
+      "partColors": [
+        "#b8a282",
+        "#d8be8e",
+        "#c99654"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.075,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.14,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.25
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.16,
+        0.54
+      ],
+      "pos": [
+        -0.69,
+        0.17,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.14,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        -0.24
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.015,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.22
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.075,
+        0.52
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.14,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.25
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.16,
+        0.54
+      ],
+      "pos": [
+        -0.69,
+        0.17,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.11,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.14,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.25
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Standard Indian flat RCC concrete window chajja with upturned front fascia lip, side cheeks, and underside drip bead."
+}

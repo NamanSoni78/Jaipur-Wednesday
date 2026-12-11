@@ -1,0 +1,252 @@
+{
+  "id": "windows.lintel.wood.heritage",
+  "label": "Heritage Teak Timber Beam Lintel",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "lintel",
+    "wood",
+    "heritage",
+    "haveli",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.48,
+    0.2,
+    0.26
+  ],
+  "materials": [
+    {
+      "tex": "windows/teak_weathered_a",
+      "color": "#6e4e35",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#523a2c",
+      "roughness": 0.8,
+      "metalness": 0.55
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#c9a67d",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_teak",
+      "partColors": [
+        "#6e4e35",
+        "#523a2c",
+        "#c9a67d"
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#4f3524",
+        "#443026",
+        "#bc9870"
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#3a5570",
+        "#4a382c",
+        "#d2b086"
+      ]
+    },
+    {
+      "name": "faded_teal",
+      "partColors": [
+        "#466b68",
+        "#503a2e",
+        "#cca87e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.15,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        -0.63,
+        0.025,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.16,
+        0.235
+      ],
+      "pos": [
+        -0.42,
+        0.125,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.16,
+        0.235
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.25
+      ],
+      "pos": [
+        -0.42,
+        0.125,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.15,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        -0.63,
+        0.025,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.16,
+        0.235
+      ],
+      "pos": [
+        -0.42,
+        0.125,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.16,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.05,
+        0.24
+      ],
+      "pos": [
+        -0.63,
+        0.025,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Old-city Jaipur haveli structural teak timber beam lintel strapped with wrought-iron bands and resting on sandstone bearing pads."
+}

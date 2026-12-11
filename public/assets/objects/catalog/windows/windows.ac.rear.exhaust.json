@@ -1,0 +1,271 @@
+{
+  "id": "windows.ac.rear.exhaust",
+  "label": "Rear-Exhaust Outdoor Window AC Unit",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "ac",
+    "appliance",
+    "exhaust",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.68,
+    0.48,
+    0.68
+  ],
+  "materials": [
+    {
+      "tex": "windows/ac_casing_aged_a",
+      "color": "#ded8ca",
+      "roughness": 0.62,
+      "metalness": 0.25
+    },
+    {
+      "tex": "windows/exhaust_fan_blades_cutout",
+      "color": "#383c40",
+      "roughness": 0.55,
+      "metalness": 0.6,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#724a36",
+      "roughness": 0.84,
+      "metalness": 0.55
+    },
+    {
+      "color": "#1a1c1e",
+      "roughness": 0.85,
+      "metalness": 0.15
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_cream",
+      "partColors": [
+        "#ded8ca",
+        "#383c40",
+        "#724a36",
+        null
+      ]
+    },
+    {
+      "name": "aged_beige",
+      "partColors": [
+        "#cfc4a8",
+        "#42464a",
+        "#7c4c34",
+        null
+      ]
+    },
+    {
+      "name": "rust_streaked",
+      "partColors": [
+        "#c6bcb0",
+        "#303438",
+        "#824e36",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.42,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.34,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.31
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.32
+      ],
+      "pos": [
+        -0.1,
+        0.25,
+        0.322
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.17,
+        0.03
+      ],
+      "pos": [
+        -0.1,
+        0.25,
+        0.315
+      ],
+      "seg": 10,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.3,
+        0.022
+      ],
+      "pos": [
+        0.18,
+        0.25,
+        0.315
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        0.62
+      ],
+      "pos": [
+        -0.26,
+        0.02,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.28,
+        0.26
+      ],
+      "pos": [
+        -0.332,
+        0.25,
+        0.08
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.42,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.34,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.31
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.32
+      ],
+      "pos": [
+        -0.1,
+        0.25,
+        0.322
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        0.62
+      ],
+      "pos": [
+        -0.26,
+        0.02,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.42,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.32,
+        0.32
+      ],
+      "pos": [
+        -0.1,
+        0.25,
+        0.322
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Street-facing rear half of a protruding window AC showing the circular condenser fan grille, louvered heat exchanger, and steel brackets."
+}

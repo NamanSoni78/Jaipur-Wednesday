@@ -1,0 +1,295 @@
+{
+  "id": "windows.exhaust.kitchen.round",
+  "label": "Round Metal Kitchen Exhaust Fan",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "exhaust",
+    "fan",
+    "metal",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.38,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#586268",
+      "roughness": 0.55,
+      "metalness": 0.65
+    },
+    {
+      "tex": "windows/exhaust_fan_blades_cutout",
+      "color": "#3a4046",
+      "roughness": 0.5,
+      "metalness": 0.65,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#1a1c1e",
+      "roughness": 0.88,
+      "metalness": 0.1
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#6e4a38",
+      "roughness": 0.82,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#586268",
+        "#3a4046",
+        null,
+        "#6e4a38"
+      ]
+    },
+    {
+      "name": "cream_kitchen",
+      "partColors": [
+        "#dcd4c2",
+        "#524c44",
+        null,
+        "#744e3a"
+      ]
+    },
+    {
+      "name": "steel_blue",
+      "partColors": [
+        "#446478",
+        "#2f4452",
+        null,
+        "#684636"
+      ]
+    },
+    {
+      "name": "brown_enamel",
+      "partColors": [
+        "#6c4c3a",
+        "#4a3428",
+        null,
+        "#784c36"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.38,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.155,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.055
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.015
+      ],
+      "seg": 8,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.012,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.065
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.3,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.065
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.38,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.06
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.155,
+        0.155,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.015
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.38,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.28,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.03
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Classic Indian round painted-metal kitchen exhaust fan mounted in a square steel wall plate with central motor hub and wire spider."
+}

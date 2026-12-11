@@ -1,0 +1,208 @@
+{
+  "id": "windows.lintel.concrete.standard",
+  "label": "Cast Concrete Standard Window Lintel",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "lintel",
+    "concrete",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.4,
+    0.18,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#a8a298",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#d2c8b6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#7a503a",
+      "roughness": 0.85,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_grey",
+      "partColors": [
+        "#a8a298",
+        "#d2c8b6",
+        null
+      ]
+    },
+    {
+      "name": "lime_cream",
+      "partColors": [
+        "#cfc5b2",
+        "#e2dac8",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_terracotta",
+      "partColors": [
+        "#cc868f",
+        "#dea0a8",
+        null
+      ]
+    },
+    {
+      "name": "mustard_wash",
+      "partColors": [
+        "#c8a664",
+        "#dac086",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.14,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.022,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.168,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.02,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.145,
+        0.215
+      ],
+      "pos": [
+        -0.63,
+        0.09,
+        -0.005
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.03,
+        0.012
+      ],
+      "pos": [
+        -0.35,
+        0.09,
+        0.092
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.14,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.024,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.168,
+        0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.145,
+        0.215
+      ],
+      "pos": [
+        -0.63,
+        0.09,
+        -0.005
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.17,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Exposed cast RCC concrete lintel beam with plaster drip lip, end bearing pads, and rusted formwork tie-rod patches."
+}

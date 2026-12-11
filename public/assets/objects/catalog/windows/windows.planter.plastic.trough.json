@@ -1,0 +1,326 @@
+{
+  "id": "windows.planter.plastic.trough",
+  "label": "Weathered Plastic Rectangular Sill Planter",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "planter",
+    "plastic",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.86,
+    0.36,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#c8503c",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#3a78a8",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "color": "#3d2c1e",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/planter_foliage_cutout",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_blue_tubs",
+      "partColors": [
+        "#c8503c",
+        "#3a78a8",
+        null,
+        "#e4f0d8"
+      ]
+    },
+    {
+      "name": "terracotta_green_tubs",
+      "partColors": [
+        "#b85e3e",
+        "#3d8258",
+        null,
+        "#dceacc"
+      ]
+    },
+    {
+      "name": "yellow_pink_tubs",
+      "partColors": [
+        "#d4a632",
+        "#c85e7e",
+        null,
+        "#e6f2dc"
+      ]
+    },
+    {
+      "name": "faded_buckets",
+      "partColors": [
+        "#9e6858",
+        "#628296",
+        null,
+        "#d8e6c8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.02,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.15,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.095,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.85,
+        0.024,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.175,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.018,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.175,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.18
+      ],
+      "pos": [
+        -0.24,
+        0.265,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.18
+      ],
+      "pos": [
+        -0.24,
+        0.265,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.265,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.265,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.18
+      ],
+      "pos": [
+        0.24,
+        0.265,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.18
+      ],
+      "pos": [
+        0.24,
+        0.265,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.18,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.18,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.76,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Sun-faded molded plastic window sill planter trough with matching drip tray and compact green herbs."
+}

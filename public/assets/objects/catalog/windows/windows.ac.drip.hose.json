@@ -1,0 +1,331 @@
+{
+  "id": "windows.ac.drip.hose",
+  "label": "Window AC with Drip Pan & Hanging Drain Hose",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "ac",
+    "appliance",
+    "pipe",
+    "street",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    0.72,
+    0.92,
+    0.66
+  ],
+  "materials": [
+    {
+      "tex": "windows/ac_casing_aged_a",
+      "color": "#e4dfd2",
+      "roughness": 0.58,
+      "metalness": 0.25
+    },
+    {
+      "tex": "windows/ac_front_louver_a",
+      "color": "#ebe6da",
+      "roughness": 0.52,
+      "metalness": 0.05
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#d6d4ce",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#6e4836",
+      "roughness": 0.82,
+      "metalness": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_grey_pvc",
+      "partColors": [
+        "#e4dfd2",
+        "#ebe6da",
+        "#d6d4ce",
+        "#6e4836"
+      ]
+    },
+    {
+      "name": "yellowed_white_pvc",
+      "partColors": [
+        "#dcd0a8",
+        "#e2d6b0",
+        "#e6e4dc",
+        "#784c36"
+      ]
+    },
+    {
+      "name": "dusty_blue_pvc",
+      "partColors": [
+        "#d6d2c8",
+        "#e0dcd2",
+        "#8ca4b4",
+        "#5c4234"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.4,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.43,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.705,
+        0.28
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.705,
+        0.312
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.04,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.035,
+        0.58
+      ],
+      "pos": [
+        -0.27,
+        0.44,
+        -0.02
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.34,
+        0.035
+      ],
+      "pos": [
+        -0.27,
+        0.28,
+        -0.3
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.028,
+        0.44
+      ],
+      "pos": [
+        -0.27,
+        0.29,
+        -0.1
+      ],
+      "mat": 3,
+      "rot": [
+        -42.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.2,
+          0.46,
+          -0.2
+        ],
+        [
+          -0.26,
+          0.34,
+          -0.22
+        ],
+        [
+          -0.28,
+          0.18,
+          -0.24
+        ],
+        [
+          -0.22,
+          0.04,
+          -0.2
+        ]
+      ],
+      "r": 0.015,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        -0.28,
+        0.22,
+        -0.26
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.42,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.04,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.58,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.705,
+        0.292
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.2,
+          0.46,
+          -0.2
+        ],
+        [
+          -0.28,
+          0.18,
+          -0.24
+        ],
+        [
+          -0.22,
+          0.04,
+          -0.2
+        ]
+      ],
+      "r": 0.015,
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.44,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.69,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.44
+      ],
+      "pos": [
+        -0.25,
+        0.25,
+        -0.22
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "notes": "Aged Jaipur window AC with rusted under-mounted metal condensate drip pan and curved flexible PVC drain tube."
+}

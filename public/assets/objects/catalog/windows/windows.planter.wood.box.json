@@ -1,0 +1,488 @@
+{
+  "id": "windows.planter.wood.box",
+  "label": "Peeling Painted Wooden Window Planter Box",
+  "category": "windows",
+  "tags": [
+    "windows",
+    "planter",
+    "wood",
+    "residential",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.94,
+    0.46,
+    0.28
+  ],
+  "materials": [
+    {
+      "tex": "windows/wood_painted_peeling_a",
+      "color": "#4e7c8a",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#5c3f30",
+      "roughness": 0.82,
+      "metalness": 0.55
+    },
+    {
+      "color": "#3d2c1e",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/planter_foliage_cutout",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "peeling_teal",
+      "partColors": [
+        "#4e7c8a",
+        "#5c3f30",
+        null,
+        "#e4f0d8"
+      ]
+    },
+    {
+      "name": "peeling_mustard",
+      "partColors": [
+        "#c89a44",
+        "#5c3f30",
+        null,
+        "#ddeacc"
+      ]
+    },
+    {
+      "name": "peeling_jaipur_pink",
+      "partColors": [
+        "#cf7a88",
+        "#5c3f30",
+        null,
+        "#e8f4dc"
+      ]
+    },
+    {
+      "name": "peeling_indigo",
+      "partColors": [
+        "#3f5a7a",
+        "#543a2c",
+        null,
+        "#e0ecd4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.18,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.025,
+        0.27
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.02,
+        0.24
+      ],
+      "pos": [
+        -0.36,
+        0.01,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.19,
+        0.25
+      ],
+      "pos": [
+        -0.43,
+        0.1,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.022,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.195,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        -0.28,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        -0.28,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        55.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        -0.28,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        115.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        55.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        115.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.28,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.28,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        55.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.28,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        115.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.19,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.19,
+        0.255
+      ],
+      "pos": [
+        -0.43,
+        0.105,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        -0.26,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        -0.26,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.26,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.25
+      ],
+      "pos": [
+        0.26,
+        0.325,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.2,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.84,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.33,
+        0.0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Weathered peeling-paint wooden window planter reinforced with rusted iron corner bands and brimming with foliage."
+}
