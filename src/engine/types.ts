@@ -183,6 +183,8 @@ export interface QualityTierConfig {
   texTileSize: 64 | 128;
   texMaxLayers: number;
   geoCacheMax: number;
+  anisotropy: number;
+  shadowBoxHalfM: number;
 }
 
 /** W31 quality tiers — each tier switches real rendering & streaming strategy */
@@ -204,6 +206,8 @@ export const QUALITY_TIERS: Record<QualityTier, QualityTierConfig> = {
     texTileSize: 64,
     texMaxLayers: 256,
     geoCacheMax: 600,
+    anisotropy: 1,
+    shadowBoxHalfM: 80,
   },
   low: {
     id: "low",
@@ -222,6 +226,8 @@ export const QUALITY_TIERS: Record<QualityTier, QualityTierConfig> = {
     texTileSize: 64,
     texMaxLayers: 384,
     geoCacheMax: 900,
+    anisotropy: 2,
+    shadowBoxHalfM: 96,
   },
   high: {
     id: "high",
@@ -240,6 +246,8 @@ export const QUALITY_TIERS: Record<QualityTier, QualityTierConfig> = {
     texTileSize: 64,
     texMaxLayers: 512,
     geoCacheMax: 1400,
+    anisotropy: 4,
+    shadowBoxHalfM: 130,
   },
   ultra: {
     id: "ultra",
@@ -258,6 +266,8 @@ export const QUALITY_TIERS: Record<QualityTier, QualityTierConfig> = {
     texTileSize: 128,
     texMaxLayers: 768,
     geoCacheMax: 2200,
+    anisotropy: 8,
+    shadowBoxHalfM: 180,
   },
 };
 

@@ -1279,7 +1279,14 @@ export async function createEngine(
       streamer.setPart2Quality({
         lodBias: cfg.lodBias,
         geoCacheMax: cfg.geoCacheMax,
+        anisotropy: cfg.anisotropy,
       });
+      const sb = cfg.shadowBoxHalfM;
+      sky.sun.shadow.camera.left = -sb;
+      sky.sun.shadow.camera.right = sb;
+      sky.sun.shadow.camera.top = sb;
+      sky.sun.shadow.camera.bottom = -sb;
+      sky.sun.shadow.camera.updateProjectionMatrix();
       postfx.setSMAA(cfg.smaa);
       postfx.setGradeEnabled(cfg.grade);
       engine.applySettings({

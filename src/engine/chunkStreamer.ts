@@ -381,7 +381,7 @@ export class ChunkStreamer {
     const spent = performance.now() - start;
     const p2Budget = Math.max(0, UPLOAD_TIME_BUDGET_MS - spent);
     if (p2Budget > 0.3) {
-      const p2Attached = this.part2.processUploads(p2Budget);
+      const p2Attached = this.part2.processUploads(p2Budget, this.prevCamPos.x, this.prevCamPos.z);
       if (p2Attached > 0) this.ring1Dirty = true;
     }
     return uploaded;

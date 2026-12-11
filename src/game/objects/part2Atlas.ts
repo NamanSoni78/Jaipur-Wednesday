@@ -2,17 +2,17 @@
  * part2Atlas.ts — WebGL2 DataArrayTexture Atlas & Uber-Materials for Part-2 (W31).
  *
  * Collapses hundreds of small object textures (16–128 px PNGs) into a single
- * bounded LRU THREE.DataArrayTexture (sampler2DArray) with native hardware
- * REPEAT wrapping, hardware mipmapping, and sRGB decoding.
+ * bounded LRU THREE.DataArrayTexture (sampler2DArray) with:
+ *   - Native hardware REPEAT wrapping & mipmapping (zero UV atlas bleeding)
+ *   - Incremental WebGL2 texSubImage3D layer updates via `addLayerUpdate(layer)`
+ *     (uploads only dirty 16–64 KB slices instead of re-uploading the whole 64 MB array)
+ *   - Ref-counted true-LRU eviction (never evicts textures pinned by live chunks)
+ *   - Per-vertex authored PBR: roughness, metalness, texLayer, per-material opacity (`aPbr.w`)
+ *   - Custom alpha-tested depth material (`cutoutDepthMaterial`) so jalis, arches,
+ *     and foliage cast crisp cutout shadows instead of solid boxes.
  *
- * Provides 3 shared MeshStandardMaterial variants (opaque, cutout, transparent)
- * patched via onBeforeCompile to read per-vertex:
- *   - color     (vec3): material albedo * variant tint (linear)
- *   - aPbr      (vec4): (roughness, metalness, texLayerIndex, unused)
- *   - aEmissive (vec3): emissiveColor * emissiveIntensity (linear)
- *
- * Compatible with THREE.BatchedMesh (and InstancedMesh / Mesh), shadows,
- * PMREM IBL, FogExp2, ACESFilmic, GTAO, and Bloom.
+ * Compatible with THREE.BatchedMesh, shadows, PMREM IBL, FogExp2, ACESFilmic,
+ * GTAO, SMAA, and Bloom.
  */
 
 import * as THREE from "three";
@@ -35,6 +35,7 @@ export interface Part2AtlasStats {
   loadedLayers: number;
   evictions: number;
   vramMb: number;
+  anisotropy: number;
 }
 
 /**
@@ -52,9 +53,9 @@ export class Part2TextureArray {
   /** insertion-ordered Map for O(1) true-LRU recency */
   private readonly slots = new Map<string, SlotEntry>();
   private readonly freeLayers: number[] = [];
+  private readonly dirtyLayers = new Set<number>();
   private loadedCount = 0;
   private evictions = 0;
-  private dirty = false;
   private flushTimer: ReturnType<typeof setTimeout> | null = null;
   private disposed = false;
 
@@ -62,19 +63,18 @@ export class Part2TextureArray {
   private ctx2d: CanvasRenderingContext2D | null = null;
 
   readonly materials: Record<Part2Bucket, THREE.MeshStandardMaterial>;
+  /** Alpha-tested depth material so cutout jalis/foliage cast accurate shadows */
+  readonly cutoutDepthMaterial: THREE.MeshDepthMaterial;
 
-  constructor(tileSize = 64, maxLayers = 512) {
+  constructor(tileSize = 64, maxLayers = 512, anisotropy = 4) {
     this.tileSize = tileSize;
     // Layer 0 is reserved white; clamp to WebGL2 safe range
     this.maxLayers = Math.max(16, Math.min(1024, maxLayers));
     this.layerStride = tileSize * tileSize * 4;
     this.data = new Uint8Array(this.layerStride * this.maxLayers);
 
-    // Fill layer 0 with solid white (255, 255, 255, 255)
-    this.data.fill(255, 0, this.layerStride);
-
-    // Pre-fill remaining layers with neutral white so loading textures never flash black
-    this.data.fill(255, this.layerStride);
+    // Fill layer 0 and initial layers with solid white so loading textures never flash black
+    this.data.fill(255);
 
     // Populate free stack (1 .. maxLayers-1) in reverse so pop() yields 1, 2, 3...
     for (let l = this.maxLayers - 1; l >= 1; l--) {
@@ -90,7 +90,7 @@ export class Part2TextureArray {
     tex.minFilter = THREE.LinearMipmapLinearFilter;
     tex.magFilter = THREE.LinearFilter;
     tex.generateMipmaps = true;
-    tex.anisotropy = 4;
+    tex.anisotropy = anisotropy;
     tex.needsUpdate = true;
     this.texture = tex;
 
@@ -99,6 +99,14 @@ export class Part2TextureArray {
       cutout: this.createUberMaterial("cutout"),
       transparent: this.createUberMaterial("transparent"),
     };
+    this.cutoutDepthMaterial = this.createCutoutDepthMaterial();
+  }
+
+  setAnisotropy(aniso: number): void {
+    const clamped = Math.max(1, Math.min(16, aniso));
+    if (this.texture.anisotropy !== clamped) {
+      this.texture.anisotropy = clamped;
+    }
   }
 
   private createUberMaterial(bucket: Part2Bucket): THREE.MeshStandardMaterial {
@@ -114,13 +122,14 @@ export class Part2TextureArray {
       mat.side = THREE.DoubleSide;
     } else if (bucket === "transparent") {
       mat.transparent = true;
-      mat.opacity = 0.48;
+      mat.opacity = 1.0; // per-material opacity supplied via aPbr.w
       mat.depthWrite = false;
       mat.side = THREE.DoubleSide;
     }
 
     const texArray = this.texture;
-    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v1`;
+    const isTransparent = bucket === "transparent";
+    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v2`;
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uTexArray = { value: texArray };
 
@@ -142,6 +151,10 @@ vEmissive = aEmissive;
 vAtlasUv = uv;`,
         );
 
+      const opacityChunk = isTransparent
+        ? `diffuseColor.a *= clamp(vPbr.w, 0.05, 1.0);`
+        : "";
+
       shader.fragmentShader = shader.fragmentShader
         .replace(
           "#include <common>",
@@ -157,7 +170,8 @@ varying vec2 vAtlasUv;`,
 if (vPbr.z > 0.5) {
   vec4 p2Sample = texture(uTexArray, vec3(vAtlasUv, floor(vPbr.z + 0.5)));
   diffuseColor *= p2Sample;
-}`,
+}
+${opacityChunk}`,
         )
         .replace(
           "#include <roughnessmap_fragment>",
@@ -179,6 +193,49 @@ totalEmissiveRadiance += vEmissive;`,
     return mat;
   }
 
+  private createCutoutDepthMaterial(): THREE.MeshDepthMaterial {
+    const mat = new THREE.MeshDepthMaterial({
+      depthPacking: THREE.RGBADepthPacking,
+      side: THREE.DoubleSide,
+    });
+    const texArray = this.texture;
+    mat.customProgramCacheKey = () => "part2-cutout-depth-v2";
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uTexArray = { value: texArray };
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          "#include <common>",
+          `#include <common>
+attribute vec4 aPbr;
+varying float vTexLayer;
+varying vec2 vAtlasUv;`,
+        )
+        .replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>
+vTexLayer = aPbr.z;
+vAtlasUv = uv;`,
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          `#include <common>
+uniform highp sampler2DArray uTexArray;
+varying float vTexLayer;
+varying vec2 vAtlasUv;`,
+        )
+        .replace(
+          "#include <alphatest_fragment>",
+          `if (vTexLayer > 0.5) {
+  float p2Alpha = texture(uTexArray, vec3(vAtlasUv, floor(vTexLayer + 0.5))).a;
+  if (p2Alpha < 0.45) discard;
+}
+#include <alphatest_fragment>`,
+        );
+    };
+    return mat;
+  }
+
   /**
    * Acquire (or touch) a layer slot for `texId`. Increments refCount when
    * `retain` is true; caller must pair with `releaseLayer(texId)` on chunk dispose.
@@ -187,7 +244,6 @@ totalEmissiveRadiance += vEmissive;`,
   acquireLayer(texId: string, retain = false): number {
     const existing = this.slots.get(texId);
     if (existing) {
-      // Refresh true-LRU order
       this.slots.delete(texId);
       this.slots.set(texId, existing);
       if (retain) existing.refCount++;
@@ -196,7 +252,6 @@ totalEmissiveRadiance += vEmissive;`,
 
     let layer = this.freeLayers.pop();
     if (layer === undefined) {
-      // Evict the least-recently-used unreferenced slot
       for (const [k, entry] of this.slots) {
         if (entry.refCount <= 0) {
           layer = entry.layer;
@@ -209,11 +264,9 @@ totalEmissiveRadiance += vEmissive;`,
     }
 
     if (layer === undefined) {
-      // All slots pinned by currently visible chunks — degrade gracefully to white layer 0
       return 0;
     }
 
-    // Reset layer to white while the new PNG streams in
     const offset = layer * this.layerStride;
     this.data.fill(255, offset, offset + this.layerStride);
 
@@ -251,7 +304,6 @@ totalEmissiveRadiance += vEmissive;`,
     img.crossOrigin = "anonymous";
     img.onload = () => {
       if (this.disposed) return;
-      // Verify slot wasn't evicted while loading
       if (this.slots.get(texId) !== entry) return;
       const ctx = this.getCanvasCtx();
       if (!ctx) return;
@@ -263,51 +315,57 @@ totalEmissiveRadiance += vEmissive;`,
       ctx.drawImage(img, 0, 0, this.tileSize, this.tileSize);
       ctx.restore();
       const pixels = ctx.getImageData(0, 0, this.tileSize, this.tileSize).data;
-      const offset = entry.layer * this.layerStride;
-      this.data.set(pixels, offset);
+      this.data.set(pixels, entry.layer * this.layerStride);
       if (!entry.loaded) {
         entry.loaded = true;
         this.loadedCount++;
       }
-      this.scheduleFlush();
+      this.markLayerDirty(entry.layer);
     };
     img.onerror = () => {
-      // Leave white fallback in place; avoid console.error spam
+      // Missing texture silently retains white fallback in its layer
     };
     img.src = `${TEX_BASE}/${texId}.png`;
   }
 
-  /** Coalesce GPU array texture uploads so bulk chunk loads don't upload 300x/sec. */
-  private scheduleFlush(): void {
-    this.dirty = true;
+  private markLayerDirty(layer: number): void {
+    this.dirtyLayers.add(layer);
     if (this.flushTimer !== null) return;
     this.flushTimer = setTimeout(() => {
       this.flushTimer = null;
-      if (!this.disposed && this.dirty) {
-        this.dirty = false;
-        this.texture.needsUpdate = true;
-      }
-    }, 140);
+      this.flushNow();
+    }, 120);
   }
 
-  /** Force an immediate flush if dirty (e.g. during settled QA capture). */
+  /**
+   * Flush only the newly decoded layers to GPU via WebGL2 texSubImage3D
+   * (`DataArrayTexture.addLayerUpdate`), avoiding full-array re-uploads.
+   */
   flushNow(): void {
-    if (this.dirty && !this.disposed) {
-      this.dirty = false;
-      this.texture.needsUpdate = true;
+    if (this.disposed || this.dirtyLayers.size === 0) return;
+    const tex = this.texture as THREE.DataArrayTexture & {
+      addLayerUpdate?: (layerIndex: number) => void;
+    };
+    if (typeof tex.addLayerUpdate === "function") {
+      for (const layer of this.dirtyLayers) {
+        tex.addLayerUpdate(layer);
+      }
     }
+    this.dirtyLayers.clear();
+    this.texture.needsUpdate = true;
   }
 
   stats(): Part2AtlasStats {
-    // RGBA8 + 33% mipmaps
-    const vramBytes = this.data.byteLength * 1.333;
+    // RGBA8 + 1.33x mipmap pyramid overhead
+    const bytes = this.layerStride * this.maxLayers * 1.333;
     return {
       tileSize: this.tileSize,
       maxLayers: this.maxLayers,
       usedLayers: this.slots.size,
       loadedLayers: this.loadedCount,
       evictions: this.evictions,
-      vramMb: Math.round((vramBytes / (1024 * 1024)) * 10) / 10,
+      vramMb: Math.round((bytes / (1024 * 1024)) * 10) / 10,
+      anisotropy: this.texture.anisotropy,
     };
   }
 
@@ -317,12 +375,14 @@ totalEmissiveRadiance += vEmissive;`,
       clearTimeout(this.flushTimer);
       this.flushTimer = null;
     }
+    this.dirtyLayers.clear();
+    this.slots.clear();
+    this.freeLayers.length = 0;
     this.texture.dispose();
     this.materials.opaque.dispose();
     this.materials.cutout.dispose();
     this.materials.transparent.dispose();
-    this.slots.clear();
-    this.freeLayers.length = 0;
+    this.cutoutDepthMaterial.dispose();
     this.canvas = null;
     this.ctx2d = null;
   }
