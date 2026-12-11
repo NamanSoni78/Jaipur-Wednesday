@@ -1,0 +1,185 @@
+{
+  "id": "decor.utility.ups_pc",
+  "label": "Desktop UPS Battery Backup (APC/Microtek)",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "appliance",
+    "class:default"
+  ],
+  "bbox": [
+    0.11,
+    0.17,
+    0.28
+  ],
+  "materials": [
+    {
+      "color": "#22252a",
+      "roughness": 0.42,
+      "metalness": 0.15,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#4a5058",
+      "roughness": 0.3,
+      "metalness": 0.75,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#22cc55",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#22cc55",
+      "emissiveIntensity": 1.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#22252a",
+        "#4a5058",
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#ece8dc",
+        "#7a8088",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#2a2d32",
+        "#9aa0a8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.1056,
+        0.1564,
+        0.2632
+      ],
+      "pos": [
+        0,
+        0.0816,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0132,
+        0.0102,
+        0.0392
+      ],
+      "pos": [
+        -0.0418,
+        0.0051,
+        0.0952
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0132,
+        0.0102,
+        0.0392
+      ],
+      "pos": [
+        -0.0418,
+        0.0051,
+        -0.0952
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0836,
+        0.0952,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.0884,
+        0.1316
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0132,
+        0.0204,
+        0.014
+      ],
+      "pos": [
+        0.0374,
+        0.1156,
+        0.133
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.1056,
+        0.1598,
+        0.2632
+      ],
+      "pos": [
+        0,
+        0.0816,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0814,
+        0.0918,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.0884,
+        0.1316
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.17,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.085,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "600VA desktop computer UPS backup box common under Indian study desks."
+}

@@ -1,0 +1,140 @@
+{
+  "id": "decor.utility.wire_coil",
+  "label": "Coiled Electrical Wire Roll",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.26,
+    0.09,
+    0.26
+  ],
+  "materials": [
+    {
+      "color": "#d85820",
+      "roughness": 0.5,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#22252a",
+      "roughness": 0.55,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "orange_cable",
+      "partColors": [
+        "#d85820",
+        null
+      ]
+    },
+    {
+      "name": "black_cable",
+      "partColors": [
+        "#282b30",
+        null
+      ]
+    },
+    {
+      "name": "blue_cable",
+      "partColors": [
+        "#2a588c",
+        null
+      ]
+    },
+    {
+      "name": "yellow_cable",
+      "partColors": [
+        "#d4a224",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.06,
+          0.0
+        ],
+        [
+          0.12,
+          0.002
+        ],
+        [
+          0.12,
+          0.068
+        ],
+        [
+          0.06,
+          0.07
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 14,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.075,
+        0.03
+      ],
+      "pos": [
+        -0.09,
+        0.0375,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.12,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.12,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "90m Havells/Polycab-style coiled PVC house wiring spool tied with black straps."
+}

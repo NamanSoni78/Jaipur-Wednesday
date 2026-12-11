@@ -1,0 +1,139 @@
+{
+  "id": "decor.cooling.ac_window_face",
+  "label": "Window AC Indoor Louver Face",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "cooling",
+    "ac",
+    "class:default"
+  ],
+  "bbox": [
+    0.68,
+    0.45,
+    0.22
+  ],
+  "materials": [
+    {
+      "color": "#e6e2d6",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "decor/ac_louver_front"
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.5,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream",
+      "partColors": [
+        "#e6e2d6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#f2f0ea",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "yellowed",
+      "partColors": [
+        "#d8cea8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.43,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.215,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.22,
+        0.092
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.16,
+        0.018
+      ],
+      "pos": [
+        0.22,
+        0.18,
+        0.092
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.43,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.215,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.43,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.215,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Interior room-facing fascia of a classic 1.5-ton Indian window air conditioner (Voltas/O-General)."
+}

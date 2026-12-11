@@ -1,0 +1,161 @@
+{
+  "id": "decor.appliance.toaster_4slice",
+  "label": "4-Slice Family Pop-Up Toaster",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "appliance",
+    "kitchen",
+    "class:default"
+  ],
+  "bbox": [
+    0.3,
+    0.19,
+    0.26
+  ],
+  "materials": [
+    {
+      "color": "#cfd4da",
+      "roughness": 0.22,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#1e2024",
+      "roughness": 0.45,
+      "metalness": 0.1,
+      "tex": "decor/plastic_dark_elec"
+    }
+  ],
+  "variants": [
+    {
+      "name": "chrome",
+      "partColors": [
+        "#cfd4da",
+        null
+      ]
+    },
+    {
+      "name": "cream",
+      "partColors": [
+        "#ece4d0",
+        null
+      ]
+    },
+    {
+      "name": "red",
+      "partColors": [
+        "#a82a2a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.16,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.02,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.195,
+        0.015,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.172,
+        -0.0468
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.018,
+        0.028
+      ],
+      "pos": [
+        0.145,
+        0.13,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.17,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.02,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.18,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "4-slice pop-up stainless toaster common in Indian kitchens."
+}

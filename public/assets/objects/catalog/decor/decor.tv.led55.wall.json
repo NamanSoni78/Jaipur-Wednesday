@@ -1,0 +1,231 @@
+{
+  "id": "decor.tv.led55.wall",
+  "label": "55-Inch Wall-Mounted LED TV",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "tv",
+    "class:default"
+  ],
+  "bbox": [
+    1.24,
+    0.71,
+    0.12
+  ],
+  "materials": [
+    {
+      "color": "#1b1e22",
+      "roughness": 0.38,
+      "metalness": 0.15,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.1,
+      "metalness": 0.05,
+      "tex": "decor/tv_screen_off"
+    },
+    {
+      "color": "#4a5058",
+      "roughness": 0.35,
+      "metalness": 0.75,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#22dd55",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd55",
+      "emissiveIntensity": 1.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#1b1e22",
+        null,
+        "#4a5058",
+        null
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        "#333840",
+        null,
+        "#7a8088",
+        null
+      ]
+    },
+    {
+      "name": "champagne_bezel",
+      "partColors": [
+        "#3e3932",
+        null,
+        "#b8a278",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.71,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.355,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9176,
+        0.4402,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.3124,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.204,
+        0.666
+      ],
+      "pos": [
+        0,
+        0.359,
+        0.039
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.014,
+        0.038
+      ],
+      "pos": [
+        0,
+        0.007,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4464,
+        0.2414,
+        0.078
+      ],
+      "pos": [
+        0,
+        0.355,
+        -0.021
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.5208,
+        0.008,
+        0.038
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.71,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.355,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.665
+      ],
+      "pos": [
+        0,
+        0.355,
+        0.044
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.213,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.355,
+        -0.03
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.71,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.355,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.2,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.355,
+        0.047
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "55-inch wall-mounted LED TV with slim metallic chin and VESA mount."
+}

@@ -1,0 +1,153 @@
+{
+  "id": "decor.utility.mcb_box",
+  "label": "Wall-Mounted MCB Distribution Box",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.3,
+    0.26,
+    0.12
+  ],
+  "materials": [
+    {
+      "color": "#e6e4dc",
+      "roughness": 0.45,
+      "metalness": 0.4,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.4,
+      "metalness": 0.1
+    },
+    {
+      "color": "#2b5896",
+      "roughness": 0.35,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "ivory_steel",
+      "partColors": [
+        "#e6e4dc",
+        null,
+        "#2b5896"
+      ]
+    },
+    {
+      "name": "grey_steel",
+      "partColors": [
+        "#a2a6ac",
+        null,
+        "#c93028"
+      ]
+    },
+    {
+      "name": "cream_aged",
+      "partColors": [
+        "#d8ccb2",
+        null,
+        "#2a6842"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.24,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.2,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.044
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.04,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.048
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.022,
+        0.022
+      ],
+      "pos": [
+        -0.06,
+        0.12,
+        0.052
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.24,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.24,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian hallway wall-mounted 8-way metal MCB circuit breaker box."
+}

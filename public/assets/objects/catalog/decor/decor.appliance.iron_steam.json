@@ -1,0 +1,268 @@
+{
+  "id": "decor.appliance.iron_steam",
+  "label": "Steam Electric Iron with Water Tank",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "appliance",
+    "class:default"
+  ],
+  "bbox": [
+    0.14,
+    0.15,
+    0.27
+  ],
+  "materials": [
+    {
+      "color": "#d4d8de",
+      "roughness": 0.18,
+      "metalness": 0.95,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#3f7f86",
+      "roughness": 0.35,
+      "metalness": 0.08,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.48,
+      "metalness": 0.1,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#55aadd",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.55
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_classic",
+      "partColors": [
+        null,
+        "#e6e2d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        null,
+        "#3f7f86",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "crimson",
+      "partColors": [
+        null,
+        "#9e2e2e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mustard",
+      "partColors": [
+        null,
+        "#d49a2a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.018,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.009,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.018,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.009,
+        0.115
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.055,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.045,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.026,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.125,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.065,
+        0.034
+      ],
+      "pos": [
+        0,
+        0.092,
+        0.045
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.065,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.092,
+        -0.095
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.082,
+        -0.01
+      ],
+      "seg": 8,
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.02,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.055,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.045,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.065,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.105,
+        -0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.07,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.06,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.1,
+        -0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Modern Indian household steam iron with translucent blue water tank and stainless soleplate."
+}

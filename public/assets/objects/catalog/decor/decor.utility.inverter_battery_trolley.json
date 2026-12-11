@@ -1,0 +1,262 @@
+{
+  "id": "decor.utility.inverter_battery_trolley",
+  "label": "Home Inverter + Tubular Battery on Trolley",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "utility",
+    "class:detail"
+  ],
+  "bbox": [
+    0.56,
+    0.68,
+    0.34
+  ],
+  "materials": [
+    {
+      "color": "#ebe8e0",
+      "roughness": 0.42,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "decor/inverter_front"
+    },
+    {
+      "color": "#263858",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#202226",
+      "roughness": 0.5,
+      "metalness": 0.2,
+      "tex": "decor/plastic_dark_elec"
+    }
+  ],
+  "variants": [
+    {
+      "name": "luminous_blue",
+      "partColors": [
+        "#ebe8e0",
+        null,
+        "#263858",
+        null
+      ]
+    },
+    {
+      "name": "exide_red",
+      "partColors": [
+        "#ebe8e0",
+        null,
+        "#8c2626",
+        null
+      ]
+    },
+    {
+      "name": "amaron_green",
+      "partColors": [
+        "#ebe8e0",
+        null,
+        "#2a6e38",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.04,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        -0.224,
+        0.025,
+        0.1224
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        -0.224,
+        0.025,
+        -0.1224
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.4,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.27,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.025,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.485,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.13,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.565,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.565,
+        0.142
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.46,
+        0.02
+      ],
+      "pos": [
+        -0.2576,
+        0.28,
+        0.1496
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.46,
+        0.02
+      ],
+      "pos": [
+        -0.2576,
+        0.28,
+        -0.1496
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.4896,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.2448,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.13,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.61,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.68,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.34,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Classic Jaipur hallway/veranda sight: Luminous inverter perched on plastic trolley housing 150Ah tall tubular battery."
+}

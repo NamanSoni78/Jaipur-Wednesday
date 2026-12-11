@@ -1,0 +1,210 @@
+{
+  "id": "decor.utility.ro_purifier_counter",
+  "label": "Countertop RO Water Purifier",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "utility",
+    "kitchen",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.5,
+    0.24
+  ],
+  "materials": [
+    {
+      "color": "#f2f3f5",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.25,
+      "metalness": 0.05,
+      "tex": "decor/ro_purifier_front"
+    },
+    {
+      "color": "#2a6eb5",
+      "roughness": 0.35,
+      "metalness": 0.1
+    },
+    {
+      "color": "#cfd4da",
+      "roughness": 0.2,
+      "metalness": 0.9,
+      "tex": "samples/steel_brush_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "kent_blue",
+      "partColors": [
+        "#f2f3f5",
+        null,
+        "#2a6eb5",
+        null
+      ]
+    },
+    {
+      "name": "white_grey",
+      "partColors": [
+        "#eceae4",
+        null,
+        "#6a727a",
+        null
+      ]
+    },
+    {
+      "name": "teal_trim",
+      "partColors": [
+        "#f2f3f5",
+        null,
+        "#2e7f86",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.48,
+        0.21
+      ],
+      "pos": [
+        0,
+        0.25,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.26,
+        0.097
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.37,
+        0.03,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.485,
+        -0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.08,
+        0.105
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.065,
+        0.115
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.02,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.48,
+        0.21
+      ],
+      "pos": [
+        0,
+        0.25,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.44
+      ],
+      "pos": [
+        0,
+        0.26,
+        0.098
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.48,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.24,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Countertop-mounted RO water purifier with base plinth and dispenser tap."
+}

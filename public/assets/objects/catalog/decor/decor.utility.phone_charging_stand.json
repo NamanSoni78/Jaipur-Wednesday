@@ -1,0 +1,204 @@
+{
+  "id": "decor.utility.phone_charging_stand",
+  "label": "Smartphone on Wooden Stand with Charging Cable",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "class:default"
+  ],
+  "bbox": [
+    0.14,
+    0.16,
+    0.14
+  ],
+  "materials": [
+    {
+      "color": "#1a1c20",
+      "roughness": 0.25,
+      "metalness": 0.3,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#2a4a78",
+      "roughness": 0.1,
+      "metalness": 0.05,
+      "emissive": "#4488cc",
+      "emissiveIntensity": 1.2
+    },
+    {
+      "color": "#e8e4dc",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#6b4428",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_white_cord",
+      "partColors": [
+        "#1a1c20",
+        null,
+        "#e8e4dc",
+        null
+      ]
+    },
+    {
+      "name": "blue_black_cord",
+      "partColors": [
+        "#1e385c",
+        null,
+        "#22252a",
+        null
+      ]
+    },
+    {
+      "name": "gold_white_cord",
+      "partColors": [
+        "#b89648",
+        null,
+        "#e8e4dc",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.015,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.0075,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.15,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.085,
+        -0.005
+      ],
+      "rot": [
+        -18,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.068,
+        0.138
+      ],
+      "pos": [
+        0,
+        0.086,
+        0.002
+      ],
+      "rot": [
+        -18,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.016,
+          0.015
+        ],
+        [
+          0.03,
+          0.012,
+          0.04
+        ],
+        [
+          0.055,
+          0.01,
+          -0.02
+        ],
+        [
+          0.04,
+          0.01,
+          -0.06
+        ]
+      ],
+      "r": 0.003,
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.015,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.0075,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.15,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.085,
+        0
+      ],
+      "rot": [
+        -18,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.14,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Bedside/desk smartphone propped on wooden stand with coiled USB charging cable."
+}

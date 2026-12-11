@@ -1,0 +1,336 @@
+{
+  "id": "decor.cooling.desert_cooler_plastic",
+  "label": "Symphony-Style Plastic Desert Air Cooler",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "cooling",
+    "class:default"
+  ],
+  "bbox": [
+    0.62,
+    1.08,
+    0.46
+  ],
+  "materials": [
+    {
+      "color": "#ebe8e0",
+      "roughness": 0.4,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/cooler_pad_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.5,
+      "tex": "decor/fan_grille_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.55,
+      "metalness": 0.3,
+      "tex": "decor/plastic_dark_elec"
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_grey",
+      "partColors": [
+        "#9aa2a8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cream_painted",
+      "partColors": [
+        "#dfd8c4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#4c7c82",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#8c6852",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5952,
+        1.04,
+        0.4324
+      ],
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3588,
+        0.6656
+      ],
+      "pos": [
+        -0.3007,
+        0.6432,
+        0
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3588,
+        0.6656
+      ],
+      "pos": [
+        0.3007,
+        0.6432,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.496,
+        0.6656
+      ],
+      "pos": [
+        0,
+        0.6432,
+        -0.2185
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4092,
+        0.5408,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.7056,
+        0.2139
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3844,
+        0.4992
+      ],
+      "pos": [
+        0,
+        0.7056,
+        0.2199
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1488,
+        0.04,
+        0.015
+      ],
+      "pos": [
+        -0.1736,
+        0.2064,
+        0.2171
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.02
+      ],
+      "pos": [
+        0.1364,
+        0.2064,
+        0.2185
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.02
+      ],
+      "pos": [
+        0.2108,
+        0.2064,
+        0.2185
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        -0.2356,
+        0.02,
+        0.1656
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        -0.2356,
+        0.02,
+        -0.1656
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.5952,
+        1.04,
+        0.4324
+      ],
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3844,
+        0.4992
+      ],
+      "pos": [
+        0,
+        0.7056,
+        0.2199
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.558,
+        0.04,
+        0.3956
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.5952,
+        1.08,
+        0.4324
+      ],
+      "pos": [
+        0,
+        0.54,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Modern Symphony/Bajaj molded ABS plastic desert air cooler on caster wheels (70L tank)."
+}

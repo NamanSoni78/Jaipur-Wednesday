@@ -1,0 +1,191 @@
+{
+  "id": "decor.av.dvd_player",
+  "label": "Slim DVD / VCD Player",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "audio",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.055,
+    0.24
+  ],
+  "materials": [
+    {
+      "color": "#22252a",
+      "roughness": 0.45,
+      "metalness": 0.15,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#3a4048",
+      "roughness": 0.4,
+      "metalness": 0.2
+    },
+    {
+      "color": "#b8bec6",
+      "roughness": 0.3,
+      "metalness": 0.85,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#33aaff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#33aaff",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#22252a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver",
+      "partColors": [
+        "#8c929a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#5c3a22",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.045,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.0325,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0456,
+        0.01,
+        0.0336
+      ],
+      "pos": [
+        -0.1444,
+        0.005,
+        0.0816
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0456,
+        0.01,
+        0.0336
+      ],
+      "pos": [
+        -0.1444,
+        0.005,
+        -0.0816
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3496,
+        0.0378
+      ],
+      "pos": [
+        0,
+        0.0325,
+        0.121
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.01,
+        0.008
+      ],
+      "pos": [
+        0.1368,
+        0.0275,
+        0.123
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.055,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.0275,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.342,
+        0.044
+      ],
+      "pos": [
+        0,
+        0.0275,
+        0.122
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.055,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.0275,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Indian home VCD/DVD player (Philips/Moser Baer style, 38x5.5x24cm)."
+}

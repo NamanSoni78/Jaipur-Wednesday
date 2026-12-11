@@ -1,0 +1,185 @@
+{
+  "id": "decor.appliance.hand_blender",
+  "label": "Immersion Hand Blender on Wall Cradle",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "appliance",
+    "class:default"
+  ],
+  "bbox": [
+    0.09,
+    0.36,
+    0.09
+  ],
+  "materials": [
+    {
+      "color": "#ece8dc",
+      "roughness": 0.42,
+      "metalness": 0.15,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#cfd4da",
+      "roughness": 0.3,
+      "metalness": 0.75,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#22cc55",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#22cc55",
+      "emissiveIntensity": 1.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#ece8dc",
+        "#cfd4da",
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#ece8dc",
+        "#7a8088",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#2a2d32",
+        "#9aa0a8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.0864,
+        0.3312,
+        0.0846
+      ],
+      "pos": [
+        0,
+        0.1728,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0108,
+        0.0216,
+        0.0126
+      ],
+      "pos": [
+        -0.0342,
+        0.0108,
+        0.0306
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0108,
+        0.0216,
+        0.0126
+      ],
+      "pos": [
+        -0.0342,
+        0.0108,
+        -0.0306
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0684,
+        0.2016,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.1872,
+        0.0423
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0108,
+        0.0432,
+        0.014
+      ],
+      "pos": [
+        0.0306,
+        0.2448,
+        0.0427
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.0864,
+        0.3384,
+        0.0846
+      ],
+      "pos": [
+        0,
+        0.1728,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0666,
+        0.1944,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.1872,
+        0.0423
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.36,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Countertop/wall-cradled electric hand blender for lassi and dal."
+}

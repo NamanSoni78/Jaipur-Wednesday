@@ -1,0 +1,211 @@
+{
+  "id": "decor.appliance.heater_quartz",
+  "label": "Winter Quartz Rod Room Heater (Lit)",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "appliance",
+    "class:default"
+  ],
+  "bbox": [
+    0.38,
+    0.28,
+    0.16
+  ],
+  "materials": [
+    {
+      "color": "#dcd6c8",
+      "roughness": 0.42,
+      "metalness": 0.15,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#42464c",
+      "roughness": 0.3,
+      "metalness": 0.75,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#ff6622",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#ff6622",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#dcd6c8",
+        "#42464c",
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#ece8dc",
+        "#7a8088",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#2a2d32",
+        "#9aa0a8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3648,
+        0.2576,
+        0.1504
+      ],
+      "pos": [
+        0,
+        0.1344,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0456,
+        0.0168,
+        0.0224
+      ],
+      "pos": [
+        -0.1444,
+        0.0084,
+        0.0544
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0456,
+        0.0168,
+        0.0224
+      ],
+      "pos": [
+        -0.1444,
+        0.0084,
+        -0.0544
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2888,
+        0.1568,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.1456,
+        0.0752
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.2584
+      ],
+      "pos": [
+        0,
+        0.1736,
+        0.0768
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.2584
+      ],
+      "pos": [
+        0,
+        0.1064,
+        0.0768
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3648,
+        0.2632,
+        0.1504
+      ],
+      "pos": [
+        0,
+        0.1344,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2812,
+        0.1512,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.1456,
+        0.0752
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.28,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur December winter essential: 800W dual-rod glowing quartz room heater (Bajaj/Usha style)."
+}

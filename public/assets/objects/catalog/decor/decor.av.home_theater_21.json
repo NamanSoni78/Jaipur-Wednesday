@@ -1,0 +1,234 @@
+{
+  "id": "decor.av.home_theater_21",
+  "label": "2.1 Home Theater Speaker Set",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "audio",
+    "class:detail"
+  ],
+  "bbox": [
+    0.72,
+    0.34,
+    0.28
+  ],
+  "materials": [
+    {
+      "color": "#1e2126",
+      "roughness": 0.42,
+      "metalness": 0.15,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#2c3138",
+      "roughness": 0.5,
+      "metalness": 0.4,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#33aaff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#33aaff",
+      "emissiveIntensity": 2.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_blue",
+      "partColors": [
+        "#1e2126",
+        "#2c3138",
+        "#33aaff"
+      ]
+    },
+    {
+      "name": "black_red",
+      "partColors": [
+        "#1e2126",
+        "#3a2222",
+        "#ff3322"
+      ]
+    },
+    {
+      "name": "walnut_gold",
+      "partColors": [
+        "#4c301c",
+        "#a68438",
+        "#ffbb33"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.32,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.14,
+        0.13
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.014,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.27,
+        0.132
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.22,
+        0.12
+      ],
+      "pos": [
+        -0.28,
+        0.11,
+        0.04
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.012
+      ],
+      "pos": [
+        -0.28,
+        0.14,
+        0.1
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.012
+      ],
+      "pos": [
+        -0.28,
+        0.06,
+        0.1
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.32,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.22,
+        0.12
+      ],
+      "pos": [
+        -0.28,
+        0.11,
+        0.04
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.32,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.2,
+        0.12
+      ],
+      "pos": [
+        -0.28,
+        0.1,
+        0.04
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Classic Indian 2.1 home theater system (Intex/F&D/Philips style): center woofer box + 2 satellite speakers."
+}

@@ -1,0 +1,134 @@
+{
+  "id": "decor.utility.inverter_unit",
+  "label": "Luminous / Microtek Home Inverter Unit",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.3,
+    0.14,
+    0.3
+  ],
+  "materials": [
+    {
+      "color": "#ebe8e0",
+      "roughness": 0.42,
+      "metalness": 0.15,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "decor/inverter_front"
+    },
+    {
+      "color": "#263858",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#202226",
+      "roughness": 0.5,
+      "metalness": 0.2,
+      "tex": "decor/plastic_dark_elec"
+    }
+  ],
+  "variants": [
+    {
+      "name": "luminous_blue",
+      "partColors": [
+        "#ebe8e0",
+        null,
+        "#263858",
+        null
+      ]
+    },
+    {
+      "name": "exide_red",
+      "partColors": [
+        "#ebe8e0",
+        null,
+        "#8c2626",
+        null
+      ]
+    },
+    {
+      "name": "amaron_green",
+      "partColors": [
+        "#ebe8e0",
+        null,
+        "#2a6e38",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.13,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.07,
+        0.142
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.13,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.065,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.14,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Standalone 900VA sine-wave home power-backup inverter with status LEDs."
+}
