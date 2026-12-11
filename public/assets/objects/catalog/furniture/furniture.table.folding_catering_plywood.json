@@ -1,0 +1,328 @@
+{
+  "id": "furniture.table.folding_catering_plywood",
+  "label": "Steel-Frame Plywood Folding Catering Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "exterior",
+    "interior",
+    "folding",
+    "catering",
+    "table",
+    "class:default"
+  ],
+  "bbox": [
+    1.52,
+    0.75,
+    0.68
+  ],
+  "materials": [
+    {
+      "tex": "furniture/plywood_laminate_a",
+      "color": "#c49d6e",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#363b42",
+      "roughness": 0.52,
+      "metalness": 0.76
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "light_oak",
+      "partColors": [
+        "#c9a67a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut_lam",
+      "partColors": [
+        "#62432e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "wenge_dark",
+      "partColors": [
+        "#3e3028",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_ash",
+      "partColors": [
+        "#d5cbb8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.028,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.736,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.036,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.704,
+        0.3
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.036,
+        0.6
+      ],
+      "pos": [
+        -0.72,
+        0.704,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.706,
+        0.028
+      ],
+      "pos": [
+        -0.66,
+        0.369,
+        0.27
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.706,
+        0.028
+      ],
+      "pos": [
+        -0.66,
+        0.369,
+        -0.27
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.016,
+        0.032
+      ],
+      "pos": [
+        -0.66,
+        0.008,
+        0.27
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.016,
+        0.032
+      ],
+      "pos": [
+        -0.66,
+        0.008,
+        -0.27
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.024,
+        0.54
+      ],
+      "pos": [
+        -0.66,
+        0.22,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.018,
+        0.018
+      ],
+      "pos": [
+        -0.49,
+        0.52,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        -42.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.034,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.733,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.716,
+        0.03
+      ],
+      "pos": [
+        -0.66,
+        0.358,
+        0.27
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.716,
+        0.03
+      ],
+      "pos": [
+        -0.66,
+        0.358,
+        -0.27
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.026,
+        0.54
+      ],
+      "pos": [
+        -0.66,
+        0.22,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.045,
+        0.68
+      ],
+      "pos": [
+        0.0,
+        0.7275,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.705,
+        0.034
+      ],
+      "pos": [
+        -0.66,
+        0.3525,
+        0.27
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        0.705,
+        0.034
+      ],
+      "pos": [
+        -0.66,
+        0.3525,
+        -0.27
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "notes": "1.52m Indian wedding/catering folding plywood table with perimeter steel channel and hinged tubular leg frames."
+}

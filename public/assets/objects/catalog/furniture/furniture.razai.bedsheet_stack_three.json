@@ -1,0 +1,258 @@
+{
+  "id": "furniture.razai.bedsheet_stack_three",
+  "label": "Folded Cotton Bedsheet Stack (3 Sheets)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "bedsheet",
+    "linen",
+    "stack",
+    "almirah",
+    "class:default"
+  ],
+  "bbox": [
+    0.44,
+    0.15,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#e6dcc8",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#c87874",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#68829e",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sanganer_linen_stack",
+      "partColors": [
+        "#e6dcc8",
+        "#c87874",
+        "#68829e"
+      ]
+    },
+    {
+      "name": "pastel_linen_stack",
+      "partColors": [
+        "#ede6da",
+        "#d8b4b8",
+        "#b4c8bc"
+      ]
+    },
+    {
+      "name": "festive_linen_stack",
+      "partColors": [
+        "#e4c878",
+        "#b64844",
+        "#3a5678"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.044,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.41,
+        0.044,
+        0.31
+      ],
+      "pos": [
+        0.005,
+        0.068,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.044,
+        0.3
+      ],
+      "pos": [
+        -0.005,
+        0.114,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        -2.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.41
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.158
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.4
+      ],
+      "pos": [
+        0.005,
+        0.068,
+        0.153
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        0.0,
+        2.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.39
+      ],
+      "pos": [
+        -0.005,
+        0.114,
+        0.148
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        -2.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.046,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.023,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.41,
+        0.046,
+        0.31
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.046,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.117,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.14,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.07,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Crisply pressed stack of three folded Sanganeri cotton bedsheets for steel almirah shelves or guest-room chests."
+}

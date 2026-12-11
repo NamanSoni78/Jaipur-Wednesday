@@ -1,0 +1,200 @@
+{
+  "id": "furniture.mattress.rolled_foam_horizontal",
+  "label": "Rolled Foam Mattress (Horizontal)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "mattress",
+    "rolled",
+    "storage",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.96,
+    0.42,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mattress_ticking_a",
+      "color": "#e4dac8",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/charpai_rope_a",
+      "color": "#b89664",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#c4b8a4",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_jute_cord",
+      "partColors": [
+        "#e4dac8",
+        "#b89664",
+        "#c4b8a4"
+      ]
+    },
+    {
+      "name": "blue_ticking_cord",
+      "partColors": [
+        "#c8d4de",
+        "#b89664",
+        "#aab6c0"
+      ]
+    },
+    {
+      "name": "ochre_ticking_cord",
+      "partColors": [
+        "#dfd0a8",
+        "#a88656",
+        "#bfb08c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.07,
+        0.956
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.206,
+        0.206,
+        0.025
+      ],
+      "pos": [
+        -0.24,
+        0.2,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.206,
+        0.206,
+        0.03
+      ],
+      "pos": [
+        -0.24,
+        0.2,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.2,
+        0.2,
+        0.95
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Rolled guest foam mattress tied with twin cords lying horizontally on top of an almirah or loft shelf."
+}

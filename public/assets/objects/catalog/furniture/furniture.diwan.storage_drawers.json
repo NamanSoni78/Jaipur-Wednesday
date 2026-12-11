@@ -1,0 +1,455 @@
+{
+  "id": "furniture.diwan.storage_drawers",
+  "label": "Storage Box-Diwan with Under-Seat Drawers",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "diwan",
+    "daybed",
+    "storage",
+    "seating",
+    "interior",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    1.9,
+    0.8,
+    0.88
+  ],
+  "materials": [
+    {
+      "tex": "furniture/sheesham_wood_a",
+      "color": "#6e4726",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#c9973a",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#c59b44",
+      "roughness": 0.36,
+      "metalness": 0.86
+    },
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#8a3a34",
+      "roughness": 0.93,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "mustard_brick",
+      "partColors": [
+        null,
+        "#c9973a",
+        null,
+        "#8a3a34"
+      ]
+    },
+    {
+      "name": "indigo_cream",
+      "partColors": [
+        null,
+        "#3f4c74",
+        null,
+        "#e8e2d0"
+      ]
+    },
+    {
+      "name": "sage_rust",
+      "partColors": [
+        null,
+        "#6f7a58",
+        null,
+        "#9c4a32"
+      ]
+    },
+    {
+      "name": "teal_pink",
+      "partColors": [
+        null,
+        "#3f7f86",
+        null,
+        "#d97b8f"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.06,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.28,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5483,
+        0.23,
+        0.022
+      ],
+      "pos": [
+        -0.5733,
+        0.2,
+        0.425
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        -0.5733,
+        0.2168,
+        0.442
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5483,
+        0.23,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.425
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.2168,
+        0.442
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5483,
+        0.23,
+        0.022
+      ],
+      "pos": [
+        0.5733,
+        0.2,
+        0.425
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0.5733,
+        0.2168,
+        0.442
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.78,
+        0.12,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.02
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.44,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        -0.395
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.286,
+        0.78
+      ],
+      "pos": [
+        -0.905,
+        0.483,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.64
+      ],
+      "pos": [
+        -0.75,
+        0.5428,
+        0.04
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0774,
+        0.0774,
+        0.018
+      ],
+      "pos": [
+        -0.75,
+        0.5428,
+        -0.2863
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0774,
+        0.0774,
+        0.018
+      ],
+      "pos": [
+        -0.75,
+        0.5428,
+        0.3663
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.06,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.28,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.78,
+        0.12,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.44,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        -0.395
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.286,
+        0.78
+      ],
+      "pos": [
+        -0.905,
+        0.483,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.171,
+        0.162,
+        0.64
+      ],
+      "pos": [
+        -0.75,
+        0.541,
+        0.04
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.86,
+        0.28,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.78,
+        0.12,
+        0.78
+      ],
+      "pos": [
+        0.0,
+        0.4,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.44,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.56,
+        -0.395
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Space-saving Jaipur family-home storage diwan (1.90m W x 0.80m H x 0.88m D) with three deep front drawers fitted with aged-brass pulls for storing extra razais and bedsheets, topped with a fitted mattress and bolsters."
+}

@@ -1,0 +1,516 @@
+{
+  "id": "furniture.bed.double_tufted_upholstered",
+  "label": "Upholstered Tufted-Headboard Double Bed",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "bed",
+    "upholstered",
+    "tufted",
+    "modern",
+    "class:detail"
+  ],
+  "bbox": [
+    1.7,
+    1.18,
+    2.14
+  ],
+  "materials": [
+    {
+      "tex": "furniture/tufted_fabric_a",
+      "color": "#4f6272",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/velvet_upholstery_a",
+      "color": "#455666",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/sheesham_wood_b",
+      "color": "#5c3b24",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#ede7dc",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/cushion_quilted_a",
+      "color": "#c89648",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "slate_mustard",
+      "partColors": [
+        "#4f6272",
+        "#455666",
+        "#5c3b24",
+        "#ede7dc",
+        "#c89648"
+      ]
+    },
+    {
+      "name": "emerald_velvet",
+      "partColors": [
+        "#2f5e4e",
+        "#285042",
+        "#5c3b24",
+        "#eee8dd",
+        "#cfa152"
+      ]
+    },
+    {
+      "name": "dusty_rose",
+      "partColors": [
+        "#9e6b74",
+        "#8a5c64",
+        "#6e472d",
+        "#f0e9e0",
+        "#c28868"
+      ]
+    },
+    {
+      "name": "warm_taupe",
+      "partColors": [
+        "#9b8d7e",
+        "#877a6c",
+        "#523420",
+        "#eee8de",
+        "#7c4c3a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.018,
+        0.12
+      ],
+      "pos": [
+        -0.78,
+        0.06,
+        -0.98
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.018,
+        0.12
+      ],
+      "pos": [
+        -0.78,
+        0.06,
+        0.98
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.28,
+        2.02
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.04
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.68,
+        1.04,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -1.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.62,
+        0.98,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        -0.93
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.04,
+        0.22
+      ],
+      "pos": [
+        -0.81,
+        0.64,
+        -0.94
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.18,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.47,
+        0.04
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.04,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.04
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.045,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.66
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.24,
+        0.56
+      ],
+      "pos": [
+        -0.8,
+        0.48,
+        0.66
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.0832,
+        0.38
+      ],
+      "pos": [
+        -0.38,
+        0.655,
+        -0.7
+      ],
+      "mat": 3,
+      "rot": [
+        -14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5104,
+        0.026,
+        0.3268
+      ],
+      "pos": [
+        -0.38,
+        0.7057,
+        -0.7
+      ],
+      "mat": 3,
+      "rot": [
+        -14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5104,
+        0.0208,
+        0.3268
+      ],
+      "pos": [
+        -0.38,
+        0.6043,
+        -0.7
+      ],
+      "mat": 3,
+      "rot": [
+        -14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.064,
+        0.32
+      ],
+      "pos": [
+        -0.24,
+        0.64,
+        -0.44
+      ],
+      "mat": 4,
+      "rot": [
+        -22.0,
+        6.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3168,
+        0.02,
+        0.2752
+      ],
+      "pos": [
+        -0.24,
+        0.679,
+        -0.44
+      ],
+      "mat": 4,
+      "rot": [
+        -22.0,
+        6.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3168,
+        0.016,
+        0.2752
+      ],
+      "pos": [
+        -0.24,
+        0.601,
+        -0.44
+      ],
+      "mat": 4,
+      "rot": [
+        -22.0,
+        6.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.28,
+        2.02
+      ],
+      "pos": [
+        0.0,
+        0.26,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.68,
+        1.04,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -1.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.04,
+        0.2
+      ],
+      "pos": [
+        -0.81,
+        0.64,
+        -0.94
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.2,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.13,
+        0.38
+      ],
+      "pos": [
+        -0.38,
+        0.65,
+        -0.7
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.34,
+        2.04
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.68,
+        1.04,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        -1.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.2,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.04
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Upscale modern Jaipur residence / boutique hotel double bed with winged diamond-tufted velvet headboard, upholstered box base on tapered teak legs, and quilted foot throw."
+}

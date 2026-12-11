@@ -1,0 +1,326 @@
+{
+  "id": "furniture.bed.double_cane_tropical",
+  "label": "Cane-Headboard Tropical Double Bed",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "bed",
+    "cane",
+    "rattan",
+    "teak",
+    "class:default"
+  ],
+  "bbox": [
+    1.64,
+    1.02,
+    2.08
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#9c6d3e",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/cane_webbing_cutout",
+      "color": "#d8be8e",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "furniture/wood_slats_a",
+      "color": "#a67b4d",
+      "roughness": 0.62,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_teak_cane",
+      "partColors": [
+        "#9c6d3e",
+        "#d8be8e",
+        "#a67b4d"
+      ]
+    },
+    {
+      "name": "dark_walnut_cane",
+      "partColors": [
+        "#5e3e26",
+        "#cfb482",
+        "#755235"
+      ]
+    },
+    {
+      "name": "honey_mango_cane",
+      "partColors": [
+        "#b2824d",
+        "#e0c898",
+        "#ba8d58"
+      ]
+    },
+    {
+      "name": "espresso_cane",
+      "partColors": [
+        "#3f2a1e",
+        "#c9ad7c",
+        "#583c2a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.022,
+        0.34
+      ],
+      "pos": [
+        -0.77,
+        0.17,
+        -0.99
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.022,
+        0.34
+      ],
+      "pos": [
+        -0.77,
+        0.17,
+        0.99
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.14,
+        1.98
+      ],
+      "pos": [
+        -0.78,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.14,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.99
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.14,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.99
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.68,
+        0.05
+      ],
+      "pos": [
+        -0.77,
+        0.67,
+        -0.99
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.06,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.99,
+        -0.99
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.6,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.67,
+        -0.99
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.71,
+        0.56
+      ],
+      "pos": [
+        -0.38,
+        0.68,
+        -0.99
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.03,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.98,
+        0.05
+      ],
+      "pos": [
+        -0.77,
+        0.49,
+        -0.99
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        -0.77,
+        0.2,
+        0.99
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.6,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.99
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.14,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.98,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.49,
+        -0.99
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.16,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indo-tropical cane-webbing double bed (popular in Jaipur boutique stays and bungalows) with solid teak frame, woven rattan cane cutout panels, and slatted mattress deck."
+}

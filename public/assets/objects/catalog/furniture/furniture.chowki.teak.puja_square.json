@@ -1,0 +1,221 @@
+{
+  "id": "furniture.chowki.teak.puja_square",
+  "label": "Square Carved Teak Puja Chowki",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "puja",
+    "chowki",
+    "teak",
+    "carved",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    0.16,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#754724",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#573116",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#573116",
+      "roughness": 0.56,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_teak",
+      "partColors": [
+        "#754724",
+        "#573116",
+        "#573116"
+      ]
+    },
+    {
+      "name": "dark_walnut",
+      "partColors": [
+        "#52331e",
+        "#3b2313",
+        "#3b2313"
+      ]
+    },
+    {
+      "name": "honey_sheesham",
+      "partColors": [
+        "#966638",
+        "#754d27",
+        "#754d27"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.02,
+        0.13
+      ],
+      "pos": [
+        -0.15,
+        0.065,
+        0.15
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.02,
+        0.13
+      ],
+      "pos": [
+        -0.15,
+        0.065,
+        -0.15
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.055,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.102,
+        0.17
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.055,
+        0.34
+      ],
+      "pos": [
+        -0.17,
+        0.102,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.03,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.008,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.158,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.13,
+        0.045
+      ],
+      "pos": [
+        -0.15,
+        0.065,
+        0.15
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.13,
+        0.045
+      ],
+      "pos": [
+        -0.15,
+        0.065,
+        -0.15
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.06,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.16,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Low 16cm square carved teakwood puja/idol chowki with short turned corner legs and carved border."
+}

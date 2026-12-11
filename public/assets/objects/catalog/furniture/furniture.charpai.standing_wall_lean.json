@@ -1,0 +1,281 @@
+{
+  "id": "furniture.charpai.standing_wall_lean",
+  "label": "Standing Charpai Leaned Against Wall",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "courtyard",
+    "charpai",
+    "khaat",
+    "standing",
+    "jaipur",
+    "storytelling",
+    "class:default"
+  ],
+  "bbox": [
+    0.96,
+    1.88,
+    0.72
+  ],
+  "materials": [
+    {
+      "tex": "furniture/sheesham_wood_b",
+      "color": "#7a5232",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/charpai_rope_a",
+      "color": "#c8a978",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "jute_courtyard",
+      "partColors": [
+        "#7a5232",
+        "#c8a978"
+      ]
+    },
+    {
+      "name": "weathered_khaat",
+      "partColors": [
+        "#8c745c",
+        "#bfa886"
+      ]
+    },
+    {
+      "name": "crimson_niwar_tint",
+      "partColors": [
+        "#784e2e",
+        "#b84e48"
+      ]
+    },
+    {
+      "name": "blue_niwar_tint",
+      "partColors": [
+        "#764e30",
+        "#426c88"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.72,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -0.18
+      ],
+      "mat": 1,
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          3.0,
+          6.0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.027,
+        0.027,
+        1.82
+      ],
+      "pos": [
+        -0.43,
+        0.94,
+        -0.18
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        1.82,
+        -0.3
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        -0.06
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.028,
+        0.42
+      ],
+      "pos": [
+        -0.43,
+        0.08,
+        0.14
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        82.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.028,
+        0.42
+      ],
+      "pos": [
+        -0.43,
+        1.79,
+        -0.1
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        82.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.82,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -0.18
+      ],
+      "mat": 1,
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.42
+      ],
+      "pos": [
+        -0.43,
+        0.08,
+        0.14
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.42
+      ],
+      "pos": [
+        -0.43,
+        1.79,
+        -0.1
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        1.82,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -0.18
+      ],
+      "mat": 1,
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.08,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.12
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Jaipur chowk / courtyard sight: a wooden khaat propped upright at an 8-degree lean against a haveli wall during daytime to clear floor space."
+}

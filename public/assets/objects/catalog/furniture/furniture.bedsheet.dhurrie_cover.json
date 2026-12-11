@@ -1,0 +1,188 @@
+{
+  "id": "furniture.bedsheet.dhurrie_cover",
+  "label": "Striped Dhurrie Woven Bed Cover",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "bedsheet",
+    "dhurrie",
+    "woven",
+    "rajasthani",
+    "class:default"
+  ],
+  "bbox": [
+    1.64,
+    0.26,
+    2.02
+  ],
+  "materials": [
+    {
+      "tex": "furniture/dhurrie_stripe_a",
+      "color": "#c87842",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e4dac6",
+      "roughness": 0.96,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta_stripe",
+      "partColors": [
+        "#c87842",
+        "#e4dac6"
+      ]
+    },
+    {
+      "name": "indigo_stripe",
+      "partColors": [
+        "#3a5478",
+        "#e2dcd0"
+      ]
+    },
+    {
+      "name": "crimson_ochre",
+      "partColors": [
+        "#9c3a3c",
+        "#d8b468"
+      ]
+    },
+    {
+      "name": "sage_ivory",
+      "partColors": [
+        "#587052",
+        "#e6dfd0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.022,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        0.248,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.24,
+        1.98
+      ],
+      "pos": [
+        -0.795,
+        0.12,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          0.5,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.24,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.12,
+        0.995
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.03,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        1.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.025,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        0.245,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.24,
+        1.98
+      ],
+      "pos": [
+        -0.795,
+        0.12,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.25,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Heavy handloom cotton striped dhurrie bed cover (khes) with fringed foot edge, widely used in Rajasthani homes."
+}

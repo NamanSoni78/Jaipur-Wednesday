@@ -1,0 +1,283 @@
+{
+  "id": "furniture.headboard.rajasthani_jaali",
+  "label": "Carved Rajasthani Wooden Jaali Headboard",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "headboard",
+    "jaali",
+    "rajasthani",
+    "heritage",
+    "class:detail"
+  ],
+  "bbox": [
+    1.66,
+    1.32,
+    0.1
+  ],
+  "materials": [
+    {
+      "tex": "furniture/sheesham_wood_a",
+      "color": "#784c2c",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#663e22",
+      "roughness": 0.54,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/jaali_wood_cutout",
+      "color": "#704628",
+      "roughness": 0.56,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_sheesham",
+      "partColors": [
+        "#784c2c",
+        "#663e22",
+        "#704628"
+      ]
+    },
+    {
+      "name": "whitewashed_haveli",
+      "partColors": [
+        "#cfc2ab",
+        "#bfb098",
+        "#c8ba9f"
+      ]
+    },
+    {
+      "name": "dark_rosewood",
+      "partColors": [
+        "#542c22",
+        "#46231a",
+        "#4e281e"
+      ]
+    },
+    {
+      "name": "jodhpur_teal_wash",
+      "partColors": [
+        "#4c757e",
+        "#3f646c",
+        "#466c75"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.26,
+        0.07
+      ],
+      "pos": [
+        -0.79,
+        0.63,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.08,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        1.26,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.07,
+        0.065
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.76,
+        0.06
+      ],
+      "pos": [
+        -0.26,
+        0.84,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.07,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        1.28,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.47,
+        0.72
+      ],
+      "pos": [
+        -0.52,
+        0.84,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1.5,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.47,
+        0.72
+      ],
+      "pos": [
+        0.0,
+        0.84,
+        0.0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.5,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.4,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.26,
+        0.07
+      ],
+      "pos": [
+        -0.79,
+        0.63,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.08,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        1.26,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.42,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.5,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.84,
+        0.0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          4.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        1.28,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.64,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Standalone Jaipur haveli carved wooden jaali headboard featuring three filigree jaali_wood_cutout bays framed in solid sheesham."
+}

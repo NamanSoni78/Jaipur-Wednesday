@@ -1,0 +1,263 @@
+{
+  "id": "furniture.chair.office_clinic_shell",
+  "label": "Plastic-Shell Metal-Leg Clinic Visitor Chair",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "chair",
+    "office",
+    "clinic",
+    "visitor",
+    "plastic",
+    "commercial",
+    "class:default"
+  ],
+  "bbox": [
+    0.458,
+    0.812,
+    0.5
+  ],
+  "materials": [
+    {
+      "tex": "furniture/plastic_molded_a",
+      "color": "#2f68a8",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/almirah_steel_a",
+      "color": "#42464a",
+      "roughness": 0.42,
+      "metalness": 0.72
+    }
+  ],
+  "variants": [
+    {
+      "name": "clinic_blue",
+      "partColors": [
+        "#2f68a8",
+        "#42464a"
+      ]
+    },
+    {
+      "name": "red",
+      "partColors": [
+        "#b5332a",
+        "#42464a"
+      ]
+    },
+    {
+      "name": "black",
+      "partColors": [
+        "#2c2f33",
+        "#c8cdd2"
+      ]
+    },
+    {
+      "name": "green",
+      "partColors": [
+        "#31704d",
+        "#42464a"
+      ]
+    },
+    {
+      "name": "cream",
+      "partColors": [
+        "#dfd5be",
+        "#42464a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.44
+      ],
+      "pos": [
+        -0.2,
+        0.22,
+        0.19
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        4.0,
+        0.0,
+        -4.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.44
+      ],
+      "pos": [
+        -0.2,
+        0.22,
+        -0.19
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        -4.0,
+        0.0,
+        -4.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.43,
+        0.028,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.36,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        -0.205
+      ],
+      "mat": 0,
+      "rot": [
+        -9.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.025,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.415,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.44,
+        0.026
+      ],
+      "pos": [
+        -0.2,
+        0.22,
+        0.19
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.44,
+        0.026
+      ],
+      "pos": [
+        -0.2,
+        0.22,
+        -0.19
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.43,
+        0.032,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.36,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        -0.205
+      ],
+      "mat": 0,
+      "rot": [
+        -9.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.43,
+        0.44,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.36,
+        0.034
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        -0.205
+      ],
+      "mat": 0,
+      "rot": [
+        -9.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Molded polypropylene shell seat on powder-coated 4-leg tubular steel frame (~44cm W x 48cm D x 82cm H). Ubiquitous in Jaipur clinics, pathology labs, and coaching classrooms."
+}

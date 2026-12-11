@@ -1,0 +1,240 @@
+{
+  "id": "furniture.bench.bedroom_tufted",
+  "label": "Upholstered Tufted Bedroom End-of-Bed Bench",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bench",
+    "bedroom",
+    "tufted",
+    "upholstered",
+    "residential",
+    "interior",
+    "class:default"
+  ],
+  "bbox": [
+    1.22,
+    0.478,
+    0.42
+  ],
+  "materials": [
+    {
+      "tex": "furniture/tufted_fabric_a",
+      "color": "#6e3642",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/sheesham_wood_a",
+      "color": "#593620",
+      "roughness": 0.52,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "wine_tufted",
+      "partColors": [
+        "#6e3642",
+        null
+      ]
+    },
+    {
+      "name": "champagne_beige",
+      "partColors": [
+        "#c7b89c",
+        null
+      ]
+    },
+    {
+      "name": "indigo_tufted",
+      "partColors": [
+        "#35486e",
+        null
+      ]
+    },
+    {
+      "name": "sage_tufted",
+      "partColors": [
+        "#68785e",
+        null
+      ]
+    },
+    {
+      "name": "mustard_tufted",
+      "partColors": [
+        "#bd8c34",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.015,
+        0.3
+      ],
+      "pos": [
+        -0.52,
+        0.15,
+        0.16
+      ],
+      "seg": 7,
+      "mat": 1,
+      "rot": [
+        3.0,
+        0.0,
+        -3.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.015,
+        0.3
+      ],
+      "pos": [
+        -0.52,
+        0.15,
+        -0.16
+      ],
+      "seg": 7,
+      "mat": 1,
+      "rot": [
+        -3.0,
+        0.0,
+        -3.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.04,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.305,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.13,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.025,
+        0.37
+      ],
+      "pos": [
+        0.0,
+        0.465,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.3,
+        0.036
+      ],
+      "pos": [
+        -0.52,
+        0.15,
+        0.16
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.3,
+        0.036
+      ],
+      "pos": [
+        -0.52,
+        0.15,
+        -0.16
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.16,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.385,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.17,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.3,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Button-tufted upholstered bedroom end-of-bed bench (~1.22m W x 0.42m D x 0.48m H) on tapered dark sheesham legs."
+}

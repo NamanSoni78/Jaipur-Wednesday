@@ -1,0 +1,214 @@
+{
+  "id": "furniture.mattress.queen_foam_flat",
+  "label": "Double Queen Foam Mattress (Flat)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "mattress",
+    "queen",
+    "foam",
+    "class:default"
+  ],
+  "bbox": [
+    1.55,
+    0.16,
+    2.0
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mattress_ticking_a",
+      "color": "#ede5d8",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#8a4242",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "ivory_maroon_piping",
+      "partColors": [
+        "#ede5d8",
+        "#8a4242"
+      ]
+    },
+    {
+      "name": "sky_blue_piping",
+      "partColors": [
+        "#d8e2e8",
+        "#3a5672"
+      ]
+    },
+    {
+      "name": "cream_gold_piping",
+      "partColors": [
+        "#efe8dc",
+        "#b88e42"
+      ]
+    },
+    {
+      "name": "sage_ticking",
+      "partColors": [
+        "#dfe4d8",
+        "#586e56"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.115,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.072,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.03,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.142,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.015,
+        1.97
+      ],
+      "pos": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        -0.992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.992
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.016,
+        2.0
+      ],
+      "pos": [
+        -0.768,
+        0.13,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.125,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.0625,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.035,
+        1.95
+      ],
+      "pos": [
+        0.0,
+        0.1425,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.55,
+        0.16,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.08,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Standard Indian queen double foam mattress (1.55x0.16x2.00m) with quilted ticking crown and contrast piping."
+}

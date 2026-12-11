@@ -1,0 +1,319 @@
+{
+  "id": "furniture.bed.single_folding_upright",
+  "label": "Folding Steel Guest Cot (Folded Upright)",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "bed",
+    "folding",
+    "storage",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.86,
+    1.04,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#8a929a",
+      "roughness": 0.38,
+      "metalness": 0.8
+    },
+    {
+      "tex": "furniture/charpai_niwar_a",
+      "color": "#3d6b8e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_niwar_chrome",
+      "partColors": [
+        "#8a929a",
+        "#3d6b8e"
+      ]
+    },
+    {
+      "name": "red_niwar_grey",
+      "partColors": [
+        "#6c737a",
+        "#9c3b3b"
+      ]
+    },
+    {
+      "name": "green_niwar_silver",
+      "partColors": [
+        "#949ca4",
+        "#3d7452"
+      ]
+    },
+    {
+      "name": "mustard_canvas_dark",
+      "partColors": [
+        "#4c5258",
+        "#c28c32"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.96,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        -0.055
+      ],
+      "mat": 1,
+      "rot": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2.0,
+          2.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.96,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.52,
+        0.055
+      ],
+      "mat": 1,
+      "rot": [
+        -3.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2.0,
+          2.5
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.98
+      ],
+      "pos": [
+        -0.41,
+        0.52,
+        -0.055
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.98
+      ],
+      "pos": [
+        -0.41,
+        0.52,
+        0.055
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        -3.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        -0.08
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.08
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.16
+      ],
+      "pos": [
+        -0.39,
+        0.04,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        -0.03
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.82
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.03
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.98,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        -0.05
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.98,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        0.05
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.04,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.02,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Folded-up Indian steel guest cot stored upright against a bedroom or storeroom wall (0.86x1.04x0.24m)."
+}

@@ -1,0 +1,247 @@
+{
+  "id": "furniture.stool.shopkeeper_rexine",
+  "label": "Heavy-Duty Metal Shopkeeper Stool with Rexine Pad",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "stool",
+    "shop",
+    "metal",
+    "rexine",
+    "commercial",
+    "class:default"
+  ],
+  "bbox": [
+    0.34,
+    0.534,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "furniture/leatherette_a",
+      "color": "#6b2b2c",
+      "roughness": 0.48,
+      "metalness": 0.04
+    },
+    {
+      "tex": "furniture/almirah_steel_worn_a",
+      "color": "#52585c",
+      "roughness": 0.58,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "maroon_grey",
+      "partColors": [
+        "#6b2b2c",
+        "#52585c"
+      ]
+    },
+    {
+      "name": "black_grey",
+      "partColors": [
+        "#2c2f33",
+        "#52585c"
+      ]
+    },
+    {
+      "name": "brown_olive",
+      "partColors": [
+        "#593a28",
+        "#59635a"
+      ]
+    },
+    {
+      "name": "blue_grey",
+      "partColors": [
+        "#2e4e73",
+        "#52585c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.48
+      ],
+      "pos": [
+        -0.14,
+        0.24,
+        0.14
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        3.0,
+        0.0,
+        -3.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.48
+      ],
+      "pos": [
+        -0.14,
+        0.24,
+        -0.14
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        -3.0,
+        0.0,
+        -3.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.145
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.02,
+        0.28
+      ],
+      "pos": [
+        -0.145,
+        0.14,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.165,
+        0.165,
+        0.058
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.17,
+        0.17,
+        0.016
+      ],
+      "pos": [
+        0.0,
+        0.47,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.48,
+        0.026
+      ],
+      "pos": [
+        -0.14,
+        0.24,
+        0.14
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.48,
+        0.026
+      ],
+      "pos": [
+        -0.14,
+        0.24,
+        -0.14
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.165,
+        0.165,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.165,
+        0.165,
+        0.065
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.15,
+        0.17,
+        0.47
+      ],
+      "pos": [
+        0.0,
+        0.235,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "notes": "Heavy-duty round rexine-top tubular steel stool (~34cm dia x 53cm H) seen inside every Bapu Bazaar and MI Road shop."
+}

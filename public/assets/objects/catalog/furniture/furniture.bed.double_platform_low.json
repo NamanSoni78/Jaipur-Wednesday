@@ -1,0 +1,336 @@
+{
+  "id": "furniture.bed.double_platform_low",
+  "label": "Modern Low Platform Double Bed",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "bed",
+    "modern",
+    "platform",
+    "class:default"
+  ],
+  "bbox": [
+    1.84,
+    0.78,
+    2.22
+  ],
+  "materials": [
+    {
+      "tex": "furniture/mango_wood_a",
+      "color": "#9c7248",
+      "roughness": 0.46,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/sheesham_wood_b",
+      "color": "#4e3624",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#d9d2c5",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#ebe6dc",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_mango",
+      "partColors": [
+        "#9c7248",
+        "#4e3624",
+        "#d9d2c5",
+        "#ebe6dc"
+      ]
+    },
+    {
+      "name": "smoked_walnut",
+      "partColors": [
+        "#593e2b",
+        "#38261a",
+        "#cfc8bc",
+        "#e6e0d5"
+      ]
+    },
+    {
+      "name": "ash_grey",
+      "partColors": [
+        "#8c857b",
+        "#524e49",
+        "#d6d4cf",
+        "#eceae4"
+      ]
+    },
+    {
+      "name": "teak_indigo",
+      "partColors": [
+        "#8a5d34",
+        "#462e1c",
+        "#4b5a75",
+        "#e4dfd5"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.1,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.12,
+        2.16
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.02
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.56,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -1.03
+      ],
+      "mat": 0,
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          3.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.03,
+        2.14
+      ],
+      "pos": [
+        -0.84,
+        0.23,
+        0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.14,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.29,
+        0.02
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.035,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        0.375,
+        0.02
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.1,
+        0.36
+      ],
+      "pos": [
+        -0.36,
+        0.43,
+        -0.74
+      ],
+      "mat": 3,
+      "rot": [
+        -10.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.1,
+        1.9
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.12,
+        2.16
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.56,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -1.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.16,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.1,
+        0.36
+      ],
+      "pos": [
+        -0.36,
+        0.43,
+        -0.74
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.22,
+        2.16
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.82,
+        0.56,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        -1.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.54,
+        0.16,
+        1.94
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.02
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Japanese-inspired modern low platform double bed popular in new Jaipur apartments (Vaishali Nagar / Mansarovar). Wide 14cm perimeter wooden deck over recessed shadow plinth."
+}

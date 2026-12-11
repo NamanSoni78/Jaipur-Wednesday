@@ -1,0 +1,246 @@
+{
+  "id": "furniture.wallshelf.bracketed.books",
+  "label": "Bracketed Wooden Wall Shelf with Books",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "wallshelf",
+    "wall_mounted",
+    "books",
+    "wood",
+    "class:default"
+  ],
+  "bbox": [
+    0.86,
+    0.42,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "furniture/sheesham_wood_a",
+      "color": "#7c4f2d",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#2d2f33",
+      "roughness": 0.5,
+      "metalness": 0.72
+    },
+    {
+      "tex": "furniture/books_row_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham_black",
+      "partColors": [
+        "#7c4f2d",
+        "#2d2f33",
+        null
+      ]
+    },
+    {
+      "name": "teak_brass",
+      "partColors": [
+        "#996a3d",
+        "#9c7c38",
+        null
+      ]
+    },
+    {
+      "name": "walnut_charcoal",
+      "partColors": [
+        "#543622",
+        "#33363b",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.032,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.14,
+        0.016
+      ],
+      "pos": [
+        -0.32,
+        0.075,
+        -0.11
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.016,
+        0.18
+      ],
+      "pos": [
+        -0.32,
+        0.136,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.15,
+        0.014
+      ],
+      "pos": [
+        -0.32,
+        0.08,
+        -0.03
+      ],
+      "mat": 1,
+      "rot": [
+        -45.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.22,
+        0.17
+      ],
+      "pos": [
+        -0.04,
+        0.286,
+        -0.01
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.21,
+        0.16
+      ],
+      "pos": [
+        0.34,
+        0.28,
+        -0.01
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        14.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.032,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.14,
+        0.16
+      ],
+      "pos": [
+        -0.32,
+        0.08,
+        -0.02
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.22,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.286,
+        -0.01
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.035,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.22,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.286,
+        -0.01
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Study-room wooden wall shelf supported by twin wrought-iron L-brackets and populated with a row of books."
+}

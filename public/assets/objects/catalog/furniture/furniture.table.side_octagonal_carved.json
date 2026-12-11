@@ -1,0 +1,438 @@
+{
+  "id": "furniture.table.side_octagonal_carved",
+  "label": "Carved Rajasthani Octagonal Corner Side Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "living",
+    "side_table",
+    "heritage",
+    "rajasthani",
+    "class:detail"
+  ],
+  "bbox": [
+    0.52,
+    0.581,
+    0.52
+  ],
+  "materials": [
+    {
+      "tex": "furniture/sheesham_wood_a",
+      "color": "#6e4022",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/jaali_wood_cutout",
+      "color": "#6c3e20",
+      "roughness": 0.62,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#cfa344",
+      "roughness": 0.3,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "honey_sheesham",
+      "partColors": [
+        "#9e6b3e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut_dark",
+      "partColors": [
+        "#543723",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#8d623b",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mahogany",
+      "partColors": [
+        "#6a3426",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.2402,
+          0.0995
+        ],
+        [
+          0.0995,
+          0.2402
+        ],
+        [
+          -0.0995,
+          0.2402
+        ],
+        [
+          -0.2402,
+          0.0995
+        ],
+        [
+          -0.2402,
+          -0.0995
+        ],
+        [
+          -0.0995,
+          -0.2402
+        ],
+        [
+          0.0995,
+          -0.2402
+        ],
+        [
+          0.2402,
+          -0.0995
+        ]
+      ],
+      "depth": 0.032,
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.2171,
+          0.0899
+        ],
+        [
+          0.0899,
+          0.2171
+        ],
+        [
+          -0.0899,
+          0.2171
+        ],
+        [
+          -0.2171,
+          0.0899
+        ],
+        [
+          -0.2171,
+          -0.0899
+        ],
+        [
+          -0.0899,
+          -0.2171
+        ],
+        [
+          0.0899,
+          -0.2171
+        ],
+        [
+          0.2171,
+          -0.0899
+        ]
+      ],
+      "depth": 0.016,
+      "pos": [
+        0.0,
+        0.548,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        0.004
+      ],
+      "pos": [
+        0.0,
+        0.579,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.532
+      ],
+      "pos": [
+        0.0,
+        0.266,
+        0.185
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.532
+      ],
+      "pos": [
+        -0.185,
+        0.266,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.532
+      ],
+      "pos": [
+        -0.132,
+        0.266,
+        0.132
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -45.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.532
+      ],
+      "pos": [
+        -0.132,
+        0.266,
+        -0.132
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.532,
+        0.036
+      ],
+      "pos": [
+        -0.15,
+        0.266,
+        0.15
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.532,
+        0.036
+      ],
+      "pos": [
+        -0.15,
+        0.266,
+        -0.15
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.2402,
+          0.0995
+        ],
+        [
+          0.0995,
+          0.2402
+        ],
+        [
+          -0.0995,
+          0.2402
+        ],
+        [
+          -0.2402,
+          0.0995
+        ],
+        [
+          -0.2402,
+          -0.0995
+        ],
+        [
+          -0.0995,
+          -0.2402
+        ],
+        [
+          0.0995,
+          -0.2402
+        ],
+        [
+          0.2402,
+          -0.0995
+        ]
+      ],
+      "depth": 0.038,
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.542
+      ],
+      "pos": [
+        0.0,
+        0.271,
+        0.18
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.542
+      ],
+      "pos": [
+        -0.18,
+        0.271,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.542,
+        0.036
+      ],
+      "pos": [
+        -0.15,
+        0.271,
+        0.15
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.542,
+        0.036
+      ],
+      "pos": [
+        -0.15,
+        0.271,
+        -0.15
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.26,
+        0.26,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.559,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.185,
+        0.195,
+        0.538
+      ],
+      "pos": [
+        0.0,
+        0.269,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Jaipur octagonal carved wood corner table with brass star medallion and jaali cutout lattice base panels."
+}

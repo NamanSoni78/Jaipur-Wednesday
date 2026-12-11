@@ -1,0 +1,383 @@
+{
+  "id": "furniture.table.tea_cane_verandah",
+  "label": "Woven Cane & Glass Verandah Tea Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "exterior",
+    "verandah",
+    "tea_table",
+    "cane",
+    "class:detail"
+  ],
+  "bbox": [
+    0.94,
+    0.46,
+    0.56
+  ],
+  "materials": [
+    {
+      "tex": "furniture/cane_rattan_a",
+      "color": "#cfa870",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/cane_webbing_cutout",
+      "color": "#cfa870",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#d8f0f2",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural_cane",
+      "partColors": [
+        "#cfa870",
+        "#cfa870",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "honey_rattan",
+      "partColors": [
+        "#ba8848",
+        "#ba8848",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut_cane",
+      "partColors": [
+        "#7b5738",
+        "#8f6944",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "bleached_cane",
+      "partColors": [
+        "#dfd0b2",
+        "#dfd0b2",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.012,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.452,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.94
+      ],
+      "pos": [
+        0.0,
+        0.442,
+        0.262
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.56
+      ],
+      "pos": [
+        -0.452,
+        0.442,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.02,
+        0.43
+      ],
+      "pos": [
+        -0.44,
+        0.227,
+        0.25
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.02,
+        0.43
+      ],
+      "pos": [
+        -0.44,
+        0.227,
+        -0.25
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.012
+      ],
+      "pos": [
+        -0.44,
+        0.006,
+        0.25
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.012
+      ],
+      "pos": [
+        -0.44,
+        0.006,
+        -0.25
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.88
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.25
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.5
+      ],
+      "pos": [
+        -0.44,
+        0.14,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.86,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.145,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.022,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.449,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.02,
+        0.438
+      ],
+      "pos": [
+        -0.44,
+        0.219,
+        0.25
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.02,
+        0.438
+      ],
+      "pos": [
+        -0.44,
+        0.219,
+        -0.25
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.02,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.03,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.445,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.43,
+        0.044
+      ],
+      "pos": [
+        -0.44,
+        0.215,
+        0.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.044,
+        0.43,
+        0.044
+      ],
+      "pos": [
+        -0.44,
+        0.215,
+        -0.25
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Jaipur verandah woven-cane tea table with tubular rattan frame, glass top, and breathable cane-webbing lower shelf."
+}

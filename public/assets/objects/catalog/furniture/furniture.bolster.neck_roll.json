@@ -1,0 +1,162 @@
+{
+  "id": "furniture.bolster.neck_roll",
+  "label": "Rolled Neck Bolster Pillow",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "bolster",
+    "pillow",
+    "neck",
+    "class:default"
+  ],
+  "bbox": [
+    0.44,
+    0.15,
+    0.15
+  ],
+  "materials": [
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#e6dfd2",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/cotton_blockprint_a",
+      "color": "#526e88",
+      "roughness": 0.93,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "ivory_indigo_trim",
+      "partColors": [
+        "#e6dfd2",
+        "#526e88"
+      ]
+    },
+    {
+      "name": "beige_maroon_trim",
+      "partColors": [
+        "#dfd4c2",
+        "#943a3e"
+      ]
+    },
+    {
+      "name": "sage_linen",
+      "partColors": [
+        "#c8d4c4",
+        "#546e52"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.3696
+      ],
+      "pos": [
+        0.0,
+        0.072,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0396,
+        0.0662,
+        0.0336
+      ],
+      "pos": [
+        0.1932,
+        0.072,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0662,
+        0.0396,
+        0.0336
+      ],
+      "pos": [
+        -0.1932,
+        0.072,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.072,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.072,
+        0.42
+      ],
+      "pos": [
+        0.0,
+        0.072,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    }
+  ],
+  "notes": "Compact cervical / neck-roll bolster pillow (0.44x0.15m) for armchairs, sofas, and reading in bed."
+}

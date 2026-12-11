@@ -1,0 +1,326 @@
+{
+  "id": "furniture.table.folding_card_carrom",
+  "label": "Folding Square Card & Carrom Game Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "folding",
+    "game",
+    "table",
+    "residential",
+    "class:default"
+  ],
+  "bbox": [
+    0.84,
+    0.72,
+    0.84
+  ],
+  "materials": [
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#2f6b48",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/sheesham_wood_a",
+      "color": "#7f4e2e",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#2f3338",
+      "roughness": 0.48,
+      "metalness": 0.78
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#26282a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "baize_green",
+      "partColors": [
+        "#2f6b48",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon_club",
+      "partColors": [
+        "#7b3036",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "royal_blue",
+      "partColors": [
+        "#2f4e78",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cream_carrom",
+      "partColors": [
+        "#dfd2b5",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.75,
+        0.022,
+        0.75
+      ],
+      "pos": [
+        0.0,
+        0.707,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.032,
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.704,
+        0.396
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.032,
+        0.744
+      ],
+      "pos": [
+        -0.396,
+        0.704,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.672
+      ],
+      "pos": [
+        -0.36,
+        0.352,
+        0.36
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.672
+      ],
+      "pos": [
+        -0.36,
+        0.352,
+        -0.36
+      ],
+      "seg": 6,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        -0.36,
+        0.008,
+        0.36
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        -0.36,
+        0.008,
+        -0.36
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.014,
+        0.014
+      ],
+      "pos": [
+        -0.28,
+        0.6,
+        0.36
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -42.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.014,
+        0.014
+      ],
+      "pos": [
+        -0.28,
+        0.6,
+        -0.36
+      ],
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -42.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.034,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.703,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.686,
+        0.028
+      ],
+      "pos": [
+        -0.36,
+        0.343,
+        0.36
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.686,
+        0.028
+      ],
+      "pos": [
+        -0.36,
+        0.343,
+        -0.36
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.042,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.699,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.678,
+        0.032
+      ],
+      "pos": [
+        -0.36,
+        0.339,
+        0.36
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.678,
+        0.032
+      ],
+      "pos": [
+        -0.36,
+        0.339,
+        -0.36
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Square Indian club/family folding card and carrom table with baize playing surface, wood rail rim, and folding steel legs."
+}

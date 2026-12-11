@@ -1,0 +1,450 @@
+{
+  "id": "furniture.table.console_carved_teak",
+  "label": "Narrow Carved Teak Hallway Console Table",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "hallway",
+    "console",
+    "heritage",
+    "wood",
+    "class:detail"
+  ],
+  "bbox": [
+    1.26,
+    0.8,
+    0.38
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#7c4e2d",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#6e4224",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/wood_slats_a",
+      "color": "#784b2b",
+      "roughness": 0.54,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#cfa344",
+      "roughness": 0.28,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "honey_sheesham",
+      "partColors": [
+        "#9e6b3e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut_dark",
+      "partColors": [
+        "#543723",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "natural_teak",
+      "partColors": [
+        "#8d623b",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "mahogany",
+      "partColors": [
+        "#6a3426",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.032,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.784,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.014,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.761,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.135,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.686,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.105,
+        0.018
+      ],
+      "pos": [
+        -0.28,
+        0.686,
+        0.166
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.018,
+        0.016
+      ],
+      "pos": [
+        -0.28,
+        0.686,
+        0.182
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0153,
+          0.0
+        ],
+        [
+          0.023,
+          0.0377
+        ],
+        [
+          0.017,
+          0.0905
+        ],
+        [
+          0.0282,
+          0.2639
+        ],
+        [
+          0.0179,
+          0.4222
+        ],
+        [
+          0.032,
+          0.5278
+        ],
+        [
+          0.0196,
+          0.5881
+        ],
+        [
+          0.0304,
+          0.6334
+        ],
+        [
+          0.0304,
+          0.754
+        ]
+      ],
+      "pos": [
+        -0.57,
+        0.0,
+        0.145
+      ],
+      "seg": 10,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.0153,
+          0.0
+        ],
+        [
+          0.023,
+          0.0377
+        ],
+        [
+          0.017,
+          0.0905
+        ],
+        [
+          0.0282,
+          0.2639
+        ],
+        [
+          0.0179,
+          0.4222
+        ],
+        [
+          0.032,
+          0.5278
+        ],
+        [
+          0.0196,
+          0.5881
+        ],
+        [
+          0.0304,
+          0.6334
+        ],
+        [
+          0.0304,
+          0.754
+        ]
+      ],
+      "pos": [
+        -0.57,
+        0.0,
+        -0.145
+      ],
+      "seg": 10,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.02,
+        0.04
+      ],
+      "pos": [
+        -0.57,
+        0.02,
+        0.145
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.02,
+        0.04
+      ],
+      "pos": [
+        -0.57,
+        0.02,
+        -0.145
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.024,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.036,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.782,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.16,
+        0.135,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.696,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.02,
+        0.754
+      ],
+      "pos": [
+        -0.57,
+        0.377,
+        0.145
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.02,
+        0.754
+      ],
+      "pos": [
+        -0.57,
+        0.377,
+        -0.145
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.024,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.26,
+        0.16,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.72,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.64,
+        0.05
+      ],
+      "pos": [
+        -0.57,
+        0.32,
+        0.145
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.64,
+        0.05
+      ],
+      "pos": [
+        -0.57,
+        0.32,
+        -0.145
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.026,
+        0.29
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Graceful Jaipur hallway console table in teak with 2 carved relief drawers, brass drop pulls, turned legs, and slatted lower shelf."
+}

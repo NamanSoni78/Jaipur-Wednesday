@@ -1,0 +1,221 @@
+{
+  "id": "furniture.bajot.teak.carved",
+  "label": "Carved Teak Wood Square Bajot",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "interior",
+    "puja",
+    "bajot",
+    "teak",
+    "carved",
+    "indian",
+    "class:default"
+  ],
+  "bbox": [
+    0.46,
+    0.22,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#784b26",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#5c3618",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#5c3618",
+      "roughness": 0.54,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_teak",
+      "partColors": [
+        "#784b26",
+        "#5c3618",
+        "#5c3618"
+      ]
+    },
+    {
+      "name": "dark_walnut",
+      "partColors": [
+        "#52331e",
+        "#3b2313",
+        "#3b2313"
+      ]
+    },
+    {
+      "name": "honey_sheesham",
+      "partColors": [
+        "#966638",
+        "#754d27",
+        "#754d27"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.02,
+        0.19
+      ],
+      "pos": [
+        -0.17,
+        0.095,
+        0.17
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.02,
+        0.19
+      ],
+      "pos": [
+        -0.17,
+        0.095,
+        -0.17
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.055,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.162,
+        0.19
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.055,
+        0.38
+      ],
+      "pos": [
+        -0.19,
+        0.162,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.205,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.008,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.218,
+        0.0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.19,
+        0.045
+      ],
+      "pos": [
+        -0.17,
+        0.095,
+        0.17
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.19,
+        0.045
+      ],
+      "pos": [
+        -0.17,
+        0.095,
+        -0.17
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.06,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.19,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.22,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Carved solid teakwood square bajot low table with relief-carved skirt and turned legs."
+}

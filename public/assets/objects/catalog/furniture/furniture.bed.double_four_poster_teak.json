@@ -1,0 +1,594 @@
+{
+  "id": "furniture.bed.double_four_poster_teak",
+  "label": "Four-Poster Teak Canopy Double Bed",
+  "category": "furniture",
+  "tags": [
+    "furniture",
+    "bedroom",
+    "bed",
+    "heritage",
+    "haveli",
+    "canopy",
+    "teak",
+    "class:detail"
+  ],
+  "bbox": [
+    1.72,
+    2.12,
+    2.16
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#744928",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#683e22",
+      "roughness": 0.54,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/mattress_ticking_a",
+      "color": "#ece3d4",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#cfa852",
+      "roughness": 0.32,
+      "metalness": 0.86
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#f4eee2",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "haveli_teak",
+      "partColors": [
+        "#744928",
+        "#683e22",
+        "#ece3d4",
+        "#cfa852",
+        "#f4eee2"
+      ]
+    },
+    {
+      "name": "dark_rosewood",
+      "partColors": [
+        "#512c20",
+        "#45241a",
+        "#e8dfd0",
+        "#c49b44",
+        "#f2eadc"
+      ]
+    },
+    {
+      "name": "honey_heritage",
+      "partColors": [
+        "#946338",
+        "#80532c",
+        "#eee6d8",
+        "#d6b05c",
+        "#f6f0e4"
+      ]
+    },
+    {
+      "name": "jaipur_blush",
+      "partColors": [
+        "#6f4427",
+        "#5e3820",
+        "#eee2df",
+        "#cfa852",
+        "#e8c4c8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.5,
+        0.085
+      ],
+      "pos": [
+        -0.81,
+        0.25,
+        -1.03
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.5,
+        0.085
+      ],
+      "pos": [
+        -0.81,
+        0.25,
+        1.03
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.042,
+        1.52
+      ],
+      "pos": [
+        -0.81,
+        1.26,
+        -1.03
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.042,
+        1.52
+      ],
+      "pos": [
+        -0.81,
+        1.26,
+        1.03
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.0195,
+          0.0198
+        ],
+        [
+          0.0345,
+          0.0468
+        ],
+        [
+          0.015,
+          0.0702
+        ],
+        [
+          0.004,
+          0.09
+        ]
+      ],
+      "pos": [
+        -0.81,
+        2.02,
+        -1.03
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.0195,
+          0.0198
+        ],
+        [
+          0.0345,
+          0.0468
+        ],
+        [
+          0.015,
+          0.0702
+        ],
+        [
+          0.004,
+          0.09
+        ]
+      ],
+      "pos": [
+        -0.81,
+        2.02,
+        1.03
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.075,
+        2.06
+      ],
+      "pos": [
+        -0.81,
+        1.98,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.62,
+        0.075,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        -1.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.62,
+        0.075,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        1.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.18,
+        2.0
+      ],
+      "pos": [
+        -0.81,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.18,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        1.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.58,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -1.03
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.05,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        -1.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.18,
+        1.98
+      ],
+      "pos": [
+        0.0,
+        0.47,
+        0.0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.04,
+        2.02
+      ],
+      "pos": [
+        0.0,
+        2.025,
+        0.0
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.24,
+        2.04
+      ],
+      "pos": [
+        -0.83,
+        1.88,
+        0.0
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.64,
+        0.24,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        1.88,
+        1.04
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.0832,
+        0.38
+      ],
+      "pos": [
+        -0.38,
+        0.625,
+        -0.74
+      ],
+      "mat": 4,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5104,
+        0.026,
+        0.3268
+      ],
+      "pos": [
+        -0.38,
+        0.6757,
+        -0.74
+      ],
+      "mat": 4,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5104,
+        0.0208,
+        0.3268
+      ],
+      "pos": [
+        -0.38,
+        0.5743,
+        -0.74
+      ],
+      "mat": 4,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.04,
+        0.08
+      ],
+      "pos": [
+        -0.81,
+        1.02,
+        -1.03
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.04,
+        0.08
+      ],
+      "pos": [
+        -0.81,
+        1.02,
+        1.03
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.08,
+        2.08
+      ],
+      "pos": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.62,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -1.03
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.26,
+        2.0
+      ],
+      "pos": [
+        0.0,
+        0.42,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.04,
+        0.08
+      ],
+      "pos": [
+        -0.81,
+        1.02,
+        -1.03
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.04,
+        0.08
+      ],
+      "pos": [
+        -0.81,
+        1.02,
+        1.03
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.1,
+        2.08
+      ],
+      "pos": [
+        0.0,
+        1.98,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.34,
+        2.02
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Rajasthani haveli / boutique hotel four-poster Burma teak canopy bed (2.12m tall) with brass kalash finials, mosquito-net/muslin canopy top, and carved teak headboard."
+}
