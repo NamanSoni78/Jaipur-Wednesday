@@ -646,7 +646,7 @@ function buildGround(chunk, X0, Z0, ring) {
   var th = 1 / gAtlas.rows;
   var ins = gAtlas.inset;
   var tileBounds = {};
-  var tileNames = ["dry_grass", "sand_dirt", "rock_gravel", "forest_floor"];
+  var tileNames = ["dry_grass", "sand_dirt", "rock_gravel", "forest_floor", "urban_hardpack", "grass_dry_mix"];
   for (var tn = 0; tn < tileNames.length; tn++) {
     var name = tileNames[tn];
     var tObj = tileOf(gAtlas, name, "sand_dirt");
