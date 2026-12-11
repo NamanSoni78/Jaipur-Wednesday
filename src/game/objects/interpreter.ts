@@ -768,8 +768,253 @@ export function textureCacheSize(): number {
   return texCache.size;
 }
 
+/* ---------------- W34: Part-2 Emissive Time-of-Day & Dusk Driver ---------------- */
+
+export type EmissiveKind =
+  | "street_sodium"
+  | "street_led"
+  | "shop_tube"
+  | "signage"
+  | "bazaar_festive"
+  | "temple_deepam"
+  | "interior"
+  | "vehicle"
+  | "generic";
+
+interface EmissiveEntry {
+  mat: THREE.MeshStandardMaterial;
+  baseIntensity: number;
+  baseColor: THREE.Color;
+  kind: EmissiveKind;
+  /** deterministic 0..1 stagger seed so signs & lamps ignite one by one at dusk */
+  seed: number;
+}
+
+const emissiveRegistry: EmissiveEntry[] = [];
+const SODIUM_COLD_COLOR = new THREE.Color(0xff4c14);
+const SODIUM_WARM_COLOR = new THREE.Color(0xff8424);
+
+function hashString01(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return ((h >>> 0) % 10000) / 10000;
+}
+
+/** Classify a recipe's emissive material for W34 dusk/night behavior. */
+export function classifyEmissiveKind(recipe: PlaceableRecipe, spec: MaterialSpec): EmissiveKind {
+  const id = recipe.id.toLowerCase();
+  const cat = recipe.category.toLowerCase();
+  if (
+    id.includes("diya") ||
+    id.includes("aarti") ||
+    id.includes("deepam") ||
+    id.includes("lights.wall.temple") ||
+    (cat === "heritage" && id.includes("temple"))
+  ) {
+    return "temple_deepam";
+  }
+  if (id.includes("lights.post.sodium") || id.includes("lights.head.sox")) {
+    return "street_sodium";
+  }
+  if (id.startsWith("lights.post.") || id.startsWith("lights.head.")) {
+    // Heritage lanterns & warm posts share the warm-up curve; solar/highmast/cobra LEDs are instant
+    if (id.includes("heritage") || id.includes("bowl")) return "street_sodium";
+    return "street_led";
+  }
+  if (
+    id.startsWith("lights.shop.tube") ||
+    id.includes("strip.cool") ||
+    id.includes("signbox.cool") ||
+    id.startsWith("lights.shop.focus")
+  ) {
+    return "shop_tube";
+  }
+  if (
+    cat === "signage" ||
+    id.startsWith("lights.shop.neon") ||
+    id.startsWith("lights.shop.signbox") ||
+    id.startsWith("lights.shop.exit")
+  ) {
+    return "signage";
+  }
+  if (
+    id.startsWith("lights.festive.") ||
+    id.startsWith("lights.wall.doorstring") ||
+    id.startsWith("lights.work.marquee")
+  ) {
+    return "bazaar_festive";
+  }
+  if (
+    id.startsWith("lights.shop.") ||
+    cat === "market" ||
+    cat === "glass" ||
+    cat === "interior_arch" ||
+    cat === "decor" ||
+    cat === "windows"
+  ) {
+    return "interior";
+  }
+  if (cat === "vehicles") return "vehicle";
+  // Fallback: check emissive hex warmth
+  if (spec.emissive && spec.emissive.toLowerCase() === "#ffaa44") return "street_sodium";
+  return "generic";
+}
+
+function smoothstep01(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / Math.max(1e-5, edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * Compute day/dusk/night emissive factor and optional color shift for a given
+ * EmissiveKind. Respects authored [1.5, 4.0] intensities at full night (factor=1.0).
+ */
+export function evaluateDuskEmissive(
+  kind: EmissiveKind,
+  seed: number,
+  hours: number,
+  elapsedS: number,
+  baseColor: THREE.Color,
+  outColor: THREE.Color,
+): number {
+  outColor.copy(baseColor);
+  const h = ((hours % 24) + 24) % 24;
+
+  // Map hours into dusk progress (17.5..20.0) and dawn fade (5.2..7.2)
+  const isDawn = h >= 5.0 && h <= 8.0;
+  const isDay = h > 8.0 && h < 17.2;
+
+  // Daytime baseline: exterior streetlamps/signs off; interiors/vehicles/diyas subtle
+  if (isDay) {
+    switch (kind) {
+      case "interior":
+        return 0.22;
+      case "temple_deepam":
+        return 0.35;
+      case "vehicle":
+        return 0.28;
+      default:
+        return 0.02;
+    }
+  }
+
+  // Dawn fade-out (05:15 -> 07:15, staggered by seed)
+  if (isDawn) {
+    const tOff = 5.45 + seed * 1.1;
+    const f = 1 - smoothstep01(tOff - 0.15, tOff + 0.35, h);
+    const floor = kind === "interior" ? 0.22 : kind === "temple_deepam" ? 0.35 : kind === "vehicle" ? 0.28 : 0.02;
+    return floor + (1 - floor) * f;
+  }
+
+  // Dusk ignition window (17:20 -> 19:30) and full night (19:30 -> 05:00)
+  // Normalize evening/night hour so 00:00..05:00 becomes 24..29
+  const hn = h < 5.0 ? h + 24 : h;
+
+  if (kind === "street_sodium") {
+    // High-pressure sodium 2200K warm-up curve: staggered ignition 18:02..18:34,
+    // warms over ~16 game minutes from dim red-amber (#ff4c14) -> orange -> full sodium.
+    const tOn = 18.04 + seed * 0.52;
+    if (hn < tOn) return 0.02;
+    const warmP = smoothstep01(tOn, tOn + 0.28, hn);
+    if (warmP < 0.55) {
+      outColor.copy(SODIUM_COLD_COLOR).lerp(SODIUM_WARM_COLOR, warmP / 0.55);
+    } else {
+      outColor.copy(SODIUM_WARM_COLOR).lerp(baseColor, (warmP - 0.55) / 0.45);
+    }
+    return 0.18 + 0.82 * warmP;
+  }
+
+  if (kind === "street_led") {
+    const tOn = 18.10 + seed * 0.45;
+    if (hn < tOn) return 0.02;
+    return 0.02 + 0.98 * smoothstep01(tOn, tOn + 0.08, hn);
+  }
+
+  if (kind === "signage" || kind === "shop_tube") {
+    // Signboards & fluorescent tubes flicker on one by one between 17:48 and 18:52
+    const tOn = 17.80 + seed * 1.02;
+    const floor = kind === "shop_tube" ? 0.22 : 0.03;
+    if (hn < tOn) return floor;
+    const age = hn - tOn;
+    if (age < 0.14) {
+      // Ballast strike flicker: 2-3 quick pulses in real-time elapsedS while igniting
+      const phase = elapsedS * (7.5 + seed * 5.0) + seed * 37.0;
+      const pulse = Math.sin(phase) * Math.sin(phase * 2.3 + 1.1);
+      const steady = smoothstep01(0, 0.14, age);
+      const strike = pulse > -0.15 ? 0.92 : 0.24;
+      return floor + (1 - floor) * (steady * 0.65 + strike * (1 - steady * 0.55));
+    }
+    return 1.0;
+  }
+
+  if (kind === "bazaar_festive") {
+    const tOn = 17.95 + seed * 0.75;
+    if (hn < tOn) return 0.02;
+    const ramp = smoothstep01(tOn, tOn + 0.18, hn);
+    // Subtle festive shimmer (±4%)
+    const twinkle = 0.96 + 0.04 * Math.sin(elapsedS * (2.6 + seed * 2.2) + seed * 19.0);
+    return (0.02 + 0.98 * ramp) * twinkle;
+  }
+
+  if (kind === "temple_deepam") {
+    const tOn = 17.65 + seed * 0.45;
+    const ramp = smoothstep01(tOn, tOn + 0.25, hn);
+    // Organic oil-lamp flame breath (±8%)
+    const flame =
+      0.92 +
+      0.05 * Math.sin(elapsedS * (4.3 + seed * 2.1) + seed * 13.7) +
+      0.03 * Math.sin(elapsedS * (8.9 + seed * 3.4) + seed * 29.1);
+    return (0.35 + 0.65 * ramp) * flame;
+  }
+
+  if (kind === "interior") {
+    const tOn = 17.45 + seed * 0.75;
+    const ramp = smoothstep01(tOn, tOn + 0.35, hn);
+    return 0.22 + 0.78 * ramp;
+  }
+
+  if (kind === "vehicle") {
+    const tOn = 18.0 + seed * 0.4;
+    const ramp = smoothstep01(tOn, tOn + 0.2, hn);
+    return 0.28 + 0.72 * ramp;
+  }
+
+  const ramp = smoothstep01(17.9, 18.8, hn);
+  return 0.05 + 0.95 * ramp;
+}
+
+const _tmpEmColor = new THREE.Color();
+
+/**
+ * Update all registered Part-2 emissive materials for the current timeOfDay &
+ * elapsed clock. Called by the main game engine (never by /objectlab, which
+ * keeps authored intensities static for QA inspection).
+ */
+export function updateObjectEmissives(timeOfDay: number, elapsedS: number): void {
+  for (let i = 0; i < emissiveRegistry.length; i++) {
+    const e = emissiveRegistry[i];
+    const factor = evaluateDuskEmissive(
+      e.kind,
+      e.seed,
+      timeOfDay,
+      elapsedS,
+      e.baseColor,
+      _tmpEmColor,
+    );
+    e.mat.emissive.copy(_tmpEmColor);
+    e.mat.emissiveIntensity = e.baseIntensity * factor;
+  }
+}
+
 /** Signature for material sharing: identical specs+variant share one material. */
-function materialSignature(spec: MaterialSpec, colorOverride: string | undefined): string {
+function materialSignature(
+  spec: MaterialSpec,
+  colorOverride: string | undefined,
+  emissiveKind?: EmissiveKind,
+): string {
   return JSON.stringify([
     spec.tex ?? null,
     colorOverride ?? spec.color ?? "#ffffff",
@@ -781,10 +1026,16 @@ function materialSignature(spec: MaterialSpec, colorOverride: string | undefined
     spec.opacity ?? 1,
     spec.alphaTest ?? 0,
     spec.side ?? "front",
+    spec.emissive ? emissiveKind ?? "generic" : null,
   ]);
 }
 
-function makeMaterial(spec: MaterialSpec, colorOverride: string | undefined): THREE.MeshStandardMaterial {
+function makeMaterial(
+  spec: MaterialSpec,
+  colorOverride: string | undefined,
+  emissiveKind?: EmissiveKind,
+  seedKey?: string,
+): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({
     color: new THREE.Color(colorOverride ?? spec.color ?? "#ffffff"),
     roughness: spec.roughness ?? 0.85,
@@ -792,8 +1043,17 @@ function makeMaterial(spec: MaterialSpec, colorOverride: string | undefined): TH
   });
   if (spec.tex) m.map = getSharedTexture(spec.tex);
   if (spec.emissive) {
-    m.emissive = new THREE.Color(spec.emissive);
-    m.emissiveIntensity = spec.emissiveIntensity ?? 1;
+    const baseColor = new THREE.Color(spec.emissive);
+    const baseIntensity = spec.emissiveIntensity ?? 1;
+    m.emissive = baseColor.clone();
+    m.emissiveIntensity = baseIntensity;
+    emissiveRegistry.push({
+      mat: m,
+      baseIntensity,
+      baseColor,
+      kind: emissiveKind ?? "generic",
+      seed: hashString01(seedKey ?? spec.emissive),
+    });
   }
   if (spec.opacity !== undefined) m.opacity = spec.opacity;
   if (spec.transparent === true) m.transparent = true;
@@ -826,10 +1086,11 @@ export function getSharedMaterial(
   const spec = recipe.materials[matIndex];
   if (!spec) throw new Error(`interpreter: material index ${matIndex} out of range in ${recipe.id}`);
   const color = variantColor(recipe, matIndex, variant);
-  const sig = materialSignature(spec, color);
+  const emKind = spec.emissive ? classifyEmissiveKind(recipe, spec) : undefined;
+  const sig = materialSignature(spec, color, emKind);
   let m = matCache.get(sig);
   if (!m) {
-    m = makeMaterial(spec, color);
+    m = makeMaterial(spec, color, emKind, `${recipe.id}#${matIndex}`);
     matCache.set(sig, m);
     if (matCache.size > MATERIAL_CACHE_MAX) {
       const oldest = matCache.keys().next().value as string | undefined;

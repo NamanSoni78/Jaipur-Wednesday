@@ -39,6 +39,8 @@ import { createFreeCam, type FreeCamSystem } from "./freeCam";
 import { createTeleport, type TeleportSystem } from "./teleport";
 import { loadHeroGLBs, type HeroGLBSystem } from "./heroGLB";
 import { createMinimap, type MinimapSystem } from "./minimap";
+import { createNightLightRig, type NightLightRig } from "./nightLights";
+import { updateObjectEmissives } from "../game/objects/interpreter";
 
 /* ---------------- W14 look-dev tables (lighting, bloom, grade) ---------------- */
 
@@ -65,27 +67,29 @@ interface LookAnchor {
 export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
   {
     t: 0.0,
-    exposure: 1.78,
-    sunI: 0.72,
-    hemiI: 1.12,
-    envI: 0.38,
-    aoI: 0.32,
-    windowsI: 1.35,
-    lightsI: 3.2,
-    bloom: { strength: 0.62, threshold: 1.05, radius: 0.55, knee: 0.4, maxInput: 7.5 },
-    grade: { contrast: 1.06, saturation: 1.12, lift: [0.006, 0.012, 0.024], gain: [1.06, 1.0, 0.95], vignette: 0.2 },
+    exposure: 1.62,
+    sunI: 0.64,
+    hemiI: 1.08,
+    envI: 0.36,
+    aoI: 0.36,
+    windowsI: 1.45,
+    lightsI: 3.1,
+    // W34 bloom discipline: threshold 1.45 + knee 0.32 -> lit pink walls (<1.13)
+    // stay razor-sharp while authored [1.5, 4.0] neon signs & bulbs catch crisp halos.
+    bloom: { strength: 0.46, threshold: 1.45, radius: 0.52, knee: 0.32, maxInput: 6.5 },
+    grade: { contrast: 1.08, saturation: 1.15, lift: [0.005, 0.010, 0.023], gain: [1.05, 1.0, 0.96], vignette: 0.2 },
   },
   {
     t: 5.3,
-    exposure: 1.58,
-    sunI: 0.68,
-    hemiI: 0.78,
+    exposure: 1.48,
+    sunI: 0.62,
+    hemiI: 0.82,
     envI: 0.34,
-    aoI: 0.36,
+    aoI: 0.38,
     windowsI: 1.25,
-    lightsI: 2.8,
-    bloom: { strength: 0.46, threshold: 1.15, radius: 0.5, knee: 0.4, maxInput: 7.0 },
-    grade: { contrast: 1.06, saturation: 1.12, lift: [0.01, 0.01, 0.02], gain: [1.05, 0.99, 0.95], vignette: 0.18 },
+    lightsI: 2.6,
+    bloom: { strength: 0.40, threshold: 1.50, radius: 0.50, knee: 0.34, maxInput: 6.5 },
+    grade: { contrast: 1.07, saturation: 1.13, lift: [0.009, 0.010, 0.020], gain: [1.05, 0.99, 0.95], vignette: 0.18 },
   },
   {
     t: 6.3,
@@ -93,11 +97,11 @@ export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
     sunI: 1.85,
     hemiI: 0.48,
     envI: 0.45,
-    aoI: 0.5,
+    aoI: 0.52,
     windowsI: 0.65,
     lightsI: 1.2,
-    bloom: { strength: 0.3, threshold: 2.0, radius: 0.46, knee: 0.45, maxInput: 6.0 },
-    grade: { contrast: 1.06, saturation: 1.12, lift: [0.022, 0.005, 0.012], gain: [1.05, 0.99, 0.95], vignette: 0.16 },
+    bloom: { strength: 0.28, threshold: 2.1, radius: 0.44, knee: 0.42, maxInput: 5.8 },
+    grade: { contrast: 1.06, saturation: 1.12, lift: [0.020, 0.005, 0.012], gain: [1.05, 0.99, 0.95], vignette: 0.16 },
   },
   {
     t: 8.0,
@@ -105,10 +109,10 @@ export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
     sunI: 2.55,
     hemiI: 0.56,
     envI: 0.5,
-    aoI: 0.55,
+    aoI: 0.58,
     windowsI: 0.0,
     lightsI: 0.0,
-    bloom: { strength: 0.18, threshold: 2.5, radius: 0.38, knee: 0.45, maxInput: 5.5 },
+    bloom: { strength: 0.16, threshold: 2.6, radius: 0.38, knee: 0.45, maxInput: 5.5 },
     grade: { contrast: 1.06, saturation: 1.1, lift: [0.008, 0.004, 0.0], gain: [1.04, 1.01, 0.97], vignette: 0.12 },
   },
   {
@@ -117,7 +121,7 @@ export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
     sunI: 2.7,
     hemiI: 0.62,
     envI: 0.52,
-    aoI: 0.58,
+    aoI: 0.60,
     windowsI: 0.0,
     lightsI: 0.0,
     bloom: { strength: 0.14, threshold: 2.8, radius: 0.35, knee: 0.45, maxInput: 5.0 },
@@ -129,49 +133,62 @@ export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
     sunI: 2.75,
     hemiI: 0.54,
     envI: 0.48,
-    aoI: 0.56,
+    aoI: 0.58,
     windowsI: 0.12,
     lightsI: 0.1,
-    bloom: { strength: 0.2, threshold: 3.2, radius: 0.36, knee: 0.4, maxInput: 5.0 },
+    bloom: { strength: 0.20, threshold: 3.1, radius: 0.36, knee: 0.4, maxInput: 5.0 },
     grade: { contrast: 1.08, saturation: 1.14, lift: [0.008, 0.0, -0.006], gain: [1.07, 1.01, 0.92], vignette: 0.15 },
   },
   {
     t: 17.5,
-    exposure: 0.66,
+    exposure: 0.68,
     sunI: 2.95,
     hemiI: 0.48,
     envI: 0.44,
-    aoI: 0.6,
+    aoI: 0.60,
     windowsI: 0.45,
-    lightsI: 0.5,
-    bloom: { strength: 0.24, threshold: 3.8, radius: 0.36, knee: 0.4, maxInput: 5.2 },
-    grade: { contrast: 1.12, saturation: 1.2, lift: [0.01, -0.004, 0.008], gain: [1.13, 1.01, 0.86], vignette: 0.18 },
+    lightsI: 0.45,
+    bloom: { strength: 0.24, threshold: 3.5, radius: 0.38, knee: 0.4, maxInput: 5.2 },
+    grade: { contrast: 1.12, saturation: 1.20, lift: [0.010, -0.003, 0.008], gain: [1.13, 1.01, 0.86], vignette: 0.18 },
+  },
+  {
+    t: 18.45,
+    // W34: The 20-minute dusk magic — warm amber-rose horizon + deepening cobalt twilight
+    exposure: 0.96,
+    sunI: 1.55,
+    hemiI: 0.56,
+    envI: 0.40,
+    aoI: 0.48,
+    windowsI: 1.05,
+    lightsI: 1.85,
+    bloom: { strength: 0.34, threshold: 1.95, radius: 0.46, knee: 0.38, maxInput: 6.0 },
+    grade: { contrast: 1.10, saturation: 1.18, lift: [0.012, 0.002, 0.018], gain: [1.11, 0.98, 0.88], vignette: 0.19 },
   },
   {
     t: 19.3,
-    exposure: 1.08,
-    sunI: 1.35,
-    hemiI: 0.44,
+    exposure: 1.32,
+    sunI: 0.88,
+    hemiI: 0.78,
     envI: 0.36,
-    aoI: 0.46,
-    windowsI: 1.25,
-    lightsI: 2.4,
-    bloom: { strength: 0.44, threshold: 1.3, radius: 0.52, knee: 0.42, maxInput: 7.0 },
-    grade: { contrast: 1.09, saturation: 1.15, lift: [0.012, -0.002, 0.018], gain: [1.09, 0.97, 0.89], vignette: 0.2 },
+    aoI: 0.40,
+    windowsI: 1.35,
+    lightsI: 2.65,
+    bloom: { strength: 0.42, threshold: 1.55, radius: 0.50, knee: 0.34, maxInput: 6.4 },
+    grade: { contrast: 1.09, saturation: 1.16, lift: [0.008, 0.007, 0.022], gain: [1.07, 0.99, 0.93], vignette: 0.20 },
   },
   {
-    t: 21.0,
-    exposure: 1.78,
-    sunI: 0.72,
-    hemiI: 1.12,
-    envI: 0.38,
-    aoI: 0.32,
-    windowsI: 1.35,
-    lightsI: 3.2,
-    bloom: { strength: 0.62, threshold: 1.05, radius: 0.55, knee: 0.4, maxInput: 7.5 },
-    grade: { contrast: 1.06, saturation: 1.12, lift: [0.006, 0.012, 0.024], gain: [1.06, 1.0, 0.95], vignette: 0.2 },
-  },
-];
+    t: 20.0,
+    // W34: Prime Jaipur Night City (Johari Bazaar 8 PM cover-art calibration)
+    exposure: 1.62,
+    sunI: 0.64,
+    hemiI: 1.08,
+    envI: 0.36,
+    aoI: 0.36,
+    windowsI: 1.45,
+    lightsI: 3.1,
+    bloom: { strength: 0.46, threshold: 1.45, radius: 0.52, knee: 0.32, maxInput: 6.5 },
+    grade: { contrast: 1.08, saturation: 1.15, lift: [0.005, 0.010, 0.023], gain: [1.05, 1.0, 0.96], vignette: 0.20 },
+  },];
 
 function lerpNum(a: number, b: number, t: number): number {
   return a + (b - a) * t;
@@ -236,29 +253,9 @@ function sampleLook(hours: number): LookAnchor {
 /** W14 night ambient floor + pooled streetlight constants (BUG-0022).
  *  V0.15: ambient floor lifted after VLM night review ("too much pure black") —
  *  sky/ground bounce raised so unlit facades stay readable as silhouettes. */
-const NIGHT_HEMI_SKY = new THREE.Color(0x34446a);
-const NIGHT_HEMI_GROUND = new THREE.Color(0x241b14);
-const NIGHT_MOON_COLOR = new THREE.Color(0x7392d6);
-
-const STREETLIGHT_POOL_SIZE = 32;
-const STREETLIGHT_COLOR = 0xffb85c;
-const STREETLIGHT_DISTANCE = 28;
-const STREETLIGHT_DECAY = 1.6;
-const STREETLIGHT_PEAK_INTENSITY = 30; // V0.15: 42 blew ground pools to
-// snow-white at night exposure 1.78; 30 keeps warm pools readable
-const STREETLIGHT_MAX_RANGE_SQ = 110 * 110;
-const STREETLIGHT_BULB_Y_OFFSET = 6.0;
-/** W16 (PERF-A): non-forced bulb rescans wait at least this long — R1 chunk
- *  arrivals change the R1 count on every staggered-upload frame and used to
- *  trigger a full candidate re-scan + sort on each of those frames (night) */
-const LIGHT_POOL_MIN_INTERVAL_MS = 400;
-
-/** W14 shadow calibration (Mission #3 — eliminates fort-wall acne stripes) */
-const SHADOW_NEAR_M = 40;
-const SHADOW_FAR_M = 1000;
-const SHADOW_BIAS = -0.00025;
-const SHADOW_NORMAL_BIAS_2048 = 0.045;
-const SHADOW_NORMAL_BIAS_4096 = 0.025;
+const NIGHT_HEMI_SKY = new THREE.Color(0x384b78);
+const NIGHT_HEMI_GROUND = new THREE.Color(0x2c1d14);
+const NIGHT_MOON_COLOR = new THREE.Color(0x7a98dc);
 
 /* ------------------------------ event bus ------------------------------ */
 
@@ -446,156 +443,16 @@ export async function createEngine(
     if (lab.pr !== undefined) labPixelRatio = lab.pr;
   }
 
-  /* ---------------- W14 shadow calibration ---------------- */
-  function applyShadowCalibration(mapSize: number): void {
-    sky.sun.shadow.camera.near = SHADOW_NEAR_M;
-    sky.sun.shadow.camera.far = SHADOW_FAR_M;
-    sky.sun.shadow.bias = SHADOW_BIAS;
-    sky.sun.shadow.normalBias =
-      mapSize >= 4096 ? SHADOW_NORMAL_BIAS_4096 : SHADOW_NORMAL_BIAS_2048;
-    sky.sun.shadow.camera.updateProjectionMatrix();
-  }
-  applyShadowCalibration(settings.shadowMapSize);
+  /* ---------------- W34 tiered shadow calibration ---------------- */
+  sky.setShadowMapSize(settings.shadowMapSize);
 
-  /* ---------------- W14 pooled night streetlights (BUG-0022) ---------------- */
-  const streetLightGroup = new THREE.Group();
-  streetLightGroup.name = "w14StreetLightPool";
-  const streetLightPool: THREE.PointLight[] = [];
-  for (let i = 0; i < STREETLIGHT_POOL_SIZE; i++) {
-    const pl = new THREE.PointLight(
-      STREETLIGHT_COLOR,
-      0,
-      STREETLIGHT_DISTANCE,
-      STREETLIGHT_DECAY,
-    );
-    pl.castShadow = false;
-    pl.visible = false;
-    streetLightGroup.add(pl);
-    streetLightPool.push(pl);
-  }
-  scene.add(streetLightGroup);
-
-  const lastLightPoolPos = new THREE.Vector3(1e9, 0, 1e9);
-  let lastLightPoolR1 = -1;
-  let lastLightPoolActive = false;
-  let streetLightDirty = true;
-  let lastLightPoolRescanT = 0;
-
-  interface BulbCandidate {
-    x: number;
-    y: number;
-    z: number;
-    d2: number;
-  }
-
-  // W16 (PERF-A): pooled candidate objects — the rescan used to allocate a
-  // fresh array + one object per visible bulb on every call (which could run
-  // on every frame of an R1 upload burst at night)
-  const bulbCandidates: BulbCandidate[] = [];
-
-  function updateStreetLightPool(force = false): void {
-    const nf = sky.state.nightFactor;
-    const active = nf > 0.02 && settings.layers.lights;
-    if (!active) {
-      if (lastLightPoolActive) {
-        for (let i = 0; i < STREETLIGHT_POOL_SIZE; i++) {
-          streetLightPool[i].visible = false;
-          streetLightPool[i].intensity = 0;
-        }
-        lastLightPoolActive = false;
-      }
-      return;
-    }
-
-    const r1Count = streamer.countRing1();
-    const moved = camera.position.distanceToSquared(lastLightPoolPos) > 144; // 12 m
-    if (!force && !streetLightDirty && lastLightPoolActive && !moved && r1Count === lastLightPoolR1) {
-      // Smoothly update intensity if nightFactor changed during dusk/dawn
-      const inten = nf * STREETLIGHT_PEAK_INTENSITY;
-      for (let i = 0; i < STREETLIGHT_POOL_SIZE; i++) {
-        if (streetLightPool[i].visible) streetLightPool[i].intensity = inten;
-      }
-      return;
-    }
-
-    // W16 (PERF-A): burst guard — staggered R1 uploads change r1Count on
-    // several consecutive frames; without a floor, each of those frames ran
-    // the full scan + sort below. Keep intensities fresh instead.
-    const nowMs = performance.now();
-    if (!force && nowMs - lastLightPoolRescanT < LIGHT_POOL_MIN_INTERVAL_MS) {
-      const inten = nf * STREETLIGHT_PEAK_INTENSITY;
-      for (let i = 0; i < STREETLIGHT_POOL_SIZE; i++) {
-        if (streetLightPool[i].visible) streetLightPool[i].intensity = inten;
-      }
-      return;
-    }
-    lastLightPoolRescanT = nowMs;
-
-    streetLightDirty = false;
-    lastLightPoolActive = true;
-    lastLightPoolPos.copy(camera.position);
-    lastLightPoolR1 = r1Count;
-
-    const cx = camera.position.x;
-    const cy = camera.position.y;
-    const cz = camera.position.z;
-    let candCount = 0;
-
-    for (let ci = 0; ci < scene.children.length; ci++) {
-      const grp = scene.children[ci];
-      if (!grp.userData.chunk || !grp.name.endsWith("_r1")) continue;
-      for (let mi = 0; mi < grp.children.length; mi++) {
-        const child = grp.children[mi];
-        if (
-          !(child instanceof THREE.InstancedMesh) ||
-          child.userData.layer !== "lights" ||
-          child.material !== materials.bulb
-        ) {
-          continue;
-        }
-        const arr = child.instanceMatrix.array;
-        const count = child.count;
-        for (let k = 0; k < count; k++) {
-          const base = k * 16;
-          const bx = arr[base + 12];
-          const by = arr[base + 13] + STREETLIGHT_BULB_Y_OFFSET;
-          const bz = arr[base + 14];
-          const dx = bx - cx;
-          const dy = by - cy;
-          const dz = bz - cz;
-          const d2 = dx * dx + dy * dy + dz * dz;
-          if (d2 <= STREETLIGHT_MAX_RANGE_SQ) {
-            let cand = bulbCandidates[candCount];
-            if (!cand) {
-              cand = { x: 0, y: 0, z: 0, d2: 0 };
-              bulbCandidates[candCount] = cand;
-            }
-            cand.x = bx;
-            cand.y = by;
-            cand.z = bz;
-            cand.d2 = d2;
-            candCount++;
-          }
-        }
-      }
-    }
-
-    bulbCandidates.length = candCount;
-    bulbCandidates.sort((a, b) => a.d2 - b.d2);
-    const inten = nf * STREETLIGHT_PEAK_INTENSITY;
-    const used = Math.min(STREETLIGHT_POOL_SIZE, candCount);
-    for (let i = 0; i < used; i++) {
-      const c = bulbCandidates[i];
-      const pl = streetLightPool[i];
-      pl.position.set(c.x, c.y, c.z);
-      pl.intensity = inten;
-      pl.visible = true;
-    }
-    for (let i = used; i < STREETLIGHT_POOL_SIZE; i++) {
-      streetLightPool[i].visible = false;
-      streetLightPool[i].intensity = 0;
-    }
-  }
+  /* ---------------- W34 stratified night-city light rig ---------------- */
+  const nightLights: NightLightRig = createNightLightRig(
+    scene,
+    materials.bulb,
+    settings.shadowMapSize,
+  );
+  let lastEmissiveUpdateT = -1;
 
   /* ---------------- streamer ---------------- */
   const streamer = new ChunkStreamer(
@@ -611,7 +468,7 @@ export async function createEngine(
       onProgress: (loaded, total) => bus.emit("progress", { loaded, total }),
       onInitialComplete: () => {
         readyFired = true;
-        streetLightDirty = true;
+        nightLights.markDirty();
         bus.emit("ready", undefined);
       },
     },
@@ -636,7 +493,6 @@ export async function createEngine(
   postfx.setAO(settings.ao);
   postfx.setBloom(settings.bloom);
   sky.setShadowsEnabled(settings.shadows);
-  if (settings.shadowMapSize !== 2048) sky.setShadowMapSize(settings.shadowMapSize);
   if (lab) {
     if (lab.ao !== undefined) postfx.setAO(lab.ao);
     if (lab.bloom !== undefined) postfx.setBloom(lab.bloom);
@@ -649,7 +505,7 @@ export async function createEngine(
   });
   const teleport: TeleportSystem = createTeleport(camera, heightAt, () => {
     freeCam.syncFromCamera(camera);
-    streetLightDirty = true;
+    nightLights.markDirty();
     bus.emit("teleportEnd", undefined);
   });
   const minimap: MinimapSystem = createMinimap(
@@ -835,7 +691,8 @@ export async function createEngine(
     postfx.setAOIntensity(currentLook.aoI);
     postfx.setBloomParams(currentLook.bloom);
     postfx.setColorGrade(currentLook.grade);
-    updateStreetLightPool(true);
+    updateObjectEmissives(timeOfDay, elapsed);
+    nightLights.update(camera, timeOfDay, sky.state.nightFactor, elapsed, settings.layers.lights, streamer.countRing1(), true);
 
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.color.copy(st.fogColor);
@@ -1043,9 +900,19 @@ export async function createEngine(
     streamer.update(camera.position, tmpDir, elapsed);
     streamer.processUploads(rawFrameMs);
 
-    // W14 night streetlight pool (internally throttled: no-op during
-    // daytime, re-sorts only when camera moves > 12 m / ring-1 set changes)
-    updateStreetLightPool();
+    // W34: stratified night-city light rig + dusk emissive modulation (~12 Hz)
+    if (elapsed - lastEmissiveUpdateT >= 0.08) {
+      lastEmissiveUpdateT = elapsed;
+      updateObjectEmissives(timeOfDay, elapsed);
+    }
+    nightLights.update(
+      camera,
+      timeOfDay,
+      sky.state.nightFactor,
+      elapsed,
+      settings.layers.lights,
+      streamer.countRing1(),
+    );
 
     // sky + throttled shadow map redraw (W13):
     // Ring-1 chunks are the only shadow casters. Skip redundant shadow-pass
@@ -1212,7 +1079,7 @@ export async function createEngine(
       }
       if (next.shadowMapSize !== prev.shadowMapSize) {
         sky.setShadowMapSize(next.shadowMapSize);
-        applyShadowCalibration(next.shadowMapSize);
+        nightLights.setQualityTier(next.shadowMapSize);
         shadowDirty = true;
       }
       if (next.ao !== prev.ao) postfx.setAO(next.ao);
@@ -1220,8 +1087,9 @@ export async function createEngine(
       if (layersChanged(next.layers, prev.layers)) {
         streamer.setLayers(next.layers);
         if (next.layers.lights !== prev.layers.lights) {
-          streetLightDirty = true;
-          updateStreetLightPool(true);
+          nightLights.markDirty();
+          updateObjectEmissives(timeOfDay, elapsed);
+    nightLights.update(camera, timeOfDay, sky.state.nightFactor, elapsed, settings.layers.lights, streamer.countRing1(), true);
         }
       }
     },
@@ -1246,8 +1114,7 @@ export async function createEngine(
       window.removeEventListener("resize", onResize);
       canvas.removeEventListener("pointerdown", onCanvasPointerDown);
       document.removeEventListener("keydown", onIntroKey);
-      for (const pl of streetLightPool) pl.dispose();
-      scene.remove(streetLightGroup);
+      nightLights.dispose();
       streamer.dispose();
       minimap.dispose();
       teleport.dispose();
