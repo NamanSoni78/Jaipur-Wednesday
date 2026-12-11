@@ -1,0 +1,428 @@
+{
+  "id": "decor.clock.square_wood",
+  "label": "Square Wooden Wall Clock",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "clock",
+    "wall",
+    "living",
+    "everyday",
+    "class:default"
+  ],
+  "bbox": [
+    0.344,
+    0.344,
+    0.048
+  ],
+  "materials": [
+    {
+      "tex": "decor/wood_sheesham_a",
+      "color": "#ffffff",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "color": "#cfa235",
+      "roughness": 0.32,
+      "metalness": 0.85
+    },
+    {
+      "tex": "decor/clock_face_classic",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#242424",
+      "roughness": 0.72,
+      "metalness": 0.04
+    },
+    {
+      "color": "#e8f2f5",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.24
+    },
+    {
+      "color": "#6b5038",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham_gold",
+      "partColors": [
+        null,
+        "#cfa235",
+        null,
+        "#242424",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_teak",
+      "partColors": [
+        "#8c5b32",
+        "#cfa235",
+        null,
+        "#242424",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut_dark",
+      "partColors": [
+        "#4a2d1a",
+        "#d4a83c",
+        null,
+        "#242424",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_gold",
+      "partColors": [
+        "#ebe3d2",
+        "#c99f33",
+        null,
+        "#242424",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3256,
+        0.3256,
+        0.0198
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        -0.0121
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.34,
+        0.044
+      ],
+      "pos": [
+        -0.152,
+        0.17,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.268,
+        0.036,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.322,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.268,
+        0.036,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.268,
+        0.0242
+      ],
+      "pos": [
+        -0.128,
+        0.17,
+        0.0035
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.244,
+        0.012,
+        0.0242
+      ],
+      "pos": [
+        0.0,
+        0.298,
+        0.0035
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.244,
+        0.012,
+        0.0242
+      ],
+      "pos": [
+        0.0,
+        0.042,
+        0.0035
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.244,
+        0.244
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        -0.0002
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.268,
+        0.268
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0038
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0075,
+        0.0598,
+        0.003
+      ],
+      "pos": [
+        -0.0186,
+        0.183,
+        0.008
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        55.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0052,
+        0.0874,
+        0.003
+      ],
+      "pos": [
+        0.0281,
+        0.1936,
+        0.01
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        -50.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0075,
+        0.0075,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.012
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3256,
+        0.3256,
+        0.0198
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        -0.0121
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.34,
+        0.044
+      ],
+      "pos": [
+        -0.152,
+        0.17,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.268,
+        0.036,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.322,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.268,
+        0.036,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.244,
+        0.244
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        -0.0002
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0075,
+        0.0598,
+        0.003
+      ],
+      "pos": [
+        -0.0186,
+        0.183,
+        0.008
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        55.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0052,
+        0.0874,
+        0.003
+      ],
+      "pos": [
+        0.0281,
+        0.1936,
+        0.01
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        -50.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.34,
+        0.0374
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.244,
+        0.244
+      ],
+      "pos": [
+        0.0,
+        0.17,
+        0.0189
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Classic 34x34cm square sheesham wall clock with inner gilt fillet, quartz dial, black hands, and glass front."
+}

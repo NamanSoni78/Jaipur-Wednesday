@@ -1,0 +1,192 @@
+{
+  "id": "decor.av.tape_deck",
+  "label": "Wooden Hi-Fi Cassette Tape Deck",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "audio",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    0.14,
+    0.26
+  ],
+  "materials": [
+    {
+      "color": "#6a4226",
+      "roughness": 0.6,
+      "metalness": 0.05,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.2,
+      "tex": "decor/radio_front_a"
+    },
+    {
+      "color": "#b8bec6",
+      "roughness": 0.3,
+      "metalness": 0.85,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#ffbb33",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffbb33",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#22252a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver",
+      "partColors": [
+        "#8c929a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#5c3a22",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.13,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0504,
+        0.01,
+        0.0364
+      ],
+      "pos": [
+        -0.1596,
+        0.005,
+        0.0884
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0504,
+        0.01,
+        0.0364
+      ],
+      "pos": [
+        -0.1596,
+        0.005,
+        -0.0884
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3864,
+        0.1092
+      ],
+      "pos": [
+        0,
+        0.075,
+        0.131
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.01,
+        0.008
+      ],
+      "pos": [
+        0.1512,
+        0.07,
+        0.133
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.14,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.378,
+        0.112
+      ],
+      "pos": [
+        0,
+        0.07,
+        0.132
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.14,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Vintage teak-cased stereo cassette tape deck with VU meter dial."
+}

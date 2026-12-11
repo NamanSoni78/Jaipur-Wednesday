@@ -1,0 +1,247 @@
+{
+  "id": "decor.tv.led32.stand_on",
+  "label": "32-Inch LED Flat TV (On, Cricket Match)",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "tv",
+    "class:default"
+  ],
+  "bbox": [
+    0.73,
+    0.49,
+    0.2
+  ],
+  "materials": [
+    {
+      "color": "#1b1e22",
+      "roughness": 0.38,
+      "metalness": 0.15,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.1,
+      "metalness": 0.05,
+      "tex": "decor/tv_screen_on",
+      "emissive": "#77aadd",
+      "emissiveIntensity": 1.1
+    },
+    {
+      "color": "#4a5058",
+      "roughness": 0.35,
+      "metalness": 0.75,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#22dd55",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd55",
+      "emissiveIntensity": 1.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#1b1e22",
+        null,
+        "#4a5058",
+        null
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        "#333840",
+        null,
+        "#7a8088",
+        null
+      ]
+    },
+    {
+      "name": "champagne_bezel",
+      "partColors": [
+        "#3e3932",
+        null,
+        "#b8a278",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.4,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.29,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5402,
+        0.248,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.266,
+        -0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.694,
+        0.356
+      ],
+      "pos": [
+        0,
+        0.294,
+        0.019
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.014,
+        0.038
+      ],
+      "pos": [
+        0,
+        0.097,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1022,
+        0.09,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.045,
+        -0.01
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3066,
+        0.018,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.009,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.3066,
+        0.098,
+        0.018
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.4,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.29,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.69,
+        0.355
+      ],
+      "pos": [
+        0,
+        0.29,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3285,
+        0.09,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.4,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.29,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.69,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.29,
+        0.027
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "32-inch LED TV powered on showing live cricket scoreboard."
+}

@@ -1,0 +1,193 @@
+{
+  "id": "decor.lamp.wall.tubelight_4ft",
+  "label": "4ft Tube-Light Patti on Batten",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "tubelight",
+    "indian_home",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    1.228,
+    0.078,
+    0.148
+  ],
+  "materials": [
+    {
+      "color": "#e6e2d8",
+      "roughness": 0.55,
+      "metalness": 0.35,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#f0ece2",
+      "roughness": 0.48,
+      "metalness": 0.02,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#f8fbff",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#e8f4ff",
+      "emissiveIntensity": 3.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_white",
+      "partColors": [
+        "#e6e2d8",
+        "#f0ece2",
+        "#f8fbff"
+      ]
+    },
+    {
+      "name": "aged_cream",
+      "partColors": [
+        "#d6cbb6",
+        "#e0d6c2",
+        "#fff4dc"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b5ae",
+        "#c8c4bc",
+        "#eef6ff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.042,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.03,
+        0.0175
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.052,
+        0.058
+      ],
+      "pos": [
+        -0.595,
+        0.032,
+        0.032
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.028
+      ],
+      "pos": [
+        0.45,
+        0.058,
+        0.028
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        1.18
+      ],
+      "pos": [
+        0,
+        0.035,
+        0.052
+      ],
+      "mat": 2,
+      "seg": 10,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.042,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.03,
+        0.0175
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        1.18
+      ],
+      "pos": [
+        0,
+        0.035,
+        0.052
+      ],
+      "mat": 2,
+      "seg": 8,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.05,
+        0.065
+      ],
+      "pos": [
+        0,
+        0.035,
+        0.0325
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.035,
+      0.07
+    ]
+  },
+  "notes": "Iconic 4-foot (122 cm) Indian Philips/Bajaj fluorescent tube-light patti with metal choke batten, starter canister, and glowing T8 glass tube."
+}

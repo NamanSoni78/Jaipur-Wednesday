@@ -1,0 +1,185 @@
+{
+  "id": "decor.appliance.rice_cooker",
+  "label": "Electric Rice Cooker with Glass Lid",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "appliance",
+    "class:default"
+  ],
+  "bbox": [
+    0.28,
+    0.25,
+    0.28
+  ],
+  "materials": [
+    {
+      "color": "#ece8dc",
+      "roughness": 0.42,
+      "metalness": 0.15,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#c8ccd0",
+      "roughness": 0.3,
+      "metalness": 0.75,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#22cc55",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#22cc55",
+      "emissiveIntensity": 1.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "partColors": [
+        "#ece8dc",
+        "#c8ccd0",
+        null
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#ece8dc",
+        "#7a8088",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#2a2d32",
+        "#9aa0a8",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.2688,
+        0.23,
+        0.2632
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0336,
+        0.015,
+        0.0392
+      ],
+      "pos": [
+        -0.1064,
+        0.0075,
+        0.0952
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0336,
+        0.015,
+        0.0392
+      ],
+      "pos": [
+        -0.1064,
+        0.0075,
+        -0.0952
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2128,
+        0.14,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.1316
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0336,
+        0.03,
+        0.014
+      ],
+      "pos": [
+        0.0952,
+        0.17,
+        0.133
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.2688,
+        0.235,
+        0.2632
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2072,
+        0.135,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.1316
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.25,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.125,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.8L electric rice cooker with keep-warm indicator."
+}

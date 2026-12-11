@@ -1,0 +1,280 @@
+{
+  "id": "decor.curtain.cafe_kitchen",
+  "label": "Short Cafe Kitchen Window Half-Curtain",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "textiles",
+    "curtain",
+    "class:default"
+  ],
+  "bbox": [
+    1.1,
+    0.85,
+    0.16
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "tex": "decor/fabric_sanganeri_a",
+      "side": "double"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.85,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#684226",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e294a4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "indigo",
+      "partColors": [
+        "#4a6896",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "marigold",
+      "partColors": [
+        "#e09a38",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_natural",
+      "partColors": [
+        "#efe8d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "teal",
+      "partColors": [
+        "#4c8c90",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        1.02
+      ],
+      "pos": [
+        0,
+        0.81,
+        0.01
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        -0.52,
+        0.81,
+        0.01
+      ],
+      "seg": 8,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.035,
+        0.08
+      ],
+      "pos": [
+        -0.462,
+        0.81,
+        -0.025
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2208,
+        0.79
+      ],
+      "pos": [
+        -0.384,
+        0.405,
+        0.028
+      ],
+      "rot": [
+        0,
+        14,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2208,
+        0.79
+      ],
+      "pos": [
+        -0.192,
+        0.405,
+        -0.002
+      ],
+      "rot": [
+        0,
+        -14,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2208,
+        0.79
+      ],
+      "pos": [
+        -0.0,
+        0.405,
+        0.028
+      ],
+      "rot": [
+        0,
+        14,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2208,
+        0.79
+      ],
+      "pos": [
+        0.192,
+        0.405,
+        -0.002
+      ],
+      "rot": [
+        0,
+        -14,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2208,
+        0.79
+      ],
+      "pos": [
+        0.384,
+        0.405,
+        0.028
+      ],
+      "rot": [
+        0,
+        14,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.06,
+        0.025,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.81,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.96,
+        0.79
+      ],
+      "pos": [
+        0,
+        0.405,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.81,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.968,
+        0.79
+      ],
+      "pos": [
+        0,
+        0.405,
+        0.01
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Half-height 85cm kitchen window cafe curtain in block-print cotton."
+}

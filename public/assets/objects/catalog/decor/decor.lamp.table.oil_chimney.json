@@ -1,0 +1,322 @@
+{
+  "id": "decor.lamp.table.oil_chimney",
+  "label": "Antique Glass Oil-Chimney Table Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "table_lamp",
+    "oil_lamp",
+    "heritage",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.18,
+    0.426,
+    0.18
+  ],
+  "materials": [
+    {
+      "color": "#c69838",
+      "roughness": 0.34,
+      "metalness": 0.86,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#f4f8fa",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.32,
+      "side": "double"
+    },
+    {
+      "color": "#ffdf82",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9628",
+      "emissiveIntensity": 3.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#c69838",
+        "#f4f8fa",
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#b56742",
+        "#f6f2e8",
+        null
+      ]
+    },
+    {
+      "name": "aged_bronze",
+      "partColors": [
+        "#826338",
+        "#eef4f0",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.078,
+          0.0
+        ],
+        [
+          0.07,
+          0.02
+        ],
+        [
+          0.028,
+          0.045
+        ],
+        [
+          0.024,
+          0.085
+        ],
+        [
+          0.082,
+          0.115
+        ],
+        [
+          0.086,
+          0.155
+        ],
+        [
+          0.055,
+          0.185
+        ],
+        [
+          0.036,
+          0.205
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 16
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.045
+      ],
+      "pos": [
+        0.045,
+        0.195,
+        0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.005
+      ],
+      "pos": [
+        0.068,
+        0.195,
+        0
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.034,
+          0.0
+        ],
+        [
+          0.052,
+          0.04
+        ],
+        [
+          0.048,
+          0.085
+        ],
+        [
+          0.028,
+          0.155
+        ],
+        [
+          0.026,
+          0.215
+        ]
+      ],
+      "pos": [
+        0,
+        0.205,
+        0
+      ],
+      "mat": 1,
+      "seg": 16
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.042
+      ],
+      "pos": [
+        0,
+        0.245,
+        0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.013
+      ],
+      "pos": [
+        0,
+        0.228,
+        0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.078,
+          0.0
+        ],
+        [
+          0.026,
+          0.06
+        ],
+        [
+          0.085,
+          0.14
+        ],
+        [
+          0.036,
+          0.205
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.034,
+          0.0
+        ],
+        [
+          0.052,
+          0.05
+        ],
+        [
+          0.026,
+          0.215
+        ]
+      ],
+      "pos": [
+        0,
+        0.205,
+        0
+      ],
+      "mat": 1,
+      "seg": 10
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.245,
+        0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.078,
+        0.205
+      ],
+      "pos": [
+        0,
+        0.1025,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.044,
+        0.215
+      ],
+      "pos": [
+        0,
+        0.3125,
+        0
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.245,
+      0.0
+    ]
+  },
+  "notes": "Heritage Indian kerosene/oil chimney table lamp (~43 cm tall) with spun-brass reservoir font, rotary wick wheel, and blown-glass hurricane chimney."
+}

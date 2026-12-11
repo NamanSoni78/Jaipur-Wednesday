@@ -1,0 +1,133 @@
+{
+  "id": "decor.cooling.ac_pipe_conduit",
+  "label": "Wrapped Split AC Pipe Wall Conduit",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "cooling",
+    "class:default"
+  ],
+  "bbox": [
+    0.09,
+    0.96,
+    0.08
+  ],
+  "materials": [
+    {
+      "color": "#dcd6c8",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a"
+    },
+    {
+      "color": "#3a3e44",
+      "roughness": 0.5,
+      "metalness": 0.3
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_tape",
+      "partColors": [
+        "#dcd6c8",
+        null
+      ]
+    },
+    {
+      "name": "white_pvc",
+      "partColors": [
+        "#f0eee8",
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#a4a29c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.02,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.24,
+        -0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.02,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.72,
+        -0.005
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.92
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Tape-wrapped copper refrigerant & drain conduit running beside indoor split AC units."
+}

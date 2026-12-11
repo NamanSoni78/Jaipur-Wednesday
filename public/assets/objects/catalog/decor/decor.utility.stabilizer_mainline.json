@@ -1,0 +1,167 @@
+{
+  "id": "decor.utility.stabilizer_mainline",
+  "label": "Heavy Floor Mainline Voltage Stabilizer",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.36,
+    0.34,
+    0.3
+  ],
+  "materials": [
+    {
+      "color": "#8c9096",
+      "roughness": 0.5,
+      "metalness": 0.45,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "decor/stabilizer_front"
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.5,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "cream_vguard",
+      "partColors": [
+        "#d6cebc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_metal",
+      "partColors": [
+        "#8a8e94",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "brown_retro",
+      "partColors": [
+        "#7a5438",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.325,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.1775,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0432,
+        0.015,
+        0.045
+      ],
+      "pos": [
+        -0.1368,
+        0.0075,
+        0.096
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0432,
+        0.015,
+        0.045
+      ],
+      "pos": [
+        -0.1368,
+        0.0075,
+        -0.096
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.3312,
+        0.286
+      ],
+      "pos": [
+        0,
+        0.1775,
+        0.152
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.34,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.324,
+        0.2924
+      ],
+      "pos": [
+        0,
+        0.17,
+        0.152
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.34,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Heavy floor-standing steel-cased mainline home voltage stabilizer."
+}

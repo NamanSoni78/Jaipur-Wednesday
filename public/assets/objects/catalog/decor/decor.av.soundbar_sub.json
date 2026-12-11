@@ -1,0 +1,203 @@
+{
+  "id": "decor.av.soundbar_sub",
+  "label": "Soundbar & Wireless Subwoofer Pair",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "audio",
+    "class:default"
+  ],
+  "bbox": [
+    0.92,
+    0.36,
+    0.28
+  ],
+  "materials": [
+    {
+      "color": "#1e2024",
+      "roughness": 0.4,
+      "metalness": 0.2,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#4a5058",
+      "roughness": 0.35,
+      "metalness": 0.7,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#44ccff",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#44ccff",
+      "emissiveIntensity": 1.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "obsidian",
+      "partColors": [
+        "#1e2024",
+        "#4a5058",
+        "#44ccff"
+      ]
+    },
+    {
+      "name": "titanium",
+      "partColors": [
+        "#444850",
+        "#8c929a",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "bronze",
+      "partColors": [
+        "#3a2d24",
+        "#9c7c48",
+        "#ffbb44"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.07,
+        0.085
+      ],
+      "pos": [
+        0,
+        0.035,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.05,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.035,
+        0.123
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.035,
+        0.126
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.34,
+        0.24
+      ],
+      "pos": [
+        0.34,
+        0.17,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.065,
+        0.012
+      ],
+      "pos": [
+        0.34,
+        0.15,
+        0.1
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.07,
+        0.085
+      ],
+      "pos": [
+        0,
+        0.035,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.34,
+        0.24
+      ],
+      "pos": [
+        0.34,
+        0.17,
+        -0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.07,
+        0.085
+      ],
+      "pos": [
+        0,
+        0.035,
+        0.08
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.34,
+        0.24
+      ],
+      "pos": [
+        0.34,
+        0.17,
+        -0.02
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Living room soundbar paired with upright wireless subwoofer box."
+}

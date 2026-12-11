@@ -1,0 +1,163 @@
+{
+  "id": "decor.utility.fiber_ont_wall",
+  "label": "Wall-Mounted Fiber ONT Modem Box",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.18,
+    0.08
+  ],
+  "materials": [
+    {
+      "color": "#202328",
+      "roughness": 0.4,
+      "metalness": 0.1,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#22ee66",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22ee66",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "partColors": [
+        "#202328",
+        "#22ee66"
+      ]
+    },
+    {
+      "name": "white",
+      "partColors": [
+        "#eceae4",
+        "#33aaff"
+      ]
+    },
+    {
+      "name": "grey",
+      "partColors": [
+        "#585e68",
+        "#22ee66"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.008,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.05,
+        0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.007,
+        0.14
+      ],
+      "pos": [
+        -0.08,
+        0.11,
+        -0.02
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.007,
+        0.14
+      ],
+      "pos": [
+        0.08,
+        0.11,
+        -0.02
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.01,
+        0.13,
+        0.01
+      ],
+      "pos": [
+        -0.08,
+        0.1,
+        -0.02
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Wall-mounted JioFiber/Airtel Xstream fiber modem box."
+}

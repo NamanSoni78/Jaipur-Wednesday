@@ -1,0 +1,151 @@
+{
+  "id": "decor.cooling.ac_remote_cradle",
+  "label": "Split AC Remote in Wall Cradle",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "cooling",
+    "class:default"
+  ],
+  "bbox": [
+    0.08,
+    0.17,
+    0.05
+  ],
+  "materials": [
+    {
+      "color": "#f0eee8",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#8aa498",
+      "roughness": 0.2,
+      "metalness": 0.0
+    },
+    {
+      "color": "#3a424a",
+      "roughness": 0.4,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "white",
+      "partColors": [
+        "#f0eee8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory",
+      "partColors": [
+        "#e2dac6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver",
+      "partColors": [
+        "#c4c8ce",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.095,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.048,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.145,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.088,
+        0.004
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.04,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.125,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.042,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.072,
+        0.015
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.16,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.16,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Wall-mounted plastic cradle holding split-AC LCD remote control."
+}

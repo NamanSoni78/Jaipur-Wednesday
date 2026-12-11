@@ -1,0 +1,144 @@
+{
+  "id": "decor.tableware.thermos_vintage",
+  "label": "Vintage Chrome & Colored Chai Thermos Flask",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "tableware",
+    "kitchen",
+    "class:default"
+  ],
+  "bbox": [
+    0.16,
+    0.34,
+    0.14
+  ],
+  "materials": [
+    {
+      "color": "#2e7880",
+      "roughness": 0.35,
+      "metalness": 0.35,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#d4d8de",
+      "roughness": 0.2,
+      "metalness": 0.92,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#e6e0d4",
+      "roughness": 0.38,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "retro_teal",
+      "partColors": [
+        "#2e7880",
+        null,
+        "#ece6d4"
+      ]
+    },
+    {
+      "name": "retro_red",
+      "partColors": [
+        "#9e2c2c",
+        null,
+        "#ece6d4"
+      ]
+    },
+    {
+      "name": "retro_mustard",
+      "partColors": [
+        "#c9922c",
+        null,
+        "#ece6d4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.052,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.052,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.275,
+        0
+      ],
+      "seg": 12,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.14,
+        0.018
+      ],
+      "pos": [
+        0.066,
+        0.14,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.052,
+        0.31
+      ],
+      "pos": [
+        0,
+        0.155,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.052,
+        0.31
+      ],
+      "pos": [
+        0,
+        0.155,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Eagle-style insulated glass-lined chai thermos with side handle and cup lid."
+}

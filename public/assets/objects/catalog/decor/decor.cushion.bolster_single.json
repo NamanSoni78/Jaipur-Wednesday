@@ -1,0 +1,141 @@
+{
+  "id": "decor.cushion.bolster_single",
+  "label": "Rajasthani Brocade Bolster Pillow (Masand)",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "textiles",
+    "cushion",
+    "class:default"
+  ],
+  "bbox": [
+    0.62,
+    0.22,
+    0.22
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "tex": "decor/fabric_brocade_a"
+    },
+    {
+      "color": "#d9a521",
+      "roughness": 0.85,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "maroon_gold",
+      "partColors": [
+        "#ffffff",
+        "#d9a521"
+      ]
+    },
+    {
+      "name": "indigo_gold",
+      "partColors": [
+        "#6884b0",
+        "#d9a521"
+      ]
+    },
+    {
+      "name": "teal_gold",
+      "partColors": [
+        "#589698",
+        "#d9a521"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e294a8",
+        "#d9a521"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.095,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.04,
+        0.05
+      ],
+      "pos": [
+        -0.28,
+        0.095,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.095,
+        0.56
+      ],
+      "pos": [
+        0,
+        0.095,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.18,
+        0.198
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Traditional Indian cylindrical diwan bolster (masand/gao-takiya, 60x20cm) with gold tassels."
+}

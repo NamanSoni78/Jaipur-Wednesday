@@ -1,0 +1,308 @@
+{
+  "id": "decor.diya.akhand_jyoti",
+  "label": "Brass Akhand Jyoti Oil Lamp with Glass Chimney",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "diya",
+    "puja",
+    "brass",
+    "akhand_jyoti",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.132,
+    0.2435,
+    0.132
+  ],
+  "materials": [
+    {
+      "color": "#d4a843",
+      "roughness": 0.34,
+      "metalness": 0.86,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#f4f8fa",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.34,
+      "side": "double"
+    },
+    {
+      "color": "#ffdd77",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9422",
+      "emissiveIntensity": 3.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "polished_brass",
+      "partColors": [
+        "#d4a843",
+        "#f4f8fa",
+        null
+      ]
+    },
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#a88234",
+        "#f0f4f2",
+        null
+      ]
+    },
+    {
+      "name": "copper_finish",
+      "partColors": [
+        "#b86b42",
+        "#f6f2ea",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.05,
+          0.012
+        ],
+        [
+          0.022,
+          0.026
+        ],
+        [
+          0.058,
+          0.042
+        ],
+        [
+          0.062,
+          0.062
+        ],
+        [
+          0.048,
+          0.068
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 16
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        0.13
+      ],
+      "pos": [
+        0,
+        0.132,
+        0
+      ],
+      "mat": 1,
+      "seg": 16,
+      "capped": false
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.048,
+          0.0
+        ],
+        [
+          0.05,
+          0.012
+        ],
+        [
+          0.032,
+          0.026
+        ],
+        [
+          0.008,
+          0.038
+        ]
+      ],
+      "pos": [
+        0,
+        0.195,
+        0
+      ],
+      "mat": 0,
+      "seg": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.106,
+        0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "pos": [
+        0,
+        0.092,
+        0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.052,
+        0.065
+      ],
+      "pos": [
+        0,
+        0.0325,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        0.13
+      ],
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "mat": 1,
+      "seg": 10,
+      "capped": false
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.048,
+        0.038
+      ],
+      "pos": [
+        0,
+        0.214,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.105,
+        0
+      ],
+      "mat": 2,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.054,
+        0.065
+      ],
+      "pos": [
+        0,
+        0.0325,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.044,
+        0.044,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.135,
+        0
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.048,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.22,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.11,
+      0.0
+    ]
+  },
+  "notes": "Traditional Indian brass Akhand Jyoti (eternal flame) puja lamp (~24 cm tall) with borosilicate glass wind-chimney and vented brass crown."
+}

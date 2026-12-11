@@ -1,0 +1,380 @@
+{
+  "id": "decor.cooling.desert_cooler_rusted",
+  "label": "Weathered Rusted Desert Air Cooler on Trolley",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "cooling",
+    "class:detail"
+  ],
+  "bbox": [
+    0.68,
+    1.24,
+    0.64
+  ],
+  "materials": [
+    {
+      "color": "#7e6a56",
+      "roughness": 0.65,
+      "metalness": 0.55,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/cooler_pad_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.5,
+      "tex": "decor/fan_grille_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.55,
+      "metalness": 0.3,
+      "tex": "decor/plastic_dark_elec"
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_grey",
+      "partColors": [
+        "#9aa2a8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cream_painted",
+      "partColors": [
+        "#dfd8c4",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_teal",
+      "partColors": [
+        "#4c7c82",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#8c6852",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.6528,
+        0.96,
+        0.6016
+      ],
+      "pos": [
+        0,
+        0.76,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4992,
+        0.6144
+      ],
+      "pos": [
+        -0.3298,
+        0.8368,
+        0
+      ],
+      "rot": [
+        0,
+        -90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4992,
+        0.6144
+      ],
+      "pos": [
+        0.3298,
+        0.8368,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.544,
+        0.6144
+      ],
+      "pos": [
+        0,
+        0.8368,
+        -0.304
+      ],
+      "rot": [
+        0,
+        180,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4488,
+        0.4992,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.8944,
+        0.2976
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4216,
+        0.4608
+      ],
+      "pos": [
+        0,
+        0.8944,
+        0.3059
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1632,
+        0.04,
+        0.015
+      ],
+      "pos": [
+        -0.1904,
+        0.4336,
+        0.3021
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.02
+      ],
+      "pos": [
+        0.1496,
+        0.4336,
+        0.304
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.02
+      ],
+      "pos": [
+        0.2312,
+        0.4336,
+        0.304
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.23,
+        0.03
+      ],
+      "pos": [
+        -0.2992,
+        0.165,
+        0.2688
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.23,
+        0.03
+      ],
+      "pos": [
+        -0.2992,
+        0.165,
+        -0.2688
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6256,
+        0.025,
+        0.5632
+      ],
+      "pos": [
+        0,
+        0.268,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        -0.2992,
+        0.025,
+        0.2688
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        -0.2992,
+        0.025,
+        -0.2688
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.6528,
+        0.96,
+        0.6016
+      ],
+      "pos": [
+        0,
+        0.76,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4216,
+        0.4608
+      ],
+      "pos": [
+        0,
+        0.8944,
+        0.3059
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.612,
+        0.28,
+        0.5504
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.6528,
+        1.24,
+        0.6016
+      ],
+      "pos": [
+        0,
+        0.62,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Heavily weathered multi-summer desert cooler with mineral water-scale patina and rusted sheet-metal panels."
+}

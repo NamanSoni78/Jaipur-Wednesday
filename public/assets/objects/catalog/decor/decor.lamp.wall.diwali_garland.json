@@ -1,0 +1,292 @@
+{
+  "id": "decor.lamp.wall.diwali_garland",
+  "label": "Horizontal Diwali String Fairy Lights Garland",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "festive",
+    "diwali",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    1.918,
+    0.35,
+    0.128
+  ],
+  "materials": [
+    {
+      "color": "#262422",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ffe9a6",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "tex": "decor/fairy_lights_cutout",
+      "emissive": "#ffba42",
+      "emissiveIntensity": 3.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#ffe288",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffb22c",
+      "emissiveIntensity": 3.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "diwali_gold",
+      "partColors": [
+        "#262422",
+        "#ffe9a6",
+        "#ffe288"
+      ]
+    },
+    {
+      "name": "marigold_amber",
+      "partColors": [
+        "#262422",
+        "#ffbe62",
+        "#ffa228"
+      ]
+    },
+    {
+      "name": "multicolor_pink",
+      "partColors": [
+        "#262422",
+        "#ffc0d8",
+        "#ff84b2"
+      ]
+    },
+    {
+      "name": "cool_white",
+      "partColors": [
+        "#d8d8d4",
+        "#e8f4ff",
+        "#d8ecff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.95,
+          0.34,
+          0.01
+        ],
+        [
+          -0.48,
+          0.2,
+          0.015
+        ],
+        [
+          0.0,
+          0.32,
+          0.01
+        ],
+        [
+          0.48,
+          0.2,
+          0.015
+        ],
+        [
+          0.95,
+          0.34,
+          0.01
+        ]
+      ],
+      "r": 0.004,
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.95,
+        0.3
+      ],
+      "pos": [
+        -0.48,
+        0.18,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.95,
+        0.3
+      ],
+      "pos": [
+        0.48,
+        0.18,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        -0.75,
+        0.24,
+        0.022
+      ],
+      "mat": 2,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        -0.5,
+        0.1865,
+        0.022
+      ],
+      "mat": 2,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        -0.25,
+        0.1915,
+        0.022
+      ],
+      "mat": 2,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.2305,
+        0.022
+      ],
+      "mat": 2,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        0.25,
+        0.1829,
+        0.022
+      ],
+      "mat": 2,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        0.5,
+        0.1977,
+        0.022
+      ],
+      "mat": 2,
+      "seg": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "pos": [
+        0.75,
+        0.2213,
+        0.022
+      ],
+      "mat": 2,
+      "seg": 4
+    }
+  ],
+  "lod1": [
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.95,
+          0.34,
+          0.01
+        ],
+        [
+          0.0,
+          0.22,
+          0.015
+        ],
+        [
+          0.95,
+          0.34,
+          0.01
+        ]
+      ],
+      "r": 0.004,
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.9,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.02
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.22,
+      0.06
+    ]
+  },
+  "notes": "Horizontal swagged Diwali jhalar fairy-light garland (~1.9 m wide) hung over doorways, balconies, and living-room walls."
+}

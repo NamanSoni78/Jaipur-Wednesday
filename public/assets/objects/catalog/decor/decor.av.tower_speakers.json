@@ -1,0 +1,207 @@
+{
+  "id": "decor.av.tower_speakers",
+  "label": "Floor-Standing Wooden Stereo Tower Pair",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "audio",
+    "class:detail"
+  ],
+  "bbox": [
+    0.76,
+    0.92,
+    0.3
+  ],
+  "materials": [
+    {
+      "color": "#5a3820",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#1e2024",
+      "roughness": 0.5,
+      "metalness": 0.1,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#a89052",
+      "roughness": 0.3,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham",
+      "partColors": [
+        "#5a3820",
+        "#1e2024",
+        "#a89052"
+      ]
+    },
+    {
+      "name": "ebony",
+      "partColors": [
+        "#242220",
+        "#16181c",
+        "#b8bec6"
+      ]
+    },
+    {
+      "name": "teak",
+      "partColors": [
+        "#8a5832",
+        "#222428",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.88,
+        0.26
+      ],
+      "pos": [
+        -0.26,
+        0.46,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.025,
+        0.28
+      ],
+      "pos": [
+        -0.26,
+        0.0125,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.012
+      ],
+      "pos": [
+        -0.26,
+        0.68,
+        0.13
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.012
+      ],
+      "pos": [
+        -0.26,
+        0.44,
+        0.13
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.012
+      ],
+      "pos": [
+        -0.26,
+        0.82,
+        0.13
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.9,
+        0.26
+      ],
+      "pos": [
+        -0.26,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.56,
+        0.02
+      ],
+      "pos": [
+        -0.26,
+        0.56,
+        0.132
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.9,
+        0.26
+      ],
+      "pos": [
+        -0.26,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "notes": "Pair of 92cm floor-standing hi-fi wooden stereo speakers with dual drivers and gold tweeter."
+}

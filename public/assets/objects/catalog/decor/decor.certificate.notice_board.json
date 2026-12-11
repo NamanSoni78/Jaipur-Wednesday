@@ -1,0 +1,470 @@
+{
+  "id": "decor.certificate.notice_board",
+  "label": "Laminated Wall Notice Board",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "certificate",
+    "wall",
+    "office",
+    "commercial",
+    "school",
+    "class:detail"
+  ],
+  "bbox": [
+    0.924,
+    0.684,
+    0.09
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#bfc4ca",
+      "roughness": 0.28,
+      "metalness": 0.88
+    },
+    {
+      "tex": "samples/fabric_weave_a",
+      "color": "#2b5e4a",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/certificate_diploma",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#f4efe4",
+      "roughness": 0.72,
+      "metalness": 0.04
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#d4322c",
+      "roughness": 0.72,
+      "metalness": 0.04
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#e0a624",
+      "roughness": 0.72,
+      "metalness": 0.04
+    }
+  ],
+  "variants": [
+    {
+      "name": "green_felt",
+      "partColors": [
+        "#bfc4ca",
+        "#2b5e4a",
+        null,
+        "#f4efe4",
+        "#d4322c",
+        "#e0a624"
+      ]
+    },
+    {
+      "name": "blue_felt",
+      "partColors": [
+        "#bfc4ca",
+        "#2b4d78",
+        null,
+        "#f4efe4",
+        "#d4322c",
+        "#e0a624"
+      ]
+    },
+    {
+      "name": "maroon_felt",
+      "partColors": [
+        "#c8a23c",
+        "#78222a",
+        null,
+        "#f4efe4",
+        "#e0a624",
+        "#f0e8d8"
+      ]
+    },
+    {
+      "name": "cork_board",
+      "partColors": [
+        "#8c5b34",
+        "#b88a58",
+        null,
+        "#f4efe4",
+        "#d4322c",
+        "#2b5280"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.9096,
+        0.6696,
+        0.0126
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.0077
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.68,
+        0.028
+      ],
+      "pos": [
+        -0.447,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.868,
+        0.026,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.667,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.868,
+        0.026,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.628
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0006
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.22,
+        0.004
+      ],
+      "pos": [
+        -0.24,
+        0.46,
+        0.004
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        -0.24,
+        0.554,
+        0.01
+      ],
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.2,
+        0.004
+      ],
+      "pos": [
+        0.04,
+        0.47,
+        0.004
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        0.04,
+        0.554,
+        0.01
+      ],
+      "seg": 4,
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.24,
+        0.004
+      ],
+      "pos": [
+        0.28,
+        0.45,
+        0.004
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        0.28,
+        0.554,
+        0.01
+      ],
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.2,
+        0.004
+      ],
+      "pos": [
+        -0.14,
+        0.19,
+        0.004
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.008
+      ],
+      "pos": [
+        -0.14,
+        0.274,
+        0.01
+      ],
+      "seg": 4,
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.016,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.022
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.9096,
+        0.6696,
+        0.0126
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.0077
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.68,
+        0.028
+      ],
+      "pos": [
+        -0.447,
+        0.34,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.868,
+        0.026,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.667,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.868,
+        0.026,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.628
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0006
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.22,
+        0.004
+      ],
+      "pos": [
+        -0.24,
+        0.46,
+        0.004
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.2,
+        0.004
+      ],
+      "pos": [
+        0.04,
+        0.47,
+        0.004
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.24,
+        0.004
+      ],
+      "pos": [
+        0.28,
+        0.45,
+        0.004
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.2,
+        0.004
+      ],
+      "pos": [
+        -0.14,
+        0.19,
+        0.004
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.86,
+        0.016,
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.012,
+        0.022
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.68,
+        0.0238
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.868,
+        0.628
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.012
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Office/clinic/coaching-center wall notice board (92x68cm) with anodized aluminum frame, felt pinboard surface, lower tray, and 4 pinned laminated notices."
+}

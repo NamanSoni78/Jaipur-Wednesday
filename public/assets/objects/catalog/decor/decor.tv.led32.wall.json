@@ -1,0 +1,231 @@
+{
+  "id": "decor.tv.led32.wall",
+  "label": "32-Inch Wall-Mounted LED TV",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "tv",
+    "class:default"
+  ],
+  "bbox": [
+    0.73,
+    0.43,
+    0.11
+  ],
+  "materials": [
+    {
+      "color": "#1b1e22",
+      "roughness": 0.38,
+      "metalness": 0.15,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.1,
+      "metalness": 0.05,
+      "tex": "decor/tv_screen_off"
+    },
+    {
+      "color": "#4a5058",
+      "roughness": 0.35,
+      "metalness": 0.75,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#22dd55",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd55",
+      "emissiveIntensity": 1.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#1b1e22",
+        null,
+        "#4a5058",
+        null
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        "#333840",
+        null,
+        "#7a8088",
+        null
+      ]
+    },
+    {
+      "name": "champagne_bezel",
+      "partColors": [
+        "#3e3932",
+        null,
+        "#b8a278",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.43,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.215,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5402,
+        0.2666,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.1892,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.694,
+        0.386
+      ],
+      "pos": [
+        0,
+        0.219,
+        0.039
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.014,
+        0.038
+      ],
+      "pos": [
+        0,
+        0.007,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2628,
+        0.1462,
+        0.068
+      ],
+      "pos": [
+        0,
+        0.215,
+        -0.021
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.3066,
+        0.008,
+        0.038
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.43,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.215,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.69,
+        0.385
+      ],
+      "pos": [
+        0,
+        0.215,
+        0.044
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.219,
+        0.129,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.215,
+        -0.0275
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.43,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.215,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.69,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.215,
+        0.047
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "32-inch LED TV on steel VESA wall bracket (11cm depth from wall)."
+}

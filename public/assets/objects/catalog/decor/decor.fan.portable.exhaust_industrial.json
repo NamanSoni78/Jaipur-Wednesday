@@ -1,0 +1,380 @@
+{
+  "id": "decor.fan.portable.exhaust_industrial",
+  "label": "Heavy-Duty Industrial Metal Exhaust Fan",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "fan",
+    "portable_fan",
+    "exhaust_fan",
+    "industrial",
+    "workshop",
+    "class:detail"
+  ],
+  "bbox": [
+    0.468,
+    0.466,
+    0.3
+  ],
+  "materials": [
+    {
+      "color": "#5e483c",
+      "roughness": 0.8,
+      "metalness": 0.6,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#6a7074",
+      "roughness": 0.72,
+      "metalness": 0.65,
+      "tex": "decor/metal_dusty_fan"
+    },
+    {
+      "color": "#787c80",
+      "roughness": 0.45,
+      "metalness": 0.6,
+      "tex": "decor/fan_grille_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#5e483c",
+        "#6a7074",
+        "#787c80"
+      ]
+    },
+    {
+      "name": "workshop_blue",
+      "partColors": [
+        "#3a5468",
+        "#506a7c",
+        "#78848c"
+      ]
+    },
+    {
+      "name": "rusted_iron",
+      "partColors": [
+        "#784630",
+        "#684a3c",
+        "#705c52"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.46,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.195,
+        0.195,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.075
+      ],
+      "mat": 1,
+      "seg": 16,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.08
+      ],
+      "mat": 0,
+      "seg": 12,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.008
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.018,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.38,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.135,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.335,
+        0.11
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        20,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.135,
+        0.007
+      ],
+      "pos": [
+        0.0909,
+        0.2825,
+        0.11
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        20,
+        -60
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.135,
+        0.007
+      ],
+      "pos": [
+        0.0909,
+        0.1775,
+        0.11
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        20,
+        -120
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.135,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.11
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        20,
+        -180
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.135,
+        0.007
+      ],
+      "pos": [
+        -0.0909,
+        0.1775,
+        0.11
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        20,
+        -240
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.135,
+        0.007
+      ],
+      "pos": [
+        -0.0909,
+        0.2825,
+        0.11
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        20,
+        -300
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.46,
+        0.028
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.195,
+        0.195,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.075
+      ],
+      "mat": 1,
+      "seg": 10,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.08
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.146
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.46,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.075
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.38,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.23,
+        0.146
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Large 450 mm (18 in) industrial 6-blade heavy-gauge steel exhaust fan for Jaipur dhaba kitchens, sweet shops, and factories."
+}

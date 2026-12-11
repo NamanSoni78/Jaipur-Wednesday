@@ -1,0 +1,140 @@
+{
+  "id": "decor.appliance.induction_plate",
+  "label": "Single-Burner Induction Cooktop",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "appliance",
+    "kitchen",
+    "class:default"
+  ],
+  "bbox": [
+    0.3,
+    0.065,
+    0.37
+  ],
+  "materials": [
+    {
+      "color": "#1c1f24",
+      "roughness": 0.38,
+      "metalness": 0.1,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.12,
+      "metalness": 0.05,
+      "tex": "decor/induction_top"
+    }
+  ],
+  "variants": [
+    {
+      "name": "black",
+      "partColors": [
+        "#1c1f24",
+        null
+      ]
+    },
+    {
+      "name": "charcoal_red",
+      "partColors": [
+        "#4a2024",
+        null
+      ]
+    },
+    {
+      "name": "silver_trim",
+      "partColors": [
+        "#7a8088",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.29,
+        0.055,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.032,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.061,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.29,
+        0.055,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.032,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.27,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.061,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.29,
+        0.06,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Prestige/Philips-style 1800W single-burner induction cooktop plate (30x6.5x37cm)."
+}

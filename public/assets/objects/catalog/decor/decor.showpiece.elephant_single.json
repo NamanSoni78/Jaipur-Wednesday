@@ -1,0 +1,197 @@
+{
+  "id": "decor.showpiece.elephant_single",
+  "label": "Caparisoned Rajasthani Brass Elephant",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "showpiece",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.28,
+    0.19,
+    0.14
+  ],
+  "materials": [
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#a82c2c",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/fabric_brocade_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "brass_red",
+      "partColors": [
+        "#c9a227",
+        "#a82c2c"
+      ]
+    },
+    {
+      "name": "teak_gold",
+      "partColors": [
+        "#6b4428",
+        "#d9a521"
+      ]
+    },
+    {
+      "name": "marble_blue",
+      "partColors": [
+        "#f2eee4",
+        "#2b5896"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.02,
+        0.086
+      ],
+      "pos": [
+        0,
+        0.15,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        0.065
+      ],
+      "pos": [
+        -0.045,
+        0.032,
+        0.026
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        0.065
+      ],
+      "pos": [
+        -0.045,
+        0.032,
+        -0.026
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.045
+      ],
+      "pos": [
+        0.08,
+        0.125,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.016,
+        0.08
+      ],
+      "pos": [
+        0.12,
+        0.1,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        32
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.055,
+        0.045
+      ],
+      "pos": [
+        0.072,
+        0.125,
+        -0.046
+      ],
+      "mat": 0,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.15,
+        0.09
+      ],
+      "pos": [
+        0.02,
+        0.08,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.15,
+        0.09
+      ],
+      "pos": [
+        0.02,
+        0.08,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Jaipur showcase caparisoned elephant figurine with trunk raised for good luck."
+}

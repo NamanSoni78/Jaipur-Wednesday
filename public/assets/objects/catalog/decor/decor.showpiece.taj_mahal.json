@@ -1,0 +1,207 @@
+{
+  "id": "decor.showpiece.taj_mahal",
+  "label": "Taj Mahal Marble Miniature Souvenir",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "showpiece",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    0.2,
+    0.24
+  ],
+  "materials": [
+    {
+      "color": "#f6f3ec",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "tex": "decor/marble_makrana_a"
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.4,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_marble",
+      "partColors": [
+        "#f6f3ec",
+        "#26292e"
+      ]
+    },
+    {
+      "name": "ivory_wood",
+      "partColors": [
+        "#efe6d0",
+        "#684226"
+      ]
+    },
+    {
+      "name": "gold_tint",
+      "partColors": [
+        "#e8d298",
+        "#26292e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.025,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.0125,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.02,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.065,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.042,
+          0.0
+        ],
+        [
+          0.046,
+          0.025
+        ],
+        [
+          0.026,
+          0.055
+        ],
+        [
+          0.005,
+          0.072
+        ],
+        [
+          0.0,
+          0.082
+        ]
+      ],
+      "pos": [
+        0,
+        0.105,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.01,
+        0.1
+      ],
+      "pos": [
+        -0.082,
+        0.095,
+        0.082
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.01,
+        0.1
+      ],
+      "pos": [
+        -0.082,
+        0.095,
+        -0.082
+      ],
+      "seg": 6,
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.09,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.045,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.135,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.16,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Every Indian showcase's iconic Agra marble Taj Mahal souvenir (22x20x22cm)."
+}

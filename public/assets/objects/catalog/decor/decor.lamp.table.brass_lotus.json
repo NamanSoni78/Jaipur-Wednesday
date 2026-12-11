@@ -1,0 +1,374 @@
+{
+  "id": "decor.lamp.table.brass_lotus",
+  "label": "Brass Lotus Base Table Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "table_lamp",
+    "brass",
+    "lotus",
+    "heritage",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.304,
+    0.5035,
+    0.304
+  ],
+  "materials": [
+    {
+      "color": "#d4a843",
+      "roughness": 0.34,
+      "metalness": 0.86,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#f8efe0",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "decor/lampshade_linen_a",
+      "emissive": "#ffcf82",
+      "emissiveIntensity": 0.55,
+      "side": "double"
+    },
+    {
+      "color": "#fff4d6",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffcf70",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "golden_lotus",
+      "partColors": [
+        "#d4a843",
+        "#f8efe0",
+        null
+      ]
+    },
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#a88234",
+        "#efe0c4",
+        null
+      ]
+    },
+    {
+      "name": "marigold_shade",
+      "partColors": [
+        "#d4a843",
+        "#e8b24c",
+        null
+      ]
+    },
+    {
+      "name": "rose_silk",
+      "partColors": [
+        "#cfa340",
+        "#e6a8b4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.085,
+          0.0
+        ],
+        [
+          0.075,
+          0.02
+        ],
+        [
+          0.038,
+          0.045
+        ],
+        [
+          0.06,
+          0.095
+        ],
+        [
+          0.028,
+          0.14
+        ],
+        [
+          0.018,
+          0.23
+        ],
+        [
+          0.026,
+          0.26
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 14
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.068,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        0.055
+      ],
+      "mat": 0,
+      "rot": [
+        26,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.068,
+        0.008
+      ],
+      "pos": [
+        0.0476,
+        0.068,
+        0.0275
+      ],
+      "mat": 0,
+      "rot": [
+        26,
+        60,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.068,
+        0.008
+      ],
+      "pos": [
+        0.0476,
+        0.068,
+        -0.0275
+      ],
+      "mat": 0,
+      "rot": [
+        26,
+        120,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.068,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        -0.055
+      ],
+      "mat": 0,
+      "rot": [
+        26,
+        180,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.068,
+        0.008
+      ],
+      "pos": [
+        -0.0476,
+        0.068,
+        -0.0275
+      ],
+      "mat": 0,
+      "rot": [
+        26,
+        240,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        0.068,
+        0.008
+      ],
+      "pos": [
+        -0.0476,
+        0.068,
+        0.0275
+      ],
+      "mat": 0,
+      "rot": [
+        26,
+        300,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.148,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "mat": 1,
+      "seg": 16,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.028
+      ],
+      "pos": [
+        0,
+        0.34,
+        0
+      ],
+      "mat": 2,
+      "seg": 8
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.035
+      ],
+      "pos": [
+        0,
+        0.48,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.085,
+          0.0
+        ],
+        [
+          0.06,
+          0.08
+        ],
+        [
+          0.02,
+          0.25
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.148,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "mat": 1,
+      "seg": 10,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        0,
+        0.34,
+        0
+      ],
+      "mat": 2,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.082,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.13,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.148,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.36,
+        0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.34,
+      0.0
+    ]
+  },
+  "notes": "Rajasthani cast-brass lotus-petal pedestal table lamp (~50 cm tall) with sculpted open petals and warm silk-linen drum shade."
+}

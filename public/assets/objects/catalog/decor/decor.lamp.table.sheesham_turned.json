@@ -1,0 +1,247 @@
+{
+  "id": "decor.lamp.table.sheesham_turned",
+  "label": "Turned Sheesham Wood Table Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "table_lamp",
+    "wood",
+    "sheesham",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.298,
+    0.496,
+    0.298
+  ],
+  "materials": [
+    {
+      "color": "#8a5a36",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#efe3cb",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "decor/lampshade_linen_a",
+      "emissive": "#ffcf82",
+      "emissiveIntensity": 0.55,
+      "side": "double"
+    },
+    {
+      "color": "#fff4d6",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffcf70",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham_dark",
+      "partColors": [
+        "#784a2a",
+        "#efe3cb",
+        null
+      ]
+    },
+    {
+      "name": "honey_teak",
+      "partColors": [
+        "#a86f3e",
+        "#f7eedc",
+        null
+      ]
+    },
+    {
+      "name": "walnut_stain",
+      "partColors": [
+        "#4f3220",
+        "#e6d3b3",
+        null
+      ]
+    },
+    {
+      "name": "mustard_shade",
+      "partColors": [
+        "#784a2a",
+        "#d9a94e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.025,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.0125,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.032,
+          0.05
+        ],
+        [
+          0.05,
+          0.12
+        ],
+        [
+          0.025,
+          0.19
+        ],
+        [
+          0.035,
+          0.25
+        ],
+        [
+          0.02,
+          0.29
+        ]
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.145,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "mat": 1,
+      "seg": 12,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        0,
+        0.37,
+        0
+      ],
+      "mat": 2,
+      "seg": 6
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.025,
+        0.15
+      ],
+      "pos": [
+        0,
+        0.0125,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.048,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.165,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.145,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "mat": 1,
+      "seg": 8,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.06,
+        0.29
+      ],
+      "pos": [
+        0,
+        0.145,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.145,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.39,
+        0
+      ],
+      "mat": 1,
+      "seg": 6,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.37,
+      0.0
+    ]
+  },
+  "notes": "Jodhpur/Jaipur lathe-turned sheesham wood bedside lamp (~49 cm tall) on square stepped timber base with textured khadi shade."
+}

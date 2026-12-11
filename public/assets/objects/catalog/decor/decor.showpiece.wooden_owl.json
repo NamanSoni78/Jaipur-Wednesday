@@ -1,0 +1,148 @@
+{
+  "id": "decor.showpiece.wooden_owl",
+  "label": "Carved Wooden Owl Figurine",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "devotional",
+    "class:default"
+  ],
+  "bbox": [
+    0.12,
+    0.18,
+    0.12
+  ],
+  "materials": [
+    {
+      "color": "#7a4e2c",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#b83228",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ffbb44",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9922",
+      "emissiveIntensity": 2.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "sheesham",
+      "partColors": [
+        "#7a4e2c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "white_ceramic",
+      "partColors": [
+        "#ece8dc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "blue_pottery",
+      "partColors": [
+        "#3a72a8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.04,
+          0.0
+        ],
+        [
+          0.054,
+          0.06
+        ],
+        [
+          0.048,
+          0.13
+        ],
+        [
+          0.044,
+          0.165
+        ],
+        [
+          0.0,
+          0.175
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.04,
+          0.0
+        ],
+        [
+          0.054,
+          0.06
+        ],
+        [
+          0.048,
+          0.13
+        ],
+        [
+          0.044,
+          0.165
+        ],
+        [
+          0.0,
+          0.175
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 7,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.0504,
+        0.054,
+        0.162
+      ],
+      "pos": [
+        0,
+        0.081,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Hand-carved wooden owl showcase ornament."
+}

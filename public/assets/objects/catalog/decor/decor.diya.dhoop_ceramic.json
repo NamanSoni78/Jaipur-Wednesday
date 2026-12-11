@@ -1,0 +1,207 @@
+{
+  "id": "decor.diya.dhoop_ceramic",
+  "label": "Jaipur Ceramic Dhoop Cone Holder",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "diya",
+    "puja",
+    "blue_pottery",
+    "incense",
+    "class:default"
+  ],
+  "bbox": [
+    0.128,
+    0.065,
+    0.128
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0.0,
+      "tex": "decor/ceramic_blue_jaipur"
+    },
+    {
+      "color": "#543a28",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff6a22",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff3b10",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "blue_pottery",
+      "partColors": [
+        "#ffffff",
+        "#543a28",
+        null
+      ]
+    },
+    {
+      "name": "turquoise_ceramic",
+      "partColors": [
+        "#bceef2",
+        "#543a28",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_glaze",
+      "partColors": [
+        "#d68662",
+        "#4a3222",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.038,
+          0.0
+        ],
+        [
+          0.055,
+          0.008
+        ],
+        [
+          0.06,
+          0.02
+        ],
+        [
+          0.052,
+          0.024
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.022,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.018,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.04,
+        0
+      ],
+      "mat": 1,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.004
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "mat": 2,
+      "seg": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.042,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.038,
+        0
+      ],
+      "mat": 1,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.042,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.011,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.012,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.038,
+        0
+      ],
+      "mat": 1,
+      "seg": 4
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.056,
+      0.0
+    ]
+  },
+  "notes": "Glazed Jaipur blue-pottery dhoop cone saucer (~12 cm diameter) holding a smoldering Guggal/Loban dhoop cone."
+}

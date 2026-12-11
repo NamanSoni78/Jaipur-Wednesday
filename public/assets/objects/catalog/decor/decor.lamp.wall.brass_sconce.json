@@ -1,0 +1,249 @@
+{
+  "id": "decor.lamp.wall.brass_sconce",
+  "label": "Brass Wall Sconce with Frosted Glass Cup",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "sconce",
+    "brass",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.152,
+    0.269,
+    0.412
+  ],
+  "materials": [
+    {
+      "color": "#cfa340",
+      "roughness": 0.34,
+      "metalness": 0.86,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#fff7e8",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffd082",
+      "emissiveIntensity": 2.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#cfa340",
+        "#fff7e8"
+      ]
+    },
+    {
+      "name": "burnished_copper",
+      "partColors": [
+        "#b86c44",
+        "#fff4e0"
+      ]
+    },
+    {
+      "name": "aged_bronze",
+      "partColors": [
+        "#7e5f36",
+        "#ffefd4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.058,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.01
+      ],
+      "mat": 0,
+      "seg": 12,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0,
+          0.12,
+          0.02
+        ],
+        [
+          0,
+          0.09,
+          0.09
+        ],
+        [
+          0,
+          0.12,
+          0.13
+        ]
+      ],
+      "r": 0.008,
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.02,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.13,
+        0.13
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.025,
+          0.0
+        ],
+        [
+          0.052,
+          0.045
+        ],
+        [
+          0.062,
+          0.095
+        ],
+        [
+          0.072,
+          0.125
+        ]
+      ],
+      "pos": [
+        0,
+        0.138,
+        0.13
+      ],
+      "mat": 1,
+      "seg": 12
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.01
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.075
+      ],
+      "mat": 0,
+      "seg": 6,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.028,
+        0.125
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.13
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.12,
+        0.01
+      ],
+      "mat": 0,
+      "seg": 6,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.03,
+        0.125
+      ],
+      "pos": [
+        0,
+        0.2,
+        0.13
+      ],
+      "mat": 1,
+      "seg": 6
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.21,
+      0.13
+    ]
+  },
+  "notes": "Classic Rajasthani hotel/home brass wall sconce (~27 cm tall, 20 cm projection) with curved arm and frosted tulip glass cup."
+}

@@ -1,0 +1,221 @@
+{
+  "id": "decor.av.karaoke_speaker",
+  "label": "Trolley Party / Karaoke Speaker",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "audio",
+    "class:default"
+  ],
+  "bbox": [
+    0.32,
+    0.54,
+    0.26
+  ],
+  "materials": [
+    {
+      "color": "#22252a",
+      "roughness": 0.45,
+      "metalness": 0.15,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.2,
+      "tex": "decor/radio_front_a"
+    },
+    {
+      "color": "#b8bec6",
+      "roughness": 0.3,
+      "metalness": 0.85,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#ff44aa",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff44aa",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#22252a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver",
+      "partColors": [
+        "#8c929a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#5c3a22",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.49,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.255,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0384,
+        0.01,
+        0.0364
+      ],
+      "pos": [
+        -0.1216,
+        0.005,
+        0.0884
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0384,
+        0.01,
+        0.0364
+      ],
+      "pos": [
+        -0.1216,
+        0.005,
+        -0.0884
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2944,
+        0.4116
+      ],
+      "pos": [
+        0,
+        0.255,
+        0.131
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.01,
+        0.008
+      ],
+      "pos": [
+        0.1152,
+        0.25,
+        0.133
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.208,
+        0.012,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.532,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.036,
+        0.014
+      ],
+      "pos": [
+        -0.1024,
+        0.516,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.5,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.288,
+        0.4
+      ],
+      "pos": [
+        0,
+        0.25,
+        0.132
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.5,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Portable Indian party/trolley Bluetooth speaker with illuminated woofer ring."
+}

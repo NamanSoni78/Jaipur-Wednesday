@@ -1,0 +1,261 @@
+{
+  "id": "decor.av.turntable",
+  "label": "Vintage HMV / Philips Vinyl Turntable",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "audio",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.44,
+    0.14,
+    0.36
+  ],
+  "materials": [
+    {
+      "color": "#684226",
+      "roughness": 0.5,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#16181c",
+      "roughness": 0.22,
+      "metalness": 0.1,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#c8ccd0",
+      "roughness": 0.25,
+      "metalness": 0.9,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#b83028",
+      "roughness": 0.5,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_red",
+      "partColors": [
+        "#684226",
+        null,
+        null,
+        "#b83028"
+      ]
+    },
+    {
+      "name": "black_gold",
+      "partColors": [
+        "#222428",
+        null,
+        null,
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "walnut_teal",
+      "partColors": [
+        "#4c301c",
+        null,
+        null,
+        "#2e7880"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.075,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.048,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.014,
+        0.015
+      ],
+      "pos": [
+        -0.17,
+        0.0075,
+        0.13
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.014,
+        0.015
+      ],
+      "pos": [
+        -0.17,
+        0.0075,
+        -0.13
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        0.014
+      ],
+      "pos": [
+        -0.04,
+        0.094,
+        0
+      ],
+      "seg": 16,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.016
+      ],
+      "pos": [
+        -0.04,
+        0.095,
+        0
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.025,
+        0.032
+      ],
+      "pos": [
+        0.15,
+        0.1,
+        -0.1
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.21
+      ],
+      "pos": [
+        0.11,
+        0.115,
+        0.0
+      ],
+      "rot": [
+        90,
+        0,
+        22
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.08,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        0.016
+      ],
+      "pos": [
+        -0.04,
+        0.094,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.014,
+        0.2
+      ],
+      "pos": [
+        0.12,
+        0.11,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.085,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.018,
+        0.26
+      ],
+      "pos": [
+        -0.04,
+        0.095,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Classic Indian haveli/collector HMV Fiesta wooden vinyl turntable with 12-inch LP record and chrome tonearm."
+}

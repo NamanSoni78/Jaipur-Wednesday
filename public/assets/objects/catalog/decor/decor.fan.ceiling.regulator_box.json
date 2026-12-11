@@ -1,0 +1,208 @@
+{
+  "id": "decor.fan.ceiling.regulator_box",
+  "label": "Wall-Mounted Stepped Fan Regulator Box",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "fan",
+    "ceiling_fan",
+    "regulator",
+    "electrical",
+    "indian_home",
+    "class:default"
+  ],
+  "bbox": [
+    0.096,
+    0.1235,
+    0.146
+  ],
+  "materials": [
+    {
+      "color": "#ece7da",
+      "roughness": 0.48,
+      "metalness": 0.02,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#2c2e32",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#cfd6dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic_ivory",
+      "partColors": [
+        "#ece7da",
+        "#2c2e32",
+        "#cfd6dc"
+      ]
+    },
+    {
+      "name": "aged_cream",
+      "partColors": [
+        "#dcd2bc",
+        "#36302a",
+        "#b8b4ac"
+      ]
+    },
+    {
+      "name": "modular_white",
+      "partColors": [
+        "#f2f2ee",
+        "#3a3c40",
+        "#d4dae0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.088,
+        0.115,
+        0.042
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.021
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.072,
+        0.012,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.102,
+        0.044
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.026,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.052,
+        0.045
+      ],
+      "mat": 2,
+      "seg": 12,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.018,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.052,
+        0.056
+      ],
+      "mat": 0,
+      "seg": 10,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.006,
+        0.024,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.056,
+        0.064
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        -28
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.088,
+        0.115,
+        0.042
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.021
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.02,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.052,
+        0.052
+      ],
+      "mat": 1,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.088,
+        0.115,
+        0.058
+      ],
+      "pos": [
+        0,
+        0.06,
+        0.029
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Indian surface-mount 5-step rotary ceiling fan regulator box (~8.8 \u00d7 11.5 \u00d7 6.8 cm) with vented top slot and numbered step dial."
+}

@@ -1,0 +1,342 @@
+{
+  "id": "decor.fan.portable.exhaust_kitchen_metal",
+  "label": "Round Metal-Blade Kitchen Exhaust Fan",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "fan",
+    "portable_fan",
+    "exhaust_fan",
+    "kitchen",
+    "indian_home",
+    "class:detail"
+  ],
+  "bbox": [
+    0.328,
+    0.326,
+    0.204
+  ],
+  "materials": [
+    {
+      "color": "#7c7870",
+      "roughness": 0.72,
+      "metalness": 0.55,
+      "tex": "decor/metal_dusty_fan"
+    },
+    {
+      "color": "#5e4a3c",
+      "roughness": 0.78,
+      "metalness": 0.6,
+      "tex": "samples/rust_metal_a"
+    },
+    {
+      "color": "#8c8880",
+      "roughness": 0.45,
+      "metalness": 0.6,
+      "tex": "decor/fan_grille_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "grease_worn_grey",
+      "partColors": [
+        "#7c7870",
+        "#5e4a3c",
+        "#8c8880"
+      ]
+    },
+    {
+      "name": "painted_cream",
+      "partColors": [
+        "#c8bea8",
+        "#7a6856",
+        "#a8a296"
+      ]
+    },
+    {
+      "name": "dark_iron",
+      "partColors": [
+        "#444648",
+        "#3a322c",
+        "#66686a"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.32,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.065
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.095
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.05
+      ],
+      "mat": 0,
+      "seg": 16,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.075
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.055
+      ],
+      "mat": 1,
+      "seg": 12,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.006
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.012,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.26,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.095,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.232,
+        0.075
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        18,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.095,
+        0.005
+      ],
+      "pos": [
+        0.072,
+        0.16,
+        0.075
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        18,
+        -90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.095,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.088,
+        0.075
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        18,
+        -180
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.052,
+        0.095,
+        0.005
+      ],
+      "pos": [
+        -0.072,
+        0.16,
+        0.075
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        18,
+        -270
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.32,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.065
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.095
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.05
+      ],
+      "mat": 0,
+      "seg": 10,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.055
+      ],
+      "mat": 1,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.075
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.32,
+        0.095
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.26,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.098
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Heavy-duty 300 mm (12 in) Indian kitchen metal-blade exhaust fan mounted in a square painted steel frame with grease-patina finish."
+}

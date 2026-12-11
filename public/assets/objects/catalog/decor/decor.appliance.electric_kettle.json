@@ -1,0 +1,236 @@
+{
+  "id": "decor.appliance.electric_kettle",
+  "label": "Stainless Steel Electric Kettle",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "appliance",
+    "kitchen",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.24,
+    0.18
+  ],
+  "materials": [
+    {
+      "color": "#d2d6dc",
+      "roughness": 0.2,
+      "metalness": 0.92,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#202226",
+      "roughness": 0.45,
+      "metalness": 0.1,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ff4422",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff4422",
+      "emissiveIntensity": 2.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "steel_black",
+      "partColors": [
+        "#d2d6dc",
+        "#202226",
+        null
+      ]
+    },
+    {
+      "name": "matte_red",
+      "partColors": [
+        "#9e2a2a",
+        "#202226",
+        null
+      ]
+    },
+    {
+      "name": "cream",
+      "partColors": [
+        "#ebe4d2",
+        "#3a322c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.086,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.0125,
+        0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.115,
+        0
+      ],
+      "seg": 12,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.07,
+        0.026
+      ],
+      "pos": [
+        0,
+        0.218,
+        0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.13,
+        0.024
+      ],
+      "pos": [
+        0.095,
+        0.135,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0.08,
+        0.19,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0.08,
+        0.08,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.04
+      ],
+      "pos": [
+        -0.075,
+        0.185,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        55
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.01,
+        0.012
+      ],
+      "pos": [
+        0.086,
+        0.04,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.085,
+        0.21
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.12,
+        0.024
+      ],
+      "pos": [
+        0.09,
+        0.13,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.085,
+        0.22
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "1.5L brushed stainless-steel cordless electric kettle on 360-degree base."
+}

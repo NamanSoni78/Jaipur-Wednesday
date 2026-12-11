@@ -1,0 +1,413 @@
+{
+  "id": "decor.clock.teak_mantle",
+  "label": "Rectangular Teak Mantle Clock",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "clock",
+    "tabletop",
+    "heritage",
+    "living",
+    "class:default"
+  ],
+  "bbox": [
+    0.324,
+    0.213,
+    0.127
+  ],
+  "materials": [
+    {
+      "tex": "samples/teak_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.68,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/brass_hammered_a",
+      "color": "#cfa235",
+      "roughness": 0.34,
+      "metalness": 0.86
+    },
+    {
+      "tex": "decor/clock_face_gold",
+      "color": "#ffffff",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#1e1c1a",
+      "roughness": 0.72,
+      "metalness": 0.04
+    },
+    {
+      "color": "#e8f2f5",
+      "roughness": 0.08,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.24
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_teak",
+      "partColors": [
+        null,
+        "#cfa235",
+        null,
+        "#1e1c1a",
+        null
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#4f301b",
+        "#d6aa3c",
+        null,
+        "#1e1c1a",
+        null
+      ]
+    },
+    {
+      "name": "mahogany",
+      "partColors": [
+        "#632420",
+        "#d4a83c",
+        null,
+        "#1e1c1a",
+        null
+      ]
+    },
+    {
+      "name": "ivory_gilt",
+      "partColors": [
+        "#e8dfd0",
+        "#cfa235",
+        null,
+        "#1e1c1a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.026,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.16,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.022,
+        0.094
+      ],
+      "pos": [
+        0.0,
+        0.198,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.13,
+        0.005,
+        0.036
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.01,
+        0.01
+      ],
+      "pos": [
+        -0.13,
+        0.005,
+        -0.036
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.044
+      ],
+      "seg": 12,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.058,
+        0.058,
+        0.003
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.051
+      ],
+      "seg": 12,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.005,
+        0.026,
+        0.003
+      ],
+      "pos": [
+        -0.0081,
+        0.1207,
+        0.054
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        55.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.004,
+        0.038,
+        0.003
+      ],
+      "pos": [
+        0.0122,
+        0.1253,
+        0.056
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        -50.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.007
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.058
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        0.002
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.058
+      ],
+      "seg": 10,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.026,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.16,
+        0.09
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.022,
+        0.094
+      ],
+      "pos": [
+        0.0,
+        0.198,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.115,
+        0.115
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.048
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.005,
+        0.026,
+        0.003
+      ],
+      "pos": [
+        -0.0081,
+        0.1207,
+        0.054
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        55.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.004,
+        0.038,
+        0.003
+      ],
+      "pos": [
+        0.0122,
+        0.1253,
+        0.056
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        -50.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.2,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.105,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.115,
+        0.115
+      ],
+      "pos": [
+        0.0,
+        0.115,
+        0.052
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Traditional 32x21x11cm Burma-teak mantle/sideboard timepiece on brass bun feet with stepped plinth, brass bezel, and golden dial."
+}

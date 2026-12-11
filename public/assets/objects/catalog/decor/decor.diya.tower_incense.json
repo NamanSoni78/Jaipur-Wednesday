@@ -1,0 +1,263 @@
+{
+  "id": "decor.diya.tower_incense",
+  "label": "Brass Jaali Tower Incense Burner",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "diya",
+    "puja",
+    "brass",
+    "incense",
+    "jaali",
+    "class:default"
+  ],
+  "bbox": [
+    0.112,
+    0.2375,
+    0.112
+  ],
+  "materials": [
+    {
+      "color": "#cfa340",
+      "roughness": 0.34,
+      "metalness": 0.86,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#cfa340",
+      "roughness": 0.42,
+      "metalness": 0.78,
+      "tex": "samples/jaali_lattice_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#ff6a28",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff3c12",
+      "emissiveIntensity": 2.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#cfa340",
+        "#cfa340",
+        null
+      ]
+    },
+    {
+      "name": "oxidized_bronze",
+      "partColors": [
+        "#8a6834",
+        "#8a6834",
+        null
+      ]
+    },
+    {
+      "name": "copper_patina",
+      "partColors": [
+        "#b26640",
+        "#b26640",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.052,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.068,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.096,
+        0.034
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.068,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.096,
+        -0.034
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.068,
+        0.16
+      ],
+      "pos": [
+        0.034,
+        0.096,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.068,
+        0.16
+      ],
+      "pos": [
+        -0.034,
+        0.096,
+        0
+      ],
+      "mat": 1,
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.048,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.204,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.01
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 2,
+      "seg": 5
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.052,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.16,
+        0.068
+      ],
+      "pos": [
+        0,
+        0.096,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.048,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.204,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.18,
+        0.07
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.048,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.205,
+        0
+      ],
+      "mat": 0,
+      "seg": 5
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.04,
+      0.0
+    ]
+  },
+  "notes": "Perforated brass jaali incense/dhoop tower burner (~23 cm tall) with removable Mughal cupola lid and ash tray base."
+}

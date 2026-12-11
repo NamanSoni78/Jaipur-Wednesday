@@ -1,0 +1,122 @@
+{
+  "id": "decor.hanging.toran_marigold_wide",
+  "label": "Wide Double-Door Marigold Toran (1.6m)",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "textiles",
+    "hanging",
+    "festive",
+    "class:default"
+  ],
+  "bbox": [
+    1.64,
+    0.4,
+    0.06
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/toran_marigold_cutout",
+      "side": "double",
+      "alphaTest": 0.5
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.85
+    }
+  ],
+  "variants": [
+    {
+      "name": "festive_default",
+      "partColors": [
+        "#ffffff",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "deep_marigold",
+      "partColors": [
+        "#f5d8a8",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "jaipur_rose",
+      "partColors": [
+        "#f5c8d2",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        1.6,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0.005
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        1.6
+      ],
+      "pos": [
+        0,
+        0.368,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        1.6,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0.005
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.6,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.19,
+        0.005
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.6m festive marigold toran for main haveli double doors and shop entrances."
+}

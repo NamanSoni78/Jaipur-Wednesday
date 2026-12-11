@@ -1,0 +1,354 @@
+{
+  "id": "decor.lamp.table.gooseneck_study",
+  "label": "Articulated Gooseneck Metal Study Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "table_lamp",
+    "desk_lamp",
+    "study",
+    "lighting",
+    "class:detail"
+  ],
+  "bbox": [
+    0.184,
+    0.414,
+    0.3301
+  ],
+  "materials": [
+    {
+      "color": "#2b5d6b",
+      "roughness": 0.5,
+      "metalness": 0.55,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#cfd6dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#fff8e8",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffe2a0",
+      "emissiveIntensity": 3.5
+    },
+    {
+      "color": "#2a2b2e",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "decor/plastic_dark_elec"
+    }
+  ],
+  "variants": [
+    {
+      "name": "vintage_teal",
+      "partColors": [
+        "#2b5d6b",
+        "#cfd6dc",
+        null,
+        "#222428"
+      ]
+    },
+    {
+      "name": "mustard_yellow",
+      "partColors": [
+        "#cc9428",
+        "#cfd6dc",
+        null,
+        "#222428"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#2b2d30",
+        "#b8c0c8",
+        null,
+        "#1a1c1e"
+      ]
+    },
+    {
+      "name": "jaipur_red",
+      "partColors": [
+        "#a33636",
+        "#d4d8dc",
+        null,
+        "#222428"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.088,
+          0.0
+        ],
+        [
+          0.082,
+          0.025
+        ],
+        [
+          0.045,
+          0.04
+        ],
+        [
+          0.018,
+          0.048
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 14
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.012,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.038,
+        0.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.045,
+          -0.02
+        ],
+        [
+          0.0,
+          0.18,
+          -0.045
+        ],
+        [
+          0.0,
+          0.32,
+          -0.025
+        ],
+        [
+          0.0,
+          0.4,
+          0.035
+        ],
+        [
+          0.0,
+          0.37,
+          0.095
+        ]
+      ],
+      "r": 0.008,
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.068,
+        0.115
+      ],
+      "pos": [
+        0,
+        0.335,
+        0.115
+      ],
+      "mat": 0,
+      "seg": 14,
+      "rot": [
+        25,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.388,
+        0.092
+      ],
+      "mat": 0,
+      "seg": 12,
+      "rot": [
+        25,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        0,
+        0.315,
+        0.125
+      ],
+      "mat": 2,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.05,
+        0.088,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.04,
+          -0.02
+        ],
+        [
+          0.0,
+          0.28,
+          -0.04
+        ],
+        [
+          0.0,
+          0.39,
+          0.04
+        ],
+        [
+          0.0,
+          0.36,
+          0.095
+        ]
+      ],
+      "r": 0.008,
+      "mat": 1,
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.068,
+        0.115
+      ],
+      "pos": [
+        0,
+        0.335,
+        0.115
+      ],
+      "mat": 0,
+      "seg": 10,
+      "rot": [
+        25,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.024
+      ],
+      "pos": [
+        0,
+        0.315,
+        0.125
+      ],
+      "mat": 2,
+      "seg": 5
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.085,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.35
+      ],
+      "pos": [
+        0,
+        0.21,
+        -0.02
+      ],
+      "mat": 1,
+      "seg": 5
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.068,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.335,
+        0.11
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        25,
+        0,
+        0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.29,
+      0.13
+    ]
+  },
+  "notes": "Classic Indian student/office gooseneck study lamp (~42 cm tall) with weighted painted-steel base, chrome flex-neck, and angled enamel hood."
+}

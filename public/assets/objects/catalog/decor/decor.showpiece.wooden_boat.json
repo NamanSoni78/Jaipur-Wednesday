@@ -1,0 +1,209 @@
+{
+  "id": "decor.showpiece.wooden_boat",
+  "label": "Miniature Wooden Sailing Ship Showpiece",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "showpiece",
+    "class:default"
+  ],
+  "bbox": [
+    0.46,
+    0.36,
+    0.12
+  ],
+  "materials": [
+    {
+      "color": "#6b4428",
+      "roughness": 0.55,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#f2ead8",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a",
+      "side": "double"
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "teak_cream",
+      "partColors": [
+        "#6b4428",
+        "#f2ead8",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "dark_walnut",
+      "partColors": [
+        "#3e2616",
+        "#e8dec4",
+        "#c9a227"
+      ]
+    },
+    {
+      "name": "coastal_blue",
+      "partColors": [
+        "#33527a",
+        "#ffffff",
+        "#c9a227"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.02,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.06,
+        0.085
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.042,
+        0.08
+      ],
+      "pos": [
+        0.18,
+        0.065,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.008,
+        0.26
+      ],
+      "pos": [
+        0.02,
+        0.2,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.19
+      ],
+      "pos": [
+        0.01,
+        0.21,
+        0.005
+      ],
+      "rot": [
+        0,
+        12,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        0.13
+      ],
+      "pos": [
+        -0.09,
+        0.18,
+        -0.005
+      ],
+      "rot": [
+        0,
+        -10,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.07,
+        0.085
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.28,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "Classic Indian drawing-room showcase souvenir: wooden sailing ship with canvas sails."
+}

@@ -1,0 +1,221 @@
+{
+  "id": "decor.av.radio_transistor",
+  "label": "Vintage Murphy / Philips Transistor Radio",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "audio",
+    "class:default"
+  ],
+  "bbox": [
+    0.28,
+    0.18,
+    0.09
+  ],
+  "materials": [
+    {
+      "color": "#6a4226",
+      "roughness": 0.6,
+      "metalness": 0.05,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.2,
+      "tex": "decor/radio_front_a"
+    },
+    {
+      "color": "#b8bec6",
+      "roughness": 0.3,
+      "metalness": 0.85,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#ffaa33",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#22252a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver",
+      "partColors": [
+        "#8c929a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#5c3a22",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.13,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0336,
+        0.01,
+        0.0126
+      ],
+      "pos": [
+        -0.1064,
+        0.005,
+        0.0306
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0336,
+        0.01,
+        0.0126
+      ],
+      "pos": [
+        -0.1064,
+        0.005,
+        -0.0306
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.2576,
+        0.1092
+      ],
+      "pos": [
+        0,
+        0.075,
+        0.046
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.01,
+        0.008
+      ],
+      "pos": [
+        0.1008,
+        0.07,
+        0.048
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.182,
+        0.012,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.172,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.036,
+        0.014
+      ],
+      "pos": [
+        -0.0896,
+        0.156,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.14,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.252,
+        0.112
+      ],
+      "pos": [
+        0,
+        0.07,
+        0.047
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.14,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Iconic Indian wooden-trimmed tabletop transistor radio with analog tuning dial and carry handle."
+}

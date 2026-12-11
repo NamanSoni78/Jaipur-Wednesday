@@ -1,0 +1,198 @@
+{
+  "id": "decor.devotional.kalash_coconut",
+  "label": "Brass Kalash with Coconut & Mango Leaves",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "devotional",
+    "festive",
+    "class:default"
+  ],
+  "bbox": [
+    0.22,
+    0.28,
+    0.22
+  ],
+  "materials": [
+    {
+      "color": "#c9a227",
+      "roughness": 0.32,
+      "metalness": 0.88,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#7a4a24",
+      "roughness": 0.85,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.8,
+      "metalness": 0.0,
+      "tex": "decor/indoor_leaf_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "brass",
+      "partColors": [
+        "#c9a227",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "copper",
+      "partColors": [
+        "#b86c42",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver",
+      "partColors": [
+        "#d4d8de",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.042,
+          0.0
+        ],
+        [
+          0.068,
+          0.06
+        ],
+        [
+          0.064,
+          0.11
+        ],
+        [
+          0.034,
+          0.14
+        ],
+        [
+          0.045,
+          0.16
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.052
+      ],
+      "pos": [
+        0,
+        0.195,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.08,
+        0.11
+      ],
+      "pos": [
+        -0.055,
+        0.19,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        38
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.08,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.19,
+        0.055
+      ],
+      "rot": [
+        38,
+        90,
+        0
+      ],
+      "mat": 2,
+      "mirror": "z"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.065,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.052
+      ],
+      "pos": [
+        0,
+        0.195,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.065,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.12,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "Auspicious Mangal Kalash with brown coconut and five green mango leaves."
+}

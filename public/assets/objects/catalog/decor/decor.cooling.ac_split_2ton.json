@@ -1,0 +1,179 @@
+{
+  "id": "decor.cooling.ac_split_2ton",
+  "label": "2-Ton Wide Split AC Indoor Unit",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "cooling",
+    "ac",
+    "class:default"
+  ],
+  "bbox": [
+    1.12,
+    0.33,
+    0.28
+  ],
+  "materials": [
+    {
+      "color": "#f0eee8",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "decor/ac_louver_front"
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.45,
+      "metalness": 0.1
+    }
+  ],
+  "variants": [
+    {
+      "name": "pure_white",
+      "partColors": [
+        "#f0eee8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "champagne_silver",
+      "partColors": [
+        "#d4cec2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_ivory",
+      "partColors": [
+        "#e0d8c0",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "matte_grey",
+      "partColors": [
+        "#9aa0a6",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.33,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.165,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.064,
+        0.2904
+      ],
+      "pos": [
+        0,
+        0.165,
+        0.122
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9856,
+        0.028,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.0462,
+        0.134
+      ],
+      "rot": [
+        32,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9632,
+        0.012,
+        0.108
+      ],
+      "pos": [
+        0,
+        0.325,
+        -0.024
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.33,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.165,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.064,
+        0.2904
+      ],
+      "pos": [
+        0,
+        0.165,
+        0.122
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.33,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.165,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Wide 2-ton living-room/shop split AC indoor unit (112x33x24cm)."
+}

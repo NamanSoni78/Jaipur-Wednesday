@@ -1,0 +1,233 @@
+{
+  "id": "decor.tv.led43.wall_on",
+  "label": "43-Inch Wall-Mounted LED TV (On)",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "tv",
+    "class:default"
+  ],
+  "bbox": [
+    0.97,
+    0.56,
+    0.11
+  ],
+  "materials": [
+    {
+      "color": "#1b1e22",
+      "roughness": 0.38,
+      "metalness": 0.15,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.1,
+      "metalness": 0.05,
+      "tex": "decor/tv_screen_on",
+      "emissive": "#77aadd",
+      "emissiveIntensity": 1.1
+    },
+    {
+      "color": "#4a5058",
+      "roughness": 0.35,
+      "metalness": 0.75,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#22dd55",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd55",
+      "emissiveIntensity": 1.5
+    }
+  ],
+  "variants": [
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#1b1e22",
+        null,
+        "#4a5058",
+        null
+      ]
+    },
+    {
+      "name": "graphite",
+      "partColors": [
+        "#333840",
+        null,
+        "#7a8088",
+        null
+      ]
+    },
+    {
+      "name": "champagne_bezel",
+      "partColors": [
+        "#3e3932",
+        null,
+        "#b8a278",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.97,
+        0.56,
+        0.036
+      ],
+      "pos": [
+        0,
+        0.28,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.7178,
+        0.3472,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.2464,
+        -0.008
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.934,
+        0.516
+      ],
+      "pos": [
+        0,
+        0.284,
+        0.039
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.97,
+        0.014,
+        0.038
+      ],
+      "pos": [
+        0,
+        0.007,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3492,
+        0.1904,
+        0.068
+      ],
+      "pos": [
+        0,
+        0.28,
+        -0.021
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.008,
+        0.01
+      ],
+      "pos": [
+        0.4074,
+        0.008,
+        0.038
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.97,
+        0.56,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.28,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.93,
+        0.515
+      ],
+      "pos": [
+        0,
+        0.28,
+        0.044
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.291,
+        0.168,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.28,
+        -0.0275
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.97,
+        0.56,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.28,
+        0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.93,
+        0.51
+      ],
+      "pos": [
+        0,
+        0.28,
+        0.047
+      ],
+      "mat": 1
+    }
+  ],
+  "notes": "43-inch wall-mounted LED TV powered on, ideal for living rooms and tea shops."
+}

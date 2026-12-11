@@ -1,0 +1,404 @@
+{
+  "id": "decor.fan.portable.rechargeable_mini",
+  "label": "Rechargeable Mini Table Fan with Emergency LED",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "fan",
+    "portable_fan",
+    "table_fan",
+    "rechargeable",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.218,
+    0.321,
+    0.148
+  ],
+  "materials": [
+    {
+      "color": "#f0efe9",
+      "roughness": 0.48,
+      "metalness": 0.02,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#dcdfe2",
+      "roughness": 0.45,
+      "metalness": 0.6,
+      "tex": "decor/fan_grille_cutout",
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#2c3e50",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#f4fbff",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#d4ecff",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "white_emergency",
+      "partColors": [
+        "#f0efe9",
+        "#dcdfe2",
+        "#2c3e50",
+        null
+      ]
+    },
+    {
+      "name": "mint_green",
+      "partColors": [
+        "#b8dcd0",
+        "#d4e4de",
+        "#2e5248",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_coral",
+      "partColors": [
+        "#e89c8c",
+        "#e6d4d0",
+        "#5e322a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.145,
+        0.042,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.021,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        0.016,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.022,
+        0.056
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.08,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.08,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0294,
+        0.0231,
+        0.0651
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        -0.0178
+      ],
+      "mat": 0,
+      "seg": 10,
+      "rot": [
+        90.0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.04
+      ],
+      "mat": 0,
+      "seg": 10,
+      "rot": [
+        90.0,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.21,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.066
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.21,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.016
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0189,
+        0.0189,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.042
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90.0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0357,
+        0.0756,
+        0.005
+      ],
+      "pos": [
+        0.0,
+        0.2583,
+        0.038
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        12,
+        -0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0357,
+        0.0756,
+        0.005
+      ],
+      "pos": [
+        0.0418,
+        0.1859,
+        0.038
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        12,
+        -120.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0357,
+        0.0756,
+        0.005
+      ],
+      "pos": [
+        -0.0418,
+        0.1858,
+        0.038
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        12,
+        -240.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.145,
+        0.042,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.021,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        0.016,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.022,
+        0.056
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0262,
+        0.0231,
+        0.0578
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        -0.0136
+      ],
+      "mat": 0,
+      "seg": 6,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.04
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.21,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.064
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.145,
+        0.045,
+        0.11
+      ],
+      "pos": [
+        0,
+        0.0225,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.105,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.04
+      ],
+      "mat": 1,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.022,
+      0.07
+    ]
+  },
+  "notes": "Indian power-cut rechargeable battery mini desk fan (~32 cm tall) with built-in front emergency LED strip on the battery base."
+}

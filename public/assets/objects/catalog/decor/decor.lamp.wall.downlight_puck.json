@@ -1,0 +1,162 @@
+{
+  "id": "decor.lamp.wall.downlight_puck",
+  "label": "Recessed Ceiling Downlight Puck",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "ceiling_light",
+    "led",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.172,
+    0.042,
+    0.172
+  ],
+  "materials": [
+    {
+      "color": "#f0eee8",
+      "roughness": 0.45,
+      "metalness": 0.1,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#fff8eb",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffe4b2",
+      "emissiveIntensity": 3.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_white_bezel",
+      "partColors": [
+        "#f0eee8",
+        "#fff8eb"
+      ]
+    },
+    {
+      "name": "cool_white_bezel",
+      "partColors": [
+        "#f2f4f6",
+        "#ebf5ff"
+      ]
+    },
+    {
+      "name": "matte_black_trim",
+      "partColors": [
+        "#2a2c30",
+        "#fff4dc"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.082,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.014,
+        0
+      ],
+      "mat": 0,
+      "seg": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.064,
+        0.068,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.066,
+        0.066,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "mat": 1,
+      "seg": 14
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.082,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.066,
+        0.066,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "mat": 1,
+      "seg": 10
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.082,
+        0.016
+      ],
+      "pos": [
+        0,
+        0.012,
+        0
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.004,
+      0.0
+    ]
+  },
+  "notes": "Flush-mounted 12W round LED ceiling downlight panel (~16.4 cm diameter) used in modern Jaipur gypsum false ceilings."
+}

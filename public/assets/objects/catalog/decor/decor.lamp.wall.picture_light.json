@@ -1,0 +1,206 @@
+{
+  "id": "decor.lamp.wall.picture_light",
+  "label": "Wall-Mounted Brass Picture Light",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "brass",
+    "gallery",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.368,
+    0.085,
+    0.354
+  ],
+  "materials": [
+    {
+      "color": "#cfa340",
+      "roughness": 0.34,
+      "metalness": 0.86,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#fff4da",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffcf75",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "antique_brass",
+      "partColors": [
+        "#cfa340",
+        null
+      ]
+    },
+    {
+      "name": "burnished_bronze",
+      "partColors": [
+        "#7e5d32",
+        null
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#2e3034",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.048,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.055,
+        0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.045,
+          0.055,
+          0.018
+        ],
+        [
+          0.045,
+          0.068,
+          0.11
+        ],
+        [
+          0.045,
+          0.058,
+          0.15
+        ]
+      ],
+      "r": 0.005,
+      "mat": 0,
+      "seg": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.052,
+        0.155
+      ],
+      "mat": 0,
+      "seg": 10,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.008,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.036,
+        0.155
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.048,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.055,
+        0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.052,
+        0.155
+      ],
+      "mat": 0,
+      "seg": 8,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.008,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.036,
+        0.155
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.038,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.052,
+        0.08
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.025,
+      0.155
+    ]
+  },
+  "notes": "Horizontal brass gallery picture light (~36 cm wide) mounted over framed miniature paintings or family portraits."
+}

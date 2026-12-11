@@ -1,0 +1,161 @@
+{
+  "id": "decor.lamp.wall.plugin_nightlight",
+  "label": "Plug-In Plastic Night Light",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "wall_lamp",
+    "night_bulb",
+    "indian_home",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.064,
+    0.0805,
+    0.158
+  ],
+  "materials": [
+    {
+      "color": "#ece8de",
+      "roughness": 0.48,
+      "metalness": 0.02,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#ffdfb0",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffa840",
+      "emissiveIntensity": 2.6,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_amber",
+      "partColors": [
+        "#ece8de",
+        "#ffdfb0"
+      ]
+    },
+    {
+      "name": "soft_pink",
+      "partColors": [
+        "#ece8de",
+        "#ffb8cc"
+      ]
+    },
+    {
+      "name": "cool_blue",
+      "partColors": [
+        "#ece8de",
+        "#98d2ff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.062,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.011
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.028,
+        0.032
+      ],
+      "pos": [
+        0,
+        0.045,
+        0.036
+      ],
+      "mat": 1,
+      "seg": 10,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.025
+      ],
+      "pos": [
+        0,
+        0.045,
+        0.05
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        0.062,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.011
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.026
+      ],
+      "pos": [
+        0,
+        0.045,
+        0.042
+      ],
+      "mat": 1,
+      "seg": 6
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.065,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.042,
+        0.028
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.045,
+      0.06
+    ]
+  },
+  "notes": "Compact Indian 2-pin socket plug-in LED night light (~7 cm tall) with translucent glowing dome shell."
+}

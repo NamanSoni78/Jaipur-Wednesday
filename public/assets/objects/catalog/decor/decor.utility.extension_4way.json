@@ -1,0 +1,170 @@
+{
+  "id": "decor.utility.extension_4way",
+  "label": "4-Way Spike Guard Extension Board",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "utility",
+    "class:default"
+  ],
+  "bbox": [
+    0.42,
+    0.05,
+    0.14
+  ],
+  "materials": [
+    {
+      "color": "#ebe6da",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.05,
+      "tex": "decor/extension_sockets"
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.55,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "ivory_classic",
+      "partColors": [
+        "#ebe6da",
+        null,
+        "#26292e"
+      ]
+    },
+    {
+      "name": "white_orange",
+      "partColors": [
+        "#f2f0ea",
+        null,
+        "#d85820"
+      ]
+    },
+    {
+      "name": "grey_heavy",
+      "partColors": [
+        "#8c9096",
+        null,
+        "#1e2024"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.034,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.017,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.088
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.12,
+          0.012,
+          0
+        ],
+        [
+          0.17,
+          0.01,
+          0.03
+        ],
+        [
+          0.2,
+          0.01,
+          -0.02
+        ]
+      ],
+      "r": 0.004,
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.034,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.017,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.22,
+        0.088
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.034,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.017,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Indian Anchor/GM-style 4-way spike guard extension board with red neon switch and 3-pin sockets."
+}

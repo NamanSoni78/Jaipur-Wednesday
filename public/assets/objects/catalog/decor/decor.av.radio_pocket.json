@@ -1,0 +1,212 @@
+{
+  "id": "decor.av.radio_pocket",
+  "label": "Pocket Transistor Radio with Whip Antenna",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "electronics",
+    "audio",
+    "class:default"
+  ],
+  "bbox": [
+    0.14,
+    0.22,
+    0.045
+  ],
+  "materials": [
+    {
+      "color": "#22252a",
+      "roughness": 0.45,
+      "metalness": 0.15,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#ffffff",
+      "roughness": 0.4,
+      "metalness": 0.2,
+      "tex": "decor/radio_front_a"
+    },
+    {
+      "color": "#b8bec6",
+      "roughness": 0.3,
+      "metalness": 0.85,
+      "tex": "samples/steel_brush_a"
+    },
+    {
+      "color": "#ff4433",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff4433",
+      "emissiveIntensity": 2.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#22252a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "silver",
+      "partColors": [
+        "#8c929a",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "walnut",
+      "partColors": [
+        "#5c3a22",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.09,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0168,
+        0.01,
+        0.0063
+      ],
+      "pos": [
+        -0.0532,
+        0.005,
+        0.0153
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0168,
+        0.01,
+        0.0063
+      ],
+      "pos": [
+        -0.0532,
+        0.005,
+        -0.0153
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.1288,
+        0.0756
+      ],
+      "pos": [
+        0,
+        0.055,
+        0.0235
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.01,
+        0.008
+      ],
+      "pos": [
+        0.0504,
+        0.05,
+        0.0255
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.003,
+        0.004,
+        0.12
+      ],
+      "pos": [
+        -0.0532,
+        0.155,
+        -0.0158
+      ],
+      "rot": [
+        0,
+        0,
+        12
+      ],
+      "seg": 5,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.126,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.05,
+        0.0245
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Compact AM/FM pocket transistor radio with telescopic steel antenna, ubiquitous in Jaipur shops."
+}

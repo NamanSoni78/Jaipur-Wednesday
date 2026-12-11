@@ -1,0 +1,125 @@
+{
+  "id": "decor.rug.dhurrie_large",
+  "label": "Striped Rajasthani Cotton Dhurrie (2.0x1.4m)",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "textiles",
+    "rug",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.019,
+    1.4
+  ],
+  "materials": [
+    {
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "tex": "decor/dhurrie_stripes_a"
+    },
+    {
+      "color": "#ebe2cc",
+      "roughness": 0.95,
+      "metalness": 0.0,
+      "tex": "samples/fabric_weave_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#ffffff",
+        "#ebe2cc"
+      ]
+    },
+    {
+      "name": "indigo_tint",
+      "partColors": [
+        "#8ea2c4",
+        "#e6dec8"
+      ]
+    },
+    {
+      "name": "terracotta_tint",
+      "partColors": [
+        "#d49888",
+        "#e6dec8"
+      ]
+    },
+    {
+      "name": "sage_tint",
+      "partColors": [
+        "#a8b89c",
+        "#e6dec8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.009,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.0045,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.005,
+        1.344
+      ],
+      "pos": [
+        -0.976,
+        0.0025,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.009,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.0045,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.009,
+        1.4
+      ],
+      "pos": [
+        0,
+        0.0045,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Handwoven Jaipur cotton flatweave dhurrie with indigo/madder stripes and cotton tassels."
+}

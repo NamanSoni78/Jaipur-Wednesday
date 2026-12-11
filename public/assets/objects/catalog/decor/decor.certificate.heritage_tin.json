@@ -1,0 +1,321 @@
+{
+  "id": "decor.certificate.heritage_tin",
+  "label": "Rustic Tin-Frame Heritage Registration",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "certificate",
+    "wall",
+    "heritage",
+    "shop",
+    "vintage",
+    "class:default"
+  ],
+  "bbox": [
+    0.344,
+    0.424,
+    0.0408
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "metalness": 0.5
+    },
+    {
+      "color": "#4a3a2c",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "decor/certificate_diploma",
+      "color": "#e6d8b8",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "color": "#dfd8c8",
+      "roughness": 0.22,
+      "metalness": 0.0,
+      "transparent": true,
+      "opacity": 0.34
+    },
+    {
+      "tex": "decor/brass_hammered_a",
+      "color": "#9e7a34",
+      "roughness": 0.34,
+      "metalness": 0.86
+    }
+  ],
+  "variants": [
+    {
+      "name": "rusted_tin",
+      "partColors": [
+        null,
+        "#4a3a2c",
+        "#e6d8b8",
+        null,
+        "#9e7a34"
+      ]
+    },
+    {
+      "name": "aged_galvanized",
+      "partColors": [
+        "#8c9094",
+        "#4a3a2c",
+        "#e8dcb8",
+        null,
+        "#8a6d36"
+      ]
+    },
+    {
+      "name": "oxidized_copper",
+      "partColors": [
+        "#8a5036",
+        "#423224",
+        "#e6d8b8",
+        null,
+        "#b88e2e"
+      ]
+    },
+    {
+      "name": "peeling_teal",
+      "partColors": [
+        "#4c7a7c",
+        "#4a3a2c",
+        "#e6d8b8",
+        null,
+        "#9e7a34"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3288,
+        0.4088,
+        0.0108
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        -0.0066
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.42,
+        0.024
+      ],
+      "pos": [
+        -0.156,
+        0.21,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.284,
+        0.028,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.406,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.284,
+        0.028,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.284,
+        0.364
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0008
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.284,
+        0.364
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0048
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0095,
+        0.0084
+      ],
+      "pos": [
+        -0.156,
+        0.406,
+        0.0142
+      ],
+      "seg": 5,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0095,
+        0.0084
+      ],
+      "pos": [
+        -0.156,
+        0.014,
+        0.0142
+      ],
+      "seg": 5,
+      "mat": 4,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3288,
+        0.4088,
+        0.0108
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        -0.0066
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.42,
+        0.024
+      ],
+      "pos": [
+        -0.156,
+        0.21,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.284,
+        0.028,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.406,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.284,
+        0.028,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.284,
+        0.364
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0008
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.42,
+        0.0204
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.284,
+        0.364
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0103
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Old-city Jaipur Bapu/Johari Bazaar shop heritage registration (34x42cm) in a weathered rusted-tin frame with corner rivets, yellowed paper, and dusty glass."
+}

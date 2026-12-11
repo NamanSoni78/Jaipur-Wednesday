@@ -1,0 +1,242 @@
+{
+  "id": "decor.lamp.table.mushroom_retro",
+  "label": "Mushroom-Dome Retro Table Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "table_lamp",
+    "retro",
+    "modern",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.298,
+    0.3185,
+    0.298
+  ],
+  "materials": [
+    {
+      "color": "#d46a3a",
+      "roughness": 0.32,
+      "metalness": 0.2,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#fff3dc",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffcb78",
+      "emissiveIntensity": 2.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "terracotta_orange",
+      "partColors": [
+        "#d46a3a",
+        "#fff3dc"
+      ]
+    },
+    {
+      "name": "mustard_retro",
+      "partColors": [
+        "#d8a22e",
+        "#fff5df"
+      ]
+    },
+    {
+      "name": "cream_ivory",
+      "partColors": [
+        "#ebe3d2",
+        "#fff8ea"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d97b8f",
+        "#fff2f5"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.075,
+          0.0
+        ],
+        [
+          0.055,
+          0.03
+        ],
+        [
+          0.036,
+          0.09
+        ],
+        [
+          0.044,
+          0.17
+        ],
+        [
+          0.035,
+          0.21
+        ]
+      ],
+      "pos": [
+        0,
+        0.0,
+        0
+      ],
+      "mat": 0,
+      "seg": 12
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.145,
+          0.0
+        ],
+        [
+          0.14,
+          0.04
+        ],
+        [
+          0.115,
+          0.085
+        ],
+        [
+          0.068,
+          0.115
+        ],
+        [
+          0.01,
+          0.125
+        ]
+      ],
+      "pos": [
+        0,
+        0.185,
+        0
+      ],
+      "mat": 0,
+      "seg": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.13,
+        0.015
+      ],
+      "pos": [
+        0,
+        0.185,
+        0
+      ],
+      "mat": 1,
+      "seg": 12
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.072,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.145,
+          0.0
+        ],
+        [
+          0.11,
+          0.08
+        ],
+        [
+          0.01,
+          0.125
+        ]
+      ],
+      "pos": [
+        0,
+        0.185,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.12,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.185,
+        0
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.07,
+        0.19
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "mat": 0,
+      "seg": 6
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.145,
+        0.125
+      ],
+      "pos": [
+        0,
+        0.25,
+        0
+      ],
+      "mat": 0,
+      "seg": 8
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.17,
+      0.0
+    ]
+  },
+  "notes": "Mid-century mushroom-dome table lamp (~32 cm tall, 29 cm dome) with flared enameled stem and warm glowing underside diffuser."
+}

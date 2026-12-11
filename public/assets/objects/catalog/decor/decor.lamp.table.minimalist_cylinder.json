@@ -1,0 +1,215 @@
+{
+  "id": "decor.lamp.table.minimalist_cylinder",
+  "label": "Minimalist Cylinder Desk Lamp",
+  "category": "decor",
+  "tags": [
+    "decor",
+    "interior",
+    "lamp",
+    "table_lamp",
+    "modern",
+    "desk_lamp",
+    "lighting",
+    "class:default"
+  ],
+  "bbox": [
+    0.138,
+    0.282,
+    0.14
+  ],
+  "materials": [
+    {
+      "color": "#2c2e33",
+      "roughness": 0.45,
+      "metalness": 0.05,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#fff6e6",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffd58c",
+      "emissiveIntensity": 2.4,
+      "side": "double"
+    },
+    {
+      "color": "#cfd6dc",
+      "roughness": 0.28,
+      "metalness": 0.88,
+      "tex": "samples/steel_brush_a"
+    }
+  ],
+  "variants": [
+    {
+      "name": "matte_charcoal",
+      "partColors": [
+        "#2c2e33",
+        "#fff6e6",
+        "#cfd6dc"
+      ]
+    },
+    {
+      "name": "warm_ivory",
+      "partColors": [
+        "#e8e0d2",
+        "#fff8ea",
+        "#d4b468"
+      ]
+    },
+    {
+      "name": "sage_green",
+      "partColors": [
+        "#6c8070",
+        "#fff6e6",
+        "#cfd6dc"
+      ]
+    },
+    {
+      "name": "terracotta_matte",
+      "partColors": [
+        "#b85e42",
+        "#fff4e2",
+        "#d4b468"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.065,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 0,
+      "seg": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.061,
+        0.061,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.094,
+        0
+      ],
+      "mat": 2,
+      "seg": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        0.17
+      ],
+      "pos": [
+        0,
+        0.183,
+        0
+      ],
+      "mat": 1,
+      "seg": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.008
+      ],
+      "pos": [
+        0,
+        0.272,
+        0
+      ],
+      "mat": 2,
+      "seg": 14
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.004
+      ],
+      "pos": [
+        0,
+        0.045,
+        0.064
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.063,
+        0.065,
+        0.095
+      ],
+      "pos": [
+        0,
+        0.0475,
+        0
+      ],
+      "mat": 0,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.06,
+        0.06,
+        0.175
+      ],
+      "pos": [
+        0,
+        0.185,
+        0
+      ],
+      "mat": 1,
+      "seg": 10
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.065,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.135,
+        0
+      ],
+      "mat": 1,
+      "seg": 8
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.18,
+      0.0
+    ]
+  },
+  "notes": "Contemporary Indian urban apartment cylinder touch-dimmer bedside lamp (~28 cm tall) with matte anodized base and frosted acrylic diffuser."
+}
