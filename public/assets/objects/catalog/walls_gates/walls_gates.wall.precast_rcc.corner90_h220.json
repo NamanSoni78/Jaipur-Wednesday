@@ -1,0 +1,288 @@
+{
+  "id": "walls_gates.wall.precast_rcc.corner90_h220",
+  "label": "Precast RCC Panel Boundary Wall 90-Deg Corner (2.2m H)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "corner",
+    "corner90",
+    "exterior",
+    "precast_rcc",
+    "class:default"
+  ],
+  "bbox": [
+    1.24,
+    2.2,
+    1.24
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#dcd8d0",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#beb8ae",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#9e988e",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_concrete",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_painted",
+      "partColors": [
+        "#df9fa8",
+        "#d4949e",
+        null
+      ]
+    },
+    {
+      "name": "chuna_painted",
+      "partColors": [
+        "#e8e2d4",
+        "#ddd6c6",
+        null
+      ]
+    },
+    {
+      "name": "ochre_painted",
+      "partColors": [
+        "#d6aa5a",
+        "#c89c4e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        2.2,
+        0.2
+      ],
+      "pos": [
+        -0.5,
+        1.1,
+        -0.5
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.2,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.1,
+        -0.5
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        1.92,
+        0.14
+      ],
+      "pos": [
+        0,
+        1.16,
+        -0.5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        0,
+        2.16,
+        -0.5
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.2,
+        1.2
+      ],
+      "pos": [
+        -0.5,
+        0.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        1.92,
+        1.2
+      ],
+      "pos": [
+        -0.5,
+        1.16,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.08,
+        1.2
+      ],
+      "pos": [
+        -0.5,
+        2.16,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.04,
+        0.22
+      ],
+      "pos": [
+        -0.5,
+        2.18,
+        -0.5
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        2.12,
+        0.14
+      ],
+      "pos": [
+        0,
+        1.06,
+        -0.5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        2.12,
+        1.2
+      ],
+      "pos": [
+        -0.5,
+        1.06,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.08,
+        0.2
+      ],
+      "pos": [
+        0,
+        2.16,
+        -0.5
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.08,
+        1.2
+      ],
+      "pos": [
+        -0.5,
+        2.16,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        2.2,
+        0.14
+      ],
+      "pos": [
+        0,
+        1.1,
+        -0.5
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        2.2,
+        1.2
+      ],
+      "pos": [
+        -0.5,
+        1.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "snapX": [
+      0.6,
+      0.0,
+      -0.5
+    ],
+    "snapZ": [
+      -0.5,
+      0.0,
+      0.6
+    ]
+  },
+  "notes": "90-degree L-corner boundary wall module (1.2m x 1.2m, 2.2m tall) with reinforced corner pier, plinth, and wrap-around coping. Connects perpendicular street compound walls cleanly in Part-2."
+}

@@ -1,0 +1,359 @@
+{
+  "id": "walls_gates.gate.sliding_rail.sheet_bars_400",
+  "label": "Sliding Sheet+Bars Compound Gate on Rail (4.0m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "gate",
+    "sliding",
+    "rail",
+    "steel",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    4.0,
+    2.05,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/metal_sheet_painted_a",
+      "color": "#2e343a",
+      "roughness": 0.48,
+      "metalness": 0.68
+    },
+    {
+      "tex": "walls_gates/fence_railing_circles_cutout",
+      "color": "#3c4248",
+      "roughness": 0.48,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#b4bcc4",
+      "roughness": 0.35,
+      "metalness": 0.88
+    },
+    {
+      "tex": "walls_gates/sign_beware_dog_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_black",
+      "partColors": [
+        "#2b3036",
+        "#3a4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_royal_blue",
+      "partColors": [
+        "#28446e",
+        "#365682",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2a4a36",
+        "#365c44",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "oxide_maroon",
+      "partColors": [
+        "#6c2a28",
+        "#7d3634",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_brown",
+      "partColors": [
+        "#563c2e",
+        "#6a4c3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.035,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.14,
+        0.12
+      ],
+      "pos": [
+        -1.97,
+        0.07,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.9,
+        0.08,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.04
+      ],
+      "pos": [
+        -1.482,
+        0.075,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.04
+      ],
+      "pos": [
+        1.482,
+        0.075,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        3.9,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        2.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        1.89,
+        0.07
+      ],
+      "pos": [
+        -1.915,
+        1.065,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        1.89,
+        0.07
+      ],
+      "pos": [
+        1.915,
+        1.065,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.12,
+        0.14
+      ],
+      "pos": [
+        1.92,
+        1.99,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        3.78,
+        1.066,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.703,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.76,
+        0.744
+      ],
+      "pos": [
+        0.0,
+        1.618,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.04,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        3.9,
+        0.08,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        2.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.9,
+        1.85
+      ],
+      "pos": [
+        0.0,
+        1.065,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        4.0,
+        0.04,
+        0.09
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.9,
+        1.89
+      ],
+      "pos": [
+        0.0,
+        1.065,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    }
+  ],
+  "notes": "Heavy Indian sliding compound gate on ground steel track rail (4.0m span, 2.05m H) with V-groove caster rollers, guide bracket, and end bumper stoppers."
+}

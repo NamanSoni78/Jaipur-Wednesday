@@ -1,0 +1,227 @@
+{
+  "id": "walls_gates.fence.barbed_wire.rusted_plot_3m",
+  "label": "Rusted Plot Barbed-Wire Fence (3m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "fence",
+    "barbed_wire",
+    "security",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    1.65,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#6e4836",
+      "roughness": 0.78,
+      "metalness": 0.7
+    },
+    {
+      "tex": "walls_gates/fence_barbed_cutout",
+      "color": "#8a604a",
+      "roughness": 0.55,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#c0bab0",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_steel",
+      "partColors": [
+        "#7e868c",
+        "#c6ccd2",
+        null
+      ]
+    },
+    {
+      "name": "rusted_wire",
+      "partColors": [
+        "#744c38",
+        "#8a6048",
+        null
+      ]
+    },
+    {
+      "name": "green_posts",
+      "partColors": [
+        "#2e4e3a",
+        "#c6ccd2",
+        null
+      ]
+    },
+    {
+      "name": "yellow_posts",
+      "partColors": [
+        "#c89c2e",
+        "#c6ccd2",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        -1.42,
+        0.06,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.4,
+        0.055
+      ],
+      "pos": [
+        -1.42,
+        0.7,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.34,
+        0.045
+      ],
+      "pos": [
+        -1.42,
+        1.47,
+        0.07
+      ],
+      "rot": [
+        25,
+        0,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        1.35
+      ],
+      "pos": [
+        0,
+        0.835,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.92,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.47,
+        0.07
+      ],
+      "rot": [
+        25,
+        0,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.65,
+        0.055
+      ],
+      "pos": [
+        -1.42,
+        0.825,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.49
+      ],
+      "pos": [
+        0,
+        0.865,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.65
+      ],
+      "pos": [
+        0,
+        0.825,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "notes": "Tensioned barbed-wire security fence on angle-iron posts (rusted_plot_3m). Standard perimeter for Jaipur vacant plots, defense/cantonment edges, and compound wall tops."
+}

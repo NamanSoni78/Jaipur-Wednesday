@@ -1,0 +1,171 @@
+{
+  "id": "walls_gates.coping.stone_slab.1m",
+  "label": "Sandstone Slab Wall Coping (1m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "coping",
+    "sandstone",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.0,
+    0.12,
+    0.38
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/sandstone_buff_a",
+      "color": "#e8d6c0",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a89e90",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dholpur_pink",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "buff_sandstone",
+      "partColors": [
+        "#e6caa0",
+        null
+      ]
+    },
+    {
+      "name": "kota_grey",
+      "partColors": [
+        "#aeb8b4",
+        null
+      ]
+    },
+    {
+      "name": "red_karauli",
+      "partColors": [
+        "#d49888",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.03,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.06,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.025,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.1025,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.03,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.11,
+        0.38
+      ],
+      "pos": [
+        0,
+        0.055,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Overhanging Dholpur/Kota stone slab wall coping (1m) with chamfered upper edge and mortar bed."
+}

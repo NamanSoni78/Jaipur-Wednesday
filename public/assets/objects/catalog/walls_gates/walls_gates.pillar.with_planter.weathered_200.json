@@ -1,0 +1,346 @@
+{
+  "id": "walls_gates.pillar.with_planter.weathered_200",
+  "label": "Weathered Pillar with Overgrown Planter (2.0m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "pillar",
+    "planter",
+    "vegetation",
+    "exterior",
+    "class:vegetation"
+  ],
+  "bbox": [
+    0.6,
+    2.0,
+    0.6
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/plaster_pink_weathered_a",
+      "color": "#f0c4cc",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#cfc8bc",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4a3828",
+      "roughness": 0.96,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/neem_leaves_cutout",
+      "color": "#4b8c3e",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "jaipur_pink_green",
+      "partColors": [
+        "#e89aa8",
+        null,
+        null,
+        "#4b8c3e"
+      ]
+    },
+    {
+      "name": "white_bougainvillea",
+      "partColors": [
+        "#ece6d8",
+        null,
+        null,
+        "#c83e78"
+      ]
+    },
+    {
+      "name": "sandstone_marigold",
+      "partColors": [
+        "#d49a7c",
+        null,
+        null,
+        "#e09828"
+      ]
+    },
+    {
+      "name": "ochre_emerald",
+      "partColors": [
+        "#d8a852",
+        null,
+        null,
+        "#3a7a42"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.2,
+        0.56
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        1.22,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.81,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.06,
+        0.6
+      ],
+      "pos": [
+        0,
+        1.45,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4224,
+        0.22,
+        0.4224
+      ],
+      "pos": [
+        0,
+        1.59,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3648,
+        0.04,
+        0.3648
+      ],
+      "pos": [
+        0,
+        1.7,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "rot": [
+        0,
+        135,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        1.48,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.74,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4128,
+        0.22,
+        0.4128
+      ],
+      "pos": [
+        0,
+        1.59,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.46,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "rot": [
+        0,
+        90,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        1.68,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.84,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.44,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.84,
+        0
+      ],
+      "rot": [
+        0,
+        -45,
+        0
+      ],
+      "mat": 3
+    }
+  ],
+  "notes": "Jaipur bungalow gate pillar crowned with an integrated planter (box) and ornamental foliage (2.0m total height). Uses crossed alpha-cutout leaf cards."
+}

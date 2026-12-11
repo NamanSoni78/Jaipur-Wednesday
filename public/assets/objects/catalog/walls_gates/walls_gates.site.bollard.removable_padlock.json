@@ -1,0 +1,142 @@
+{
+  "id": "walls_gates.site.bollard.removable_padlock",
+  "label": "Removable Padlocked Steel Driveway Bollard (0.88m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "bollard",
+    "street",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.24,
+    0.9,
+    0.24
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "metalness": 0.65
+    },
+    {
+      "tex": "walls_gates/bollard_reflective_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.4
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_finish",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "safety_yellow",
+      "partColors": [
+        "#e2b628",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#df92a0",
+        null
+      ]
+    },
+    {
+      "name": "charcoal",
+      "partColors": [
+        "#383e44",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.099,
+        0.1035,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0702,
+        0.0756,
+        0.76
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0684
+      ],
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.081,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.081,
+        0.88
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Jaipur street & driveway entrance bollard (removable_padlock, 0.88m H) protecting gate pillars and footpaths."
+}

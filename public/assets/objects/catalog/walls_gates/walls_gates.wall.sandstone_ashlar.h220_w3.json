@@ -1,0 +1,301 @@
+{
+  "id": "walls_gates.wall.sandstone_ashlar.h220_w3",
+  "label": "Dholpur Sandstone Ashlar Boundary Wall (2.2m H x 3m W)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "boundary",
+    "exterior",
+    "modular",
+    "sandstone_ashlar",
+    "class:default",
+    "residential"
+  ],
+  "bbox": [
+    3.0,
+    2.2,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/sandstone_pink_carved_a",
+      "color": "#ffffff",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_buff_a",
+      "color": "#d4b498",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_pink_carved_a",
+      "color": "#e0b4a6",
+      "roughness": 0.82,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dholpur_pink",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "karauli_red",
+      "partColors": [
+        "#d49a8e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jodhpur_buff",
+      "partColors": [
+        "#e6c89e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_stone",
+      "partColors": [
+        "#c8b8a8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.18,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.03,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.195,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.94,
+        0.28
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.055,
+        0.305
+      ],
+      "pos": [
+        0,
+        1.96,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        1.94,
+        0.31
+      ],
+      "pos": [
+        -1.45,
+        1.15,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.34
+      ],
+      "pos": [
+        0,
+        2.16,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.18,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.94,
+        0.28
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.34
+      ],
+      "pos": [
+        0,
+        2.16,
+        0
+      ],
+      "mat": 2,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.12,
+        0.28
+      ],
+      "pos": [
+        0,
+        1.06,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.34
+      ],
+      "pos": [
+        0,
+        2.16,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "anchors": {
+    "snapLeft": [
+      -1.5,
+      0.0,
+      0.0
+    ],
+    "snapRight": [
+      1.5,
+      0.0,
+      0.0
+    ],
+    "topCenter": [
+      0.0,
+      2.2,
+      0.0
+    ]
+  },
+  "notes": "Jaipur street boundary wall module (2.2m tall x 3m wide, 28cm core / 34cm coping). Seamless edge-to-edge tiling for Part-2 compound runs. Reference: real Jaipur residential & old-city street compound walls (Bapu Nagar, Johari Bazaar, Civil Lines). Includes seepage plinth, body masonry/plaster, architectural relief band, and overhanging coping. LOD1 keeps plinth+body+coping; LOD2 keeps body+coping silhouette."
+}

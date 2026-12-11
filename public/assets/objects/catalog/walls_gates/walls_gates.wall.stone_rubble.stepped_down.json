@@ -1,0 +1,268 @@
+{
+  "id": "walls_gates.wall.stone_rubble.stepped_down",
+  "label": "Aravalli Stone Rubble Boundary Wall Stepped-Down (2.5m to 1.8m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "stepped",
+    "hillside",
+    "exterior",
+    "stone_rubble",
+    "class:default"
+  ],
+  "bbox": [
+    3.04,
+    2.5,
+    0.38
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/stone_rubble_aravalli_a",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a69e90",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_buff_a",
+      "color": "#d4c2a4",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_buff",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_quartzite",
+      "partColors": [
+        "#c8cac6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ochre_stone",
+      "partColors": [
+        "#e6cfa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_moss",
+      "partColors": [
+        "#b8bea8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.2,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        2.22,
+        0.32
+      ],
+      "pos": [
+        -1.0,
+        1.31,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.08,
+        0.38
+      ],
+      "pos": [
+        -1.0,
+        2.46,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.87,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        1.135,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.08,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        2.11,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.52,
+        0.32
+      ],
+      "pos": [
+        1.0,
+        0.96,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.08,
+        0.38
+      ],
+      "pos": [
+        1.0,
+        1.76,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        2.5,
+        0.32
+      ],
+      "pos": [
+        -1.0,
+        1.25,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        2.15,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        1.075,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.8,
+        0.32
+      ],
+      "pos": [
+        1.0,
+        0.9,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.08,
+        0.38
+      ],
+      "pos": [
+        -1.0,
+        2.46,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        2.5,
+        0.32
+      ],
+      "pos": [
+        -0.75,
+        1.25,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        1.95,
+        0.32
+      ],
+      "pos": [
+        0.75,
+        0.975,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "3-tier stepped-down boundary wall descending 2.5m -> 2.15m -> 1.8m across 3m for sloped Jaipur sites and driveway transitions."
+}

@@ -1,0 +1,191 @@
+{
+  "id": "walls_gates.site.name_block.modern_backlit",
+  "label": "Modern Backlit House-Number Name-Block (1.12m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "name_block",
+    "house_number",
+    "residential",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.7,
+    1.12,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/plaque_house_num_a",
+      "color": "#ffffff",
+      "roughness": 0.25,
+      "metalness": 0.1,
+      "emissive": "#ffcf78",
+      "emissiveIntensity": 1.6
+    },
+    {
+      "color": "#c8a038",
+      "roughness": 0.35,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "default_stone",
+      "partColors": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e498a6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ebe5d8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sandstone",
+      "partColors": [
+        "#cf9274",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.7,
+        0.16,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.88,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.34,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.6944,
+        0.135
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.6944,
+        0.152
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        1.12,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.4,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.6944,
+        0.145
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        1.12,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.56,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Standalone Jaipur house name-block / address pedestal (modern_backlit, 1.12m H) positioned beside residential compound gates."
+}

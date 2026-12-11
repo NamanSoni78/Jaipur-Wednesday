@@ -1,0 +1,168 @@
+{
+  "id": "walls_gates.site.gate_lamp.modern_sconce",
+  "label": "Modern Wall-Mount Up/Down Gate Sconce",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "gate_lamp",
+    "lighting",
+    "emissive",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.18,
+    0.34,
+    0.2
+  ],
+  "materials": [
+    {
+      "color": "#282c30",
+      "roughness": 0.48,
+      "metalness": 0.85
+    },
+    {
+      "color": "#fff5d8",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ffca78",
+      "emissiveIntensity": 2.8
+    }
+  ],
+  "variants": [
+    {
+      "name": "warm_amber",
+      "partColors": [
+        null,
+        "#ffefc8"
+      ]
+    },
+    {
+      "name": "cool_led",
+      "partColors": [
+        null,
+        "#e2f0ff"
+      ]
+    },
+    {
+      "name": "brass_warm",
+      "partColors": [
+        "#c49a38",
+        "#ffdfa0"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.28,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.16,
+        -0.07
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.3,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.16,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.04,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.31,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.04,
+        0.1
+      ],
+      "pos": [
+        0,
+        0.02,
+        0.01
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.204,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.17,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.05,
+        0.2
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.238,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.153,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.187,
+      0.0
+    ]
+  },
+  "notes": "Small modular gate pillar / compound wall lamp (modern_sconce) with warm emissive lens and lightEmit anchor for NIGHT lighting."
+}

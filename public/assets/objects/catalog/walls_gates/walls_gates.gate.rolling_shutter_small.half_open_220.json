@@ -1,0 +1,227 @@
+{
+  "id": "walls_gates.gate.rolling_shutter_small.half_open_220",
+  "label": "Half-Open Rolling Steel Shutter (2.2m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "gate",
+    "rolling_shutter",
+    "garage",
+    "commercial",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.2,
+    2.35,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/shutter_slats_a",
+      "color": "#8c9296",
+      "roughness": 0.48,
+      "metalness": 0.72
+    },
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#3a4654",
+      "roughness": 0.52,
+      "metalness": 0.68
+    },
+    {
+      "color": "#c89e34",
+      "roughness": 0.35,
+      "metalness": 0.88
+    }
+  ],
+  "variants": [
+    {
+      "name": "galvanized_grey",
+      "partColors": [
+        "#a8b0b6",
+        "#3a4654",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_blue",
+      "partColors": [
+        "#4c6c8e",
+        "#2c4664",
+        null
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#4a6e54",
+        "#2e4a36",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_brown",
+      "partColors": [
+        "#8a5844",
+        "#5c3a2c",
+        null
+      ]
+    },
+    {
+      "name": "cream_painted",
+      "partColors": [
+        "#d8d0bc",
+        "#6e685c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.3,
+        0.28
+      ],
+      "pos": [
+        0,
+        2.2,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.0500000000000003,
+        0.09
+      ],
+      "pos": [
+        -1.07,
+        1.025,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        0.9225,
+        0.035
+      ],
+      "pos": [
+        0,
+        1.5887,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.12,
+        0.055,
+        0.07
+      ],
+      "pos": [
+        0,
+        1.155,
+        0.015
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.03,
+        0.05
+      ],
+      "pos": [
+        -0.616,
+        1.1875,
+        0.045
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.3,
+        0.28
+      ],
+      "pos": [
+        0,
+        2.2,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.12,
+        0.9225,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.5887,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.3,
+        0.26
+      ],
+      "pos": [
+        0,
+        2.2,
+        0.04
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.2,
+        0.9225,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.5887,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Compact compound/garage rolling steel shutter (2.2m W x 2.35m H, half_open_220) with top drum hood box, guide channels, bottom pull bar, and padlock hasps."
+}

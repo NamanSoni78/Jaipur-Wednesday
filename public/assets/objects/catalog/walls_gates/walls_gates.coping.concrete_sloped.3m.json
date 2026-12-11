@@ -1,0 +1,185 @@
+{
+  "id": "walls_gates.coping.concrete_sloped.3m",
+  "label": "Sloped Saddleback Concrete Coping (3m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "coping",
+    "concrete",
+    "sloped",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    0.15,
+    0.34
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#d2cec4",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a8a298",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_grey",
+      "partColors": [
+        "#d6d2c8",
+        null
+      ]
+    },
+    {
+      "name": "weathered_moss",
+      "partColors": [
+        "#b4b2a4",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_wash",
+      "partColors": [
+        "#df9ea8",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#eae4d6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.04,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.045,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.0625,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.045,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.1075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.02,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.06,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.13,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.065,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Double-sloped saddleback RCC rain-shedding coping (3m). Standard monsoon drainage profile on Jaipur compound walls."
+}

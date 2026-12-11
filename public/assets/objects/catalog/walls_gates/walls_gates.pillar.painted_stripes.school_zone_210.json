@@ -1,0 +1,181 @@
+{
+  "id": "walls_gates.pillar.painted_stripes.school_zone_210",
+  "label": "Yellow-Black Caution Gate Pillar (2.1m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "pillar",
+    "striped",
+    "municipal",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.52,
+    2.1,
+    0.52
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/pillar_stripes_a",
+      "color": "#f0c844",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a8a094",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#d2ccc0",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_white",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_black",
+      "partColors": [
+        "#e8b842",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_white",
+      "partColors": [
+        "#e89aa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "red_white",
+      "partColors": [
+        "#e0685c",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.2,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        1.8,
+        0.44
+      ],
+      "pos": [
+        0,
+        1.1,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.1,
+        0.52
+      ],
+      "pos": [
+        0,
+        2.05,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        2.0,
+        0.44
+      ],
+      "pos": [
+        0,
+        1.0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.1,
+        0.52
+      ],
+      "pos": [
+        0,
+        2.05,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        2.1,
+        0.44
+      ],
+      "pos": [
+        0,
+        1.05,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "notes": "Jaipur roadside / municipal painted-stripe gate pillar (2.1m H) for driveway visibility at night and tight lane corners."
+}

@@ -1,0 +1,183 @@
+{
+  "id": "walls_gates.site.threshold_ramp.steel_plate_2m",
+  "label": "Ribbed Steel-Plate Gate Entry Ramp (2m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "threshold_ramp",
+    "driveway",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.22,
+    1.04
+  ],
+  "materials": [
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#8e969e",
+      "roughness": 0.55,
+      "metalness": 0.75
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#b4aca0",
+      "roughness": 0.92,
+      "metalness": 0.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b2a8",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_terracotta",
+      "partColors": [
+        "#d4a69a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.16,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.08,
+        -0.33
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.14
+      ],
+      "rot": [
+        10.5,
+        0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.96,
+        0.08,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.14,
+        0.96
+      ],
+      "pos": [
+        -0.95,
+        0.07,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.16,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.08,
+        -0.32
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.14
+      ],
+      "rot": [
+        10.5,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.15,
+        0.96
+      ],
+      "pos": [
+        0,
+        0.075,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Compound gate driveway threshold ramp (steel_plate_2m, 2.0m W x 1.0m D) bridging street gutter/drain to raised Jaipur house compound."
+}

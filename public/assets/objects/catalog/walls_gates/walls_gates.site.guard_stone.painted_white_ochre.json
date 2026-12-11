@@ -1,0 +1,143 @@
+{
+  "id": "walls_gates.site.guard_stone.painted_white_ochre",
+  "label": "Painted Stripe Corner Fender Stone (0.58m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "guard_stone",
+    "corner",
+    "heritage",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.46,
+    0.62,
+    0.46
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/pillar_stripes_a",
+      "color": "#ffffff",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a8a094",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "lime_white",
+      "partColors": [
+        "#eae4d6",
+        null
+      ]
+    },
+    {
+      "name": "ochre_paint",
+      "partColors": [
+        "#dca844",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e096a4",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.22,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.16,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.35,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.11
+      ],
+      "pos": [
+        0,
+        0.5,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.2,
+        0.58
+      ],
+      "pos": [
+        0,
+        0.29,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.2,
+        0.58
+      ],
+      "pos": [
+        0,
+        0.29,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Traditional Jaipur corner guard stone / wheel fender (painted_white_ochre) placed at narrow bazaar lane & gate pillar corners to deflect turning carts and cars."
+}

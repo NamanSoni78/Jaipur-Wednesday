@@ -1,0 +1,181 @@
+{
+  "id": "walls_gates.coping.concrete_flat.corner90",
+  "label": "Flat Concrete Wall Coping (corner90)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "coping",
+    "concrete",
+    "exterior",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    1.04,
+    0.11,
+    1.04
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/concrete_precast_a",
+      "color": "#d6d2c8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#9e988e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "raw_grey",
+      "partColors": [
+        "#d6d2c8",
+        null
+      ]
+    },
+    {
+      "name": "weathered_moss",
+      "partColors": [
+        "#b4b2a4",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_wash",
+      "partColors": [
+        "#df9ea8",
+        null
+      ]
+    },
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#eae4d6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.02,
+        -0.34
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.07,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.075,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.04,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.02,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.07,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.075,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.11,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.055,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.11,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.055,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.11,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.055,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.11,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.055,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Precast/cast-in-situ flat RCC wall coping (corner90) with recessed underside drip-groove bed. Fits 230mm Indian brick compound walls."
+}

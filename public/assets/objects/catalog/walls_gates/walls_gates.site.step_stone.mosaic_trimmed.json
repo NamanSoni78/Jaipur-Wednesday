@@ -1,0 +1,167 @@
+{
+  "id": "walls_gates.site.step_stone.mosaic_trimmed",
+  "label": "Tile-Trimmed Double Gate Entry Step (1.20m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "site",
+    "step_stone",
+    "threshold",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.24,
+    0.36,
+    0.72
+  ],
+  "materials": [
+    {
+      "tex": "samples/tile_floor_grid_a",
+      "color": "#ffffff",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a8a094",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "natural",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "kota_green",
+      "partColors": [
+        "#9cb0a8",
+        null
+      ]
+    },
+    {
+      "name": "dholpur_pink",
+      "partColors": [
+        "#d8a092",
+        null
+      ]
+    },
+    {
+      "name": "buff_stone",
+      "partColors": [
+        "#dfc69e",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.07,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.04,
+        0.7
+      ],
+      "pos": [
+        0,
+        0.16,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.14,
+        0.3536
+      ],
+      "pos": [
+        0,
+        0.25,
+        -0.1632
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.04,
+        0.3672
+      ],
+      "pos": [
+        0,
+        0.34,
+        -0.1632
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.18,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.18,
+        0.3672
+      ],
+      "pos": [
+        0,
+        0.27,
+        -0.1632
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.36,
+        0.68
+      ],
+      "pos": [
+        0,
+        0.18,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Pedestrian wicket gate step-stone / drain-crossing slab (mosaic_trimmed, 1.20m W). Ubiquitous across Jaipur residential lanes over roadside stormwater channels."
+}

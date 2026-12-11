@@ -1,0 +1,328 @@
+{
+  "id": "walls_gates.gate.wood_double.plain_300",
+  "label": "Wide Timber Plank Double Gate (3.0m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "gate",
+    "wood",
+    "heritage",
+    "rajasthani",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.0,
+    2.15,
+    0.2
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/wood_gate_aged_a",
+      "color": "#ffffff",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#6e462c",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#3a3836",
+      "roughness": 0.72,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "aged_teak",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dark_sheesham",
+      "partColors": [
+        "#b89880",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_teal",
+      "partColors": [
+        "#4c868a",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_indigo",
+      "partColors": [
+        "#3a5478",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#d6c2a6",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        2.09,
+        0.07
+      ],
+      "pos": [
+        -0.75,
+        1.075,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        2.11,
+        0.1
+      ],
+      "pos": [
+        -1.435,
+        1.075,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        2.11,
+        0.1
+      ],
+      "pos": [
+        -0.055,
+        1.075,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.12,
+        0.1
+      ],
+      "pos": [
+        -0.75,
+        0.1,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.11,
+        0.1
+      ],
+      "pos": [
+        -0.75,
+        1.118,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.14,
+        0.11
+      ],
+      "pos": [
+        -0.75,
+        2.06,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.06,
+        0.02
+      ],
+      "pos": [
+        -1.22,
+        0.48,
+        0.052
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.48,
+        0.06,
+        0.02
+      ],
+      "pos": [
+        -1.22,
+        1.67,
+        0.052
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.025
+      ],
+      "pos": [
+        -0.18,
+        1.12,
+        0.06
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.04,
+        0.035
+      ],
+      "pos": [
+        0,
+        1.12,
+        0.065
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.11,
+        0.08
+      ],
+      "pos": [
+        0,
+        1.075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.14,
+        0.11
+      ],
+      "pos": [
+        0,
+        2.06,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.05,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.12,
+        0.06
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.11,
+        0.09
+      ],
+      "pos": [
+        0,
+        1.075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -1.5,
+      0.0,
+      0.0
+    ],
+    "hingeR": [
+      1.5,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Traditional Rajasthani double wooden compound gate (3.0m W x 2.15m H). Aged teak/sheesham plank double gate with wrought-iron strap hinges and heavy bolt."
+}

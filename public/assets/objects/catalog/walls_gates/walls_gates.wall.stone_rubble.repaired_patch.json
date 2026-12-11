@@ -1,0 +1,258 @@
+{
+  "id": "walls_gates.wall.stone_rubble.repaired_patch",
+  "label": "Aravalli Stone Rubble Boundary Wall Repaired Patch Section (2.2m H x 3m W)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "wall",
+    "repaired",
+    "weathered",
+    "exterior",
+    "stone_rubble",
+    "class:default"
+  ],
+  "bbox": [
+    3.0,
+    2.2,
+    0.36
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/stone_rubble_aravalli_a",
+      "color": "#ffffff",
+      "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/concrete_seepage_base_a",
+      "color": "#a69e90",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "walls_gates/sandstone_buff_a",
+      "color": "#d4c2a4",
+      "roughness": 0.86,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_buff",
+      "partColors": [
+        "#ffffff",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "grey_quartzite",
+      "partColors": [
+        "#c8cac6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_ochre_stone",
+      "partColors": [
+        "#e6cfa8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_moss",
+      "partColors": [
+        "#b8bea8",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.22,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.9,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.17,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.86,
+        0.325
+      ],
+      "pos": [
+        -0.35,
+        1.12,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.52,
+        0.318
+      ],
+      "pos": [
+        0.85,
+        0.72,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.8,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        -0.6,
+        2.16,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        0.9,
+        2.16,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.12,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.06,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.86,
+        0.325
+      ],
+      "pos": [
+        -0.35,
+        1.12,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        0,
+        2.16,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        2.12,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.06,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        0,
+        2.16,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "2.2m x 3m boundary wall showing realistic Jaipur maintenance: proud grey cement plaster repair patch, secondary base patch, and spliced two-tone coping."
+}
