@@ -3,25 +3,31 @@
 **Zone ID:** `z29` (`rect: [5, 17, 9, 19]`, `x ∈ [-2000, 0]`, `z ∈ [2800, 4000]`)  
 **Chunks (15 × 400 m):** `c5_17`, `c5_18`, `c5_19`, `c6_17`, `c6_18`, `c6_19`, `c7_17`, `c7_18`, `c7_19`, `c8_17`, `c8_18`, `c8_19`, `c9_17`, `c9_18`, `c9_19`  
 **Branch / PR:** `part2/z29` — PR #48 (`https://github.com/NamanSoni78/Jaipur-Wednesday/pull/48`)  
-**Quality Pass:** Pass 3 (GTA-6 1:1 Architectural & Visual Polish)
+**Quality Pass:** Pass 4 (GTA-6 Level 1:1 Overhaul — Hero Landmarks, Unbroken Sloped Roads & Living Streetscapes)
 
 ---
 
 ## 1. Executive Summary
 
-Zone `z29` was rebuilt from scratch across 3 passes to replace every procedural building, road polyline, and empty street void with **15,732 deliberately authored placements** backed by per-chunk and per-district reasoning in `public/world/part2/z29/dossier.md` (`55.9 KB`).
+Zone `z29` was rebuilt across 4 full passes into **26,285 deliberately authored, collision-free placements** across 15 chunks (up from 15,732 in Pass 3 — **+10,553 new placements** across sloped 5m road splits and 5 concurrent street-builder clusters), fully documented in `public/world/part2/z29/dossier.md`.
 
-- **Zero flat wall stand-ins (`walls_gates.wall.*`):** All 3,691 procedural footprints in `z29` were replaced using **33 bespoke enclosed 3D architectural and hero landmark recipes** in `public/assets/objects/catalog/handmade_z29/` (28 vernacular Jaipur architectural archetypes + 5 bespoke 1:1 hero landmarks), each authored with full 4-wall + plinth + parapet + roof terrace + window frames + reflective glass + horizontal transom mullions + chhajja sunshades + rooftop mumty/Sintex water tank geometry and 3 LOD tiers (`lod0/lod1/lod2`).
-- **All 5 Real Landmarks Authored 1:1 as Hero Recipes:**
-  1. **Amrapali Museum** (`c8_18`, `[-615.3, 51.31, 3269.9]`) — `handmade_z29.hero.amrapali_museum`: Jaipur pink-sandstone colonnade, carved doorway, stepped parapet, 4 corner chhatri cupolas, vintage car forecourt, and gulmohar/amaltas garden.
-  2. **Sagar Lake, Jaipur** (`c7_18`, `[-997.2, 48.149, 3543.2]`) — `handmade_z29.hero.sagar_lake_ghat`: Rajasthani stepped kund tank with turbid-olive water basin, Karauli red-sandstone ghat walls, twin domed white-marble chhatri pavilions with octagonal drums and brass finials, plus adjacent dhobi/block-print drying lines.
-  3. **Real Connect Church** (`c7_18`, `[-912.6, 52.259, 3349.3]`, `rotY=275°`) — `handmade_z29.hero.real_connect_church`: Mission-white stucco sanctuary facing its west forecourt with bell tower, brass cross, carved teak entry door, lancet windows, solid stepped gable infill, and Mangalore-tiled pitched roof.
-  4. **Full Gospel Church** (`c9_17`, `[-60.6, 50.201, 3150.1]`) — `handmade_z29.hero.full_gospel_church`: Cream-stucco sanctuary off MI Road / Ashok Marg with sandstone plinth, colonial portico, solid gable infill, Mangalore roof, and belfry cross.
-  5. **Sevyam - Dr BRC Hospital Jaipur** (`c6_19`, `[-1348.1, 47.018, 3710.3]`) — `handmade_z29.hero.sevyam_hospital`: 3-floor cream & mint-sage hospital campus with ambulance drop-off portico, granite-framed sliding glass lobby with mullions, cool slate-blue ward windows, parapet red cross emblem, and parked 108 ambulances.
-- **District Craft & Urban Fabric:**
-  - **Hasanpura / Sanganer Craft Quarter (`c5_17..c5_19`, `c6_17..c6_18`):** Block-printing karkhanas (`print_karkhana_2f`), handmade paper-mill sheds (`paper_mill_shed`), dye houses (`dye_house_corner`, `dye_vat_shed`), cargo godowns (`cargo_godown_lg/sm`), overhead Sanganeri printed cloth drying lines (`soft_cloth.clothesline.*`), dye drums, and handcarts.
-  - **MI Road / Chameliwala Market / Panch Batti (`c8_17..c8_18`, `c9_17`):** Continuous Jaipur-pink colonnade arcades (`miroad_arcade_2f/3f`, `chameli_shop_2f/3f`, `corner_emporium`), transit hotels (`transit_hotel_3f/4f`), heritage globes, bazaar stalls, and dense auto-rickshaw/scooter street life.
-  - **C-Scheme / Ahinsa Circle / Civil Lines (`c7_17..c7_19`, `c8_19`, `c9_18..c9_19`):** Set-back lime-white/mint bungalows (`cscheme_bungalow_1f/2f`), 3-floor builder apartments (`modern_flat_3f`), Rajput havelis (`haveli_house_2f`), neem/amaltas/gulmohar avenues, and roundabout furnishings.
+### Pass 4 Structural Upgrades
+1. **Pillar 1 — High-Detail Hero Landmarks & Vernacular Architecture (`handmade_z29`, 33/33 PASS, 0 errors, 0 warnings):**
+   - **Amrapali Museum** (`c8_18`, `[-615.3, 51.31, 3269.9]`, **2,960 tris**): 2-tier Makrana marble plinth, carved pink sandstone pilasters, Rajput Pol gateway with brass-studded teak doors & flanking lamps, twin corbelled jharokhas with 4 slender columns each, merlon battlements, and 4 open-columned corner marble chhatris with brass kalash finials.
+   - **Sevyam - Dr BRC Hospital Jaipur** (`c6_19`, `[-1348.1, 47.018, 3710.3]`, **1,748 tris**): Vertical sun-breaker fins, steel-railing ward balconies, wheelchair/stretcher ramp with stainless handrails, lit ambulance canopy with red fascia strip, curtain-wall lobby mullions, rooftop HVAC chillers + twin water tanks, and framed red-cross emblem.
+   - **Sagar Lake, Jaipur** (`c7_18`, `[-997.2, 48.149, 3543.2]`, **1,712 tris**): 3-tier descending stone ghat stairs, central lotus pedestal in olive tank water, carved balustrade piers + arched diya lamp niches, brass aarti stands, and twin 4-pillar Makrana marble chhatris.
+   - **Real Connect Church** (`c7_18`, `[-912.6, 52.259, 3349.3]`, `rotY=275°`, **1,108 tris**): Gothic stepped buttresses, framed lancet stained-glass windows with tracery mullions on all 4 facades, radial rose window, stepped entrance stairs + iron handrails, and multi-tier louvered bell tower with 4 corner pinnacles & brass cross spire.
+   - **Full Gospel Church** (`c9_17`, `[-60.6, 50.201, 3150.1]`, **860 tris**): Pink sandstone plinth, 4-column classical portico + marble step, framed lancet windows, Mangalore pitched roof, and twin-tier belfry gable with hanging brass bell & cross.
+   - **Upgraded Vernacular `class:detail` Archetypes:** Added wrought-iron baluster railings, ribbed rolling shutter hoods, and split-AC outdoor condensers to `print_karkhana_2f` (808 tris), `artisan_rowhouse_2f` (608 tris), `cscheme_bungalow_2f` (872 tris), `modern_flat_3f` (1,200 tris), and `mohalla_house_2f` (624 tris).
+2. **Pillar 2 — Unbroken Sloped Asphalt Roads:**
+   - Subdivided **3,210 sloped 10m road segments** (terrain delta `> 0.12m` across endpoints) into **6,420 terrain-following 5m segments** snapped to their own midpoints.
+   - Lifted road segments by `+0.08m` above `heightAt(cx, cz)` (strictly inside `SNAP_HI = 0.30m`) to prevent bare dirt bleed-through on undulating terrain, and resolved every resulting `G3a` overlap cleanly (`0` errors).
+3. **Pillar 3 — Living Jaipur Streetscapes (+8,386 Hand-Authored Placements via 5 Concurrent Clusters):**
+   - **C5 (`c5_17..c5_19`, +1,657):** Sanganer block-printing karkhana lanes — dhobi & dupatta/saree drying lines, 100L/200L blue dye drums, cloth bolt stacks, bori piles, Tata Aces, cargo thelas, workshop compound walls, overhead power poles & wires, and Airport South transit shelters.
+   - **C6 (`c6_17..c6_19`, +1,687):** Sevyam Hospital compound walls, globe lamp pillars, sliding iron gate, parked 108 ambulances, medical/doctor signage, pharmacy awnings, patient auto stand & bus shelter, pyau kiosk, waiting benches, and Sanganer Central bazaar life.
+   - **C7 (`c7_17..c7_19`, +1,709):** Sagar Lake Ghat sacred promenade (stone benches, chhatri & globe lamps, marigold flowerbeds & bunting, flower garland/coconut/chai carts, sacred peepal trees, pyau kiosk, roadside shrines) and Real Connect Church compound enclosure (lime-white/sandstone walls, globe lamp pillars, iron gates, bougainvillea trellises, parked Ambassadors/sedans).
+   - **C8 (`c8_17..c8_19`, +1,679):** Amrapali Museum K-14/B Ashok Marg heritage enclave (pink sandstone & ashlar compound walls, heritage brass lamp pillars, Mughal/haveli jaali gates, sandstone bougainvillea planters, tactile paver footpaths & pink kerbs, twin-globe lamps, jewellers/textiles arches, gulmohar/amaltas boulevard canopies) plus Panch Batti traffic signals, Jaipur city buses, and festive fairy lights.
+   - **C9 (`c9_17..c9_19`, +1,654):** Full Gospel Church walled sanctuary compound (pink/lime-white compound walls, globe lamp pillars, arched iron gates, bougainvillea planters, garden benches) plus bustling MI Road / Chameliwala Market frontages (bazaar arches, jalebi/chaat/pavbhaji/paan/bangle carts, 11kV/LT power pole bundles & transformers, sodium lamps, parked autos/Enfields/Ambassadors).
 
 ---
 
@@ -30,42 +36,31 @@ Zone `z29` was rebuilt from scratch across 3 passes to replace every procedural 
 | Gate | Command | Result | Details |
 | :--- | :--- | :--- | :--- |
 | **Object QA** | `python3 tools/objects/qa_objects.py --category handmade_z29` | **PASS (0 errors, 0 warnings)** | All 33 recipes (`lod0/lod1/lod2`) within strict `PART1-OBJECT-SPEC` tri budgets |
-| **Zone QA (G0–G6)** | `python3 tools/part2/qa_zones.py --zone z29` | **PASS (0 errors)** | `15,732` placements; `G0=0`, `G1=0`, `G2=0`, `G3=0`, `G4=0`, `G5=0 (0 warn)`, `G6=0` |
+| **Zone QA (G0–G6)** | `python3 tools/part2/qa_zones.py --zone z29` | **PASS (0 errors)** | `26,285` placements; `G0=0`, `G1=0`, `G2=0`, `G3=0`, `G4=0`, `G5=0 (0 warn)`, `G6=0 (0 warn)` |
 | **Production Build** | `npm run build` (Node 22, Next.js 16.5.1 Turbopack) | **PASS (exit 0)** | Compiled & static-prerendered cleanly with zero TypeScript errors |
-| **Visual QA Captures** | Playwright Chromium + SwiftShader (`1280×720`) | **PASS (12/12, 0 pageErrors)** | Eye-level & elevated day, golden-hour, and night shots across all 5 heroes & districts |
+| **Visual QA Captures** | Playwright Chromium + SwiftShader (`1280×720`) | **PASS (12/12, 0 pageErrors)** | 12 unobstructed eye-level & elevated day, golden-hour, and night shots across all 5 heroes & districts |
 
 ---
 
-## 3. Pass 3 Live Visual Inspection & Fixes Applied
+## 3. Pass 4 Visual QA Gallery (`research/qa/part2-z29/`)
 
-Every screenshot in `research/qa/part2-z29/` was rendered live in the production Next.js engine (with Part 2 replacement active) and inspected visually. Four concrete visual issues caught during Pass 2 inspection were fixed in Pass 3:
-
-1. **Daylight Window Emissive & Mullions:** Lowered overly bright daylight window emissive (`0.70–1.35` → `0.16`), upgraded glazing to deep reflective slate-blue (`#1a2733`, `rough=0.12`, `metal=0.45`), added horizontal transom mullions on street-facing facades, and raised roof terrace slabs (`H_body + 0.06`) to eliminate z-fighting.
-2. **Church Gable Infill & Orientation:** Added stepped solid gable walls beneath the pitched Mangalore roofs on `real_connect_church` and `full_gospel_church` (eliminating hollow triangular roof gaps), and rotated `real_connect_church` (`rotY: 95° → 275°`) so its bell tower and carved teak entrance face the west forecourt.
-3. **Sevyam Hospital Entrance & Sagar Lake Chhatris:** Added a granite outer door frame, vertical sliding-door mullions, and transom bar to Sevyam Hospital's ground-floor lobby; refined Sagar Lake's twin chhatri domes with Karauli sandstone eaves cornices, octagonal drums, and brass finials.
-4. **Dossier Template Check (`G5`):** Rewrote repeated metadata lines in `c6_17..c6_19` and `c9_17..c9_19` sections of `public/world/part2/z29/dossier.md`, reducing `G5` warnings from `8` to `0`.
-
----
-
-## 4. Visual QA Gallery (`research/qa/part2-z29/`)
-
-- `01-c8_18-amrapali-eye-day.png` — Amrapali Museum front colonnade & stepped pink facade (day)
-- `02-c8_18-amrapali-golden-aerial.png` — Amrapali Museum & Panch Batti corridor (golden hour)
-- `03-c7_18-sagar-lake-eye-day.png` — Sagar Lake stepped ghat, twin marble chhatri domes & dhobi lines (day)
+- `01-c8_18-amrapali-eye-day.png` — Amrapali Museum front colonnade, heritage lamp pillars & bougainvillea forecourt (eye-level day)
+- `02-c8_18-amrapali-golden-aerial.png` — Amrapali Museum & Panch Batti corridor with wrought-iron balconies, classic Ambassadors & gulmohar trees (golden hour)
+- `03-c7_18-sagar-lake-eye-day.png` — Sagar Lake promenade, wrought-iron balconies, hanging streetlamps & green ghat surround (eye-level day)
 - `04-c7_18-sagar-lake-night.png` — Sagar Lake & C-Scheme night illumination
-- `05-c7_18-real-connect-church-day.png` — Real Connect Church front bell tower, carved teak door & solid gable (day)
-- `06-c6_19-sevyam-hospital-day.png` — Sevyam - Dr BRC Hospital ambulance portico, sliding glass lobby & 108 fleet (day)
-- `07-c9_17-full-gospel-church-golden.png` — Full Gospel Church sanctuary, portico & belfry cross (golden hour)
-- `08-c9_17-mi-road-chameli-night.png` — MI Road & Chameliwala Market warm window glow (night)
-- `09-c9_17-mi-road-chameli-day.png` — MI Road & Chameliwala Market dense bazaar block (day)
-- `10-c5_18-hasanpura-craft-eye-day.png` — Hasanpura Sanganer block-printing karkhana & dye drums (eye-level day)
-- `11-c5_18-hasanpura-craft-aerial.png` — Hasanpura artisan quarter & Sanganeri cloth drying lines (golden hour)
-- `12-c9_18-ahinsa-circle-golden.png` — Ahinsa Circle & C-Scheme East bungalows (golden hour)
+- `05-c7_18-real-connect-church-day.png` — Real Connect Church compound walls, globe lamp pillars, garden benches, bougainvillea planters & street life (day)
+- `06-c6_19-sevyam-hospital-day.png` — Sevyam - Dr BRC Hospital steel balconies, red cross emblem, ambulance portico, 108 ambulances & CNG autos (day)
+- `07-c9_17-full-gospel-church-golden.png` — Full Gospel Church 4-column portico, lancet windows, belfry cross, pink compound walls & globe lamp pillars (golden hour)
+- `08-c9_17-mi-road-chameli-night.png` — MI Road & Chameliwala Market warm window glow & balconies (night)
+- `09-c9_17-mi-road-chameli-day.png` — MI Road & Chameliwala Market dense bazaar skyline (elevated day)
+- `10-c5_18-hasanpura-craft-eye-day.png` — Hasanpura Sanganer block-printing karkhanas, dye drums & craft lanes (eye-level day)
+- `11-c5_18-hasanpura-craft-aerial.png` — Hasanpura artisan quarter, continuous 5m dashed roads & bazaar stalls (golden elevated)
+- `12-c9_18-ahinsa-circle-golden.png` — Ahinsa Circle & C-Scheme East bungalows (golden elevated)
 
 ---
 
-## 5. Honest Notes on Remaining Non-Blocking Warnings
+## 4. Honest Notes on Remaining Non-Blocking Warnings
 
 - **`G2` Demolition Warnings (102 across 15 chunks):** Intentional small-shed clearances to open road rights-of-way, hero landmark forecourts (Amrapali, Sagar Lake, Sevyam Hospital), and tight alley setbacks, documented in `dossier.md`.
-- **`G4` Border Gap Warnings (19):** Minor road-stub distances along outer zone boundaries awaiting neighbor zone stitching (`z23`, `z26`, `z27`, `z28`, `z30`); all internal road networks are 99.6–100% continuous.
-- **Uncommitted Index Files:** Per `PART2-WORLD-SPEC.md §5`, `public/world/part2/zones.json`, `public/assets/objects/index.json`, and `package-lock.json` were reverted/removed prior to commit so only exclusive `z29` paths are touched.
+- **`G4` Border Gap Warnings (22):** Minor road-stub distances along outer zone boundaries awaiting neighbor zone stitching (`z23`, `z26`, `z27`, `z28`, `z30`); all internal road networks are 98–100% continuous.
+- **Uncommitted Index Files:** Per `PART2-WORLD-SPEC.md §5`, `public/world/part2/zones.json`, `public/assets/objects/index.json`, and `package-lock.json` were reverted prior to commit so only exclusive `z29` paths are touched.
