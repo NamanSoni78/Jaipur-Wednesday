@@ -1,0 +1,539 @@
+{
+  "id": "vehicles.thela.empty.a",
+  "label": "Empty Wooden Push Hand-Cart (Thela)",
+  "category": "vehicles",
+  "tags": [
+    "vehicles",
+    "commercial",
+    "cart",
+    "thela",
+    "bazaar",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    1.2,
+    0.8892,
+    2.54
+  ],
+  "materials": [
+    {
+      "tex": "vehicles/bullock_wood_a",
+      "color": "#dfd6c8",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#6b4a2a",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/engine_grime_a",
+      "color": "#787c82",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "vehicles/tire_tread_a",
+      "color": "#c8c4bc",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/spoke_wheel_cutout",
+      "color": "#e2e4e6",
+      "roughness": 0.55,
+      "metalness": 0.45,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vehicles/car_paint_dusty_a",
+      "color": "#c49a62",
+      "roughness": 0.58,
+      "metalness": 0.18
+    }
+  ],
+  "variants": [
+    {
+      "name": "teal_trim",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#3f7f86"
+      ]
+    },
+    {
+      "name": "mustard_trim",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#c99532"
+      ]
+    },
+    {
+      "name": "maroon_trim",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#7a2e2e"
+      ]
+    },
+    {
+      "name": "burlap_tan",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#b49a68"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.045
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        0.2
+      ],
+      "seg": 10,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5488,
+        0.5488
+      ],
+      "pos": [
+        -0.5468,
+        0.28,
+        0.2
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0392,
+        0.0392,
+        0.07
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        0.2
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.045
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        -0.88
+      ],
+      "seg": 10,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5488,
+        0.5488
+      ],
+      "pos": [
+        -0.5468,
+        0.28,
+        -0.88
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0392,
+        0.0392,
+        0.07
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        -0.88
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        0.2
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.88
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.07,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.14,
+        1.84
+      ],
+      "pos": [
+        -0.57,
+        0.76,
+        -0.34
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.14,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -1.24
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.72
+      ],
+      "pos": [
+        -0.42,
+        0.78,
+        0.9
+      ],
+      "mat": 1,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        1.24
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.045
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        0.2
+      ],
+      "seg": 7,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.045
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        -0.88
+      ],
+      "seg": 7,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.07,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        -0.34
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.14,
+        1.84
+      ],
+      "pos": [
+        -0.57,
+        0.76,
+        -0.34
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.14,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -1.24
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.06,
+        0.72
+      ],
+      "pos": [
+        -0.42,
+        0.78,
+        0.9
+      ],
+      "mat": 1,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.85,
+        1.24
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.045
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        0.2
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.28,
+        0.045
+      ],
+      "pos": [
+        -0.54,
+        0.28,
+        -0.88
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.07,
+        1.84
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        -0.34
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "handle": [
+      0.0,
+      0.85,
+      1.24
+    ]
+  },
+  "notes": "Reference: Jaipur bazaar 4-wheel push hand-cart (Thela, empty), real dims 2.50m L x 1.22m W x 0.96m H."
+}

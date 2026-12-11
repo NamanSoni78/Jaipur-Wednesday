@@ -1,0 +1,490 @@
+{
+  "id": "vehicles.icecream.cart.push.a",
+  "label": "Street Ice-Cream Push-Cart with Umbrella",
+  "category": "vehicles",
+  "tags": [
+    "vehicles",
+    "cart",
+    "vendor",
+    "icecream",
+    "jaipur",
+    "class:detail"
+  ],
+  "bbox": [
+    1.33,
+    2.035,
+    1.526
+  ],
+  "materials": [
+    {
+      "tex": "vehicles/car_paint_gloss_a",
+      "color": "#e8e6de",
+      "roughness": 0.36,
+      "metalness": 0.32
+    },
+    {
+      "tex": "vehicles/car_paint_gloss_a",
+      "color": "#c82c3a",
+      "roughness": 0.36,
+      "metalness": 0.32
+    },
+    {
+      "tex": "vehicles/chrome_worn_a",
+      "color": "#d8dce0",
+      "roughness": 0.26,
+      "metalness": 0.88
+    },
+    {
+      "tex": "vehicles/tire_tread_a",
+      "color": "#c8c4bc",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/spoke_wheel_cutout",
+      "color": "#e2e4e6",
+      "roughness": 0.55,
+      "metalness": 0.45,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vehicles/engine_grime_a",
+      "color": "#787c82",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "vehicles/seat_rexine_a",
+      "color": "#4a382e",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/tarp_canvas_a",
+      "color": "#e8b828",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "kwality_red",
+      "partColors": [
+        "#e8e6de",
+        "#c82c3a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#e8b828"
+      ]
+    },
+    {
+      "name": "amul_blue",
+      "partColors": [
+        "#e8e6de",
+        "#2458a8",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#e8c430"
+      ]
+    },
+    {
+      "name": "vadilal_pink",
+      "partColors": [
+        "#ece8e2",
+        "#d95b78",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#f0d460"
+      ]
+    },
+    {
+      "name": "kulfi_saffron",
+      "partColors": [
+        "#f0e4cc",
+        "#d97820",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "#2a7048"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.32,
+        0.32,
+        0.045
+      ],
+      "pos": [
+        -0.46,
+        0.32,
+        0.098
+      ],
+      "seg": 12,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6272,
+        0.6272
+      ],
+      "pos": [
+        -0.4667,
+        0.32,
+        0.098
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0448,
+        0.0448,
+        0.07
+      ],
+      "pos": [
+        -0.46,
+        0.32,
+        0.098
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.64,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.098
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.18,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.098
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.05,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.098
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.34,
+        0.04
+      ],
+      "pos": [
+        -0.32,
+        0.17,
+        -0.402
+      ],
+      "mat": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.34,
+          0.78,
+          -0.442
+        ],
+        [
+          -0.34,
+          0.94,
+          -0.742
+        ],
+        [
+          0.34,
+          0.94,
+          -0.742
+        ],
+        [
+          0.34,
+          0.78,
+          -0.442
+        ]
+      ],
+      "r": 0.016,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.92
+      ],
+      "pos": [
+        0.0,
+        1.44,
+        0.098
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.66,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        0.098
+      ],
+      "seg": 8,
+      "mat": 7
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.32,
+        0.32,
+        0.045
+      ],
+      "pos": [
+        -0.46,
+        0.32,
+        0.098
+      ],
+      "seg": 7,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6272,
+        0.6272
+      ],
+      "pos": [
+        -0.4667,
+        0.32,
+        0.098
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.64,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.098
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.18,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.098
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.05,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.098
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.66,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        0.098
+      ],
+      "seg": 4,
+      "mat": 7
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.32,
+        0.32,
+        0.045
+      ],
+      "pos": [
+        -0.46,
+        0.32,
+        0.098
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.64,
+        1.08
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.098
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.18,
+        1.1
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.098
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.05,
+        1.0
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.098
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.66,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        0.098
+      ],
+      "seg": 4,
+      "mat": 7
+    }
+  ],
+  "anchors": {
+    "handle": [
+      0.0,
+      0.94,
+      -0.742
+    ]
+  },
+  "notes": "Reference: Indian street ice-cream push-cart (Jaipur parks & bazaars), insulated white freezer box, chrome lid, spoked wheels, sun umbrella."
+}

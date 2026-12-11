@@ -1,0 +1,474 @@
+{
+  "id": "vehicles.camel.cart.a",
+  "label": "Jaipur Flatbed Camel Cart (Pneumatic Tires & Shafts)",
+  "category": "vehicles",
+  "tags": [
+    "vehicles",
+    "commercial",
+    "cart",
+    "camel",
+    "rural",
+    "jaipur",
+    "class:detail"
+  ],
+  "bbox": [
+    1.744,
+    1.1775,
+    4.143
+  ],
+  "materials": [
+    {
+      "tex": "vehicles/bullock_wood_a",
+      "color": "#dfd6c8",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/teak_panel_b",
+      "color": "#7a5434",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/engine_grime_a",
+      "color": "#787c82",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "vehicles/tire_tread_a",
+      "color": "#c8c4bc",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/spoke_wheel_cutout",
+      "color": "#e2e4e6",
+      "roughness": 0.55,
+      "metalness": 0.45,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vehicles/tarp_canvas_a",
+      "color": "#9c845a",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_timber",
+      "partColors": [
+        "#dfd6c8",
+        "#7a5434",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached",
+      "partColors": [
+        "#e8e0d0",
+        "#94724e",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "painted_teal_wood",
+      "partColors": [
+        "#8ab0ac",
+        "#583c28",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.38,
+        0.2
+      ],
+      "pos": [
+        -0.76,
+        0.38,
+        -0.7815
+      ],
+      "seg": 14,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2128,
+        0.2128,
+        0.214
+      ],
+      "pos": [
+        -0.76,
+        0.38,
+        -0.7815
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        1.54
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        -0.7815
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.08,
+        2.54
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -0.7815
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.32,
+        2.54
+      ],
+      "pos": [
+        -0.74,
+        0.94,
+        -0.7815
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.32,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -2.0315
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.08,
+        1.86
+      ],
+      "pos": [
+        -0.44,
+        0.94,
+        1.1485
+      ],
+      "mat": 1,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.5885
+      ],
+      "seg": 6,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.38,
+        0.2
+      ],
+      "pos": [
+        -0.76,
+        0.38,
+        -0.7815
+      ],
+      "seg": 7,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2128,
+        0.2128,
+        0.214
+      ],
+      "pos": [
+        -0.76,
+        0.38,
+        -0.7815
+      ],
+      "seg": 7,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        1.54
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        -0.7815
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.08,
+        2.54
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -0.7815
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.32,
+        2.54
+      ],
+      "pos": [
+        -0.74,
+        0.94,
+        -0.7815
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.32,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -2.0315
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.08,
+        1.86
+      ],
+      "pos": [
+        -0.44,
+        0.94,
+        1.1485
+      ],
+      "mat": 1,
+      "rot": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.5885
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.38,
+        0.2
+      ],
+      "pos": [
+        -0.76,
+        0.38,
+        -0.7815
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2128,
+        0.2128,
+        0.214
+      ],
+      "pos": [
+        -0.76,
+        0.38,
+        -0.7815
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.08,
+        2.54
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -0.7815
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.32,
+        2.54
+      ],
+      "pos": [
+        -0.74,
+        0.94,
+        -0.7815
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.32,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        -2.0315
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "yoke": [
+      0.0,
+      1.12,
+      2.0485
+    ]
+  },
+  "notes": "Reference: Traditional Rajasthani camel cart (Jaipur city hauling), weathered bullock_wood_a planks, pneumatic tires."
+}

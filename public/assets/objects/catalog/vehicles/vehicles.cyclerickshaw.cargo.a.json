@@ -1,0 +1,872 @@
+{
+  "id": "vehicles.cyclerickshaw.cargo.a",
+  "label": "Flatbed Cargo Cycle Rickshaw (Bazaar Hauler)",
+  "category": "vehicles",
+  "tags": [
+    "vehicles",
+    "threewheeler",
+    "cyclerickshaw",
+    "jaipur",
+    "heritage",
+    "class:detail"
+  ],
+  "bbox": [
+    1.04,
+    0.979,
+    2.505
+  ],
+  "materials": [
+    {
+      "tex": "vehicles/car_paint_dusty_a",
+      "color": "#245a7a",
+      "roughness": 0.58,
+      "metalness": 0.18
+    },
+    {
+      "tex": "vehicles/auto_canopy_a",
+      "color": "#2d2f34",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "tex": "vehicles/chrome_worn_a",
+      "color": "#d8dce0",
+      "roughness": 0.26,
+      "metalness": 0.88
+    },
+    {
+      "tex": "vehicles/tire_tread_a",
+      "color": "#c8c4bc",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/spoke_wheel_cutout",
+      "color": "#e2e4e6",
+      "roughness": 0.55,
+      "metalness": 0.45,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vehicles/seat_rexine_a",
+      "color": "#6a4c3e",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/engine_grime_a",
+      "color": "#787c82",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "vehicles/bullock_wood_a",
+      "color": "#dfd6c8",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/car_paint_dusty_a",
+      "color": "#d9a521",
+      "roughness": 0.58,
+      "metalness": 0.18
+    }
+  ],
+  "variants": [
+    {
+      "name": "indigo_black",
+      "partColors": [
+        "#245a7a",
+        "#2d2f34",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#c95b72",
+        "#2c2e34",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "emerald_gold",
+      "partColors": [
+        "#1e6b44",
+        "#c99528",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "maroon_cream",
+      "partColors": [
+        "#7a262c",
+        "#cfc5b2",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.34,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.9075
+      ],
+      "seg": 12,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6664,
+        0.6664
+      ],
+      "pos": [
+        -0.0067,
+        0.34,
+        0.9075
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0476,
+        0.0476,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.9075
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.34,
+        0.045
+      ],
+      "pos": [
+        -0.48,
+        0.34,
+        -0.7525
+      ],
+      "seg": 12,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6664,
+        0.6664
+      ],
+      "pos": [
+        -0.4867,
+        0.34,
+        -0.7525
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0476,
+        0.0476,
+        0.07
+      ],
+      "pos": [
+        -0.48,
+        0.34,
+        -0.7525
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.7525
+      ],
+      "seg": 6,
+      "mat": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.34,
+          0.9075
+        ],
+        [
+          0.0,
+          0.88,
+          0.7075
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.82,
+          0.7275
+        ],
+        [
+          0.0,
+          0.78,
+          0.1075
+        ],
+        [
+          0.0,
+          0.38,
+          0.1875
+        ],
+        [
+          0.0,
+          0.72,
+          0.7475
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.38,
+          0.1875
+        ],
+        [
+          0.0,
+          0.38,
+          -0.7525
+        ]
+      ],
+      "r": 0.02,
+      "seg": 4,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.6675
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.6875
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.06,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.1075
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.84,
+        0.1075
+      ],
+      "seg": 5,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.8675
+      ],
+      "mat": 0,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.06,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        -0.5525
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.12,
+        1.38
+      ],
+      "pos": [
+        -0.46,
+        0.62,
+        -0.5525
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.12,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        -1.2225
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.34,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.9075
+      ],
+      "seg": 7,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6664,
+        0.6664
+      ],
+      "pos": [
+        -0.0067,
+        0.34,
+        0.9075
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0476,
+        0.0476,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.9075
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.34,
+        0.045
+      ],
+      "pos": [
+        -0.48,
+        0.34,
+        -0.7525
+      ],
+      "seg": 7,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.6664,
+        0.6664
+      ],
+      "pos": [
+        -0.4867,
+        0.34,
+        -0.7525
+      ],
+      "mat": 4,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0476,
+        0.0476,
+        0.07
+      ],
+      "pos": [
+        -0.48,
+        0.34,
+        -0.7525
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        -0.7525
+      ],
+      "seg": 4,
+      "mat": 6,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.34,
+          0.9075
+        ],
+        [
+          0.0,
+          0.88,
+          0.7075
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.82,
+          0.7275
+        ],
+        [
+          0.0,
+          0.78,
+          0.1075
+        ],
+        [
+          0.0,
+          0.38,
+          0.1875
+        ],
+        [
+          0.0,
+          0.72,
+          0.7475
+        ]
+      ],
+      "r": 0.018,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.38,
+          0.1875
+        ],
+        [
+          0.0,
+          0.38,
+          -0.7525
+        ]
+      ],
+      "r": 0.02,
+      "seg": 4,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.56
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.6675
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.06,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.92,
+        0.1075
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.03,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.8675
+      ],
+      "mat": 0,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.06,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        -0.5525
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.12,
+        1.38
+      ],
+      "pos": [
+        -0.46,
+        0.62,
+        -0.5525
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.12,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        -1.2225
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.34,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.9075
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.34,
+        0.045
+      ],
+      "pos": [
+        -0.48,
+        0.34,
+        -0.7525
+      ],
+      "seg": 5,
+      "mat": 3,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.06,
+        1.38
+      ],
+      "pos": [
+        0.0,
+        0.54,
+        -0.5525
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        0.12,
+        1.38
+      ],
+      "pos": [
+        -0.46,
+        0.62,
+        -0.5525
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.96,
+        0.12,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        -1.2225
+      ],
+      "mat": 0
+    }
+  ],
+  "anchors": {
+    "seatDriver": [
+      0.0,
+      0.96,
+      0.1075
+    ],
+    "seatPassenger": [
+      0.0,
+      0.88,
+      -0.7325
+    ]
+  },
+  "notes": "Reference: Jaipur Old-City pedal cycle rickshaw, real dims 2.40m L x 1.04m W x 1.72m H. 28-inch spoked alpha-cutout wheels, tubular bicycle front, passenger bench + painted rear panel. Mode: cargo."
+}

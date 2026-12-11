@@ -1,0 +1,804 @@
+{
+  "id": "vehicles.moped.luna.a",
+  "label": "Classic Kinetic Luna / TVS XL Step-Through Moped",
+  "category": "vehicles",
+  "tags": [
+    "vehicles",
+    "twowheeler",
+    "moped",
+    "luna",
+    "jaipur",
+    "class:default"
+  ],
+  "bbox": [
+    0.63,
+    0.961,
+    1.79
+  ],
+  "materials": [
+    {
+      "tex": "vehicles/car_paint_dusty_a",
+      "color": "#28567a",
+      "roughness": 0.58,
+      "metalness": 0.18
+    },
+    {
+      "tex": "vehicles/chrome_worn_a",
+      "color": "#d8dce0",
+      "roughness": 0.26,
+      "metalness": 0.88
+    },
+    {
+      "tex": "vehicles/tire_tread_a",
+      "color": "#c8c4bc",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/spoke_wheel_cutout",
+      "color": "#e2e4e6",
+      "roughness": 0.55,
+      "metalness": 0.45,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "tex": "vehicles/headlight_lens_a",
+      "color": "#fff4d6",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#ffe4a0",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "tex": "vehicles/taillight_lens_a",
+      "color": "#ffdfdf",
+      "roughness": 0.22,
+      "metalness": 0.0,
+      "emissive": "#c81e1e",
+      "emissiveIntensity": 1.2
+    },
+    {
+      "tex": "vehicles/seat_rexine_a",
+      "color": "#3a322e",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vehicles/engine_grime_a",
+      "color": "#787c82",
+      "roughness": 0.58,
+      "metalness": 0.65
+    },
+    {
+      "tex": "vehicles/plate_white_a",
+      "color": "#f5f5f2",
+      "roughness": 0.5,
+      "metalness": 0.1
+    },
+    {
+      "tex": "vehicles/tarp_canvas_a",
+      "color": "#b89c68",
+      "roughness": 0.92,
+      "metalness": 0.0,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "moped_blue",
+      "partColors": [
+        "#28567a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "moped_green",
+      "partColors": [
+        "#245c3c",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "moped_red",
+      "partColors": [
+        "#8c282a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "moped_black",
+      "partColors": [
+        "#24262a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.27,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.62
+      ],
+      "seg": 12,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5292,
+        0.5292
+      ],
+      "pos": [
+        -0.0112,
+        0.27,
+        0.62
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0378,
+        0.0378,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.62
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.27,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.62
+      ],
+      "seg": 12,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5292,
+        0.5292
+      ],
+      "pos": [
+        -0.0112,
+        0.27,
+        -0.62
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0378,
+        0.0378,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.62
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.27,
+          0.62
+        ],
+        [
+          0.0,
+          0.84,
+          0.44
+        ]
+      ],
+      "r": 0.022,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.72,
+          0.46
+        ],
+        [
+          0.0,
+          0.34,
+          0.16
+        ],
+        [
+          0.0,
+          0.34,
+          -0.24
+        ],
+        [
+          0.0,
+          0.62,
+          -0.34
+        ]
+      ],
+      "r": 0.026,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.04,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.22,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        -0.26
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -0.18
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.06,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.6
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.42
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.075,
+        0.075,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.86,
+        0.56
+      ],
+      "seg": 8,
+      "mat": 7,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.86,
+        0.605
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.06,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        -0.84
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        -0.84
+      ],
+      "mat": 8,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.56
+      ],
+      "pos": [
+        0.18,
+        0.28,
+        -0.44
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        86.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.27,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.62
+      ],
+      "seg": 7,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5292,
+        0.5292
+      ],
+      "pos": [
+        -0.0112,
+        0.27,
+        0.62
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.27,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.62
+      ],
+      "seg": 7,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.5292,
+        0.5292
+      ],
+      "pos": [
+        -0.0112,
+        0.27,
+        -0.62
+      ],
+      "mat": 3,
+      "rot": [
+        0.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.0,
+          0.72,
+          0.46
+        ],
+        [
+          0.0,
+          0.34,
+          0.16
+        ],
+        [
+          0.0,
+          0.34,
+          -0.24
+        ],
+        [
+          0.0,
+          0.62,
+          -0.34
+        ]
+      ],
+      "r": 0.026,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.04,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.22,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        -0.26
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -0.18
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.06,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.6
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.86,
+        0.605
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.06,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        -0.84
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.18,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        -0.84
+      ],
+      "mat": 8,
+      "rot": [
+        0.0,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.56
+      ],
+      "pos": [
+        0.18,
+        0.28,
+        -0.44
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        86.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.27,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        0.62
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.27,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.27,
+        -0.62
+      ],
+      "seg": 5,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.22,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        -0.26
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.09,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.76,
+        -0.18
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.06,
+        0.46
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        -0.6
+      ],
+      "mat": 7
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.86,
+      0.61
+    ],
+    "seat": [
+      0.0,
+      0.82,
+      -0.18
+    ]
+  },
+  "notes": "Reference: Kinetic Luna / TVS XL100 heavy-duty Indian moped, real dims 1.84m L x 0.64m W x 1.04m H. Step-through tubular frame, spoked wheels, flat utility rear rack."
+}
