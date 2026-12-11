@@ -1,0 +1,168 @@
+{
+  "id": "interior_arch.builtin.loft_rcc_open_2m.a",
+  "label": "Open Overhead RCC Luggage Loft (Tand) 2m",
+  "category": "interior_arch",
+  "tags": [
+    "interior",
+    "builtin",
+    "loft",
+    "modular",
+    "class:default"
+  ],
+  "bbox": [
+    2.0,
+    0.18,
+    0.78
+  ],
+  "materials": [
+    {
+      "tex": "interior_arch/plaster_interior_a",
+      "color": "#ece6d8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/pop_plaster_a",
+      "color": "#f0ece3",
+      "roughness": 0.88,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "chuna_white",
+      "partColors": [
+        "#ece6d8",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e5a3b0",
+        null
+      ]
+    },
+    {
+      "name": "warm_cream",
+      "partColors": [
+        "#e7d8b9",
+        null
+      ]
+    },
+    {
+      "name": "marigold_ochre",
+      "partColors": [
+        "#dfba72",
+        null
+      ]
+    },
+    {
+      "name": "sage_mint",
+      "partColors": [
+        "#bfd0be",
+        null
+      ]
+    },
+    {
+      "name": "indigo_wash",
+      "partColors": [
+        "#8ea6bf",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.09,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.35
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.14,
+        0.72
+      ],
+      "pos": [
+        -0.94,
+        0.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.09,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.14,
+        0.72
+      ],
+      "pos": [
+        -0.94,
+        0.07,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.09,
+        0.76
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "2m open cantilevered RCC storage loft slab (mount above doorway lintel at 2.15m)."
+}
