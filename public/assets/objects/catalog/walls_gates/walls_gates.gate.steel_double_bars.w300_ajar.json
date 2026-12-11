@@ -1,0 +1,343 @@
+{
+  "id": "walls_gates.gate.steel_double_bars.w300_ajar",
+  "label": "Half-Open Double Steel Bar Gate (3.0m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "gate",
+    "steel",
+    "double_leaf",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.0,
+    1.85,
+    1.65
+  ],
+  "materials": [
+    {
+      "tex": "samples/paint_worn_a",
+      "color": "#2b3036",
+      "roughness": 0.48,
+      "metalness": 0.65
+    },
+    {
+      "tex": "walls_gates/fence_railing_circles_cutout",
+      "color": "#3c4248",
+      "roughness": 0.5,
+      "metalness": 0.7,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#c8a236",
+      "roughness": 0.35,
+      "metalness": 0.9
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.25
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_black",
+      "partColors": [
+        "#2b3036",
+        "#3a4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_royal_blue",
+      "partColors": [
+        "#28446e",
+        "#365682",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2a4a36",
+        "#365c44",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "oxide_maroon",
+      "partColors": [
+        "#6c2a28",
+        "#7d3634",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_brown",
+      "partColors": [
+        "#563c2e",
+        "#6a4c3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        -0.75,
+        0.14,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        -0.75,
+        1.77,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.75,
+        0.06
+      ],
+      "pos": [
+        -1.46,
+        0.955,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.75,
+        0.06
+      ],
+      "pos": [
+        -0.035,
+        0.955,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        1.57
+      ],
+      "pos": [
+        -0.75,
+        0.945,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.65,
+        0.14,
+        -0.38
+      ],
+      "rot": [
+        0,
+        32,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0.65,
+        1.77,
+        -0.38
+      ],
+      "rot": [
+        0,
+        32,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.4,
+        1.57
+      ],
+      "pos": [
+        0.65,
+        0.945,
+        -0.38
+      ],
+      "rot": [
+        0,
+        32,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.14,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.79,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.77,
+        0.06
+      ],
+      "pos": [
+        -1.46,
+        0.955,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.88,
+        1.61
+      ],
+      "pos": [
+        0,
+        0.955,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.07,
+        0.06
+      ],
+      "pos": [
+        0,
+        1.79,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.0,
+        1.73
+      ],
+      "pos": [
+        0,
+        0.925,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -1.5,
+      0.0,
+      0.0
+    ],
+    "hingeR": [
+      1.5,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Double-leaf mild-steel bar driveway gate (3.0m W x 1.85m H, w300_ajar). Includes box-section stiles, geometric bar infill, brass hinges, slide latch, and ground center stopper."
+}

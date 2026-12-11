@@ -1,0 +1,333 @@
+{
+  "id": "walls_gates.gate.steel_double_jaali.mughal_360",
+  "label": "Rajasthani Mughal Jaali Double Gate (3.6m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "gate",
+    "jaali",
+    "laser_cut",
+    "steel",
+    "exterior",
+    "class:detail"
+  ],
+  "bbox": [
+    3.6,
+    2.15,
+    0.18
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/metal_sheet_painted_a",
+      "color": "#26282c",
+      "roughness": 0.45,
+      "metalness": 0.72
+    },
+    {
+      "tex": "walls_gates/gate_jaali_mughal_cutout",
+      "color": "#383c42",
+      "roughness": 0.4,
+      "metalness": 0.78,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#d4a83e",
+      "roughness": 0.3,
+      "metalness": 0.92
+    },
+    {
+      "tex": "walls_gates/metal_sheet_painted_a",
+      "color": "#1e2024",
+      "roughness": 0.65,
+      "metalness": 0.6
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_black",
+      "partColors": [
+        "#2b3036",
+        "#3a4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_royal_blue",
+      "partColors": [
+        "#28446e",
+        "#365682",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2a4a36",
+        "#365c44",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "oxide_maroon",
+      "partColors": [
+        "#6c2a28",
+        "#7d3634",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_brown",
+      "partColors": [
+        "#563c2e",
+        "#6a4c3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.78,
+        0.08,
+        0.07
+      ],
+      "pos": [
+        -0.9,
+        0.1,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.78,
+        0.08,
+        0.07
+      ],
+      "pos": [
+        -0.9,
+        2.09,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.01,
+        0.07
+      ],
+      "pos": [
+        -1.75,
+        1.075,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.01,
+        0.07
+      ],
+      "pos": [
+        -0.045,
+        1.075,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.66,
+        0.42,
+        0.03
+      ],
+      "pos": [
+        -0.9,
+        0.35,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.64,
+        1.43
+      ],
+      "pos": [
+        -0.9,
+        1.275,
+        0.012
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.72
+      ],
+      "pos": [
+        -0.14,
+        1.12,
+        0.055
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        -0.14,
+        1.44,
+        0.03
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.03,
+        0.06
+      ],
+      "pos": [
+        -0.14,
+        0.8,
+        0.03
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.48,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.32,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.08,
+        0.07
+      ],
+      "pos": [
+        0,
+        2.07,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.44,
+        1.47
+      ],
+      "pos": [
+        0,
+        1.295,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        3.6,
+        0.46,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        3.6,
+        1.59
+      ],
+      "pos": [
+        0,
+        1.335,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          4,
+          2
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -1.8,
+      0.0,
+      0.0
+    ],
+    "hingeR": [
+      1.8,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Jaipur CNC laser-cut jaali double steel gate (3.6m W x 2.15m H). Modern & heritage Jaipur bungalow gate with geometric/Mughal laser-cut screen and brass pull handles."
+}

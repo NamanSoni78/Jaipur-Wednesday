@@ -1,0 +1,273 @@
+{
+  "id": "walls_gates.gate.wicket_pedestrian.no_parking_110",
+  "label": "Pedestrian Wicket Gate with No-Parking Sign (1.1m)",
+  "category": "walls_gates",
+  "tags": [
+    "walls_gates",
+    "gate",
+    "wicket",
+    "pedestrian",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.1,
+    1.9,
+    0.15
+  ],
+  "materials": [
+    {
+      "tex": "walls_gates/metal_sheet_painted_a",
+      "color": "#2d343a",
+      "roughness": 0.5,
+      "metalness": 0.68
+    },
+    {
+      "tex": "walls_gates/fence_railing_spears_cutout",
+      "color": "#3c4248",
+      "roughness": 0.48,
+      "metalness": 0.72,
+      "alphaTest": 0.5,
+      "side": "double"
+    },
+    {
+      "color": "#c8a236",
+      "roughness": 0.35,
+      "metalness": 0.88
+    },
+    {
+      "tex": "walls_gates/sign_no_parking_a",
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_black",
+      "partColors": [
+        "#2b3036",
+        "#3a4046",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_royal_blue",
+      "partColors": [
+        "#28446e",
+        "#365682",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#2a4a36",
+        "#365c44",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "oxide_maroon",
+      "partColors": [
+        "#6c2a28",
+        "#7d3634",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_brown",
+      "partColors": [
+        "#563c2e",
+        "#6a4c3a",
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.84,
+        0.055
+      ],
+      "pos": [
+        -0.52,
+        0.97,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.055,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.055,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.86,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.16
+      ],
+      "pos": [
+        0.43,
+        1.02,
+        0.045
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.035,
+        0.03
+      ],
+      "pos": [
+        0.47,
+        1.02,
+        0.035
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.96,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.58,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.0,
+        0.76
+      ],
+      "pos": [
+        0,
+        1.44,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.34,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.72,
+        0.02
+      ],
+      "mat": 3
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.06,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.86,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.84,
+        0.055
+      ],
+      "pos": [
+        -0.52,
+        0.97,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.02,
+        1.74
+      ],
+      "pos": [
+        0,
+        0.95,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.1,
+        1.82
+      ],
+      "pos": [
+        0,
+        0.95,
+        0
+      ],
+      "mat": 1
+    }
+  ],
+  "anchors": {
+    "hingeL": [
+      -0.55,
+      0.0,
+      0.0
+    ]
+  },
+  "notes": "Single-leaf pedestrian wicket gate (1.10m W x 1.90m H, sheet_bars) for residential side entries and compound wall walkways."
+}
