@@ -1,0 +1,109 @@
+# Z28 — Jaipur Junction South & Bhankrota — Placement Dossier (Pass 3 GTA-6 Overhaul)
+
+Every chunk below documents real OSM/Overture road corridors, landmark coordinates, 3D multi-wall architectural composition, real canopy/streetlight replacement, and neighbor border stitching across all 15 chunks (`c0_17`–`c4_19`).
+
+## c0_17 — Bhankrota Northwest Fields & Fringe
+
+Northwest Bhankrota agricultural fringe where open scrub fields meet low-density stone-rubble farmhouses, barbed-wire plot boundaries, and rural JVVNL transformer poles.
+
+- **Roads & density (c0_17):** unnamed Bhankrota/Khatipura colony lanes | **642** placements (63/63 footprints = 100.0%), top categories: walls_gates=276, vegetation=180, roads=87, rooftop=32, doors=18, windows=17, street=11, micro_details=10, stairs_balconies=10, lights=1.
+- **Edge handoff (c0_17):** West edge (x=-4000) faces open Bhankrota scrub; north edge (z=2800) connects rural tracks into z26 Ajmer Road.
+
+## c0_18 — Bhankrota Scrub & Plotted Subdivisions
+
+Plotted Bhankrota subdivisions undergoing speculative transition: precast RCC boundary walls topped with broken-glass coping, JDA plot-for-sale hoardings, and scattered 2–3 storey homes.
+
+- **Roads & density (c0_18):** unnamed Bhankrota/Khatipura colony lanes | **1216** placements (122/122 footprints = 100.0%), top categories: walls_gates=560, vegetation=239, roads=205, rooftop=61, doors=39, windows=37, street=20, stairs_balconies=20, micro_details=19, lights=7.
+- **Edge handoff (c0_18):** West boundary (x=-4000) opens onto agricultural fields; east edge (x=-3600) feeds plotted lanes into c1_18.
+
+## c0_19 — Bhankrota Southwest Plots & Orchards
+
+Southwest orchard and plotted fringe along the world boundary, mixing walled residential compounds, bamboo/agave screens, and dusty unpaved access tracks.
+
+- **Roads & density (c0_19):** unnamed Bhankrota/Khatipura colony lanes | **1518** placements (187/187 footprints = 100.0%), top categories: walls_gates=799, roads=246, vegetation=208, rooftop=93, doors=34, micro_details=32, stairs_balconies=31, windows=25, street=24, lights=13.
+- **Edge handoff (c0_19):** Southwest corner of Z28 (x=-4000, z=4000) transitions from walled orchard plots eastward into c1_19.
+
+## c1_17 — Jaipur Railway Station West & Yard
+
+Hero landmark chunk anchoring Jaipur Railway Station West (`-3345.6, 2908.0`) with NWR red-sandstone concourse bays, rooftop chhatris, massive multi-bay yard sheds, parcel tempos, and high-mast yard lighting.
+
+- **Roads & density (c1_17):** unnamed Bhankrota/Khatipura colony lanes | **1256** placements (115/115 footprints = 100.0%), top categories: walls_gates=462, roads=351, vegetation=135, rooftop=62, signage=47, soft_cloth=39, doors=31, windows=27, furniture=23, stairs_balconies=18.
+- **Edge handoff (c1_17):** North edge (z=2800) meets z26 Ajmer Road & Science Park across the NWR yard; east edge continues tracks into c2_17.
+
+## c1_18 — Bhankrota-Khatipura Fringe Transition
+
+Transitional belt where Bhankrota's open plots tighten into Khatipura's western residential lanes, punctuated by site-office cabins, bougainvillea walls, and middle-class terrace water tanks.
+
+- **Roads & density (c1_18):** unnamed Bhankrota/Khatipura colony lanes | **1024** placements (102/102 footprints = 100.0%), top categories: walls_gates=442, vegetation=219, roads=207, rooftop=51, windows=23, doors=23, micro_details=18, stairs_balconies=17, street=12, market=4.
+- **Edge handoff (c1_18):** Internal transition chunk linking Bhankrota plotted layouts (west) with Khatipura residential streets (east).
+
+## c1_19 — Khatipura West Residential Lanes
+
+Dense west Khatipura residential galis lined with 2-storey painted-brick houses, lived-in laundry balconies, window AC cages, and corner kirana signage.
+
+- **Roads & density (c1_19):** unnamed Bhankrota/Khatipura colony lanes | **2210** placements (283/283 footprints = 100.0%), top categories: walls_gates=1173, roads=418, vegetation=189, rooftop=142, doors=58, signage=57, micro_details=48, stairs_balconies=46, windows=37, lights=15.
+- **Edge handoff (c1_19):** South boundary (z=4000) terminates at the world edge while Khatipura west lanes link north into c1_18 and east into c2_19.
+
+## c2_17 — Khatipura North Railway Colony
+
+Khatipura North Railway Colony housing NWR staff quarters in weathered ochre and red brick, shaded by mature neem canopies and linked to z26 across the northern rail corridor.
+
+- **Roads & density (c2_17):** unnamed Bhankrota/Khatipura colony lanes | **1189** placements (137/137 footprints = 100.0%), top categories: walls_gates=558, roads=390, rooftop=68, doors=33, lights=29, windows=25, micro_details=23, stairs_balconies=20, street=14, vegetation=8.
+- **Edge handoff (c2_17):** North border (z=2800) stitches railway-staff quarters and feeder lanes into z26 Ajmer Road & Science Park.
+
+## c2_18 — Khatipura Dense Mohalla Core
+
+The highest-density mohalla core of Z28 (657 footprints): tight 3-wall and 4-wall residential blocks, cantilevered balconies, rooftop kabootar/solar terraces, alley PCC electric webs, and T-junction shrines.
+
+- **Roads & density (c2_18):** unnamed Bhankrota/Khatipura colony lanes | **4376** placements (657/657 footprints = 100.0%), top categories: walls_gates=2652, roads=503, rooftop=326, doors=178, windows=167, signage=148, vegetation=133, stairs_balconies=108, micro_details=100, lights=29.
+- **Edge handoff (c2_18):** Central high-density residential heart of Z28 stitching 4-way mohalla galis into c1_18, c3_18, c2_17, and c2_19.
+
+## c2_19 — Khatipura South & Sirsi Road Entry
+
+South Khatipura residential pockets meeting the westernmost stub of Sirsi Road, where domestic galis give way to striped shop awnings and curbside auto-rickshaws.
+
+- **Roads & density (c2_19):** Sirsi Road | **1762** placements (208/208 footprints = 100.0%), top categories: walls_gates=936, roads=243, rooftop=104, signage=90, soft_cloth=78, vegetation=73, doors=54, windows=51, furniture=48, stairs_balconies=34.
+- **Edge handoff (c2_19):** Terminates at the southern map perimeter (z=4000) while linking its westernmost Sirsi Road stub eastward across x=-2800 into c3_19.
+
+## c3_17 — Jaipur Junction South Face & Ram Mandir Rd
+
+Hero landmark chunk for Jaipur Junction's south face and Ram Mandir Road overbridge: concrete retaining piers, giant south platform sheds, sodium overpass lamps, and commuter hawker rows.
+
+- **Roads & density (c3_17):** Kabir Marg, Ram Mandir Rd, Ram Mandir Road | **1208** placements (141/141 footprints = 100.0%), top categories: walls_gates=463, roads=380, rooftop=69, signage=59, soft_cloth=46, doors=42, windows=33, furniture=31, lights=23, micro_details=23.
+- **Edge handoff (c3_17):** North border (z=2800) stitches Ram Mandir Road and NWR south platform sheds into z26; east edge feeds Station Approach in c4_17.
+
+## c3_18 — Hasanpura South Residential Blocks
+
+Hasanpura South mixed residential blocks bridging the railway corridor with Sirsi Road, featuring dense multi-storey lime-wash homes, exterior chhajjas, and drain-edge monsoon weathering.
+
+- **Roads & density (c3_18):** unnamed Bhankrota/Khatipura colony lanes | **2968** placements (433/433 footprints = 100.0%), top categories: walls_gates=1884, roads=332, rooftop=217, doors=106, signage=98, vegetation=84, windows=72, stairs_balconies=71, micro_details=62, lights=17.
+- **Edge handoff (c3_18):** Bridges the Ram Mandir railway corridor (north) with Sirsi Road's bustling retail spine (south) and Hasanpura Road (east).
+
+## c3_19 — Sirsi Road Commercial Corridor
+
+Sirsi Road commercial spine (17 road segments, 557 footprints): wall-to-wall 3D shophouses with Hindi/English coaching and e-Mitra signboards, visible ground-floor interior counters, striped awnings, and 11kV bazaar pole webs.
+
+- **Roads & density (c3_19):** Sirsi Road | **4270** placements (557/557 footprints = 100.0%), top categories: walls_gates=2416, roads=483, rooftop=277, signage=246, soft_cloth=216, furniture=121, doors=120, windows=102, stairs_balconies=92, vegetation=82.
+- **Edge handoff (c3_19):** Carries the 17-segment Sirsi Road retail corridor eastward across x=-2400 into c4_19 and feeds Hasanpura lanes north into c3_18.
+
+## c4_17 — Station Approach Plaza & Kabir Marg
+
+Primary hero landmark chunk — Station Approach Plaza, Kabir Marg & Kailash Marg: Jaipur Junction south arcade, sleeping-crowd charpais & porter rests, 8-cart chai/poha row, 3-bay SBI ATM cluster, Traffic Police booth, Sulabh toilet, paid parking cabin, and 4 auto stands.
+
+- **Roads & density (c4_17):** Kabir Marg, Kailash Marg, Ram Mandir Road, Station Approach | **3584** placements (459/459 footprints = 100.0%), top categories: walls_gates=1911, roads=478, rooftop=225, signage=196, soft_cloth=172, doors=115, windows=108, furniture=100, stairs_balconies=72, micro_details=61.
+- **Edge handoff (c4_17):** Northeast corner of Z28: north edge (z=2800) meets z26; east edge (x=-2000) stitches Station Approach, Kabir Marg & Kailash Marg into z27 Ganga Jamuna & C-Scheme South.
+
+## c4_18 — Silver Leaf School & Hasanpura Road
+
+Hero civic chunk anchored by Silver Leaf School (`-2286.1, 3277.1`), built as a U-shaped 2-storey campus with courtyard flagpole, entrance arch, waiting school autos, and Hasanpura Road frontage.
+
+- **Roads & density (c4_18):** Hasanpura Road | **1089** placements (101/101 footprints = 100.0%), top categories: walls_gates=486, roads=378, vegetation=66, rooftop=51, doors=19, micro_details=18, stairs_balconies=17, windows=14, lights=14, street=12.
+- **Edge handoff (c4_18):** East edge (x=-2000) hands off Hasanpura Road and school feeder lanes into z27 Ganga Jamuna & C-Scheme South.
+
+## c4_19 — Jacob Road Civic & Sirsi-Hasanpura Junction
+
+Jacob Road civic compounds and the Sirsi–Hasanpura arterial junction, blending formal lime-washed bungalows, dense retail corners, and seamless road stitching eastward into z29 Sanganer & Airport South.
+
+- **Roads & density (c4_19):** Hasanpura Road, Jacob Road, Sirsi Road | **1537** placements (144/144 footprints = 100.0%), top categories: walls_gates=653, roads=453, vegetation=97, rooftop=71, signage=59, soft_cloth=55, furniture=29, windows=26, doors=24, stairs_balconies=24.
+- **Edge handoff (c4_19):** Southeast corner of Z28: east edge (x=-2000) stitches Sirsi Road and Jacob Road directly into z29 Sanganer & Airport South.
+
