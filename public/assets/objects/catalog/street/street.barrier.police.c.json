@@ -1,0 +1,234 @@
+{
+  "id": "street.barrier.police.c",
+  "label": "Heavy Welded Steel X-Horse Barricade",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "police",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    1.606,
+    1.006,
+    0.486
+  ],
+  "materials": [
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#f2e8cc",
+      "roughness": 0.48,
+      "metalness": 0.35
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#3a3d40",
+      "roughness": 0.68,
+      "metalness": 0.7
+    }
+  ],
+  "variants": [
+    {
+      "name": "yellow_black_hazard",
+      "partColors": [
+        "#f2e8cc",
+        "#3a3d40"
+      ]
+    },
+    {
+      "name": "red_white_hazard",
+      "partColors": [
+        "#f0dcd8",
+        "#4a3230"
+      ]
+    },
+    {
+      "name": "jaipur_police_blue",
+      "partColors": [
+        "#f0e6c8",
+        "#204474"
+      ]
+    },
+    {
+      "name": "rusted_pwd",
+      "partColors": [
+        "#d6c8a8",
+        "#684e3c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.24,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.86,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.06,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.06,
+        0.045
+      ],
+      "pos": [
+        0.64,
+        0.5,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        22.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.06,
+        0.045
+      ],
+      "pos": [
+        0.64,
+        0.5,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.025,
+        0.48
+      ],
+      "pos": [
+        0.64,
+        0.0125,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.24,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.86,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.52,
+        0.06,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.06,
+        0.045
+      ],
+      "pos": [
+        0.64,
+        0.5,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        22.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        1.06,
+        0.045
+      ],
+      "pos": [
+        0.64,
+        0.5,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        -22.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.6,
+        0.24,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.86,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.60m x 1.00m welded angle-iron X-horse roadblock stand with yellow-black diagonal hazard beam, standard for PWD roadworks and municipal barricading."
+}

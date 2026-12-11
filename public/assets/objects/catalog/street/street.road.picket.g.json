@@ -1,0 +1,213 @@
+{
+  "id": "street.road.picket.g",
+  "label": "Folding Yellow Caution A-Frame Sign",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "sign",
+    "caution",
+    "class:default"
+  ],
+  "bbox": [
+    0.336,
+    0.632,
+    0.445
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e8b41c",
+      "roughness": 0.5,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#f2e6c0",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "color": "#242426",
+      "roughness": 0.72,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "caution_yellow",
+      "partColors": [
+        "#e8b41c",
+        "#f2e6c0",
+        "#242426"
+      ]
+    },
+    {
+      "name": "safety_orange",
+      "partColors": [
+        "#e0641e",
+        "#f2e6c0",
+        "#242426"
+      ]
+    },
+    {
+      "name": "white_no_parking",
+      "partColors": [
+        "#e4e0d6",
+        "#d43428",
+        "#242426"
+      ]
+    },
+    {
+      "name": "scuffed_yellow",
+      "partColors": [
+        "#cca028",
+        "#d8ccaa",
+        "#363638"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.64,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.11
+      ],
+      "mat": 0,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.24,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.115
+      ],
+      "mat": 1,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.33
+      ],
+      "pos": [
+        0.0,
+        0.61,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.02,
+        0.24
+      ],
+      "pos": [
+        0.15,
+        0.24,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.64,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.11
+      ],
+      "mat": 0,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.24,
+        0.012
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.115
+      ],
+      "mat": 1,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.64,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.31,
+        0.11
+      ],
+      "mat": 0,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    }
+  ],
+  "notes": "63cm tall folding plastic yellow caution A-frame floor/roadside board with hinge bar and warning icon panel, placed outside Jaipur petrol pumps, hotels, and shopfronts."
+}

@@ -1,0 +1,205 @@
+{
+  "id": "street.road.reflector.b",
+  "label": "Steel Yellow-Black Hazard Delineator Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "reflector",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    0.186,
+    0.966,
+    0.186
+  ],
+  "materials": [
+    {
+      "tex": "street/hazard_stripe_yb",
+      "color": "#f2e6c4",
+      "roughness": 0.48,
+      "metalness": 0.45
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2d3033",
+      "roughness": 0.65,
+      "metalness": 0.7
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#e6382c",
+      "roughness": 0.25,
+      "metalness": 0.15
+    }
+  ],
+  "variants": [
+    {
+      "name": "yellow_black_red",
+      "partColors": [
+        "#f2e6c4",
+        "#2d3033",
+        "#e6382c"
+      ]
+    },
+    {
+      "name": "yellow_black_white",
+      "partColors": [
+        "#f2e6c4",
+        "#2d3033",
+        "#f0eee6"
+      ]
+    },
+    {
+      "name": "yellow_black_amber",
+      "partColors": [
+        "#f2e6c4",
+        "#2d3033",
+        "#f0a420"
+      ]
+    },
+    {
+      "name": "weathered_steel",
+      "partColors": [
+        "#d6c89e",
+        "#464440",
+        "#c4382c"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.025,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.9,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.475,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.095,
+        0.04,
+        0.095
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.14,
+        0.094
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.025,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.9,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.475,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.14,
+        0.094
+      ],
+      "pos": [
+        0.0,
+        0.8,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.025,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.0125,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.9,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.475,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "96cm tall square MS steel kerbside hazard delineator post with yellow-black diagonal stripes, bolted base plate, and high-visibility cat-eye reflector lenses."
+}

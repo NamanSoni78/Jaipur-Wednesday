@@ -1,0 +1,208 @@
+{
+  "id": "street.barrier.police.h",
+  "label": "Red-White Reflective Chevron Roadblock",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "police",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    1.486,
+    1.104,
+    0.596
+  ],
+  "materials": [
+    {
+      "tex": "street/hazard_stripe_rw",
+      "color": "#f5f0e8",
+      "roughness": 0.38,
+      "metalness": 0.15
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#3a3d42",
+      "roughness": 0.64,
+      "metalness": 0.68
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_white_chevron",
+      "partColors": [
+        "#f5f0e8",
+        "#3a3d42"
+      ]
+    },
+    {
+      "name": "orange_frame",
+      "partColors": [
+        "#f5f0e8",
+        "#c85820"
+      ]
+    },
+    {
+      "name": "weathered_dusty",
+      "partColors": [
+        "#ddd6c8",
+        "#504e4a"
+      ]
+    },
+    {
+      "name": "galvanized_stand",
+      "partColors": [
+        "#f2ede4",
+        "#7a7e82"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.46,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.8502,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.4302,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.12,
+        0.04
+      ],
+      "pos": [
+        0.64,
+        0.5502,
+        0.14
+      ],
+      "mat": 1,
+      "rot": [
+        14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.12,
+        0.04
+      ],
+      "pos": [
+        0.64,
+        0.5502,
+        -0.14
+      ],
+      "mat": 1,
+      "rot": [
+        -14.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.035,
+        0.56
+      ],
+      "pos": [
+        0.64,
+        0.0277,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.46,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.8502,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.4302,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.46,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.8502,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.42,
+        0.14,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.4302,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.48m x 1.10m folding steel A-frame roadblock stand with high-visibility red-white diagonal chevron boards for night-time road closures and diversions."
+}

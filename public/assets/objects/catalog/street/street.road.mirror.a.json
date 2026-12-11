@@ -1,0 +1,381 @@
+{
+  "id": "street.road.mirror.a",
+  "label": "Pole-Mounted 60cm Convex Blind-Turn Mirror",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "mirror",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    0.63,
+    2.571,
+    0.389
+  ],
+  "materials": [
+    {
+      "color": "#dce4ec",
+      "roughness": 0.06,
+      "metalness": 0.95
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e65c18",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#9ca0a4",
+      "roughness": 0.48,
+      "metalness": 0.8
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#8c867c",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "safety_orange_hood",
+      "partColors": [
+        "#dce4ec",
+        "#e65c18",
+        "#9ca0a4",
+        null
+      ]
+    },
+    {
+      "name": "signal_red_hood",
+      "partColors": [
+        "#dce4ec",
+        "#cc2c24",
+        "#9ca0a4",
+        null
+      ]
+    },
+    {
+      "name": "black_striped_pole",
+      "partColors": [
+        "#dce4ec",
+        "#e65c18",
+        "#3c3e42",
+        null
+      ]
+    },
+    {
+      "name": "faded_orange",
+      "partColors": [
+        "#cdd4dc",
+        "#c86a38",
+        "#888a8c",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.16,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        2.42
+      ],
+      "pos": [
+        0.0,
+        1.31,
+        -0.08
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        -0.02
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.312,
+        0.288,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.05
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        96.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.276,
+          0.025
+        ],
+        [
+          0.21,
+          0.055
+        ],
+        [
+          0.114,
+          0.078
+        ],
+        [
+          0.0,
+          0.086
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.05
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        96.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.032,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.528,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.11,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        -0.005
+      ],
+      "mat": 2,
+      "rot": [
+        6.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.16,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        2.42
+      ],
+      "pos": [
+        0.0,
+        1.31,
+        -0.08
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.312,
+        0.288,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.05
+      ],
+      "seg": 5,
+      "mat": 1,
+      "rot": [
+        96.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.276,
+          0.025
+        ],
+        [
+          0.21,
+          0.055
+        ],
+        [
+          0.114,
+          0.078
+        ],
+        [
+          0.0,
+          0.086
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.05
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        96.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.032,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        2.528,
+        0.12
+      ],
+      "mat": 1,
+      "rot": [
+        18.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.16,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.038,
+        2.42
+      ],
+      "pos": [
+        0.0,
+        1.31,
+        -0.08
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.312,
+        0.288,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        2.24,
+        0.05
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        96.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "Standard 60cm polycarbonate convex blind-turn traffic mirror (2.56m H) on a galvanized GI pipe pole with orange ABS rain hood and high-gloss metallic mirror dome, placed at Jaipur residential colony corners."
+}

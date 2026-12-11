@@ -1,0 +1,278 @@
+{
+  "id": "street.road.reflector.a",
+  "label": "Flexible Orange Spring-Post Delineator",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "reflector",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    0.216,
+    0.823,
+    0.216
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#e65c1c",
+      "roughness": 0.52,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#f5f4ee",
+      "roughness": 0.25,
+      "metalness": 0.15
+    },
+    {
+      "color": "#242426",
+      "roughness": 0.82,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "safety_orange",
+      "partColors": [
+        "#e65c1c",
+        "#f5f4ee",
+        null
+      ]
+    },
+    {
+      "name": "fluorescent_red",
+      "partColors": [
+        "#d42e26",
+        "#f5f4ee",
+        null
+      ]
+    },
+    {
+      "name": "amber_yellow",
+      "partColors": [
+        "#e2a822",
+        "#f5f4ee",
+        null
+      ]
+    },
+    {
+      "name": "scuffed_faded",
+      "partColors": [
+        "#c66838",
+        "#d8d5cc",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.105,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.405,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.047,
+        0.047,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0.0,
+        0.775,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.105,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.405,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.047,
+        0.047,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.35,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.105,
+        0.035
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        0.74
+      ],
+      "pos": [
+        0.0,
+        0.405,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Standard 78cm tall IRC flexible TPU orange spring-post lane delineator with bolted black base flange and 3 silver-white reflective sleeves (Jaipur flyover ramps & BRTS corridors)."
+}

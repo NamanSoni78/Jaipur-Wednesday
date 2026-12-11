@@ -1,0 +1,353 @@
+{
+  "id": "street.barrier.police.g",
+  "label": "Rusted Old Municipal Iron Barricade",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "police",
+    "municipal",
+    "class:default"
+  ],
+  "bbox": [
+    1.829,
+    1.128,
+    0.526
+  ],
+  "materials": [
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#7a543c",
+      "roughness": 0.84,
+      "metalness": 0.52
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#687266",
+      "roughness": 0.78,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "heavy_rust_green",
+      "partColors": [
+        "#7a543c",
+        "#687266"
+      ]
+    },
+    {
+      "name": "oxidized_blue",
+      "partColors": [
+        "#825238",
+        "#4d6278"
+      ]
+    },
+    {
+      "name": "peeling_yellow",
+      "partColors": [
+        "#785038",
+        "#a89248"
+      ]
+    },
+    {
+      "name": "scraped_gray",
+      "partColors": [
+        "#6c5648",
+        "#74726e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.78
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        -0.86,
+        0.56,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        0.86,
+        0.56,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.03,
+        0.52
+      ],
+      "pos": [
+        -0.86,
+        0.015,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.48,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        1.5
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.28
+      ],
+      "pos": [
+        -0.45,
+        0.43,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.78
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        1.76
+      ],
+      "pos": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        -0.86,
+        0.56,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        0.86,
+        0.56,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -2.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.48,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        1.5
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.78
+      ],
+      "pos": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        1.56,
+        0.48,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        0.0
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        1.5
+      ]
+    }
+  ],
+  "notes": "Weathered 1.80m x 1.14m Nagar Nigam Jaipur iron pipe barricade with rusted legs, slightly skewed chipped sheet-metal panel, and scuffed foot skids."
+}

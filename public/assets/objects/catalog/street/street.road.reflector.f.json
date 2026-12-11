@@ -1,0 +1,281 @@
+{
+  "id": "street.road.reflector.f",
+  "label": "Bent Scuffed Roadside Delineator Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "reflector",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.416,
+    0.738,
+    0.216
+  ],
+  "materials": [
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#cc6428",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#d8d4c8",
+      "roughness": 0.45,
+      "metalness": 0.1
+    },
+    {
+      "color": "#2e2d2c",
+      "roughness": 0.88,
+      "metalness": 0.05
+    }
+  ],
+  "variants": [
+    {
+      "name": "scuffed_orange",
+      "partColors": [
+        "#cc6428",
+        "#d8d4c8",
+        null
+      ]
+    },
+    {
+      "name": "faded_red",
+      "partColors": [
+        "#b44438",
+        "#d2cec2",
+        null
+      ]
+    },
+    {
+      "name": "grimy_yellow",
+      "partColors": [
+        "#bf9834",
+        "#d0ccc0",
+        null
+      ]
+    },
+    {
+      "name": "dusty_orange",
+      "partColors": [
+        "#ba6b3c",
+        "#c8c2b6",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.105,
+        0.035
+      ],
+      "pos": [
+        -0.1,
+        0.0175,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        0.72
+      ],
+      "pos": [
+        0.03,
+        0.36,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -22.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.07
+      ],
+      "pos": [
+        0.11,
+        0.56,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "capped": false,
+      "rot": [
+        0.0,
+        0.0,
+        -22.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.047,
+        0.047,
+        0.07
+      ],
+      "pos": [
+        0.05,
+        0.41,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "capped": false,
+      "rot": [
+        0.0,
+        0.0,
+        -22.0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0.16,
+        0.69,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.105,
+        0.035
+      ],
+      "pos": [
+        -0.1,
+        0.0175,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        0.72
+      ],
+      "pos": [
+        0.03,
+        0.36,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -22.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.07
+      ],
+      "pos": [
+        0.11,
+        0.56,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false,
+      "rot": [
+        0.0,
+        0.0,
+        -22.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.047,
+        0.047,
+        0.07
+      ],
+      "pos": [
+        0.05,
+        0.41,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false,
+      "rot": [
+        0.0,
+        0.0,
+        -22.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.105,
+        0.035
+      ],
+      "pos": [
+        -0.1,
+        0.0175,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.048,
+        0.72
+      ],
+      "pos": [
+        0.03,
+        0.36,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        -22.0
+      ]
+    }
+  ],
+  "notes": "Vehicle-scraped flexible roadside delineator post leaning permanently at 22° with scuffed base and dulled reflective bands — a ubiquitous sight on busy Jaipur junctions."
+}

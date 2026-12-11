@@ -1,0 +1,334 @@
+{
+  "id": "street.road.reflector.c",
+  "label": "Solar-Blinker Amber Median Stud Post",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "reflector",
+    "traffic",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    0.226,
+    1.078,
+    0.226
+  ],
+  "materials": [
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#2a2d30",
+      "roughness": 0.58,
+      "metalness": 0.68
+    },
+    {
+      "tex": "street/reflector_cat_eye_a",
+      "color": "#f2c428",
+      "roughness": 0.3,
+      "metalness": 0.15
+    },
+    {
+      "color": "#ffaa00",
+      "roughness": 0.2,
+      "metalness": 0.1,
+      "emissive": "#ff9900",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "color": "#1a2c44",
+      "roughness": 0.22,
+      "metalness": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "amber_blinker",
+      "partColors": [
+        "#2a2d30",
+        "#f2c428",
+        "#ffaa00",
+        "#1a2c44"
+      ]
+    },
+    {
+      "name": "yellow_post_amber",
+      "partColors": [
+        "#d6a022",
+        "#f4f0e4",
+        "#ffaa00",
+        "#1a2c44"
+      ]
+    },
+    {
+      "name": "red_warning_blinker",
+      "partColors": [
+        "#2a2d30",
+        "#d8342a",
+        "#ff3b1f",
+        "#1a2c44"
+      ]
+    },
+    {
+      "name": "galvanized_post",
+      "partColors": [
+        "#787c80",
+        "#f2c428",
+        "#ffaa00",
+        "#1a2c44"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.11,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.044,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.055,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.975,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.022,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.045,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.11,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.044,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.046,
+        0.046,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.055,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.975,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.022,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.045,
+        0.0
+      ],
+      "mat": 3,
+      "rot": [
+        15.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.11,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.044,
+        0.84
+      ],
+      "pos": [
+        0.0,
+        0.46,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.062,
+        0.062,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        0.975,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      0.975,
+      0.0
+    ]
+  },
+  "notes": "1.07m tall median-nose solar LED blinker post with angled photovoltaic cap and glowing amber warning lens, installed at Jaipur divider noses and flyover merges."
+}

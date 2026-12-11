@@ -1,0 +1,237 @@
+{
+  "id": "street.road.guardstone.c",
+  "label": "Cast-Iron Heritage Bollard (MI Road)",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "bollard",
+    "heritage",
+    "class:default"
+  ],
+  "bbox": [
+    0.286,
+    0.976,
+    0.286
+  ],
+  "materials": [
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#2a2f32",
+      "roughness": 0.58,
+      "metalness": 0.76
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#c89a38",
+      "roughness": 0.45,
+      "metalness": 0.65
+    }
+  ],
+  "variants": [
+    {
+      "name": "charcoal_gold",
+      "partColors": [
+        "#2a2f32",
+        "#c89a38"
+      ]
+    },
+    {
+      "name": "heritage_green",
+      "partColors": [
+        "#263c30",
+        "#c89a38"
+      ]
+    },
+    {
+      "name": "aged_bronze",
+      "partColors": [
+        "#483a2c",
+        "#d2a848"
+      ]
+    },
+    {
+      "name": "matte_black",
+      "partColors": [
+        "#1f2124",
+        "#8a8c8e"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.14,
+          0.0
+        ],
+        [
+          0.135,
+          0.08
+        ],
+        [
+          0.105,
+          0.16
+        ],
+        [
+          0.095,
+          0.34
+        ],
+        [
+          0.112,
+          0.38
+        ],
+        [
+          0.082,
+          0.44
+        ],
+        [
+          0.072,
+          0.74
+        ],
+        [
+          0.096,
+          0.78
+        ],
+        [
+          0.068,
+          0.84
+        ],
+        [
+          0.086,
+          0.9
+        ],
+        [
+          0.048,
+          0.95
+        ],
+        [
+          0.0,
+          0.97
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.78,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "capped": false
+    }
+  ],
+  "lod1": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.14,
+          0.0
+        ],
+        [
+          0.135,
+          0.08
+        ],
+        [
+          0.105,
+          0.16
+        ],
+        [
+          0.095,
+          0.34
+        ],
+        [
+          0.112,
+          0.38
+        ],
+        [
+          0.082,
+          0.44
+        ],
+        [
+          0.072,
+          0.74
+        ],
+        [
+          0.096,
+          0.78
+        ],
+        [
+          0.068,
+          0.84
+        ],
+        [
+          0.086,
+          0.9
+        ],
+        [
+          0.048,
+          0.95
+        ],
+        [
+          0.0,
+          0.97
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.14,
+          0.0
+        ],
+        [
+          0.105,
+          0.2
+        ],
+        [
+          0.075,
+          0.76
+        ],
+        [
+          0.088,
+          0.9
+        ],
+        [
+          0.0,
+          0.97
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "notes": "0.97m tall turned cast-iron heritage street bollard with tiered waist rings and bulbous finial, modeled on Jaipur's Ram Niwas Bagh and MI Road promenade bollards."
+}

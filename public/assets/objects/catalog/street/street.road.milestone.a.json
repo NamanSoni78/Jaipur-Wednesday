@@ -1,0 +1,251 @@
+{
+  "id": "street.road.milestone.a",
+  "label": "National Highway Yellow-White Milestone",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "milestone",
+    "highway",
+    "class:default"
+  ],
+  "bbox": [
+    0.626,
+    1.046,
+    0.346
+  ],
+  "materials": [
+    {
+      "tex": "street/milestone_nh_a",
+      "color": "#f2e8cc",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#e6e2d8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#8c867c",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "nh_fresh",
+      "partColors": [
+        "#f2e8cc",
+        "#e6e2d8",
+        null
+      ]
+    },
+    {
+      "name": "nh_dusty",
+      "partColors": [
+        "#dec88c",
+        "#d4cfc2",
+        null
+      ]
+    },
+    {
+      "name": "nh_monsoon_stained",
+      "partColors": [
+        "#c8b478",
+        "#c2bcb0",
+        "#767066"
+      ]
+    },
+    {
+      "name": "nh_bright_amber",
+      "partColors": [
+        "#f5d86c",
+        "#ece8de",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.67,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.455,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.25,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.506,
+        0.1072,
+        0.226
+      ],
+      "pos": [
+        0.0,
+        0.7364,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.67,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.455,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.25,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.506,
+        0.1072,
+        0.226
+      ],
+      "pos": [
+        0.0,
+        0.7364,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.12,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.67,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.455,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.25,
+        0.25,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.79,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "notes": "IRC:8-1980 standard National Highway (NH-48 / NH-21 Jaipur) domed concrete kilometre stone (0.50m W x 1.04m H x 0.22m D) with saffron-yellow crown and whitewashed lower body on a concrete plinth."
+}

@@ -1,0 +1,354 @@
+{
+  "id": "street.barrier.water.b",
+  "label": "Red-White Hazard Water Jersey Barrier",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "barrier",
+    "water_barrier",
+    "traffic",
+    "class:default"
+  ],
+  "bbox": [
+    1.623,
+    0.898,
+    0.501
+  ],
+  "materials": [
+    {
+      "tex": "street/hazard_stripe_rw",
+      "color": "#f2ece4",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#cc2e28",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#28282a",
+      "roughness": 0.75,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_white",
+      "partColors": [
+        "#f2ece4",
+        "#cc2e28",
+        null
+      ]
+    },
+    {
+      "name": "white_red_stripe",
+      "partColors": [
+        "#f2ece4",
+        "#e4e0d8",
+        null
+      ]
+    },
+    {
+      "name": "orange_chevron",
+      "partColors": [
+        "#f4efe6",
+        "#d9641e",
+        null
+      ]
+    },
+    {
+      "name": "faded_red",
+      "partColors": [
+        "#d9d2c8",
+        "#a8423a",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.1376,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.0688,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.47,
+        0.2408,
+        0.352
+      ],
+      "pos": [
+        0.0,
+        0.258,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.4816,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.6192,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0672,
+        0.0736,
+        0.7052
+      ],
+      "pos": [
+        0.735,
+        0.3784,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0576,
+        0.064,
+        0.6192
+      ],
+      "pos": [
+        -0.735,
+        0.3612,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.29,
+        0.1376,
+        0.172
+      ],
+      "pos": [
+        0.0,
+        0.6536,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.048,
+        0.035
+      ],
+      "pos": [
+        0.36,
+        0.875,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.025
+      ],
+      "pos": [
+        -0.42,
+        0.1204,
+        0.2352
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.24,
+        0.175
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.1376,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.0688,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.47,
+        0.2408,
+        0.352
+      ],
+      "pos": [
+        0.0,
+        0.258,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.4816,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.6192,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0672,
+        0.0736,
+        0.7052
+      ],
+      "pos": [
+        0.735,
+        0.3784,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.29,
+        0.1376,
+        0.172
+      ],
+      "pos": [
+        0.0,
+        0.6536,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.24,
+        0.175
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.1376,
+        0.48
+      ],
+      "pos": [
+        0.0,
+        0.0688,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.47,
+        0.2408,
+        0.352
+      ],
+      "pos": [
+        0.0,
+        0.258,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.4816,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.6192,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.24,
+        0.175
+      ],
+      "pos": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "1.5m red-and-white hazard-striped water-filled road barrier with wide reflective diagonal chevron panel across the upper wall, standard on Jaipur urban flyover diversions."
+}

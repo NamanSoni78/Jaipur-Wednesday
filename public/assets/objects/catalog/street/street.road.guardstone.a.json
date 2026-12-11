@@ -1,0 +1,245 @@
+{
+  "id": "street.road.guardstone.a",
+  "label": "Classic White-Black Trapezoidal Guard Stone",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "guardstone",
+    "bollard",
+    "class:default"
+  ],
+  "bbox": [
+    0.306,
+    0.766,
+    0.306
+  ],
+  "materials": [
+    {
+      "tex": "street/hazard_stripe_bw",
+      "color": "#ece8df",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#2d2e30",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#e4e0d6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "black_white_irc",
+      "partColors": [
+        "#ece8df",
+        "#2d2e30",
+        "#e4e0d6"
+      ]
+    },
+    {
+      "name": "yellow_black",
+      "partColors": [
+        "#f0d86c",
+        "#2d2e30",
+        "#dfa824"
+      ]
+    },
+    {
+      "name": "red_white_culvert",
+      "partColors": [
+        "#ece8df",
+        "#b83228",
+        "#e4e0d6"
+      ]
+    },
+    {
+      "name": "dusty_aged",
+      "partColors": [
+        "#d2ccc0",
+        "#42413e",
+        "#cbc5b8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.26,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.27,
+        0.24,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.15,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.73,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.26,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.27,
+        0.24,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.15,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.73,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        45.0,
+        0.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.26,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.27,
+        0.24,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.38,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.2,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "IRC standard 0.30m x 0.76m x 0.24m tapered precast concrete roadside guard stone painted in alternating black-and-white visibility bands along Jaipur culverts and embankments."
+}

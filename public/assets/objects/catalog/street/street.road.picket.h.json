@@ -1,0 +1,314 @@
+{
+  "id": "street.road.picket.h",
+  "label": "Roadwork Steel Easel with Flashing Beacon",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "sign",
+    "traffic",
+    "emissive",
+    "class:default"
+  ],
+  "bbox": [
+    0.686,
+    1.383,
+    0.82
+  ],
+  "materials": [
+    {
+      "tex": "street/hazard_stripe_rw",
+      "color": "#f5f0e8",
+      "roughness": 0.38,
+      "metalness": 0.15
+    },
+    {
+      "tex": "street/metal_painted_chipped_a",
+      "color": "#383b3e",
+      "roughness": 0.62,
+      "metalness": 0.7
+    },
+    {
+      "color": "#ff9900",
+      "roughness": 0.18,
+      "metalness": 0.1,
+      "emissive": "#ff8800",
+      "emissiveIntensity": 3.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "red_white_amber",
+      "partColors": [
+        "#f5f0e8",
+        "#383b3e",
+        "#ff9900"
+      ]
+    },
+    {
+      "name": "yellow_frame_amber",
+      "partColors": [
+        "#f5f0e8",
+        "#d6a022",
+        "#ff9900"
+      ]
+    },
+    {
+      "name": "red_beacon",
+      "partColors": [
+        "#f5f0e8",
+        "#383b3e",
+        "#ff2e1c"
+      ]
+    },
+    {
+      "name": "weathered_pwd",
+      "partColors": [
+        "#ddd6c8",
+        "#584e46",
+        "#ff9900"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.24
+      ],
+      "pos": [
+        0.3,
+        0.6118,
+        0.14
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.6118,
+        -0.2
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.62
+      ],
+      "pos": [
+        0.0,
+        0.3718,
+        0.18
+      ],
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.56,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.8918,
+        0.09
+      ],
+      "mat": 0,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.062,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        1.2418,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.056,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        1.3218,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.24
+      ],
+      "pos": [
+        0.3,
+        0.6118,
+        0.14
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.24
+      ],
+      "pos": [
+        0.0,
+        0.6118,
+        -0.2
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        -18.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.56,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.8918,
+        0.09
+      ],
+      "mat": 0,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.056,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        1.3218,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        1.24
+      ],
+      "pos": [
+        0.3,
+        0.6118,
+        0.14
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.56,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.8918,
+        0.09
+      ],
+      "mat": 0,
+      "rot": [
+        12.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "anchors": {
+    "lightEmit": [
+      0.0,
+      1.31,
+      0.0
+    ]
+  },
+  "notes": "1.37m tall folding tubular-steel roadwork easel holding a red-white reflective diversion board topped with a glowing amber flashing rotary beacon for night-time Jaipur road repairs."
+}

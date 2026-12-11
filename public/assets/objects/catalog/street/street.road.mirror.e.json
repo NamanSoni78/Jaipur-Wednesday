@@ -1,0 +1,396 @@
+{
+  "id": "street.road.mirror.e",
+  "label": "Weathered Dusty Tilted Convex Mirror",
+  "category": "street",
+  "tags": [
+    "street",
+    "exterior",
+    "road",
+    "mirror",
+    "weathered",
+    "class:default"
+  ],
+  "bbox": [
+    0.781,
+    2.407,
+    0.525
+  ],
+  "materials": [
+    {
+      "color": "#b8bec2",
+      "roughness": 0.22,
+      "metalness": 0.82
+    },
+    {
+      "tex": "samples/plastic_worn_a",
+      "color": "#bf6e42",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "samples/rust_metal_a",
+      "color": "#765640",
+      "roughness": 0.82,
+      "metalness": 0.55
+    },
+    {
+      "tex": "street/concrete_weathered_a",
+      "color": "#7c766c",
+      "roughness": 0.94,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dusty_faded_orange",
+      "partColors": [
+        "#b8bec2",
+        "#bf6e42",
+        "#765640",
+        null
+      ]
+    },
+    {
+      "name": "sun_bleached_red",
+      "partColors": [
+        "#b4b8bc",
+        "#a8564c",
+        "#74543e",
+        null
+      ]
+    },
+    {
+      "name": "heavy_grime",
+      "partColors": [
+        "#a2a6a8",
+        "#a86c48",
+        "#684c38",
+        null
+      ]
+    },
+    {
+      "name": "chipped_gray_pole",
+      "partColors": [
+        "#b8bec2",
+        "#c27446",
+        "#6c6e70",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.038,
+        2.26
+      ],
+      "pos": [
+        0.04,
+        1.22,
+        -0.06
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -3.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.14
+      ],
+      "pos": [
+        0.1,
+        2.1,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.286,
+        0.264,
+        0.06
+      ],
+      "pos": [
+        0.1,
+        2.08,
+        0.07
+      ],
+      "seg": 8,
+      "mat": 1,
+      "rot": [
+        106.0,
+        10.0,
+        -8.0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.253,
+          0.025
+        ],
+        [
+          0.1925,
+          0.055
+        ],
+        [
+          0.1045,
+          0.078
+        ],
+        [
+          0.0,
+          0.086
+        ]
+      ],
+      "pos": [
+        0.1,
+        2.08,
+        0.07
+      ],
+      "seg": 8,
+      "mat": 0,
+      "rot": [
+        106.0,
+        10.0,
+        -8.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.484,
+        0.032,
+        0.14
+      ],
+      "pos": [
+        0.1122,
+        2.344,
+        0.1389
+      ],
+      "mat": 1,
+      "rot": [
+        28.0,
+        10.0,
+        -8.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.11,
+        0.07
+      ],
+      "pos": [
+        0.0904,
+        2.08,
+        0.0158
+      ],
+      "mat": 2,
+      "rot": [
+        16.0,
+        10.0,
+        -8.0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.038,
+        2.26
+      ],
+      "pos": [
+        0.04,
+        1.22,
+        -0.06
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -3.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.286,
+        0.264,
+        0.06
+      ],
+      "pos": [
+        0.1,
+        2.08,
+        0.07
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        106.0,
+        10.0,
+        -8.0
+      ]
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.253,
+          0.025
+        ],
+        [
+          0.1925,
+          0.055
+        ],
+        [
+          0.1045,
+          0.078
+        ],
+        [
+          0.0,
+          0.086
+        ]
+      ],
+      "pos": [
+        0.1,
+        2.08,
+        0.07
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        106.0,
+        10.0,
+        -8.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.484,
+        0.032,
+        0.14
+      ],
+      "pos": [
+        0.1122,
+        2.344,
+        0.1389
+      ],
+      "mat": 1,
+      "rot": [
+        28.0,
+        10.0,
+        -8.0
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.13,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.035,
+        0.038,
+        2.26
+      ],
+      "pos": [
+        0.04,
+        1.22,
+        -0.06
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        -3.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.286,
+        0.264,
+        0.06
+      ],
+      "pos": [
+        0.1,
+        2.08,
+        0.07
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        106.0,
+        10.0,
+        -8.0
+      ]
+    }
+  ],
+  "notes": "Aged 2.40m rusted-pole convex mirror drooping forward and slightly askew with a dusty, lower-gloss polycarbonate dome and sun-faded hood."
+}
