@@ -97,6 +97,9 @@ export interface Part2Zone {
   name: string;
   /** chunk file names, e.g. "c13_13" (same cX_Y convention as the streamer) */
   chunks: string[];
+  /** W35: global non-owning overlay zone (e.g. z_vibes) with chunks: [] */
+  overlay?: boolean;
+  overlayChunks?: string[];
   replaces?: Part2Replaces;
 }
 
@@ -219,6 +222,7 @@ export interface Part2Debug {
 export class Part2Loader {
   private zones: Part2Zone[] = [];
   private readonly ownerByChunk = new Map<string, Part2Zone>();
+  private readonly overlaysByChunk = new Map<string, Part2Zone[]>();
   private readonly placementCache = new Map<string, PlacementGroup[]>();
   private readonly pendingChunks = new Map<string, Promise<PlacementGroup[] | null>>();
   /** (recipe.id, lod) → merged-part geometries + material indices */
@@ -293,6 +297,14 @@ export class Part2Loader {
           this.ownerByChunk.set(c, z);
         }
       }
+      if (z.overlay === true && Array.isArray(z.overlayChunks)) {
+        for (const c of z.overlayChunks) {
+          if (typeof c !== "string" || !/^c\d+_\d+$/.test(c)) continue;
+          const list = this.overlaysByChunk.get(c) ?? [];
+          list.push(z);
+          this.overlaysByChunk.set(c, list);
+        }
+      }
     }
     // build_zones_index.py already rejects duplicate ownership at generation
     // time; a hand-edited index only degrades to first-wins here.
@@ -307,6 +319,13 @@ export class Part2Loader {
   ownsChunk(i: number, j: number): Part2Zone | null {
     if (!part2Settings.enabled) return null;
     return this.ownerByChunk.get(part2ChunkKey(i, j)) ?? null;
+  }
+
+  /** True when chunk (i, j) has an owning Part 2 zone OR any overlay zone (e.g. z_vibes). */
+  hasContentFor(i: number, j: number): boolean {
+    if (!part2Settings.enabled) return false;
+    const key = part2ChunkKey(i, j);
+    return this.ownerByChunk.has(key) || this.overlaysByChunk.has(key);
   }
 
   /**
@@ -336,7 +355,7 @@ export class Part2Loader {
    * trip and attachChunkGroup() usually resolves as a microtask.
    */
   prefetchChunk(i: number, j: number): void {
-    if (!this.ownsChunk(i, j)) return;
+    if (!this.hasContentFor(i, j)) return;
     void this.ensureChunk(i, j);
   }
 
@@ -373,13 +392,33 @@ export class Part2Loader {
     const hit = this.placementCache.get(key);
     if (hit) return hit;
     const zone = this.ownerByChunk.get(key);
-    if (!zone) return null;
+    const overlays = this.overlaysByChunk.get(key) ?? [];
+    if (!zone && overlays.length === 0) return null;
+    const sources: Part2Zone[] = [];
+    if (zone) sources.push(zone);
+    for (const ov of overlays) sources.push(ov);
     let p = this.pendingChunks.get(key);
     if (!p) {
-      p = fetch(`${PART2_URL}/${zone.id}/chunks/${key}.json`)
-        .then((r) => (r.ok ? (r.json() as Promise<Part2ChunkFile>) : null))
-        .then(async (file) => {
-          const groups = file ? await this.groupPlacements(file, key) : null;
+      p = Promise.all(
+        sources.map((src) =>
+          fetch(`${PART2_URL}/${src.id}/chunks/${key}.json`)
+            .then((r) => (r.ok ? (r.json() as Promise<Part2ChunkFile>) : null))
+            .catch((err) => {
+              console.warn(`[part2] chunk ${key} (${src.id}) failed to load`, err);
+              return null;
+            }),
+        ),
+      )
+        .then(async (files) => {
+          const merged: Part2Placement[] = [];
+          for (const file of files) {
+            if (file && Array.isArray(file.placements)) {
+              for (const pl of file.placements) merged.push(pl);
+            }
+          }
+          const combined: Part2ChunkFile | null =
+            merged.length > 0 ? { v: 1, chunk: key, placements: merged } : null;
+          const groups = combined ? await this.groupPlacements(combined, key) : null;
           if (groups) {
             this.placementCache.set(key, groups);
             if (this.placementCache.size > PLACEMENT_CACHE_MAX) {
@@ -389,10 +428,6 @@ export class Part2Loader {
           }
           this.debug.chunksLoaded++;
           return groups;
-        })
-        .catch((err) => {
-          console.warn(`[part2] chunk ${key} (${zone.id}) failed to load`, err);
-          return null;
         })
         .finally(() => {
           this.pendingChunks.delete(key);

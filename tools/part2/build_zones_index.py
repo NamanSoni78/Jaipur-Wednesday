@@ -100,14 +100,15 @@ def main() -> int:
             fail(f"{zone_file}: id {zid!r} does not match folder name {folder.name!r}")
         if not isinstance(name, str) or not name:
             fail(f"{zone_file}: 'name' must be a non-empty string")
-        if not isinstance(chunks, list) or not chunks:
+        is_overlay = zone.get("overlay") is True
+        if not isinstance(chunks, list) or (not is_overlay and not chunks):
             fail(f"{zone_file}: 'chunks' must be a non-empty list")
         if not isinstance(replaces, dict):
             fail(f"{zone_file}: 'replaces' must be an object of booleans")
         for key, val in replaces.items():
             if not isinstance(val, bool):
                 fail(f"{zone_file}: replaces.{key} must be a boolean, got {val!r}")
-        if replaces.get("buildings") is not True:
+        if not is_overlay and replaces.get("buildings") is not True:
             print(
                 f"[build_zones_index] WARNING: zone {zid} does not set "
                 "replaces.buildings=true — its chunks keep procedural buildings "
@@ -128,6 +129,20 @@ def main() -> int:
             chunk_file = folder / "chunks" / f"{chunk}.json"
             if not chunk_file.is_file():
                 fail(f"zone {zid} references {chunk_file} but the file is missing")
+
+        if is_overlay:
+            ov_chunks = zone.get("overlayChunks", [])
+            if not isinstance(ov_chunks, list):
+                fail(f"{zone_file}: 'overlayChunks' must be a list")
+            seen_ov: set[str] = set()
+            for chunk in ov_chunks:
+                chunk = validate_chunk_name(zid, chunk, grid_n)
+                if chunk in seen_ov:
+                    fail(f"overlay zone {zid}: chunk {chunk} listed twice")
+                seen_ov.add(chunk)
+                chunk_file = folder / "chunks" / f"{chunk}.json"
+                if not chunk_file.is_file():
+                    fail(f"overlay zone {zid} references {chunk_file} but the file is missing")
 
         zones.append(zone)
 

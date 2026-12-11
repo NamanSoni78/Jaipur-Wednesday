@@ -403,6 +403,17 @@ export async function createEngine(
 
   const sky: SkySystem = createSkySystem(scene, new THREE.Vector3());
   const water: WaterSystem = createWaterSystem(materials.waterNormal);
+  // W35: Dravyavati River dry-season (0) vs monsoon (1) toggle via URL param or QA hook
+  if (typeof window !== "undefined") {
+    const mParam = new URLSearchParams(window.location.search).get("monsoon");
+    if (mParam !== null) {
+      const mv = Number(mParam);
+      if (Number.isFinite(mv)) water.setMonsoon(mv);
+    }
+    (window as unknown as Record<string, unknown>).__SET_MONSOON = (v: number) => {
+      water.setMonsoon(Number(v) || 0);
+    };
+  }
 
   // V0.11: hand-authored hero meshes (Mech3D/Blender GLBs). Silent no-op
   // when public/world/heroes/ has no manifest — chunk-data heroes are the
