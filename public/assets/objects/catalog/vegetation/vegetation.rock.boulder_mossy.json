@@ -1,0 +1,194 @@
+{
+  "id": "vegetation.rock.boulder_mossy",
+  "label": "Mossy Shaded Garden Boulder (0.9m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "rock",
+    "boulder",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.039,
+    0.717,
+    1.023
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/rock_aravalli_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/moss_patch_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_ochre",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b5ad",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#d9a29c",
+        null
+      ]
+    },
+    {
+      "name": "iron_brown",
+      "partColors": [
+        "#b58d72",
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.48,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.349,
+        0.0
+      ],
+      "rot": [
+        6,
+        14,
+        -6
+      ],
+      "seg": 7,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.3,
+        0.42
+      ],
+      "pos": [
+        0.18,
+        0.269,
+        0.15
+      ],
+      "rot": [
+        -10,
+        40,
+        12
+      ],
+      "seg": 7,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.3,
+        0.37,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.629,
+        0
+      ],
+      "rot": [
+        6,
+        14,
+        -6
+      ],
+      "seg": 7,
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.48,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.349,
+        0.0
+      ],
+      "rot": [
+        6,
+        14,
+        -6
+      ],
+      "seg": 5,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.3,
+        0.42
+      ],
+      "pos": [
+        0.18,
+        0.269,
+        0.15
+      ],
+      "rot": [
+        -10,
+        40,
+        12
+      ],
+      "seg": 5,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.38,
+        0.48,
+        0.58
+      ],
+      "pos": [
+        0.0,
+        0.349,
+        0.0
+      ],
+      "rot": [
+        6,
+        14,
+        -6
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Shaded monsoon garden rock capped with olive moss."
+}

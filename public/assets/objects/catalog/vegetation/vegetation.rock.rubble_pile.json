@@ -1,0 +1,198 @@
+{
+  "id": "vegetation.rock.rubble_pile",
+  "label": "Weathered Sandstone Rubble Pile (1.0m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "rock",
+    "stone",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.002,
+    0.474,
+    0.995
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/sandstone_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b5ad"
+      ]
+    },
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#d9a29c"
+      ]
+    },
+    {
+      "name": "iron_brown",
+      "partColors": [
+        "#b58d72"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.48,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.213,
+        0.0
+      ],
+      "rot": [
+        4,
+        10,
+        -5
+      ],
+      "seg": 7,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.2,
+        0.22
+      ],
+      "pos": [
+        -0.28,
+        0.163,
+        0.18
+      ],
+      "rot": [
+        12,
+        35,
+        16
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.22,
+        0.24
+      ],
+      "pos": [
+        0.26,
+        0.173,
+        -0.15
+      ],
+      "rot": [
+        -14,
+        -22,
+        10
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.18,
+        0.2
+      ],
+      "pos": [
+        0.06,
+        0.353,
+        0.04
+      ],
+      "rot": [
+        18,
+        42,
+        -12
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.48,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.213,
+        0.0
+      ],
+      "rot": [
+        4,
+        10,
+        -5
+      ],
+      "seg": 5,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.2,
+        0.22
+      ],
+      "pos": [
+        -0.28,
+        0.163,
+        0.18
+      ],
+      "rot": [
+        12,
+        35,
+        16
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.36,
+        0.48,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.213,
+        0.0
+      ],
+      "rot": [
+        4,
+        10,
+        -5
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Small pile of broken sandstone masonry rubble beside construction or old ruins."
+}

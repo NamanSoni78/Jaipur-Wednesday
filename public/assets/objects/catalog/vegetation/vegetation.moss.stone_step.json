@@ -1,0 +1,120 @@
+{
+  "id": "vegetation.moss.stone_step",
+  "label": "Stone-Step Edge Moss Strip (1.1m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "moss",
+    "ground",
+    "monsoon",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.12,
+    0.05,
+    0.392
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/moss_patch_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_olive",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "damp_dark",
+      "partColors": [
+        "#8fa37c"
+      ]
+    },
+    {
+      "name": "drying_yellow",
+      "partColors": [
+        "#c7c285"
+      ]
+    },
+    {
+      "name": "shaded_emerald",
+      "partColors": [
+        "#94b888"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.025,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.013,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.682,
+        0.033,
+        0.19
+      ],
+      "pos": [
+        0.132,
+        0.016,
+        0.022
+      ],
+      "rot": [
+        0,
+        12,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.025,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.013,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.025,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.013,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Narrow mossy strip along shaded step risers of old havelis."
+}

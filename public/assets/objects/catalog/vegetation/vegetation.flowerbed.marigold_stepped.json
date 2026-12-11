@@ -1,0 +1,371 @@
+{
+  "id": "vegetation.flowerbed.marigold_stepped",
+  "label": "Stepped Terracotta Marigold Bed (1.4m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "flowerbed",
+    "garden",
+    "modular",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.42,
+    0.746,
+    0.777
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/terracotta_fresh_a",
+      "color": "#ffffff",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/marigold_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "peak_bloom",
+      "partColors": [
+        "#ffffff",
+        null,
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "jaipur_pink_curb",
+      "partColors": [
+        "#d98a96",
+        null,
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "chuna_white_curb",
+      "partColors": [
+        "#ece6d8",
+        null,
+        "#f5e2b8"
+      ]
+    },
+    {
+      "name": "weathered_dust",
+      "partColors": [
+        "#c7b8a3",
+        null,
+        "#dfd2aa"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.16,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.03,
+        0.6
+      ],
+      "pos": [
+        0,
+        0.165,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.322,
+        0.54
+      ],
+      "pos": [
+        -0.504,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.662,
+        0.54
+      ],
+      "pos": [
+        -0.504,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        85,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.322,
+        0.54
+      ],
+      "pos": [
+        -0.252,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.662,
+        0.54
+      ],
+      "pos": [
+        -0.252,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        85,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.322,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.662,
+        0.54
+      ],
+      "pos": [
+        0.0,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        85,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.322,
+        0.54
+      ],
+      "pos": [
+        0.252,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.662,
+        0.54
+      ],
+      "pos": [
+        0.252,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        85,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.322,
+        0.54
+      ],
+      "pos": [
+        0.504,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.662,
+        0.54
+      ],
+      "pos": [
+        0.504,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        85,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.16,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        0.54
+      ],
+      "pos": [
+        0,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.288,
+        0.54
+      ],
+      "pos": [
+        0,
+        0.403,
+        0
+      ],
+      "rot": [
+        12,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.16,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.344,
+        0.54
+      ],
+      "pos": [
+        0,
+        0.403,
+        0
+      ],
+      "rot": [
+        -12,
+        0,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Two-tier raised marigold garden bed with terracotta edging."
+}

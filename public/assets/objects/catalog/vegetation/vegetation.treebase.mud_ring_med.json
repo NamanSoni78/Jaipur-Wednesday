@@ -1,0 +1,304 @@
+{
+  "id": "vegetation.treebase.mud_ring_med",
+  "label": "Medium Earthen Tree Mud Ring (1.6m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "treebase",
+    "street",
+    "ground",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.72,
+    0.17,
+    1.72
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/soil_dusty_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "vegetation/soil_dark_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "dry_earth",
+      "partColors": [
+        "#ffffff",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "damp_watered",
+      "partColors": [
+        "#a89680",
+        "#8a7866"
+      ]
+    },
+    {
+      "name": "chuna_brick",
+      "partColors": [
+        "#e6dfd1",
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#d98a96",
+        "#ffffff"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.68,
+        0.68,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.02,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.71,
+        0.08,
+        0.0
+      ],
+      "rot": [
+        0,
+        90.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.574,
+        0.08,
+        0.417
+      ],
+      "rot": [
+        0,
+        54.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.219,
+        0.08,
+        0.675
+      ],
+      "rot": [
+        0,
+        18.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        -0.219,
+        0.08,
+        0.675
+      ],
+      "rot": [
+        0,
+        -18.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        -0.574,
+        0.08,
+        0.417
+      ],
+      "rot": [
+        0,
+        -54.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        -0.71,
+        0.08,
+        0.0
+      ],
+      "rot": [
+        0,
+        -90.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        -0.574,
+        0.08,
+        -0.417
+      ],
+      "rot": [
+        0,
+        -126.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        -0.219,
+        0.08,
+        -0.675
+      ],
+      "rot": [
+        0,
+        -162.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.219,
+        0.08,
+        -0.675
+      ],
+      "rot": [
+        0,
+        -198.0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.528,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.574,
+        0.08,
+        -0.417
+      ],
+      "rot": [
+        0,
+        -234.0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.8,
+        0.85,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.8,
+        0.85,
+        0.16
+      ],
+      "pos": [
+        0,
+        0.08,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Classic Indian circular mud watering ring around a street tree."
+}

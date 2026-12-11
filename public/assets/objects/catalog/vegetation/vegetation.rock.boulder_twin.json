@@ -1,0 +1,164 @@
+{
+  "id": "vegetation.rock.boulder_twin",
+  "label": "Twin Boulder Cluster (1.2m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "rock",
+    "boulder",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.556,
+    0.861,
+    1.112
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/rock_aravalli_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b5ad"
+      ]
+    },
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#d9a29c"
+      ]
+    },
+    {
+      "name": "iron_brown",
+      "partColors": [
+        "#b58d72"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.44,
+        0.68
+      ],
+      "pos": [
+        -0.28,
+        0.458,
+        0.0
+      ],
+      "rot": [
+        8,
+        25,
+        -10
+      ],
+      "seg": 7,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.36,
+        0.46
+      ],
+      "pos": [
+        0.32,
+        0.338,
+        0.14
+      ],
+      "rot": [
+        -10,
+        -20,
+        14
+      ],
+      "seg": 7,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.44,
+        0.68
+      ],
+      "pos": [
+        -0.28,
+        0.458,
+        0.0
+      ],
+      "rot": [
+        8,
+        25,
+        -10
+      ],
+      "seg": 5,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.36,
+        0.46
+      ],
+      "pos": [
+        0.32,
+        0.338,
+        0.14
+      ],
+      "rot": [
+        -10,
+        -20,
+        14
+      ],
+      "seg": 5,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.34,
+        0.44,
+        0.68
+      ],
+      "pos": [
+        -0.28,
+        0.458,
+        0.0
+      ],
+      "rot": [
+        8,
+        25,
+        -10
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Paired medium boulders for natural park & hillside transitions."
+}

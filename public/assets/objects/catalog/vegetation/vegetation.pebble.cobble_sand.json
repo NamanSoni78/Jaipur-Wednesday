@@ -1,0 +1,119 @@
+{
+  "id": "vegetation.pebble.cobble_sand",
+  "label": "Mixed Cobble & Sand Patch (1.3m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "pebble",
+    "ground",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.32,
+    0.08,
+    1.32
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/rock_river_a",
+      "color": "#d4bfa3",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b5ad"
+      ]
+    },
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#d9a29c"
+      ]
+    },
+    {
+      "name": "iron_brown",
+      "partColors": [
+        "#b58d72"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.598,
+        0.65,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.338,
+        0.442,
+        0.07
+      ],
+      "pos": [
+        0.182,
+        0.035,
+        -0.13
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.598,
+        0.65,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.598,
+        0.65,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Mixed river cobbles partially buried in Rajasthan sand."
+}

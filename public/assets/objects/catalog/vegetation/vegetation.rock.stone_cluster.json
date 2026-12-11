@@ -1,0 +1,200 @@
+{
+  "id": "vegetation.rock.stone_cluster",
+  "label": "Scattered Small Stones Cluster (0.8m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "rock",
+    "stone",
+    "nature",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    0.838,
+    0.238,
+    0.712
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/rock_aravalli_a",
+      "color": "#ffffff",
+      "roughness": 0.92,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "aravalli_ochre",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8b5ad"
+      ]
+    },
+    {
+      "name": "jaipur_pink_stone",
+      "partColors": [
+        "#d9a29c"
+      ]
+    },
+    {
+      "name": "iron_brown",
+      "partColors": [
+        "#b58d72"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.124,
+        0.0
+      ],
+      "rot": [
+        5,
+        12,
+        -6
+      ],
+      "seg": 7,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.15
+      ],
+      "pos": [
+        0.28,
+        0.104,
+        0.18
+      ],
+      "rot": [
+        -8,
+        35,
+        10
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.14,
+        0.16
+      ],
+      "pos": [
+        -0.26,
+        0.114,
+        -0.14
+      ],
+      "rot": [
+        10,
+        -25,
+        -8
+      ],
+      "seg": 7,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.12,
+        0.12
+      ],
+      "pos": [
+        0.12,
+        0.094,
+        -0.25
+      ],
+      "rot": [
+        0,
+        55,
+        5
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.124,
+        0.0
+      ],
+      "rot": [
+        5,
+        12,
+        -6
+      ],
+      "seg": 5,
+      "smooth": false,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.14,
+        0.15
+      ],
+      "pos": [
+        0.28,
+        0.104,
+        0.18
+      ],
+      "rot": [
+        -8,
+        35,
+        10
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.12,
+        0.16,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.124,
+        0.0
+      ],
+      "rot": [
+        5,
+        12,
+        -6
+      ],
+      "seg": 4,
+      "smooth": false,
+      "mat": 0
+    }
+  ],
+  "notes": "Natural scatter of 4 small stones for roadsides and hill trails."
+}

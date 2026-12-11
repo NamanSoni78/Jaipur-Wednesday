@@ -1,0 +1,169 @@
+{
+  "id": "vegetation.creeper.morning_glory",
+  "label": "Morning Glory Fence Creeper (1.5m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "creeper",
+    "vine",
+    "ground",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.601,
+    1.363,
+    0.379
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/bougainvillea_cutout",
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "alphaTest": 0.5,
+      "side": "double"
+    }
+  ],
+  "variants": [
+    {
+      "name": "fresh_lush",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "dusty_olive",
+      "partColors": [
+        "#ccc99e"
+      ]
+    },
+    {
+      "name": "sun_faded",
+      "partColors": [
+        "#ded2a6"
+      ]
+    },
+    {
+      "name": "monsoon_deep",
+      "partColors": [
+        "#a3c79b"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "plane",
+      "size": [
+        0.93,
+        1.35
+      ],
+      "pos": [
+        -0.33,
+        0.675,
+        0
+      ],
+      "rot": [
+        -6,
+        8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.93,
+        1.35
+      ],
+      "pos": [
+        0.33,
+        0.675,
+        0.04
+      ],
+      "rot": [
+        -6,
+        -8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.825,
+        1.147
+      ],
+      "pos": [
+        0,
+        0.621,
+        0.08
+      ],
+      "rot": [
+        -10,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "plane",
+      "size": [
+        0.93,
+        1.35
+      ],
+      "pos": [
+        -0.33,
+        0.675,
+        0
+      ],
+      "rot": [
+        -6,
+        8,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.93,
+        1.35
+      ],
+      "pos": [
+        0.33,
+        0.675,
+        0.04
+      ],
+      "rot": [
+        -6,
+        -8,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "plane",
+      "size": [
+        1.44,
+        1.35
+      ],
+      "pos": [
+        0,
+        0.675,
+        0
+      ],
+      "rot": [
+        -8,
+        0,
+        0
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "Flowering Ipomoea creeper weaving across garden fences & grills."
+}

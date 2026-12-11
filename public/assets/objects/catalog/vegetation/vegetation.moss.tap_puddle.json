@@ -1,0 +1,119 @@
+{
+  "id": "vegetation.moss.tap_puddle",
+  "label": "Water-Tap Algae & Moss Rim (1.0m)",
+  "category": "vegetation",
+  "tags": [
+    "vegetation",
+    "moss",
+    "ground",
+    "monsoon",
+    "exterior",
+    "class:default"
+  ],
+  "bbox": [
+    1.02,
+    0.05,
+    1.02
+  ],
+  "materials": [
+    {
+      "tex": "vegetation/moss_patch_a",
+      "color": "#ffffff",
+      "roughness": 0.95,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "monsoon_olive",
+      "partColors": [
+        "#ffffff"
+      ]
+    },
+    {
+      "name": "damp_dark",
+      "partColors": [
+        "#8fa37c"
+      ]
+    },
+    {
+      "name": "drying_yellow",
+      "partColors": [
+        "#c7c285"
+      ]
+    },
+    {
+      "name": "shaded_emerald",
+      "partColors": [
+        "#94b888"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "cyl",
+      "size": [
+        0.48,
+        0.5,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.013,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.28,
+        0.34,
+        0.035
+      ],
+      "pos": [
+        0.14,
+        0.017,
+        -0.1
+      ],
+      "seg": 8,
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.48,
+        0.5,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.013,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.48,
+        0.5,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.013,
+        0
+      ],
+      "seg": 5,
+      "mat": 0
+    }
+  ],
+  "notes": "Damp olive-green moss ring around public handpumps and garden taps."
+}
