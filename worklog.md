@@ -4,6 +4,33 @@
 
 ---
 
+## [V0.20.0] 2026-12-12 — Session 11: PART 2 POLISH WAVE — 10 PRs merged (5 zone reworks + W31-W35), GTA-6 grade pipeline (V0.19 -> V0.20)
+
+**Goal:** review + merge the 10-agent polish wave (5 REWORK zones z05/z18/z23/z26/z29 + 5 polish work orders W31-W35), integrate all seven engine systems into one coherent pipeline, fix integration bugs, ship V0.20.
+
+### Fleet review & merge (orchestrator)
+- **10/10 PRs ACCEPT** after deep review: z23 59,160 placements (2,094 refs, Albert Hall setpiece), z05 8,721 (10 bespoke hero assets), z18 12,553 (3.51 km real rail), z26 13,833 (19 solid-3D recipes, 351 4-lane segments, 14 Metro viaduct spans), z29 30,719 (100% unique whys, 5 paved precincts), W31 (BatchedMesh: 51,761 -> 44-85 draw calls), W33 (ozone sky + Jaipur ephemeris + 11,440 J2000 stars), W34 (stratified night-light pool + tiered shadows), W35 (Jal Mahal mirror + monsoon + vibes overlay), W32 (filmic 3-way LUT + Aravalli haze + palette enforcement).
+- **7 engine systems fused by hand** (35 merge commits): W31 loader architecture kept as backbone; W34 light emitters re-wired through bake cache + Ring-1 completion; W35 overlay zones merged into multi-source `ensureChunk`; W33 sky kept whole with W34 tiered shadows ported in + W32 fog art layered; W32 filmic LUT is the color authority; W35 water.ts kept verbatim (W35 mirror system supersedes W32 analytical draft).
+- Full conflict-resolution ledger: `fleet/reports/PART2-INTEGRATION-V020.md`.
+
+### Hard gates (all green this session)
+1. **8-zone QA PASS 0 errors** (z05/z18/z23/z26/z29 reworks + z15/z24/z25 palette fixes) after BUG-0061 index rebuild.
+2. **District palette:** 12,635 off-bible wall variants remapped (z15/z24/z25 by orchestrator; z05/z26 already 0.0% from reworks); all 30 zones <= 8%.
+3. **tsc 0 errors; `npm run build` PASS** (Next.js 16.5.1).
+4. **Headless WebGL smoke suite (new, `tools/qa/v020_smoke.mjs`): 5/5 scenes** — Walled City day/night, golden hour, Jal Mahal, Metro Ajmer Rd — 0 page errors, 0 console errors; Part2: 31 zones live (30 + z_vibes), 105,604 placements streamed in 35 s on SwiftShader, p50 upload 6.4 ms, 0 hitches.
+
+### Bugs found & fixed (see Bugfix.md)
+- BUG-0061 (high): rework agents never ran `build_index.py` -> handmade recipes missing from index (their QA-PASS claims were false). Index 6,039 -> 6,104; all QAs re-verified.
+- BUG-0062 (med): `qa_zones.py` crashed on nested-vertex canvas building c4_16 b311. Defensive flatten.
+- BUG-0063 (high): W32xW35 water.ts auto-merge chimera truncated fragment `main()`. W35 restored verbatim; caught by the new smoke suite.
+
+### World at V0.20
+~918,000 placements, 6,104 recipes, 44-85 live draw calls, 4 quality presets (potato/low/high/ultra), physically grounded Jaipur celestials, stratified night city, living water, global filmic grade.
+
+### Handoff
+- Next fleet wave per user plan: character (Kelvin), NPC AI dialog (T/I keys, OpenAI-compatible config), vehicles, guns, infinite world, unique interiors.
+- SwiftShader smoke validates logic only — run `tools/part2/bench_live.py` on real dGPU hardware before declaring performance final (residual note 4 in the V0.20 report).
+
 ## [V0.19.0] 2026-12-11 — Session 10: PART 2 FLEET MERGE — 30/30 zone PRs reviewed + merged, THE HANDMADE CITY (870,365 placements)
 
 **Goal:** review all 30 zone-agent PRs at the GTA bar, merge, integrate, fix, ship V0.19.

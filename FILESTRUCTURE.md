@@ -164,3 +164,21 @@ jaipur-wednesday/
 - `fleet/part2/part2-rework-z{05,18,23,26,29}.md` — V0.19 rework orders for the 5 lowest-quality zones
 - `fleet/reports/PART2-INTEGRATION-V019.md` — the V0.19 fleet review + merge report
 
+
+## Added in V0.20 (Part 2 polish wave — 10 PRs)
+- `src/engine/celestial.ts` — (W33) Jaipur solar ephemeris + analemma, 29.53-day lunar ephemeris, USNO GMST/LST J2000 star builder, spatial Bortle light-pollution model
+- `src/engine/nightLights.ts` — (W34) stratified night-city light rig (street/shop_interior/bazaar_festive/temple_deepam pools, volumetric atmosphere FX group)
+- `src/game/objects/part2Atlas.ts` — (W31) WebGL2 DataArrayTexture uber-material atlas (texSubImage3D incremental uploads, LRU layers)
+- `src/game/objects/part2Worker.ts` — (W31) off-thread bake pool (TRS+color packing, 2×2 quadrant splitting, bounding spheres)
+- `src/engine/part2Loader.ts` rewritten for BatchedMesh — 5 ms frame-budgeted upload queue, quality tiers (potato/low/high/ultra), overlay zones (z_vibes), night-light emitter extraction
+- `tools/part2/audit_district_palette.py` — (W32) Theme-Bible district palette audit + `--fix-zones` remap
+- `tools/part2/bench_live.py` — (W31) live in-browser benchmark (fps/upload p50-p95/evictions)
+- `tools/part2/scaling_lab.mjs` — (W31) offline batching-strategy lab over the real 30-zone dataset
+- `tools/qa/v020_smoke.mjs` + `tools/qa/v020_diag.mjs` — headless WebGL smoke suite (5 scenes, console/page error gates, ENGINE_STATS/PART2_DEBUG telemetry)
+- `tools/qa/capture_w34.mjs`, `tools/qa_w33_sky.mjs` — per-work-order capture harnesses
+- `public/world/part2/z_vibes/` — (W35) non-owning overlay zone: 1,683 vibes/wildlife placements city-wide
+- `public/assets/objects/catalog/handmade_z_vibes/` — 8 vibes recipes (laundry lines, kites, dust devils, …)
+- `research/qa/part2-{z05,z18,z23,z26,z29}-rework/` + `part2-w3{1..5}/` — QA evidence per PR
+- `fleet/reports/PART2-INTEGRATION-V020.md` — this merge's review + conflict-resolution ledger
+- `public/assets/objects/index.json` — 6,104 recipes (V0.20 rebuild, BUG-0061)
+- New handmade catalog kits: `handmade_z05/` (10), `handmade_z18/` (28), `handmade_z23/` (6 indexed), `handmade_z26/` (19), `handmade_z29/` (33)
