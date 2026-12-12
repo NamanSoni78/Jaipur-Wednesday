@@ -1,0 +1,206 @@
+{
+  "id": "handmade_z26.infra.highway_gantry_4l.a",
+  "label": "NH-48 4-Lane Highway Overhead Gantry",
+  "category": "handmade_z26",
+  "tags": [
+    "handmade_z26",
+    "infrastructure",
+    "highway",
+    "signage",
+    "class:hero"
+  ],
+  "bbox": [
+    16.15,
+    8.18,
+    1.05
+  ],
+  "materials": [
+    {
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#9ea6ae",
+      "roughness": 0.4,
+      "metalness": 0.8
+    },
+    {
+      "tex": "theme/concrete_precast_weathered",
+      "color": "#a6a29a",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "theme/plaster_ochre_fresh",
+      "color": "#146e3c",
+      "roughness": 0.45,
+      "metalness": 0.0,
+      "emissive": "#1c9450",
+      "emissiveIntensity": 0.35
+    },
+    {
+      "tex": "theme/plaster_lime_white_fresh",
+      "color": "#f4f6f4",
+      "roughness": 0.4,
+      "metalness": 0.0,
+      "emissive": "#ffffff",
+      "emissiveIntensity": 0.45
+    }
+  ],
+  "variants": [
+    {
+      "name": "nh48_green_gantry",
+      "partColors": [
+        "#9ea6ae",
+        "#a6a29a",
+        "#146e3c",
+        "#f4f6f4"
+      ]
+    },
+    {
+      "name": "city_blue_gantry",
+      "partColors": [
+        "#969ea6",
+        "#9e9a92",
+        "#184c8c",
+        "#f4f6f8"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.9,
+        0.95
+      ],
+      "pos": [
+        7.55,
+        0.45,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.24,
+        6.8
+      ],
+      "seg": 10,
+      "pos": [
+        7.55,
+        4.2,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        15.8,
+        0.24,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        7.45,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        15.8,
+        0.24,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        6.35,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        5.2,
+        1.55,
+        0.14
+      ],
+      "pos": [
+        3.3,
+        6.95,
+        0.24
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        4.2,
+        0.22,
+        0.06
+      ],
+      "pos": [
+        3.3,
+        7.25,
+        0.34
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.4,
+        0.18,
+        0.06
+      ],
+      "pos": [
+        3.3,
+        6.72,
+        0.34
+      ],
+      "mat": 3,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        15.8,
+        1.4,
+        0.5
+      ],
+      "pos": [
+        0,
+        6.9,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        15.8,
+        1.4,
+        0.5
+      ],
+      "pos": [
+        0,
+        6.9,
+        0
+      ],
+      "mat": 2
+    }
+  ],
+  "notes": "Full-span 15.8m NH-48 / Sawai Jai Singh Highway steel truss gantry with twin directional boards."
+}
