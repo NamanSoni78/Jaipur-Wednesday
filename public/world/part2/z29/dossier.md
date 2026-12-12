@@ -526,3 +526,24 @@ precincts:
 
 Zone placement count is now 26,285 (3 heroes added, 2 road tiles + 1 paver removed under
 the plinths); `qa_zones.py --zone z29` exits 0 (0 errors).
+
+## V0.20 Rework Addendum — Real-Street Authorship, Hero Precincts, Road De-Overlap & Dravyavati Wildlife
+
+Following the V0.19 fleet integration review (4/10 initial score), zone `z29` underwent a targeted four-pillar rework on branch `part2/z29-rework` while preserving its 30 custom full-3D vernacular Jaipur recipes and authentic Sanganeri craft fabric:
+
+1. **Road Stitching De-Overlap:** Removed `874` redundant twin road segments left by the earlier 5m slope-split restitch, dropping close/twin road pairs (`< 4.75 m`) from `923` down to **`0`** with zero new G4 road gaps.
+2. **Three Hero Precincts Built Out:**
+   - **Amrapali Museum Visitor Forecourt (`c8_18`, K-14/B Ashok Marg, `+42` props):** Framed `handmade_z29.hero.amrapali_museum` with a dedicated ticket counter, Rajasthani decorative queue parasols, velvet-rope stanchions, cast-iron safety bollards, a security/bag-drop booth, jewellery reception showcases, heritage gallery guide boards, wayfinding totems, a tourist CNG auto-rickshaw stand with decorated autos, sandstone chhatri benches, and a Makrana marble pyau.
+   - **Real Connect Church Mission Compound (`c7_18`, Church Road / Sardar Patel Road, `+28` props):** Completed the compound around `handmade_z29.hero.real_connect_church` with Sunday service noticeboards, Mission Compound heritage plaques, teak-pergola fellowship benches, cast-iron garden seating, a charitable water pyau, a bougainvillea arch trellis, lime-white boundary walls with globe-lamp piers and wrought-iron double gates, pathway bollard lamps, and congregation Ambassador/scooter parking.
+   - **Sagar Lake Ghat Water-Edge Culture (`c7_18`, off Harikisan Somani Marg, `+31` props):** Expanded `handmade_z29.hero.sagar_lake_ghat` with canvas-roofed diya and incense stalls, low teak puja chowkis, five-tier brass deepstambhs, peacock & clay/brass oil diyas, sandstone aarti poles, a suspended brass temple bell frame, tall saffron temple flags, stepside vermilion shrine, carved pigeon-feeding perch poles with terracotta water bowls and clay matka roosts, and lakeside Hanuman langurs & rhesus macaques.
+   - **Full Gospel Church & Chameliwala Market / Ahinsa Circle (`c9_17`–`c9_19`, `+16` props):** Added parish noticeboards, Jaipur heritage walk totems, and courtyard pigeon-feeding posts with earthen parinda water bowls.
+3. **Dravyavati Wildlife & Craft-Quarter Bird Pattern (`+106` additional placements across `c5`, `c6`, `c9`):** Deployed `handmade_z25.wildlife.monkey.langur_watch` and `macaque_sitting` along Dravyavati-bordering compound walls and shade trees (`Hasanpura Road`, `Ram Mandir Road`, `Acharya Shri Tulsi Setu`, `Ajmer Road`, `Tilak Marg`), paired with pigeon perch poles, clay matka roost racks, coops, water bowls, and wall/pipe bird nests beside Sanganeri cloth-drying lines and karkhana yards.
+4. **Complete Real-Street `why` Overhaul:** Replaced every location-less boilerplate string and stripped 100% of `[Pass N…]` artifacts across all 15 chunks (`25634 / 25634` = **`100.00%`** why-uniqueness), anchoring every placement to its nearest OSM street name (`Ashok Marg`, `Sardar Patel Road`, `Mirza Ismail Road`, `Chameliwala Market`, `Hasanpura Road`, `Sanjay Marg`, `Harikisan Somani Marg`, `Ajmer Road`, `Church Road`, `Jalupura Road`, `Acharya Shri Tulsi Setu`, `Prithviraj Road`, `Subhash Marg`, `Ahinsa Circle`, `Vinobha Marg`, `Lajpat Marg`, `Sarojini Marg`, `Tilak Marg`) with plot/chainage/cardinal/elevation reasoning.
+
+## Honest Weaknesses & Remaining Trade-offs
+
+- **Outer-Border G4 Road Stubs (`22` warnings):** Minor 8.4–15.2 m road-stub distances remain strictly along outer zone boundaries awaiting neighbor stitching (`z23`, `z26`, `z27`, `z28`, `z30`); all interior roads are 98–100% covered with `0` twin-pair z-fighting.
+- **Intentional G2 Demolitions (`102` warnings across 3,691 procedural footprints, 97.2% overall coverage):** Small sheds and overlapping alley footprints remain omitted to keep hero forecourts and road rights-of-way unobstructed; every chunk exceeds the 90% G2 floor (93.4%–99.4%).
+- **Exterior-Only Architecture:** The 33 `handmade_z29` recipes are closed exterior architectural envelopes rather than walkable furnished interiors.
+- **Unnamed OSM Micro-Alleys:** Cul-de-sacs lacking an OSM `nm` tag are referenced by directional spur distance from their nearest named collector road rather than invented names.
+
