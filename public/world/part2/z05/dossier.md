@@ -227,3 +227,35 @@ Every major landmark and roadside vignette in Z05 is built as a deliberate multi
 Following `fleet/reports/part1-w22-THEME.md`, Z05 transitions smoothly between two palette regimes:
 - **Bazaar & Highway Spines (`c17_7`–`c17_9`, `c18_3`, `c19_3`, `c19_4`):** Sun-faded Jaipur terracotta/pink lime plaster, ochre Dholpur sandstone dust along lower wall plinths, weathered asphalt carriageways, bright signage accents (marigold tyre boards, indigo dhaba signs, yellow-topped SH-55 milestones), and warm sodium streetlamp pools (`t = 21.5`) contrasting against cool twilight shadows.
 - **Aravalli Highlands & Reserve Wilds (`c18_4`–`c18_7`, `c19_5`–`c19_8`):** Dusty-olive kikar and neem foliage, silver-ochre dry winter grass, iron-stained quartzite crags, sun-bleached deadwood snags, and intentionally unlit ridge slopes at night so the hilltop mandir diyas and distant city glow read with authentic Rajasthani desert-hill contrast.
+
+---
+
+## 7. Bespoke `handmade_z05` Multi-Part PBR Hero Assets & GTA-6 Density Pass (8,721 Placements)
+
+To elevate Z05 from generic kitbash reuse to signature East Jaipur landmark silhouettes, ten bespoke multi-part PBR recipes were authored in `public/assets/objects/catalog/handmade_z05/` (all passing `tools/objects/qa_objects.py --category handmade_z05` with **0 errors, 0 warnings**, **27 live placements**, and **0 orphans**):
+
+| Recipe ID | Class | Tris (LOD0/1/2) | Deployed Count & Chunks | Architectural Role |
+|---|---|---|---|---|
+| `handmade_z05.fort.amagarh_watchtower.ruin.a` | `hero` | `328 / 80 / 40` | ×3 (`c18_7` ×2, `c19_6` ×1) | Octagonal battered Dholpur-sandstone Rajput watchtower ruin with crenellated parapet, jharokha slits, and weathered masonry crown on Amagarh Fort & Raghunath Spur |
+| `handmade_z05.gate.amagarh_reserve.arch.a` | `hero` | `452 / 108 / 60` | ×2 (`c18_6`, `c19_6`) | Rajasthan Forest Department Amagarh Leopard Reserve timber-and-stone entrance archway with inward-leaning diagonal knee braces, slate signboard fascia, and masonry plinth piers |
+| `handmade_z05.highway.dhaba_charpai_canopy.a` | `hero` | `600 / 44 / 24` | ×3 (`c19_3`, `c18_3`, `c18_8`) | SH-55 roadside dhaba bamboo-and-tarpaulin dining pergola over woven charpais, tandoor counter, and warm hanging bulb string |
+| `handmade_z05.highway.dharamkanta_gantry.a` | `hero` | `132 / 72 / 36` | ×2 (`c19_3`, `c19_4`) | Steel highway weighbridge (dharamkanta) overhead gantry frame, digital readout fascia, and recessed concrete weigh-deck pit |
+| `handmade_z05.highway.petrol_canopy.sh55.a` | `hero` | `300 / 36 / 24` | ×2 (`c19_3`, `c17_9`) | Indian highway fuel-station double-bay steel canopy with red/saffron fascia trim, illuminated soffit downlights, and twin fuel-dispenser islands |
+| `handmade_z05.industrial.marble_slab_rack.a` | `default` | `96 / 60 / 60` | ×5 (`c19_3` ×2, `c17_9` ×2, `c19_4` ×1) | Heavy A-frame steel stockyard rack holding angled Makrana marble and Kota stone slabs for SH-55 marble yards |
+| `handmade_z05.industrial.stone_gangsaw_shed.a` | `hero` | `132 / 60 / 36` | ×2 (`c19_3`, `c17_9`) | Corrugated-tin open-bay Aravalli stone-cutting gangsaw shed with overhead steel I-beam hoist and slurry trough |
+| `handmade_z05.reserve.leopard_machan_tower.a` | `hero` | `400 / 24 / 24` | ×4 (`c18_5`, `c18_6`, `c18_7`, `c19_5`) | Elevated Forest Department timber wildlife-observation machan tower on braced sal-wood stilts with thatched sunshade roof and access ladder |
+| `handmade_z05.temple.vaishno_torana.gate.a` | `hero` | `936 / 104 / 52` | ×2 (`c19_9`, `c19_8`) | Carved Makrana marble & pink sandstone Vaishno Devi pilgrimage torana archway with fluted pillars, stepped chhatri finials, and hanging temple bell |
+| `handmade_z05.village.shamshan_pyre_platform.a` | `hero` | `108 / 36 / 24` | ×2 (`c18_8` ×2) | Raised lime-plastered stone cremation platform with cast-iron pyre grate rails inside the East Valley shamshan compound |
+
+### Sanctuary Density & Pilgrim Precinct Upgrade
+- **Amagarh Leopard Reserve Wilderness (`c18_4`–`c18_7`, `c19_5`–`c19_7`):** Raised all 7 reserve chunks to **510–525 placements/chunk** (`c18_4`: 510, `c18_5`: 515, `c18_6`: 525, `c18_7`: 525, `c19_5`: 510, `c19_6`: 520, `c19_7`: 515), matching Z02 Nahargarh Sanctuary ecological density. Every placement is stratified by actual DEM heightfield elevation and slope: seasonal nullah arjuna/peepal/bamboo/sarkanda reeds in low washes, kikar/neem/amaltas/ber glades on mid colluvial benches, and iron-stained Aravalli quartzite crags, Euphorbia thor, deadwood snags, and dry-stone check-dams along steep scarps.
+- **Vaishno Devi Mandir Summit Precinct (`c19_9`):** Expanded to **200 placements** with dual Makrana torana gateways, prasad/chappal-stand forecourt stalls, brass diya lamps, stone pilgrim stair balustrades, shaded parikrama benches, and summit peepal/banyan groves.
+- **Authorship Integrity:** **8,721 / 8,721 (100.00%)** unique `why` explanations across **244** verified catalog refs, **0** duplicate `why` strings, **0** repeated 5-word tails, **100.0% building coverage (`1,381/1,381`)**, and **100% road coverage** across every chunk with roads.
+
+---
+
+## 8. Visual Verification & ObjectLab Inspection Log
+
+All newly authored hero assets and key Z05 vistas were visually rendered and inspected in headless Chromium (`/objectlab` and in-engine HUD captures grounded to exact `Heightfield.heightAt(x, z)` elevations):
+1. **ObjectLab Hero Asset Audit:** Inspected `amagarh_watchtower.ruin.a`, `vaishno_torana.gate.a`, `petrol_canopy.sh55.a`, and `amagarh_reserve.arch.a`. Visual inspection caught outward-tilting knee braces on `amagarh_reserve.arch.a`; corrected their rotation (`rz = -34°` left / `+34°` right) so both braces seat cleanly inward from the piers into the overhead lintel beam, then rebuilt LODs and re-verified zero QA errors.
+2. **In-Engine Multi-Time-of-Day Vista Audit:** Inspected `c18_7` Amagarh Fort watchtowers (day), `c18_6` Amagarh Reserve entrance arch + hillside leopard machan (day), `c19_3` SH-55 petrol canopy, dharamkanta gantry, and dhaba corridor (day & night — confirming warm emissive soffit downlights at night), and `c19_9` Vaishno Devi Mandir torana precinct (day & golden hour — confirming warm sandstone/Makrana lighting, clean terrain grounding, and zero floating geometry).
