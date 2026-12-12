@@ -57,6 +57,7 @@ export interface PlaceBatchOptions {
 }
 
 const GEO_CACHE_MAX = 512;
+const RECIPE_CACHE_MAX = 1500;
 
 /**
  * Fetch + cache + batch runtime for placeable objects.
@@ -103,7 +104,11 @@ export class ObjectLibrary {
   /** Fetch + cache a recipe (deduped, never re-fetched once cached). */
   async loadRecipe(id: string): Promise<PlaceableRecipe> {
     const hit = this.recipes.get(id);
-    if (hit) return hit;
+    if (hit) {
+      this.recipes.delete(id);
+      this.recipes.set(id, hit);
+      return hit;
+    }
     let p = this.pending.get(id);
     if (!p) {
       const cat = this.categoryOf(id) ?? id.split(".")[0];
@@ -113,8 +118,12 @@ export class ObjectLibrary {
           return r.json() as Promise<PlaceableRecipe>;
         })
         .then((recipe) => {
-          // trust the file we just loaded even if the index is stale
-          this.recipes.set(recipe.id ?? id, recipe);
+          const key = recipe.id ?? id;
+          this.recipes.set(key, recipe);
+          if (this.recipes.size > RECIPE_CACHE_MAX) {
+            const oldest = this.recipes.keys().next().value as string | undefined;
+            if (oldest !== undefined) this.recipes.delete(oldest);
+          }
           return recipe;
         })
         .finally(() => {
@@ -144,7 +153,11 @@ export class ObjectLibrary {
   } {
     const key = `${recipe.id}|lod${lod}`;
     const hit = this.geoCache.get(key);
-    if (hit) return hit;
+    if (hit) {
+      this.geoCache.delete(key);
+      this.geoCache.set(key, hit);
+      return hit;
+    }
     const ev = evaluateGeometry(recipe, lod);
     const entry = {
       geos: ev.parts.map(evalPartToGeometry),

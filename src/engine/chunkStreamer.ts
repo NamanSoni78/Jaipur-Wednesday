@@ -38,6 +38,7 @@ import type { Heightfield } from "./heightfield";
 import { resolveUrl } from "./manifest";
 import {
   Part2Loader,
+  type Part2QualityConfig,
   type Part2Suppression,
 } from "../game/objects/part2Loader";
 
@@ -181,6 +182,8 @@ export class ChunkStreamer {
   private readonly chunkSizeM: number;
   private readonly halfSizeM: number;
 
+  private r1MaxM = R1_MAX_M;
+  private r2MaxM = R2_MAX_M;
   private r1M!: number;
   private r2M!: number;
   private r3M!: number;
@@ -241,6 +244,7 @@ export class ChunkStreamer {
     layers: LayerToggles,
     renderDistanceM: number,
     cb: StreamerCallbacks,
+    part2Quality?: Partial<Part2QualityConfig>,
   ) {
     this.scene = scene;
     this.manifest = manifest;
@@ -291,7 +295,7 @@ export class ChunkStreamer {
 
     // P2 (SPEC §9): init() fetches /world/part2/zones.json once — an absent
     // index resolves immediately (zero behavior change when no zones exist).
-    this.part2 = new Part2Loader((layer) => this.layerVisible(layer));
+    this.part2 = new Part2Loader((layer) => this.layerVisible(layer), part2Quality);
     void this.part2
       .init()
       .catch(() => undefined)
@@ -346,35 +350,40 @@ export class ChunkStreamer {
    * Stale/disposed queue entries are skipped without consuming upload budget.
    */
   processUploads(lastFrameMs = 16.6): number {
-    const depth = this.uploadQueue.length;
-    if (depth === 0) return 0;
-    let allowed = 1; // W13 safety valve: exactly one upload
-    if (lastFrameMs > SLOW_FRAME_MS && depth <= UPLOAD_BACKLOG_THRESHOLD) {
-      allowed = 0; // heavy frame + small backlog: add no upload cost at all
-    } else if (lastFrameMs < FAST_FRAME_MS && depth > UPLOAD_BACKLOG_THRESHOLD) {
-      allowed = MAX_UPLOADS_PER_FRAME; // fast frame + backlog: drain within budget
-    }
-    if (allowed === 0) return 0;
     const start = performance.now();
+    const depth = this.uploadQueue.length;
     let uploaded = 0;
-    while (uploaded < allowed && this.uploadQueue.length > 0) {
-      // hard budget: the first upload is always allowed on non-heavy frames;
-      // every further upload must still fit inside the remaining budget
-      if (uploaded > 0 && performance.now() - start > UPLOAD_TIME_BUDGET_MS) break;
-      const data = this.uploadQueue.shift();
-      if (!data) break;
-      const rec = this.chunks.get(this.key(data.i, data.j));
-      if (!rec || rec.status === "disposed") continue;
-      const group = this.buildGroup(data);
-      if (rec.group) this.disposeGroup(rec.group);
-      rec.group = group;
-      rec.builtRing = data.ring;
-      if (group) this.scene.add(group);
-      rec.status = "ready";
-      if (data.ring === 1) this.ring1Dirty = true;
-      uploaded++;
+    if (depth > 0) {
+      let allowed = 1; // W13 safety valve: exactly one upload
+      if (lastFrameMs > SLOW_FRAME_MS && depth <= UPLOAD_BACKLOG_THRESHOLD) {
+        allowed = 0; // heavy frame + small backlog: add no upload cost at all
+      } else if (lastFrameMs < FAST_FRAME_MS && depth > UPLOAD_BACKLOG_THRESHOLD) {
+        allowed = MAX_UPLOADS_PER_FRAME; // fast frame + backlog: drain within budget
+      }
+      while (uploaded < allowed && this.uploadQueue.length > 0) {
+        if (uploaded > 0 && performance.now() - start > UPLOAD_TIME_BUDGET_MS) break;
+        const data = this.uploadQueue.shift();
+        if (!data) break;
+        const rec = this.chunks.get(this.key(data.i, data.j));
+        if (!rec || rec.status === "disposed") continue;
+        const group = this.buildGroup(data);
+        if (rec.group) this.disposeGroup(rec.group);
+        rec.group = group;
+        rec.builtRing = data.ring;
+        if (group) this.scene.add(group);
+        rec.status = "ready";
+        if (data.ring === 1) this.ring1Dirty = true;
+        uploaded++;
+      }
+      if (uploaded > 1) this.streamHitches++;
     }
-    if (uploaded > 1) this.streamHitches++;
+    // W31: drain Part-2 BatchedMesh uploads inside the SAME 5 ms wall-clock budget
+    const spent = performance.now() - start;
+    const p2Budget = Math.max(0, UPLOAD_TIME_BUDGET_MS - spent);
+    if (p2Budget > 0.3) {
+      const p2Attached = this.part2.processUploads(p2Budget, this.prevCamPos.x, this.prevCamPos.z);
+      if (p2Attached > 0) this.ring1Dirty = true;
+    }
     return uploaded;
   }
 
@@ -407,8 +416,8 @@ export class ChunkStreamer {
    */
   private setRingRadii(rd: number): void {
     const r3 = Math.max(R1_MIN_M, rd);
-    const r1 = Math.min(R1_MAX_M, Math.max(R1_MIN_M, Math.min(r3, rd * 0.6)));
-    const r2 = Math.min(R2_MAX_M, Math.max(r1, Math.min(r3, rd * 0.85)));
+    const r1 = Math.min(this.r1MaxM, Math.max(R1_MIN_M, Math.min(r3, rd * 0.6)));
+    const r2 = Math.min(this.r2MaxM, Math.max(r1, Math.min(r3, rd * 0.85)));
     this.r1M = r1;
     this.r2M = r2;
     this.r3M = r3;
@@ -418,6 +427,19 @@ export class ChunkStreamer {
   setRenderDistance(d: number): void {
     this.setRingRadii(d);
     this.lastRecomputeT = -1e9; // force recompute next update
+  }
+
+  /** W31: configure custom ring caps + render distance for quality tiers */
+  setRingConfig(rd: number, r1MaxM = R1_MAX_M, r2MaxM = R2_MAX_M): void {
+    this.r1MaxM = Math.max(R1_MIN_M, r1MaxM);
+    this.r2MaxM = Math.max(this.r1MaxM, r2MaxM);
+    this.setRingRadii(rd);
+    this.lastRecomputeT = -1e9;
+  }
+
+  /** W31: forward quality tier config (lodBias, cache caps) to Part2Loader */
+  setPart2Quality(cfg: Partial<Part2QualityConfig>): void {
+    this.part2.setQualityConfig(cfg);
   }
 
   setLayers(layers: LayerToggles): void {
@@ -1034,9 +1056,12 @@ export class ChunkStreamer {
    *  (only InstancedMesh instance buffers via mesh.dispose()) */
   private disposeGroup(group: THREE.Group): void {
     this.scene.remove(group);
+    this.part2.onGroupDisposed(group);
     for (const child of group.children) {
       const mesh = child as THREE.Mesh;
-      if ((mesh as THREE.InstancedMesh).isInstancedMesh) {
+      if ((mesh as THREE.BatchedMesh).isBatchedMesh) {
+        (mesh as THREE.BatchedMesh).dispose();
+      } else if ((mesh as THREE.InstancedMesh).isInstancedMesh) {
         (mesh as THREE.InstancedMesh).dispose();
       } else if (mesh.geometry) {
         mesh.geometry.dispose();
