@@ -25,7 +25,7 @@
 - BUG-0063 (high): W32xW35 water.ts auto-merge chimera truncated fragment `main()`. W35 restored verbatim; caught by the new smoke suite.
 
 ### World at V0.20
-~918,000 placements, 6,104 recipes, 44-85 live draw calls, 4 quality presets (potato/low/high/ultra), physically grounded Jaipur celestials, stratified night city, living water, global filmic grade.
+**895,781** placements, 6,104 recipes, 44-85 live draw calls, 4 quality presets (potato/low/high/ultra), physically grounded Jaipur celestials, stratified night city, living water, global filmic grade.
 
 ### Handoff
 - Next fleet wave per user plan: character (Kelvin), NPC AI dialog (T/I keys, OpenAI-compatible config), vehicles, guns, infinite world, unique interiors.
