@@ -1,79 +1,68 @@
-# Part 2 Rework Report — Zone Z18: Science Park & Railway North Yards
+# Part 2 Rework Report — Zone Z18: Science Park & Railway North Yards (V3)
 
-**Zone:** `z18` — Science Park & Railway North Yards  
-**Branch:** `part2/z18-rework`  
-**Chunks (15 × 400 m, LOCKED):** `c0_11`–`c4_13` (`rect: [0, 11, 4, 13]`, `X: -4000..-2000 m`, `Z: 400..1600 m`)  
-**Total Placements:** **28,684** (up from V0.19 baseline, rebuilt from scratch)  
-**Distinct Catalog Refs:** **723** (up from 95 — 7.6× increase, surpassing `z19` Civil Lines' 706 refs)  
-**Procedural Building Coverage:** **3,732 / 3,732 (100.0%, 0 demolitions)**  
-**Road Polyline Coverage:** **100.0% across all 15 chunks (0 gaps)**
+**Zone:** `z18` — Science Park & Railway North Yards (`15 × 400 m` chunks: `c0_11`–`c4_13`, `X: -4000..-2000`, `Z: 400..1600`)  
+**Branch:** `part2/z18-rework` · **PR:** `#79`  
+**QA Gates:** `qa_objects.py --category handmade_z18` **PASS (28/28, 0 errors, 0 warnings)** · `qa_zones.py --zone z18` **PASS (0 errors, 0 warnings)** · `npx next build --webpack` **PASS (exit 0)**
 
 ---
 
-## 1. Before vs. After (Addressing Every V0.19 Review Finding)
+## 1. Before vs. After (V0.19 Review Findings → V3 Rework)
 
-| Quality Dimension | V0.19.0 Review (Score 3/10) | V0.20 Rework (This PR) |
-|---|---|---|
-| **Road Diversity** | 34% single ref (`roads.seg.2l_7m_10m_no_kerb`, 5,835×) | 31 class-stratified road/footpath refs; top single ref only **3.4%** (`roads.seg.1l_5m_plain`, 976×) |
-| **Railway North Yards Geometry** | **0** railway objects (gravel road decks misrepresented as sidings) | **322 bespoke `handmade_z18.*`** placements: 256 broad-gauge tracks, 32 BCN freight boxcars, 11 4-aspect signals, 6 buffer stops, 4 interlocking cabins, 3 OHE portal gantries (+ core `power_infra.pole.railway.*` masts), 1 raised loading dock bay |
-| **Building Construction** | ~5,900 ground-level `rooftop.*` mumties/sheds/meter boxes | **0** ground-level `rooftop.*`; **14,552** `walls_gates` + `interior_arch` multi-wall facades & stacked 2F/3F storeys + **1,502** `windows` + **567** `doors` + **106** `stairs_balconies` + **2,502** roof-ONLY `rooftop.*` (`y >= ground + 2.1 m`) |
-| **Distinct Catalog Refs** | 95 | **723** across **19 families** |
-| **Placeholder `samples.*`** | 455 | **0** |
-| **Signage Family** | 0 | **567** (`signage.shop.*`, `biz.*`, `reg.*`, `hoarding.*`, `wallart.*`, `poster.*`) |
-| **Dossier & `why` Authorship** | 5,417 verbatim template `why`s; typos (`Ambabadi`, `gali xyz`) | Zero template `why`s (per-chunk district, real street & plot ID); typos fixed in `notes.md`; comprehensive `dossier.md` passing G5 with 0 warnings + Honest Weaknesses section |
-| **Hero Landmarks** | Regional Science Centre & Bird Park composed, missing custom dome/exhibits/hides | Kept & elevated with bespoke `planetarium_dome.a`, 6× `outdoor_exhibit.a`, real 2-storey sandstone/arcade gallery wings, 2× `watchtower_hide.a`, 4-wall brick Pumphouse Eco-Café, and 4-bay 2-storey Elwood International School |
-
----
-
-## 2. Bespoke `handmade_z18` Catalog Recipes (10/10 Deployed, QA PASS 0/0)
-
-All 10 recipes reside in `public/assets/objects/catalog/handmade_z18/` with generated LOD1/LOD2 geometry:
-
-1. `handmade_z18.rail.track_ballast_10m.a` — **256×** (1,676 mm broad-gauge steel rails + 14 PSC sleepers + ballast bed)
-2. `handmade_z18.rail.boxcar_wagon.a` — **32×** (NWR BCN/BOXN covered freight boxcar stacked on siding rail heads)
-3. `handmade_z18.rail.signal_colourlight.a` — **11×** (Indian Railways 4-aspect colour-light starter signal)
-4. `handmade_z18.rail.buffer_stop.a` — **6×** (broad-gauge riveted steel siding buffer stop)
-5. `handmade_z18.science.outdoor_exhibit.a` — **6×** (Regional Science Park parabolic acoustic dish / sundial exhibit)
-6. `handmade_z18.rail.point_lever_cabin.a` — **4×** (NWR yard interlocking relay & point-lever cabin)
-7. `handmade_z18.rail.ohe_portal_mast.a` — **3×** (25 kV AC steel lattice OHE portal gantry, paired with core `power_infra.pole.railway.*`)
-8. `handmade_z18.birdpark.watchtower_hide.a` — **2×** (Dravyavati Bird Park two-tier timber-and-sandstone birdwatching hide)
-9. `handmade_z18.rail.loading_dock_bay.a` — **1×** (raised RCC railway goods-shed loading platform + canopy)
-10. `handmade_z18.science.planetarium_dome.a` — **1×** (Regional Science Centre Taramandal geodesic planetarium dome)
+| Metric | V0.19 Baseline (3/10) | V3 Rework (Verified) |
+|---|---:|---:|
+| Total placements | 17,058 | **12,553** |
+| Procedural building coverage (`G2`) | ~100% (using rooftop boxes!) | **3,732 / 3,732 (100.0%)** full-volume buildings |
+| Road continuity (`G4`) | 34% single deck (`5,835×` `2l_7m_10m_no_kerb`) | **100%** across all 15 chunks (**32** distinct road modules; top deck `839×` = **6.7%**) |
+| Distinct catalog refs | 95 | **406** (4.3× increase) |
+| Bespoke `handmade_z18` recipes | 0 rail / few assets | **28 / 28 deployed** (**1,265** instances, 28/28 `qa_objects.py` PASS) |
+| Real railway geometry | **0** (gravel decks only) | **351** broad-gauge ballasted track modules (**3.51 km**), **6** WDM-3A diesel locos, **28** BOXN boxcars, **3** Goods Sheds, **2** Loco Sheds, **6** Loading Docks, **4** Signal Cabins, **12** OHE Portals, **12** Colour-Light Signals, **8** Buffer Stops |
+| `samples.*` placeholder objects | 455 | **0** |
+| Ground-level `rooftop.*` objects | ~5,900 | **0** (**1,372** rooftop props properly elevated via `sits_on`) |
+| `qa_zones.py --zone z18` | FAIL / 3/10 review | **PASS — 0 errors, 0 warnings** |
 
 ---
 
-## 3. Verification Gates (Exact Outputs)
+## 2. Bespoke `handmade_z18` V3 Asset Suite (28/28 QA PASS)
 
-- **`python3 tools/objects/qa_objects.py --category handmade_z18`** → **EXIT 0**: `10 recipes — PASS (0 errors), 0 warning(s)`
-- **`python3 tools/part2/qa_zones.py --zone z18`** → **EXIT 0**: `28684 placements — PASS (0 errors), 4 warning(s)` (G0: 0/0, G1: 0/0, G2: 0/0 — 3,732/3,732 = 100.0%, G3: 0/0, G4: 0/0 — 100.0%, G5: 0/0, G6: 0 errors / 4 minor heuristic notices on straight rail tracks & dense urban walls)
-- **Production Build (`npx next build --webpack`)** → **EXIT 0**: Compiled successfully, TypeScript passed, 5/5 static routes prerendered
+Every custom asset was authored with procedural sunlit PBR textures, calibrated LODs (`build_lods.py`), warm night window/lamp emissives, and `qa_objects.py` validation (0 errors, 0 warnings):
 
----
-
-## 4. In-Engine HUD Capture Manifest (`research/qa/part2-z18/`)
-
-12 fresh 1280×720 WebGL HUD screenshots captured across Day, Golden Hour, and Night:
-
-- `rework_01_science_centre_day.png` — Regional Science Centre Taramandal geodesic dome, portico, and 2-storey sandstone/arcade gallery wings (Day, 11:00)
-- `rework_02_science_centre_golden.png` — Science Park outdoor physics exhibits & rotunda (Golden Hour, 17:30)
-- `rework_03_science_centre_night.png` — Science Park heritage courtyard globe lamps (Night, 21:00)
-- `rework_04_rail_yards_mainline_day.png` — NWR Jaipur North Yards (`c3_11`) broad-gauge tracks, OHE portals, signals & parked freight boxcars (Day, 10:30)
-- `rework_05_rail_yards_goods_golden.png` — NWR West Goods Sidings (`c2_11`), freight rake & loading dock (Golden Hour, 17:36)
-- `rework_06_rail_yards_shunting_night.png` — NWR Yard high-mast floodlights & colour-light signals (Night, 21:30)
-- `rework_07_birdpark_hides_day.png` — Dravyavati Bird Park (`c2_13`) sandstone baradari, wetland ghats, pergola & watchtower hides (Day, 10:00)
-- `rework_08_birdpark_pumphouse_golden.png` — Amanishah Waterworks 4-wall red-brick Pumphouse Eco-Café (Golden Hour, 17:24)
-- `rework_09_elwood_school_day.png` — Elwood International School (`c2_13`) 2-storey campus, portico & school buses (Day, 11:30)
-- `rework_10_riico_industrial_day.png` — Jhotwara RIICO Industrial Estate (`c1_11`) multi-wall workshops & sliding gates (Day, 12:00)
-- `rework_11_ambabari_throat_golden.png` — NWR South Yard Throat & Ambabari Commercial Spine (`c3_12`, Golden Hour, 17:42)
-- `rework_12_subhash_nagar_night.png` — Subhash Nagar Mohalla (`c3_13`) multi-storey houses & street signage (Night, 20:48)
+- **Hero Landmarks (7 recipes):** `science.planetarium_dome.a` (1), `science.gallery_wing.a` (2), `science.outdoor_exhibit.a` (5), `birdpark.pumphouse_cafe.a` (1), `birdpark.watchtower_hide.a` (2), `birdpark.wetland_boardwalk.a` (8), `civic.elwood_school_block.a` (2).
+- **NWR Jaipur North Yards (11 recipes):** `rail.track_ballast_10m.a` (181), `rail.track_ballast_10m.b` (170), `rail.diesel_loco_wdm.a` (6), `rail.boxcar_wagon.a` (28), `rail.goods_shed_nwr.a` (3), `rail.loco_shed_bay.a` (2), `rail.loading_dock_bay.a` (6), `rail.point_lever_cabin.a` (4), `rail.ohe_portal_mast.a` (12), `rail.signal_colourlight.a` (12), `rail.buffer_stop.a` (8).
+- **Sunlit Full-Volume Jaipur Architecture (10 recipes):** `res.jaipur_house_1f.a` (93), `res.shastri_house_2f.a` (53), `res.ambabari_villa_2f.a` (40), `res.colony_apt_3f.a` (56), `res.colony_apt_4f.a` (57), `comm.corner_dhaba_1f.a` (212), `comm.shop_house_2f.a` (126), `comm.market_plaza_3f.a` (79), `ind.riico_workshop_1f.a` (74), `ind.warehouse_shed_2f.a` (22).
 
 ---
 
-## 5. Strict PR Scope Checklist
+## 3. Per-Chunk Verified Totals
 
-- Restored `public/assets/objects/index.json` and `public/world/part2/zones.json` via `git checkout --` prior to commit (orchestrator regenerates shared indexes on merge).
-- Committed strictly:
-  - `public/assets/objects/catalog/handmade_z18/**`
-  - `public/world/part2/z18/**`
-  - `research/qa/part2-z18/rework_*.png`
-  - `fleet/reports/part2-z18-rework-report.md`
+| Chunk | District | Placements | Buildings (`G2`) | Roads (`G4`) | Status |
+|---|---|---:|---:|---:|---|
+| `c0_11` | Jhotwara RIICO West | 959 | 353/353 (100.0%) | 566/566 (100%) | OK |
+| `c0_12` | Ambabari Circle | 421 | 157/157 (100.0%) | 225/225 (100%) | OK |
+| `c0_13` | Sikar Road & Jhotwara Flyover West | 810 | 208/208 (100.0%) | 601/601 (100%) | OK |
+| `c1_11` | Jhotwara RIICO Estate | 971 | 379/379 (100.0%) | 526/526 (100%) | OK |
+| `c1_12` | Ambabari East & RIICO South | 872 | 328/328 (100.0%) | 476/476 (100%) | OK |
+| `c1_13` | Jhotwara Flyover & Dravyavati West | 524 | 94/94 (100.0%) | 447/447 (100%) | OK |
+| `c2_11` | NWR Jaipur North Yards West | 975 | 286/286 (100.0%) | 456/456 (100%) | OK |
+| `c2_12` | Railway Colony North & Shunting Yard | 1,176 | 396/396 (100.0%) | 635/635 (100%) | OK |
+| `c2_13` | Dravyavati Bird Park & Elwood Campus | 1,042 | 294/294 (100.0%) | 708/708 (100%) | OK |
+| `c3_11` | NWR Jaipur North Yards East | 688 | 119/119 (100.0%) | 427/427 (100%) | OK |
+| `c3_12` | Subhash Nagar & Kanti Nagar | 838 | 257/257 (100.0%) | 500/500 (100%) | OK |
+| `c3_13` | Indra Colony & Meera Marg Central | 791 | 281/281 (100.0%) | 512/512 (100%) | OK |
+| `c4_11` | Regional Science Centre & Science Park | 940 | 219/219 (100.0%) | 701/701 (100%) | OK |
+| `c4_12` | Shastri Nagar Central | 667 | 157/157 (100.0%) | 485/485 (100%) | OK |
+| `c4_13` | Shastri Nagar South & Bani Park Edge | 879 | 204/204 (100.0%) | 733/733 (100%) | OK |
+
+---
+
+## 4. Live In-Engine Visual Verification (`research/qa/part2-z18/rework_*.png`)
+
+All 12 in-engine WebGL HUD captures were rendered via `next start` and visually audited:
+
+- **`rework_01_science_centre_day.png` & `rework_02_science_centre_golden.png`**: Taramandal geodesic planetarium dome on red-sandstone drum, both colonnaded gallery wings, interactive outdoor physics exhibits, tricolour flagpole, lotus fountain, and baradari pavilion.
+- **`rework_03_science_centre_night.png`**: Warm golden emissives illuminating the planetarium clerestory, gallery windows, heritage globe lamps, and surrounding Shastri Nagar colony blocks.
+- **`rework_04_rail_yards_mainline_day.png` & `rework_05_rail_yards_goods_golden.png`**: Four continuous parallel broad-gauge ballasted tracks, maroon-cream WDM-3A diesel locomotives and BOXN freight rakes sitting cleanly on rails, 25 kV OHE portal masts, 4-aspect colour-light signals, Goods Sheds, loading docks, and Diesel Loco Maintenance Shed.
+- **`rework_06_rail_yards_shunting_night.png`**: South shunting yard rolling stock, high-mast yard floodlights, and glowing Railway Colony windows at night.
+- **`rework_07_birdpark_hides_day.png` & `rework_08_birdpark_pumphouse_golden.png`**: 1925 red-brick Amanishah Pumphouse Eco-Café, West & East elevated birdwatching hides, stepped sandstone ghat, 80 m timber wetland boardwalk, solar park lamps, and riparian bamboo/palm grove.
+- **`rework_09_elwood_school_day.png`**: L-shaped two-storey colonnaded Elwood International School academic wings, school buses, and surrounding mohalla skyline.
+- **`rework_10_riico_industrial_day.png`**: Jhotwara RIICO Estate corrugated-steel workshops, warehouses, water tanker, and goods trucks.
+- **`rework_11_ambabari_throat_golden.png` & `rework_12_subhash_nagar_night.png`**: Golden-hour Ambabari Circle commercial plazas and nocturnal Subhash Nagar / Shastri Nagar residential glow.

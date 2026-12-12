@@ -1,273 +1,275 @@
 {
   "id": "handmade_z18.rail.point_lever_cabin.a",
-  "label": "NWR Yard Interlocking Relay Hut & Point-Lever Frame",
+  "label": "Indian Railways Two-Storey Brick Signal & Lever Cabin",
   "category": "handmade_z18",
   "tags": [
-    "class:detail",
+    "class:hero",
+    "z18",
     "rail",
-    "cabin",
-    "interlocking",
-    "nwr",
-    "z18"
+    "signal_cabin"
   ],
   "bbox": [
-    3.5,
-    3.2,
-    3.1
+    10.172,
+    6.678,
+    6.821
   ],
   "materials": [
     {
-      "tex": "walls_gates/plaster_chuna_white_a",
-      "color": "#e4dfd3",
+      "tex": "theme/brick_red_weathered",
+      "color": "#bd674e",
       "roughness": 0.88,
-      "metalness": 0.0
+      "metalness": 0.04
     },
     {
-      "tex": "walls_gates/brick_red_jaipur_a",
-      "color": "#a8563c",
-      "roughness": 0.86,
-      "metalness": 0.0
+      "tex": "theme/plaster_chuna_fresh",
+      "color": "#f4ede2",
+      "roughness": 0.82,
+      "metalness": 0.04
     },
     {
-      "tex": "power_infra/galv_steel_a",
-      "color": "#4d5962",
-      "roughness": 0.52,
-      "metalness": 0.74
+      "tex": "windows/glass_tinted_dusty_a",
+      "color": "#33485c",
+      "roughness": 0.14,
+      "metalness": 0.28,
+      "emissive": "#ffe0a3",
+      "emissiveIntensity": 0.52
     },
     {
-      "color": "#2a353e",
-      "roughness": 0.28,
-      "metalness": 0.2
+      "tex": "theme/metal_gi_corrugated_weathered",
+      "color": "#b8c0c8",
+      "roughness": 0.56,
+      "metalness": 0.55
     },
     {
-      "tex": "theme/concrete_raw_weathered",
-      "color": "#8f8b83",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "tex": "theme/metal_wrought_iron_dark",
+      "color": "#3b4046",
+      "roughness": 0.6,
+      "metalness": 0.7
     }
   ],
   "variants": [
     {
-      "name": "nwr_cream_terracotta",
+      "name": "NWR Heritage Brick Cabin",
       "partColors": [
-        "#e4dfd3",
-        "#a8563c",
-        "#4d5962",
-        "#2a353e",
-        "#8f8b83"
+        "#ffffff",
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "nwr_ochre_band",
+      "name": "Sunlit Chuna Cabin",
       "partColors": [
-        "#e2d6b8",
-        "#b36b32",
-        "#47525a",
-        "#26313a",
-        "#8a867e"
+        "#faf4eb",
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.676,
+        1.65,
+        0.0
+      ],
       "size": [
+        7.2,
         3.3,
-        0.32,
-        2.5
-      ],
-      "pos": [
-        0.0,
-        0.16,
-        0.0
-      ],
-      "mat": 4
+        4.8
+      ]
     },
     {
       "op": "box",
-      "size": [
-        3.1,
-        0.65,
-        2.3
-      ],
+      "mat": 1,
       "pos": [
-        0.0,
-        0.64,
+        -0.676,
+        4.75,
         0.0
       ],
-      "mat": 1
+      "size": [
+        7.8,
+        2.9,
+        5.4
+      ]
     },
     {
       "op": "box",
-      "size": [
-        3.1,
-        1.95,
-        2.3
-      ],
+      "mat": 2,
       "pos": [
-        0.0,
-        1.94,
-        0.0
+        -0.676,
+        5.15,
+        2.74
       ],
-      "mat": 0
+      "size": [
+        6.8,
+        1.55,
+        0.12
+      ]
     },
     {
       "op": "box",
+      "mat": 2,
+      "pos": [
+        -0.676,
+        5.15,
+        -2.74
+      ],
       "size": [
-        3.46,
+        6.8,
+        1.55,
+        0.12
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        3.264,
+        5.15,
+        0.0
+      ],
+      "size": [
+        0.12,
+        1.55,
+        4.4
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        -4.616,
+        5.15,
+        0.0
+      ],
+      "size": [
+        0.12,
+        1.55,
+        4.4
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.676,
+        6.55,
+        -1.6
+      ],
+      "size": [
+        8.8,
         0.22,
-        2.66
+        3.6
       ],
+      "rot": [
+        0.24,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
       "pos": [
-        0.0,
-        3.04,
+        -0.676,
+        6.55,
+        1.6
+      ],
+      "size": [
+        8.8,
+        0.22,
+        3.6
+      ],
+      "rot": [
+        -0.24,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        3.974,
+        1.85,
         0.0
       ],
-      "mat": 4
-    },
-    {
-      "op": "box",
       "size": [
-        0.92,
-        1.96,
-        0.08
+        2.2,
+        0.18,
+        1.1
       ],
-      "pos": [
-        -0.72,
-        1.32,
-        1.16
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        1.05,
-        0.85,
-        0.08
-      ],
-      "pos": [
-        0.68,
-        1.85,
-        1.16
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        1.3,
-        0.08,
-        0.42
-      ],
-      "pos": [
-        0.68,
-        2.34,
-        1.32
-      ],
-      "mat": 4
+      "rot": [
+        0,
+        0,
+        0.72
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.676,
+        1.65,
+        0.0
+      ],
       "size": [
+        7.2,
         3.3,
-        0.32,
-        2.5
-      ],
-      "pos": [
-        0.0,
-        0.16,
-        0.0
-      ],
-      "mat": 4
+        4.8
+      ]
     },
     {
       "op": "box",
-      "size": [
-        3.1,
-        0.65,
-        2.3
-      ],
+      "mat": 1,
       "pos": [
-        0.0,
-        0.64,
+        -0.676,
+        4.75,
         0.0
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
       "size": [
-        3.1,
-        1.95,
-        2.3
-      ],
-      "pos": [
-        0.0,
-        1.94,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        3.46,
-        0.22,
-        2.66
-      ],
-      "pos": [
-        0.0,
-        3.04,
-        0.0
-      ],
-      "mat": 4
+        7.8,
+        2.9,
+        5.4
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.676,
+        1.65,
+        0.0
+      ],
       "size": [
+        7.2,
         3.3,
-        0.32,
-        2.5
-      ],
-      "pos": [
-        0.0,
-        0.16,
-        0.0
-      ],
-      "mat": 4
+        4.8
+      ]
     },
     {
       "op": "box",
-      "size": [
-        3.1,
-        0.65,
-        2.3
-      ],
+      "mat": 1,
       "pos": [
-        0.0,
-        0.64,
+        -0.676,
+        4.75,
         0.0
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
       "size": [
-        3.1,
-        1.95,
-        2.3
-      ],
-      "pos": [
-        0.0,
-        1.94,
-        0.0
-      ],
-      "mat": 0
+        7.8,
+        2.9,
+        5.4
+      ]
     }
   ]
 }

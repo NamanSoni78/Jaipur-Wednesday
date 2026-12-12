@@ -1,356 +1,307 @@
 {
   "id": "handmade_z18.rail.signal_colourlight.a",
-  "label": "Indian Railways 4-Aspect Colour-Light Signal Post",
+  "label": "Indian Railways 3-Aspect Colour-Light Signal",
   "category": "handmade_z18",
   "tags": [
     "class:detail",
+    "z18",
     "rail",
-    "signal",
-    "nwr",
-    "z18"
+    "signal"
   ],
   "bbox": [
-    1.1,
-    6.2,
-    1.1
+    0.77,
+    5.485,
+    0.966
   ],
   "materials": [
     {
-      "tex": "power_infra/concrete_plinth_a",
-      "color": "#9d988e",
-      "roughness": 0.9,
-      "metalness": 0.0
-    },
-    {
-      "tex": "power_infra/galv_steel_a",
-      "color": "#8e9498",
-      "roughness": 0.52,
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#cfd6dc",
+      "roughness": 0.36,
       "metalness": 0.78
     },
     {
-      "color": "#1e2022",
-      "roughness": 0.6,
-      "metalness": 0.45
+      "tex": "theme/metal_wrought_iron_dark",
+      "color": "#2f343a",
+      "roughness": 0.55,
+      "metalness": 0.65
     },
     {
-      "color": "#28d45c",
-      "emissive": "#1de856",
-      "emissiveIntensity": 2.6,
+      "tex": "theme/concrete_precast_weathered",
+      "color": "#b8b3aa",
+      "roughness": 0.9,
+      "metalness": 0.04
+    },
+    {
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#22dd66",
       "roughness": 0.2,
-      "metalness": 0.0
+      "metalness": 0.1,
+      "emissive": "#18ff55",
+      "emissiveIntensity": 1.2
     },
     {
-      "color": "#e63c2e",
-      "emissive": "#ff3824",
-      "emissiveIntensity": 2.4,
+      "tex": "theme/metal_tin_fading_yellow",
+      "color": "#ffbb22",
       "roughness": 0.2,
-      "metalness": 0.0
+      "metalness": 0.1,
+      "emissive": "#ffaa11",
+      "emissiveIntensity": 1.1
     },
     {
-      "color": "#f0eadc",
-      "roughness": 0.75,
-      "metalness": 0.0
+      "tex": "theme/metal_tin_fading_red",
+      "color": "#ee2222",
+      "roughness": 0.2,
+      "metalness": 0.1,
+      "emissive": "#ff2a18",
+      "emissiveIntensity": 1.2
     }
   ],
   "variants": [
     {
-      "name": "clear_green",
+      "name": "Mainline 3-Aspect Signal",
       "partColors": [
-        "#9d988e",
-        "#8e9498",
-        "#1e2022",
-        "#28d45c",
-        "#3a1e1c",
-        "#f0eadc"
+        "#ffffff",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "danger_red",
+      "name": "Yard Starter Signal",
       "partColors": [
-        "#9d988e",
-        "#8e9498",
-        "#1e2022",
-        "#1c3624",
-        "#e63c2e",
-        "#f0eadc"
-      ]
-    },
-    {
-      "name": "caution_amber",
-      "partColors": [
-        "#9d988e",
-        "#8e9498",
-        "#1e2022",
-        "#f5a623",
-        "#402618",
-        "#f0eadc"
+        "#f4f6f8",
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.76,
-        0.55,
-        0.76
-      ],
+      "mat": 2,
       "pos": [
         0.0,
-        0.275,
-        0.0
+        0.25,
+        -0.098
       ],
-      "mat": 0
+      "size": [
+        0.75,
+        0.5,
+        0.75
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.09,
-        0.09,
-        5.45
-      ],
+      "mat": 0,
       "pos": [
         0.0,
-        3.27,
-        0.0
+        2.85,
+        -0.098
       ],
-      "seg": 10,
-      "mat": 1
+      "size": [
+        0.11,
+        0.13,
+        4.9
+      ],
+      "seg": 10
     },
     {
       "op": "box",
-      "size": [
-        0.04,
-        4.8,
-        0.04
-      ],
+      "mat": 0,
       "pos": [
         -0.18,
-        2.95,
-        -0.22
+        2.6,
+        -0.278
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
       "size": [
         0.04,
-        4.8,
+        4.4,
         0.04
-      ],
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
       "pos": [
         0.18,
-        2.95,
-        -0.22
+        2.6,
+        -0.278
       ],
-      "mat": 1
+      "size": [
+        0.04,
+        4.4,
+        0.04
+      ]
     },
     {
       "op": "box",
-      "size": [
-        0.82,
-        0.06,
-        0.66
-      ],
+      "mat": 1,
       "pos": [
         0.0,
-        4.15,
-        -0.14
+        4.75,
+        0.122
       ],
-      "mat": 2
-    },
-    {
-      "op": "box",
       "size": [
-        0.46,
-        1.55,
+        0.58,
+        1.45,
         0.42
-      ],
-      "pos": [
-        0.0,
-        5.2,
-        0.16
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.42,
-        0.55,
-        0.05
-      ],
-      "pos": [
-        0.0,
-        3.45,
-        0.14
-      ],
-      "mat": 5
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.1,
-        0.1,
-        0.14
-      ],
+      "mat": 3,
       "pos": [
         0.0,
-        5.65,
-        0.39
+        5.18,
+        0.342
       ],
+      "size": [
+        0.13,
+        0.13,
+        0.08
+      ],
+      "seg": 12,
       "rot": [
-        90,
+        1.571,
         0,
         0
-      ],
-      "seg": 10,
-      "mat": 3
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.1,
-        0.1,
-        0.14
-      ],
+      "mat": 4,
       "pos": [
         0.0,
-        5.22,
-        0.39
+        4.75,
+        0.342
       ],
+      "size": [
+        0.13,
+        0.13,
+        0.08
+      ],
+      "seg": 12,
       "rot": [
-        90,
+        1.571,
         0,
         0
-      ],
-      "seg": 10,
-      "mat": 4
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.1,
-        0.1,
-        0.14
-      ],
+      "mat": 5,
       "pos": [
         0.0,
-        4.79,
-        0.39
+        4.32,
+        0.342
       ],
+      "size": [
+        0.13,
+        0.13,
+        0.08
+      ],
+      "seg": 12,
       "rot": [
-        90,
+        1.571,
         0,
         0
-      ],
-      "seg": 10,
-      "mat": 2
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.76,
-        0.55,
-        0.76
-      ],
+      "mat": 2,
       "pos": [
         0.0,
-        0.275,
-        0.0
+        0.25,
+        -0.098
       ],
-      "mat": 0
+      "size": [
+        0.75,
+        0.5,
+        0.75
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.09,
-        0.09,
-        5.45
-      ],
+      "mat": 0,
       "pos": [
         0.0,
-        3.27,
-        0.0
+        2.85,
+        -0.098
       ],
-      "seg": 5,
-      "mat": 1
+      "size": [
+        0.11,
+        0.13,
+        4.9
+      ],
+      "seg": 5
     },
     {
       "op": "box",
-      "size": [
-        0.82,
-        0.06,
-        0.66
-      ],
+      "mat": 1,
       "pos": [
         0.0,
-        4.15,
-        -0.14
+        4.75,
+        0.122
       ],
-      "mat": 2
-    },
-    {
-      "op": "box",
       "size": [
-        0.46,
-        1.55,
+        0.58,
+        1.45,
         0.42
-      ],
-      "pos": [
-        0.0,
-        5.2,
-        0.16
-      ],
-      "mat": 2
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.76,
-        0.55,
-        0.76
-      ],
+      "mat": 2,
       "pos": [
         0.0,
-        0.275,
-        0.0
+        0.25,
+        -0.098
       ],
-      "mat": 0
+      "size": [
+        0.75,
+        0.5,
+        0.75
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.09,
-        0.09,
-        5.45
-      ],
+      "mat": 0,
       "pos": [
         0.0,
-        3.27,
-        0.0
+        2.85,
+        -0.098
       ],
-      "seg": 4,
-      "mat": 1,
-      "capped": false
+      "size": [
+        0.11,
+        0.13,
+        4.9
+      ],
+      "seg": 4
     },
     {
       "op": "box",
-      "size": [
-        0.46,
-        1.55,
-        0.42
-      ],
+      "mat": 1,
       "pos": [
         0.0,
-        5.2,
-        0.16
+        4.75,
+        0.122
       ],
-      "mat": 2
+      "size": [
+        0.58,
+        1.45,
+        0.42
+      ]
     }
   ]
 }

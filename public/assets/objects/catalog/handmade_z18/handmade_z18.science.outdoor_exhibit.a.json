@@ -1,276 +1,285 @@
 {
   "id": "handmade_z18.science.outdoor_exhibit.a",
-  "label": "Science Park Outdoor Parabolic Acoustic Dish Exhibit",
+  "label": "Science Park Outdoor Orrery & Sundial Exhibit",
   "category": "handmade_z18",
   "tags": [
     "class:detail",
+    "z18",
     "science_park",
-    "exhibit",
-    "z18"
+    "exhibit"
   ],
   "bbox": [
-    2.8,
-    2.7,
-    2.2
+    5.42,
+    4.55,
+    5.42
   ],
   "materials": [
     {
-      "tex": "heritage/sandstone_pink_a",
-      "color": "#c98b77",
-      "roughness": 0.86,
-      "metalness": 0.0
+      "tex": "theme/stone_sandstone_pink_carved",
+      "color": "#e6b09a",
+      "roughness": 0.84,
+      "metalness": 0.04
     },
     {
-      "tex": "power_infra/galv_steel_a",
-      "color": "#4b7496",
-      "roughness": 0.48,
-      "metalness": 0.68
-    },
-    {
-      "color": "#e5e0d4",
-      "roughness": 0.42,
-      "metalness": 0.25
-    },
-    {
-      "tex": "theme/metal_brass_aged",
-      "color": "#b8903e",
-      "roughness": 0.4,
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#d6dfe8",
+      "roughness": 0.25,
       "metalness": 0.82
+    },
+    {
+      "tex": "theme/metal_tin_fading_yellow",
+      "color": "#e8b848",
+      "roughness": 0.38,
+      "metalness": 0.55
+    },
+    {
+      "tex": "theme/metal_tin_fading_blue",
+      "color": "#4b7da8",
+      "roughness": 0.42,
+      "metalness": 0.45
+    },
+    {
+      "tex": "theme/stone_kota_brown_matte",
+      "color": "#8e8376",
+      "roughness": 0.88,
+      "metalness": 0.04
     }
   ],
   "variants": [
     {
-      "name": "acoustic_dish_blue",
+      "name": "Brushed Steel & Brass",
       "partColors": [
-        "#c98b77",
-        "#4b7496",
-        "#e5e0d4",
-        "#b8903e"
+        "#ffffff",
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "sundial_ochre",
+      "name": "Sunlit Sandstone",
       "partColors": [
-        "#c6846d",
-        "#9e5c3b",
-        "#e8dec8",
-        "#c29942"
-      ]
-    },
-    {
-      "name": "pendulum_teal",
-      "partColors": [
-        "#bf8370",
-        "#3a7874",
-        "#e4e2d8",
-        "#b38a3a"
+        "#faf4eb",
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
   "parts": [
     {
-      "op": "box",
-      "size": [
-        2.6,
-        0.34,
-        2.0
-      ],
+      "op": "cyl",
+      "mat": 4,
       "pos": [
         0.0,
-        0.17,
+        0.18,
         0.0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
       "size": [
-        1.8,
-        0.46,
-        1.4
+        2.5,
+        2.7,
+        0.36
       ],
-      "pos": [
-        0.0,
-        0.57,
-        0.0
-      ],
-      "mat": 0
+      "seg": 16
     },
     {
       "op": "cyl",
-      "size": [
-        0.14,
-        0.14,
-        1.1
-      ],
+      "mat": 0,
       "pos": [
         0.0,
-        1.35,
+        0.75,
         0.0
       ],
-      "seg": 10,
-      "mat": 1
+      "size": [
+        1.7,
+        1.9,
+        0.8
+      ],
+      "seg": 16
     },
     {
       "op": "cyl",
+      "mat": 1,
+      "pos": [
+        0.0,
+        2.35,
+        0.0
+      ],
       "size": [
-        0.86,
-        0.86,
+        0.18,
+        0.24,
+        2.4
+      ],
+      "seg": 12
+    },
+    {
+      "op": "sphere",
+      "mat": 2,
+      "pos": [
+        0.0,
+        3.85,
+        0.0
+      ],
+      "size": [
+        0.58
+      ],
+      "seg": 14
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0.0,
+        3.85,
+        0.0
+      ],
+      "size": [
+        3.4,
+        0.1,
+        0.1
+      ],
+      "rot": [
+        0.0,
+        0.4,
+        0.32
+      ]
+    },
+    {
+      "op": "sphere",
+      "mat": 3,
+      "pos": [
+        1.45,
+        4.3,
+        -0.55
+      ],
+      "size": [
+        0.24
+      ],
+      "seg": 10
+    },
+    {
+      "op": "sphere",
+      "mat": 0,
+      "pos": [
+        -1.45,
+        3.4,
+        0.55
+      ],
+      "size": [
+        0.28
+      ],
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.85,
+        2.05
+      ],
+      "size": [
+        0.22,
+        1.1,
         0.22
-      ],
-      "pos": [
-        0.0,
-        1.82,
-        0.18
-      ],
-      "rot": [
-        68,
-        0,
-        0
-      ],
-      "seg": 14,
-      "mat": 2
+      ]
     },
     {
-      "op": "cyl",
-      "size": [
-        0.04,
-        0.04,
-        0.64
-      ],
+      "op": "box",
+      "mat": 3,
       "pos": [
         0.0,
-        1.98,
-        0.48
+        1.42,
+        2.12
       ],
-      "rot": [
-        68,
-        0,
-        0
-      ],
-      "seg": 8,
-      "mat": 1
-    },
-    {
-      "op": "cyl",
       "size": [
-        0.11,
-        0.11,
-        0.14
-      ],
-      "pos": [
-        0.0,
-        2.12,
-        0.74
+        0.95,
+        0.55,
+        0.08
       ],
       "rot": [
-        68,
+        -0.45,
         0,
         0
-      ],
-      "seg": 8,
-      "mat": 3
+      ]
     }
   ],
   "lod1": [
     {
-      "op": "box",
-      "size": [
-        2.6,
-        0.34,
-        2.0
-      ],
+      "op": "cyl",
+      "mat": 4,
       "pos": [
         0.0,
-        0.17,
+        0.18,
         0.0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
       "size": [
-        1.8,
-        0.46,
-        1.4
+        2.5,
+        2.7,
+        0.36
       ],
-      "pos": [
-        0.0,
-        0.57,
-        0.0
-      ],
-      "mat": 0
+      "seg": 8
     },
     {
       "op": "cyl",
-      "size": [
-        0.86,
-        0.86,
-        0.22
-      ],
+      "mat": 0,
       "pos": [
         0.0,
-        1.82,
-        0.18
+        0.75,
+        0.0
       ],
-      "rot": [
-        68,
-        0,
-        0
+      "size": [
+        1.7,
+        1.9,
+        0.8
       ],
-      "seg": 7,
-      "mat": 2
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "mat": 2,
+      "pos": [
+        0.0,
+        3.85,
+        0.0
+      ],
+      "size": [
+        0.58
+      ],
+      "seg": 7
     }
   ],
   "lod2": [
     {
-      "op": "box",
-      "size": [
-        2.6,
-        0.34,
-        2.0
-      ],
+      "op": "cyl",
+      "mat": 4,
       "pos": [
         0.0,
-        0.17,
+        0.18,
         0.0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
       "size": [
-        1.8,
-        0.46,
-        1.4
+        2.5,
+        2.7,
+        0.36
       ],
-      "pos": [
-        0.0,
-        0.57,
-        0.0
-      ],
-      "mat": 0
+      "seg": 4
     },
     {
       "op": "cyl",
-      "size": [
-        0.86,
-        0.86,
-        0.22
-      ],
+      "mat": 0,
       "pos": [
         0.0,
-        1.82,
-        0.18
+        0.75,
+        0.0
       ],
-      "rot": [
-        68,
-        0,
-        0
+      "size": [
+        1.7,
+        1.9,
+        0.8
       ],
-      "seg": 4,
-      "mat": 2,
-      "capped": false
+      "seg": 4
     }
   ]
 }
