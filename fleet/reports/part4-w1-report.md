@@ -1,0 +1,183 @@
+# Part 4 — Work Order 1 of 20: `walls_gates` — Rebuilt & Vision-Passed Report
+
+- **Agent**: Part 4 — Work Order 1 (`walls_gates`: Walls, Gates, Fences, Pillars, Copings & Site Elements)
+- **Branch**: `part4/w1` (branched from `f18672c9`, V0.20.0 production)
+- **Scope**: `public/assets/objects/catalog/walls_gates/*.json` (**348 recipes**), `public/assets/objects/tex/walls_gates/*.png` (**35 textures**), `public/assets/objects/index.json` (index rebuild only), `research/qa/part4-w1/` (**46 optimized PNGs + capture harness**), `fleet/part4/w1/` (**vision ledger + report**)
+- **Acceptance Status**: **ALL HARD GATES PASSED (V1–V7 + 5 Technical Gates)**
+
+---
+
+## 1. Executive Summary
+
+All **348 recipes** across the 6 `walls_gates` sub-families (`wall`: 108, `gate`: 60, `fence`: 48, `pillar`: 48, `coping`: 42, `site`: 42; 52 unique families, 1,497 total color variants, 16 emissive recipes) and **35 textures** have been audited, rebuilt, and personally inspected in rendered `/objectlab` frames under DAY, GOLDEN, and NIGHT lighting.
+
+- **Special Duty 4b ("NO WALLS" Diagnosis)**: Catalog index parity is 348/348 (0 drift), silent render failures are 0/348, and all 265 unique `walls_gates` IDs across 279,838 world chunk placements exist in the catalog. However, the audit uncovered **18 floating recipes** (`min_y > 0.03m`), **196 world placements referencing a non-existent `"auto"` variant** across 3 IDs (flagged for Part-5/engine), and **severe V0.20 material/texture defects** (74 crushed pitch-black metallic materials, 164 recipes using glitchy `concrete_seepage_base_a`, 36 using muddy `metal_sheet_painted_a`, and streaky `plaster_pink_weathered_a`) that caused walls and gates to dissolve visually into dark mud or dirt.
+- **Vision Protocol (V1–V7)**: **882 distinct rendered frames** personally inspected and logged in `fleet/part4/w1/vision-ledger.jsonl` (150 baseline BEFORE frames: 135 FAIL / 15 PASS; 696 AFTER frames covering 348/348 recipes × 2 shots with 0 unresolved FAILs; 12 V4 `batch=16` family sheets; 24 V5 composed `batch=16` day/golden/night context frames).
+
+---
+
+## 2. Special Duty 4b — The "NO WALLS" Crisis Diagnosis
+
+### 2.1 Index Parity (`catalog/walls_gates` vs `index.json`)
+- **Catalog JSON files**: `348`
+- **`walls_gates` entries in `public/assets/objects/index.json`**: `348`
+- **Drift**: **0** (re-verified after rebuilding `index.json` via `python3 tools/objects/build_index.py`).
+
+### 2.2 Silent Render Failures (348/348 Batch Render Verification)
+- Captured all 348 recipes × 2 shots (**696 frames**) through `/objectlab` using Playwright + SwiftShader (`research/qa/part4-w1/capture_w1.mjs`).
+- **Silent render failures**: **0** (`tris > 0` on 348/348 recipes, 0 console errors, 0 page errors).
+- *Capture hygiene note*: 72 first-in-batch `day` frames initially showed texture-decode delay at `WAIT_MS=1100`; all 72 were cleanly recaptured with `--wait-ms 2500` and visually verified 72/72 PASS.
+
+### 2.3 World Reference Integrity (`public/world/part2/*/chunks/*.json`)
+- **Total `walls_gates` placements in world chunks**: `279,838`
+- **Unique `walls_gates` IDs referenced**: `265` (all `265` exist in the catalog; **0 missing catalog IDs**; `83` catalog IDs currently unreferenced in V0.20 chunks).
+- **Top referenced wall IDs**:
+  1. `walls_gates.wall.lime_white.h220_w3` — `14,335` placements
+  2. `walls_gates.wall.pink_weathered.h220_w3` — `11,645` placements
+  3. `walls_gates.wall.lime_white.h250_w3` — `11,126` placements
+  4. `walls_gates.wall.pink_weathered.h250_w3` — `9,861` placements
+  5. `walls_gates.wall.brick_painted.h250_w3` — `9,826` placements
+  6. `walls_gates.wall.brick_painted.h220_w3` — `9,501` placements
+  7. `walls_gates.wall.sandstone_ashlar.h250_w3` — `8,942` placements
+  8. `walls_gates.wall.pink_fresh.h250_w3` — `8,706` placements
+- **Missing Variant Names Referenced in World Chunks (ACTION FOR PART-5 / ENGINE)**:
+  - **196 placements** across **3 IDs** request variant `"auto"`, which does not exist in those recipes' `variants` maps:
+    - `walls_gates.pillar.masonry_square.h220` — `186` placements
+    - `walls_gates.wall.sandstone_ashlar.h220_w3` — `9` placements
+    - `walls_gates.gate.steel_double_bars.w360_fresh` — `1` placement
+
+### 2.4 Burial Interface & Grounding (`y=0` Grade Line Audit)
+Audited `_geom.recipe_bounds` across all 348 recipes:
+- **Negative-Y geometry (`lo[1] < -0.02m`)**: **0 recipes**. All walls start cleanly at `y = 0.0` (no sunken catalog geometry; terrain burial is engine/placement-side for Part-3 / Part-5).
+- **Floating bases (`lo[1] > 0.03m`)**: Found **18 baseline recipes** floating above grade (`16` gates at `0.05–0.08m` and `2` gate lamps at `0.04–0.06m`). **17 of 18 were grounded to `y=0`** via slim hinge posts, floor stoppers, or masonry pedestals (`walls_gates.gate.steel_double_bars.w300_ajar` intentionally retains swing clearance).
+- **Bbox span notes for Part-5**: `14` recipes legitimately have `span_x < W - 0.15m` (`12` `corner45` diagonal walls, `gate.steel_double_bars.w300_ajar`, and `site.bollard.damaged_tilted`).
+
+### 2.5 Root Cause of V0.20 Visual Failure (Catalog Side)
+- **74 dark crushed-metal materials** across **67 recipes** (`lum < 0.22` paired with `metalness >= 0.5`) rendered as unreadable black voids in shadow and golden hour.
+- **164 recipes** shared a glitchy, high-contrast `concrete_seepage_base_a.png` plinth band that looked like smeared dirt.
+- **17 recipes** used streaky `plaster_pink_weathered_a.png`, and **36 recipes** used muddy `metal_sheet_painted_a.png`.
+- Wide 3m walls suffered horizontal UV stretching, and hero pieces (Jaipur *kangura* crenellations, carved sandstone finials, brass gate lanterns, carved haveli wood gates) had low-craft primitive silhouettes or flat color blocks.
+
+---
+
+## 3. Vision Protocol Hard-Gate Scorecard (V1–V7)
+
+| Gate | Requirement | Achieved | Status |
+| --- | --- | --- | --- |
+| **V1 Full coverage** | 100% of 348 recipes have ≥2 inspected frames (day + golden/night) | **348 / 348** recipes with ≥2 AFTER PASS frames (332 day+golden, 16 emissive day+night) | **PASS** |
+| **V2 Fix loop** | Every FAIL followed by fix + re-capture until PASS | **135** baseline FAILs → rebuilt → **0** unresolved FAILs | **PASS** |
+| **V3 Volume** | ≥ 870 distinct frames personally inspected | **882 distinct frames** logged in `vision-ledger.jsonl` | **PASS** |
+| **V4 Family sheets** | ≥ 10 batch-16 composite sheets inspected | **12** `batch=16` family sheets (6 sub-families × day/golden) | **PASS** |
+| **V5 Context** | ≥ 20 in-situ / composed day+golden+night frames | **24** composed `batch=16` day+golden+night frames across 8 hero families | **PASS** |
+| **V6 GTA-6 gap analysis** | Per-family "vs GTA 6 this lacks X → fixed by Y" | Completed below for all 6 sub-families | **PASS** |
+| **V7 Ledger integrity** | 1-to-1 ledger match, zero fabricated entries | **882** unique entries, 747 PASS / 135 baseline FAIL, all verified via native vision | **PASS** |
+
+*Ledger breakdown (`fleet/part4/w1/vision-ledger.jsonl`)*: `882` lines (`882` distinct frames) — `424` `day`, `406` `golden`, `16` `night`, `36` `batch` (`12` V4 + `24` V5).
+
+---
+
+## 4. V6 — Per-Family GTA-6 Gap Analysis
+
+1. **`wall` (108 recipes — 10 families)**
+   - *vs GTA 6 this lacked*: Consistent Theme-Bible `c01–c40` Jaipur plaster/stone color harmony, believable damp plinth transitions (the old `concrete_seepage_base_a` read as muddy noise), proper UV tiling on 3m wide spans, and architectural drip-course shadow lines under copings.
+   - *Fixed by*: Regenerated `plaster_pink_weathered_a`, `plaster_pink_fresh_a`, `plaster_pink_peeling_a`, `concrete_seepage_base_a`, and `sandstone_pink_carved_a`; added `plaster_geru_a`; calibrated all variant palettes to Theme-Bible `c01–c40` (preserving every variant key); fixed wide-wall UV scale (`[1.5, 1.0]`); blended harsh mortar patches; and added subtle drip-course moldings under wall copings.
+
+2. **`gate` (60 recipes — 7 families)**
+   - *vs GTA 6 this lacked*: Readable dark metalwork (crushed pitch-black painted steel vanished in shadow), grounded geometry (16 gates floated 5–8 cm off the ground), crisp jaali UV density on wide leaves, carved wood depth on heritage haveli doors, and warm calibrated night backlights.
+   - *Fixed by*: Lifted crushed painted steel albedos with calibrated `metalness: 0.42`; replaced flat yellow brass accents with `metal_brass_aged_a`; grounded 15 floating gates to `y=0` via slim hinge posts/stoppers; set `steel_double_jaali` UV scale to `[2.0, 2.0]`; upgraded all 6 `wood_double.*` gates with `wood_carved_haveli_a`; and tuned backlit night emissives (`#ffba58`, `emissiveIntensity: 2.2`).
+
+3. **`fence` (48 recipes — 8 families)**
+   - *vs GTA 6 this lacked*: Specular/albedo separation on painted iron railings (which read as flat black bars) and convincing aged brass finials on heritage park railings.
+   - *Fixed by*: Lifted crushed dark iron railing/post albedos (`metalness: 0.42`) across `steel_railing_circles`, `steel_railing_flattop`, and `steel_railing_squares` so silhouettes and specular edges read cleanly at golden hour, and upgraded decorative finials to `metal_brass_aged_a`.
+
+4. **`pillar` (48 recipes — 8 families)**
+   - *vs GTA 6 this lacked*: Authentic Rajput silhouettes on carved sandstone pillars (which used generic blobby cones), warm non-blown-out night lamps, and Rajasthan-accurate dusty foliage on planter pillars.
+   - *Fixed by*: Replaced blobby cone finials on `sandstone_carved.*` with sculpted Rajput *kalash*/lotus `lathe` finials; calibrated `with_lamp.*` brass frames and warm amber emissives (`2.2`); and tuned `with_planter.*` foliage to Theme-Bible `c35` dusty neem olive (`#526b3e`).
+
+5. **`coping` (42 recipes — 8 families)**
+   - *vs GTA 6 this lacked*: Recognizable Jaipur *kangura* battlements (old crenellations were blocky), sharp glass-bottle security shards (old cutout was blobby), rich terracotta roof-tile coping texture, and readable iron anti-climb spikes.
+   - *Fixed by*: Rebuilt `crenellated_jaipur.*` as 3-tier stepped Jaipur *kangura* crenellations with *chuna* white caps; redesigned `coping_glass_shards_cutout.png` as crisp jagged SVG bottle-glass shards; regenerated `terracotta_tile_a.png` for `terracotta_budaperk.*`; and lifted crushed iron albedo on `iron_spikes.*`.
+
+6. **`site` (42 recipes — 7 families)**
+   - *vs GTA 6 this lacked*: Grounded gate lanterns with architectural cage detail (2 lamps floated; others were bare boxes/blobs), budget-clean spheres, and readable dark cast-iron bollards/name-blocks.
+   - *Fixed by*: Rebuilt all 6 `site.gate_lamp.*` recipes with grounded pedestals (`y=0`), 4 corner mullions, decorative brass band, stepped cap + finial spire, and warm amber frosted glass (`#ffaa44`, `emissiveIntensity: 2.2`); optimized `frosted_globe` (`seg: 10`, 280 tris ≤ 350 budget); and lifted crushed iron albedos on bollards and name-blocks.
+
+---
+
+## 5. Texture Audit (`public/assets/objects/tex/walls_gates/`)
+
+- **Total**: **35 PNG files** (`64×64`), **0 errors, 0 warnings** (`npm run tex:qa -- --category walls_gates`).
+- **Composition**: **14 crisp SVG cutouts/graphics** + **21 organic AI/PBR textures**.
+- **Regenerated (7 AI textures via Pollinations `microsoft/mai-image-2.7-flash`)**:
+  - `plaster_pink_weathered_a.png`, `plaster_pink_fresh_a.png`, `plaster_pink_peeling_a.png`, `concrete_seepage_base_a.png`, `terracotta_tile_a.png`, `sandstone_pink_carved_a.png`, `metal_sheet_painted_a.png`.
+- **Redesigned (1 SVG cutout)**:
+  - `coping_glass_shards_cutout.png` (crisp jagged amber/emerald bottle glass silhouettes with clean alpha).
+- **Added (3 new heritage AI textures)**:
+  - `plaster_geru_a.png` (Jaipur terracotta/geru lime wash), `metal_brass_aged_a.png` (patinated Rajput brass hardware), `wood_carved_haveli_a.png` (deeply carved teak haveli door panels).
+
+---
+
+## 6. QA Evidence (`research/qa/part4-w1/` — 46 PNGs, all ≤ 200 KB)
+
+### Top 10 Before / After Comparisons
+| # | File | Asset / Focus | Key Improvement |
+| --- | --- | --- | --- |
+| 1 | `ba_01_wall_pink_weathered.png` | `wall.pink_weathered.h220_w3` | Replaced streaky plaster + muddy seepage base; calibrated `c01–c06` wash + drip molding |
+| 2 | `ba_02_wall_lime_white.png` | `wall.lime_white.h220_w3` | Clean chuna plaster + blended plinth + crisp drip-course shadow line |
+| 3 | `ba_03_coping_bottle_glass.png` | `coping.bottle_glass.2m` | Redesigned crisp jagged SVG bottle-glass shards over clean mortar bed |
+| 4 | `ba_04_coping_crenellated_jaipur.png` | `coping.crenellated_jaipur.2m` | Rebuilt 3-tier stepped Jaipur *kangura* merlons with *chuna* white caps |
+| 5 | `ba_05_coping_terracotta.png` | `coping.terracotta_budaperk.2m` | Regenerated warm terracotta tile texture + sharper ridge read |
+| 6 | `ba_06_gate_steel_jaali_geo.png` | `gate.steel_double_jaali.geo_360` | Grounded to `y=0`, lifted crushed steel albedo, fixed `[2.0, 2.0]` jaali UV density |
+| 7 | `ba_07_coping_iron_spikes.png` | `coping.iron_spikes.2m` | Lifted pitch-black iron spikes so silhouette & specular edge read clearly |
+| 8 | `ba_08_pillar_sandstone_kalash.png` | `pillar.sandstone_carved.lotus_finial_250` | Replaced blobby cone with sculpted Rajput *kalash*/lotus `lathe` finial + carved sandstone |
+| 9 | `ba_09_site_brass_lantern_day.png` | `site.gate_lamp.brass_lantern` | Rebuilt with grounded pedestal, 4 corner mullions, aged brass band, stepped cap & spire |
+| 10 | `ba_10_wall_pink_weathered_golden.png` | `wall.pink_weathered.h220_w3` (golden) | Golden-hour warmth & material grounding check against refcube |
+
+### Additional Committed Evidence Sets
+- **12 V4 Family Sheets (`v4_*.png`)**: `wall_pink_fresh`, `wall_pink_weathered`, `coping_terracotta`, `fence_circles`, `gate_jaali`, `pillar_sandstone` (day + golden).
+- **12 V5 Composed Context Renders & Grids (`v5_*.png`)**: Composed `batch=16` day/golden/night scenes across 8 hero families (`wood_haveli_gates_golden`, `brass_lanterns_night`, `lime_white_golden`, `pink_peeling_day`, `palace_jaali_night`, `heritage_lamp_pillars_night`, `sandstone_ashlar_golden`, `stone_rubble_day`, plus 4 day/golden/night summary grids `v5_grid1`..`v5_grid4`).
+- **12 Hero Renders (`hero_*.png`)**: `coping_kangura_golden`, `fence_concertina_day`, `gate_collapsible_grill_day`, `gate_haveli_carved_golden`, `gate_jaali_backlit_night`, `pillar_house_number_day`, `pillar_with_lamp_night`, `site_coach_lamp_night`, `site_mosaic_step_day`, `wall_brick_broken_gap_day`, `wall_lime_white_golden`, `wall_pink_peeling_day`.
+- **Capture Script**: `research/qa/part4-w1/capture_w1.mjs`.
+
+---
+
+## 7. Final Technical Gate Outputs (Verbatim)
+
+### 7.1 `python3 tools/objects/build_index.py`
+- Exit code `0`; `walls_gates` indexed: `348 / 348` (0 drift).
+
+### 7.2 `npm run objects:qa -- --category walls_gates`
+```text
+------------------------------------------------------------------------------
+category           objects  errors  warnings
+walls_gates            348       0         0
+------------------------------------------------------------------------------
+348 recipes — PASS (0 errors), 0 warning(s)
+```
+
+### 7.3 `npm run tex:qa -- --category walls_gates`
+```text
+Summary: 35 file(s), 0 errors, 0 warnings
+```
+
+### 7.4 `npx tsc --noEmit`
+```text
+tsc --noEmit: EXIT 0 (0 errors)
+```
+
+### 7.5 `npm run build`
+```text
+▲ Next.js 16.5.1 (Turbopack)
+✓ Compiled successfully in 9.2s
+  Finished TypeScript in 8.5s
+✓ Generating static pages (5/5) in 326ms
+Route (app): /, /_not-found, /objectlab
+```
+
+---
+
+## 8. Handoff Notes for Part-3 (Engine) & Part-5 (World Placement)
+
+1. **Part-5 / Engine — `"auto"` variant fallback (`196` placements)**: World chunks reference variant `"auto"` on `walls_gates.pillar.masonry_square.h220` (`186`), `walls_gates.wall.sandstone_ashlar.h220_w3` (`9`), and `walls_gates.gate.steel_double_bars.w360_fresh` (`1`). Either replace `"auto"` with a real variant name in Part-5 placement scripts or ensure the engine gracefully falls back to the default variant when `"auto"` is requested.
+2. **Part-3 / Part-5 — Terrain burial**: Zero `walls_gates` recipes have negative-Y geometry (`lo[1] < -0.02m`). Any wall appearing buried in terrain is caused by terrain heightmap/placement elevation (`y` offset), not catalog geometry.
+3. **Part-5 — Diagonal & tilted bbox spans**: The `12` `corner45` walls, `gate.steel_double_bars.w300_ajar`, and `site.bollard.damaged_tilted` have `span_x < W - 0.15m` by design; place them using their center pivot and `bbox` bounds accordingly.
