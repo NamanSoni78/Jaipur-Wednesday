@@ -650,7 +650,15 @@ def validate_zone(zone_dir: Path, cat: Catalog, hf: Optional[Heightfield], hf_wa
             res.e(cid, f"G2: coverage {pct:.1f}% ({n - len(missing)}/{n}) < {COVERAGE_MIN * 100:.0f}% — un-replaced procedural footprints")
         for i in missing:
             b = bs[i]
-            xs, zs = b["p"][0::2], b["p"][1::2]
+            raw_p = b["p"]
+            # Defensive: some canvas entries store vertices as [x,z] pairs
+            # instead of a flat [x1,z1,x2,z2,...] array — flatten them.
+            if raw_p and isinstance(raw_p[0], (list, tuple)):
+                flat: List[float] = []
+                for vtx in raw_p:
+                    flat.extend(vtx)
+                raw_p = flat
+            xs, zs = raw_p[0::2], raw_p[1::2]
             wx0, wz0 = chunk_origin(cid)
             cx = wx0 + (min(xs) + max(xs)) / 200.0
             cz = wz0 + (min(zs) + max(zs)) / 200.0
