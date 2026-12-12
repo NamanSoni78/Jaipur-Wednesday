@@ -1,0 +1,307 @@
+{
+  "id": "handmade_z18.rail.signal_colourlight.a",
+  "label": "Indian Railways 3-Aspect Colour-Light Signal",
+  "category": "handmade_z18",
+  "tags": [
+    "class:detail",
+    "z18",
+    "rail",
+    "signal"
+  ],
+  "bbox": [
+    0.77,
+    5.485,
+    0.966
+  ],
+  "materials": [
+    {
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#cfd6dc",
+      "roughness": 0.36,
+      "metalness": 0.78
+    },
+    {
+      "tex": "theme/metal_wrought_iron_dark",
+      "color": "#2f343a",
+      "roughness": 0.55,
+      "metalness": 0.65
+    },
+    {
+      "tex": "theme/concrete_precast_weathered",
+      "color": "#b8b3aa",
+      "roughness": 0.9,
+      "metalness": 0.04
+    },
+    {
+      "tex": "theme/metal_ss_brushed_clean",
+      "color": "#22dd66",
+      "roughness": 0.2,
+      "metalness": 0.1,
+      "emissive": "#18ff55",
+      "emissiveIntensity": 1.2
+    },
+    {
+      "tex": "theme/metal_tin_fading_yellow",
+      "color": "#ffbb22",
+      "roughness": 0.2,
+      "metalness": 0.1,
+      "emissive": "#ffaa11",
+      "emissiveIntensity": 1.1
+    },
+    {
+      "tex": "theme/metal_tin_fading_red",
+      "color": "#ee2222",
+      "roughness": 0.2,
+      "metalness": 0.1,
+      "emissive": "#ff2a18",
+      "emissiveIntensity": 1.2
+    }
+  ],
+  "variants": [
+    {
+      "name": "Mainline 3-Aspect Signal",
+      "partColors": [
+        "#ffffff",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Yard Starter Signal",
+      "partColors": [
+        "#f4f6f8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.0,
+        0.25,
+        -0.098
+      ],
+      "size": [
+        0.75,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 0,
+      "pos": [
+        0.0,
+        2.85,
+        -0.098
+      ],
+      "size": [
+        0.11,
+        0.13,
+        4.9
+      ],
+      "seg": 10
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.18,
+        2.6,
+        -0.278
+      ],
+      "size": [
+        0.04,
+        4.4,
+        0.04
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.18,
+        2.6,
+        -0.278
+      ],
+      "size": [
+        0.04,
+        4.4,
+        0.04
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0.0,
+        4.75,
+        0.122
+      ],
+      "size": [
+        0.58,
+        1.45,
+        0.42
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 3,
+      "pos": [
+        0.0,
+        5.18,
+        0.342
+      ],
+      "size": [
+        0.13,
+        0.13,
+        0.08
+      ],
+      "seg": 12,
+      "rot": [
+        1.571,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 4,
+      "pos": [
+        0.0,
+        4.75,
+        0.342
+      ],
+      "size": [
+        0.13,
+        0.13,
+        0.08
+      ],
+      "seg": 12,
+      "rot": [
+        1.571,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        0.0,
+        4.32,
+        0.342
+      ],
+      "size": [
+        0.13,
+        0.13,
+        0.08
+      ],
+      "seg": 12,
+      "rot": [
+        1.571,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.0,
+        0.25,
+        -0.098
+      ],
+      "size": [
+        0.75,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 0,
+      "pos": [
+        0.0,
+        2.85,
+        -0.098
+      ],
+      "size": [
+        0.11,
+        0.13,
+        4.9
+      ],
+      "seg": 5
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0.0,
+        4.75,
+        0.122
+      ],
+      "size": [
+        0.58,
+        1.45,
+        0.42
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.0,
+        0.25,
+        -0.098
+      ],
+      "size": [
+        0.75,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 0,
+      "pos": [
+        0.0,
+        2.85,
+        -0.098
+      ],
+      "size": [
+        0.11,
+        0.13,
+        4.9
+      ],
+      "seg": 4
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0.0,
+        4.75,
+        0.122
+      ],
+      "size": [
+        0.58,
+        1.45,
+        0.42
+      ]
+    }
+  ]
+}

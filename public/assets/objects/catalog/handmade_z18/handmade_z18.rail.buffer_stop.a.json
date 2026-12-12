@@ -1,0 +1,242 @@
+{
+  "id": "handmade_z18.rail.buffer_stop.a",
+  "label": "NWR Broad-Gauge Steel Rail Buffer Stop",
+  "category": "handmade_z18",
+  "tags": [
+    "class:detail",
+    "z18",
+    "rail",
+    "buffer_stop"
+  ],
+  "bbox": [
+    1.972,
+    1.4,
+    2.52
+  ],
+  "materials": [
+    {
+      "tex": "theme/metal_rust_stage1_light",
+      "color": "#987664",
+      "roughness": 0.65,
+      "metalness": 0.62
+    },
+    {
+      "tex": "theme/metal_tin_fading_red",
+      "color": "#cf3e32",
+      "roughness": 0.52,
+      "metalness": 0.3
+    },
+    {
+      "tex": "theme/plaster_lime_white_fresh",
+      "color": "#f2eee6",
+      "roughness": 0.72,
+      "metalness": 0.04
+    },
+    {
+      "tex": "theme/wood_sheesham_aged",
+      "color": "#7a563d",
+      "roughness": 0.86,
+      "metalness": 0.04
+    }
+  ],
+  "variants": [
+    {
+      "name": "Red & White Buffer",
+      "partColors": [
+        "#ffffff",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "Weathered Siding Stop",
+      "partColors": [
+        "#f4ece6",
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.025,
+        0.12,
+        0.0
+      ],
+      "size": [
+        1.6,
+        0.24,
+        2.5
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.275,
+        0.72,
+        -0.84
+      ],
+      "size": [
+        1.4,
+        0.14,
+        0.12
+      ],
+      "rot": [
+        0,
+        0,
+        0.65
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.275,
+        0.72,
+        0.84
+      ],
+      "size": [
+        1.4,
+        0.14,
+        0.12
+      ],
+      "rot": [
+        0,
+        0,
+        0.65
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.325,
+        0.72,
+        -0.84
+      ],
+      "size": [
+        1.3,
+        0.14,
+        0.12
+      ],
+      "rot": [
+        0,
+        0,
+        -0.75
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.325,
+        0.72,
+        0.84
+      ],
+      "size": [
+        1.3,
+        0.14,
+        0.12
+      ],
+      "rot": [
+        0,
+        0,
+        -0.75
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0.075,
+        1.18,
+        0.0
+      ],
+      "size": [
+        0.28,
+        0.42,
+        2.35
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.225,
+        1.18,
+        0.0
+      ],
+      "size": [
+        0.06,
+        0.18,
+        2.15
+      ]
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.025,
+        0.12,
+        0.0
+      ],
+      "size": [
+        1.6,
+        0.24,
+        2.5
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0.075,
+        1.18,
+        0.0
+      ],
+      "size": [
+        0.28,
+        0.42,
+        2.35
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.025,
+        0.12,
+        0.0
+      ],
+      "size": [
+        1.6,
+        0.24,
+        2.5
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "pos": [
+        0.075,
+        1.18,
+        0.0
+      ],
+      "size": [
+        0.28,
+        0.42,
+        2.35
+      ]
+    }
+  ]
+}
