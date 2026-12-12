@@ -1,0 +1,13 @@
+[package]
+name = "jw-geo"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+jw-fmt.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+crc32fast.workspace = true
