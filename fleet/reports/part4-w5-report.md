@@ -1,0 +1,119 @@
+# Part 4 — Work Order 5 Completion Report (`stairs_balconies` + `glass`)
+
+- **Branch:** `part4/w5` (based on `f18672c9`, V0.20.0 production)
+- **Scope:** 296 object recipes — `stairs_balconies` (176) + `glass` (120), plus textures in `public/assets/objects/tex/{stairs_balconies,glass}/`
+- **Acceptance Authority:** Native visual inspection of rendered `/objectlab` frames (`fleet/part4/w5/vision-ledger.jsonl`)
+- **Inventory & Index Drift:** 0 drift (`176` `stairs_balconies` + `120` `glass` = `296` files on disk, matched 1-to-1 in `public/assets/objects/index.json`; 0 recipes deleted or renamed)
+
+---
+
+## 1. Hard-Gate Audit (V1–V7)
+
+| Gate | Requirement | Measured Result | Status |
+| --- | --- | --- | --- |
+| **V1 Full coverage** | 100% of 296 recipes with ≥2 inspected frames (day + golden/night) | **296 / 296 (100%)** — every asset has ≥2 inspected frames | **PASS** |
+| **V2 Fix loop** | Every FAIL fixed, re-captured, and re-inspected until PASS | **114 FAIL assets** (`50 glass` + `64 stairs_balconies`) → **114 re-verified PASS**, **0 unresolved** | **PASS** |
+| **V3 Volume** | ≥740 distinct frames personally inspected and logged | **876 distinct frames** logged (`625 PASS`, `251 FAIL` across initial + multi-pass loops) | **PASS** |
+| **V4 Family sheets** | ≥10 `batch=16` composite family sheets inspected | **12 `batch=16` sheets** (`w5-0853.png`–`w5-0864.png`, all PASS) | **PASS** |
+| **V5 Context** | ≥20 in-situ context/cluster/LOD/BBOX frames across day/golden/night | **21 PASS frames** (`w5-0865.png`, `w5-0867.png`–`w5-0876.png`, `w5-0878.png`–`w5-0887.png`) + 1 caught & fixed LOD2 FAIL (`w5-0866.png` → `w5-0878.png`) | **PASS** |
+| **V6 GTA-6 gap analysis** | Written "vs GTA 6 this lacks X → fixed by Y" per family | All 14 sub-families documented in Section 3 below | **PASS** |
+| **V7 Ledger integrity** | 1-to-1 match between screenshots and `vision-ledger.jsonl` | **50 / 50** curated PNGs in `research/qa/part4-w5/` verified present in ledger; max file size **184.3 KB** (all ≤200 KB) | **PASS** |
+
+---
+
+## 2. Per-Family Inventory & Rebuild Summary
+
+### `stairs_balconies` (176 recipes — 64 rebuilt/fixed)
+| Sub-family | Total | Fixed / Rebuilt | Primary Changes |
+| --- | ---: | ---: | --- |
+| `balconies` | 28 | 3 | Brightened SS/chrome rail PBR (`metalness: 0.56, roughness: 0.22`) so railings read as sunlit metal instead of black silhouettes |
+| `chajjas` | 22 | 10 | Fixed 5 strut/corbel poke-through clips; rebuilt 2 L-corner chajjas with true 45° mitered `raw` meshes; rebuilt 3 arched Rajput canopies (`bangladar_140`, `mughal_cusped_160`, `semicircle_140`) |
+| `jharokhas` | 18 | 18 | Full architectural rebuild of all 18 recipes: stepped corbels, carved dados, Mughal arched colonnades, jaali screens, overhanging red sandstone eaves, smooth `lathe` chhatri onion domes + octagonal drums + brass kalash finials; hand-polished hero `lod2` (`hawa_triple_dome_hero`) |
+| `pergolas` | 18 | 8 | Upgraded `creeper_vine_cutout.png` with Jaipur magenta bougainvillea; brightened 4 forged-iron + 4 creeper pergola frames |
+| `railings` | 36 | 9 | Tuned SS, chrome, forged-iron, and temple brass PBR so balusters, stanchions, and handrails glint cleanly under day/golden light |
+| `ramps` | 20 | 7 | Tuned SS and galvanized handrail PBR on wheelchair, hospital, and parking ramps |
+| `stairs` | 34 | 9 | Fixed z-fighting on 2 mumty roofs (`concrete_shell`, `heritage_pink`); extended stringers and added bottom/top support gussets to eliminate floating treads on 5 open-riser stairs; tuned SS/iron PBR on 2 spiral/landing stairs |
+
+### `glass` (120 recipes — 50 rebuilt/fixed)
+| Sub-family | Total | Fixed / Rebuilt | Primary Changes |
+| --- | ---: | ---: | --- |
+| `door` | 11 | 6 | Tuned SS/chrome handles, kickplates, and patch fittings; lifted frosted glass readability |
+| `func` | 24 | 10 | Tuned brass/SS/chrome hardware and lantern frames; preserved warm emissive night glow on lanterns and lamps |
+| `mirror` | 22 | 22 | Re-tuned all 22 mirror glass surfaces (`#dce8f2`, `metalness: 0.56, roughness: 0.06`) and brass/SS frames so mirrors read as bright silvered glass rather than black rectangles |
+| `partition` | 7 | 2 | Fixed SS mullions/clamps and frosted partition glass opacity |
+| `showcase` | 18 | 2 | Flipped inverted curved glass cheek orientation on `bakery.curved.a`; upgraded `optician.case.a` plinth to ivory marble with crisp shelf framing |
+| `special` | 16 | 1 | Rebuilt `glass.special.atrium.pyramid.a` as an exact 4-triangle `raw` glazed pyramid seated cleanly inside its curb bbox |
+| `window` | 22 | 7 | Upgraded 3 cutout textures (`broken`, `cracked_spider`, `rain`); rebuilt arched window frame (`pane.arched.a`); lifted stained/frosted pane contrast |
+
+---
+
+## 3. V6 GTA-6 Gap Analysis (Per Family)
+
+### `stairs_balconies`
+- **`jharokhas` (18):** *vs GTA 6 this lacked* genuine Rajput masonry silhouette — original recipes stacked flat boxes and crude octagons that collapsed into red bricks at mid-range, and auto-LOD2 dropped the 3 chhatri domes on `hawa_triple_dome_hero` → *fixed by* rebuilding all 18 with stepped corbel brackets, carved dados, turned arched colonnades, recessed jaali screens, overhanging sandstone chajja eaves, smooth `lathe` onion domes with brass kalash finials, and hand-polishing `hawa_triple_dome_hero` `lod2` (`144 tris`) so all 3 domes survive at 60 m.
+- **`chajjas` (22):** *vs GTA 6 this lacked* clean joinery and authentic Jaipur canopy curvature — support struts poked through roof slabs, L-corner chajjas had overlapping rectangular slabs instead of mitered corners, and arched Rajput chajjas were flat slabs → *fixed by* trimming and re-seating all 5 clipping corbel/strut sets, replacing 2 L-corners with true 45° mitered `raw` meshes, and rebuilding 3 arched canopies (`bangladar_140`, `mughal_cusped_160`, `semicircle_140`) with curved vaults and scalloped soffits.
+- **`stairs` (34):** *vs GTA 6 this lacked* structural grounding and clean roof junctions — 5 open-riser wood/steel stairs had visually floating treads at the top/bottom landings and 2 mumty stair-head roofs had z-fighting cornice bands → *fixed by* extending steel/teak stringers with anchored bottom/top support gussets, offsetting mumty cornice/parapet bands by 2 cm to eliminate z-fighting, and brightening SS/iron spiral stair PBR.
+- **`pergolas` (18):** *vs GTA 6 this lacked* vivid sunlit Indian botanical life and readable dark-iron framing — creeper canopies looked like dull flat green rectangles and forged-iron pergolas crushed to black charcoal → *fixed by* redrawing `creeper_vine_cutout.png` as crisp `64×64` layered sunlit foliage with Jaipur magenta bougainvillea blossoms and lifting `iron_forged_a` PBR (`#c2cad4, metalness: 0.30, roughness: 0.46`).
+- **`railings` (36):** *vs GTA 6 this lacked* truthful sunlit specular metal response — stainless-steel, chrome, and temple-brass railings rendered pitch black without an envMap → *fixed by* calibrating SS, chrome, iron, and brass PBR across 9 dark railings so stanchions, glass clamps, and brass ropes read cleanly at day and golden hour.
+- **`balconies` (28):** *vs GTA 6 this lacked* crisp metallic edge contrast on modern cantilevered SS+glass balconies → *fixed by* tuning SS rail and bracket PBR on 3 dark cantilever/wrap balconies while preserving warm sandstone/terracotta heritage balconies.
+- **`ramps` (20):** *vs GTA 6 this lacked* readable tubular stainless-steel handrails on civic wheelchair/hospital/parking ramps → *fixed by* recalibrating SS/galvanized handrail PBR across 7 ramps so double-height accessibility rails stand out against concrete slopes.
+
+### `glass`
+- **`mirror` (22):** *vs GTA 6 this lacked* believable silvered glass — every single mirror rendered as an opaque black void due to `metalness >= 0.9` with no PMREM environment map → *fixed by* tuning all 22 mirror panes (`#dce8f2, metalness: 0.56, roughness: 0.06`) and brass/SS/wood frames so mirrors read as bright reflective glass with crisp bezels.
+- **`window` (22):** *vs GTA 6 this lacked* sharp glass damage/weather storytelling and true arched frames — broken/cracked/rain cutout textures were low-contrast mush and `pane.arched.a` had blocky framing → *fixed by* authoring crisp `64×64` SVG-to-PNG cutout textures (`pane_broken_cutout.png`, `pane_cracked_spider_cutout.png`, `pane_rain_cutout.png`), rebuilding the arched frame geometry, and lifting stained/frosted opacity contrast.
+- **`showcase` (18):** *vs GTA 6 this lacked* accurate retail glass curvature and upscale display materials — `bakery.curved.a` had inverted side-cheek curvature protruding outward and `optician.case.a` had a muddy dark base → *fixed by* flipping the curved glass cheek profile to match the counter arc and upgrading the optician plinth to clean ivory marble with warm night interior lighting.
+- **`special` (16):** *vs GTA 6 this lacked* clean faceted skylight geometry — `glass.special.atrium.pyramid.a` had extruded/cylindrical artifacts extending past its curb → *fixed by* rebuilding the skylight as an exact 4-triangle `raw` glass pyramid with crisp mullions seated flush inside its curb bbox.
+- **`func` (24):** *vs GTA 6 this lacked* crisp metallic lantern cages and hardware contrast — brass/SS caps and glass-bowl hardware rendered black → *fixed by* calibrating metallic PBR across 10 functional glass items while preserving warm believable night emissive glow (`1.5–3.0`) on lanterns and sconces.
+- **`door` (11):** *vs GTA 6 this lacked* readable architectural door hardware and frosted glass depth → *fixed by* tuning SS pull handles, hinges, and patch fittings across 6 doors and balancing frosted glass transmittance.
+- **`partition` (7):** *vs GTA 6 this lacked* crisp aluminum/SS spider clamps and translucent office glass → *fixed by* brightening metallic mullions and refining frosted partition opacity on 2 dark office partitions.
+
+---
+
+## 4. Top-10 Curated Before / After Evidence (`research/qa/part4-w5/`)
+
+All 50 curated frames (`20` before/after + `12` V4 `batch=16` family sheets + `18` V5 context/LOD/BBOX frames) live in `research/qa/part4-w5/` and are ≤184.3 KB each.
+
+| Asset ID | Before (FAIL) | After (PASS) | Key Visual Improvement |
+| --- | --- | --- | --- |
+| `stairs_balconies.jharokhas.royal.hawa_triple_dome_hero` | `w5-0373.png` | `w5-0767.png` | Rebuilt triple-dome Rajput palace jharokha + hand-polished `lod2` (`w5-0878.png`) |
+| `stairs_balconies.jharokhas.corner.royal_turret_190` | `w5-0351.png` | `w5-0745.png` | Rebuilt octagonal corner turret with smooth onion dome, brass finial, and arched jaali bay |
+| `stairs_balconies.jharokhas.parts.mini_dome_canopy` | `w5-0365.png` | `w5-0759.png` | Rebuilt modular chhatri canopy with `lathe` onion dome, octagonal drum, and eaves |
+| `stairs_balconies.chajjas.arched.mughal_cusped_160` | `w5-0299.png` | `w5-0717.png` | Rebuilt scalloped Mughal cusped-arch sandstone canopy replacing flat slab |
+| `stairs_balconies.chajjas.sandstone.sloped_corner_120` | `w5-0331.png` | `w5-0725.png` | True 45° mitered L-corner `raw` roof geometry with clean sandstone corbels |
+| `stairs_balconies.pergolas.creeper.steel_bougainvillea_300` | `w5-0395.png` | `w5-0839.png` | Vivid sunlit foliage + Jaipur magenta bougainvillea cutout texture and bright steel frame |
+| `stairs_balconies.stairs.wood.open_teak_240` | `w5-0591.png` | `w5-0835.png` | Extended stringers and landing support gussets eliminating floating treads |
+| `glass.mirror.framed.brass.a` | `w5-0095.png` | `w5-0657.png` | Bright silvered mirror glass + gleaming warm brass bezel replacing black rectangle |
+| `glass.showcase.bakery.curved.a` | `w5-0135.png` | `w5-0681.png` | Corrected curved glass cheek orientation and crisp illuminated display shelves |
+| `glass.special.atrium.pyramid.a` | `w5-0165.png` | `w5-0707.png` | Exact 4-triangle `raw` glazed atrium pyramid seated cleanly inside its curb bbox |
+
+---
+
+## 5. Texture Upgrades (4 Upgraded 64×64 SVG-to-PNG Cutouts)
+
+- `public/assets/objects/tex/stairs_balconies/creeper_vine_cutout.png` — Sunlit multi-tone green vine canopy dotted with Jaipur magenta bougainvillea blossoms.
+- `public/assets/objects/tex/glass/pane_broken_cutout.png` — Sharp jagged radial glass shards with translucent edge highlights and crisp alpha void.
+- `public/assets/objects/tex/glass/pane_cracked_spider_cutout.png` — Fine concentric + radial impact fracture lines readable against bright and dark backgrounds.
+- `public/assets/objects/tex/glass/pane_rain_cutout.png` — Crisp vertical rain streaks and specular bead droplets on clear glass.
+
+---
+
+## 6. Shared-Tool Bug Report (For Part-3 Engine Team — `src/` Untouched)
+
+- **File:** `src/game/objects/objectlab/scene.ts`
+- **Issue:** `/objectlab` initializes lights (`DirectionalLight` + `HemisphereLight`) with **no `scene.environment` / PMREM environment map**. In Three.js PBR (`MeshStandardMaterial`), surfaces with `metalness >= 0.85` (mirrors, polished stainless steel, chrome, brass) derive almost all radiance from IBL reflections, so they render pitch black in `/objectlab`.
+- **Workaround Applied in Recipes:** Calibrated reflective metals to `metalness: 0.54–0.58, roughness: 0.18–0.28` (mirrors `metalness: 0.56, roughness: 0.06, #dce8f2`; forged iron `metalness: 0.30, roughness: 0.46, #c2cad4`) so assets read cleanly in both `/objectlab` and the main game engine.
+- **Recommendation:** Add a lightweight procedural `PMREMGenerator` sky/ground room environment to `src/game/objects/objectlab/scene.ts` so high-metalness materials are evaluated accurately during QA.
+
+---
+
+## 7. Technical QA & Build Gate Results
+
+All 5 mandatory technical gates ran after the final recipe, LOD2, and index updates:
+
+- `python3 tools/objects/build_index.py` → exit `0` (`public/assets/objects/index.json` regenerated; 296 W5 recipes verified)
+- `npm run objects:qa -- --category stairs_balconies` → `176 recipes — PASS (0 errors), 0 warning(s)`
+- `npm run objects:qa -- --category glass` → `120 recipes — PASS (0 errors), 0 warning(s)`
+- `npm run tex:qa -- --category stairs_balconies` → `Summary: 32 file(s), 0 errors, 0 warnings`
+- `npm run tex:qa -- --category glass` → `Summary: 28 file(s), 0 errors, 0 warnings`
+- `npx tsc --noEmit` → `TSC PASS (0 errors)`
+- `npm run build` → `✓ Compiled successfully in 1872ms`, `✓ Generating static pages using 1 worker (5/5) in 844ms`
