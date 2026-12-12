@@ -1,0 +1,159 @@
+#!/usr/bin/env node
+import { strict as assert } from "node:assert";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { crc32 } from "node:zlib";
+import ts from "typescript";
+import { evaluate_recipe, Terrain } from "../../../src/wasm/pkg/jw_chunk.js";
+import * as oracle from "./oracle.mjs";
+import { openPack, mergedBytes } from "./packed.mjs";
+import { checkTextures } from "./textures.mjs";
+
+const asset = openPack(process.argv[2]);
+const { generation, pageSize, recipes, sourceCount, sourcePages, catalogOnly } = asset.manifest;
+const compare = (actual, expected, name) => {
+  const a = oracle.bytes(actual),
+    b = oracle.bytes(expected);
+  if (!a.equals(b)) {
+    const i = a.findIndex((v, j) => v !== b[j]);
+    throw Error(
+      name + " mismatch at byte " + (i < 0 ? a.length : i) + " (" + a.length + " vs " + b.length + ")",
+    );
+  }
+};
+
+// Authoring round-trip includes provenance, optional unknown fields, original
+// PNGs and JSON whitespace. Only render data uses a lossy texture format.
+const sources = new Set();
+for (let i = 0; i < sourcePages; i++) {
+  const data = asset.pack("source-" + i);
+  assert.equal(data.toString("ascii", 0, 4), "JWPK");
+  assert.equal(data.readUInt16LE(4), 1);
+  assert.equal(data.readUInt16LE(6), 4);
+  assert.equal(data.readUInt32LE(8), generation);
+  assert.equal(data.readUInt32LE(12), i);
+  assert.equal(data.readUInt32LE(16), data.length - 24);
+  assert.equal(data.readUInt32LE(20), crc32(data.subarray(24)));
+  let p = 24;
+  while (p < data.length) {
+    const a = data.readUInt32LE(p),
+      b = data.readUInt32LE(p + 4);
+    p += 8;
+    const file = data.toString("utf8", p, p + a);
+    assert.match(file, /^public\/(world|assets\/objects)\/[\w./ -]+$/);
+    assert(!file.includes("..") && !sources.has(file));
+    sources.add(file);
+    p += a;
+    compare(data.subarray(p, p + b), readFileSync(file), file);
+    p += b;
+  }
+  assert.equal(p, data.length);
+}
+assert.equal(sources.size, sourceCount);
+console.log("Source bytes PASS", sources.size, "files");
+
+const input = oracle.ids.map(oracle.recipe);
+assert.equal(input.length, recipes);
+assert.equal(asset.catalog.length, recipes);
+let styleBase = 1;
+for (const [i, r] of input.entries()) {
+  const meta = asset.catalog[i];
+  assert.equal(r.id, meta.id);
+  assert.equal(meta.styleBase, styleBase);
+  assert.equal(meta.hasVariants, !!r.variants?.length);
+  assert.deepEqual(meta.materials, r.materials);
+  assert.deepEqual(meta.anchors, r.anchors ?? null);
+  assert.deepEqual(meta.tags, r.tags);
+  styleBase += r.materials.length;
+}
+const vectors = JSON.parse(readFileSync("rust/crates/jw-geo/tests/vectors.json", "utf8"));
+for (const v of vectors) {
+  const data = oracle.geometryBytes(oracle.evaluateGeometry(v.recipe, v.lod));
+  assert.equal(crc32(data), v.crc32);
+  compare(evaluate_recipe(Buffer.from(JSON.stringify(v.recipe)), v.lod), data, "fixture " + v.recipe.id);
+}
+console.log("Operation vectors PASS", vectors.length);
+for (const lod of [0, 1, 2]) {
+  const hash = createHash("sha256");
+  for (let i = 0; i < recipes; i += pageSize) {
+    const page = asset.page(lod, i / pageSize);
+    const ids = [];
+    const merged = [];
+    for (let index = i; index < Math.min(i + pageSize, recipes); index++) {
+      const recipe = input[index],
+        tag = recipe.id + " LOD" + lod;
+      const geom = oracle.evaluateGeometry(recipe, lod);
+      const expected = oracle.geometryBytes(geom);
+      compare(page.geometry(index), expected, "native " + tag);
+      const file = oracle.objects + "/catalog/" + recipe.category + "/" + recipe.id + ".json";
+      compare(evaluate_recipe(readFileSync(file), lod), expected, "WASM " + tag);
+      hash.update(expected);
+      ids.push(index);
+      merged.push(mergedBytes(index, recipe, geom, asset.catalog[index].styleBase));
+    }
+    compare(
+      page.build(Uint32Array.from(ids)),
+      Buffer.concat([oracle.u32([ids.length]), ...merged]),
+      "GPU buckets page " + i,
+    );
+    page.free();
+  }
+  console.log("Native, WASM and merged buffers PASS LOD" + lod, recipes, hash.digest("hex"));
+}
+
+if (!catalogOnly) {
+  const hash = createHash("sha256");
+  const keys = [...oracle.sources.keys()].sort();
+  assert.deepEqual(asset.manifest.chunks, keys);
+  let placements = 0;
+  const table = oracle.table(input);
+  for (const key of keys) {
+    const p = oracle.placements(key);
+    placements += p.length;
+    const expected = oracle.batchBytes(await oracle.bakeChunk(key, p, table));
+    const actual = asset.decode(key, asset.pack(key));
+    compare(actual, expected, "chunk " + key);
+    hash.update(actual);
+  }
+  assert.equal(placements, asset.manifest.placements);
+  console.log(
+    "WASM transforms, tints, layers and bounds PASS",
+    keys.length,
+    "chunks",
+    placements,
+    "placements",
+    hash.digest("hex"),
+  );
+
+  const js = ts.transpileModule(readFileSync("src/engine/heightfield.ts", "utf-8"), {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const { Heightfield } = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+  const raw = readFileSync("public/world/heightmap.bin");
+  const h = new Heightfield(Uint8Array.from(raw).buffer, 1024, 8000);
+  const terrain = Terrain.from_pack(asset.pack("height"), generation);
+  const points = [
+    [-4000, -4000],
+    [4000, 4000],
+    [-4001, 3900],
+    [12000, -6000],
+    [0, 0],
+    [150, 53],
+    [1974.9, -2305.1],
+    [-990, 3358],
+    [1485, 2221],
+    [-326, 539],
+    [1400, 1477],
+  ];
+  let seed = 0x20261212;
+  const next = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296 - 0.5) * 8000;
+  for (let i = 0; i < 4096; i++) points.push([next(), next()]);
+  for (const [x, z] of points) {
+    assert.equal(terrain.height(x, z), h.heightAt(x, z));
+    for (const n of [51, 26]) assert.equal(terrain.surface(x, z, 400, n), h.groundMeshHeightAt(x, z, 400, n));
+  }
+  terrain.free();
+  console.log("Height PASS", points.length, "queries × bilinear, 51 and 26");
+}
+await checkTextures(asset, sources);
+console.log("JWPK parity PASS");

@@ -26,11 +26,11 @@ pub fn decode_atlas(bytes: &[u8], generation: u32, edge: u32) -> Result<Vec<u8>,
     let ktx = unpack(bytes, Kind::Atlas, generation, edge).map_err(error)?;
     if ktx.len() < 80
         || ktx[..12] != *b"\xabKTX 20\xbb\r\n\x1a\n"
-        || ktx[12..16] != 138u32.to_le_bytes()
+        || ktx[12..16] != 146u32.to_le_bytes()
         || ktx[20..24] != edge.to_le_bytes()
         || ktx[24..28] != edge.to_le_bytes()
     {
-        return Err(error("expected BC3 sRGB KTX2 array"));
+        return Err(error("expected BC7 sRGB KTX2 array"));
     }
     Ok(ktx.to_vec())
 }

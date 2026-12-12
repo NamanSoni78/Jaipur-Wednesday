@@ -18,6 +18,10 @@
     "zones:index": "python3 tools/part2/build_zones_index.py",
     "rust:check": "cargo fmt --manifest-path rust/Cargo.toml --all --check && cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets --locked -- -D warnings && cargo test --manifest-path rust/Cargo.toml --workspace --locked",
     "wasm:build": "wasm-pack build rust/crates/jw-chunk --target web --out-dir ../../../src/wasm/pkg --no-pack --no-gitignore --no-opt --locked",
+    "bake": "cargo run --quiet --locked --release --manifest-path rust/Cargo.toml -p jw-bake --",
+    "bake:watch": "npm run bake -- --watch",
+    "grade": "npm run bake -- --grade",
+    "bench:wasm": "node tools/qa/v021/bench.mjs",
     "qa:capture": "node tools/qa/v021_capture.mjs"
   },
   "dependencies": {

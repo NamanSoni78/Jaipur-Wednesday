@@ -43,9 +43,7 @@ for (const [index, s] of shots.entries()) {
     timeline = [],
     resources = {};
   const session = await browser.newBrowserCDPSession();
-  let status = "timeout",
-    input,
-    hash;
+  let status = "timeout";
   const begin = Date.now();
   try {
     const finishTrace = env.TRACE ? await startTrace(ctx, page) : null;
@@ -164,7 +162,6 @@ for (const [index, s] of shots.entries()) {
     const pss = await pssKiB(session);
     const png = await page.screenshot({ timeout: 90000 });
     const { metrics, bytes, sha256 } = await photograph(png);
-    hash = sha256;
     writeFileSync(path + ".webp", bytes);
     if (env.PNG) writeFileSync(path + ".png", png);
     const dt = sample.frames.map((f) => +f[1].toFixed(2));

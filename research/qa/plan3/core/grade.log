@@ -1,0 +1,24 @@
+
+> jaipur-wednesday@0.19.0 grade
+> npm run bake -- --grade --top 5
+
+
+> jaipur-wednesday@0.19.0 bake
+> cargo run --quiet --locked --release --manifest-path rust/Cargo.toml -p jw-bake -- --grade --top 5
+
+Road slab vs rendered grade, 5x5 footprint. B < -1 cm, F > +18 cm. Root flags < -12 cm or > +18 cm.
+Top 5 by centre burial:
+zone    roads   Bmid    Bany   Ball   Fmid   Fany   roots   rootB  rootF   largest centre offset (zero-based placement)
+z27      7432   1345    7172     79     85   4889    3347      80     13   c6_14[273] -0.382m at -1380.6,1638.7
+z23      4767    796    4649     41     47   3783    4500     130     34   c12_18[132] -0.588m at 1084.8,3553.5
+z14      5331    785    5111     46     42   3041    3752     225    121   c9_10[93] -1.011m at -105.5,346.8
+z18      5169    642    4924     44     34   3264     646      13      3   c4_13[448] -0.373m at -2061.1,1261.6
+z20      4093    617    3898     42     30   2716    1344      47      3   c10_14[75] -0.340m at 365.8,1716.9
+Top 5 by centre float:
+zone    roads   Bmid    Bany   Ball   Fmid   Fany   roots   rootB  rootF   largest centre offset (zero-based placement)
+z25      9093     22    5748      4   4772   8946    1593      47      3   c19_13[391] +0.582m at 3906.9,1204.6
+z26      4944     25    3277      1   2357   4864    6301     130     46   c4_15[350] +0.665m at -2146.6,2262.8
+z13     13784    282    9932     14    804  11812    2974      52     17   c1_9[292] +0.685m at -3499.5,-84.7
+z09      2961     11    1895      0    453   2855    1193      25     14   c0_6[294] +0.529m at -3781.0,-1330.2
+z29      8565    369    7057     33    268   6944    7091     190     38   c6_17[1751] +0.626m at -1341.5,3108.9
+Total roads 112272, centre buried 9644, any buried 97231, all buried 604, centre float 9274, any float 84642, checked roots 101824, root buried 4554, root float 2202
