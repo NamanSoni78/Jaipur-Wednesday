@@ -594,7 +594,20 @@ function buildGround(chunk, X0, Z0, ring) {
           tint[2] + (rockTint[2] - tint[2]) * rockT,
         ];
       }
-      var shade = 0.75 + 0.25 * clamp(nrm[0] * lightX + nrm[1] * lightY + nrm[2] * lightZ, 0, 1);
+      // W35 Ground Truth: soften chunk-border zType discontinuities across
+      // Part 2 <-> procedural chunk seams without modifying terrain elevation y.
+      var isBorder = (vx === 0 || vx === N - 1 || vz === 0 || vz === N - 1);
+      if (isBorder && zType !== 6 && zType !== 5) {
+        var urbTint = ZONE_TINT[6];
+        tint = [
+          tint[0] * 0.55 + urbTint[0] * 0.45,
+          tint[1] * 0.55 + urbTint[1] * 0.45,
+          tint[2] * 0.55 + urbTint[2] * 0.45,
+        ];
+      }
+      // Deterministic world-space mineral micro-variation (+-4.5%) continuous across chunk borders
+      var micro = 1.0 + 0.045 * Math.sin(wx * 0.031 + wz * 0.027) * Math.cos(wx * 0.017 - wz * 0.039);
+      var shade = (0.75 + 0.25 * clamp(nrm[0] * lightX + nrm[1] * lightY + nrm[2] * lightZ, 0, 1)) * micro;
       gxCol[idx * 3] = tint[0] * shade;
       gxCol[idx * 3 + 1] = tint[1] * shade;
       gxCol[idx * 3 + 2] = tint[2] * shade;
@@ -633,7 +646,7 @@ function buildGround(chunk, X0, Z0, ring) {
   var th = 1 / gAtlas.rows;
   var ins = gAtlas.inset;
   var tileBounds = {};
-  var tileNames = ["dry_grass", "sand_dirt", "rock_gravel", "forest_floor"];
+  var tileNames = ["dry_grass", "sand_dirt", "rock_gravel", "forest_floor", "urban_hardpack", "grass_dry_mix"];
   for (var tn = 0; tn < tileNames.length; tn++) {
     var name = tileNames[tn];
     var tObj = tileOf(gAtlas, name, "sand_dirt");
@@ -1237,7 +1250,8 @@ function buildWater(chunk, X0, Z0) {
         if (d2 < minD2) minD2 = d2;
       }
       var shoreDist = Math.sqrt(minD2);
-      var polyDepth = Math.min(4.5, shoreDist * 0.065);
+      var isRiver = (X0 < -2200 && Z0 >= -1600);
+      var polyDepth = isRiver ? Math.min(2.2, shoreDist * 0.14) : Math.min(4.5, shoreDist * 0.065);
       // Combine with DEM where terrain rises near/above water level (shoals/islands)
       var d = Math.max(0, polyDepth);
       if (demDepth < 0.28) {
@@ -1304,7 +1318,7 @@ function buildWater(chunk, X0, Z0) {
     nor[i * 3 + 1] = 1;
     col[i * 3] = d;                      // depth in meters
     col[i * 3 + 1] = clamp(d / 4, 0, 1); // normalized 0..1 depth
-    col[i * 3 + 2] = 1;
+    col[i * 3 + 2] = (X0 < -2200 && Z0 >= -1600) ? 0.25 : 1.0; // W35: 0.25=Dravyavati River, 1.0=Lake
   }
   out.nor = nor;
   out.col = col;

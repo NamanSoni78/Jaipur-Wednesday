@@ -1039,7 +1039,7 @@ export class ChunkStreamer {
     // their instance buffers while the shared cached geometries survive.
     // Resolves as a microtask when prefetched, after the fetch otherwise
     // (progressive zone load); a chunk streamed out mid-fetch attaches nothing.
-    if (sup) void this.part2.attachChunkGroup(group, d.i, d.j, d.ring);
+    if (sup || this.part2.hasContentFor(d.i, d.j)) void this.part2.attachChunkGroup(group, d.i, d.j, d.ring);
 
     if (group.children.length === 0) return null;
     return group;
