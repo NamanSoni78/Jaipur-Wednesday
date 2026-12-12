@@ -140,6 +140,267 @@ export interface Part2QualityConfig {
   anisotropy?: number;
 }
 
+/** W34: Semantic night-light strata for stratified pool allocation. */
+export type Part2LightStratum =
+  | "street"
+  | "shop_interior"
+  | "bazaar_festive"
+  | "temple_deepam";
+
+/** World-space light emitter extracted from Ring-1 Part-2 placements. */
+export interface Part2LightEmitter {
+  x: number;
+  y: number;
+  z: number;
+  colorHex: number;
+  intensity: number;
+  distance: number;
+  decay: number;
+  stratum: Part2LightStratum;
+  /** deterministic 0..1 seed for dusk stagger & flame/flicker phase */
+  seed: number;
+  /** true for 2200K HPS sodium lamps that follow the sodium warm-up curve */
+  isSodium: boolean;
+  /** true for fluorescent/neon signs that flicker on during dusk */
+  isFlickerSign: boolean;
+}
+
+/** W34: Metadata attached to open shop-shutter slat InstancedMeshes for dusk half-closing. */
+export interface DuskShutterMeta {
+  /** Packed [x, y, z, rotYRad, sx, sy, sz, seed] × count */
+  records: Float32Array;
+  count: number;
+  lastProgress: number;
+}
+
+const DEG = Math.PI / 180;
+
+function hashPos01(x: number, z: number): number {
+  const h = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453;
+  return h - Math.floor(h);
+}
+
+interface RecipeLightSpec {
+  stratum: Part2LightStratum;
+  colorHex: number;
+  intensity: number;
+  distance: number;
+  decay: number;
+  isSodium: boolean;
+  isFlickerSign: boolean;
+  localOffset: [number, number, number];
+}
+
+const _tmpColor = new THREE.Color();
+
+/** Classify a recipe into a W34 light emitter spec (null = non-light object). */
+function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
+  const id = recipe.id.toLowerCase();
+  const cat = recipe.category.toLowerCase();
+
+  // Pick brightest authored emissive material on the recipe (if any)
+  let emHexStr: string | null = null;
+  let maxEmI = 0;
+  for (const m of recipe.materials) {
+    if (m.emissive) {
+      const ei = m.emissiveIntensity ?? 1.0;
+      if (ei > maxEmI) {
+        maxEmI = ei;
+        emHexStr = m.emissive;
+      }
+    }
+  }
+  if (!emHexStr || maxEmI < 0.8) return null;
+  // Skip vehicle tail/headlights & tiny micro indicator LEDs from point-light pool
+  if (cat === "vehicles" || cat === "power_infra" || cat === "micro_details" || cat === "roads") {
+    return null;
+  }
+
+  // Exact local emitter offset from recipe.anchors.lightEmit when present
+  const anch = recipe.anchors?.lightEmit;
+  const bboxH = recipe.bbox?.[1] ?? 2.0;
+  const localOffset: [number, number, number] = anch
+    ? [anch[0], anch[1], anch[2]]
+    : [0, Math.max(0.35, bboxH * 0.82), 0];
+
+  // 1. Temple deepams, diyas, aarti poles, chai/bhutta carts
+  if (
+    id.includes("diya") ||
+    id.includes("aarti") ||
+    id.includes("deepam") ||
+    id.startsWith("lights.wall.temple") ||
+    id.startsWith("market.cart.")
+  ) {
+    return {
+      stratum: "temple_deepam",
+      colorHex: 0xff8420,
+      intensity: 28,
+      distance: 20,
+      decay: 1.52,
+      isSodium: false,
+      isFlickerSign: false,
+      localOffset,
+    };
+  }
+
+  // 2. Streetlights (sodium 2200K, heritage 2700K, LED cobra/highmast)
+  if (id.startsWith("lights.post.") || id.startsWith("lights.head.")) {
+    const isSodium =
+      id.includes("sodium") ||
+      id.includes("sox") ||
+      id.includes("heritage") ||
+      id.includes("bowl");
+    const isCoolLed = id.includes("highmast") || id.includes("solar") || id.includes("hoarding");
+    const isHighMast = id.includes("highmast") || id.includes("triple") || id.includes("twin");
+    const colorHex = isCoolLed
+      ? 0xd6e6ff
+      : id.includes("sodium") || id.includes("sox")
+        ? 0xff9e3c
+        : 0xffbf66;
+    return {
+      stratum: "street",
+      colorHex,
+      intensity: isHighMast ? 76 : 52,
+      distance: isHighMast ? 46 : 36,
+      decay: 1.48,
+      isSodium,
+      isFlickerSign: false,
+      localOffset,
+    };
+  }
+
+  // 3. Shop bays & interiors: 5500K-6500K cool fluorescent tube spill vs 3000K warm shop glow
+  if (
+    id.startsWith("lights.shop.tube") ||
+    id.includes("strip.cool") ||
+    id.includes("signbox.cool") ||
+    id.startsWith("lights.shop.focus")
+  ) {
+    return {
+      stratum: "shop_interior",
+      colorHex: 0xbfe2ff, // 6000K cool fluorescent/LED spill (GTA-6 warm/cool contrast)
+      intensity: 34,
+      distance: 23,
+      decay: 1.50,
+      isSodium: false,
+      isFlickerSign: true,
+      localOffset,
+    };
+  }
+
+  if (
+    id.startsWith("lights.shop.") ||
+    cat === "market" ||
+    cat === "glass" ||
+    cat === "interior_arch" ||
+    cat === "decor" ||
+    id.startsWith("lights.wall.") ||
+    id.startsWith("lights.work.")
+  ) {
+    const isNeon = id.includes("neon") || id.includes("signbox");
+    return {
+      stratum: isNeon ? "bazaar_festive" : "shop_interior",
+      colorHex: isNeon ? _tmpColor.set(emHexStr).getHex() : 0xffd084,
+      intensity: isNeon ? 30 : 32,
+      distance: isNeon ? 21 : 22,
+      decay: 1.50,
+      isSodium: false,
+      isFlickerSign: isNeon,
+      localOffset,
+    };
+  }
+
+  // 4. Walled-city bazaar strings, festive lanterns, neon/LED signage
+  if (id.startsWith("lights.festive.") || cat === "signage") {
+    _tmpColor.set(emHexStr);
+    // Keep signage/festive bounce rich and warm-clean (avoid dull muddy bounce)
+    return {
+      stratum: "bazaar_festive",
+      colorHex: _tmpColor.getHex(),
+      intensity: cat === "signage" ? 28 : 34,
+      distance: cat === "signage" ? 20 : 23,
+      decay: 1.52,
+      isSodium: false,
+      isFlickerSign: cat === "signage",
+      localOffset,
+    };
+  }
+
+  return null;
+}
+
+/**
+ * Spatial cell-clustering for shop_interior (7 m) and bazaar_festive (9 m)
+ * emitters so a dense shop bay gets ONE local pooled interior light rather
+ * than wasting multiple point lights on one storefront (W34 Mandate #4).
+ */
+function clusterEmitters(raw: Part2LightEmitter[]): Part2LightEmitter[] {
+  const out: Part2LightEmitter[] = [];
+  const cells = new Map<string, {
+    sumX: number; sumY: number; sumZ: number;
+    sumR: number; sumG: number; sumB: number;
+    maxI: number; maxD: number; decay: number;
+    count: number; stratum: Part2LightStratum;
+    seed: number; isSodium: boolean; isFlickerSign: boolean;
+  }>();
+
+  const cTmp = new THREE.Color();
+  for (let i = 0; i < raw.length; i++) {
+    const e = raw[i];
+    if (e.stratum === "street" || e.stratum === "temple_deepam") {
+      out.push(e);
+      continue;
+    }
+    const cellM = e.stratum === "shop_interior" ? 7.0 : 9.0;
+    const cx = Math.floor(e.x / cellM);
+    const cz = Math.floor(e.z / cellM);
+    const key = `${e.stratum}|${cx}|${cz}`;
+    cTmp.setHex(e.colorHex);
+    let cell = cells.get(key);
+    if (!cell) {
+      cell = {
+        sumX: e.x, sumY: e.y, sumZ: e.z,
+        sumR: cTmp.r, sumG: cTmp.g, sumB: cTmp.b,
+        maxI: e.intensity, maxD: e.distance, decay: e.decay,
+        count: 1, stratum: e.stratum,
+        seed: e.seed, isSodium: e.isSodium, isFlickerSign: e.isFlickerSign,
+      };
+      cells.set(key, cell);
+    } else {
+      cell.sumX += e.x;
+      cell.sumY += e.y;
+      cell.sumZ += e.z;
+      cell.sumR += cTmp.r;
+      cell.sumG += cTmp.g;
+      cell.sumB += cTmp.b;
+      if (e.intensity > cell.maxI) cell.maxI = e.intensity;
+      if (e.distance > cell.maxD) cell.maxD = e.distance;
+      cell.count++;
+    }
+  }
+
+  for (const cell of cells.values()) {
+    const inv = 1 / cell.count;
+    cTmp.setRGB(cell.sumR * inv, cell.sumG * inv, cell.sumB * inv);
+    // Slight intensity boost for multi-fixture bays, capped cleanly
+    const boost = Math.min(1.32, 1 + (cell.count - 1) * 0.08);
+    out.push({
+      x: cell.sumX * inv,
+      y: cell.sumY * inv,
+      z: cell.sumZ * inv,
+      colorHex: cTmp.getHex(),
+      intensity: cell.maxI * boost,
+      distance: cell.maxD,
+      decay: cell.decay,
+      stratum: cell.stratum,
+      seed: cell.seed,
+      isSodium: cell.isSodium,
+      isFlickerSign: cell.isFlickerSign,
+    });
+  }
+  return out;
+}
+
 export const DEFAULT_PART2_QUALITY: Part2QualityConfig = {
   lodBias: 0,
   texTileSize: 64,
@@ -236,6 +497,8 @@ interface PendingUpload {
   activeBuild: ActiveBucketBuild | null;
   /** recipes needed for this chunk (already loaded into memory) */
   recipes: Map<string, PlaceableRecipe>;
+  /** W34: clustered night-light emitters (attached on Ring-1 completion) */
+  emitters: Part2LightEmitter[];
 }
 
 export interface Part2Debug {
@@ -264,15 +527,21 @@ export interface Part2Debug {
   lodBias: number;
 }
 
-const _tmpColor = new THREE.Color();
 const _tmpMat4 = new THREE.Matrix4();
+
+/** W31 baked cache entry: worker result + recipes + W34 night-light emitters */
+interface BakedCacheEntry {
+  baked: BakedChunkResult;
+  recipes: Map<string, PlaceableRecipe>;
+  emitters: Part2LightEmitter[];
+}
 
 export class Part2Loader {
   private zones: Part2Zone[] = [];
   private readonly ownerByChunk = new Map<string, Part2Zone>();
   /** true-LRU cache of worker-baked chunk placements */
-  private readonly bakedCache = new Map<string, { baked: BakedChunkResult; recipes: Map<string, PlaceableRecipe> }>();
-  private readonly pendingChunks = new Map<string, Promise<{ baked: BakedChunkResult; recipes: Map<string, PlaceableRecipe> } | null>>();
+  private readonly bakedCache = new Map<string, BakedCacheEntry>();
+  private readonly pendingChunks = new Map<string, Promise<BakedCacheEntry | null>>();
   /** true-LRU ref-counted (recipeId|lod) geometry cache */
   private readonly geoCache = new Map<string, CachedRecipeGeo>();
   /** 5 ms frame-budgeted BatchedMesh upload queue */
@@ -463,6 +732,7 @@ export class Part2Loader {
       buildGroupInstOffset: 0,
       activeBuild: null,
       recipes: entry.recipes,
+      emitters: entry.emitters,
     });
     this.debug.uploadQueueDepth = this.uploadQueue.length;
     return true;
@@ -651,6 +921,10 @@ export class Part2Loader {
         this.uploadQueue.splice(jobIdx, 1);
         this.atlas.flushNow();
         attached++;
+        // W34 (ported): attach night-light emitters when a Ring-1 chunk goes live
+        if (job.ring === 1 && job.emitters.length > 0) {
+          job.parent.userData.part2Lights = job.emitters;
+        }
       } else {
         break;
       }
@@ -876,7 +1150,7 @@ export class Part2Loader {
   private async ensureChunk(
     i: number,
     j: number,
-  ): Promise<{ baked: BakedChunkResult; recipes: Map<string, PlaceableRecipe> } | null> {
+  ): Promise<BakedCacheEntry | null> {
     const key = part2ChunkKey(i, j);
     const hit = this.bakedCache.get(key);
     if (hit) {
@@ -960,7 +1234,8 @@ export class Part2Loader {
           for (let k = 0; k < this.bakeSamples.length; k++) sum += this.bakeSamples[k];
           this.debug.workerBakeAvgMs = Math.round((sum / this.bakeSamples.length) * 100) / 100;
 
-          const entry = { baked, recipes };
+          const emitters = this.extractChunkLights(valid, recipes);
+          const entry = { baked, recipes, emitters };
           this.bakedCache.set(key, entry);
           if (this.bakedCache.size > PLACEMENT_CACHE_MAX) {
             const oldest = this.bakedCache.keys().next().value as string | undefined;
@@ -1116,6 +1391,58 @@ export class Part2Loader {
     this.debug.texAtlasCapacity = st.maxLayers;
     this.debug.texAtlasVramMb = st.vramMb;
     this.debug.geoCacheSize = this.geoCache.size;
+  }
+
+  /**
+   * W34 (adapted to W31 architecture): Extract clustered world-space light
+   * emitters from a chunk's raw placements + loaded recipe map. Uses
+   * recipe.anchors.lightEmit transformed into world space, then spatially
+   * pools shop_interior (7 m) and bazaar_festive (9 m) emitters.
+   */
+  extractChunkLights(
+    placements: Part2Placement[],
+    recipes: Map<string, PlaceableRecipe>,
+  ): Part2LightEmitter[] {
+    const raw: Part2LightEmitter[] = [];
+    const specCache = new Map<string, RecipeLightSpec | null>();
+    for (let idx = 0; idx < placements.length; idx++) {
+      const pl = placements[idx];
+      let spec = specCache.get(pl.ref);
+      if (spec === undefined) {
+        const recipe = recipes.get(pl.ref);
+        spec = recipe ? classifyRecipeLight(recipe) : null;
+        specCache.set(pl.ref, spec);
+      }
+      if (!spec) continue;
+      const [ox, oy, oz] = spec.localOffset;
+      const rad = (pl.rotY ?? 0) * DEG;
+      const cs = Math.cos(rad);
+      const sn = Math.sin(rad);
+      const s = pl.scale ?? 1;
+      const sx = typeof s === "number" ? s : s[0];
+      const sy = typeof s === "number" ? s : s[1];
+      const sz = typeof s === "number" ? s : s[2];
+      const lx = ox * sx;
+      const ly = oy * sy;
+      const lz = oz * sz;
+      const wx = pl.pos[0] + lx * cs + lz * sn;
+      const wy = pl.pos[1] + ly;
+      const wz = pl.pos[2] - lx * sn + lz * cs;
+      raw.push({
+        x: wx,
+        y: wy,
+        z: wz,
+        colorHex: spec.colorHex,
+        intensity: spec.intensity,
+        distance: spec.distance,
+        decay: spec.decay,
+        stratum: spec.stratum,
+        seed: hashPos01(wx, wz),
+        isSodium: spec.isSodium,
+        isFlickerSign: spec.isFlickerSign,
+      });
+    }
+    return raw.length > 0 ? clusterEmitters(raw) : [];
   }
 
   dispose(): void {

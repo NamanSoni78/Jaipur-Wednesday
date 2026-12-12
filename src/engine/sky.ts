@@ -193,10 +193,10 @@ export const LOOK_PRESETS: {
       cloudDensity: 0.16,
     },
   ],
-  sun: { maxElevDeg: 58, moonElevDeg: 35, sunriseH: 6, sunsetH: 18.5 },
-  shadow: { boxHalfM: 130, farM: 1200, bias: -0.00035, normalBias: 0.02 },
-  bloom: { radius: 0.5, threshold: 0.9 },
-  gtao: { radius: 1.8, distanceExponent: 1.6, thickness: 1.1, blendIntensity: 0.65 },
+  sun: { maxElevDeg: 58, moonElevDeg: 35, sunriseH: 6, sunsetH: 18.75 },
+  shadow: { boxHalfM: 140, farM: 1180, bias: -0.00022, normalBias: 0.036 },
+  bloom: { radius: 0.52, threshold: 1.45 },
+  gtao: { radius: 1.45, distanceExponent: 1.75, thickness: 0.95, blendIntensity: 0.62 },
   envIntensity: 0.85,
   fogDensity: 0.00012,
 };
@@ -1709,15 +1709,16 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   sun.name = "sun";
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  const box = LOOK_PRESETS.shadow.boxHalfM;
-  sun.shadow.camera.left = -box;
-  sun.shadow.camera.right = box;
-  sun.shadow.camera.top = box;
-  sun.shadow.camera.bottom = -box;
-  sun.shadow.camera.near = 1;
+  let currentBoxHalfM = LOOK_PRESETS.shadow.boxHalfM;
+  sun.shadow.camera.left = -currentBoxHalfM;
+  sun.shadow.camera.right = currentBoxHalfM;
+  sun.shadow.camera.top = currentBoxHalfM;
+  sun.shadow.camera.bottom = -currentBoxHalfM;
+  sun.shadow.camera.near = 30;
   sun.shadow.camera.far = LOOK_PRESETS.shadow.farM;
   sun.shadow.bias = LOOK_PRESETS.shadow.bias;
   sun.shadow.normalBias = LOOK_PRESETS.shadow.normalBias;
+  sun.shadow.radius = 2.0;
   const sunTarget = new THREE.Object3D();
   scene.add(sunTarget);
   sun.target = sunTarget;
@@ -2076,11 +2077,16 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
 
     // Target ahead of the camera
     camera.getWorldDirection(sunAltitude);
-    const targetX = camera.position.x + sunAltitude.x * 120;
-    const targetZ = camera.position.z + sunAltitude.z * 120;
-    // Texel snapping in light space to stop shadow shimmer
+    // W34 (ported): adaptive look-ahead + golden-hour low-sun stretch so long
+    // building shadows stay inside the frustum without grazing-angle acne
+    const dir0 = state.sunDir;
+    const lookAhead = Math.min(currentBoxHalfM * 0.72, 115);
+    const lowSunStretch = !state.isNight ? smoothstep(0.42, 0.14, dir0.y) : 0;
+    const targetX = camera.position.x + sunAltitude.x * lookAhead + dir0.x * lowSunStretch * 28;
+    const targetZ = camera.position.z + sunAltitude.z * lookAhead + dir0.z * lowSunStretch * 28;
+    // Texel snapping in light space (active tier's boxHalfM) to stop shimmer
     const mapSize = sun.shadow.mapSize.x;
-    const worldUnitsPerTexel = (LOOK_PRESETS.shadow.boxHalfM * 2) / mapSize;
+    const worldUnitsPerTexel = (currentBoxHalfM * 2) / mapSize;
     const dir = state.sunDir;
     const up = Math.abs(dir.y) > 0.99 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
     const right = new THREE.Vector3().crossVectors(up, dir).normalize();
@@ -2095,7 +2101,13 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     const snappedY = right.y * rx + trueUp.y * ry;
     const snappedZ = right.z * rx + trueUp.z * ry;
     sunTarget.position.set(snappedX, snappedY, snappedZ);
-    sun.position.set(snappedX + dir.x * 600, snappedY + dir.y * 600, snappedZ + dir.z * 600);
+    const pullBack = 580 + lowSunStretch * 100;
+    sun.position.set(
+      snappedX + dir.x * pullBack,
+      snappedY + dir.y * pullBack,
+      snappedZ + dir.z * pullBack,
+    );
+    sun.shadow.camera.far = 980 + lowSunStretch * 200;
     sun.shadow.camera.updateProjectionMatrix();
   }
 
@@ -2114,6 +2126,16 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   }
 
   function setShadowMapSize(size: number) {
+    // W34: per-tier shadow frustum + bias + PCF radius calibration
+    currentBoxHalfM = size <= 1024 ? 115 : size >= 4096 ? 175 : 140;
+    sun.shadow.camera.left = -currentBoxHalfM;
+    sun.shadow.camera.right = currentBoxHalfM;
+    sun.shadow.camera.top = currentBoxHalfM;
+    sun.shadow.camera.bottom = -currentBoxHalfM;
+    sun.shadow.bias = size <= 1024 ? -0.00045 : size >= 4096 ? -0.00014 : -0.00022;
+    sun.shadow.normalBias = size <= 1024 ? 0.065 : size >= 4096 ? 0.020 : 0.036;
+    sun.shadow.radius = size <= 1024 ? 1.5 : size >= 4096 ? 2.2 : 2.0;
+    sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.mapSize.set(size, size);
     if (sun.shadow.map) {
       sun.shadow.map.dispose();

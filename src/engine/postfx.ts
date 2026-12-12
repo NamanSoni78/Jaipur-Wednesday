@@ -189,6 +189,22 @@ export function createPostFX(
       thickness: LOOK_PRESETS.gtao.thickness,
     });
     gtao.blendIntensity = 0.55;
+    // W34: Hide additive volumetric light cones/halos during GTAOPass depth/normal pass
+    // so transparent billboards never cast dark AO quad boxes onto streets or lamps.
+    const origGtaoRender = gtao.render.bind(gtao);
+    let cachedAtmoFx: THREE.Object3D | null = null;
+    gtao.render = (r, writeBuf, readBuf, deltaTime, maskActive) => {
+      if (!cachedAtmoFx) {
+        cachedAtmoFx = scene.getObjectByName("w34NightAtmosphereFX") ?? null;
+      }
+      const prevVis = cachedAtmoFx ? cachedAtmoFx.visible : false;
+      if (cachedAtmoFx) cachedAtmoFx.visible = false;
+      try {
+        origGtaoRender(r, writeBuf, readBuf, deltaTime, maskActive);
+      } finally {
+        if (cachedAtmoFx) cachedAtmoFx.visible = prevVis;
+      }
+    };
     composer.addPass(gtao);
   } catch (err) {
     console.warn("[postfx] GTAOPass unavailable, AO skipped:", (err as Error).message);
