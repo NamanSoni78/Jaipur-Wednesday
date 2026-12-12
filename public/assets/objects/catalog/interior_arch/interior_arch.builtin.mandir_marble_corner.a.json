@@ -24,8 +24,15 @@
     },
     {
       "color": "#cfa43a",
-      "roughness": 0.28,
-      "metalness": 0.9
+      "roughness": 0.3,
+      "metalness": 0.62
+    },
+    {
+      "color": "#ffbe55",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ffbe55",
+      "emissiveIntensity": 2.6
     }
   ],
   "parts": [
@@ -80,25 +87,68 @@
       ],
       "pos": [
         -0.09,
-        0.14,
+        0.16,
         -0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        -0.22,
+        0.09,
+        -0.1
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.04
+      ],
+      "pos": [
+        -0.1,
+        0.09,
+        -0.22
       ],
       "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.022,
-        0.015,
-        0.03
+        0.032,
+        0.018,
+        0.024
       ],
       "pos": [
         0.12,
-        0.055,
+        0.052,
         0.12
       ],
       "mat": 1,
       "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.018,
+        0.028
+      ],
+      "pos": [
+        0.12,
+        0.076,
+        0.12
+      ],
+      "mat": 2,
+      "seg": 6
     }
   ],
   "lod1": [
@@ -153,8 +203,36 @@
       ],
       "pos": [
         -0.09,
-        0.14,
+        0.16,
         -0.09
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.12,
+        0.28
+      ],
+      "pos": [
+        -0.22,
+        0.09,
+        -0.1
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.12,
+        0.04
+      ],
+      "pos": [
+        -0.1,
+        0.09,
+        -0.22
       ],
       "mat": 0
     }
@@ -211,11 +289,45 @@
       ],
       "pos": [
         -0.09,
-        0.14,
+        0.16,
         -0.09
       ],
       "mat": 0
     }
   ],
-  "notes": "60cm Makrana white marble corner pooja mandir platform with stepped deity pedestal."
+  "notes": "60cm Makrana white marble corner pooja mandir platform with stepped deity pedestal.",
+  "variants": [
+    {
+      "name": "makrana_ivory",
+      "partColors": [
+        "#f0eadf",
+        "#cfa43a",
+        "#ffbe55"
+      ]
+    },
+    {
+      "name": "jaipur_pink_marble",
+      "partColors": [
+        "#e2bebc",
+        "#cfa43a",
+        "#ffbe55"
+      ]
+    },
+    {
+      "name": "aravalli_buff",
+      "partColors": [
+        "#d6c3a5",
+        "#cfa43a",
+        "#ffbe55"
+      ]
+    },
+    {
+      "name": "kota_sage",
+      "partColors": [
+        "#a8b8ab",
+        "#cfa43a",
+        "#ffbe55"
+      ]
+    }
+  ]
 }

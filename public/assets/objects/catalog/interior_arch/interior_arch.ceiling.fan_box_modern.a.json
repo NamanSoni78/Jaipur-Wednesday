@@ -17,14 +17,14 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#e0e2e4",
-      "roughness": 0.35,
-      "metalness": 0.82
+      "roughness": 0.4,
+      "metalness": 0.48
     },
     {
       "tex": "samples/rust_metal_a",
-      "color": "#3a3d40",
+      "color": "#4c525a",
       "roughness": 0.68,
-      "metalness": 0.65
+      "metalness": 0.48
     }
   ],
   "parts": [
@@ -143,5 +143,35 @@
       0.0
     ]
   },
-  "notes": "Standard Indian RCC slab recessed circular fan-hook canopy box (17cm dia) with steel J-hook."
+  "notes": "Standard Indian RCC slab recessed circular fan-hook canopy box (17cm dia) with steel J-hook.",
+  "variants": [
+    {
+      "name": "red_oxide",
+      "partColors": [
+        "#8f4421",
+        "#4c525a"
+      ]
+    },
+    {
+      "name": "charcoal_steel",
+      "partColors": [
+        "#464c54",
+        "#4c525a"
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#6e757d",
+        "#4c525a"
+      ]
+    },
+    {
+      "name": "blue_primer",
+      "partColors": [
+        "#3d5a73",
+        "#4c525a"
+      ]
+    }
+  ]
 }

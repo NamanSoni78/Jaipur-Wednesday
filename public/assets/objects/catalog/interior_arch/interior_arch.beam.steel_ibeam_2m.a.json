@@ -18,15 +18,15 @@
   "materials": [
     {
       "tex": "samples/rust_metal_a",
-      "color": "#43474d",
-      "roughness": 0.68,
-      "metalness": 0.65
+      "color": "#b85634",
+      "roughness": 0.58,
+      "metalness": 0.22
     },
     {
       "tex": "samples/rust_metal_a",
-      "color": "#2f3236",
-      "roughness": 0.68,
-      "metalness": 0.65
+      "color": "#b85634",
+      "roughness": 0.58,
+      "metalness": 0.22
     }
   ],
   "parts": [
@@ -190,5 +190,35 @@
       "mat": 1
     }
   ],
-  "notes": "2m x 28cm exposed Indian RSJ steel I-beam with web stiffeners — ubiquitous in old Jaipur shops, cafes, and warehouses."
+  "notes": "2m x 28cm exposed Indian RSJ steel I-beam with web stiffeners \u2014 ubiquitous in old Jaipur shops, cafes, and warehouses.",
+  "variants": [
+    {
+      "name": "red_oxide",
+      "partColors": [
+        "#8f4421",
+        "#8f4421"
+      ]
+    },
+    {
+      "name": "charcoal_steel",
+      "partColors": [
+        "#464c54",
+        "#8f4421"
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        "#6e757d",
+        "#8f4421"
+      ]
+    },
+    {
+      "name": "blue_primer",
+      "partColors": [
+        "#3d5a73",
+        "#8f4421"
+      ]
+    }
+  ]
 }
