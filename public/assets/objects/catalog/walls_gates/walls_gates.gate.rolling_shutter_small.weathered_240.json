@@ -30,9 +30,10 @@
       "metalness": 0.68
     },
     {
-      "color": "#c89e34",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f0d47e",
+      "roughness": 0.32,
+      "metalness": 0.72,
+      "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
   "variants": [
@@ -40,7 +41,7 @@
       "name": "galvanized_grey",
       "partColors": [
         "#a8b0b6",
-        "#3a4654",
+        "#68788b",
         null
       ]
     },
@@ -48,7 +49,7 @@
       "name": "jaipur_blue",
       "partColors": [
         "#4c6c8e",
-        "#2c4664",
+        "#5578a1",
         null
       ]
     },
@@ -56,7 +57,7 @@
       "name": "heritage_green",
       "partColors": [
         "#4a6e54",
-        "#2e4a36",
+        "#587d62",
         null
       ]
     },
@@ -64,7 +65,7 @@
       "name": "terracotta_brown",
       "partColors": [
         "#8a5844",
-        "#5c3a2c",
+        "#966855",
         null
       ]
     },
@@ -190,9 +191,9 @@
     {
       "op": "box",
       "size": [
-        2.32,
+        2.3,
         2.1,
-        0.04
+        0.035
       ],
       "pos": [
         0,
@@ -203,7 +204,7 @@
       "uv": {
         "scale": [
           2,
-          3
+          4
         ]
       }
     }
@@ -214,7 +215,7 @@
       "size": [
         2.4,
         0.3,
-        0.26
+        0.28
       ],
       "pos": [
         0,
@@ -226,16 +227,22 @@
     {
       "op": "box",
       "size": [
-        2.4,
+        2.3,
         2.1,
-        0.04
+        0.035
       ],
       "pos": [
         0,
         1.05,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          4
+        ]
+      }
     }
   ],
   "notes": "Compact compound/garage rolling steel shutter (2.4m W x 2.40m H, weathered_240) with top drum hood box, guide channels, bottom pull bar, and padlock hasps."

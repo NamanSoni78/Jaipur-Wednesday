@@ -19,28 +19,29 @@
   "materials": [
     {
       "tex": "walls_gates/metal_sheet_painted_a",
-      "color": "#26282c",
+      "color": "#5f6267",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "walls_gates/gate_jaali_geo_cutout",
       "color": "#d8c49a",
-      "roughness": 0.4,
-      "metalness": 0.78,
+      "roughness": 0.42,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#d4a83e",
-      "roughness": 0.3,
-      "metalness": 0.92
+      "color": "#f0d47e",
+      "roughness": 0.32,
+      "metalness": 0.72,
+      "tex": "walls_gates/metal_brass_aged_a"
     },
     {
-      "color": "#ffefc8",
+      "color": "#f5dfa8",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#ffbe68",
+      "emissive": "#ffba58",
       "emissiveIntensity": 2.2
     }
   ],
@@ -48,8 +49,8 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#2b3036",
-        "#3a4046",
+        "#545a62",
+        "#687078",
         null,
         null
       ]
@@ -57,7 +58,7 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446e",
+        "#5075ae",
         "#365682",
         null,
         null
@@ -66,7 +67,7 @@
     {
       "name": "heritage_green",
       "partColors": [
-        "#2a4a36",
+        "#527d62",
         "#365c44",
         null,
         null
@@ -75,7 +76,7 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#6c2a28",
+        "#ab5250",
         "#7d3634",
         null,
         null
@@ -84,7 +85,7 @@
     {
       "name": "weathered_brown",
       "partColors": [
-        "#563c2e",
+        "#8e6b58",
         "#6a4c3a",
         null,
         null
@@ -182,8 +183,12 @@
       "mirror": "x",
       "uv": {
         "scale": [
-          2,
-          2
+          2.0,
+          2.0
+        ],
+        "offset": [
+          0,
+          0
         ]
       }
     },
@@ -326,90 +331,263 @@
       ],
       "seg": 12,
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.73,
+        0.06
+      ],
+      "pos": [
+        2.37,
+        1.365,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.05,
+        0.08
+      ],
+      "pos": [
+        0,
+        0.025,
+        0
+      ],
+      "mat": 0
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        4.8,
-        0.48,
-        0.06
-      ],
-      "pos": [
-        0,
-        0.32,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        4.8,
+        2.38,
         0.08,
         0.07
       ],
       "pos": [
-        0,
-        2.67,
+        -1.2,
+        0.1,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.38,
+        0.08,
+        0.07
+      ],
+      "pos": [
+        -1.2,
+        2.61,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.61,
+        0.07
+      ],
+      "pos": [
+        -2.35,
+        1.375,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.61,
+        0.07
+      ],
+      "pos": [
+        -0.045,
+        1.375,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.26,
+        0.42,
+        0.03
+      ],
+      "pos": [
+        -1.2,
+        0.35,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "plane",
       "size": [
-        4.64,
-        2.07
+        2.24,
+        2.03
+      ],
+      "pos": [
+        -1.2,
+        1.575,
+        0.012
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.04
       ],
       "pos": [
         0,
-        1.595,
+        1.54,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
         0
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          4,
-          2
-        ]
-      }
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.73,
+        0.06
+      ],
+      "pos": [
+        2.37,
+        1.365,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        4.8,
-        0.46,
+        2.38,
+        0.08,
+        0.07
+      ],
+      "pos": [
+        -1.2,
+        0.1,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.38,
+        0.08,
+        0.07
+      ],
+      "pos": [
+        -1.2,
+        2.61,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        2.61,
+        0.07
+      ],
+      "pos": [
+        -2.35,
+        1.375,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.61,
+        0.07
+      ],
+      "pos": [
+        -0.045,
+        1.375,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.26,
+        0.42,
+        0.03
+      ],
+      "pos": [
+        -1.2,
+        0.35,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.73,
         0.06
       ],
       "pos": [
-        0,
-        0.31,
+        2.37,
+        1.365,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        4.8,
-        2.19
-      ],
-      "pos": [
-        0,
-        1.635,
-        0
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          4,
-          2
-        ]
-      }
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "anchors": {

@@ -19,8 +19,8 @@
   "materials": [
     {
       "tex": "walls_gates/plaster_pink_fresh_a",
-      "color": "#f0c4cc",
-      "roughness": 0.89,
+      "color": "#ffffff",
+      "roughness": 0.9,
       "metalness": 0.0
     },
     {
@@ -36,9 +36,10 @@
       "metalness": 0.1
     },
     {
-      "color": "#c8a03c",
-      "roughness": 0.35,
-      "metalness": 0.85
+      "color": "#e8c464",
+      "roughness": 0.34,
+      "metalness": 0.68,
+      "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
   "variants": [
@@ -154,73 +155,60 @@
     {
       "op": "box",
       "size": [
-        0.5,
-        2.2,
-        0.5
+        0.58,
+        0.2,
+        0.58
       ],
       "pos": [
         0,
-        1.1,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.6,
         0.1,
-        0.6
-      ],
-      "pos": [
-        0,
-        2.25,
         0
       ],
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.3,
-        0.22
+        0.5,
+        2.0,
+        0.5
       ],
       "pos": [
         0,
-        1.48,
-        0.279
+        1.2,
+        0
       ],
-      "mat": 2
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.5,
-        2.2,
-        0.5
+        0.58,
+        0.2,
+        0.58
       ],
       "pos": [
         0,
-        1.1,
+        0.1,
         0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.6,
-        0.1,
-        0.6
+        0.5,
+        2.0,
+        0.5
       ],
       "pos": [
         0,
-        2.25,
+        1.2,
         0
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "notes": "Jaipur residential gate pillar with engraved granite/gold house-number plaque ('B-42 SHARMA NIWAS', 2.3m H, brass_trim)."

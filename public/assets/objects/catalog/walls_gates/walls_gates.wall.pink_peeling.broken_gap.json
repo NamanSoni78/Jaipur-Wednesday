@@ -20,19 +20,19 @@
   "materials": [
     {
       "tex": "walls_gates/plaster_pink_peeling_a",
-      "color": "#f0c8ce",
+      "color": "#ffffff",
       "roughness": 0.95,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#a8a094",
+      "color": "#d4ccc0",
       "roughness": 0.95,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/brick_red_jaipur_a",
-      "color": "#c8b0a2",
+      "color": "#dfd6c8",
       "roughness": 0.94,
       "metalness": 0.0
     }
@@ -41,33 +41,33 @@
     {
       "name": "peeling_pink",
       "partColors": [
-        "#d894a0",
-        null,
-        null
+        "#ffffff",
+        "#cec6ba",
+        "#e2d4c8"
       ]
     },
     {
       "name": "peeling_ochre",
       "partColors": [
-        "#cca060",
-        null,
-        null
+        "#ecd2c8",
+        "#c4b8aa",
+        "#d9cab3"
       ]
     },
     {
       "name": "peeling_teal",
       "partColors": [
-        "#688c8c",
-        null,
-        null
+        "#f4e0dc",
+        "#cbb596",
+        "#d9cab3"
       ]
     },
     {
       "name": "peeling_cream",
       "partColors": [
-        "#dad2c2",
-        null,
-        null
+        "#e2cfd0",
+        "#b6aea2",
+        "#c8b8a8"
       ]
     }
   ],
@@ -104,7 +104,17 @@
         1.06,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
@@ -261,21 +271,51 @@
         0.1,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        0.95,
-        1.8,
+        0.9,
+        1.72,
         0.23
       ],
       "pos": [
-        -1.025,
-        1.1,
+        -1.05,
+        1.06,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        1.05,
+        0.23
+      ],
+      "pos": [
+        -0.46,
+        0.725,
+        0
+      ],
+      "mat": 2
     },
     {
       "op": "box",
@@ -294,60 +334,90 @@
     {
       "op": "box",
       "size": [
-        0.92,
-        1.8,
+        0.88,
+        1.72,
         0.23
       ],
       "pos": [
-        1.04,
-        1.1,
+        1.06,
+        1.06,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.26,
+        0.92,
+        0.23
+      ],
+      "pos": [
+        0.49,
+        0.66,
+        0
+      ],
+      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.95,
-        2.0,
-        0.23
+        3.0,
+        0.2,
+        0.27
       ],
       "pos": [
-        -1.025,
-        1.0,
+        0,
+        0.1,
         0
       ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        0.92,
-        2.0,
+        0.9,
+        1.72,
         0.23
       ],
       "pos": [
-        1.04,
-        1.0,
+        -1.05,
+        1.06,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        1.13,
-        0.52,
+        0.88,
+        1.72,
         0.23
       ],
       "pos": [
-        0.0,
-        0.26,
+        1.06,
+        1.06,
         0
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "notes": "Damaged 3m boundary wall with collapsed central breach and scattered masonry rubble. Reference: vacant JDA plots and old inner-lane Jaipur compound walls."

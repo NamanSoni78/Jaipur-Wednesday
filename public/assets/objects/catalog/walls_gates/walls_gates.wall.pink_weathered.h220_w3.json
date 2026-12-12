@@ -20,19 +20,19 @@
   "materials": [
     {
       "tex": "walls_gates/plaster_pink_weathered_a",
-      "color": "#ecc0c8",
-      "roughness": 0.94,
+      "color": "#ffffff",
+      "roughness": 0.93,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#b8b0a4",
+      "color": "#d4ccc0",
       "roughness": 0.93,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_precast_a",
-      "color": "#b4aca0",
+      "color": "#dfd6c8",
       "roughness": 0.9,
       "metalness": 0.0
     }
@@ -41,41 +41,41 @@
     {
       "name": "faded_jaipur",
       "partColors": [
-        "#d99aa6",
-        null,
-        null
+        "#ffffff",
+        "#d8d0c4",
+        "#cfc7ba"
       ]
     },
     {
       "name": "dusty_rose",
       "partColors": [
-        "#c88490",
-        null,
-        null
+        "#f2dce0",
+        "#cfc5b8",
+        "#c7b08e"
       ]
     },
     {
       "name": "sun_ochre",
       "partColors": [
-        "#c89b56",
-        null,
-        null
+        "#eedcc4",
+        "#cbb596",
+        "#c7b08e"
       ]
     },
     {
       "name": "stained_cream",
       "partColors": [
-        "#d8d0be",
-        null,
-        null
+        "#eee4d4",
+        "#c8bfb0",
+        "#b8b0a4"
       ]
     },
     {
       "name": "indigo_wash",
       "partColors": [
-        "#5c6e8c",
-        null,
-        null
+        "#dcc6ca",
+        "#b8afa4",
+        "#b4aca0"
       ]
     }
   ],
@@ -129,8 +129,12 @@
       "mat": 0,
       "uv": {
         "scale": [
-          3,
-          2
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
         ]
       }
     },
@@ -173,6 +177,20 @@
           1
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.035,
+        0.28
+      ],
+      "pos": [
+        0,
+        2.085,
+        0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -211,27 +229,31 @@
       "mat": 0,
       "uv": {
         "scale": [
-          3,
-          2
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
         ]
       }
     },
     {
       "op": "box",
       "size": [
-        3.0,
-        0.08,
-        0.29
+        1.56,
+        0.36,
+        0.242
       ],
       "pos": [
-        0,
-        2.16,
+        0.36,
+        0.52,
         0
       ],
       "mat": 2,
       "uv": {
         "scale": [
-          3,
+          1,
           1
         ]
       }
@@ -242,19 +264,19 @@
       "op": "box",
       "size": [
         3.0,
-        2.12,
-        0.23
+        0.24,
+        0.27
       ],
       "pos": [
         0,
-        1.06,
+        0.12,
         0
       ],
-      "mat": 0,
+      "mat": 1,
       "uv": {
         "scale": [
           3,
-          2
+          1
         ]
       }
     },
@@ -262,15 +284,25 @@
       "op": "box",
       "size": [
         3.0,
-        0.08,
-        0.29
+        1.88,
+        0.23
       ],
       "pos": [
         0,
-        2.16,
+        1.18,
         0
       ],
-      "mat": 2
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     }
   ],
   "anchors": {

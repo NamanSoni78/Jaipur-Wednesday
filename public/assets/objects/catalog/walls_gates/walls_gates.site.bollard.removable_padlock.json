@@ -20,7 +20,7 @@
       "tex": "samples/paint_worn_a",
       "color": "#ffffff",
       "roughness": 0.5,
-      "metalness": 0.65
+      "metalness": 0.62
     },
     {
       "tex": "walls_gates/bollard_reflective_a",
@@ -54,7 +54,7 @@
     {
       "name": "charcoal",
       "partColors": [
-        "#383e44",
+        "#656d75",
         null
       ]
     }
@@ -108,26 +108,70 @@
     {
       "op": "cyl",
       "size": [
-        0.072,
-        0.081,
-        0.88
+        0.099,
+        0.1035,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0702,
+        0.0756,
+        0.76
       ],
       "pos": [
         0,
         0.44,
         0
       ],
-      "seg": 6,
+      "seg": 5,
       "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0684
+      ],
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.072,
-        0.081,
-        0.88
+        0.099,
+        0.1035,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0702,
+        0.0756,
+        0.76
       ],
       "pos": [
         0,

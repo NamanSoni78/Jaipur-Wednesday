@@ -19,22 +19,23 @@
   "materials": [
     {
       "tex": "walls_gates/metal_sheet_painted_a",
-      "color": "#2e483c",
-      "roughness": 0.8,
-      "metalness": 0.65
+      "color": "#587b6b",
+      "roughness": 0.54,
+      "metalness": 0.42
     },
     {
       "tex": "walls_gates/fence_railing_spears_cutout",
-      "color": "#2b3036",
+      "color": "#68707a",
       "roughness": 0.5,
-      "metalness": 0.72,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#c8a236",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f0d47e",
+      "roughness": 0.32,
+      "metalness": 0.72,
+      "tex": "walls_gates/metal_brass_aged_a"
     },
     {
       "tex": "samples/steel_brush_a",
@@ -47,8 +48,8 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#2b3036",
-        "#3a4046",
+        "#545a62",
+        "#687078",
         null,
         null
       ]
@@ -56,7 +57,7 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446e",
+        "#5075ae",
         "#365682",
         null,
         null
@@ -65,7 +66,7 @@
     {
       "name": "heritage_green",
       "partColors": [
-        "#2a4a36",
+        "#527d62",
         "#365c44",
         null,
         null
@@ -74,7 +75,7 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#6c2a28",
+        "#ab5250",
         "#7d3634",
         null,
         null
@@ -83,7 +84,7 @@
     {
       "name": "weathered_brown",
       "partColors": [
-        "#563c2e",
+        "#8e6b58",
         "#6a4c3a",
         null,
         null
@@ -271,52 +272,95 @@
     {
       "op": "box",
       "size": [
-        3.0,
-        1.064,
-        0.05
-      ],
-      "pos": [
-        0,
-        0.642,
-        0
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        3.0,
+        1.48,
         0.06,
         0.06
       ],
       "pos": [
-        0,
+        -0.75,
+        0.11,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.055,
+        0.06
+      ],
+      "pos": [
+        -0.75,
+        1.174,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.48,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        -0.75,
         1.85,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        2.88,
-        0.676
+        0.06,
+        1.82,
+        0.06
       ],
       "pos": [
-        0,
-        1.532,
+        -1.46,
+        0.99,
         0
       ],
-      "mat": 1,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.82,
+        0.06
+      ],
+      "pos": [
+        -0.035,
+        0.99,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        1.024,
+        0.025
+      ],
+      "pos": [
+        -0.75,
+        0.642,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x",
       "uv": {
         "scale": [
-          4,
+          2,
           1
         ]
       }
@@ -326,32 +370,35 @@
     {
       "op": "box",
       "size": [
-        3.0,
-        1.064,
-        0.05
+        1.48,
+        0.06,
+        0.06
       ],
       "pos": [
-        0,
+        -0.75,
+        0.11,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        1.024,
+        0.025
+      ],
+      "pos": [
+        -0.75,
         0.642,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        3.0,
-        0.676
-      ],
-      "pos": [
-        0,
-        1.532,
-        0
-      ],
-      "mat": 1,
+      "mat": 0,
+      "mirror": "x",
       "uv": {
         "scale": [
-          4,
+          2,
           1
         ]
       }

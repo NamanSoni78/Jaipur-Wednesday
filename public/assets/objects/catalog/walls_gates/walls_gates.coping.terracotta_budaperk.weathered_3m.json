@@ -19,13 +19,13 @@
   "materials": [
     {
       "tex": "walls_gates/terracotta_tile_a",
-      "color": "#d4a890",
-      "roughness": 0.88,
+      "color": "#ffffff",
+      "roughness": 0.76,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#b4aa9a",
+      "color": "#e8dfd0",
       "roughness": 0.92,
       "metalness": 0.0
     }
@@ -215,26 +215,132 @@
         0.025,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "cyl",
       "size": [
-        0.11,
-        0.11,
-        3.0
+        0.105,
+        0.12,
+        0.52
       ],
       "pos": [
-        0,
+        -1.25,
         0.125,
         0
       ],
       "rot": [
         0,
-        0,
+        1.8,
         90
       ],
-      "seg": 6,
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        -0.75,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        -1.5,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        -0.25,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        1.8,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        0.25,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        -1.5,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        0.75,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        1.8,
+        90
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        1.25,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        -1.5,
+        90
+      ],
+      "seg": 4,
       "mat": 0
     }
   ],
@@ -251,21 +357,139 @@
         0.025,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        3.0,
-        0.13,
-        0.22
+        0.105,
+        0.12,
+        0.52
       ],
       "pos": [
-        0,
-        0.115,
+        -1.25,
+        0.125,
         0
       ],
-      "mat": 0
+      "rot": [
+        0,
+        1.8,
+        90
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        -0.75,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        -1.5,
+        90
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        -0.25,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        1.8,
+        90
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        0.25,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        -1.5,
+        90
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        0.75,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        1.8,
+        90
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.105,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        1.25,
+        0.125,
+        0
+      ],
+      "rot": [
+        0,
+        -1.5,
+        90
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
     }
   ],
   "notes": "Authentic Rajasthani half-round terracotta budaperk clay ridge tiles laid in lime mortar (weathered_3m). Iconic coping on Jaipur bungalow & old-city boundary walls."

@@ -18,15 +18,15 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#2a2e34",
+      "color": "#646a72",
       "roughness": 0.48,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "walls_gates/gate_jaali_geo_cutout",
-      "color": "#383e44",
+      "color": "#656d75",
       "roughness": 0.48,
-      "metalness": 0.74,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -41,15 +41,15 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#282c30",
-        "#343a40",
+        "#62676c",
+        "#606870",
         null
       ]
     },
     {
       "name": "park_green",
       "partColors": [
-        "#284834",
+        "#507b60",
         "#345c44",
         null
       ]
@@ -57,7 +57,7 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446c",
+        "#5075ab",
         "#345684",
         null
       ]
@@ -65,7 +65,7 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#682a28",
+        "#a65250",
         "#7c3634",
         null
       ]
@@ -147,9 +147,38 @@
     {
       "op": "box",
       "size": [
-        2.0,
         0.05,
+        0.9,
         0.05
+      ],
+      "pos": [
+        -0.975,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.045,
+        0.045
       ],
       "pos": [
         0,
@@ -161,8 +190,8 @@
     {
       "op": "plane",
       "size": [
-        2.0,
-        0.82
+        1.92,
+        0.78
       ],
       "pos": [
         0,
@@ -180,10 +209,53 @@
   ],
   "lod2": [
     {
-      "op": "plane",
+      "op": "box",
+      "size": [
+        0.05,
+        0.9,
+        0.05
+      ],
+      "pos": [
+        -0.975,
+        0.45,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
       "size": [
         2.0,
-        0.9
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.045,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.875,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        0.78
       ],
       "pos": [
         0,

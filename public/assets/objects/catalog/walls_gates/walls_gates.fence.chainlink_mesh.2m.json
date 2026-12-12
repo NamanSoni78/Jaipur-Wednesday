@@ -139,25 +139,40 @@
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.05,
-        1.72,
-        0.05
+        0.03,
+        0.03,
+        1.72
       ],
       "pos": [
         -0.97,
         0.86,
         0
       ],
+      "seg": 4,
       "mat": 0,
       "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         2.0,
-        1.72
+        0.03,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.7,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.94,
+        1.66
       ],
       "pos": [
         0,
@@ -171,18 +186,49 @@
           4
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        -0.93,
+        0.05,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod2": [
     {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        1.72
+      ],
+      "pos": [
+        -0.97,
+        0.86,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
       "op": "plane",
       "size": [
-        2.0,
-        1.8
+        1.94,
+        1.66
       ],
       "pos": [
         0,
-        0.9,
+        0.86,
         0
       ],
       "mat": 1,
@@ -192,6 +238,21 @@
           4
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        -0.93,
+        0.05,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "notes": "Galvanized diamond chain-link perimeter fence (2m) on steel/concrete posts. Common around Jaipur JDA parks, schools, and empty plots."

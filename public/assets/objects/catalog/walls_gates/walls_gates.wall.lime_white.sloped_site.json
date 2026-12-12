@@ -40,41 +40,41 @@
     {
       "name": "chuna_white",
       "partColors": [
-        "#eee9dc",
-        null,
-        null
+        "#f6f2e8",
+        "#d4cbbd",
+        "#dfd3bc"
       ]
     },
     {
       "name": "warm_ivory",
       "partColors": [
-        "#e6dcc4",
-        null,
-        null
+        "#efe5d2",
+        "#cbb596",
+        "#c7b08e"
       ]
     },
     {
       "name": "pale_ochre",
       "partColors": [
-        "#dcc492",
-        null,
-        null
+        "#dce5da",
+        "#c2c9be",
+        "#b5c2b2"
       ]
     },
     {
       "name": "soft_jaipur",
       "partColors": [
-        "#e4b8c0",
-        null,
-        null
+        "#f2dce0",
+        "#d4c4c0",
+        "#dfd3bc"
       ]
     },
     {
       "name": "mint_lime",
       "partColors": [
-        "#c8dcd0",
-        null,
-        null
+        "#e6d8c2",
+        "#cbb596",
+        "#c7b08e"
       ]
     }
   ],
@@ -114,8 +114,12 @@
       "mat": 0,
       "uv": {
         "scale": [
-          3,
-          1
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
         ]
       }
     },
@@ -186,15 +190,15 @@
       "op": "box",
       "size": [
         3.0,
-        1.78,
-        0.23
+        0.22,
+        0.27
       ],
       "pos": [
         0,
-        0.89,
+        0.11,
         0
       ],
-      "mat": 0,
+      "mat": 1,
       "uv": {
         "scale": [
           3,
@@ -205,35 +209,26 @@
     {
       "op": "box",
       "size": [
-        1.5,
-        0.36,
+        3.0,
+        1.56,
         0.23
       ],
       "pos": [
-        0.75,
-        1.96,
+        0,
+        1.0,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        3.02,
-        0.09,
-        0.29000000000000004
-      ],
-      "pos": [
-        0,
-        2.08,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        10.5
-      ],
-      "mat": 2
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     }
   ],
   "lod2": [
@@ -241,34 +236,45 @@
       "op": "box",
       "size": [
         3.0,
-        1.82,
-        0.23
+        0.22,
+        0.27
       ],
       "pos": [
         0,
-        0.91,
+        0.11,
         0
       ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        3.02,
-        0.09,
-        0.29000000000000004
+        3.0,
+        1.56,
+        0.23
       ],
       "pos": [
         0,
-        2.08,
+        1.0,
         0
       ],
-      "rot": [
-        0,
-        0,
-        10.5
-      ],
-      "mat": 2
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     }
   ],
   "notes": "Sloped-site boundary wall (3m span, rising ~55cm with continuous 10.5-deg inclined coping). Reference: Jaipur hillside compounds around Nahargarh/Amer Road."

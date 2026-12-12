@@ -18,38 +18,48 @@
   ],
   "materials": [
     {
-      "color": "#282c30",
-      "roughness": 0.48,
-      "metalness": 0.85
+      "tex": "walls_gates/metal_sheet_painted_a",
+      "color": "#4c525a",
+      "roughness": 0.44,
+      "metalness": 0.56
     },
     {
-      "color": "#fff5d8",
-      "roughness": 0.15,
+      "color": "#f4dca8",
+      "roughness": 0.18,
       "metalness": 0.0,
-      "emissive": "#ffca78",
-      "emissiveIntensity": 2.8
+      "emissive": "#ffaa44",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "tex": "walls_gates/metal_brass_aged_a",
+      "color": "#e8c464",
+      "roughness": 0.32,
+      "metalness": 0.72
     }
   ],
   "variants": [
     {
       "name": "warm_amber",
       "partColors": [
-        null,
-        "#ffefc8"
+        "#4c525a",
+        "#f4dca8",
+        "#e8c464"
       ]
     },
     {
       "name": "cool_led",
       "partColors": [
-        null,
-        "#e2f0ff"
+        "#4c525a",
+        "#d6ecff",
+        "#d4b464"
       ]
     },
     {
       "name": "brass_warm",
       "partColors": [
-        "#c49a38",
-        "#ffdfa0"
+        "#e8c464",
+        "#f4dca8",
+        "#f0d072"
       ]
     }
   ],
@@ -57,73 +67,103 @@
     {
       "op": "cyl",
       "size": [
-        0.06,
-        0.1,
-        0.1
+        0.092,
+        0.112,
+        0.116
       ],
+      "seg": 10,
       "pos": [
         0,
-        0.05,
+        0.058,
         0
       ],
-      "seg": 8,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.082,
+        0.082,
+        0.025
+      ],
+      "seg": 10,
+      "pos": [
+        0,
+        0.126,
+        0
+      ],
+      "mat": 2
     },
     {
       "op": "sphere",
       "size": [
-        0.14
-      ],
-      "pos": [
-        0,
-        0.23,
-        0
+        0.132
       ],
       "seg": 10,
+      "pos": [
+        0,
+        0.248,
+        0
+      ],
       "mat": 1
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.18,
-        0.228,
-        0.18
+        0.092,
+        0.112,
+        0.116
       ],
+      "seg": 5,
       "pos": [
         0,
-        0.19,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.2,
-        0.05,
-        0.2
-      ],
-      "pos": [
-        0,
-        0.025,
+        0.058,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.132
+      ],
+      "seg": 5,
+      "pos": [
+        0,
+        0.248,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.18,
-        0.266,
-        0.18
+        0.092,
+        0.112,
+        0.116
       ],
+      "seg": 4,
       "pos": [
         0,
-        0.171,
+        0.058,
+        0
+      ],
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.132
+      ],
+      "seg": 4,
+      "pos": [
+        0,
+        0.248,
         0
       ],
       "mat": 1

@@ -40,41 +40,41 @@
     {
       "name": "chuna_white",
       "partColors": [
-        "#eee9dc",
-        null,
-        null
+        "#f6f2e8",
+        "#d4cbbd",
+        "#dfd3bc"
       ]
     },
     {
       "name": "warm_ivory",
       "partColors": [
-        "#e6dcc4",
-        null,
-        null
+        "#efe5d2",
+        "#cbb596",
+        "#c7b08e"
       ]
     },
     {
       "name": "pale_ochre",
       "partColors": [
-        "#dcc492",
-        null,
-        null
+        "#dce5da",
+        "#c2c9be",
+        "#b5c2b2"
       ]
     },
     {
       "name": "soft_jaipur",
       "partColors": [
-        "#e4b8c0",
-        null,
-        null
+        "#f2dce0",
+        "#d4c4c0",
+        "#dfd3bc"
       ]
     },
     {
       "name": "mint_lime",
       "partColors": [
-        "#c8dcd0",
-        null,
-        null
+        "#e6d8c2",
+        "#cbb596",
+        "#c7b08e"
       ]
     }
   ],
@@ -157,7 +157,17 @@
         -45,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
@@ -214,12 +224,26 @@
       "op": "box",
       "size": [
         0.46,
-        1.72,
+        0.2,
+        0.27
+      ],
+      "pos": [
+        -0.52,
+        0.1,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.52,
         0.23
       ],
       "pos": [
         -0.52,
-        0.86,
+        0.96,
         -0.26
       ],
       "mat": 0
@@ -228,12 +252,12 @@
       "op": "box",
       "size": [
         0.92,
-        1.72,
-        0.23
+        0.2,
+        0.27
       ],
       "pos": [
         0.04,
-        0.86,
+        0.1,
         0.02
       ],
       "rot": [
@@ -241,18 +265,18 @@
         -45,
         0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.94,
-        0.08,
-        0.29000000000000004
+        0.92,
+        1.52,
+        0.23
       ],
       "pos": [
         0.04,
-        1.76,
+        0.96,
         0.02
       ],
       "rot": [
@@ -260,7 +284,47 @@
         -45,
         0
       ],
-      "mat": 2
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        1.8
+      ],
+      "pos": [
+        -0.28,
+        0.9,
+        -0.26
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        1.8
+      ],
+      "pos": [
+        0.36,
+        0.9,
+        0.3
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
@@ -268,12 +332,26 @@
       "op": "box",
       "size": [
         0.46,
-        1.8,
+        0.2,
+        0.27
+      ],
+      "pos": [
+        -0.52,
+        0.1,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.52,
         0.23
       ],
       "pos": [
         -0.52,
-        0.9,
+        0.96,
         -0.26
       ],
       "mat": 0
@@ -282,12 +360,12 @@
       "op": "box",
       "size": [
         0.92,
-        1.8,
+        1.52,
         0.23
       ],
       "pos": [
         0.04,
-        0.9,
+        0.96,
         0.02
       ],
       "rot": [
@@ -295,7 +373,49 @@
         -45,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        1.8
+      ],
+      "pos": [
+        -0.28,
+        0.9,
+        -0.26
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        1.8
+      ],
+      "pos": [
+        0.36,
+        0.9,
+        0.3
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
     }
   ],
   "notes": "45-degree chamfered corner boundary wall module (1.8m tall). Reference: Jaipur JDA corner plots have mandatory 45-deg splayed boundary corners for road sightlines. Includes mitered piers, plinth, and coping."

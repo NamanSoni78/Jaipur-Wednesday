@@ -24,7 +24,7 @@
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#9e988e",
+      "color": "#d4ccc0",
       "roughness": 0.92,
       "metalness": 0.0
     }
@@ -134,18 +134,44 @@
         0.0175,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         2.0,
-        0.08,
+        0.065,
         0.34
       ],
       "pos": [
         0,
-        0.075,
+        0.0675,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.015,
+        0.3
+      ],
+      "pos": [
+        0,
+        0.1075,
         0
       ],
       "mat": 0,
@@ -162,15 +188,41 @@
       "op": "box",
       "size": [
         2.0,
-        0.11,
+        0.035,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.0175,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.065,
         0.34
       ],
       "pos": [
         0,
-        0.055,
+        0.0675,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     }
   ],
   "notes": "Precast/cast-in-situ flat RCC wall coping (2m) with recessed underside drip-groove bed. Fits 230mm Indian brick compound walls."

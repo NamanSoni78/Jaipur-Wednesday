@@ -18,22 +18,23 @@
   "materials": [
     {
       "tex": "walls_gates/metal_sheet_painted_a",
-      "color": "#2d343a",
+      "color": "#566068",
       "roughness": 0.5,
-      "metalness": 0.68
+      "metalness": 0.42
     },
     {
       "tex": "walls_gates/fence_railing_spears_cutout",
-      "color": "#3c4248",
+      "color": "#6b737b",
       "roughness": 0.48,
-      "metalness": 0.72,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#c8a236",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f0d47e",
+      "roughness": 0.32,
+      "metalness": 0.72,
+      "tex": "walls_gates/metal_brass_aged_a"
     },
     {
       "tex": "walls_gates/sign_no_parking_a",
@@ -46,8 +47,8 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#2b3036",
-        "#3a4046",
+        "#545a62",
+        "#687078",
         null,
         null
       ]
@@ -55,7 +56,7 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446e",
+        "#5075ae",
         "#365682",
         null,
         null
@@ -64,7 +65,7 @@
     {
       "name": "heritage_green",
       "partColors": [
-        "#2a4a36",
+        "#527d62",
         "#365c44",
         null,
         null
@@ -73,7 +74,7 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#6c2a28",
+        "#ab5250",
         "#7d3634",
         null,
         null
@@ -82,7 +83,7 @@
     {
       "name": "weathered_brown",
       "partColors": [
-        "#563c2e",
+        "#8e6b58",
         "#6a4c3a",
         null,
         null
@@ -180,23 +181,24 @@
           1
         ]
       }
-    }
-  ],
-  "lod1": [
+    },
     {
       "op": "box",
       "size": [
-        1.0,
-        0.06,
-        0.055
+        0.05,
+        1.83,
+        0.05
       ],
       "pos": [
-        0,
-        1.81,
+        -0.475,
+        0.915,
         0
       ],
-      "mat": 0
-    },
+      "mat": 0,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
     {
       "op": "box",
       "size": [
@@ -213,32 +215,112 @@
       "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.92,
-        1.69
+        1.0,
+        0.055,
+        0.055
       ],
       "pos": [
         0,
-        0.925,
+        0.09,
         0
       ],
-      "mat": 1
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.055,
+        0.055
+      ],
+      "pos": [
+        0,
+        1.81,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.9,
+        1.65
+      ],
+      "pos": [
+        0,
+        0.935,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.83,
+        0.05
+      ],
+      "pos": [
+        -0.475,
+        0.915,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "lod2": [
     {
-      "op": "plane",
+      "op": "box",
+      "size": [
+        0.055,
+        1.79,
+        0.055
+      ],
+      "pos": [
+        -0.47,
+        0.945,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
       "size": [
         1.0,
-        1.77
+        0.055,
+        0.055
       ],
       "pos": [
         0,
-        0.925,
+        1.81,
         0
       ],
-      "mat": 1
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.83,
+        0.05
+      ],
+      "pos": [
+        -0.475,
+        0.915,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "anchors": {

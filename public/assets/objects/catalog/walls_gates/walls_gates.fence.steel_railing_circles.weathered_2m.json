@@ -20,36 +20,37 @@
     {
       "tex": "samples/rust_metal_a",
       "color": "#644434",
-      "roughness": 0.78,
-      "metalness": 0.74
+      "roughness": 0.54,
+      "metalness": 0.56
     },
     {
       "tex": "walls_gates/fence_railing_circles_cutout",
-      "color": "#343a40",
+      "color": "#606870",
       "roughness": 0.46,
-      "metalness": 0.76,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#c89e34",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f0d47e",
+      "roughness": 0.32,
+      "metalness": 0.72,
+      "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
   "variants": [
     {
       "name": "charcoal_black",
       "partColors": [
-        "#282c30",
-        "#343a40",
+        "#62676c",
+        "#606870",
         null
       ]
     },
     {
       "name": "park_green",
       "partColors": [
-        "#284834",
+        "#507b60",
         "#345c44",
         null
       ]
@@ -57,7 +58,7 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446c",
+        "#5075ab",
         "#345684",
         null
       ]
@@ -65,7 +66,7 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#682a28",
+        "#a65250",
         "#7c3634",
         null
       ]
@@ -174,14 +175,42 @@
       "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         2.0,
-        1.25
+        0.045,
+        0.045
       ],
       "pos": [
         0,
-        0.675,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.32,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        1.21
+      ],
+      "pos": [
+        0,
+        0.705,
         0
       ],
       "mat": 1,
@@ -195,14 +224,57 @@
   ],
   "lod2": [
     {
-      "op": "plane",
+      "op": "box",
+      "size": [
+        0.055,
+        1.35,
+        0.055
+      ],
+      "pos": [
+        -0.972,
+        0.675,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
       "size": [
         2.0,
-        1.35
+        0.045,
+        0.045
       ],
       "pos": [
         0,
-        0.675,
+        0.1,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.32,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        1.21
+      ],
+      "pos": [
+        0,
+        0.705,
         0
       ],
       "mat": 1,

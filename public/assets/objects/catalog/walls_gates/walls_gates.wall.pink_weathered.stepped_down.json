@@ -19,19 +19,19 @@
   "materials": [
     {
       "tex": "walls_gates/plaster_pink_weathered_a",
-      "color": "#ecc0c8",
-      "roughness": 0.94,
+      "color": "#ffffff",
+      "roughness": 0.93,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#b8b0a4",
+      "color": "#d4ccc0",
       "roughness": 0.93,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_precast_a",
-      "color": "#b4aca0",
+      "color": "#dfd6c8",
       "roughness": 0.9,
       "metalness": 0.0
     }
@@ -40,41 +40,41 @@
     {
       "name": "faded_jaipur",
       "partColors": [
-        "#d99aa6",
-        null,
-        null
+        "#ffffff",
+        "#d8d0c4",
+        "#cfc7ba"
       ]
     },
     {
       "name": "dusty_rose",
       "partColors": [
-        "#c88490",
-        null,
-        null
+        "#f2dce0",
+        "#cfc5b8",
+        "#c7b08e"
       ]
     },
     {
       "name": "sun_ochre",
       "partColors": [
-        "#c89b56",
-        null,
-        null
+        "#eedcc4",
+        "#cbb596",
+        "#c7b08e"
       ]
     },
     {
       "name": "stained_cream",
       "partColors": [
-        "#d8d0be",
-        null,
-        null
+        "#eee4d4",
+        "#c8bfb0",
+        "#b8b0a4"
       ]
     },
     {
       "name": "indigo_wash",
       "partColors": [
-        "#5c6e8c",
-        null,
-        null
+        "#dcc6ca",
+        "#b8afa4",
+        "#b4aca0"
       ]
     }
   ],
@@ -111,7 +111,17 @@
         1.31,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
@@ -139,7 +149,17 @@
         1.135,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
@@ -167,7 +187,17 @@
         0.96,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
@@ -188,88 +218,188 @@
     {
       "op": "box",
       "size": [
-        1.0,
-        2.5,
-        0.23
+        3.0,
+        0.2,
+        0.27
       ],
       "pos": [
-        -1.0,
-        1.25,
+        0,
+        0.1,
         0
       ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         1.0,
-        2.15,
+        2.22,
+        0.23
+      ],
+      "pos": [
+        -1.0,
+        1.31,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.87,
         0.23
       ],
       "pos": [
         0.0,
-        1.075,
+        1.135,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         1.0,
-        1.8,
+        1.52,
         0.23
       ],
       "pos": [
         1.0,
-        0.9,
+        0.96,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.08,
-        0.29000000000000004
-      ],
-      "pos": [
-        -1.0,
-        2.46,
-        0
-      ],
-      "mat": 2
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.5,
-        2.5,
-        0.23
+        3.0,
+        0.2,
+        0.27
       ],
       "pos": [
-        -0.75,
-        1.25,
+        0,
+        0.1,
         0
       ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        1.5,
-        1.95,
+        1.0,
+        2.22,
         0.23
       ],
       "pos": [
-        0.75,
-        0.975,
+        -1.0,
+        1.31,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.87,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        1.135,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        1.52,
+        0.23
+      ],
+      "pos": [
+        1.0,
+        0.96,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     }
   ],
   "notes": "3-tier stepped-down boundary wall descending 2.5m -> 2.15m -> 1.8m across 3m for sloped Jaipur sites and driveway transitions."

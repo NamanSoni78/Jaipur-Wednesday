@@ -19,29 +19,30 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#3a4650",
+      "color": "#687886",
       "roughness": 0.52,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "walls_gates/gate_collapsible_cutout",
-      "color": "#48545e",
+      "color": "#5c6a76",
       "roughness": 0.52,
-      "metalness": 0.75,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#c89e34",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f0d47e",
+      "roughness": 0.32,
+      "metalness": 0.72,
+      "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
   "variants": [
     {
       "name": "slate_grey",
       "partColors": [
-        "#3a4650",
+        "#687886",
         "#48545e",
         null
       ]
@@ -49,7 +50,7 @@
     {
       "name": "forest_green",
       "partColors": [
-        "#2a4a38",
+        "#527d65",
         "#365c46",
         null
       ]
@@ -57,7 +58,7 @@
     {
       "name": "oxide_red",
       "partColors": [
-        "#70302c",
+        "#b15a55",
         "#823c36",
         null
       ]
@@ -168,12 +169,12 @@
       "op": "box",
       "size": [
         2.0,
-        0.06,
+        0.055,
         0.08
       ],
       "pos": [
         0,
-        0.03,
+        0.0275,
         0
       ],
       "mat": 0
@@ -182,15 +183,30 @@
       "op": "box",
       "size": [
         2.0,
-        0.06,
+        0.065,
         0.08
       ],
       "pos": [
         0,
-        2.12,
+        2.1175,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.05,
+        0.08
+      ],
+      "pos": [
+        -0.975,
+        1.075,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "plane",
@@ -206,31 +222,83 @@
       "mat": 1,
       "uv": {
         "scale": [
-          2,
+          4,
           3
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.03,
+        0.05
+      ],
+      "pos": [
+        0.96,
+        1.075,
+        0
+      ],
+      "mat": 0
     }
   ],
   "lod2": [
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.92,
-        2.07
+        2.0,
+        0.055,
+        0.08
       ],
       "pos": [
-        0.0,
+        0,
+        0.0275,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.065,
+        0.08
+      ],
+      "pos": [
+        0,
+        2.1175,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        2.05,
+        0.08
+      ],
+      "pos": [
+        -0.975,
         1.075,
         0
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2,
-          3
-        ]
-      }
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.03,
+        0.05
+      ],
+      "pos": [
+        0.96,
+        1.075,
+        0
+      ],
+      "mat": 0
     }
   ],
   "notes": "Classic Indian scissor-lattice collapsible steel security grill gate (2.0m W x 2.15m H, closed_200) in top/bottom U-channels with brass padlock."

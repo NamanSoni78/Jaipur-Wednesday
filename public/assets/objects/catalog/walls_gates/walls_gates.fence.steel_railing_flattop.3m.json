@@ -19,15 +19,15 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#2d3238",
+      "color": "#565d65",
       "roughness": 0.45,
-      "metalness": 0.75
+      "metalness": 0.42
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#b8c0c6",
-      "roughness": 0.3,
-      "metalness": 0.88
+      "roughness": 0.42,
+      "metalness": 0.56
     },
     {
       "tex": "walls_gates/concrete_precast_a",
@@ -40,15 +40,15 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#282c30",
-        "#343a40",
+        "#62676c",
+        "#606870",
         null
       ]
     },
     {
       "name": "park_green",
       "partColors": [
-        "#284834",
+        "#507b60",
         "#345c44",
         null
       ]
@@ -56,7 +56,7 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446c",
+        "#5075ab",
         "#345684",
         null
       ]
@@ -64,7 +64,7 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#682a28",
+        "#a65250",
         "#7c3634",
         null
       ]
@@ -325,21 +325,7 @@
       "op": "box",
       "size": [
         3.0,
-        0.05,
-        0.04
-      ],
-      "pos": [
-        0,
-        0.575,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        3.0,
-        0.05,
+        0.04,
         0.04
       ],
       "pos": [
@@ -354,13 +340,28 @@
     {
       "op": "box",
       "size": [
+        0.055,
+        1.15,
+        0.055
+      ],
+      "pos": [
+        -1.472,
+        0.575,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
         3.0,
-        0.06,
+        0.05,
         0.06
       ],
       "pos": [
         0,
-        1.12,
+        1.125,
         0
       ],
       "mat": 1
@@ -369,7 +370,7 @@
       "op": "box",
       "size": [
         3.0,
-        0.06,
+        0.04,
         0.04
       ],
       "pos": [
@@ -378,21 +379,6 @@
         0
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.06,
-        1.15,
-        0.06
-      ],
-      "pos": [
-        -1.47,
-        0.575,
-        0
-      ],
-      "mat": 0,
-      "mirror": "x"
     }
   ],
   "notes": "Modern flat-top tubular/slat steel perimeter railing (3m) with brushed stainless top handrail. Common along Malviya Nagar & C-Scheme residences."

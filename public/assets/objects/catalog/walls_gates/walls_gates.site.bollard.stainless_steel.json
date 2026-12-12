@@ -20,7 +20,7 @@
       "tex": "samples/steel_brush_a",
       "color": "#ffffff",
       "roughness": 0.3,
-      "metalness": 0.85
+      "metalness": 0.62
     },
     {
       "tex": "walls_gates/bollard_reflective_a",
@@ -54,7 +54,7 @@
     {
       "name": "charcoal",
       "partColors": [
-        "#383e44",
+        "#656d75",
         null
       ]
     }
@@ -108,26 +108,70 @@
     {
       "op": "cyl",
       "size": [
-        0.056,
-        0.063,
-        0.9
+        0.077,
+        0.0805,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0546,
+        0.0588,
+        0.78
       ],
       "pos": [
         0,
         0.45,
         0
       ],
-      "seg": 6,
+      "seg": 5,
       "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0532
+      ],
+      "pos": [
+        0,
+        0.84,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.056,
-        0.063,
-        0.9
+        0.077,
+        0.0805,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0546,
+        0.0588,
+        0.78
       ],
       "pos": [
         0,

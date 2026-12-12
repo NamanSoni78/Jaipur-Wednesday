@@ -19,8 +19,8 @@
   "materials": [
     {
       "tex": "walls_gates/concrete_precast_a",
-      "color": "#dcd8d0",
-      "roughness": 0.88,
+      "color": "#dedad2",
+      "roughness": 0.89,
       "metalness": 0.0
     },
     {
@@ -149,7 +149,17 @@
         -45,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
@@ -206,12 +216,26 @@
       "op": "box",
       "size": [
         0.46,
-        2.12,
+        0.2,
+        0.18
+      ],
+      "pos": [
+        -0.52,
+        0.1,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.92,
         0.14
       ],
       "pos": [
         -0.52,
-        1.06,
+        1.16,
         -0.26
       ],
       "mat": 0
@@ -220,12 +244,12 @@
       "op": "box",
       "size": [
         0.92,
-        2.12,
-        0.14
+        0.2,
+        0.18
       ],
       "pos": [
         0.04,
-        1.06,
+        0.1,
         0.02
       ],
       "rot": [
@@ -233,18 +257,18 @@
         -45,
         0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.94,
-        0.08,
-        0.2
+        0.92,
+        1.92,
+        0.14
       ],
       "pos": [
         0.04,
-        2.16,
+        1.16,
         0.02
       ],
       "rot": [
@@ -252,7 +276,47 @@
         -45,
         0
       ],
-      "mat": 2
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        2.2
+      ],
+      "pos": [
+        -0.28,
+        1.1,
+        -0.26
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        2.2
+      ],
+      "pos": [
+        0.36,
+        1.1,
+        0.3
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
@@ -260,12 +324,26 @@
       "op": "box",
       "size": [
         0.46,
-        2.2,
+        0.2,
+        0.18
+      ],
+      "pos": [
+        -0.52,
+        0.1,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.92,
         0.14
       ],
       "pos": [
         -0.52,
-        1.1,
+        1.16,
         -0.26
       ],
       "mat": 0
@@ -274,12 +352,12 @@
       "op": "box",
       "size": [
         0.92,
-        2.2,
+        1.92,
         0.14
       ],
       "pos": [
         0.04,
-        1.1,
+        1.16,
         0.02
       ],
       "rot": [
@@ -287,7 +365,49 @@
         -45,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        2.2
+      ],
+      "pos": [
+        -0.28,
+        1.1,
+        -0.26
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        2.2
+      ],
+      "pos": [
+        0.36,
+        1.1,
+        0.3
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
     }
   ],
   "notes": "45-degree chamfered corner boundary wall module (2.2m tall). Reference: Jaipur JDA corner plots have mandatory 45-deg splayed boundary corners for road sightlines. Includes mitered piers, plinth, and coping."

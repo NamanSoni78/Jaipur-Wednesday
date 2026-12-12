@@ -19,37 +19,38 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#24282e",
+      "color": "#5c626a",
       "roughness": 0.46,
-      "metalness": 0.74
+      "metalness": 0.42
     },
     {
       "tex": "walls_gates/fence_railing_circles_cutout",
-      "color": "#343a40",
+      "color": "#606870",
       "roughness": 0.46,
-      "metalness": 0.76,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#c89e34",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f0d47e",
+      "roughness": 0.32,
+      "metalness": 0.72,
+      "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
   "variants": [
     {
       "name": "charcoal_black",
       "partColors": [
-        "#282c30",
-        "#343a40",
+        "#62676c",
+        "#606870",
         null
       ]
     },
     {
       "name": "park_green",
       "partColors": [
-        "#284834",
+        "#507b60",
         "#345c44",
         null
       ]
@@ -57,7 +58,7 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446c",
+        "#5075ab",
         "#345684",
         null
       ]
@@ -65,7 +66,7 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#682a28",
+        "#a65250",
         "#7c3634",
         null
       ]
@@ -153,10 +154,24 @@
   ],
   "lod1": [
     {
+      "op": "box",
+      "size": [
+        0.06,
+        1.35,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.675,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
       "op": "plane",
       "size": [
-        1.06,
-        1.35
+        1.04,
+        1.23
       ],
       "pos": [
         0,
@@ -174,8 +189,8 @@
     {
       "op": "plane",
       "size": [
-        1.06,
-        1.35
+        1.04,
+        1.23
       ],
       "pos": [
         -0.52,
@@ -198,10 +213,24 @@
   ],
   "lod2": [
     {
+      "op": "box",
+      "size": [
+        0.06,
+        1.35,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.675,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
       "op": "plane",
       "size": [
-        1.06,
-        1.35
+        1.04,
+        1.23
       ],
       "pos": [
         0,
@@ -219,8 +248,8 @@
     {
       "op": "plane",
       "size": [
-        1.06,
-        1.35
+        1.04,
+        1.23
       ],
       "pos": [
         -0.52,

@@ -18,21 +18,22 @@
   ],
   "materials": [
     {
-      "tex": "samples/teak_panel_a",
+      "tex": "walls_gates/wood_carved_haveli_a",
       "color": "#ffffff",
-      "roughness": 0.78,
+      "roughness": 0.74,
       "metalness": 0.0
     },
     {
-      "tex": "samples/teak_panel_b",
-      "color": "#6e462c",
-      "roughness": 0.72,
+      "tex": "walls_gates/wood_carved_haveli_a",
+      "color": "#c8a88e",
+      "roughness": 0.74,
       "metalness": 0.0
     },
     {
-      "color": "#c89e32",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f0d47e",
+      "roughness": 0.32,
+      "metalness": 0.72,
+      "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
   "variants": [
@@ -370,19 +371,20 @@
     {
       "op": "box",
       "size": [
-        3.2,
-        2.36,
-        0.08
+        1.58,
+        2.34,
+        0.07
       ],
       "pos": [
-        0,
+        -0.8,
         1.2,
         0
       ],
       "mat": 0,
+      "mirror": "x",
       "uv": {
         "scale": [
-          3,
+          2,
           2
         ]
       }
@@ -390,49 +392,67 @@
     {
       "op": "box",
       "size": [
-        3.2,
-        0.14,
-        0.11
+        0.11,
+        2.36,
+        0.1
       ],
       "pos": [
-        0,
-        2.31,
+        -1.535,
+        1.2,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.24,
-        0.05,
-        0.04
+        0.09,
+        2.36,
+        0.1
       ],
       "pos": [
-        0,
-        1.12,
-        0.06
+        -0.055,
+        1.2,
+        0
       ],
-      "mat": 2
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.14,
+        0.11
+      ],
+      "pos": [
+        -0.8,
+        2.31,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        3.2,
-        2.36,
-        0.09
+        1.58,
+        2.34,
+        0.07
       ],
       "pos": [
-        0,
+        -0.8,
         1.2,
         0
       ],
       "mat": 0,
+      "mirror": "x",
       "uv": {
         "scale": [
-          3,
+          2,
           2
         ]
       }

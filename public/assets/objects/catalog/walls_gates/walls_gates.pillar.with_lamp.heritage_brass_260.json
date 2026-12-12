@@ -19,8 +19,8 @@
   "materials": [
     {
       "tex": "walls_gates/plaster_pink_fresh_a",
-      "color": "#f0c2ca",
-      "roughness": 0.88,
+      "color": "#ffffff",
+      "roughness": 0.9,
       "metalness": 0.0
     },
     {
@@ -30,16 +30,17 @@
       "metalness": 0.0
     },
     {
-      "color": "#b89038",
-      "roughness": 0.35,
-      "metalness": 0.85
+      "color": "#e8c464",
+      "roughness": 0.34,
+      "metalness": 0.68,
+      "tex": "walls_gates/metal_brass_aged_a"
     },
     {
-      "color": "#fff5d8",
+      "color": "#f2d8a8",
       "roughness": 0.15,
       "metalness": 0.0,
-      "emissive": "#ffca78",
-      "emissiveIntensity": 2.8
+      "emissive": "#ffaa44",
+      "emissiveIntensity": 2.2
     }
   ],
   "variants": [
@@ -206,27 +207,13 @@
     {
       "op": "box",
       "size": [
-        0.52,
-        2.18,
-        0.52
+        0.6,
+        0.2,
+        0.6
       ],
       "pos": [
         0,
-        1.09,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.62,
-        0.08,
-        0.62
-      ],
-      "pos": [
-        0,
-        2.14,
+        0.1,
         0
       ],
       "mat": 1
@@ -234,46 +221,46 @@
     {
       "op": "box",
       "size": [
-        0.22,
-        0.24,
-        0.22
+        0.52,
+        1.9,
+        0.52
       ],
       "pos": [
         0,
-        2.38,
+        1.15,
         0
       ],
-      "mat": 3
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.52,
-        2.18,
-        0.52
+        0.6,
+        0.2,
+        0.6
       ],
       "pos": [
         0,
-        1.09,
+        0.1,
         0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.22,
-        0.24,
-        0.22
+        0.52,
+        1.9,
+        0.52
       ],
       "pos": [
         0,
-        2.36,
+        1.15,
         0
       ],
-      "mat": 3
+      "mat": 0
     }
   ],
   "anchors": {

@@ -19,15 +19,15 @@
   "materials": [
     {
       "tex": "walls_gates/metal_sheet_painted_a",
-      "color": "#2e343a",
+      "color": "#586068",
       "roughness": 0.48,
-      "metalness": 0.68
+      "metalness": 0.42
     },
     {
       "tex": "walls_gates/fence_railing_circles_cutout",
-      "color": "#3c4248",
+      "color": "#6b737b",
       "roughness": 0.48,
-      "metalness": 0.72,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -48,8 +48,8 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#2b3036",
-        "#3a4046",
+        "#545a62",
+        "#687078",
         null,
         null
       ]
@@ -57,7 +57,7 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446e",
+        "#5075ae",
         "#365682",
         null,
         null
@@ -66,7 +66,7 @@
     {
       "name": "heritage_green",
       "partColors": [
-        "#2a4a36",
+        "#527d62",
         "#365c44",
         null,
         null
@@ -75,7 +75,7 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#6c2a28",
+        "#ab5250",
         "#7d3634",
         null,
         null
@@ -84,7 +84,7 @@
     {
       "name": "weathered_brown",
       "partColors": [
-        "#563c2e",
+        "#8e6b58",
         "#6a4c3a",
         null,
         null
@@ -289,12 +289,12 @@
       "op": "box",
       "size": [
         4.2,
-        0.04,
+        0.035,
         0.09
       ],
       "pos": [
         0,
-        0.02,
+        0.0175,
         0
       ],
       "mat": 2
@@ -308,26 +308,41 @@
       ],
       "pos": [
         0.0,
+        0.13,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        4.1,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.0,
         2.05,
         0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        4.1,
-        1.9
+        3.98,
+        1.092,
+        0.03
       ],
       "pos": [
         0.0,
-        1.09,
+        0.716,
         0
       ],
-      "mat": 1,
+      "mat": 0,
       "uv": {
         "scale": [
-          4,
+          3,
           1
         ]
       }
@@ -338,31 +353,32 @@
       "op": "box",
       "size": [
         4.2,
-        0.04,
+        0.035,
         0.09
       ],
       "pos": [
         0,
-        0.02,
+        0.0175,
         0
       ],
       "mat": 2
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        4.1,
-        1.94
+        3.98,
+        1.092,
+        0.03
       ],
       "pos": [
         0.0,
-        1.09,
+        0.716,
         0
       ],
-      "mat": 1,
+      "mat": 0,
       "uv": {
         "scale": [
-          4,
+          3,
           1
         ]
       }

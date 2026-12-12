@@ -20,13 +20,13 @@
       "tex": "walls_gates/pillar_stripes_a",
       "color": "#f0c424",
       "roughness": 0.55,
-      "metalness": 0.65
+      "metalness": 0.62
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#b8c0c8",
       "roughness": 0.35,
-      "metalness": 0.88
+      "metalness": 0.62
     }
   ],
   "variants": [
@@ -322,26 +322,32 @@
       "size": [
         2.0,
         0.045,
-        0.38
+        0.34
       ],
       "pos": [
         0,
         0.0225,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         2.0,
-        0.06,
-        0.06
+        0.02,
+        0.42
       ],
       "pos": [
         0,
-        0.075,
-        0.02
+        0.01,
+        0
       ],
       "mat": 1
     }
@@ -351,15 +357,35 @@
       "op": "box",
       "size": [
         2.0,
-        0.07,
-        0.38
+        0.045,
+        0.34
       ],
       "pos": [
         0,
-        0.035,
+        0.0225,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.02,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.01,
+        0
+      ],
+      "mat": 1
     }
   ],
   "notes": "One-way driveway alligator tire-killer security spike strip (strip_2m) for apartment societies, hotels, and government compounds in Jaipur."
