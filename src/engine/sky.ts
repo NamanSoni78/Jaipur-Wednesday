@@ -179,7 +179,7 @@ export const LOOK_PRESETS: {
       hemiSky: 0x1a2340,
       hemiGround: 0x0d0f18,
       hemiI: 0.22,
-      fogColor: 0x090e1c,
+      fogColor: 0x0f162c,
       exposure: 0.7,
       bloom: 0.65,
       windowsI: 2.0,
@@ -198,7 +198,7 @@ export const LOOK_PRESETS: {
   bloom: { radius: 0.52, threshold: 1.45 },
   gtao: { radius: 1.45, distanceExponent: 1.75, thickness: 0.95, blendIntensity: 0.62 },
   envIntensity: 0.85,
-  fogDensity: 0.00012,
+  fogDensity: 0.000175,
 };
 
 export interface SkyState {
@@ -301,15 +301,15 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
  */
 export function fogDensityMultiplier(elevationDeg: number): number {
   if (elevationDeg <= 0) {
-    return lerp(0.80, 1.05, smoothstep(-10, 0, elevationDeg));
+    return lerp(0.86, 1.02, smoothstep(-10, 0, elevationDeg));
   }
-  if (elevationDeg <= 12) {
-    return lerp(1.05, 0.96, smoothstep(0, 12, elevationDeg));
+  if (elevationDeg <= 14) {
+    return 1.05;
   }
-  if (elevationDeg <= 32) {
-    return lerp(0.96, 0.55, smoothstep(12, 32, elevationDeg));
+  if (elevationDeg <= 34) {
+    return lerp(1.05, 0.76, smoothstep(14, 34, elevationDeg));
   }
-  return lerp(0.55, 0.44, smoothstep(32, 65, elevationDeg));
+  return lerp(0.76, 0.68, smoothstep(34, 60, elevationDeg));
 }
 
 /**
@@ -405,10 +405,30 @@ function sampleHorizonFogColor(
     out.lerp(monsoonNight.lerp(monsoonDay, dayWeight), 0.84);
   }
 
-  // Smooth transition into night indigo + Jaipur sodium-vapor horizon haze
-  const nightBlend = 1 - smoothstep(-8.5, 1.5, elevationDeg);
+  // Soft-compress horizon HDR into a fog-friendly albedo range so distant
+  // terrain fades into the sky horizon without washing out into pure white.
+  const compress = (v: number) => v / (1 + v * 0.55);
+  out.setRGB(compress(out.r), compress(out.g), compress(out.b), THREE.LinearSRGBColorSpace);
+
+  // W32 V2: Daytime Aravalli atmospheric perspective — luminous cerulean-azure
+  // aerial scatter so 4-8 km Nahargarh/Aravalli ridges layer cleanly without murk
+  const dayWeight = smoothstep(16, 36, elevationDeg);
+  if (dayWeight > 0.001) {
+    const aravalliDay = new THREE.Color(0x8bb9de);
+    out.lerp(aravalliDay, dayWeight * 0.56);
+  }
+
+  // W32 V2: GTA-6 Golden-hour / dawn coral-apricot & dusty-rose haze (0..22 deg)
+  const lowSunWeight = (1 - smoothstep(6, 24, elevationDeg)) * smoothstep(-3, 4, elevationDeg);
+  if (lowSunWeight > 0.001) {
+    const warmHorizon = new THREE.Color(0xe8976a);
+    out.lerp(warmHorizon, lowSunWeight * 0.62);
+  }
+
+  // Smooth blend into deep midnight-indigo + whisper of warm Jaipur city haze
+  const nightBlend = 1 - smoothstep(-6, 3, elevationDeg);
   if (nightBlend > 0.001) {
-    const nightCol = new THREE.Color(nightFogHex);
+    const nightCol = new THREE.Color(0x070d1c);
     out.lerp(nightCol, nightBlend);
     const cityGlow = new THREE.Color().setRGB(0.075, 0.034, 0.012, THREE.LinearSRGBColorSpace);
     out.lerp(cityGlow, nightBlend * (0.08 + 0.42 * lightPollution));
@@ -645,7 +665,7 @@ export function dumpSkyAtmosphereTable(
     view.set(0, Math.sin(r4), Math.cos(r4));
     const horizonHex = toDisplayHex(sampleSkyDomeLinear(sun, view, params, col), exposure);
 
-    sampleHorizonFogColor(sun, el, params, 0x090e1c, 0.5, mode, fog);
+    sampleHorizonFogColor(sun, el, params, 0x0f162c, 0.5, mode, fog);
     const fogHex = toDisplayHex(fog, exposure);
 
     rows.push({
@@ -1883,7 +1903,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
       state.realSunDir,
       solar.elevationDeg,
       sampleParams,
-      0x090e1c,
+      0x0f162c,
       lpSample.level,
       atmosphereMode,
       state.fogColor,

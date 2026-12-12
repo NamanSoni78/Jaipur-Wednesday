@@ -81,7 +81,6 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
     uniforms,
     vertexShader: /* glsl */ `
       varying vec3 vWorldPos;
-      varying vec2 vUv;
       varying float vDepth;
       varying float vWaterKind;
       uniform float uTime;
@@ -123,7 +122,6 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
       uniform float uNightFactor;
 
       varying vec3 vWorldPos;
-      varying vec2 vUv;
       varying float vDepth;
       varying float vWaterKind;
 
@@ -281,6 +279,71 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         return min(acc, vec3(0.88, 0.56, 0.24)) * nightFactor;
       }
 
+      // Smooth 2D value noise + analytic gradient for organic domain-warped ripples
+      vec2 hash22(vec2 p) {
+        p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+        return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+      }
+
+      // Returns vec3(value, dVal/dx, dVal/dy) — C2 quintic gradient noise
+      vec3 noised(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+        vec2 du = 30.0 * f * f * (f * (f - 2.0) + 1.0);
+
+        vec2 ga = hash22(i + vec2(0.0, 0.0));
+        vec2 gb = hash22(i + vec2(1.0, 0.0));
+        vec2 gc = hash22(i + vec2(0.0, 1.0));
+        vec2 gd = hash22(i + vec2(1.0, 1.0));
+
+        float va = dot(ga, f - vec2(0.0, 0.0));
+        float vb = dot(gb, f - vec2(1.0, 0.0));
+        float vc = dot(gc, f - vec2(0.0, 1.0));
+        float vd = dot(gd, f - vec2(1.0, 1.0));
+
+        float val = va + u.x * (vb - va) + u.y * (vc - va) + u.x * u.y * (va - vb - vc + vd);
+        vec2 grad = ga + u.x * (gb - ga) + u.y * (gc - ga) + u.x * u.y * (ga - gb - gc + gd)
+                  + du * (u.yx * (va - vb - vc + vd) + vec2(vb - va, vc - va));
+        return vec3(val, grad);
+      }
+
+      const mat2 OCT_ROT = mat2(0.80, -0.60, 0.60, 0.80);
+
+      // Analytical sky gradient reflection matching GTA-6 Day / Golden / Night sky dome
+      vec3 evalSkyReflection(vec3 reflDir, vec3 sunDir) {
+        float elev = clamp(reflDir.y, 0.0, 1.0);
+        float sunDot = max(dot(reflDir, sunDir), 0.0);
+
+        // Day sky: cerulean zenith -> warm azure-cream horizon
+        vec3 dayZenith = vec3(0.06, 0.19, 0.44);
+        vec3 dayMid    = vec3(0.20, 0.42, 0.72);
+        vec3 dayHoriz  = vec3(0.56, 0.70, 0.84);
+        vec3 daySky = mix(dayHoriz, dayMid, smoothstep(0.0, 0.28, elev));
+        daySky = mix(daySky, dayZenith, smoothstep(0.22, 0.82, elev));
+
+        // Golden hour sky: glowing apricot-coral horizon -> dusty rose -> twilight cobalt
+        vec3 goldZenith = vec3(0.05, 0.10, 0.28);
+        vec3 goldMid    = vec3(0.46, 0.24, 0.30);
+        vec3 goldHoriz  = vec3(0.95, 0.44, 0.22);
+        vec3 goldSky = mix(goldHoriz, goldMid, smoothstep(0.0, 0.22, elev));
+        goldSky = mix(goldSky, goldZenith, smoothstep(0.18, 0.68, elev));
+        goldSky += vec3(1.0, 0.56, 0.24) * pow(sunDot, 5.0) * (1.0 - smoothstep(0.0, 0.45, elev)) * 0.65;
+
+        // Night sky: deep midnight-indigo zenith -> royal navy -> warm Jaipur sodium horizon
+        vec3 nightZenith = vec3(0.010, 0.018, 0.052);
+        vec3 nightMid    = vec3(0.024, 0.044, 0.110);
+        vec3 nightHoriz  = vec3(0.125, 0.078, 0.056);
+        vec3 nightSky = mix(nightHoriz, nightMid, smoothstep(0.0, 0.20, elev));
+        nightSky = mix(nightSky, nightZenith, smoothstep(0.16, 0.65, elev));
+
+        vec3 sky = mix(daySky, goldSky, uGoldenFactor);
+        sky = mix(sky, nightSky, uNightFactor);
+        // Gently blend with engine sky tint so dawn/dusk transitions remain coherent
+        sky = mix(sky, uSkyColor * mix(0.85, 0.45, uNightFactor), 0.20);
+        return sky;
+      }
+
       void main() {
         vec3 toCam = cameraPosition - vWorldPos;
         float dist = length(toCam);
@@ -292,183 +355,7 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         float dayLight = (1.0 - nightFactor) * smoothstep(-0.10, 0.24, sunElev);
         float goldenFactor = (1.0 - nightFactor) * smoothstep(-0.04, 0.12, sunElev) * (1.0 - smoothstep(0.18, 0.44, sunElev));
 
-        // ================= DRAVYAVATI RIVER BRANCH (vWaterKind < 0.5) =================
-        if (vWaterKind < 0.5) {
-          float m = clamp(uMonsoon, 0.0, 1.0);
-
-          // Multi-scale Jaipur sandstone pitching + cobble/sandbar bed
-          float macroSand = fbm3(vWorldPos.xz * 0.055);
-          float cobbleN = vnoise(vWorldPos.xz * 0.55) * 0.55 + vnoise(vWorldPos.xz * 1.85) * 0.45;
-          float ghatEdge = 1.0 - smoothstep(0.0, 0.42, vDepth);
-          vec3 pitchedStone = mix(vec3(0.56, 0.49, 0.40), vec3(0.67, 0.59, 0.48), vnoise(vWorldPos.xz * 0.9));
-          vec3 cobbleBed = mix(vec3(0.45, 0.39, 0.31), vec3(0.62, 0.54, 0.42), cobbleN * 0.75 + macroSand * 0.25);
-          vec3 dryBed = mix(cobbleBed, pitchedStone, ghatEdge * 0.75);
-          vec3 wetBed = dryBed * 0.54;
-
-          // Centerline trickle (dry) expands bank-to-bank (monsoon)
-          float trickleThresh = mix(0.88, 0.04, m);
-          float waterMask = smoothstep(trickleThresh - 0.24, trickleThresh + 0.32, vDepth);
-          float wetRim = smoothstep(trickleThresh - 0.58, trickleThresh - 0.02, vDepth) * (1.0 - waterMask);
-
-          // Southward river flow ripples (faster & choppier in monsoon)
-          float flowSpd = mix(0.07, 0.28, m);
-          vec2 flowUV1 = vUv * 2.0 + vec2(0.0, -uTime * flowSpd);
-          vec2 flowUV2 = vUv * 3.9 + vec2(0.04 * sin(uTime * 0.55), -uTime * flowSpd * 1.65);
-          vec3 rn1 = texture2D(uNormalMap, flowUV1).rgb * 2.0 - 1.0;
-          vec3 rn2 = texture2D(uNormalMap, flowUV2).rgb * 2.0 - 1.0;
-          float rAmp = mix(0.18, 0.32, m);
-          vec3 N = normalize(vec3((rn1.x * 0.65 + rn2.x * 0.55) * rAmp, 1.0, (rn1.y * 0.65 + rn2.y * 0.55) * rAmp));
-
-          vec3 dryTrickleCol = mix(vec3(0.28, 0.35, 0.28), vec3(0.16, 0.22, 0.18), clamp(vDepth * 0.5, 0.0, 1.0));
-          vec3 monsoonTurbidCol = mix(vec3(0.48, 0.41, 0.28), vec3(0.32, 0.29, 0.20), clamp(vDepth * 0.55, 0.0, 1.0));
-          vec3 riverCol = mix(dryTrickleCol, monsoonTurbidCol, m);
-
-          float NdotV = max(dot(N, V), 0.0);
-          float fres = (0.04 + 0.50 * pow(1.0 - NdotV, 4.0)) * waterMask * mix(1.0, 0.55, nightFactor);
-          vec3 skyRefl = mix(uSkyColor * 0.72, vec3(0.88, 0.60, 0.34), goldenFactor * 0.65);
-          skyRefl = mix(skyRefl, vec3(0.03, 0.05, 0.10), nightFactor * 0.90);
-
-          vec3 H = normalize(sunDirN + V);
-          float spec = pow(max(dot(N, H), 0.0), 110.0) * 0.85 * dayLight * waterMask;
-          float wetSpec = pow(max(dot(vec3(0.0, 1.0, 0.0), H), 0.0), 28.0) * 0.22 * dayLight * wetRim;
-
-          vec3 baseSurface = mix(dryBed, wetBed, wetRim);
-          vec3 litStone = baseSurface * (0.24 + 0.76 * dayLight) * mix(vec3(1.0), uSunColor, 0.38) + uSunColor * wetSpec;
-          vec3 litWater = mix(riverCol * (0.18 + 0.82 * dayLight), skyRefl, fres) + uSunColor * spec;
-          vec3 col = mix(litStone, litWater, waterMask);
-
-          // Monsoon whitewater streak foam & bank eddy froth
-          if (m > 0.12) {
-            float streak = smoothstep(0.62, 0.90, fbm3(vec2(vWorldPos.x * 0.28, vWorldPos.z * 0.08 - uTime * 0.75)));
-            float bankFroth = (1.0 - smoothstep(0.05, 0.55, vDepth)) * vnoise(vWorldPos.xz * 1.3 - vec2(0.0, uTime * 0.9));
-            float foamMask = clamp(streak * 0.30 + bankFroth * 0.40, 0.0, 0.58) * m * waterMask;
-            col = mix(col, mix(vec3(0.84, 0.80, 0.70), vec3(0.14, 0.17, 0.22), nightFactor), foamMask);
-          }
-
-          float fogF = 1.0 - exp(-uFogDensity * uFogDensity * dist * dist);
-          vec3 wFog = mix(uFogColor, vec3(0.015, 0.028, 0.062), nightFactor * 0.92);
-          col = mix(col, wFog, clamp(fogF, 0.0, 0.88));
-          float alpha = mix(0.88, 0.97, max(waterMask, m * 0.80)) * smoothstep(0.0, 0.06, vDepth + 0.04);
-          gl_FragColor = vec4(col, alpha);
-          return;
-        }
-
-        // ================= MAN SAGAR LAKE BRANCH (vWaterKind >= 0.5) =================
-        // Prevailing WSW -> ENE Jaipur wind + drifting cat's-paw wind gusts
-        vec2 windDir = normalize(vec2(0.88, -0.47));
-        vec2 windOrtho = vec2(-windDir.y, windDir.x);
-        vec2 gustCoord = vec2(dot(vWorldPos.xz, windDir) * 0.0065, dot(vWorldPos.xz, windOrtho) * 0.018);
-        float gust = smoothstep(0.22, 0.82, fbm3(gustCoord - vec2(uTime * 0.14, 0.0)));
-        float windAmp = mix(0.14, 0.38, gust) * smoothstep(0.04, 1.15, vDepth);
-
-        // 3-layer multi-scale anisotropic normal blend (swell + mid-chop + fine capillary)
-        vec2 uv1 = vUv * 1.15 - windDir * (uTime * 0.048);
-        vec2 uv2 = vUv * 2.55 - (windDir * 0.72 + windOrtho * 0.38) * (uTime * 0.082);
-        vec2 uv3 = vUv * 5.60 - (windDir * 0.55 - windOrtho * 0.55) * (uTime * 0.125);
-        vec3 n1 = texture2D(uNormalMap, uv1).rgb * 2.0 - 1.0;
-        vec3 n2 = texture2D(uNormalMap, uv2).rgb * 2.0 - 1.0;
-        vec3 n3 = texture2D(uNormalMap, uv3).rgb * 2.0 - 1.0;
-
-        // Shore-parallel lapping ripple bands (< 1.5 m depth)
-        float shoreBand = 1.0 - smoothstep(0.0, 1.55, vDepth);
-        float lapPhase = vDepth * 15.0 - uTime * 2.4 + vnoise(vWorldPos.xz * 0.32) * 3.8;
-        float lapWave = sin(lapPhase) * shoreBand * 0.22;
-
-        // Distance normal attenuation prevents sparkling aliasing far away
-        float distDamp = 1.0 - smoothstep(320.0, 1100.0, dist) * 0.52;
-        vec2 slope = (n1.xy * 0.55 + n2.xy * 0.45 + n3.xy * 0.28 * distDamp) * windAmp;
-        vec3 N = normalize(vec3(slope.x + lapWave * 0.35, 1.0, slope.y + lapWave * 0.35));
-
-        // v0.15 Sediment-olive base palette + Beer-Lambert optical absorption
-        vec3 shallowOlive = vec3(0.369, 0.459, 0.384); // #5e7562
-        vec3 deepOlive    = vec3(0.153, 0.204, 0.173); // #27342c
-        vec3 shoreSilt    = vec3(0.561, 0.510, 0.392); // #8f8264
-
-        vec3 absorb = exp(-vDepth * vec3(0.55, 0.36, 0.44));
-        float depthT = clamp(vDepth / 3.4, 0.0, 1.0);
-        vec3 waterBody = mix(deepOlive, shallowOlive, clamp(absorb.g * 0.85 + (1.0 - depthT) * 0.25, 0.0, 1.0));
-
-        // Shallow wet-silt bed & subtle animated caustics (< 1.1 m)
-        float siltRim = 1.0 - smoothstep(0.0, 0.55, vDepth);
-        float bedGrain = 0.85 + 0.30 * vnoise(vWorldPos.xz * 1.4);
-        waterBody = mix(waterBody, shoreSilt * 0.74 * bedGrain, siltRim * 0.68);
-        float caustic = pow(vnoise(vWorldPos.xz * 1.9 + N.xz * 2.5 + uTime * 0.35), 2.5) * (1.0 - smoothstep(0.05, 1.15, vDepth));
-        waterBody += vec3(0.14, 0.16, 0.10) * caustic * dayLight;
-
-        // Cat's-paw wind gust darkening (real-lake optical contrast)
-        waterBody *= mix(1.06, 0.84, gust * 0.72);
-
-        // Day / golden / night ambient tinting + backlit olive-jade subsurface scattering (SSS)
-        vec3 nightBody = vec3(0.018, 0.030, 0.052);
-        vec3 bodyLit = mix(nightBody, waterBody * vec3(0.95, 0.94, 0.88), dayLight);
-        float backLight = pow(max(dot(V, -sunDirN), 0.0), 3.5);
-        float sssMask = smoothstep(0.12, 1.8, vDepth) * (0.45 + 0.55 * clamp(N.x + N.z + 0.5, 0.0, 1.0));
-        vec3 sssTint = mix(vec3(0.16, 0.27, 0.18), vec3(0.32, 0.25, 0.10), goldenFactor);
-        bodyLit += sssTint * backLight * sssMask * dayLight * 0.46;
-        bodyLit += vec3(0.05, 0.032, 0.012) * goldenFactor;
-
-        // Physically tuned Schlick Fresnel (grazing cap 0.54 keeps sediment-olive lush at golden hour;
-        // dampened at night so obsidian-indigo water contrasts vividly with 2200K lamp/palace glints)
-        float NdotV = max(dot(N, V), 0.0);
-        float fresnel = clamp(0.05 + 0.49 * pow(1.0 - NdotV, 4.0), 0.05, 0.54);
-        fresnel *= mix(1.0, 0.52, nightFactor);
-        vec3 R = reflect(-V, N);
-        R.y = max(R.y, 0.002);
-
-        vec3 skyHorizon = mix(uSkyColor * 0.82, vec3(0.92, 0.58, 0.30), goldenFactor * 0.72);
-        vec3 skyZenith  = mix(uSkyColor * 0.48, vec3(0.025, 0.045, 0.095), nightFactor);
-        vec3 reflCol = mix(skyHorizon, skyZenith, smoothstep(0.02, 0.44, R.y));
-        reflCol = mix(reflCol, vec3(0.025, 0.042, 0.082), nightFactor * 0.90);
-
-        // Directional Aravalli / Nahargarh hills reflection (strongest toward N/W/E behind lake)
-        float ridgeAngle = atan(R.z, R.x);
-        float nwWeight = smoothstep(-0.4, 0.65, -R.z * 0.75 - R.x * 0.35);
-        float ridgeH = (0.04 + 0.055 * nwWeight) + 0.038 * sin(ridgeAngle * 3.0 + 1.2) + 0.022 * sin(ridgeAngle * 7.0 - 0.6);
-        float ridgeMask = (1.0 - smoothstep(ridgeH - 0.014, ridgeH + 0.022, R.y)) * smoothstep(0.0, 0.008, R.y);
-        vec3 ridgeCol = mix(vec3(0.24, 0.23, 0.19), vec3(0.36, 0.25, 0.18), goldenFactor * 0.6);
-        ridgeCol = mix(ridgeCol, vec3(0.02, 0.03, 0.055), nightFactor);
-        reflCol = mix(reflCol, ridgeCol, ridgeMask * 0.58);
-
-        // Jal Mahal planar mirror reflection (uses planar mirror ray + controlled ripple warp)
-        vec4 jmRefl = evalJalMahalReflection(vWorldPos, V, N, sunElev, goldenFactor, nightFactor);
-        reflCol = mix(reflCol, jmRefl.rgb, jmRefl.a);
-
-        // Combine water body + reflections (boost reflection presence where Jal Mahal mirrors)
-        float reflWeight = mix(fresnel, max(fresnel, mix(0.76, 0.92, nightFactor)), jmRefl.a);
-        vec3 col = mix(bodyLit, reflCol, reflWeight);
-
-        // Dual-lobe sun glitter path (warm broad sheen + diamond sparkle) by day/golden hour
-        vec3 H = normalize(sunDirN + V);
-        float ndh = max(dot(N, H), 0.0);
-        float sunBroad = pow(ndh, 32.0) * 0.26 * dayLight;
-        float sunCrisp = pow(ndh, 280.0) * 1.45 * dayLight;
-        float glitterNoise = 0.72 + 0.56 * vnoise(vWorldPos.xz * 2.4 + N.xz * 8.0);
-        col += uSunColor * (sunBroad + sunCrisp * glitterNoise) * mix(0.62, 1.18, gust);
-
-        if (nightFactor > 0.05) {
-          // Moon glitter using actual sky moon direction (uSunDir) + soft silver tint
-          float moonSpec = pow(ndh, 140.0) * 0.42 * nightFactor;
-          float moonBroad = pow(ndh, 28.0) * 0.08 * nightFactor;
-          col += vec3(0.58, 0.70, 0.92) * (moonSpec + moonBroad);
-          col += evalNightLightColumns(vWorldPos, N, V, nightFactor);
-        }
-
-        // Soft pulsing shoreline foam ribs + wet-silt darkening right at the meniscus
-        float foamNoise = fbm3(vWorldPos.xz * 0.85 + vec2(uTime * 0.22, -uTime * 0.16));
-        float lapRibbon = smoothstep(0.35, 0.92, sin(vDepth * 18.0 - uTime * 2.6 + foamNoise * 5.0));
-        float shoreFoam = smoothstep(0.38, 0.03, vDepth) * clamp(foamNoise * 0.85 + lapRibbon * 0.55 - 0.35, 0.0, 1.0);
-        vec3 foamCol = mix(vec3(0.87, 0.83, 0.73), vec3(0.12, 0.15, 0.20), nightFactor);
-        col = mix(col, foamCol, shoreFoam * 0.42);
-
-        // Distance atmospheric fog (dampen dusk bleed into deep indigo at night)
-        float fogF = 1.0 - exp(-uFogDensity * uFogDensity * dist * dist);
-        vec3 wFog = mix(uFogColor, vec3(0.015, 0.028, 0.062), nightFactor * 0.92);
-        col = mix(col, wFog, clamp(fogF, 0.0, 0.88));
-
-        // Feathered shoreline alpha (0.08 -> 0.96)
-        float edgeAlpha = mix(0.08, 0.96, smoothstep(0.015, 0.40, vDepth));
-        gl_FragColor = vec4(col, edgeAlpha);
-      }
+        // ================= DRAVYAVATI RIVER BRANCH (vWaterKind < 0.5) ==========      }
     `,
   });
 
