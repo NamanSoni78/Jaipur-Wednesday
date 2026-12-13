@@ -8,7 +8,7 @@
     "life",
     "clothesline",
     "utility",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.444,
@@ -18,175 +18,452 @@
   "materials": [
     {
       "tex": "rooftop/metal_galvanized_a",
-      "color": "#d6dce0",
-      "roughness": 0.45,
-      "metalness": 0.42
-    },
-    {
-      "tex": "samples/rust_metal_a",
-      "color": "#ffffff",
-      "roughness": 0.75,
-      "metalness": 0.45
-    },
-    {
-      "tex": "rooftop/bamboo_aged_a",
-      "color": "#ffffff",
-      "roughness": 0.76,
-      "metalness": 0.0
+      "color": "#7b848c",
+      "roughness": 0.46,
+      "metalness": 0.78
     },
     {
       "tex": "rooftop/concrete_rcc_a",
-      "color": "#bcb8ae",
+      "color": "#8c8982",
       "roughness": 0.9,
       "metalness": 0.0
     },
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#363a3e",
-      "roughness": 0.52,
+      "color": "#2a2d30",
+      "roughness": 0.5,
+      "metalness": 0.7
+    },
+    {
+      "tex": "rooftop/charpai_weave_a",
+      "color": "#e58c1f",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/charpai_weave_a",
+      "color": "#284c8e",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/charpai_weave_a",
+      "color": "#e6e2d8",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/charpai_weave_a",
+      "color": "#c93450",
+      "roughness": 0.88,
       "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.04,
-        0.55,
-        0.04
-      ],
       "pos": [
-        -1.2,
-        0.275,
-        0.0
+        -1.1242,
+        0.2484,
+        -0.2696
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.05,
+        0.4526,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -1.1242,
+        0.4306,
+        0
+      ],
+      "size": [
+        0.018,
+        0.018,
+        0.5796
+      ],
+      "seg": 8,
+      "mat": 0,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     },
     {
       "op": "box",
-      "size": [
-        0.04,
-        0.04,
-        0.35
-      ],
       "pos": [
-        -1.2,
-        0.52,
-        0.16
+        1.1242,
+        0.2484,
+        -0.2696
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.05,
+        0.4526,
+        0.05
+      ],
+      "mat": 0
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          -1.2,
-          0.52,
-          0.3
-        ],
-        [
-          0.0,
-          0.47,
-          0.3
-        ],
-        [
-          1.2,
-          0.52,
-          0.3
-        ]
+      "op": "cyl",
+      "pos": [
+        1.1242,
+        0.4306,
+        0
       ],
-      "r": 0.005,
-      "seg": 3,
-      "mat": 4
+      "size": [
+        0.018,
+        0.018,
+        0.5796
+      ],
+      "seg": 8,
+      "mat": 0,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        0.4306,
+        -0.1685
+      ],
+      "size": [
+        0.004,
+        0.004,
+        2.2485
+      ],
+      "seg": 6,
+      "mat": 2,
+      "smooth": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        0.4306,
+        0.0
+      ],
+      "size": [
+        0.004,
+        0.004,
+        2.2485
+      ],
+      "seg": 6,
+      "mat": 2,
+      "smooth": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        0.4306,
+        0.1685
+      ],
+      "size": [
+        0.004,
+        0.004,
+        2.2485
+      ],
+      "seg": 6,
+      "mat": 2,
+      "smooth": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.6354,
+        0.2429,
+        0
+      ],
+      "size": [
+        0.48,
+        0.3533,
+        0.016
+      ],
+      "mat": 3,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.04,
+        0.2429,
+        0
+      ],
+      "size": [
+        0.56,
+        0.3533,
+        0.016
+      ],
+      "mat": 6,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.6843,
+        0.2429,
+        0
+      ],
+      "size": [
+        0.42,
+        0.3533,
+        0.016
+      ],
+      "mat": 4,
+      "rot": [
+        4,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.04,
-        0.55,
-        0.04
-      ],
       "pos": [
-        -1.2,
-        0.275,
-        0.0
+        -1.1242,
+        0.2484,
+        -0.2696
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.05,
+        0.4526,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -1.1242,
+        0.4306,
+        0
+      ],
+      "size": [
+        0.018,
+        0.018,
+        0.5796
+      ],
+      "seg": 4,
+      "mat": 0,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     },
     {
       "op": "box",
-      "size": [
-        0.04,
-        0.04,
-        0.35
-      ],
       "pos": [
-        -1.2,
-        0.52,
-        0.16
+        1.1242,
+        0.2484,
+        -0.2696
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.05,
+        0.4526,
+        0.05
+      ],
+      "mat": 0
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          -1.2,
-          0.52,
-          0.3
-        ],
-        [
-          0.0,
-          0.47,
-          0.3
-        ],
-        [
-          1.2,
-          0.52,
-          0.3
-        ]
+      "op": "cyl",
+      "pos": [
+        1.1242,
+        0.4306,
+        0
       ],
-      "r": 0.005,
+      "size": [
+        0.018,
+        0.018,
+        0.5796
+      ],
       "seg": 4,
-      "mat": 4
+      "mat": 0,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.6354,
+        0.2429,
+        0
+      ],
+      "size": [
+        0.48,
+        0.3533,
+        0.016
+      ],
+      "mat": 3,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.04,
+        0.2429,
+        0
+      ],
+      "size": [
+        0.56,
+        0.3533,
+        0.016
+      ],
+      "mat": 6,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.6843,
+        0.2429,
+        0
+      ],
+      "size": [
+        0.42,
+        0.3533,
+        0.016
+      ],
+      "mat": 4,
+      "rot": [
+        4,
+        0,
+        0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.04,
-        0.55,
-        0.04
-      ],
       "pos": [
-        -1.2,
-        0.275,
-        0.0
+        -1.1242,
+        0.2484,
+        -0.2696
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.05,
+        0.4526,
+        0.05
+      ],
+      "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.04,
-        0.04,
-        0.35
-      ],
       "pos": [
-        -1.2,
-        0.52,
-        0.16
+        1.1242,
+        0.2484,
+        -0.2696
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.05,
+        0.4526,
+        0.05
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.6354,
+        0.2429,
+        0
+      ],
+      "size": [
+        0.48,
+        0.3533,
+        0.016
+      ],
+      "mat": 3,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.04,
+        0.2429,
+        0
+      ],
+      "size": [
+        0.56,
+        0.3533,
+        0.016
+      ],
+      "mat": 6,
+      "rot": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.6843,
+        0.2429,
+        0
+      ],
+      "size": [
+        0.42,
+        0.3533,
+        0.016
+      ],
+      "mat": 4,
+      "rot": [
+        4,
+        0,
+        0
+      ]
     }
   ],
   "notes": "Indian rooftop clothesline hardware (bracket, poles + taut wire only; hanging clothes live in W21). Reference: Jaipur terraces.",
@@ -195,40 +472,48 @@
       "name": "terracotta",
       "partColors": [
         "#b85c3a",
-        null,
-        null,
-        null,
-        null
+        "#8c8982",
+        "#2a2d30",
+        "#e58c1f",
+        "#284c8e",
+        "#e6e2d8",
+        "#c93450"
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
         "#df8b9b",
-        null,
-        null,
-        null,
-        null
+        "#8c8982",
+        "#2a2d30",
+        "#e58c1f",
+        "#284c8e",
+        "#e6e2d8",
+        "#c93450"
       ]
     },
     {
       "name": "chuna_cream",
       "partColors": [
         "#e4dcd0",
-        null,
-        null,
-        null,
-        null
+        "#8c8982",
+        "#2a2d30",
+        "#e58c1f",
+        "#284c8e",
+        "#e6e2d8",
+        "#c93450"
       ]
     },
     {
       "name": "weathered_grey",
       "partColors": [
         "#8c9196",
-        null,
-        null,
-        null,
-        null
+        "#8c8982",
+        "#2a2d30",
+        "#e58c1f",
+        "#284c8e",
+        "#e6e2d8",
+        "#c93450"
       ]
     }
   ]

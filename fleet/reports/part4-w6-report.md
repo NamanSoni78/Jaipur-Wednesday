@@ -96,3 +96,25 @@ Following Round 2 owner feedback, all remaining 64×64 rooftop textures and rema
   1. `rooftop.appliance.gen.canopy_15kva` (NIGHT): AMF green LCD display was originally on `-X` out of the front 3/4 view → added front-right `+Z` AMF bezel + glowing green LCD above the red E-stop, re-captured, verified PASS.
   2. `rooftop.structure.pigeon.coop_painted` (DAY): Corrugated roof initially sloped upward toward the rear (`+6° X`), leaving a wedge gap → flipped to `-4° X` rear rain runoff seated flush on the enclosure, re-captured, verified PASS.
 - Added 10 compressed Pass 3 showcase renders (`research/qa/part4-w6/gta6_p3_*.png`, 102–126 KB each).
+
+---
+
+## Pass 4 — Remaining Low-Poly Skyline & Terrace Life Overhaul (57 Additional Rebuilds)
+
+Audited all 390 `rooftop` recipes by triangle/part density to eliminate every remaining low-poly/boxy sub-family from Part 1, upgrading 57 more assets across 10 major sub-families to full `class:detail`/`class:hero` GTA-6 fidelity:
+
+- **Rooftop Sheds, Barsatis, Tarp Canopies, Chulha & Tool Shed (`rooftop.structure.shed.*`, 9 recipes, `class:hero`/`detail`):** Brick pavilion with Kota floor, sandstone capitals, rear bench & warm porch lantern; corrugated tin/asbestos lean-to sheds with tubular posts, concrete footings, inward knee braces, purlins, gutters & hanging LED tube; blue HDPE tarp canopies with bamboo frame, valance skirts & brick counterweights; rooftop clay chulha corner with glowing charcoal embers, firewood & iron handi; corrugated GI lockable tool shed.
+- **Pump Rooms & Pet Kennels (`rooftop.structure.pump.*`, `pet.*`, 5 recipes, `class:detail`):** Plastered/brick/GI booster pump rooms with louvered steel doors, brass padlocks, glowing green starter LEDs, external GI pipes & red gate-valve wheels; brick/wood doghouses with recessed doorways, nameplates, gable roofs & stainless water bowls.
+- **Heritage Jaali Parapets (`rooftop.parapet.jaali.*`, 10 recipes, `class:detail`):** Fluted sandstone/terracotta piers, capitals, damp basal plinths, inner vertical mullions, and dual-layer recessed 128×128 jaali cutouts for deep 3D shadow thickness.
+- **Telecom Towers, Sector Masts & Beacons (`rooftop.antenna.telecom.*`, 13 recipes, `class:hero`/`detail`):** Full 3.8m X-braced lattice tower with 3 white sector antenna panels, microwave backhaul drum, internal coax feeder bundle, and glowing red aviation obstruction beacons at night; 5G microcell cabinets, WISP dishes, weather masts, and Franklin lightning arrestors.
+- **Iconic Jaipur Seating (`rooftop.life.jhula.aframe_stand`, `seating.moodha_stool`, 2 recipes, `class:hero`/`detail`):** Wrought-iron A-frame terrace jhula swing with sun canopy, brass chains, teak slatted bench, red seat cushion & marigold bolsters; hourglass woven sarkanda moodha stool.
+- **Solar Floodlights & Electrical/Inverter Cabinets (`rooftop.solar.light.*`, `solar.elec.*`, `appliance.elec.*`, 12 recipes, `class:detail`):** Dual/single solar floodlights with tilted PV heads & glowing night SMD LED arrays; powder-coated inverter/meter/MCB cabinets with glowing green LCDs, red/green phase LEDs, hazard badges & conduit glands.
+- **Rooftop Clotheslines (`rooftop.life.clothesline.*`, 6 recipes, `class:detail`):** Concrete-footed T-posts with taut steel wires and vivid marigold, indigo, striped, and rani-pink hanging Indian laundry with wooden clothespins.
+
+### Pass 4 Vision Verification & Fix Loops
+- Inspected **17 additional Pass 4 frames** in `/objectlab` (`vision-ledger.jsonl` total: **1,040 verified entries**).
+- Caught and fixed **3 structural defects** via native vision before final PASS:
+  1. `rooftop.structure.shed.brick_pavilion` (DAY): Seated roof flush onto sandstone lintel beams (`roof_y = beam_y + 0.07`).
+  2. `rooftop.structure.shed.tin_leanto_3m` (DAY): Flipped front steel knee braces to `-45° X` so they weld cleanly inward to the rafters.
+  3. `rooftop.structure.shed.tarp_canopy_3m` (DAY): Tightened ridge height and added `±X` side HDPE valance skirts to eliminate the open gable gap.
+- Added 10 compressed Pass 4 showcase renders (`research/qa/part4-w6/gta6_p4_*.png`, ≤ 150 KB each).

@@ -6,7 +6,8 @@
     "rooftop",
     "exterior",
     "structure",
-    "shelter"
+    "shelter",
+    "class:detail"
   ],
   "bbox": [
     1.354,
@@ -15,164 +16,597 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/plaster_jaipur_pink_a",
-      "color": "#f0dce0",
-      "roughness": 0.92,
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#c9b89c",
+      "roughness": 0.9,
       "metalness": 0.0
     },
     {
       "tex": "rooftop/brick_raw_a",
-      "color": "#ffffff",
-      "roughness": 0.92,
+      "color": "#9e4f38",
+      "roughness": 0.9,
       "metalness": 0.0
     },
     {
       "tex": "rooftop/corrugated_sheet_a",
-      "color": "#c4cacf",
+      "color": "#7b8288",
       "roughness": 0.58,
-      "metalness": 0.42
+      "metalness": 0.62
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#ffffff",
-      "roughness": 0.75,
-      "metalness": 0.45
-    },
-    {
-      "tex": "rooftop/bamboo_aged_a",
-      "color": "#ffffff",
-      "roughness": 0.76,
+      "tex": "rooftop/wood_slats_a",
+      "color": "#5e3e24",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
-      "tex": "rooftop/tarp_hdpe_a",
-      "color": "#2d64a8",
-      "roughness": 0.68,
+      "color": "#262524",
+      "roughness": 0.72,
+      "metalness": 0.55
+    },
+    {
+      "color": "#ff6a26",
+      "roughness": 0.3,
       "metalness": 0.0,
-      "side": "double"
-    },
-    {
-      "tex": "rooftop/concrete_rcc_a",
-      "color": "#c4beb4",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "emissive": "#ff5214",
+      "emissiveIntensity": 2.6
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.72,
-        0.42,
-        0.62
-      ],
       "pos": [
-        0.0,
-        0.21,
-        0.0
+        0,
+        0.8677,
+        -0.4586
+      ],
+      "size": [
+        1.2728,
+        1.7354,
+        0.14
       ],
       "mat": 1
     },
     {
-      "op": "cyl",
+      "op": "box",
+      "pos": [
+        -0.5822,
+        0.8282,
+        0
+      ],
       "size": [
         0.14,
+        1.6565,
+        0.961
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.06,
+        0.16,
+        -0.04
+      ],
+      "size": [
+        0.58,
+        0.32,
+        0.48
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.26,
+        0.36,
+        -0.04
+      ],
+      "size": [
+        0.12,
+        0.1,
+        0.42
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
         0.14,
+        0.36,
+        -0.04
+      ],
+      "size": [
+        0.12,
+        0.1,
+        0.42
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.06,
+        0.36,
+        -0.22
+      ],
+      "size": [
+        0.52,
+        0.1,
+        0.1
+      ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        -0.06,
+        0.24,
         0.06
       ],
-      "pos": [
-        0.0,
-        0.43,
-        0.04
+      "size": [
+        0.09
       ],
-      "seg": 16,
+      "seg": 8,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.114,
+        0.18,
+        0.22
+      ],
+      "size": [
+        0.022,
+        0.022,
+        0.34
+      ],
+      "seg": 8,
       "mat": 3,
+      "smooth": true,
+      "rot": [
+        82,
+        -18,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.036,
+        0.18,
+        0.22
+      ],
+      "size": [
+        0.022,
+        0.022,
+        0.34
+      ],
+      "seg": 8,
+      "mat": 3,
+      "smooth": true,
+      "rot": [
+        82,
+        8,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.018,
+        0.18,
+        0.22
+      ],
+      "size": [
+        0.022,
+        0.022,
+        0.34
+      ],
+      "seg": 8,
+      "mat": 3,
+      "smooth": true,
+      "rot": [
+        82,
+        26,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.06,
+        0.46,
+        -0.04
+      ],
+      "size": [
+        0.11,
+        0.14,
+        0.16
+      ],
+      "seg": 14,
+      "mat": 4,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.06,
+        0.55,
+        -0.04
+      ],
+      "size": [
+        0.12,
+        0.12,
+        0.02
+      ],
+      "seg": 14,
+      "mat": 4,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.36,
+        0.04,
+        0.08
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.44
+      ],
+      "seg": 8,
+      "mat": 3,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.43,
+        0.04,
+        0.08
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.44
+      ],
+      "seg": 8,
+      "mat": 3,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.5,
+        0.04,
+        0.08
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.44
+      ],
+      "seg": 8,
+      "mat": 3,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.395,
+        0.1,
+        0.08
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.44
+      ],
+      "seg": 8,
+      "mat": 3,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.465,
+        0.1,
+        0.08
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.44
+      ],
+      "seg": 8,
+      "mat": 3,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.43,
+        0.16,
+        0.08
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.44
+      ],
+      "seg": 8,
+      "mat": 3,
+      "smooth": true,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.5687,
+        0.9071,
+        0.415
+      ],
+      "size": [
+        0.022,
+        0.022,
+        1.7748
+      ],
+      "seg": 8,
+      "mat": 4,
       "smooth": true
     },
     {
       "op": "box",
-      "size": [
-        0.05,
-        1.85,
-        0.05
-      ],
       "pos": [
-        -0.58,
-        0.925,
-        -0.45
+        0,
+        1.8142,
+        0
       ],
-      "mat": 3,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
-        1.35,
-        0.03,
-        1.1
-      ],
-      "pos": [
-        0.0,
-        1.86,
-        0.0
+        1.2998,
+        0.028,
+        1.0265
       ],
       "mat": 2,
       "rot": [
-        10.0,
+        7,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.5687,
+        1.8537,
+        0
+      ],
+      "size": [
+        0.02,
+        0.016,
+        1.0046
+      ],
+      "mat": 2,
+      "rot": [
+        7,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.2843,
+        1.8537,
+        0
+      ],
+      "size": [
+        0.02,
+        0.016,
+        1.0046
+      ],
+      "mat": 2,
+      "rot": [
+        7,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
         0.0,
-        0.0
+        1.8537,
+        0
+      ],
+      "size": [
+        0.02,
+        0.016,
+        1.0046
+      ],
+      "mat": 2,
+      "rot": [
+        7,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.2843,
+        1.8537,
+        0
+      ],
+      "size": [
+        0.02,
+        0.016,
+        1.0046
+      ],
+      "mat": 2,
+      "rot": [
+        7,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.5687,
+        1.8537,
+        0
+      ],
+      "size": [
+        0.02,
+        0.016,
+        1.0046
+      ],
+      "mat": 2,
+      "rot": [
+        7,
+        0,
+        0
       ]
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.72,
-        0.42,
-        0.62
-      ],
       "pos": [
-        0.0,
-        0.21,
-        0.0
+        0,
+        0.8677,
+        -0.4586
+      ],
+      "size": [
+        1.2728,
+        1.7354,
+        0.14
       ],
       "mat": 1
     },
     {
       "op": "box",
-      "size": [
-        1.35,
-        0.03,
-        1.1
-      ],
       "pos": [
-        0.0,
-        1.86,
-        0.0
+        -0.5822,
+        0.8282,
+        0
+      ],
+      "size": [
+        0.14,
+        1.6565,
+        0.961
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.06,
+        0.16,
+        -0.04
+      ],
+      "size": [
+        0.58,
+        0.32,
+        0.48
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        1.8142,
+        0
+      ],
+      "size": [
+        1.2998,
+        0.028,
+        1.0265
       ],
       "mat": 2,
       "rot": [
-        10.0,
-        0.0,
-        0.0
+        7,
+        0,
+        0
       ]
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.72,
-        0.42,
-        0.62
-      ],
       "pos": [
-        0.0,
-        0.21,
-        0.0
+        0,
+        0.8677,
+        -0.4586
+      ],
+      "size": [
+        1.2728,
+        1.7354,
+        0.14
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.5822,
+        0.8282,
+        0
+      ],
+      "size": [
+        0.14,
+        1.6565,
+        0.961
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.06,
+        0.16,
+        -0.04
+      ],
+      "size": [
+        0.58,
+        0.32,
+        0.48
+      ],
+      "mat": 0
     }
   ],
   "notes": "Indian rooftop terrace structure/shelter (chulha). Reference: Jaipur summer sun-shade canopies & barsati roofs. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
@@ -181,48 +615,44 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e8a0ac",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#9e4f38",
+        "#7b8288",
+        "#5e3e24",
+        "#262524",
+        "#ff6a26"
       ]
     },
     {
       "name": "chuna_cream",
       "partColors": [
         "#e6dfd0",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#9e4f38",
+        "#7b8288",
+        "#5e3e24",
+        "#262524",
+        "#ff6a26"
       ]
     },
     {
       "name": "ochre_buff",
       "partColors": [
         "#d6b078",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#9e4f38",
+        "#7b8288",
+        "#5e3e24",
+        "#262524",
+        "#ff6a26"
       ]
     },
     {
       "name": "faded_mint",
       "partColors": [
         "#a8bdb0",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#9e4f38",
+        "#7b8288",
+        "#5e3e24",
+        "#262524",
+        "#ff6a26"
       ]
     }
   ]

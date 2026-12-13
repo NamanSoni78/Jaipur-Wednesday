@@ -7,7 +7,7 @@
     "exterior",
     "structure",
     "utility",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.624,
@@ -16,149 +16,385 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/plaster_jaipur_pink_a",
-      "color": "#f0dce0",
-      "roughness": 0.92,
-      "metalness": 0.0
-    },
-    {
       "tex": "rooftop/brick_raw_a",
-      "color": "#ffffff",
-      "roughness": 0.92,
+      "color": "#a65139",
+      "roughness": 0.88,
       "metalness": 0.0
-    },
-    {
-      "tex": "samples/teak_panel_a",
-      "color": "#c49a6c",
-      "roughness": 0.8,
-      "metalness": 0.0
-    },
-    {
-      "tex": "rooftop/corrugated_sheet_a",
-      "color": "#c4cacf",
-      "roughness": 0.58,
-      "metalness": 0.42
     },
     {
       "tex": "rooftop/concrete_rcc_a",
-      "color": "#c4beb4",
+      "color": "#8c8982",
       "roughness": 0.9,
       "metalness": 0.0
     },
     {
-      "tex": "rooftop/ac_louvers_a",
-      "color": "#ffffff",
-      "roughness": 0.55,
-      "metalness": 0.35
+      "tex": "rooftop/metal_galvanized_a",
+      "color": "#646d75",
+      "roughness": 0.45,
+      "metalness": 0.78
     },
     {
-      "tex": "samples/paint_worn_a",
-      "color": "#3d6a78",
+      "color": "#24282b",
       "roughness": 0.55,
-      "metalness": 0.25
+      "metalness": 0.65
+    },
+    {
+      "color": "#c89d34",
+      "roughness": 0.35,
+      "metalness": 0.85
+    },
+    {
+      "color": "#22e668",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#1de060",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#d42d2d",
+      "roughness": 0.4,
+      "metalness": 0.2
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        1.45,
-        1.55,
-        1.35
-      ],
       "pos": [
-        0.0,
-        0.775,
-        0.0
+        0,
+        0.04,
+        0
+      ],
+      "size": [
+        1.4616,
+        0.08,
+        1.3411
       ],
       "mat": 1
     },
     {
       "op": "box",
-      "size": [
-        1.62,
-        0.1,
-        1.52
-      ],
       "pos": [
-        0.0,
-        1.6,
-        0.0
+        0,
+        0.6912,
+        0
+      ],
+      "size": [
+        1.3317,
+        1.2225,
+        1.2192
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        1.3425,
+        0
+      ],
+      "size": [
+        1.5266,
+        0.07,
+        1.4021
+      ],
+      "mat": 1,
+      "rot": [
+        -4,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1065,
+        0.6423,
+        0.6216
+      ],
+      "size": [
+        0.7457,
+        1.0024,
+        0.022
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1065,
+        0.9113,
+        0.6356
+      ],
+      "size": [
+        0.506,
+        0.2934,
+        0.012
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1065,
+        0.8135,
+        0.6436
+      ],
+      "size": [
+        0.4794,
+        0.016,
+        0.012
+      ],
+      "mat": 2,
+      "rot": [
+        18,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1065,
+        0.8771,
+        0.6436
+      ],
+      "size": [
+        0.4794,
+        0.016,
+        0.012
+      ],
+      "mat": 2,
+      "rot": [
+        18,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1065,
+        0.9406,
+        0.6436
+      ],
+      "size": [
+        0.4794,
+        0.016,
+        0.012
+      ],
+      "mat": 2,
+      "rot": [
+        18,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1065,
+        1.0042,
+        0.6436
+      ],
+      "size": [
+        0.4794,
+        0.016,
+        0.012
+      ],
+      "mat": 2,
+      "rot": [
+        18,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.2131,
+        0.6423,
+        0.6396
+      ],
+      "size": [
+        0.04,
+        0.06,
+        0.022
       ],
       "mat": 4
     },
     {
       "op": "box",
-      "size": [
-        0.76,
-        1.38,
-        0.05
-      ],
       "pos": [
-        0.0,
-        0.69,
-        0.69
+        0.4261,
+        0.7646,
+        0.6296
       ],
+      "size": [
+        0.2663,
+        0.3178,
+        0.036
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.4261,
+        0.8379,
+        0.6516
+      ],
+      "size": [
+        0.016
+      ],
+      "seg": 8,
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.4261,
+        0.6912,
+        0.6516
+      ],
+      "size": [
+        0.016
+      ],
+      "seg": 8,
       "mat": 6
     },
     {
-      "op": "plane",
-      "size": [
-        0.54,
-        0.4
-      ],
+      "op": "cyl",
       "pos": [
-        0.0,
-        1.12,
-        0.72
+        0.7108,
+        0.5201,
+        0.08
       ],
-      "mat": 5
+      "size": [
+        0.024,
+        0.024,
+        0.8313
+      ],
+      "seg": 10,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.6808,
+        0.8868,
+        0.08
+      ],
+      "size": [
+        0.024,
+        0.024,
+        0.08
+      ],
+      "seg": 10,
+      "mat": 2,
+      "smooth": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.7108,
+        0.3978,
+        -0.08
+      ],
+      "size": [
+        0.022,
+        0.022,
+        0.5868
+      ],
+      "seg": 10,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.7408,
+        0.6668,
+        0.08
+      ],
+      "size": [
+        0.055,
+        0.055,
+        0.016
+      ],
+      "seg": 12,
+      "mat": 6,
+      "smooth": true,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        1.45,
-        1.55,
-        1.35
-      ],
       "pos": [
-        0.0,
-        0.775,
-        0.0
+        0,
+        0.04,
+        0
+      ],
+      "size": [
+        1.4616,
+        0.08,
+        1.3411
       ],
       "mat": 1
     },
     {
       "op": "box",
-      "size": [
-        1.62,
-        0.1,
-        1.52
-      ],
       "pos": [
-        0.0,
-        1.6,
-        0.0
+        0,
+        0.6912,
+        0
       ],
-      "mat": 4
+      "size": [
+        1.3317,
+        1.2225,
+        1.2192
+      ],
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        1.45,
-        1.55,
-        1.35
-      ],
       "pos": [
-        0.0,
-        0.775,
-        0.0
+        0,
+        0.04,
+        0
+      ],
+      "size": [
+        1.4616,
+        0.08,
+        1.3411
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.6912,
+        0
+      ],
+      "size": [
+        1.3317,
+        1.2225,
+        1.2192
+      ],
+      "mat": 0
     }
   ],
   "notes": "Jaipur rooftop utility/pet structure (pump_brick). Reference: residential terraces across Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
@@ -167,48 +403,48 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e8a0ac",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#8c8982",
+        "#646d75",
+        "#24282b",
+        "#c89d34",
+        "#22e668",
+        "#d42d2d"
       ]
     },
     {
       "name": "chuna_cream",
       "partColors": [
         "#e6dfd0",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#8c8982",
+        "#646d75",
+        "#24282b",
+        "#c89d34",
+        "#22e668",
+        "#d42d2d"
       ]
     },
     {
       "name": "ochre_buff",
       "partColors": [
         "#d6b078",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#8c8982",
+        "#646d75",
+        "#24282b",
+        "#c89d34",
+        "#22e668",
+        "#d42d2d"
       ]
     },
     {
       "name": "faded_mint",
       "partColors": [
         "#a8bdb0",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#8c8982",
+        "#646d75",
+        "#24282b",
+        "#c89d34",
+        "#22e668",
+        "#d42d2d"
       ]
     }
   ]

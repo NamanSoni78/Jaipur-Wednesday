@@ -7,7 +7,8 @@
     "exterior",
     "solar",
     "electrical",
-    "utility"
+    "utility",
+    "class:detail"
   ],
   "bbox": [
     0.464,
@@ -16,22 +17,39 @@
   ],
   "materials": [
     {
-      "tex": "samples/paint_worn_a",
-      "color": "#e4e2dc",
-      "roughness": 0.55,
-      "metalness": 0.25
-    },
-    {
-      "tex": "rooftop/elec_panel_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
-      "metalness": 0.3
-    },
-    {
       "tex": "rooftop/metal_galvanized_a",
-      "color": "#d6dce0",
-      "roughness": 0.45,
-      "metalness": 0.42
+      "color": "#e2e5e8",
+      "roughness": 0.42,
+      "metalness": 0.58
+    },
+    {
+      "color": "#26292e",
+      "roughness": 0.55,
+      "metalness": 0.72
+    },
+    {
+      "color": "#b8bfc6",
+      "roughness": 0.35,
+      "metalness": 0.8
+    },
+    {
+      "color": "#22e878",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#1de06c",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#ff3030",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#f02222",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#e8b923",
+      "roughness": 0.4,
+      "metalness": 0.15
     }
   ],
   "variants": [
@@ -39,85 +57,246 @@
       "name": "white",
       "partColors": [
         "#e4e2dc",
-        null,
-        null
+        "#26292e",
+        "#b8bfc6",
+        "#22e878",
+        "#ff3030",
+        "#e8b923"
       ]
     },
     {
       "name": "yellow_luminous",
       "partColors": [
         "#e0b02c",
-        null,
-        null
+        "#26292e",
+        "#b8bfc6",
+        "#22e878",
+        "#ff3030",
+        "#e8b923"
       ]
     },
     {
       "name": "blue_microtek",
       "partColors": [
         "#365f8c",
-        null,
-        null
+        "#26292e",
+        "#b8bfc6",
+        "#22e878",
+        "#ff3030",
+        "#e8b923"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.46,
-        0.58,
-        0.22
-      ],
       "pos": [
-        0.0,
-        0.31,
-        0.0
+        0,
+        0.3371,
+        0
+      ],
+      "size": [
+        0.4083,
+        0.4455,
+        0.1596
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.38,
-        0.48
-      ],
+      "op": "box",
       "pos": [
-        0.0,
-        0.31,
-        0.112
+        0,
+        0.5749,
+        0.01
+      ],
+      "size": [
+        0.4383,
+        0.026,
+        0.1996
+      ],
+      "mat": 0,
+      "rot": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.3371,
+        0.0898
+      ],
+      "size": [
+        0.3593,
+        0.3831,
+        0.018
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.4173,
+        0.1018
+      ],
+      "size": [
+        0.1715,
+        0.098,
+        0.01
       ],
       "mat": 1
     },
     {
-      "op": "cyl",
-      "size": [
-        0.014,
-        0.014,
-        0.16
-      ],
+      "op": "box",
       "pos": [
-        -0.12,
-        0.08,
-        0.0
+        0,
+        0.4173,
+        0.1078
       ],
-      "seg": 16,
+      "size": [
+        0.1388,
+        0.0668,
+        0.006
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        -0.0653,
+        0.3193,
+        0.1038
+      ],
+      "size": [
+        0.012
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0,
+        0.3193,
+        0.1038
+      ],
+      "size": [
+        0.012
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0898,
+        0.2391,
+        0.1018
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.008
+      ],
+      "mat": 5,
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.147,
+        0.3371,
+        0.1078
+      ],
+      "size": [
+        0.022,
+        0.09,
+        0.022
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.098,
+        0.0744,
+        0
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.08
+      ],
+      "seg": 8,
       "mat": 2,
-      "mirror": "x",
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        0.0744,
+        0
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.08
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.098,
+        0.0744,
+        0
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.08
+      ],
+      "seg": 8,
+      "mat": 2,
       "smooth": true
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.46,
-        0.58,
-        0.22
-      ],
       "pos": [
-        0.0,
-        0.31,
-        0.0
+        0,
+        0.3371,
+        0
+      ],
+      "size": [
+        0.4083,
+        0.4455,
+        0.1596
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.3371,
+        0.0898
+      ],
+      "size": [
+        0.3593,
+        0.3831,
+        0.018
       ],
       "mat": 0
     }
@@ -125,15 +304,15 @@
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.46,
-        0.58,
-        0.22
-      ],
       "pos": [
-        0.0,
-        0.31,
-        0.0
+        0,
+        0.3371,
+        0
+      ],
+      "size": [
+        0.4083,
+        0.4455,
+        0.1596
       ],
       "mat": 0
     }

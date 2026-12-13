@@ -7,7 +7,8 @@
     "exterior",
     "antenna",
     "telecom",
-    "utility"
+    "utility",
+    "class:detail"
   ],
   "bbox": [
     0.204,
@@ -17,177 +18,405 @@
   "materials": [
     {
       "tex": "rooftop/metal_galvanized_a",
-      "color": "#d6dce0",
+      "color": "#9ca4ac",
+      "roughness": 0.42,
+      "metalness": 0.8
+    },
+    {
+      "color": "#e4e7ea",
+      "roughness": 0.36,
+      "metalness": 0.12
+    },
+    {
+      "color": "#202326",
+      "roughness": 0.62,
+      "metalness": 0.45
+    },
+    {
+      "tex": "rooftop/metal_rust_heavy_a",
+      "color": "#7b4e38",
+      "roughness": 0.78,
+      "metalness": 0.55
+    },
+    {
+      "color": "#ff2424",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#ff1e1e",
+      "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#26e870",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#1de060",
+      "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#d63b2f",
       "roughness": 0.45,
-      "metalness": 0.42
-    },
-    {
-      "tex": "samples/paint_worn_a",
-      "color": "#e4e2dc",
-      "roughness": 0.55,
-      "metalness": 0.25
-    },
-    {
-      "tex": "samples/plastic_worn_a",
-      "color": "#26282a",
-      "roughness": 0.52,
-      "metalness": 0.0
-    },
-    {
-      "tex": "rooftop/elec_panel_a",
-      "color": "#ffffff",
-      "roughness": 0.48,
       "metalness": 0.3
-    },
-    {
-      "color": "#ff2a20",
-      "emissive": "#ff2a20",
-      "emissiveIntensity": 3.5,
-      "roughness": 0.3,
-      "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.2,
-        0.04,
-        0.2
-      ],
       "pos": [
-        0.0,
-        0.02,
-        0.0
+        0,
+        0.025,
+        0
       ],
-      "mat": 0
+      "size": [
+        0.1734,
+        0.05,
+        0.1734
+      ],
+      "mat": 3
     },
     {
       "op": "cyl",
-      "size": [
-        0.022,
-        0.025,
-        1.4
-      ],
       "pos": [
-        0.0,
-        0.72,
-        0.0
+        -0.0659,
+        0.06,
+        -0.0659
       ],
-      "seg": 16,
+      "size": [
+        0.014,
+        0.014,
+        0.03
+      ],
+      "seg": 6,
       "mat": 0,
       "smooth": true
     },
     {
       "op": "cyl",
+      "pos": [
+        -0.0659,
+        0.06,
+        0.0659
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0659,
+        0.06,
+        -0.0659
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0659,
+        0.06,
+        0.0659
+      ],
+      "size": [
+        0.014,
+        0.014,
+        0.03
+      ],
+      "seg": 6,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.221,
+        0
+      ],
       "size": [
         0.018,
-        0.022,
-        1.2
+        0.026,
+        2.362
       ],
+      "seg": 12,
+      "mat": 0,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
       "pos": [
-        0.0,
-        1.98,
-        0.0
+        0,
+        1.8424,
+        0
       ],
-      "seg": 16,
+      "size": [
+        0.024,
+        0.024,
+        0.3779
+      ],
+      "seg": 12,
+      "mat": 6,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.4172,
+        0
+      ],
+      "size": [
+        0.025,
+        0.025,
+        0.3307
+      ],
+      "seg": 12,
       "mat": 1,
       "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.03,
+        1.0865,
+        0
+      ],
+      "size": [
+        0.008,
+        0.008,
+        2.0786
+      ],
+      "seg": 6,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.01,
+        0.3,
+        0
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.015
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.01,
+        0.7724,
+        0
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.015
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.01,
+        1.2448,
+        0
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.015
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.01,
+        1.7172,
+        0
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.015
+      ],
+      "seg": 8,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        2.412,
+        0
+      ],
+      "size": [
+        0.03,
+        0.03,
+        0.06
+      ],
+      "seg": 10,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0,
+        2.462,
+        0
+      ],
+      "size": [
+        0.046
+      ],
+      "seg": 10,
+      "mat": 4
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.2,
-        0.04,
-        0.2
-      ],
       "pos": [
-        0.0,
-        0.02,
-        0.0
+        0,
+        0.025,
+        0
       ],
-      "mat": 0
+      "size": [
+        0.1734,
+        0.05,
+        0.1734
+      ],
+      "mat": 3
     },
     {
       "op": "cyl",
-      "size": [
-        0.022,
-        0.025,
-        1.4
-      ],
       "pos": [
-        0.0,
-        0.72,
-        0.0
+        0,
+        1.221,
+        0
       ],
-      "seg": 8,
+      "size": [
+        0.018,
+        0.026,
+        2.362
+      ],
+      "seg": 6,
       "mat": 0,
       "smooth": true
     },
     {
       "op": "cyl",
-      "size": [
-        0.018,
-        0.022,
-        1.2
-      ],
       "pos": [
-        0.0,
-        1.98,
-        0.0
+        0,
+        1.8424,
+        0
       ],
-      "seg": 8,
+      "size": [
+        0.024,
+        0.024,
+        0.3779
+      ],
+      "seg": 6,
+      "mat": 6,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        1.4172,
+        0
+      ],
+      "size": [
+        0.025,
+        0.025,
+        0.3307
+      ],
+      "seg": 6,
       "mat": 1,
       "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.03,
+        1.0865,
+        0
+      ],
+      "size": [
+        0.008,
+        0.008,
+        2.0786
+      ],
+      "seg": 4,
+      "mat": 2,
+      "smooth": true
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0,
+        2.462,
+        0
+      ],
+      "size": [
+        0.046
+      ],
+      "seg": 5,
+      "mat": 4
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.2,
-        0.04,
-        0.2
-      ],
       "pos": [
-        0.0,
-        0.02,
-        0.0
+        0,
+        0.025,
+        0
       ],
-      "mat": 0
+      "size": [
+        0.1734,
+        0.05,
+        0.1734
+      ],
+      "mat": 3
     },
     {
       "op": "cyl",
-      "size": [
-        0.022,
-        0.025,
-        1.4
-      ],
       "pos": [
-        0.0,
-        0.72,
-        0.0
+        0,
+        1.221,
+        0
+      ],
+      "size": [
+        0.018,
+        0.026,
+        2.362
       ],
       "seg": 4,
       "mat": 0,
-      "smooth": true
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.018,
-        0.022,
-        1.2
-      ],
-      "pos": [
-        0.0,
-        1.98,
-        0.0
-      ],
-      "seg": 4,
-      "mat": 1,
       "smooth": true
     }
   ],
