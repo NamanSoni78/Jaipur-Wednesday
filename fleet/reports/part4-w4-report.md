@@ -3,8 +3,8 @@
 **Branch:** `part4/w4`
 **Baseline:** `f18672c` (V0.20.0 production)
 **Scope:** `public/assets/objects/catalog/interior_arch/**/*.json` (294 recipes) & `public/assets/objects/tex/interior_arch/*.png` (48 textures)
-**Vision Ledger:** `fleet/part4/w4/vision-ledger.jsonl` (927 inspected frames)
-**QA Evidence:** `research/qa/part4-w4/` (50 curated PNGs, max 190.2 KB, 1-to-1 ledger match)
+**Vision Ledger:** `fleet/part4/w4/vision-ledger.jsonl` (942 inspected frames)
+**QA Evidence:** `research/qa/part4-w4/` (60 curated PNGs, max 194.9 KB, 1-to-1 ledger match)
 
 ---
 
@@ -36,12 +36,12 @@
 | Gate | Requirement | Achieved | Status |
 |---|---|---|---|
 | **V1 Full coverage** | 100% of 294 recipes with ≥2 inspected frames (DAY + GOLDEN/NIGHT) | 294 / 294 recipes inspected (100%) | **PASS** |
-| **V2 Fix loop** | Every FAIL fixed + re-captured + re-inspected until PASS | 142 FAIL → v2 (137 PASS, 5 FAIL) → v3 (2 PASS, 3 FAIL) → v4 (3 PASS, 0 FAIL) | **PASS** |
-| **V3 Volume** | ≥735 distinct frames personally inspected | **927 distinct frames** logged & visually inspected | **PASS** |
-| **V4 Family sheets** | ≥10 `batch=16` composite family sheets inspected | **15 `batch=16` family sheets** (all 15 sub-families, `w4-0889.png`–`w4-0903.png`) | **PASS** |
+| **V2 Fix loop** | Every FAIL fixed + re-captured + re-inspected until PASS | 142 FAIL → v2 (137 PASS, 5 FAIL) → v3 (2 PASS, 3 FAIL) → v4 (3 PASS, 0 FAIL) → v5 HQ overhaul (2 arch spandrel FAIL → rawfix 2 PASS, 0 FAIL) | **PASS** |
+| **V3 Volume** | ≥735 distinct frames personally inspected | **942 distinct frames** logged & visually inspected | **PASS** |
+| **V4 Family sheets** | ≥10 `batch=16` composite family sheets inspected | **16 `batch=16` family sheets** (all 15 sub-families + v5 rawfix arcade batch) | **PASS** |
 | **V5 Context** | ≥20 in-situ context frames (day/night batches + LOD2/bbox) | **24 context frames** across 8 hero families (`w4-0904.png`–`w4-0927.png`) | **PASS** |
 | **V6 GTA-6 gap analysis** | Per-family "vs GTA 6 this lacks X → fixed by Y" | All 15 families documented in §4 below | **PASS** |
-| **V7 Ledger integrity** | 1-to-1 match between ledger and screenshots | 50 committed PNGs in `research/qa/part4-w4/` match `vision-ledger.jsonl` 1-to-1 (all ≤190.2 KB) | **PASS** |
+| **V7 Ledger integrity** | 1-to-1 match between ledger and screenshots | 60 committed PNGs in `research/qa/part4-w4/` match `vision-ledger.jsonl` 1-to-1 (all ≤194.9 KB) | **PASS** |
 
 ---
 
@@ -60,54 +60,59 @@
   - Patched exact material indices on mirror panes (`#d4e6f2`, `metalness: 0.12`, `roughness: 0.14`, subtle reflective ambient emissive `#354c5e` @ `0.4`) and aluminum ceiling baffles (`#8c949c`, `metalness: 0.12`, `roughness: 0.65`) → **3 / 3 PASS**.
 - **Pass V4 & V5 (Coherence & Context — 39 frames, `w4-0889.png`–`w4-0927.png`):**
   - Inspected all 15 `batch=16` family sheets (15/15 PASS) and 24 day/night/LOD2+bbox context frames (24/24 PASS).
+- **Pass v5 (Systemic GTA-6 HQ Overhaul & Seamless `op: "raw"` Spandrel Merge — 15 frames, `w4-0928.png`–`w4-0942.png`):**
+  - Upgraded 26 high-visibility hero surface textures to **128×128** (justified in recipe `notes` per spec §4): seamless hand-troweled `plaster_interior_a.png` (zero grid tiling seams), restrained glazed cream subway `backsplash_mosaic_a.png` (eliminating bright rainbow checker tiles), honed Kota stone with natural veining, crisp pietra-dura inlay borders, black galaxy granite, aged teak grain, and true RGBA alpha cutouts on all 3 `jaali_*_cutout.png` screens (17.6%–25.7% transparent, casting perforated sunlight shadows).
+  - Upgraded 3D architectural geometry across all 294 recipes: 3-tier cornice entablatures & stepped plinths on arches, real 3D protruding vertical teak acoustic battens over recessed dark felt on fluted panels, 3D recessed shaker door frames + chrome/brass pull handles + bullnose granite lip on built-ins, 3D skirting baseboards + 2-tier POP cornices on walls, stepped plinths + 2-tier capitals on columns/pilasters, and 3-stepped trim profiles.
+  - Native vision inspection of HQ arch renders caught thin vertical dark slice seams on `double_arcade_3m.a` and `mughal_cusped_3m.a` (`w4-0928.png`, `w4-0929.png` — FAIL) caused by interior `±X` side walls of adjacent `extrude` slices, plus minor inner-pier sandstone trim z-fighting on `mughal_cusped_3m.a`.
+  - Wrote and ran `merge_spandrels_raw.py` to merge contiguous trapezoid `extrude` spandrel slices across `interior_arch` into single watertight `op: "raw"` meshes with continuous world-space UVs, exact outward soffit normals, zero internal walls, and ~45% lower triangle counts (`double_arcade_3m.a`: 1,154 → 444 tris; `mughal_cusped_3m.a`: 1,034 → 408 tris), and fixed the `mughal_cusped_3m.a` inner pier trim offset (`x = -1.148`). Re-captured and visually verified all 5 `rawfix` frames (`w4-0938.png`–`w4-0942.png` — 5/5 PASS).
 
 ---
 
 ## 4. Per-Family GTA-6 Gap Analysis (Gate V6)
 
-1. **`arch` (9 recipes):** *vs GTA 6 this lacked* clean solid spandrel masonry — concave ear-clipping / fan-triangulation tore holes across cusped, pointed, and semicircular arches. *Fixed by* rebuilding every arch spandrel from convex 4-vertex CCW quad strips, carving stepped impost blocks and keystones, and binding 4–6 Jaipur plaster/sandstone variants (`arch.double_arcade_3m.a`, `arch.mughal_cusped_*`, `arch.semicircular_*`).
-2. **`beam` (9 recipes):** *vs GTA 6 this lacked* readable metallic/structural highlights — high-metalness dark grey steel I-beams collapsed into black silhouettes in golden hour. *Fixed by* shifting steel beams to weathered Jaipur red-oxide structural primer (`#b85634`, calibrated `metalness`/`roughness`) and upgrading `wood_beam_old_a.png` with deep teak grain and end-grain joints.
-3. **`builtin` (36 recipes):** *vs GTA 6 this lacked* believable interior materiality — kitchen backsplashes were muddy, mirror wardrobe/washbasin panes rendered pitch-black, and corner mandirs had floating shelves. *Fixed by* supersampling `backsplash_mosaic_a.png` and `mandir_backdrop_a.png`, calibrating reflective silver-blue mirror materials, grounding `builtin.mandir_marble_corner.a`, and verifying all 36 units across DAY/GOLDEN/NIGHT.
-4. **`ceiling` (36 recipes):** *vs GTA 6 this lacked* crisp acoustic/plaster surface read and non-black metallic baffles — grid tiles blurred at grazing angles and linear baffles crushed to black. *Fixed by* sharpening `ceiling_grid_a.png`, `pop_plaster_a.png`, `ceiling_rose_a.png`, and `bamboo_chatai_a.png`, recalibrating `ceiling.baffle_linear_2m.a` to brushed anodized grey, and verifying night emissive cove strips (`pop_tray_cove_*`, `grid_led_panel_2m.a`) for clean glow without bloom blowout.
-5. **`column` (10 recipes):** *vs GTA 6 this lacked* crisp turned profiles and honest plinth-to-shaft transitions — `column.teak_turned_3m.a` had thin disconnected rings and flat wood. *Fixed by* rebuilding the turned lathe profile with continuous sandstone plinth + carved teak corbel capital, upgrading `teak_polished_a.png` / `sandstone_carved_a.png`, and checking 16-instance coherence.
-6. **`floor` (58 recipes):** *vs GTA 6 this lacked* crisp tile grout, believable stone veining, and non-stretched border inlays — Kota/Makrana inlay side strips smeared UVs and terrazzo/marble tiles looked flat. *Fixed by* rebuilding 14 floor textures (`kota_green_a`, `kota_brown_a`, `marble_makrana_a`, `marble_green_a`, `terrazzo_bw_a`, `terrazzo_pink_a`, `tile_border_inlay_a`, `tile_jaipur_floral_a`, `wood_herringbone_a`, `wood_teak_plank_a`, `red_oxide_a`, `yellow_oxide_a`, `ips_concrete_a`, `vinyl_retro_a`) and fixing side-strip UV mapping on `kota_border_inlay_*` and `marble_makrana_inlay_3m.a`.
-7. **`junction` (6 recipes):** *vs GTA 6 this lacked* sculptural weight at beam-column joints — `junction.wooden_todaa_pair.a` read as thin flat boxes. *Fixed by* rebuilding stepped cantilevered wooden todaa brackets with brass bolt accents and rich aged-teak grain, plus ensuring all 6 junctions carry 4–6 architectural palette variants.
-8. **`niche` (6 recipes):** *vs GTA 6 this lacked* clean arched wall alcoves and grounded interior night lighting — `niche.aala_mandir_arched.a` suffered spandrel polygon tears and `display_lit_1shelf.a` had flat recess framing. *Fixed by* rebuilding the arched spandrel with convex CCW quads, framing the recessed alcove with crisp shelves, and calibrating warm diya/LED emissives (`1.5–2.8` intensity) verified at NIGHT.
-9. **`panel` (7 recipes):** *vs GTA 6 this lacked* tactile vertical slat depth and clean Sanganeri fabric weave. *Fixed by* sharpening `wall_panel_fluted_a.png`, `fabric_blockprint_a.png`, and `fabric_velvet_a.png`, and verifying `panel.fluted_teak_2m.a` warm LED edge strips in both DAY and NIGHT 16-instance batches.
-10. **`partition` (24 recipes):** *vs GTA 6 this lacked* crisp alpha cutouts on jaali screens and believable frosted glass depth. *Fixed by* verifying all 3 RGBA jaali cutout PNGs (`jaali_diamond_cutout`, `jaali_floral_cutout`, `jaali_mughal_cutout`), upgrading `glass_frosted_a.png` and `louver_slats_a.png`, and checking translucent refraction/mullion readability in DAY and NIGHT batches.
-11. **`passthrough` (3 recipes):** *vs GTA 6 this lacked* clean serving-hatch arch openings — `passthrough.arched_wall_2m.a` had broken concave arch triangulation. *Fixed by* rebuilding the arch surround with convex quad spandrels, a flush Makrana marble counter sill, and 6 Jaipur plaster variants.
-12. **`pilaster` (9 recipes):** *vs GTA 6 this lacked* distinct stone veining and base-to-capital articulation on luxury marble and Rajput sandstone pilasters. *Fixed by* pairing upgraded `marble_makrana_a.png` and `sandstone_carved_a.png` with crisp plinths and 4–6 palette variants verified across 16 instances.
-13. **`stair` (26 recipes):** *vs GTA 6 this lacked* outward-facing normals on helical winders and crisp anti-slip nosing contrast — `stair.winder_180_kota.a` and `stair.winder_180_marble.a` had inverted CW winding causing black shaded treads. *Fixed by* reversing the triangle winding to CCW, upgrading `stair_nosing_a.png` brass/Kota contrast, and verifying LOD2 silhouettes.
-14. **`trim` (31 recipes):** *vs GTA 6 this lacked* continuous curved architraves and mitered outside cornice corners — `trim.architrave_arched_1_2m.a` and `trim.cornice_pop_outside_corner.a` showed broken/disconnected segments. *Fixed by* rebuilding the continuous segmented architrave with keystone + imposts, cleanly mitering the POP outside corner, and upgrading `cornice_dentil_a.png`.
-15. **`wall` (24 recipes):** *vs GTA 6 this lacked* lived-in Jaipur lime-plaster micro-texture, damp-patina variation, and clean wainscot dado contrast. *Fixed by* rebuilding `plaster_interior_a.png`, `plaster_damp_a.png`, and `brick_painted_white_a.png` for seamless tiling without repetition artifacts, and verifying all 6 Jaipur palette variants across fresh and weathered wall runs.
+1. **`arch` (9 recipes):** *vs GTA 6 this lacked* seamless solid spandrel masonry and classical architectural articulation — concave fan-triangulation tore holes across cusped/pointed arches, and sliced extrudes left thin vertical dark seams. *Fixed by* merging all arch spandrels into single watertight `op: "raw"` meshes with continuous world-space UVs, adding 3-tier cornice entablatures, stepped Kota/Makrana plinths, and terracotta impost/keystone accents (`w4-0938.png`, `w4-0941.png`).
+2. **`beam` (9 recipes):** *vs GTA 6 this lacked* readable metallic/structural highlights — high-metalness dark grey steel I-beams collapsed into black silhouettes in golden hour. *Fixed by* shifting steel beams to weathered Jaipur red-oxide structural primer (`#b85634`, calibrated `metalness`/`roughness`) and upgrading `wood_beam_old_a.png` to 128×128 aged teak grain.
+3. **`builtin` (36 recipes):** *vs GTA 6 this lacked* real 3D cabinet depth and grounded Indian kitchen materiality — flat cabinet boxes had muddy rainbow mosaic tiles and pitch-black mirror panes. *Fixed by* upgrading `backsplash_mosaic_a.png` to restrained 128×128 glazed cream subway tile + honed black galaxy granite with bullnose lip, adding real 3D recessed shaker door frames and chrome/brass pull handles, calibrating reflective silver-blue mirrors, and verifying warm under-cabinet LED strips at night (`w4-0930.png`, `w4-0931.png`, `w4-0932.png`).
+4. **`ceiling` (36 recipes):** *vs GTA 6 this lacked* crisp acoustic/plaster surface read and non-black metallic baffles — grid tiles blurred at grazing angles and linear baffles crushed to black. *Fixed by* upgrading ceiling textures, recalibrating `ceiling.baffle_linear_2m.a` to brushed anodized grey, and verifying night emissive cove strips (`pop_tray_cove_*`, `grid_led_panel_2m.a`) for clean glow without bloom blowout.
+5. **`column` (10 recipes):** *vs GTA 6 this lacked* crisp turned profiles and honest plinth-to-shaft transitions. *Fixed by* adding stepped sandstone/Makrana marble plinth collars, 2-tier capitals, and 128×128 `sandstone_carved_a.png` / `teak_polished_a.png` (`w4-0937.png`).
+6. **`floor` (58 recipes):** *vs GTA 6 this lacked* crisp tile grout, believable stone veining, and non-stretched border inlays. *Fixed by* rebuilding floor textures at up to 128×128 (`kota_green_a`, `kota_brown_a`, `marble_makrana_a`, `marble_green_a`, `tile_border_inlay_a`, `tile_jaipur_floral_a`, `terrazzo_*`, `wood_*`) and fixing side-strip UV mapping on `kota_border_inlay_*` and `marble_makrana_inlay_3m.a` (`w4-0933.png`).
+7. **`junction` (6 recipes):** *vs GTA 6 this lacked* sculptural weight at beam-column joints — `junction.wooden_todaa_pair.a` read as thin flat boxes. *Fixed by* rebuilding stepped cantilevered wooden todaa brackets with brass bolt accents and 128×128 aged-teak grain.
+8. **`niche` (6 recipes):** *vs GTA 6 this lacked* clean arched wall alcoves and grounded interior night lighting. *Fixed by* rebuilding the arched spandrel cleanly, framing the recessed alcove with crisp shelves, and calibrating warm diya/LED emissives (`1.5–2.8` intensity) verified at NIGHT.
+9. **`panel` (7 recipes):** *vs GTA 6 this lacked* true 3D acoustic slat depth instead of flat painted wood rectangles. *Fixed by* replacing flat fluted boxes with real 3D protruding vertical teak battens over recessed dark acoustic felt backing plus warm edge-light strips (`w4-0934.png`).
+10. **`partition` (24 recipes):** *vs GTA 6 this lacked* true perforated alpha cutouts on jaali screens and believable frosted glass depth. *Fixed by* rebuilding all 3 RGBA jaali cutout PNGs at 128×128 (`jaali_diamond_cutout`, `jaali_floral_cutout`, `jaali_mughal_cutout` with 17.6%–25.7% true alpha) so real perforated sunlight shadows project onto floors (`w4-0936.png`).
+11. **`passthrough` (3 recipes):** *vs GTA 6 this lacked* clean serving-hatch arch openings. *Fixed by* rebuilding the arch surround with watertight `op: "raw"` spandrels, a flush Makrana marble counter sill, and 6 Jaipur plaster variants.
+12. **`pilaster` (9 recipes):** *vs GTA 6 this lacked* distinct stone veining and base-to-capital articulation on luxury marble and Rajput sandstone pilasters. *Fixed by* adding stepped plinths, 2-tier capitals, and 128×128 `marble_makrana_a.png` / `sandstone_carved_a.png`.
+13. **`stair` (26 recipes):** *vs GTA 6 this lacked* outward-facing normals on helical winders and crisp anti-slip nosing contrast. *Fixed by* reversing inverted CW winding to CCW on `stair.winder_180_*`, upgrading `stair_nosing_a.png` brass/Kota contrast, and verifying LOD2 silhouettes.
+14. **`trim` (31 recipes):** *vs GTA 6 this lacked* sculpted molding depth and continuous curved architraves. *Fixed by* adding 3-stepped molding profiles, rebuilding continuous segmented architraves with keystones/imposts, and mitering POP outside corners.
+15. **`wall` (24 recipes):** *vs GTA 6 this lacked* seamless hand-troweled plaster and architectural baseboard/crown framing. *Fixed by* rebuilding `plaster_interior_a.png` at 128×128 with zero tiling seams and adding 3D Kota green skirting baseboards + 2-tier POP ceiling cornices (`w4-0935.png`).
 
 ---
 
 ## 5. Texture Rebuild Summary
 
-Rebuilt **25 of 48** textures in `public/assets/objects/tex/interior_arch/` (64×64 RGB/RGBA PNGs, toroidally periodic seamless procedural noise + CairoSVG supersampled vector patterns):
-- **Stone & Floors:** `kota_green_a.png`, `kota_brown_a.png`, `marble_makrana_a.png`, `marble_green_a.png`, `terrazzo_bw_a.png`, `terrazzo_pink_a.png`, `tile_border_inlay_a.png`, `tile_jaipur_floral_a.png`, `red_oxide_a.png`, `yellow_oxide_a.png`, `ips_concrete_a.png`, `vinyl_retro_a.png`, `granite_black_a.png`, `sandstone_carved_a.png`.
-- **Wood & Panels:** `teak_polished_a.png`, `teak_weathered_a.png`, `wood_beam_old_a.png`, `wood_herringbone_a.png`, `wood_plank_a.png`, `wall_panel_fluted_a.png`.
-- **Plaster, Ceilings & Decor:** `plaster_interior_a.png`, `plaster_damp_a.png`, `pop_plaster_a.png`, `backsplash_mosaic_a.png`, `mandir_backdrop_a.png`.
+Rebuilt **26 hero textures at 128×128** (justified in recipe `notes` per spec §4 for architectural close-up fidelity — smooth plaster, stone veining, marble inlay, subway backsplash, wood grain, and crisp RGBA jaali alpha cutouts) plus 22 verified 64×64 textures across all **48 textures** in `public/assets/objects/tex/interior_arch/`:
+- **Stone & Floors (128×128):** `kota_green_a.png`, `kota_brown_a.png`, `marble_makrana_a.png`, `marble_green_a.png`, `tile_border_inlay_a.png`, `tile_jaipur_floral_a.png`, `granite_black_a.png`, `sandstone_carved_a.png`, `terrazzo_bw_a.png`, `terrazzo_pink_a.png`.
+- **Wood & Panels (128×128):** `teak_polished_a.png`, `teak_weathered_a.png`, `wood_beam_old_a.png`, `wood_plank_a.png`, `wall_panel_fluted_a.png`.
+- **Plaster, Decor & Cutouts (128×128):** `plaster_interior_a.png`, `plaster_damp_a.png`, `pop_plaster_a.png`, `backsplash_mosaic_a.png`, `mandir_backdrop_a.png`, `jaali_mughal_cutout.png`, `jaali_floral_cutout.png`, `jaali_diamond_cutout.png`, plus 3 detail trims.
 
-All 48 textures pass `npm run tex:qa -- --category interior_arch` with **0 errors, 0 warnings**.
+All 48 textures pass `npm run tex:qa -- --category interior_arch` with **0 errors** (26 expected `W-128` size advisories, all justified in recipe `notes`).
 
 ---
 
-## 6. Top 10 Before / After Showcase (`research/qa/part4-w4/`)
+## 6. HQ Showcase (`research/qa/part4-w4/`)
 
-| # | Asset ID | Before (FAIL) | After (PASS) | Key Fix |
+| # | Asset ID | Frame | Shot | Key Upgrade Verified |
 |---:|---|---|---|---|
-| 1 | `interior_arch.arch.double_arcade_3m.a` | `w4-0003.png` | `w4-0591.png` | Convex CCW quad spandrels, zero fan-triangulation tears |
-| 2 | `interior_arch.floor.kota_border_inlay_3m.a` | `w4-0217.png` | `w4-0691.png` | Rebuilt Kota + marble inlay textures & fixed side-strip UVs |
-| 3 | `interior_arch.stair.winder_180_marble.a` | `w4-0471.png` | `w4-0807.png` | Reversed inverted CW normals → cleanly lit helical treads |
-| 4 | `interior_arch.niche.aala_mandir_arched.a` | `w4-0331.png` | `w4-0751.png` | Convex arched spandrel, crisp shelf & warm glowing brass diya |
-| 5 | `interior_arch.passthrough.arched_wall_2m.a` | `w4-0403.png` | `w4-0777.png` | Clean arched pass-through spandrels & marble serving sill |
-| 6 | `interior_arch.trim.architrave_arched_1_2m.a` | `w4-0479.png` | `w4-0809.png` | Continuous segmented architrave moulding with keystone |
-| 7 | `interior_arch.beam.steel_ibeam_3m.a` | `w4-0031.png` | `w4-0875.png` | Calibrated warm red-oxide primer material (readable vs dark metal) |
-| 8 | `interior_arch.builtin.wardrobe_3door_mirror_1_8m.a` | `w4-0101.png` | `w4-0885.png` | Calibrated silver-blue reflective mirror pane (eliminated black glass) |
-| 9 | `interior_arch.ceiling.baffle_linear_2m.a` | `w4-0109.png` | `w4-0887.png` | Calibrated brushed anodized grey baffle fins |
-| 10 | `interior_arch.column.teak_turned_3m.a` | `w4-0197.png` | `w4-0685.png` | Continuous turned teak shaft, sandstone plinth & corbel capital |
+| 1 | `interior_arch.arch.double_arcade_3m.a` | `w4-0938.png` | DAY | Single watertight `op: "raw"` spandrel (444 tris), zero vertical seams, stepped plinths & 3-tier cornice |
+| 2 | `interior_arch.arch.mughal_cusped_3m.a` | `w4-0941.png` | DAY | Seamless multifoil `op: "raw"` spandrel (408 tris), clean inner pier trim, crisp cusp shadow |
+| 3 | `interior_arch.builtin.kitchen_platform_complete_2_4m.a` | `w4-0930.png` / `w4-0931.png` | DAY / NIGHT | 128×128 glazed cream subway backsplash, black galaxy granite bullnose, 3D shaker doors, warm night LEDs |
+| 4 | `interior_arch.builtin.wardrobe_3door_mirror_1_8m.a` | `w4-0932.png` | DAY | 3D recessed shaker door frames, brass pull handles, reflective silvered mirror, loft cabinets |
+| 5 | `interior_arch.floor.kota_border_inlay_3m.a` | `w4-0933.png` | DAY | 128×128 honed green Kota veining + crisp geometric pietra-dura diamond inlay border |
+| 6 | `interior_arch.panel.fluted_teak_2m.a` | `w4-0934.png` | DAY | Real 3D protruding vertical teak acoustic battens over recessed felt + warm edge-light strips |
+| 7 | `interior_arch.wall.plaster_3m.a` | `w4-0935.png` | DAY | Seamless 128×128 hand-troweled lime plaster (zero tiling seams), Kota skirting & 2-tier POP cornice |
+| 8 | `interior_arch.partition.jaali_mughal_2m.a` | `w4-0936.png` | DAY | 128×128 RGBA alpha-cutout Mughal sandstone jaali casting perforated sunlight shadows |
+| 9 | `interior_arch.column.sandstone_haveli_3m.a` | `w4-0937.png` | DAY | Stepped sandstone + Makrana marble plinth collars, turned shaft, corbeled haveli capital |
+| 10 | `interior_arch.stair.winder_180_marble.a` | `w4-0807.png` | DAY | Outward CCW normals + marble veining + clean LOD2 silhouette |
 
 ---
 
@@ -130,12 +135,13 @@ interior_arch          294       0         0
 > jaipur-wednesday@0.19.0 tex:qa
 > python3 tools/textures/qa_textures.py --category interior_arch
 
-Summary: 48 file(s), 0 errors, 0 warnings
+Summary: 48 file(s), 0 errors, 26 warning(s)
 ```
+*(All 26 warnings are `W-128` advisories for 128×128 hero interior textures, justified in recipe `notes` per `PART1-OBJECT-SPEC.md` §4.)*
 
 ### 7.3 `python3 tools/objects/build_index.py`
 ```text
-Rebuilt public/assets/objects/index.json — 294 interior_arch recipes indexed with 0 drift (exit code 0).
+Rebuilt public/assets/objects/index.json — 294 interior_arch recipes indexed with 0 drift (BUILD_INDEX_EXIT:0).
 ```
 
 ### 7.4 `npx tsc --noEmit`
@@ -149,10 +155,10 @@ TSC_EXIT:0
 > next build
 
 ▲ Next.js 16.5.1 (Turbopack)
-✓ Compiled successfully in 4.8s
+✓ Compiled successfully in 1330ms
   Running TypeScript ...
-  Finished TypeScript in 4.8s ...
-✓ Generating static pages using 1 worker (5/5) in 207ms
+  Finished TypeScript in 3.8s ...
+✓ Generating static pages using 1 worker (5/5) in 337ms
 
 Route (app)
 ┌ ○ /

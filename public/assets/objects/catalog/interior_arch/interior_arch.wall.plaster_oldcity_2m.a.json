@@ -24,13 +24,25 @@
     {
       "tex": "interior_arch/kota_green_a",
       "color": "#ffffff",
-      "roughness": 0.62,
+      "roughness": 0.3,
       "metalness": 0.0
     },
     {
       "tex": "interior_arch/pop_plaster_a",
       "color": "#f0ece3",
       "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/kota_brown_a",
+      "color": "#ffffff",
+      "roughness": 0.3,
+      "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/pop_plaster_a",
+      "color": "#f4f0e8",
+      "roughness": 0.86,
       "metalness": 0.0
     }
   ],
@@ -40,6 +52,8 @@
       "partColors": [
         "#ece6d8",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -47,6 +61,8 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e5a3b0",
+        null,
+        null,
         null,
         null
       ]
@@ -56,6 +72,8 @@
       "partColors": [
         "#e7d8b9",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -63,6 +81,8 @@
       "name": "marigold_ochre",
       "partColors": [
         "#dfba72",
+        null,
+        null,
         null,
         null
       ]
@@ -72,6 +92,8 @@
       "partColors": [
         "#bfd0be",
         null,
+        null,
+        null,
         null
       ]
     },
@@ -79,6 +101,8 @@
       "name": "indigo_wash",
       "partColors": [
         "#8ea6bf",
+        null,
+        null,
         null,
         null
       ]
@@ -132,6 +156,74 @@
         0.0
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.996,
+        0.1,
+        0.158
+      ],
+      "pos": [
+        0,
+        0.052,
+        0
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          2.0,
+          0.15
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.996,
+        0.018,
+        0.152
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.996,
+        0.055,
+        0.158
+      ],
+      "pos": [
+        0,
+        2.67,
+        0
+      ],
+      "mat": 4,
+      "uv": {
+        "scale": [
+          2.0,
+          0.12
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.996,
+        0.035,
+        0.15
+      ],
+      "pos": [
+        0,
+        2.628,
+        0
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -178,5 +270,5 @@
       }
     }
   ],
-  "notes": "Lower 2.7m ceiling height wall module typical of older Johari Bazaar / Bapu Bazaar upper-storey rooms."
+  "notes": "Lower 2.7m ceiling height wall module typical of older Johari Bazaar / Bapu Bazaar upper-storey rooms. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }

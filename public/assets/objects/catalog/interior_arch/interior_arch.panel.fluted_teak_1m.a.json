@@ -19,13 +19,13 @@
     {
       "tex": "interior_arch/wall_panel_fluted_a",
       "color": "#ffffff",
-      "roughness": 0.5,
+      "roughness": 0.44,
       "metalness": 0.0
     },
     {
       "tex": "interior_arch/teak_polished_a",
       "color": "#ffffff",
-      "roughness": 0.48,
+      "roughness": 0.44,
       "metalness": 0.0
     },
     {
@@ -34,6 +34,11 @@
       "metalness": 0.0,
       "emissive": "#ffd38c",
       "emissiveIntensity": 2.0
+    },
+    {
+      "color": "#221e1b",
+      "roughness": 0.95,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -42,6 +47,7 @@
       "partColors": [
         null,
         "#c9966b",
+        null,
         null
       ]
     },
@@ -50,6 +56,7 @@
       "partColors": [
         null,
         "#7a4e32",
+        null,
         null
       ]
     },
@@ -58,6 +65,7 @@
       "partColors": [
         null,
         "#dfb585",
+        null,
         null
       ]
     },
@@ -66,6 +74,7 @@
       "partColors": [
         null,
         "#528a8c",
+        null,
         null
       ]
     },
@@ -74,6 +83,7 @@
       "partColors": [
         null,
         "#e8e0cf",
+        null,
         null
       ]
     }
@@ -82,50 +92,204 @@
     {
       "op": "box",
       "size": [
-        1.0,
+        0.99,
         2.88,
-        0.03
+        0.021
       ],
       "pos": [
-        0.0,
-        1.44,
-        -0.005
+        0,
+        1.45,
+        -0.0132
       ],
-      "mat": 0,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.996,
+        0.06,
+        0.056
+      ],
+      "pos": [
+        0,
+        2.868,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.996,
+        0.06,
+        0.056
+      ],
+      "pos": [
+        0,
+        0.032,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0621,
+        2.76,
+        0.024
+      ],
+      "pos": [
+        -0.4025,
+        1.45,
+        0.016
+      ],
+      "mat": 1,
       "uv": {
         "scale": [
-          2,
-          2
+          0.25,
+          2.42
         ]
       }
     },
     {
       "op": "box",
       "size": [
-        1.0,
-        0.06,
-        0.05
+        0.0621,
+        2.76,
+        0.024
       ],
       "pos": [
-        0.0,
-        0.03,
-        0.005
+        -0.2875,
+        1.45,
+        0.016
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          0.25,
+          2.42
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        1.0,
-        0.06,
-        0.05
+        0.0621,
+        2.76,
+        0.024
       ],
       "pos": [
-        0.0,
-        2.85,
-        0.005
+        -0.1725,
+        1.45,
+        0.016
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          0.25,
+          2.42
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0621,
+        2.76,
+        0.024
+      ],
+      "pos": [
+        -0.0575,
+        1.45,
+        0.016
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          0.25,
+          2.42
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0621,
+        2.76,
+        0.024
+      ],
+      "pos": [
+        0.0575,
+        1.45,
+        0.016
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          0.25,
+          2.42
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0621,
+        2.76,
+        0.024
+      ],
+      "pos": [
+        0.1725,
+        1.45,
+        0.016
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          0.25,
+          2.42
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0621,
+        2.76,
+        0.024
+      ],
+      "pos": [
+        0.2875,
+        1.45,
+        0.016
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          0.25,
+          2.42
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0621,
+        2.76,
+        0.024
+      ],
+      "pos": [
+        0.4025,
+        1.45,
+        0.016
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          0.25,
+          2.42
+        ]
+      }
     },
     {
       "op": "box",
@@ -147,45 +311,33 @@
     {
       "op": "box",
       "size": [
-        1.0,
+        0.99,
         2.88,
-        0.03
+        0.021
       ],
       "pos": [
-        0.0,
-        1.44,
-        -0.005
+        0,
+        1.45,
+        -0.0132
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 3
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.0,
+        0.99,
         2.88,
-        0.03
+        0.021
       ],
       "pos": [
-        0.0,
-        1.44,
-        -0.005
+        0,
+        1.45,
+        -0.0132
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
+      "mat": 3
     }
   ],
-  "notes": "1m modern fluted vertical teak slat cladding panel with vertical warm cove LED strips."
+  "notes": "1m modern fluted vertical teak slat cladding panel with vertical warm cove LED strips. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }

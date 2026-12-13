@@ -32,6 +32,11 @@
       "color": "#cfa43a",
       "roughness": 0.28,
       "metalness": 0.9
+    },
+    {
+      "color": "#cfd4da",
+      "roughness": 0.24,
+      "metalness": 0.9
     }
   ],
   "variants": [
@@ -39,6 +44,7 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
         null,
         null
       ]
@@ -48,6 +54,7 @@
       "partColors": [
         "#7a4e32",
         null,
+        null,
         null
       ]
     },
@@ -55,6 +62,7 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
         null,
         null
       ]
@@ -64,6 +72,7 @@
       "partColors": [
         "#528a8c",
         null,
+        null,
         null
       ]
     },
@@ -71,6 +80,7 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
         null,
         null
       ]
@@ -134,6 +144,96 @@
         0.01
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.71,
+        0.01
+      ],
+      "pos": [
+        -0.566,
+        0.44,
+        0.3025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        0.71,
+        0.01
+      ],
+      "pos": [
+        -0.024,
+        0.44,
+        0.3025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.504,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        -0.295,
+        0.781,
+        0.3025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.504,
+        0.038,
+        0.01
+      ],
+      "pos": [
+        -0.295,
+        0.099,
+        0.3025
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.16
+      ],
+      "pos": [
+        -0.07,
+        0.5696,
+        0.3145
+      ],
+      "mat": 3,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.216,
+        0.045,
+        0.025
+      ],
+      "pos": [
+        0,
+        0.85,
+        0.315
+      ],
+      "mat": 0
     }
   ],
   "lod1": [
@@ -168,5 +268,5 @@
       "mat": 0
     }
   ],
-  "notes": "1.2m modular under-counter kitchen base cabinet with black granite top and dual shutters."
+  "notes": "1.2m modular under-counter kitchen base cabinet with black granite top and dual shutters. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }

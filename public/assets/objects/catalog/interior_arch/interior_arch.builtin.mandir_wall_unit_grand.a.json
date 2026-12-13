@@ -19,13 +19,13 @@
     {
       "tex": "interior_arch/teak_polished_a",
       "color": "#ffffff",
-      "roughness": 0.48,
+      "roughness": 0.44,
       "metalness": 0.0
     },
     {
       "tex": "interior_arch/marble_makrana_a",
       "color": "#ffffff",
-      "roughness": 0.28,
+      "roughness": 0.24,
       "metalness": 0.0
     },
     {
@@ -45,6 +45,11 @@
       "metalness": 0.0,
       "emissive": "#ffca6b",
       "emissiveIntensity": 3.0
+    },
+    {
+      "color": "#cfd4da",
+      "roughness": 0.24,
+      "metalness": 0.9
     }
   ],
   "variants": [
@@ -52,6 +57,7 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
         null,
         null,
         null,
@@ -65,6 +71,7 @@
         null,
         null,
         null,
+        null,
         null
       ]
     },
@@ -72,6 +79,7 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
         null,
         null,
         null,
@@ -85,6 +93,7 @@
         null,
         null,
         null,
+        null,
         null
       ]
     },
@@ -92,6 +101,7 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
         null,
         null,
         null,
@@ -291,7 +301,17 @@
         0.16
       ],
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          0.5333,
+          0.55
+        ],
+        "offset": [
+          0.4667,
+          0.35
+        ]
+      }
     },
     {
       "op": "box",
@@ -522,5 +542,5 @@
       -0.1
     ]
   },
-  "notes": "HERO JUSTIFICATION: Iconic Jaipur home pooja mandir wall unit (1.5m W x 2.48m H) with carved teak cusped arch, Makrana marble stepped altar, vermilion-gold lotus backdrop, 3 brass kalash finials, hanging bells, and warm backlit + diya glow."
+  "notes": "HERO JUSTIFICATION: Iconic Jaipur home pooja mandir wall unit (1.5m W x 2.48m H) with carved teak cusped arch, Makrana marble stepped altar, vermilion-gold lotus backdrop, 3 brass kalash finials, hanging bells, and warm backlit + diya glow. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
 }
