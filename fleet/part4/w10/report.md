@@ -60,3 +60,19 @@ Following owner review, 13 high-visibility hero dioramas and LPG cylinders were 
 - **Kitchen Sink + Bartan Rack Diorama** (`sink_with_drainer.a`, 876 tris): seamless oiled-teak cabinet with chrome handles on a black plinth, granite counter with recessed gleaming stainless basin and ribbed drainboard, horizontal swan-neck faucet, Jaipur blue-pottery backsplash, and wall-mounted stainless bartan stand holding 6 upright plates and 3 tumblers (`w10-furn-sink-drainer.png`).
 - **Corner Bathing Diorama** (`corner_bathing_set.a`, 404 tris): Jaipur blue-pottery tile wall panel with horizontal chrome tap and soap ledge with yellow soap bar, cobalt 20 L bucket with chrome pivot lugs, and oiled-teak patra stool holding a matching cobalt mug (`w10-bath-corner-set.png`).
 - **7 Upright LPG Cylinders** (`cylinder_14kg.fresh/capped/weathered/rusty`, `cylinder_19kg.weathered`, `cylinder_5kg.fresh/weathered`, 324 tris): smooth 12-segment lathe silhouettes, crisp `lpg_stencil_band_a` / `lpg_commercial_blue_a`, true 120° radial collar struts, shroud ring, and brass valve (`w10-gas-cyl14-fresh.png`).
+
+## Wave 3 — Photorealistic Texture Overhaul & 6 Iconic Centerpiece Re-Sculpts
+
+To push past stylized props into true GTA-6 material realism and micro-storytelling:
+
+- **3 Core Textures Overhauled (256×256 supersampled → LANCZOS 64×64)**:
+  - `wood_teak_kitchen_a.png`: replaced wavy grain with fine straight-grain architectural Indian teak with subtle horizontal plank seams.
+  - `jaipur_tile_blue_a.png`: upgraded to a crisp 2×2 glazed ceramic tile grid with warm grout, beveled edges, cobalt frames, and Jaipur blue lotus medallions.
+  - `lpg_stencil_band_a.png`: cleaned up blotchy patches into satin Indane crimson baked enamel with fine vertical sheen, bottom dust film, and crisp white safety trim.
+- **6 Iconic Kitchen & Bath Centerpieces Re-Sculpted & Visually Verified**:
+  - `kitchen_bath.storage.masala_dabba_open.a` (936 tris): open stainless steel dabba with 7 filled spice katoris (haldi, lal mirch, dhania, jeera, rai, garam masala, namak), curved spice spoon, and open lid beside it (`w10-w3-masala-dabba.png`).
+  - `kitchen_bath.cookware.kettle_chai_tapri.a` (332 tris): Jaipur tapri chai kettle with soot-darkened base, angled spout, domed lid with bakelite knob, arched bail handle with grip, and terracotta kulhad cup (`w10-w3-kettle-tapri.png`).
+  - `kitchen_bath.storage.matka_set_twin.a` (932 tris): twin terracotta clay water matkas on a wrought-iron double stand with white chuna shoulder bands, hammered brass lids, hooked steel *doi* ladle, and brass tumbler (`w10-w3-matka-twin.png`).
+  - `kitchen_bath.bath.triad_western_set.a` (836 tris): sculpted porcelain western commode, dual-flush cistern with chrome push button, wall-mounted chrome health faucet (*jet spray*) with flexible hose loop, Jaipur tile wall, and cobalt bucket + mug (`w10-w3-triad-western.png`).
+  - `kitchen_bath.bath.triad_squat_fresh.a` (572 tris): raised terrazzo plinth with recessed ceramic squat pan & grooved footrests, vertical flush downpipe, chrome tap, soap ledge, and cobalt bucket + mug (`w10-w3-triad-squat.png`).
+  - `kitchen_bath.furn.sideboard_teak.a` (804 tris): tall Rajasthani oiled-teak crockery almirah with paneled lower doors, stepped cornice, and transparent glass-front upper showcase visibly stocked with ceramic pickle barnis, golden brass lota, stacked stainless thalis, and steel tumblers (`w10-w3-sideboard-teak.png`).
