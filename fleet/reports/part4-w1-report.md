@@ -211,3 +211,33 @@ Following owner review requesting true GTA-6 visual fidelity beyond V1, all **34
 - `npm run tex:qa -- --category walls_gates`: **35 file(s), 0 errors** (21 expected `W-128` advisories, justified in recipe `notes`)
 - `npx tsc --noEmit`: **EXIT 0**
 - `npm run build`: **EXIT 0**
+
+---
+
+## 10. V3 Overhaul — True GTA-6 Architectural Craftsmanship & 100% 128×128 Texture Upgrade
+
+Following a second owner pushback demanding true GTA-6 architectural craftsmanship across every remaining workhorse family, a third comprehensive pass upgraded **100% of textures to 128×128**, rebuilt **157 core architectural recipes** with real structural joinery, and executed a multi-pass native-vision FAIL→FIX loop.
+
+### 10.1 100% 128×128 Texture Upgrade (36 of 36 textures)
+- Upgraded the remaining 14 `64×64` textures to crisp `128×128` and authored a dedicated `128×128` alpha-cutout foliage texture (`public/assets/objects/tex/walls_gates/planter_foliage_cutout.png`) with a strict 4px `alpha=0` border and multi-layered sunlit leaves + blossom accents.
+- **36 / 36 textures** in `public/assets/objects/tex/walls_gates/` are now `128×128` (`tex:qa`: 0 errors, 36 expected `W-128` advisories, all justified in recipe `notes`).
+
+### 10.2 Architectural Craftsmanship Geometry Rebuild (157 Recipes)
+- **60 Straight Walls**: Rajput blind-arch recessed bays with *chuna* white borders, true H-section slotted precast RCC posts with stacked 3D concrete planks and visible horizontal joints/tie-rod holes, clay brick running-bond framed panels with sandstone keystones, and battered stone rubble plinths with structural buttresses.
+- **42 Pillars**: Stepped plinths, recessed framed shaft panels, corner pilasters, horizontal rustication grooves, heritage brass lanterns with glass cages & calibrated night tungsten emissives, crisp 128px brass house-number plaques, and turned terracotta/sandstone planter bowls with woody stems and `op: "plane"` alpha-cutout foliage cards.
+- **44 Gates**: Double steel-bar and sheet-bar leaves with spear-tip finials, central lockboxes, hinge barrels, cantilevered sliding-rail gates with floor tracks and V-groove wheels, and corrugated galvanized rolling shutters with top hood boxes, side guide channels, and bottom T-bar lock handles.
+- **11 Site Elements**: Monolithic dark granite and red sandstone ashlar name-blocks (`B-42 / SHARMA NIWAS / C-SCHEME • JAIPUR`) with tightly fitted 3D brass border frames, 4 corner mounting studs, and isolated plaque material slots.
+
+### 10.3 V3 Multi-Pass Native Vision FAIL→FIX Loop (23 Additional Frames → 930 Total)
+- **Catch 1 (`site.name_block.granite_monolith`)**: Initial V3 render showed `"B-42"` plaque texture bleeding onto the monolith cap and plinth via a shared material slot. Isolated the plaque onto its own material slot, fitted a tight 3D brass frame + 4 corner studs, restored dark polished granite on cap/plinth, re-captured, and verified **PASS**.
+- **Catch 2 (`pillar.with_planter.*` — 3-pass fix loop)**:
+  1. **FAIL #1**: Faint dark square alpha-border hairline from `samples/neem_leaves_cutout` → created dedicated `walls_gates/planter_foliage_cutout.png` with strict 4px `alpha=0` border.
+  2. **FAIL #2**: Foliage floated ~7 cm above bowl soil and rendered overly dark → extended foliage to `y=121`, added central woody stem (`cyl`), sank foliage 4 cm into bowl rim, and lifted `partColors[3]` tints (`#d8f0c4`, `#f6a8cc`, `#ffe0a0`, `#c4e8be`).
+  3. **FAIL #3**: Foliage cards used `op: "box"` (`0.012m` thick), producing thin vertical green edge-lines on box side faces → converted all `mat == 3` foliage cards across all 6 `pillar.with_planter.*` recipes to `op: "plane"` (`size: [w, h]`, reducing tris 604 → 524), re-captured `terracotta_bowl_210` and `sandstone_240`, and visually verified **PASS** with zero edge artifacts.
+- **Total Vision Ledger**: **930** inspected frames (`fleet/part4/w1/vision-ledger.jsonl`), with **13** new V3 showcase PNGs added to `research/qa/part4-w1/` (59 PNGs total, all `<= 195 KB`).
+
+### 10.4 V3 Final Gate Outputs
+- `npm run objects:qa -- --category walls_gates`: **348 recipes — PASS (0 errors), 0 warning(s)**
+- `npm run tex:qa -- --category walls_gates`: **36 file(s), 0 errors** (36 expected `W-128` advisories, justified in recipe `notes`)
+- `npx tsc --noEmit`: **EXIT 0**
+- `npm run build`: **EXIT 0**
