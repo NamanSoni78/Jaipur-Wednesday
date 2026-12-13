@@ -19,45 +19,45 @@
   ],
   "materials": [
     {
-      "tex": "furniture/sheesham_wood_b",
-      "color": "#7a5232",
-      "roughness": 0.68,
+      "tex": "furniture/teak_polished_a",
+      "color": "#b8824c",
+      "roughness": 0.56,
       "metalness": 0.0
     },
     {
       "tex": "furniture/charpai_rope_a",
-      "color": "#c8a978",
-      "roughness": 0.96,
+      "color": "#dfc088",
+      "roughness": 0.88,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "jute_courtyard",
+      "name": "warm_teak_jute",
       "partColors": [
-        "#7a5232",
-        "#c8a978"
+        "#b8824c",
+        "#dfc088"
       ]
     },
     {
-      "name": "weathered_khaat",
+      "name": "sheesham_coir",
       "partColors": [
-        "#8c745c",
-        "#bfa886"
+        "#9e683e",
+        "#d2ae76"
       ]
     },
     {
-      "name": "crimson_niwar_tint",
+      "name": "mango_weathered",
       "partColors": [
-        "#784e2e",
-        "#b84e48"
+        "#c8965e",
+        "#ccb486"
       ]
     },
     {
-      "name": "blue_niwar_tint",
+      "name": "red_niwar_lean",
       "partColors": [
-        "#764e30",
-        "#426c88"
+        "#a87042",
+        "#b85046"
       ]
     }
   ],
@@ -195,9 +195,9 @@
     {
       "op": "box",
       "size": [
-        0.92,
-        1.82,
-        0.06
+        0.84,
+        1.72,
+        0.035
       ],
       "pos": [
         0.0,
@@ -209,36 +209,33 @@
         -8.0,
         0.0,
         0.0
-      ]
+      ],
+      "uv": {
+        "scale": [
+          3.0,
+          6.0
+        ]
+      }
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.06,
-        0.06,
-        0.42
+        0.027,
+        0.027,
+        1.82
       ],
       "pos": [
         -0.43,
-        0.08,
-        0.14
+        0.94,
+        -0.18
       ],
+      "seg": 4,
       "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.06,
-        0.06,
-        0.42
+      "rot": [
+        -8.0,
+        0.0,
+        0.0
       ],
-      "pos": [
-        -0.43,
-        1.79,
-        -0.1
-      ],
-      "mat": 0,
       "mirror": "x"
     }
   ],
@@ -246,9 +243,9 @@
     {
       "op": "box",
       "size": [
-        0.92,
-        1.82,
-        0.06
+        0.84,
+        1.72,
+        0.035
       ],
       "pos": [
         0.0,
@@ -260,21 +257,13 @@
         -8.0,
         0.0,
         0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.9,
-        0.08,
-        0.4
       ],
-      "pos": [
-        0.0,
-        0.08,
-        0.12
-      ],
-      "mat": 0
+      "uv": {
+        "scale": [
+          3.0,
+          6.0
+        ]
+      }
     }
   ],
   "notes": "Classic Jaipur chowk / courtyard sight: a wooden khaat propped upright at an 8-degree lean against a haveli wall during daytime to clear floor space."

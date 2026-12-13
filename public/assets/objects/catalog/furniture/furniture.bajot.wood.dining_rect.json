@@ -18,200 +18,237 @@
   ],
   "materials": [
     {
-      "tex": "furniture/sheesham_wood_a",
-      "color": "#784b2a",
+      "tex": "furniture/rubberwood_worn_a",
+      "color": "#c8945c",
+      "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/teak_polished_a",
+      "color": "#b27a44",
       "roughness": 0.52,
-      "metalness": 0.0
-    },
-    {
-      "tex": "furniture/sheesham_wood_b",
-      "color": "#59351b",
-      "roughness": 0.56,
-      "metalness": 0.0
-    },
-    {
-      "tex": "furniture/sheesham_wood_b",
-      "color": "#59351b",
-      "roughness": 0.56,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "sheesham",
+      "name": "warm_rubberwood",
       "partColors": [
-        "#784b2a",
-        "#59351b",
-        "#59351b"
+        "#c8945c",
+        "#b27a44"
       ]
     },
     {
-      "name": "mango",
+      "name": "honey_teak",
       "partColors": [
-        "#9c6f40",
-        "#785028",
-        "#785028"
+        "#c48a4e",
+        "#a8703c"
       ]
     },
     {
-      "name": "walnut",
+      "name": "sheesham_brown",
       "partColors": [
-        "#523522",
-        "#3b2415",
-        "#3b2415"
+        "#a66c40",
+        "#8e5832"
+      ]
+    },
+    {
+      "name": "weathered_mango",
+      "partColors": [
+        "#d2a26c",
+        "#ba8854"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.042,
-        0.23,
-        0.042
-      ],
+      "name": "top_deck",
       "pos": [
-        -0.32,
-        0.115,
-        0.17
+        0,
+        0.242,
+        0
       ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.042,
-        0.23,
-        0.042
-      ],
-      "pos": [
-        -0.32,
-        0.115,
-        -0.17
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.7,
-        0.055,
-        0.022
-      ],
-      "pos": [
-        0.0,
-        0.202,
-        0.19
-      ],
-      "mat": 1,
-      "mirror": "z"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.022,
-        0.055,
-        0.38
-      ],
-      "pos": [
-        -0.34,
-        0.202,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.76,
-        0.03,
+        0.032,
         0.46
-      ],
-      "pos": [
-        0.0,
-        0.245,
-        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.7,
-        0.008,
-        0.4
-      ],
+      "name": "bevel_under",
       "pos": [
-        0.0,
-        0.258,
-        0.0
+        0,
+        0.218,
+        0
+      ],
+      "size": [
+        0.72,
+        0.018,
+        0.42
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "apron",
+      "pos": [
+        0,
+        0.188,
+        0
+      ],
+      "size": [
+        0.66,
+        0.044,
+        0.36
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "tapered_legs_f",
+      "pos": [
+        0.31,
+        0.095,
+        0.165
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "size": [
+        0.026,
+        0.02,
+        0.19
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "tapered_legs_b",
+      "pos": [
+        0.31,
+        0.095,
+        -0.165
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "size": [
+        0.026,
+        0.02,
+        0.19
+      ],
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "name": "end_stretchers",
+      "pos": [
+        0.31,
+        0.06,
+        0
+      ],
+      "size": [
+        0.026,
+        0.026,
+        0.32
+      ],
+      "mat": 1,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.23,
-        0.045
-      ],
+      "name": "top_deck",
       "pos": [
-        -0.32,
-        0.115,
-        0.17
+        0,
+        0.242,
+        0
       ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.045,
-        0.23,
-        0.045
-      ],
-      "pos": [
-        -0.32,
-        0.115,
-        -0.17
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.76,
-        0.06,
+        0.032,
         0.46
       ],
-      "pos": [
-        0.0,
-        0.23,
-        0.0
-      ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "bevel_under",
+      "pos": [
+        0,
+        0.218,
+        0
+      ],
+      "size": [
+        0.72,
+        0.018,
+        0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "apron",
+      "pos": [
+        0,
+        0.188,
+        0
+      ],
+      "size": [
+        0.66,
+        0.044,
+        0.36
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "name": "top_deck",
+      "pos": [
+        0,
+        0.242,
+        0
+      ],
       "size": [
         0.76,
-        0.26,
+        0.032,
         0.46
       ],
-      "pos": [
-        0.0,
-        0.13,
-        0.0
-      ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "bevel_under",
+      "pos": [
+        0,
+        0.218,
+        0
+      ],
+      "size": [
+        0.72,
+        0.018,
+        0.42
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "apron",
+      "pos": [
+        0,
+        0.188,
+        0
+      ],
+      "size": [
+        0.66,
+        0.044,
+        0.36
+      ],
+      "mat": 1
     }
   ],
   "notes": "Rectangular 76cm low wooden thali dining bajot for floor-level family meals."

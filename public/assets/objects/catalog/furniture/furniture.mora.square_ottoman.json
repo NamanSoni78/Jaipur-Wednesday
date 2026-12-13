@@ -20,163 +20,243 @@
   "materials": [
     {
       "tex": "furniture/mora_reed_a",
-      "color": "#cca76a",
-      "roughness": 0.84,
-      "metalness": 0.0
-    },
-    {
-      "tex": "furniture/charpai_rope_a",
-      "color": "#966c3b",
-      "roughness": 0.88,
+      "color": "#d4ad6a",
+      "roughness": 0.82,
       "metalness": 0.0
     },
     {
       "tex": "furniture/cushion_quilted_a",
-      "color": "#c45c3e",
-      "roughness": 0.9,
+      "color": "#cc5a3e",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/teak_polished_a",
+      "color": "#a8703c",
+      "roughness": 0.56,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "terracotta_top",
+      "name": "terracotta_reed",
       "partColors": [
-        "#cca76a",
-        "#966c3b",
-        "#c45c3e"
+        "#d4ad6a",
+        "#cc5a3e",
+        "#a8703c"
       ]
     },
     {
-      "name": "indigo_top",
+      "name": "marigold_reed",
       "partColors": [
-        "#cca76a",
-        "#966c3b",
-        "#384e7a"
+        "#d8b470",
+        "#de9e38",
+        "#b27842"
       ]
     },
     {
-      "name": "mustard_top",
+      "name": "indigo_reed",
       "partColors": [
-        "#cca76a",
-        "#966c3b",
-        "#c99434"
+        "#cca462",
+        "#486496",
+        "#9a6438"
       ]
     },
     {
-      "name": "cream_top",
+      "name": "emerald_reed",
       "partColors": [
-        "#cca76a",
-        "#966c3b",
-        "#dcd2be"
+        "#d4ae6a",
+        "#3c7e5c",
+        "#a8703c"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.44,
-        0.36,
-        0.44
-      ],
+      "name": "reed_body",
       "pos": [
-        0.0,
-        0.18,
-        0.0
+        0,
+        0.175,
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          1
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.46,
-        0.036,
-        0.46
-      ],
-      "pos": [
-        0.0,
-        0.018,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.46,
-        0.036,
-        0.46
-      ],
-      "pos": [
-        0.0,
-        0.35,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
       "size": [
         0.42,
-        0.055,
+        0.3,
         0.42
-      ],
-      "pos": [
-        0.0,
-        0.392,
-        0.0
-      ],
-      "mat": 2
-    }
-  ],
-  "lod1": [
-    {
-      "op": "box",
-      "size": [
-        0.44,
-        0.36,
-        0.44
-      ],
-      "pos": [
-        0.0,
-        0.18,
-        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.43,
-        0.06,
-        0.43
-      ],
+      "name": "base_rim",
       "pos": [
-        0.0,
-        0.39,
-        0.0
+        0,
+        0.024,
+        0
+      ],
+      "size": [
+        0.45,
+        0.048,
+        0.45
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "top_rim",
+      "pos": [
+        0,
+        0.325,
+        0
+      ],
+      "size": [
+        0.45,
+        0.032,
+        0.45
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "name": "corner_posts_f",
+      "pos": [
+        0.21,
+        0.175,
+        0.21
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.024,
+        0.024,
+        0.33
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "corner_posts_b",
+      "pos": [
+        0.21,
+        0.175,
+        -0.21
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.024,
+        0.024,
+        0.33
+      ],
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "name": "cushion_base",
+      "pos": [
+        0,
+        0.372,
+        0
+      ],
+      "size": [
+        0.41,
+        0.068,
+        0.41
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "cushion_crown",
+      "pos": [
+        0,
+        0.412,
+        0
+      ],
+      "size": [
+        0.36,
+        0.02,
+        0.36
+      ],
+      "mat": 1
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "name": "reed_body",
+      "pos": [
+        0,
+        0.175,
+        0
+      ],
+      "size": [
+        0.42,
+        0.3,
+        0.42
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "base_rim",
+      "pos": [
+        0,
+        0.024,
+        0
+      ],
+      "size": [
+        0.45,
+        0.048,
+        0.45
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "top_rim",
+      "pos": [
+        0,
+        0.325,
+        0
+      ],
+      "size": [
+        0.45,
+        0.032,
+        0.45
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "cushion_base",
+      "pos": [
+        0,
+        0.372,
+        0
+      ],
+      "size": [
+        0.41,
+        0.068,
+        0.41
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.45,
-        0.42,
-        0.45
-      ],
+      "name": "reed_body",
       "pos": [
-        0.0,
-        0.21,
-        0.0
+        0,
+        0.175,
+        0
+      ],
+      "size": [
+        0.42,
+        0.3,
+        0.42
       ],
       "mat": 0
     }

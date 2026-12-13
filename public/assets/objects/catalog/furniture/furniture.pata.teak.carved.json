@@ -19,146 +19,218 @@
   ],
   "materials": [
     {
-      "tex": "samples/teak_panel_a",
-      "color": "#754724",
-      "roughness": 0.54,
+      "tex": "furniture/teak_polished_a",
+      "color": "#c68a4e",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
       "tex": "furniture/carved_wood_relief_a",
-      "color": "#593216",
-      "roughness": 0.6,
+      "color": "#b2763e",
+      "roughness": 0.56,
       "metalness": 0.0
+    },
+    {
+      "tex": "furniture/brass_aged_a",
+      "color": "#e8c464",
+      "roughness": 0.28,
+      "metalness": 0.8
     }
   ],
   "variants": [
     {
-      "name": "antique_teak",
-      "partColors": [
-        "#754724",
-        "#593216"
-      ]
-    },
-    {
-      "name": "dark_walnut",
-      "partColors": [
-        "#52331e",
-        "#3b2313"
-      ]
-    },
-    {
       "name": "honey_teak",
       "partColors": [
-        "#99693b",
-        "#754d27"
+        "#c68a4e",
+        "#b2763e",
+        "#e8c464"
+      ]
+    },
+    {
+      "name": "sheesham",
+      "partColors": [
+        "#a66c3e",
+        "#905a32",
+        "#e8c464"
+      ]
+    },
+    {
+      "name": "mango_carved",
+      "partColors": [
+        "#d29c60",
+        "#be864c",
+        "#e8c464"
+      ]
+    },
+    {
+      "name": "walnut_brass",
+      "partColors": [
+        "#92603c",
+        "#7e5030",
+        "#e8c464"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.082,
-        0.28
-      ],
+      "name": "top_plank",
       "pos": [
-        -0.18,
-        0.041,
-        0.0
+        0,
+        0.09,
+        0
       ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.48,
-        0.028,
+        0.032,
         0.32
-      ],
-      "pos": [
-        0.0,
-        0.096,
-        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
+      "name": "carved_skirt",
+      "pos": [
+        0,
+        0.064,
+        0
+      ],
       "size": [
         0.44,
-        0.008,
+        0.024,
         0.28
-      ],
-      "pos": [
-        0.0,
-        0.108,
-        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
-      "size": [
-        0.46,
-        0.016,
-        0.012
-      ],
+      "name": "runners",
       "pos": [
-        0.0,
-        0.076,
-        0.15
+        0.185,
+        0.028,
+        0
       ],
-      "mat": 1,
-      "mirror": "z"
+      "size": [
+        0.052,
+        0.056,
+        0.28
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "name": "corner_studs_f",
+      "pos": [
+        0.21,
+        0.107,
+        0.13
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.008,
+        0.008,
+        0.005
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "corner_studs_b",
+      "pos": [
+        0.21,
+        0.107,
+        -0.13
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.008,
+        0.008,
+        0.005
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.082,
-        0.28
-      ],
+      "name": "top_plank",
       "pos": [
-        -0.18,
-        0.041,
-        0.0
+        0,
+        0.09,
+        0
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.48,
+        0.032,
+        0.32
+      ],
+      "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.48,
-        0.028,
-        0.32
-      ],
+      "name": "carved_skirt",
       "pos": [
-        0.0,
-        0.096,
-        0.0
+        0,
+        0.064,
+        0
       ],
-      "mat": 0
+      "size": [
+        0.44,
+        0.024,
+        0.28
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "runners",
+      "pos": [
+        0.185,
+        0.028,
+        0
+      ],
+      "size": [
+        0.052,
+        0.056,
+        0.28
+      ],
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "name": "top_plank",
+      "pos": [
+        0,
+        0.09,
+        0
+      ],
       "size": [
         0.48,
-        0.11,
+        0.032,
         0.32
       ],
-      "pos": [
-        0.0,
-        0.055,
-        0.0
-      ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "carved_skirt",
+      "pos": [
+        0,
+        0.064,
+        0
+      ],
+      "size": [
+        0.44,
+        0.024,
+        0.28
+      ],
+      "mat": 1
     }
   ],
   "notes": "Carved solid teakwood pata with relief-etched top inlay and scalloped skirt trim for ritual seating."

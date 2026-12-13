@@ -22,294 +22,417 @@
   "materials": [
     {
       "tex": "furniture/painted_wood_worn_a",
-      "color": "#c4453d",
-      "roughness": 0.42,
+      "color": "#c83834",
+      "roughness": 0.46,
       "metalness": 0.0
     },
     {
       "tex": "furniture/painted_wood_worn_a",
-      "color": "#d9a73b",
-      "roughness": 0.4,
+      "color": "#e2a832",
+      "roughness": 0.46,
       "metalness": 0.0
     },
     {
       "tex": "furniture/painted_wood_worn_a",
-      "color": "#2b6e68",
-      "roughness": 0.42,
+      "color": "#2e7a56",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
       "tex": "furniture/cotton_blockprint_a",
-      "color": "#f5e8cc",
-      "roughness": 0.92,
+      "color": "#f0dfc4",
+      "roughness": 0.85,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "crimson_gold_teal",
+      "name": "jaipur_red_gold",
       "partColors": [
-        "#c4453d",
-        "#d9a73b",
-        "#2b6e68",
-        null
+        "#c83834",
+        "#e2a832",
+        "#2e7a56",
+        "#f0dfc4"
       ]
     },
     {
-      "name": "jaipur_pink_gold",
+      "name": "saffron_indigo",
       "partColors": [
-        "#c96678",
-        "#e0b852",
-        "#3c6e78",
-        null
+        "#d87a2e",
+        "#e6b83e",
+        "#345488",
+        "#f0dfc4"
       ]
     },
     {
-      "name": "indigo_ochre",
+      "name": "magenta_teal",
       "partColors": [
-        "#344e73",
-        "#d6a43c",
-        "#9c3834",
-        null
+        "#b83a68",
+        "#e6b440",
+        "#2e7a78",
+        "#f0dfc4"
       ]
     },
     {
-      "name": "emerald_gold",
+      "name": "turmeric_crimson",
       "partColors": [
-        "#2f6b4f",
-        "#deb045",
-        "#8f3232",
-        null
+        "#d69832",
+        "#b83834",
+        "#36744e",
+        "#f0dfc4"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.055,
-        0.045,
-        0.6
-      ],
+      "name": "skids",
       "pos": [
-        -0.46,
-        0.0225,
-        0.0
+        0.43,
+        0.025,
+        0
+      ],
+      "size": [
+        0.07,
+        0.05,
+        0.56
       ],
       "mat": 2,
       "mirror": "x"
     },
     {
       "op": "cyl",
-      "size": [
-        0.024,
-        0.028,
-        0.88
-      ],
+      "name": "stretcher",
       "pos": [
-        -0.46,
-        0.46,
-        0.0
+        0,
+        0.14,
+        0
       ],
-      "seg": 8,
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.034
+      "rot": [
+        0,
+        0,
+        90
       ],
-      "pos": [
-        -0.46,
-        0.92,
-        0.0
-      ],
-      "seg": 7,
       "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.022,
+        0.022,
+        0.86
+      ],
+      "seg": 6
     },
     {
       "op": "cyl",
-      "size": [
-        0.018,
-        0.018,
-        0.92
-      ],
+      "name": "posts",
       "pos": [
-        0.0,
-        0.14,
-        0.0
+        0.43,
+        0.47,
+        0
       ],
-      "seg": 7,
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.026,
+        0.03,
+        0.86
+      ],
+      "seg": 6
+    },
+    {
+      "op": "sphere",
+      "name": "post_finials",
+      "pos": [
+        0.43,
+        0.92,
+        0
+      ],
       "mat": 1,
-      "rot": [
-        0.0,
-        0.0,
-        90.0
-      ]
+      "mirror": "x",
+      "size": [
+        0.038
+      ],
+      "seg": 8
     },
     {
       "op": "box",
-      "size": [
-        0.8,
-        0.26,
-        0.44
-      ],
+      "name": "crib_bottom",
       "pos": [
-        0.0,
-        0.48,
-        0.0
+        0,
+        0.4,
+        0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
       "size": [
-        0.82,
-        0.045,
-        0.46
-      ],
-      "pos": [
-        0.0,
-        0.62,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.82,
-        0.045,
-        0.46
-      ],
-      "pos": [
-        0.0,
-        0.36,
-        0.0
+        0.76,
+        0.034,
+        0.42
       ],
       "mat": 2
     },
     {
       "op": "box",
-      "size": [
-        0.74,
-        0.07,
-        0.38
-      ],
+      "name": "crib_sides",
       "pos": [
-        0.0,
-        0.56,
-        0.0
+        0,
+        0.53,
+        0.195
+      ],
+      "size": [
+        0.76,
+        0.24,
+        0.028
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "name": "crib_side_trim",
+      "pos": [
+        0,
+        0.655,
+        0.195
+      ],
+      "size": [
+        0.78,
+        0.028,
+        0.034
+      ],
+      "mat": 1,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "name": "crib_ends",
+      "pos": [
+        0.365,
+        0.54,
+        0
+      ],
+      "size": [
+        0.028,
+        0.26,
+        0.42
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "name": "baby_mattress",
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "size": [
+        0.7,
+        0.075,
+        0.36
       ],
       "mat": 3
     },
     {
-      "op": "box",
-      "size": [
-        0.02,
-        0.34,
-        0.025
-      ],
+      "op": "cyl",
+      "name": "baby_pillow",
       "pos": [
-        -0.42,
-        0.72,
-        0.0
+        -0.26,
+        0.52,
+        0
       ],
-      "mat": 1,
-      "mirror": "x"
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 3,
+      "size": [
+        0.042,
+        0.042,
+        0.3
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.055,
-        0.045,
-        0.6
-      ],
+      "name": "skids",
       "pos": [
-        -0.46,
-        0.0225,
-        0.0
+        0.43,
+        0.025,
+        0
+      ],
+      "size": [
+        0.07,
+        0.05,
+        0.56
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "name": "posts",
+      "pos": [
+        0.43,
+        0.47,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.026,
+        0.03,
+        0.86
+      ],
+      "seg": 4
+    },
+    {
+      "op": "box",
+      "name": "crib_bottom",
+      "pos": [
+        0,
+        0.4,
+        0
+      ],
+      "size": [
+        0.76,
+        0.034,
+        0.42
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "crib_sides",
+      "pos": [
+        0,
+        0.53,
+        0.195
+      ],
+      "size": [
+        0.76,
+        0.24,
+        0.028
+      ],
+      "mat": 0,
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "name": "crib_ends",
+      "pos": [
+        0.365,
+        0.54,
+        0
+      ],
+      "size": [
+        0.028,
+        0.26,
+        0.42
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "name": "baby_mattress",
+      "pos": [
+        0,
+        0.455,
+        0
+      ],
+      "size": [
+        0.7,
+        0.075,
+        0.36
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "name": "baby_pillow",
+      "pos": [
+        -0.26,
+        0.52,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 3,
+      "size": [
+        0.042,
+        0.042,
+        0.3
+      ],
+      "seg": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "name": "skids",
+      "pos": [
+        0.43,
+        0.025,
+        0
+      ],
+      "size": [
+        0.07,
+        0.05,
+        0.56
       ],
       "mat": 2,
       "mirror": "x"
     },
     {
       "op": "box",
-      "size": [
-        0.05,
-        0.88,
-        0.05
-      ],
+      "name": "crib_bottom",
       "pos": [
-        -0.46,
-        0.46,
-        0.0
+        0,
+        0.4,
+        0
+      ],
+      "size": [
+        0.76,
+        0.034,
+        0.42
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "crib_sides",
+      "pos": [
+        0,
+        0.53,
+        0.195
+      ],
+      "size": [
+        0.76,
+        0.24,
+        0.028
       ],
       "mat": 0,
-      "mirror": "x"
+      "mirror": "z"
     },
     {
       "op": "box",
-      "size": [
-        0.8,
-        0.28,
-        0.44
-      ],
+      "name": "baby_mattress",
       "pos": [
-        0.0,
-        0.48,
-        0.0
+        0,
+        0.455,
+        0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
       "size": [
-        0.74,
-        0.07,
-        0.38
-      ],
-      "pos": [
-        0.0,
-        0.56,
-        0.0
+        0.7,
+        0.075,
+        0.36
       ],
       "mat": 3
-    }
-  ],
-  "lod2": [
-    {
-      "op": "box",
-      "size": [
-        0.06,
-        0.92,
-        0.6
-      ],
-      "pos": [
-        -0.46,
-        0.46,
-        0.0
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.8,
-        0.28,
-        0.44
-      ],
-      "pos": [
-        0.0,
-        0.48,
-        0.0
-      ],
-      "mat": 0
     }
   ],
   "notes": "Traditional Sankheda/Jaipur hand-turned lacquer-painted wooden baby cradle in festive crimson, gold, and teal."

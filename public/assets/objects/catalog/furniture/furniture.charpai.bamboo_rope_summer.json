@@ -18,15 +18,21 @@
   ],
   "materials": [
     {
-      "tex": "furniture/cane_rattan_a",
-      "color": "#c4a058",
-      "roughness": 0.56,
+      "tex": "furniture/teak_polished_a",
+      "color": "#d8b46c",
+      "roughness": 0.62,
       "metalness": 0.0
     },
     {
       "tex": "furniture/charpai_rope_a",
-      "color": "#d0b688",
-      "roughness": 0.95,
+      "color": "#e6c992",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "furniture/coir_fiber_a",
+      "color": "#a87e4a",
+      "roughness": 0.9,
       "metalness": 0.0
     }
   ],
@@ -34,272 +40,294 @@
     {
       "name": "golden_bamboo",
       "partColors": [
-        "#c4a058",
-        "#d0b688"
+        "#d8b46c",
+        "#e6c992",
+        "#a87e4a"
       ]
     },
     {
-      "name": "seasoned_tan",
+      "name": "honey_cane",
       "partColors": [
-        "#a88244",
-        "#c4a878"
+        "#c49654",
+        "#dcb87e",
+        "#a87e4a"
       ]
     },
     {
-      "name": "pale_reed",
+      "name": "sun_bleached",
       "partColors": [
-        "#d4ba7e",
-        "#dcc69c"
+        "#dcc496",
+        "#d2bc92",
+        "#a87e4a"
+      ]
+    },
+    {
+      "name": "aged_amber",
+      "partColors": [
+        "#ad7d42",
+        "#caa468",
+        "#a87e4a"
       ]
     }
   ],
   "parts": [
     {
       "op": "cyl",
-      "size": [
-        0.022,
-        0.024,
-        0.41
-      ],
+      "name": "legs_f",
       "pos": [
-        -0.4,
-        0.205,
-        -0.87
-      ],
-      "seg": 6,
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.022,
-        0.024,
-        0.41
-      ],
-      "pos": [
-        -0.4,
-        0.205,
+        0.39,
+        0.21,
         0.87
       ],
-      "seg": 6,
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "size": [
+        0.032,
+        0.036,
+        0.42
+      ],
+      "seg": 6
     },
     {
       "op": "cyl",
-      "size": [
-        0.022,
-        0.022,
-        1.8
-      ],
+      "name": "legs_b",
       "pos": [
-        -0.4,
-        0.34,
-        0.0
-      ],
-      "seg": 6,
-      "mat": 0,
-      "rot": [
-        90.0,
-        0.0,
-        0.0
-      ],
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.02,
-        0.02,
-        0.82
-      ],
-      "pos": [
-        0.0,
-        0.34,
+        0.39,
+        0.21,
         -0.87
       ],
-      "seg": 6,
       "mat": 0,
-      "rot": [
-        0.0,
-        0.0,
-        90.0
-      ]
+      "mirror": "x",
+      "size": [
+        0.032,
+        0.036,
+        0.42
+      ],
+      "seg": 6
     },
     {
       "op": "cyl",
-      "size": [
-        0.02,
-        0.02,
-        0.82
-      ],
+      "name": "leg_lashings_f",
       "pos": [
-        0.0,
-        0.34,
+        0.39,
+        0.36,
         0.87
       ],
-      "seg": 6,
-      "mat": 0,
-      "rot": [
-        0.0,
-        0.0,
-        90.0
-      ]
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.042,
+        0.042,
+        0.045
+      ],
+      "seg": 6
     },
     {
       "op": "cyl",
-      "size": [
-        0.013,
-        0.013,
-        0.44
-      ],
+      "name": "leg_lashings_b",
       "pos": [
-        -0.4,
-        0.18,
-        -0.72
+        0.39,
+        0.36,
+        -0.87
       ],
-      "seg": 5,
-      "mat": 0,
-      "rot": [
-        42.0,
-        0.0,
-        0.0
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.042,
+        0.042,
+        0.045
       ],
-      "mirror": "x"
+      "seg": 6
     },
     {
       "op": "cyl",
-      "size": [
-        0.013,
-        0.013,
-        0.44
-      ],
+      "name": "side_rails",
       "pos": [
-        -0.4,
-        0.18,
-        0.72
+        0.39,
+        0.36,
+        0
       ],
-      "seg": 5,
-      "mat": 0,
       "rot": [
-        -42.0,
-        0.0,
-        0.0
+        90,
+        0,
+        0
       ],
-      "mirror": "x"
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.028,
+        0.028,
+        1.76
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "end_rails",
+      "pos": [
+        0,
+        0.36,
+        0.87
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0,
+      "mirror": "z",
+      "size": [
+        0.028,
+        0.028,
+        0.8
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "end_stretchers",
+      "pos": [
+        0,
+        0.14,
+        0.87
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0,
+      "mirror": "z",
+      "size": [
+        0.018,
+        0.018,
+        0.78
+      ],
+      "seg": 6
     },
     {
       "op": "box",
-      "size": [
-        0.78,
-        0.028,
-        1.7
-      ],
+      "name": "rope_bed",
       "pos": [
-        0.0,
-        0.345,
-        0.0
+        0,
+        0.365,
+        0
+      ],
+      "size": [
+        0.76,
+        0.032,
+        1.7
       ],
       "mat": 1,
       "uv": {
         "scale": [
-          3.0,
-          6.0
+          2.2,
+          4.5
         ]
       }
     }
   ],
   "lod1": [
     {
-      "op": "box",
-      "size": [
-        0.045,
-        0.41,
-        0.045
-      ],
+      "op": "cyl",
+      "name": "legs_f",
       "pos": [
-        -0.4,
-        0.205,
-        -0.87
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.045,
-        0.41,
-        0.045
-      ],
-      "pos": [
-        -0.4,
-        0.205,
+        0.39,
+        0.21,
         0.87
       ],
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "size": [
+        0.032,
+        0.036,
+        0.42
+      ],
+      "seg": 4
+    },
+    {
+      "op": "cyl",
+      "name": "side_rails",
+      "pos": [
+        0.39,
+        0.36,
+        0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.028,
+        0.028,
+        1.76
+      ],
+      "seg": 4
     },
     {
       "op": "box",
-      "size": [
-        0.84,
-        0.05,
-        1.8
-      ],
+      "name": "rope_bed",
       "pos": [
-        0.0,
-        0.34,
-        0.0
+        0,
+        0.365,
+        0
       ],
-      "mat": 1
+      "size": [
+        0.76,
+        0.032,
+        1.7
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.2,
+          4.5
+        ]
+      }
     }
   ],
   "lod2": [
     {
-      "op": "box",
-      "size": [
-        0.045,
-        0.41,
-        0.045
-      ],
+      "op": "cyl",
+      "name": "legs_f",
       "pos": [
-        -0.4,
-        0.205,
-        -0.87
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.045,
-        0.41,
-        0.045
-      ],
-      "pos": [
-        -0.4,
-        0.205,
+        0.39,
+        0.21,
         0.87
       ],
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "size": [
+        0.032,
+        0.036,
+        0.42
+      ],
+      "seg": 4,
+      "capped": false
     },
     {
       "op": "box",
-      "size": [
-        0.84,
-        0.05,
-        1.8
-      ],
+      "name": "rope_bed",
       "pos": [
-        0.0,
-        0.34,
-        0.0
+        0,
+        0.365,
+        0
       ],
-      "mat": 1
+      "size": [
+        0.76,
+        0.032,
+        1.7
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.2,
+          4.5
+        ]
+      }
     }
   ],
   "notes": "Lightweight bamboo-pole and rope summer sleeping cot easily carried up to Jaipur rooftops on hot May/June nights."

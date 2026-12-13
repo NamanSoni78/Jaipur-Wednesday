@@ -20,230 +20,284 @@
   ],
   "materials": [
     {
-      "tex": "furniture/brass_aged_a",
-      "color": "#cfa649",
-      "roughness": 0.34,
-      "metalness": 0.86
+      "tex": "furniture/teak_polished_a",
+      "color": "#b47842",
+      "roughness": 0.48,
+      "metalness": 0.0
     },
     {
       "tex": "furniture/brass_aged_a",
-      "color": "#a88032",
-      "roughness": 0.42,
-      "metalness": 0.82
+      "color": "#ecc868",
+      "roughness": 0.28,
+      "metalness": 0.8
     },
     {
-      "tex": "furniture/sheesham_wood_b",
-      "color": "#59351b",
-      "roughness": 0.56,
+      "tex": "furniture/carved_wood_relief_a",
+      "color": "#c0864e",
+      "roughness": 0.55,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "aged_brass",
+      "name": "teak_gold_brass",
       "partColors": [
-        "#cfa649",
-        "#a88032",
-        null
+        "#b47842",
+        "#ecc868",
+        "#c0864e"
       ]
     },
     {
-      "name": "antique_copper",
+      "name": "sheesham_antique_brass",
       "partColors": [
-        "#b87448",
-        "#8f5430",
-        null
+        "#986036",
+        "#d8b058",
+        "#c0864e"
       ]
     },
     {
-      "name": "silver_german",
+      "name": "rosewood_copper",
       "partColors": [
-        "#c9cfd4",
-        "#9ea6ad",
-        null
+        "#8e4e38",
+        "#d88e5c",
+        "#c0864e"
+      ]
+    },
+    {
+      "name": "mango_bright_brass",
+      "partColors": [
+        "#c48e54",
+        "#f0d076",
+        "#c0864e"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.026,
-        0.02,
-        0.19
-      ],
-      "pos": [
-        -0.17,
-        0.095,
-        0.17
-      ],
-      "seg": 8,
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.026,
-        0.02,
-        0.19
-      ],
-      "pos": [
-        -0.17,
-        0.095,
-        -0.17
-      ],
-      "seg": 8,
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
       "op": "box",
-      "size": [
-        0.4,
-        0.055,
-        0.022
-      ],
+      "name": "wood_deck",
       "pos": [
-        0.0,
-        0.162,
-        0.19
+        0,
+        0.195,
+        0
       ],
-      "mat": 1,
-      "mirror": "z"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.022,
-        0.055,
-        0.38
-      ],
-      "pos": [
-        -0.19,
-        0.162,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.46,
-        0.03,
+        0.036,
         0.46
-      ],
-      "pos": [
-        0.0,
-        0.205,
-        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.4,
-        0.008,
-        0.4
-      ],
+      "name": "brass_top_sheet",
       "pos": [
-        0.0,
-        0.218,
-        0.0
+        0,
+        0.216,
+        0
+      ],
+      "size": [
+        0.41,
+        0.008,
+        0.41
       ],
       "mat": 1
     },
     {
-      "op": "sphere",
-      "size": [
-        0.014
-      ],
+      "op": "box",
+      "name": "apron_skirt",
       "pos": [
-        -0.19,
-        0.22,
-        0.19
+        0,
+        0.155,
+        0
       ],
-      "seg": 6,
-      "mat": 0,
-      "mirror": "x"
+      "size": [
+        0.4,
+        0.048,
+        0.4
+      ],
+      "mat": 2
     },
     {
-      "op": "sphere",
-      "size": [
-        0.014
-      ],
+      "op": "cyl",
+      "name": "corner_bosses_f",
       "pos": [
-        -0.19,
+        0.185,
         0.22,
-        -0.19
+        0.185
       ],
-      "seg": 6,
+      "mat": 1,
+      "mirror": "x",
+      "size": [
+        0.014,
+        0.018,
+        0.012
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "corner_bosses_b",
+      "pos": [
+        0.185,
+        0.22,
+        -0.185
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "size": [
+        0.014,
+        0.018,
+        0.012
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "turned_legs_f",
+      "pos": [
+        0.175,
+        0.075,
+        0.175
+      ],
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "size": [
+        0.026,
+        0.02,
+        0.15
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "turned_legs_b",
+      "pos": [
+        0.175,
+        0.075,
+        -0.175
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.026,
+        0.02,
+        0.15
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "brass_leg_collars_f",
+      "pos": [
+        0.175,
+        0.135,
+        0.175
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "size": [
+        0.03,
+        0.03,
+        0.018
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "brass_leg_collars_b",
+      "pos": [
+        0.175,
+        0.135,
+        -0.175
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "size": [
+        0.03,
+        0.03,
+        0.018
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.19,
-        0.045
-      ],
+      "name": "wood_deck",
       "pos": [
-        -0.17,
-        0.095,
-        0.17
+        0,
+        0.195,
+        0
       ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.045,
-        0.19,
-        0.045
-      ],
-      "pos": [
-        -0.17,
-        0.095,
-        -0.17
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.46,
-        0.06,
+        0.036,
         0.46
       ],
-      "pos": [
-        0.0,
-        0.19,
-        0.0
-      ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "brass_top_sheet",
+      "pos": [
+        0,
+        0.216,
+        0
+      ],
+      "size": [
+        0.41,
+        0.008,
+        0.41
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "apron_skirt",
+      "pos": [
+        0,
+        0.155,
+        0
+      ],
+      "size": [
+        0.4,
+        0.048,
+        0.4
+      ],
+      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "name": "wood_deck",
+      "pos": [
+        0,
+        0.195,
+        0
+      ],
       "size": [
         0.46,
-        0.22,
+        0.036,
         0.46
       ],
-      "pos": [
-        0.0,
-        0.11,
-        0.0
-      ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "apron_skirt",
+      "pos": [
+        0,
+        0.155,
+        0
+      ],
+      "size": [
+        0.4,
+        0.048,
+        0.4
+      ],
+      "mat": 2
     }
   ],
   "notes": "Classic Rajasthani square low puja/dining table (bajot) clad in embossed aged brass sheeting with corner studs and turned teak legs."

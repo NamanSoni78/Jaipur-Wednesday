@@ -19,202 +19,250 @@
   ],
   "materials": [
     {
-      "tex": "samples/teak_panel_a",
-      "color": "#784b26",
-      "roughness": 0.52,
+      "tex": "furniture/teak_polished_a",
+      "color": "#c68b50",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
       "tex": "furniture/carved_wood_relief_a",
-      "color": "#5c3618",
-      "roughness": 0.58,
+      "color": "#b87c44",
+      "roughness": 0.56,
       "metalness": 0.0
     },
     {
-      "tex": "samples/teak_panel_b",
-      "color": "#5c3618",
-      "roughness": 0.54,
-      "metalness": 0.0
+      "tex": "furniture/brass_aged_a",
+      "color": "#e4be62",
+      "roughness": 0.3,
+      "metalness": 0.78
     }
   ],
   "variants": [
     {
-      "name": "warm_teak",
+      "name": "honey_teak",
       "partColors": [
-        "#784b26",
-        "#5c3618",
-        "#5c3618"
+        "#c68b50",
+        "#b87c44",
+        "#e4be62"
       ]
     },
     {
-      "name": "dark_walnut",
+      "name": "sheesham_carved",
       "partColors": [
-        "#52331e",
-        "#3b2313",
-        "#3b2313"
+        "#a66c3e",
+        "#945c34",
+        "#e4be62"
       ]
     },
     {
-      "name": "honey_sheesham",
+      "name": "warm_walnut",
       "partColors": [
-        "#966638",
-        "#754d27",
-        "#754d27"
+        "#92623c",
+        "#845432",
+        "#e4be62"
+      ]
+    },
+    {
+      "name": "golden_mango",
+      "partColors": [
+        "#d29d60",
+        "#c28a4e",
+        "#e4be62"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.026,
-        0.02,
-        0.19
-      ],
-      "pos": [
-        -0.17,
-        0.095,
-        0.17
-      ],
-      "seg": 8,
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.026,
-        0.02,
-        0.19
-      ],
-      "pos": [
-        -0.17,
-        0.095,
-        -0.17
-      ],
-      "seg": 8,
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
       "op": "box",
-      "size": [
-        0.4,
-        0.055,
-        0.022
-      ],
+      "name": "top_slab",
       "pos": [
-        0.0,
-        0.162,
-        0.19
+        0,
+        0.2,
+        0
       ],
-      "mat": 1,
-      "mirror": "z"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.022,
-        0.055,
-        0.38
-      ],
-      "pos": [
-        -0.19,
-        0.162,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.46,
-        0.03,
+        0.034,
         0.46
-      ],
-      "pos": [
-        0.0,
-        0.205,
-        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
+      "name": "top_inlay_border",
+      "pos": [
+        0,
+        0.218,
+        0
+      ],
       "size": [
         0.4,
-        0.008,
+        0.006,
         0.4
       ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "carved_apron",
       "pos": [
-        0.0,
-        0.218,
-        0.0
+        0,
+        0.155,
+        0
+      ],
+      "size": [
+        0.4,
+        0.056,
+        0.4
       ],
       "mat": 1
+    },
+    {
+      "op": "cyl",
+      "name": "baluster_legs_f",
+      "pos": [
+        0.175,
+        0.075,
+        0.175
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.028,
+        0.021,
+        0.15
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "baluster_legs_b",
+      "pos": [
+        0.175,
+        0.075,
+        -0.175
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.028,
+        0.021,
+        0.15
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "leg_rings_f",
+      "pos": [
+        0.175,
+        0.075,
+        0.175
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.032,
+        0.032,
+        0.022
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "leg_rings_b",
+      "pos": [
+        0.175,
+        0.075,
+        -0.175
+      ],
+      "mat": 2,
+      "mirror": "x",
+      "size": [
+        0.032,
+        0.032,
+        0.022
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.19,
-        0.045
-      ],
+      "name": "top_slab",
       "pos": [
-        -0.17,
-        0.095,
-        0.17
+        0,
+        0.2,
+        0
       ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.045,
-        0.19,
-        0.045
-      ],
-      "pos": [
-        -0.17,
-        0.095,
-        -0.17
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.46,
-        0.06,
+        0.034,
         0.46
       ],
-      "pos": [
-        0.0,
-        0.19,
-        0.0
-      ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "top_inlay_border",
+      "pos": [
+        0,
+        0.218,
+        0
+      ],
+      "size": [
+        0.4,
+        0.006,
+        0.4
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "carved_apron",
+      "pos": [
+        0,
+        0.155,
+        0
+      ],
+      "size": [
+        0.4,
+        0.056,
+        0.4
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "name": "top_slab",
+      "pos": [
+        0,
+        0.2,
+        0
+      ],
       "size": [
         0.46,
-        0.22,
+        0.034,
         0.46
       ],
-      "pos": [
-        0.0,
-        0.11,
-        0.0
-      ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "name": "carved_apron",
+      "pos": [
+        0,
+        0.155,
+        0
+      ],
+      "size": [
+        0.4,
+        0.056,
+        0.4
+      ],
+      "mat": 1
     }
   ],
   "notes": "Carved solid teakwood square bajot low table with relief-carved skirt and turned legs."

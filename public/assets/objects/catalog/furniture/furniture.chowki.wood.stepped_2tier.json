@@ -19,210 +19,306 @@
   ],
   "materials": [
     {
-      "tex": "samples/teak_panel_a",
-      "color": "#784b26",
-      "roughness": 0.52,
+      "tex": "furniture/sheesham_wood_a",
+      "color": "#bc8048",
+      "roughness": 0.5,
       "metalness": 0.0
     },
     {
       "tex": "furniture/carved_wood_relief_a",
-      "color": "#593316",
-      "roughness": 0.58,
+      "color": "#a86e3c",
+      "roughness": 0.56,
       "metalness": 0.0
     },
     {
       "tex": "furniture/brass_aged_a",
-      "color": "#c9a34e",
-      "roughness": 0.36,
-      "metalness": 0.84
+      "color": "#e8c464",
+      "roughness": 0.28,
+      "metalness": 0.8
     }
   ],
   "variants": [
     {
-      "name": "warm_teak",
+      "name": "sheesham_brass",
       "partColors": [
-        "#784b26",
-        "#593316",
-        null
+        "#bc8048",
+        "#a86e3c",
+        "#e8c464"
       ]
     },
     {
-      "name": "sheesham",
+      "name": "honey_teak_puja",
       "partColors": [
-        "#6e4020",
-        "#4f2c14",
-        null
+        "#c88e52",
+        "#b47a42",
+        "#e8c464"
       ]
     },
     {
-      "name": "painted_sindoor",
+      "name": "rosewood_stepped",
       "partColors": [
-        "#a83834",
-        "#7d2622",
-        null
+        "#9a5c3e",
+        "#864c32",
+        "#e8c464"
+      ]
+    },
+    {
+      "name": "jaipur_saffron",
+      "partColors": [
+        "#cc9248",
+        "#b26438",
+        "#e8c464"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.045,
-        0.12,
-        0.045
-      ],
+      "name": "lower_tier",
       "pos": [
-        -0.22,
-        0.06,
-        0.17
+        0,
+        0.145,
+        0
       ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.045,
-        0.12,
-        0.045
-      ],
-      "pos": [
-        -0.22,
-        0.06,
-        -0.17
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
         0.54,
-        0.03,
+        0.034,
         0.44
       ],
-      "pos": [
-        0.0,
-        0.135,
-        0.0
-      ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.5,
-        0.04,
-        0.02
-      ],
+      "name": "lower_apron",
       "pos": [
-        0.0,
-        0.1,
-        0.19
+        0,
+        0.11,
+        0
+      ],
+      "size": [
+        0.48,
+        0.038,
+        0.38
       ],
       "mat": 1
     },
     {
       "op": "box",
+      "name": "upper_riser",
+      "pos": [
+        0,
+        0.205,
+        -0.09
+      ],
       "size": [
         0.46,
-        0.11,
-        0.2
-      ],
-      "pos": [
-        0.0,
-        0.205,
-        -0.1
+        0.095,
+        0.21
       ],
       "mat": 1
     },
     {
       "op": "box",
+      "name": "upper_tier",
+      "pos": [
+        0,
+        0.264,
+        -0.09
+      ],
       "size": [
         0.5,
-        0.026,
-        0.22
-      ],
-      "pos": [
-        0.0,
-        0.267,
-        -0.1
+        0.03,
+        0.24
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.42,
-        0.018,
-        0.01
-      ],
+      "name": "brass_trim_upper",
       "pos": [
-        0.0,
-        0.21,
-        0.002
+        0,
+        0.252,
+        0.032
+      ],
+      "size": [
+        0.48,
+        0.01,
+        0.008
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "name": "brass_trim_lower",
+      "pos": [
+        0,
+        0.135,
+        0.222
+      ],
+      "size": [
+        0.52,
+        0.01,
+        0.008
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "name": "legs_f",
+      "pos": [
+        0.215,
+        0.054,
+        0.165
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.025,
+        0.02,
+        0.108
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "name": "legs_b",
+      "pos": [
+        0.215,
+        0.054,
+        -0.165
+      ],
+      "mat": 0,
+      "mirror": "x",
+      "size": [
+        0.025,
+        0.02,
+        0.108
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "box",
+      "name": "lower_tier",
+      "pos": [
+        0,
+        0.145,
+        0
+      ],
       "size": [
         0.54,
-        0.15,
+        0.034,
         0.44
-      ],
-      "pos": [
-        0.0,
-        0.075,
-        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.5,
-        0.13,
-        0.22
-      ],
+      "name": "lower_apron",
       "pos": [
-        0.0,
-        0.215,
-        -0.1
+        0,
+        0.11,
+        0
+      ],
+      "size": [
+        0.48,
+        0.038,
+        0.38
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "upper_riser",
+      "pos": [
+        0,
+        0.205,
+        -0.09
+      ],
+      "size": [
+        0.46,
+        0.095,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "upper_tier",
+      "pos": [
+        0,
+        0.264,
+        -0.09
+      ],
+      "size": [
+        0.5,
+        0.03,
+        0.24
+      ],
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "name": "lower_tier",
+      "pos": [
+        0,
+        0.145,
+        0
+      ],
       "size": [
         0.54,
-        0.15,
+        0.034,
         0.44
-      ],
-      "pos": [
-        0.0,
-        0.075,
-        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.5,
-        0.13,
-        0.22
-      ],
+      "name": "lower_apron",
       "pos": [
-        0.0,
-        0.215,
-        -0.1
+        0,
+        0.11,
+        0
+      ],
+      "size": [
+        0.48,
+        0.038,
+        0.38
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "upper_riser",
+      "pos": [
+        0,
+        0.205,
+        -0.09
+      ],
+      "size": [
+        0.46,
+        0.095,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "name": "upper_tier",
+      "pos": [
+        0,
+        0.264,
+        -0.09
+      ],
+      "size": [
+        0.5,
+        0.03,
+        0.24
+      ],
+      "mat": 0
     }
   ],
   "notes": "2-tier stepped teakwood puja chowki with raised back idol platform and lower offering/diya deck."
