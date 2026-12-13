@@ -322,3 +322,19 @@ Following the V5 baseline, a targeted V6 next-gen overhaul upgraded PBR material
 - `npm run tex:qa -- --category walls_gates`: **36 file(s), 0 errors, 36 warning(s)** (`W-128` size note only)
 - `npx tsc --noEmit`: **EXIT 0**
 - `npm run build`: **EXIT 0**
+
+## 14) V7 Photorealistic PBR & Texture Overhaul (True GTA-6 Material Calibration)
+
+Following the V6 showcase review, a targeted V7 material and texture pass eliminated the remaining dark-metal crushing and procedural texture artifacts across `walls_gates`:
+
+1. **9 Regenerated 128×128 Photorealistic PBR Textures (`public/assets/objects/tex/walls_gates/`)**:
+   - `stone_rubble_aravalli_a.png`: Voronoi irregular polygonal Aravalli quartzite/schist rubble with beveled stone highlights and recessed lime-surkhi mortar (replacing regular brick-like blocks).
+   - `wood_carved_haveli_a.png` & `wood_gate_aged_a.png`: Straight-grained aged Burma teak planks with fine vertical fibers, knots, and plank seams (eliminating wavy zebra artifacts).
+   - `metal_sheet_painted_a.png` & `metal_brass_aged_a.png`: Mid-tone hammered gunmetal wrought iron with rust flecks and luminous brushed antique Jaipur brass.
+   - `shutter_slats_a.png`: Corrugated galvanized bazaar shutter slats with crisp specular crests and vertical roller-track wear.
+   - `plaster_pink_weathered_a.png`, `sandstone_pink_carved_a.png`, `concrete_precast_a.png`: Trowel-marked Jaipur *geru* plaster with hairline cracks/efflorescence, chisel-dressed Dholpur rose sandstone, and board-formed precast RCC with rain-drip weathering.
+2. **PBR Metalness/Roughness & Variant Swatch Recalibration**:
+   - Recalibrated crushed high-metalness (`0.72–0.88`) wrought iron, steel frames, filigree cutouts, rolling shutters, and antique brass to studio- and sun-balanced PBR ranges (`metalness: 0.40–0.50`, `roughness: 0.28–0.40`) across affected recipes, fixing accidental brass tinting on painted steel wicket/collapsible frames and lifting galvanized shutter/gunmetal swatches so specular bevels read crisply without black-void crushing.
+3. **Vision Verification & Gates**:
+   - Captured and personally inspected **18/18 V7 ObjectLab showcase renders** (`research/qa/part4-w1/v7_*.png`, all `<= 200 KB`), logging **18 new PASS entries** in `fleet/part4/w1/vision-ledger.jsonl` (**1018 total inspected frames**).
+   - All 4 verification gates pass: `objects:qa` (`348 recipes — PASS (0 errors), 0 warning(s)`), `tex:qa` (`36 files, 0 errors`), `tsc --noEmit` (0 errors), `npm run build` (clean).
