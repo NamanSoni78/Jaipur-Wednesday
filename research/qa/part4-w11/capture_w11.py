@@ -75,7 +75,7 @@ def build_contact_sheets(records, sheet_prefix, cols=3, rows=2, tile_w=640, tile
 def set_light(page, mode: str):
     btn_text = mode.upper()
     btn = page.locator("button.lab-btn", has_text=btn_text).first
-    btn.dispatch_event("click")
+    btn.dispatch_event("click", timeout=120000)
     page.locator("button.lab-btn.active", has_text=btn_text).first.wait_for(state="visible", timeout=10000)
     page.wait_for_timeout(180)
 
@@ -83,7 +83,7 @@ def set_light(page, mode: str):
 def set_lod(page, lod: int):
     btn_text = f"LOD{lod}"
     btn = page.locator("button.lab-btn", has_text=btn_text).first
-    btn.dispatch_event("click")
+    btn.dispatch_event("click", timeout=120000)
     page.locator("button.lab-btn.active", has_text=btn_text).first.wait_for(state="visible", timeout=10000)
     page.wait_for_timeout(180)
 
@@ -121,8 +121,8 @@ def capture_jobs(jobs, sheet_prefix=None, batch_size=16, direct_url=False):
                     fname = j.get("filename") or f"w11-{next_frame_num():04d}.png"
                     out_path = CAPTURE_DIR / fname
                     url = f"{BASE_URL}/objectlab{j['query']}"
-                    page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                    page.wait_for_function("() => Boolean(window.__OBJECTLAB__ && window.__OBJECTLAB__.ready)", timeout=25000)
+                    page.goto(url, wait_until="domcontentloaded", timeout=120000)
+                    page.wait_for_function("() => Boolean(window.__OBJECTLAB__ && window.__OBJECTLAB__.ready)", timeout=120000)
                     page.wait_for_timeout(400)
                     stats = page.evaluate("() => window.__OBJECTLAB__?.stats ?? null")
                     cdp_screenshot(cdp, out_path)
@@ -130,8 +130,8 @@ def capture_jobs(jobs, sheet_prefix=None, batch_size=16, direct_url=False):
             else:
                 first = batch[0]
                 init_url = f"{BASE_URL}/objectlab?object={first['asset']}&light=day&lod={first.get('lod', 0)}&refcube=1"
-                page.goto(init_url, wait_until="domcontentloaded", timeout=30000)
-                page.wait_for_function("() => Boolean(window.__OBJECTLAB__ && window.__OBJECTLAB__.ready)", timeout=30000)
+                page.goto(init_url, wait_until="domcontentloaded", timeout=120000)
+                page.wait_for_function("() => Boolean(window.__OBJECTLAB__ && window.__OBJECTLAB__.ready)", timeout=120000)
                 search_input = page.locator('input[placeholder*="search"]').first
                 search_input.wait_for(state="visible", timeout=20000)
                 page.locator("button.lab-obj").first.wait_for(state="visible", timeout=20000)
@@ -158,7 +158,7 @@ def capture_jobs(jobs, sheet_prefix=None, batch_size=16, direct_url=False):
                         page.wait_for_function(
                             "(id) => document.body.innerText.includes(id)",
                             arg=asset,
-                            timeout=15000,
+                            timeout=90000,
                         )
                         page.wait_for_timeout(280)
                     else:
