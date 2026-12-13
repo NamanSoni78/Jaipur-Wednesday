@@ -44,7 +44,7 @@
       "tex": "rooftop/corrugated_sheet_a",
       "color": "#c4cacf",
       "roughness": 0.58,
-      "metalness": 0.65
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/sintex_ribbed_a",
@@ -55,9 +55,9 @@
   ],
   "variants": [
     {
-      "name": "raw_red",
+      "name": "jaipur_pink",
       "partColors": [
-        "#ffffff",
+        "#e8a0ac",
         null,
         null,
         null,
@@ -66,9 +66,31 @@
       ]
     },
     {
-      "name": "dusty_brick",
+      "name": "chuna_cream",
       "partColors": [
-        "#dfd0c2",
+        "#e6dfd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_buff",
+      "partColors": [
+        "#d6b078",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "faded_mint",
+      "partColors": [
+        "#a8bdb0",
         null,
         null,
         null,
@@ -201,6 +223,76 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.0,
+        0.06
+      ],
+      "pos": [
+        -0.45,
+        1.0,
+        1.225
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        2.0,
+        0.06
+      ],
+      "pos": [
+        0.45,
+        1.0,
+        1.225
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.075,
+        0.131
+      ],
+      "pos": [
+        0.0,
+        2.015,
+        1.201
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8,
+        0.055,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.98,
+        1.222
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.14,
+        0.035
+      ],
+      "pos": [
+        0.292,
+        0.96,
+        1.235
+      ],
+      "mat": 3
     }
   ],
   "lod1": [

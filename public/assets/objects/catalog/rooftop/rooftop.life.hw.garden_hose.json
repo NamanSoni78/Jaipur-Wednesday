@@ -20,11 +20,11 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "samples/rust_metal_a",
-      "color": "#ffffff",
+      "color": "#c99b3b",
       "roughness": 0.75,
       "metalness": 0.45
     },
@@ -42,8 +42,8 @@
     },
     {
       "tex": "samples/plastic_worn_a",
-      "color": "#2e7844",
-      "roughness": 0.52,
+      "color": "#2f8048",
+      "roughness": 0.5,
       "metalness": 0.0
     },
     {
@@ -51,37 +51,92 @@
       "color": "#ffffff",
       "roughness": 0.76,
       "metalness": 0.0
+    },
+    {
+      "color": "#1d2420",
+      "roughness": 0.9,
+      "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "cyl",
       "size": [
-        0.24,
-        0.24,
-        0.09
+        0.235,
+        0.235,
+        0.032
       ],
       "pos": [
         0.0,
-        0.045,
+        0.016,
         0.0
       ],
-      "seg": 10,
+      "seg": 14,
       "mat": 4
     },
     {
       "op": "cyl",
       "size": [
-        0.16,
-        0.16,
-        0.1
+        0.222,
+        0.222,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "seg": 14,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.21,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.078,
+        0.0
+      ],
+      "seg": 14,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.098
       ],
       "pos": [
         0.0,
         0.05,
         0.0
       ],
-      "seg": 8,
+      "seg": 12,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.01,
+        0.12
+      ],
+      "pos": [
+        0.16,
+        0.092,
+        0.06
+      ],
+      "rot": [
+        0.0,
+        -30.0,
+        82.0
+      ],
+      "seg": 6,
       "mat": 1
     }
   ],
@@ -89,45 +144,75 @@
     {
       "op": "cyl",
       "size": [
-        0.24,
-        0.24,
-        0.09
+        0.235,
+        0.235,
+        0.032
       ],
       "pos": [
         0.0,
-        0.045,
+        0.016,
         0.0
       ],
-      "seg": 5,
+      "seg": 7,
       "mat": 4
     },
     {
       "op": "cyl",
       "size": [
-        0.16,
-        0.16,
-        0.1
+        0.222,
+        0.222,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.21,
+        0.21,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.078,
+        0.0
+      ],
+      "seg": 7,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.098
       ],
       "pos": [
         0.0,
         0.05,
         0.0
       ],
-      "seg": 4,
-      "mat": 1
+      "seg": 6,
+      "mat": 6
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.24,
-        0.24,
-        0.09
+        0.235,
+        0.235,
+        0.032
       ],
       "pos": [
         0.0,
-        0.045,
+        0.016,
         0.0
       ],
       "seg": 4,
@@ -136,9 +221,24 @@
     {
       "op": "cyl",
       "size": [
-        0.16,
-        0.16,
-        0.1
+        0.222,
+        0.222,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.048,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.135,
+        0.135,
+        0.098
       ],
       "pos": [
         0.0,
@@ -146,9 +246,58 @@
         0.0
       ],
       "seg": 4,
-      "mat": 1,
-      "capped": false
+      "mat": 6
     }
   ],
-  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (hose)."
+  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (hose).",
+  "variants": [
+    {
+      "name": "garden_green",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        "#2f8048",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "hose_blue",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        "#2d68a8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "hose_yellow",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        "#d4a428",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "hose_orange",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        "#cf6e28",
+        null,
+        null
+      ]
+    }
+  ]
 }

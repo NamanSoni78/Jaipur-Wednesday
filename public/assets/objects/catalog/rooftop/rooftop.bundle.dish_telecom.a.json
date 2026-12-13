@@ -18,9 +18,9 @@
   "materials": [
     {
       "tex": "rooftop/mesh_dish_cutout",
-      "color": "#5c646c",
+      "color": "#cfd5dc",
       "roughness": 0.6,
-      "metalness": 0.65,
+      "metalness": 0.42,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -35,7 +35,7 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.72
+      "metalness": 0.42
     },
     {
       "tex": "rooftop/concrete_rcc_a",
@@ -52,8 +52,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.4,
+      "metalness": 0.42
     }
   ],
   "parts": [
@@ -630,5 +630,51 @@
       ]
     }
   ],
-  "notes": "HERO justification: dense urban Jaipur rooftop telecom/TV corner (1.8m C-band dish + 3 offset DTH dishes + Yagi TV mast + coax junction box)."
+  "notes": "HERO justification: dense urban Jaipur rooftop telecom/TV corner (1.8m C-band dish + 3 offset DTH dishes + Yagi TV mast + coax junction box).",
+  "variants": [
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        "#e69ca8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "chuna_cream",
+      "partColors": [
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_ochre",
+      "partColors": [
+        "#cfa872",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#aeb4ba",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

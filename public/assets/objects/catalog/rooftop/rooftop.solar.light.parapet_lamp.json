@@ -111,6 +111,50 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.19,
+        0.018
+      ],
+      "pos": [
+        -0.088,
+        0.4,
+        -0.088
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.19,
+        0.018
+      ],
+      "pos": [
+        -0.088,
+        0.4,
+        0.088
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.022,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.305,
+        0.0
+      ],
+      "mat": 0
     }
   ],
   "lod1": [
@@ -170,6 +214,20 @@
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.022,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.305,
+        0.0
+      ],
+      "mat": 0
     }
   ],
   "lod2": [
@@ -223,5 +281,39 @@
       0
     ]
   },
-  "notes": "Rooftop solar electrical/lighting component (parapet_lamp). Reference: Jaipur domestic solar rooftop installations."
+  "notes": "Rooftop solar electrical/lighting component (parapet_lamp). Reference: Jaipur domestic solar rooftop installations.",
+  "variants": [
+    {
+      "name": "galv_silver",
+      "partColors": [
+        "#b8bec4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "charcoal_frame",
+      "partColors": [
+        "#464d56",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cream",
+      "partColors": [
+        "#ddd5c4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_rust",
+      "partColors": [
+        "#966044",
+        null,
+        null
+      ]
+    }
+  ]
 }

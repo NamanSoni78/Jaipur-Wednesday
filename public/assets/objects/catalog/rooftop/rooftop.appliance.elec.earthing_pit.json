@@ -18,8 +18,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.36,
+      "metalness": 0.42
     },
     {
       "tex": "samples/paint_worn_a",
@@ -61,7 +61,7 @@
         0.42
       ],
       "pos": [
-        -0.1275,
+        -0.11,
         0.04,
         0.0
       ],
@@ -71,11 +71,11 @@
       "op": "box",
       "size": [
         0.34,
-        0.02,
+        0.025,
         0.34
       ],
       "pos": [
-        -0.1275,
+        -0.11,
         0.09,
         0.0
       ],
@@ -84,15 +84,44 @@
     {
       "op": "box",
       "size": [
-        0.03,
-        0.01,
-        0.85
+        0.42,
+        0.015,
+        0.04
       ],
       "pos": [
-        0.3225,
-        0.01,
+        0.11,
+        0.055,
         0.0
       ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.015,
+        0.82
+      ],
+      "pos": [
+        0.3,
+        0.015,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.045
+      ],
+      "pos": [
+        -0.11,
+        0.095,
+        0.0
+      ],
+      "seg": 6,
       "mat": 0
     }
   ],
@@ -105,7 +134,7 @@
         0.42
       ],
       "pos": [
-        -0.1275,
+        -0.11,
         0.04,
         0.0
       ],
@@ -115,11 +144,11 @@
       "op": "box",
       "size": [
         0.34,
-        0.02,
+        0.025,
         0.34
       ],
       "pos": [
-        -0.1275,
+        -0.11,
         0.09,
         0.0
       ],
@@ -135,12 +164,58 @@
         0.42
       ],
       "pos": [
-        -0.1275,
+        -0.11,
         0.04,
         0.0
       ],
       "mat": 3
     }
   ],
-  "notes": "Indian rooftop utility appliance (earth_pit). Reference: Jaipur residential & commercial terraces."
+  "notes": "Indian rooftop utility appliance (earth_pit). Reference: Jaipur residential & commercial terraces.",
+  "variants": [
+    {
+      "name": "cream_white",
+      "partColors": [
+        "#e6e1d5",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "dusty_grey",
+      "partColors": [
+        "#b8bdc2",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_sand",
+      "partColors": [
+        "#d4c3a3",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "weathered_teal",
+      "partColors": [
+        "#6c8c8e",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

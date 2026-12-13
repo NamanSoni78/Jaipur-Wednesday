@@ -18,8 +18,8 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dee2",
-      "roughness": 0.28,
-      "metalness": 0.85
+      "roughness": 0.36,
+      "metalness": 0.42
     },
     {
       "tex": "samples/paint_worn_a",
@@ -56,54 +56,137 @@
     {
       "op": "cyl",
       "size": [
-        0.16,
-        0.16,
-        0.68
+        0.145,
+        0.145,
+        0.64
       ],
       "pos": [
         0.0,
         0.22,
         0.0
       ],
-      "seg": 10,
-      "mat": 1,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "seg": 12,
+      "mat": 1
     },
     {
       "op": "cyl",
       "size": [
         0.08,
         0.08,
-        0.04
+        0.036
       ],
       "pos": [
-        -0.22,
+        -0.2,
         0.08,
-        0.18
+        0.17
       ],
-      "seg": 8,
-      "mat": 4,
       "rot": [
         90.0,
         0.0,
         0.0
       ],
+      "seg": 8,
+      "mat": 4,
       "mirror": "z"
     },
     {
       "op": "box",
       "size": [
-        0.24,
-        0.24,
-        0.22
+        0.04,
+        0.14,
+        0.24
+      ],
+      "pos": [
+        0.22,
+        0.07,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.025,
+        0.18
       ],
       "pos": [
         0.0,
-        0.48,
+        0.37,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.065,
+        0.16
+      ],
+      "pos": [
+        -0.08,
+        0.45,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.17
+      ],
+      "pos": [
+        0.09,
+        0.47,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.085,
+        0.085,
+        0.02
+      ],
+      "pos": [
+        0.09,
+        0.46,
+        0.095
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.025,
+        0.22
+      ],
+      "pos": [
+        0.28,
+        0.34,
         0.0
       ],
       "mat": 4
@@ -113,59 +196,91 @@
     {
       "op": "cyl",
       "size": [
-        0.16,
-        0.16,
-        0.68
+        0.145,
+        0.145,
+        0.64
       ],
       "pos": [
         0.0,
         0.22,
         0.0
       ],
-      "seg": 5,
-      "mat": 1,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.24,
-        0.24,
-        0.22
       ],
-      "pos": [
-        0.0,
-        0.48,
-        0.0
-      ],
-      "mat": 4
+      "seg": 6,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.16,
-        0.16,
-        0.68
+        0.145,
+        0.145,
+        0.64
       ],
       "pos": [
         0.0,
         0.22,
         0.0
       ],
-      "seg": 4,
-      "mat": 1,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
-  "notes": "Indian rooftop utility appliance (comp). Reference: Jaipur residential & commercial terraces."
+  "notes": "Indian rooftop utility appliance (comp). Reference: Jaipur residential & commercial terraces.",
+  "variants": [
+    {
+      "name": "workshop_red",
+      "partColors": [
+        null,
+        "#b53c2e",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "elgi_blue",
+      "partColors": [
+        null,
+        "#2d609e",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "industrial_grey",
+      "partColors": [
+        null,
+        "#6c747c",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ochre_yellow",
+      "partColors": [
+        null,
+        "#c9962c",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }
