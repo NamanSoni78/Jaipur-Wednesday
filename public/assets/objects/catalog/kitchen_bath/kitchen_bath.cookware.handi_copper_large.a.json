@@ -18,23 +18,25 @@
   ],
   "materials": [
     {
-      "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
+      "tex": "kitchen_bath/copper_hammered_a",
+      "color": "#f2a06c",
       "roughness": 0.28,
-      "metalness": 0.88,
+      "metalness": 0.42,
       "side": "double"
     },
     {
       "tex": "kitchen_bath/copper_hammered_a",
-      "color": "#c97348",
-      "roughness": 0.34,
-      "metalness": 0.88
+      "color": "#f2a06c",
+      "roughness": 0.28,
+      "metalness": 0.42,
+      "side": "double"
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/copper_hammered_a",
+      "color": "#f2a06c",
+      "roughness": 0.28,
+      "metalness": 0.42,
+      "side": "double"
     }
   ],
   "parts": [
@@ -305,5 +307,31 @@
       ]
     }
   ],
-  "notes": "26cm family serving handi with hammered copper base band and domed steel lid."
+  "notes": "26cm family serving handi with hammered copper base band and domed steel lid.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#f2a06c",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

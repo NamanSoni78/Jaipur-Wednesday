@@ -18,16 +18,16 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88,
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
       "side": "double"
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dadd",
-      "roughness": 0.32,
-      "metalness": 0.85,
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
       "side": "double"
     }
   ],
@@ -541,5 +541,28 @@
       ]
     }
   ],
-  "notes": "Nested stack of six stainless steel Indian water tumblers."
+  "notes": "Nested stack of six stainless steel Indian water tumblers.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#eef3f8",
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null
+      ]
+    }
+  ]
 }

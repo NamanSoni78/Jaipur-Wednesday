@@ -19,16 +19,16 @@
   ],
   "materials": [
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#c4c8cc",
-      "roughness": 0.34,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     },
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#d8dce0",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -334,5 +334,31 @@
       ]
     }
   ],
-  "notes": "Classic Indian aluminium/steel chai tapri kettle with tapered body, gooseneck spout, hinged lid, and arched wire bail handle."
+  "notes": "Classic Indian aluminium/steel chai tapri kettle with tapered body, gooseneck spout, hinged lid, and arched wire bail handle.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

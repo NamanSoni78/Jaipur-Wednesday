@@ -18,22 +18,24 @@
   "materials": [
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#303236",
-      "roughness": 0.58,
-      "metalness": 0.55,
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36,
       "side": "double"
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dadd",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
       "tex": "samples/plastic_worn_a",
       "color": "#202124",
       "roughness": 0.42,
-      "metalness": 0.05
+      "metalness": 0.05,
+      "side": "double"
     }
   ],
   "parts": [
@@ -223,5 +225,31 @@
       ]
     }
   ],
-  "notes": "Small 12cm deep tadka/vaghar tempering pan with long angled steel-and-bakelite handle."
+  "notes": "Small 12cm deep tadka/vaghar tempering pan with long angled steel-and-bakelite handle.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#585e68",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

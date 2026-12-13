@@ -19,28 +19,30 @@
   "materials": [
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#3a3c3e",
-      "roughness": 0.72,
-      "metalness": 0.55,
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36,
       "side": "double"
     },
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#2a2c2e",
-      "roughness": 0.72,
-      "metalness": 0.55
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
-      "tex": "kitchen_bath/drain_grate_cutout",
-      "color": "#dce0e4",
-      "roughness": 0.25,
-      "metalness": 0.9,
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -48,7 +50,8 @@
       "tex": "samples/teak_panel_a",
       "color": "#c89b6e",
       "roughness": 0.72,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     }
   ],
   "parts": [
@@ -293,5 +296,37 @@
       ]
     }
   ],
-  "notes": "Seasoned cast-iron frying kadhai with a perforated steel jhara skimmer resting across its rim."
+  "notes": "Seasoned cast-iron frying kadhai with a perforated steel jhara skimmer resting across its rim.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#585e68",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

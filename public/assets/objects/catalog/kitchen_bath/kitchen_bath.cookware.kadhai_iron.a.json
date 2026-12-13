@@ -19,22 +19,24 @@
   "materials": [
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#3a3c3e",
-      "roughness": 0.72,
-      "metalness": 0.55,
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36,
       "side": "double"
     },
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#2c2e30",
-      "roughness": 0.68,
-      "metalness": 0.55
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36,
+      "side": "double"
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#9c6c4a",
-      "roughness": 0.82,
-      "metalness": 0.45
+      "tex": "kitchen_bath/cast_iron_tawa_a",
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36,
+      "side": "double"
     }
   ],
   "parts": [
@@ -205,5 +207,31 @@
       ]
     }
   ],
-  "notes": "Heavy seasoned black cast-iron karahi with thick riveted loop handles."
+  "notes": "Heavy seasoned black cast-iron karahi with thick riveted loop handles.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#585e68",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

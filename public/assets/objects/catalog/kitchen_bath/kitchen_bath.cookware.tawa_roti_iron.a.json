@@ -19,16 +19,16 @@
   "materials": [
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#3a3c3e",
-      "roughness": 0.72,
-      "metalness": 0.55,
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36,
       "side": "double"
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dadd",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "tex": "kitchen_bath/cast_iron_tawa_a",
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36
     },
     {
       "tex": "samples/teak_panel_b",
@@ -166,5 +166,31 @@
       ]
     }
   ],
-  "notes": "25cm concave black iron roti/chapati tawa with riveted steel tang and turned wooden handle."
+  "notes": "25cm concave black iron roti/chapati tawa with riveted steel tang and turned wooden handle.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#585e68",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

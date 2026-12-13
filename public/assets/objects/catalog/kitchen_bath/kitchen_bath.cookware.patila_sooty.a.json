@@ -19,16 +19,16 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#d6d9dc",
-      "roughness": 0.31,
-      "metalness": 0.88,
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
       "side": "double"
     },
     {
       "tex": "kitchen_bath/steel_soot_a",
-      "color": "#b8b5b0",
-      "roughness": 0.58,
-      "metalness": 0.65,
+      "color": "#888e96",
+      "roughness": 0.54,
+      "metalness": 0.36,
       "side": "double"
     }
   ],
@@ -206,5 +206,28 @@
       ]
     }
   ],
-  "notes": "Well-used gas/chulha patila with fire-blackened steel_soot_a base and brushed steel upper wall."
+  "notes": "Well-used gas/chulha patila with fire-blackened steel_soot_a base and brushed steel upper wall.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#eef3f8",
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null
+      ]
+    }
+  ]
 }

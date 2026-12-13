@@ -20,21 +20,21 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     },
     {
-      "tex": "kitchen_bath/drain_grate_cutout",
-      "color": "#dce0e4",
-      "roughness": 0.25,
-      "metalness": 0.9,
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -604,5 +604,34 @@
       ]
     }
   ],
-  "notes": "Countertop 6-hook stainless steel ladle tree with hanging karchi ladle, palta spatula, jhara skimmer, and serving spoon."
+  "notes": "Countertop 6-hook stainless steel ladle tree with hanging karchi ladle, palta spatula, jhara skimmer, and serving spoon.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }
