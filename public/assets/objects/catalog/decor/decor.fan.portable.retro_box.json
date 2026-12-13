@@ -291,7 +291,7 @@
     {
       "op": "box",
       "size": [
-        0.42,
+        0.4194,
         0.035,
         0.14
       ],
@@ -305,7 +305,7 @@
     {
       "op": "box",
       "size": [
-        0.42,
+        0.4194,
         0.035,
         0.14
       ],
@@ -332,60 +332,70 @@
       "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.35,
-        0.35
-      ],
-      "pos": [
-        0,
-        0.22,
-        0.068
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.35,
-        0.35
-      ],
-      "pos": [
-        0,
-        0.22,
-        -0.068
-      ],
-      "mat": 1
-    }
-  ],
-  "lod2": [
-    {
-      "op": "box",
-      "size": [
-        0.42,
-        0.44,
-        0.14
+        0.035,
+        0.035,
+        0.05
       ],
       "pos": [
         0,
         0.22,
         0
       ],
-      "mat": 0
-    },
+      "mat": 2,
+      "seg": 4,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "lod2": [
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.35,
-        0.35
+        0.4194,
+        0.035,
+        0.14
       ],
       "pos": [
         0,
-        0.22,
-        0.072
+        0.0175,
+        0
       ],
-      "mat": 1
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4194,
+        0.035,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.4225,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.44,
+        0.14
+      ],
+      "pos": [
+        -0.1925,
+        0.22,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     }
   ],
-  "notes": "Retro 42 \u00d7 44 cm square metal-housing box floor fan with top carry handle, rotary speed knob, and front/rear safety grilles."
+  "notes": "Retro 42 × 44 cm square metal-housing box floor fan with top carry handle, rotary speed knob, and front/rear safety grilles."
 }

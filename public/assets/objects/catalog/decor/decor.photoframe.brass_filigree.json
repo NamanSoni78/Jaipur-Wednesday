@@ -439,29 +439,34 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.134,
-        0.194
+      "op": "extrude",
+      "shape": [
+        [
+          -0.06,
+          0.0
+        ],
+        [
+          0.06,
+          0.0
+        ],
+        [
+          0.04,
+          0.028
+        ],
+        [
+          0.0,
+          0.044
+        ],
+        [
+          -0.04,
+          0.028
+        ]
       ],
+      "depth": 0.012,
       "pos": [
         0.0,
-        0.135,
-        0.026
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        0.1,
-        0.032,
-        0.012
-      ],
-      "pos": [
-        0.0,
-        0.285,
-        0.025
+        0.27,
+        0.019
       ],
       "mat": 0
     },
@@ -489,29 +494,31 @@
     {
       "op": "box",
       "size": [
-        0.21,
-        0.27,
-        0.017
+        0.1996,
+        0.2596,
+        0.009
       ],
       "pos": [
         0.0,
+        0.135,
+        0.0195
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.27,
+        0.02
+      ],
+      "pos": [
+        -0.092,
         0.135,
         0.025
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.134,
-        0.194
-      ],
-      "pos": [
-        0.0,
-        0.135,
-        0.0336
-      ],
-      "mat": 3
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "notes": "Ornate brass filigree tabletop wedding photo frame (21x31cm) with hammered brass bezel, velvet inner slip, beaded sides, crown crest, and rear stand."
