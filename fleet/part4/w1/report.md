@@ -299,3 +299,26 @@ Following the V4 baseline, a full V5 architectural, material-scale, and tri-budg
 - `npm run tex:qa -- --category walls_gates`: **36 file(s), 0 errors, 36 warning(s)** (`W-128` size note only)
 - `npx tsc --noEmit`: **EXIT 0**
 - `npm run build`: **EXIT 0**
+
+## 13. V6 True Next-Gen PBR & 3D Relief Overhaul
+
+Following the V5 baseline, a targeted V6 next-gen overhaul upgraded PBR material calibration, `128×128` surface micro-detail, and true 3D relief across `walls_gates`:
+
+### 13.1 Key V6 Upgrades
+1. **8 Regenerated `128×128` PBR Textures (`public/assets/objects/tex/walls_gates/`)**:
+   - Regenerated `brick_red_jaipur_a.png`, `stone_rubble_aravalli_a.png`, `plaster_pink_weathered_a.png`, `plaster_pink_fresh_a.png`, `metal_brass_aged_a.png`, `metal_sheet_painted_a.png`, `shutter_slats_a.png`, and `wood_carved_haveli_a.png` with higher tonal micro-contrast, mortar depth, damp base weathering, and organic teak grain.
+2. **True Pierced 3D Haveli Metalwork & Wood Carving**:
+   - Stripped the flat backlit lightbox planes from `gate.steel_double_jaali.hero_haveli_420` and `hero_palace_480` so light passes through genuine pierced 3D Mughal/Rajput *jaali* fretwork and casts crisp patterned shadows, accented with brass dome bosses along the kick-rail (`1788/172/144` tris, well within `class:hero` budget).
+   - Upgraded `gate.wood_double.arched_haveli_300` and `carved_320` with richer carved teak grain, coffered panels, and brass stud rows (`2992/96/24` tris).
+3. **Translucent Gate Lamps & Emissive Calibration**:
+   - Added dedicated glowing tungsten `bulb_mat` (`emissiveIntensity: 3.2`) inside `site.gate_lamp.*` frosted glass enclosures while keeping aged brass frames specular and non-emissive.
+4. **Bbox & Tri-Budget Precision**:
+   - Fixed `fence.steel_railing_*` X-axis bbox overshoot by insetting post base shoes (`shoe_w = min(post_w * 1.45, D * 0.92)`), capped `n_pickets` at `11` on `3m` circle railings (`1156 <= 1200` tris), and optimized `aala` niche hoods on `wall.pink_fresh`/`pink_weathered` `h220_w3`/`h250_w3` (`1176 <= 1200` tris).
+
+### 13.2 V6 Native Vision Inspection & Gates
+- Inspected **18** new V6 `1280×800` `objectlab` renders (`lod=0`, `refcube=1`, day/golden/night) via `view_file`: **18/18 PASS**, bringing `fleet/part4/w1/vision-ledger.jsonl` to **1000** total inspected frames.
+- Compressed and committed all 18 V6 evidence PNGs (`v6_*.png`, `65.0–130.5 KB`, all `<= 200 KB`) into `research/qa/part4-w1/`.
+- `npm run objects:qa -- --category walls_gates`: **348 recipes — PASS (0 errors), 0 warning(s)**
+- `npm run tex:qa -- --category walls_gates`: **36 file(s), 0 errors, 36 warning(s)** (`W-128` size note only)
+- `npx tsc --noEmit`: **EXIT 0**
+- `npm run build`: **EXIT 0**

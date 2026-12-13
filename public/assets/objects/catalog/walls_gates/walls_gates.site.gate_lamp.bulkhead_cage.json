@@ -25,16 +25,24 @@
     },
     {
       "color": "#f4dca8",
-      "roughness": 0.18,
+      "roughness": 0.16,
       "metalness": 0.0,
       "emissive": "#ffaa44",
-      "emissiveIntensity": 2.2
+      "emissiveIntensity": 0.9,
+      "transparent": true,
+      "opacity": 0.68
     },
     {
       "tex": "walls_gates/metal_brass_aged_a",
-      "color": "#f4d87c",
-      "roughness": 0.28,
-      "metalness": 0.86
+      "color": "#e8bc66",
+      "roughness": 0.24,
+      "metalness": 0.88
+    },
+    {
+      "color": "#fff2cc",
+      "emissive": "#ffae42",
+      "emissiveIntensity": 3.2,
+      "roughness": 0.15
     }
   ],
   "variants": [
@@ -43,7 +51,8 @@
       "partColors": [
         "#69717c",
         "#f4dca8",
-        "#e8c464"
+        "#e8c464",
+        null
       ]
     },
     {
@@ -51,7 +60,8 @@
       "partColors": [
         "#69717c",
         "#d6ecff",
-        "#d8b766"
+        "#d8b766",
+        null
       ]
     },
     {
@@ -59,7 +69,8 @@
       "partColors": [
         "#e8c464",
         "#f4dca8",
-        "#f0d072"
+        "#f0d072",
+        null
       ]
     }
   ],
@@ -114,6 +125,34 @@
     {
       "op": "cyl",
       "size": [
+        0.0127,
+        0.0158,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.1174,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0174
+      ],
+      "pos": [
+        0.0,
+        0.1131,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
         0.057,
         0.0539,
         0.032
@@ -144,9 +183,9 @@
     {
       "op": "box",
       "size": [
-        0.022,
+        0.024,
         0.1156,
-        0.022
+        0.024
       ],
       "pos": [
         0.0336,
@@ -158,9 +197,9 @@
     {
       "op": "box",
       "size": [
-        0.022,
+        0.024,
         0.1156,
-        0.022
+        0.024
       ],
       "pos": [
         -0.0336,
@@ -172,9 +211,9 @@
     {
       "op": "box",
       "size": [
-        0.022,
+        0.024,
         0.1156,
-        0.022
+        0.024
       ],
       "pos": [
         -0.0336,
@@ -186,9 +225,9 @@
     {
       "op": "box",
       "size": [
-        0.022,
+        0.024,
         0.1156,
-        0.022
+        0.024
       ],
       "pos": [
         0.0336,

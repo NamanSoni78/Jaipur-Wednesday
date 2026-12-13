@@ -20,29 +20,27 @@
     {
       "tex": "walls_gates/metal_sheet_painted_a",
       "color": "#707379",
-      "roughness": 0.45,
-      "metalness": 0.24
+      "roughness": 0.36,
+      "metalness": 0.76
     },
     {
       "tex": "walls_gates/gate_jaali_geo_cutout",
-      "color": "#5f5750",
-      "roughness": 0.4,
-      "metalness": 0.28,
+      "color": "#8f7e6e",
+      "roughness": 0.34,
+      "metalness": 0.72,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#f4d87c",
-      "roughness": 0.32,
-      "metalness": 0.5,
+      "color": "#e8bc66",
+      "roughness": 0.24,
+      "metalness": 0.88,
       "tex": "walls_gates/metal_brass_aged_a"
     },
     {
-      "color": "#f5dfa8",
-      "roughness": 0.2,
-      "metalness": 0.0,
-      "emissive": "#ffba58",
-      "emissiveIntensity": 2.2
+      "color": "#3a3028",
+      "roughness": 0.45,
+      "metalness": 0.6
     }
   ],
   "variants": [
@@ -236,20 +234,6 @@
         0.03
       ],
       "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.071,
-        1.9
-      ],
-      "pos": [
-        -1.2,
-        1.575,
-        -0.015
-      ],
-      "mat": 3,
       "mirror": "x"
     },
     {
@@ -774,6 +758,126 @@
         -0.025
       ],
       "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.018
+      ],
+      "pos": [
+        -0.3,
+        0.2,
+        0.0792
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.018
+      ],
+      "pos": [
+        -1.236,
+        0.2,
+        0.0792
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.018
+      ],
+      "pos": [
+        -2.172,
+        0.2,
+        0.0792
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.018
+      ],
+      "pos": [
+        0.3,
+        0.2,
+        0.0792
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.018
+      ],
+      "pos": [
+        1.236,
+        0.2,
+        0.0792
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.018
+      ],
+      "pos": [
+        2.172,
+        0.2,
+        0.0792
+      ],
+      "mat": 2,
+      "seg": 6,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
     }
   ],
   "lod1": [
