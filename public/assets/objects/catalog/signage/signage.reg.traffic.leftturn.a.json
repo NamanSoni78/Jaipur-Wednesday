@@ -236,14 +236,59 @@
       "size": [
         0.036,
         0.036,
-        2.25
+        0.55
       ],
       "pos": [
         0,
-        1.28,
+        0.435,
         0
       ],
-      "seg": 5,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.55
+      ],
+      "pos": [
+        0,
+        0.985,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.55
+      ],
+      "pos": [
+        0,
+        1.535,
+        0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.55
+      ],
+      "pos": [
+        0,
+        2.085,
+        0
+      ],
+      "seg": 4,
       "mat": 1
     },
     {
@@ -263,65 +308,45 @@
         0,
         0
       ],
-      "seg": 14,
+      "seg": 7,
       "mat": 4
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.6,
-        0.6
-      ],
-      "pos": [
-        0,
-        2.28,
-        0.065
-      ],
-      "mat": 0
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.036,
-        0.036,
-        2.25
+        0.34,
+        0.16,
+        0.34
       ],
       "pos": [
         0,
-        1.28,
+        0.08,
         0
       ],
-      "seg": 4,
-      "mat": 2
+      "mat": 3
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.62,
-        0.62,
-        0.02
+        0.33,
+        0.33,
+        0.016
       ],
       "pos": [
         0,
         2.28,
         0.054
       ],
-      "mat": 4
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.6,
-        0.6
-      ],
-      "pos": [
+      "rot": [
+        90,
         0,
-        2.28,
-        0.065
+        0
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 4,
+      "capped": false
     }
   ],
   "notes": "Reference: Indian IRC-67:2012 compliant roadside traffic sign (circle) on black-and-white banded galvanized pole (2.4m) with concrete plinth. Artwork: signage/reg_leftturn_a."

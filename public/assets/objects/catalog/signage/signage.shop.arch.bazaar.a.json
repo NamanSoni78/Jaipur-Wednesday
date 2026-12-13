@@ -311,32 +311,18 @@
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        2.36,
-        0.7
+        2.56,
+        0.055,
+        0.12
       ],
       "pos": [
         0,
-        0.45,
-        0.05
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.09,
-        0.9,
-        0.13
-      ],
-      "pos": [
-        -1.27,
-        0.45,
+        0.0675,
         0.01
       ],
-      "mat": 2,
-      "mirror": "x"
+      "mat": 2
     }
   ],
   "lod2": [
@@ -344,28 +330,64 @@
       "op": "box",
       "size": [
         2.5,
-        1.04,
+        0.82,
         0.09
       ],
       "pos": [
         0,
-        0.56,
+        0.45,
         0
       ],
       "mat": 1
     },
     {
-      "op": "plane",
-      "size": [
-        2.36,
-        0.7
+      "op": "extrude",
+      "shape": [
+        [
+          -1.25,
+          0
+        ],
+        [
+          1.25,
+          0
+        ],
+        [
+          1.25,
+          0.16
+        ],
+        [
+          0.875,
+          0.26
+        ],
+        [
+          0.45,
+          0.32
+        ],
+        [
+          0,
+          0.44
+        ],
+        [
+          -0.45,
+          0.32
+        ],
+        [
+          -0.875,
+          0.26
+        ],
+        [
+          -1.25,
+          0.16
+        ]
       ],
+      "depth": 0.11,
+      "bevel": false,
       "pos": [
         0,
-        0.45,
-        0.05
+        0.86,
+        -0.055
       ],
-      "mat": 0
+      "mat": 1
     }
   ],
   "notes": "Reference: Jaipur Walled City (Johari/Bapu Bazaar) uniform Pink City arched signboard (2.5x0.82m) with cusped Rajput crest, white chuna moldings & brass kalash finial. Artwork: signage/shop_arch_bazaar_a at 128px (justified for text legibility). "

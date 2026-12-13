@@ -16,14 +16,14 @@
   ],
   "materials": [
     {
-      "tex": "signage/biz_menu_chai_a",
+      "tex": "signage/biz_menu_ironing_a",
       "color": "#ffffff",
       "roughness": 0.55,
       "metalness": 0.0
     },
     {
       "tex": "samples/paint_worn_a",
-      "color": "#37474f",
+      "color": "#2b4d6e",
       "roughness": 0.52,
       "metalness": 0.45
     },
@@ -56,6 +56,14 @@
       "partColors": [
         "#e2d9c8",
         "#5a544c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_pink",
+      "partColors": [
+        null,
+        "#c96f82",
         null
       ]
     }
@@ -148,17 +156,19 @@
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.51,
-        0.67
+        0.035,
+        0.72,
+        0.058
       ],
       "pos": [
-        0,
+        -0.28,
         0.36,
-        0.044
+        0.02
       ],
-      "mat": 0
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod2": [
@@ -175,19 +185,6 @@
         0.02
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.51,
-        0.67
-      ],
-      "pos": [
-        0,
-        0.36,
-        0.044
-      ],
-      "mat": 0
     }
   ],
   "notes": "Reference: Compact roadside ironing/laundry stall painted rate board (0.56x0.72m)."

@@ -141,6 +141,21 @@
   ],
   "lod1": [
     {
+      "op": "box",
+      "size": [
+        0.4,
+        0.22,
+        0.4
+      ],
+      "pos": [
+        -1.25,
+        0.11,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
       "op": "cyl",
       "size": [
         0.055,
@@ -152,7 +167,7 @@
         1.62,
         0
       ],
-      "seg": 8,
+      "seg": 4,
       "mat": 1,
       "mirror": "x"
     },
@@ -169,22 +184,24 @@
         0
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        2.68,
-        0.68
-      ],
-      "pos": [
-        0,
-        2.68,
-        0.045
-      ],
-      "mat": 0
     }
   ],
   "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.22,
+        0.4
+      ],
+      "pos": [
+        -1.25,
+        0.11,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
     {
       "op": "box",
       "size": [
@@ -198,19 +215,6 @@
         0
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        2.68,
-        0.68
-      ],
-      "pos": [
-        0,
-        2.68,
-        0.045
-      ],
-      "mat": 0
     }
   ],
   "notes": "Reference: Residential colony sector entrance board (Malviya Nagar / Vaishali Nagar style, 2.8m wide)."
