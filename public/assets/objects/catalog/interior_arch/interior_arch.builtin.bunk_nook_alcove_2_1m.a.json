@@ -17,43 +17,93 @@
   ],
   "materials": [
     {
+      "name": "teak_frame",
+      "color": "#b8845c",
+      "roughness": 0.42,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        1.2
+      ]
     },
     {
-      "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "name": "teak_dark",
+      "color": "#8e6240",
+      "roughness": 0.48,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_weathered_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     },
     {
-      "tex": "interior_arch/fabric_blockprint_a",
-      "color": "#ffffff",
-      "roughness": 0.92,
-      "metalness": 0.0
-    },
-    {
-      "color": "#cfa43a",
+      "name": "antique_brass",
+      "color": "#c89b42",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.86,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     },
     {
-      "color": "#cfd4da",
-      "roughness": 0.24,
-      "metalness": 0.9
+      "name": "warm_led",
+      "color": "#ffe7b8",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffb85c",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "name": "sanganeri_fabric",
+      "color": "#d8cfc0",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "tex": "interior_arch/fabric_blockprint_a",
+      "uvScale": [
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "name": "indigo_cloth",
+      "color": "#2b4770",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "name": "marigold_velvet",
+      "color": "#d9822b",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "name": "warm_plaster",
+      "color": "#e8dfd1",
+      "roughness": 0.84,
+      "metalness": 0.0,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.2,
+        1.2
+      ]
     }
   ],
   "variants": [
     {
       "name": "burma_teak",
       "partColors": [
-        "#c9966b",
+        "#b8845c",
+        "#8e6240",
         null,
         null,
         null,
-        null
+        "#2b4770",
+        "#d9822b",
+        "#e8dfd1"
       ]
     },
     {
@@ -63,7 +113,10 @@
         null,
         null,
         null,
-        null
+        null,
+        "#2b4770",
+        "#d9822b",
+        "#e8dfd1"
       ]
     },
     {
@@ -73,7 +126,10 @@
         null,
         null,
         null,
-        null
+        null,
+        "#2b4770",
+        "#d9822b",
+        "#e8dfd1"
       ]
     },
     {
@@ -83,7 +139,10 @@
         null,
         null,
         null,
-        null
+        null,
+        "#2b4770",
+        "#d9822b",
+        "#e8dfd1"
       ]
     },
     {
@@ -93,7 +152,10 @@
         null,
         null,
         null,
-        null
+        null,
+        "#2b4770",
+        "#d9822b",
+        "#e8dfd1"
       ]
     }
   ],
@@ -101,226 +163,445 @@
     {
       "op": "box",
       "size": [
-        2.1,
-        2.5,
-        0.06
+        0.045,
+        2.47,
+        1.06
       ],
       "pos": [
-        0.0,
-        1.25,
-        -0.49
+        -1.0375,
+        1.235,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.12,
+        0.06,
+        1.08
+      ],
+      "pos": [
+        0,
+        2.49,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        2.46,
+        0.03
+      ],
+      "pos": [
+        0,
+        1.23,
+        -0.525
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        2.03,
+        0.36,
+        1.04
+      ],
+      "pos": [
+        0,
+        0.18,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.28,
+        0.02
+      ],
+      "pos": [
+        -0.665,
+        0.18,
+        0.532
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.08,
-        2.5,
-        1.04
+        0.14,
+        0.016,
+        0.02
       ],
       "pos": [
-        -1.01,
-        1.25,
-        0.0
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        2.1,
-        0.08,
-        1.04
-      ],
-      "pos": [
-        0.0,
-        2.46,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.94,
-        0.36,
-        0.96
-      ],
-      "pos": [
-        0.0,
-        0.18,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.6,
-        0.28,
-        0.025
-      ],
-      "pos": [
-        -0.63,
-        0.18,
-        0.485
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.6,
-        0.28,
-        0.025
-      ],
-      "pos": [
-        0.0,
-        0.18,
-        0.485
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.9,
-        0.12,
-        0.9
-      ],
-      "pos": [
-        0.0,
-        0.42,
-        0.0
+        -0.665,
+        0.2,
+        0.548
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        1.94,
+        0.64,
+        0.28,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.532
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.016,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.548
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.28,
+        0.02
+      ],
+      "pos": [
+        0.665,
+        0.18,
+        0.532
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.016,
+        0.02
+      ],
+      "pos": [
+        0.665,
+        0.2,
+        0.548
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.14,
+        0.98
+      ],
+      "pos": [
+        0,
+        0.43,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.11,
+        0.34
+      ],
+      "pos": [
+        -0.74,
+        0.55,
+        -0.05
+      ],
+      "mat": 5,
+      "rot": [
+        0,
+        0,
+        -10
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
         0.06,
-        0.96
-      ],
-      "pos": [
-        0.0,
-        1.42,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.9,
-        0.12,
-        0.9
-      ],
-      "pos": [
-        0.0,
-        1.51,
-        0.0
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        1.36,
-        0.28,
         0.04
       ],
       "pos": [
-        -0.28,
-        1.62,
-        0.46
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
-        1.52,
-        0.06
-      ],
-      "pos": [
-        0.52,
-        0.8,
-        0.47
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
-        1.52,
-        0.06
-      ],
-      "pos": [
+        -0.92,
         0.88,
+        -0.48
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.03,
+        0.06,
+        1.04
+      ],
+      "pos": [
+        0,
+        1.44,
+        0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.14,
+        0.98
+      ],
+      "pos": [
+        0,
+        1.54,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.11,
+        0.34
+      ],
+      "pos": [
+        -0.74,
+        1.66,
+        -0.05
+      ],
+      "mat": 6,
+      "rot": [
+        0,
+        0,
+        -10
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.06,
+        0.04
+      ],
+      "pos": [
+        -0.92,
+        1.98,
+        -0.48
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.04,
+        0.035
+      ],
+      "pos": [
+        -0.24,
+        1.78,
+        0.51
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.03,
+        0.03
+      ],
+      "pos": [
+        -0.24,
+        1.64,
+        0.51
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.34,
+        0.035
+      ],
+      "pos": [
+        -0.92,
+        1.61,
+        0.51
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.34,
+        0.035
+      ],
+      "pos": [
+        -0.58,
+        1.61,
+        0.51
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.34,
+        0.035
+      ],
+      "pos": [
+        -0.24,
+        1.61,
+        0.51
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.34,
+        0.035
+      ],
+      "pos": [
+        0.1,
+        1.61,
+        0.51
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.34,
+        0.035
+      ],
+      "pos": [
+        0.44,
+        1.61,
+        0.51
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        1.7,
+        0.055
+      ],
+      "pos": [
+        0.64,
+        0.85,
+        0.51
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.038,
+        1.7,
+        0.055
+      ],
+      "pos": [
+        0.96,
+        0.85,
+        0.51
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.032,
+        0.045
+      ],
+      "pos": [
         0.8,
-        0.47
+        0.28,
+        0.51
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.36,
-        0.03,
-        0.05
+        0.32,
+        0.032,
+        0.045
       ],
       "pos": [
-        0.7,
-        0.35,
-        0.47
+        0.8,
+        0.58,
+        0.51
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.36,
-        0.03,
-        0.05
+        0.32,
+        0.032,
+        0.045
       ],
       "pos": [
-        0.7,
-        0.7,
-        0.47
+        0.8,
+        0.88,
+        0.51
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.36,
-        0.03,
-        0.05
+        0.32,
+        0.032,
+        0.045
       ],
       "pos": [
-        0.7,
-        1.05,
-        0.47
+        0.8,
+        1.18,
+        0.51
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.36,
-        0.03,
-        0.05
+        0.32,
+        0.032,
+        0.045
       ],
       "pos": [
-        0.7,
-        1.4,
-        0.47
+        0.8,
+        1.48,
+        0.51
       ],
       "mat": 0
     }
@@ -513,5 +794,5 @@
       "mat": 2
     }
   ],
-  "notes": "2.1m x 2.5m built-in hostel/kids-room teak bunk-nook alcove with 3 under-bed drawers, integrated ladder, and Sanganeri print mattresses. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v7 GTA-6 sculpted rebuild: teak twin-bunk alcove with 3 under-bed drawers + brass pulls, Sanganeri mattresses & pillows, upper safety guardrail, 5-rung teak access ladder, and warm recessed reading sconces."
 }

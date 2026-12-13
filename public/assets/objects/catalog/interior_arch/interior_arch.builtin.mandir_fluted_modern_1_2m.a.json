@@ -8,7 +8,7 @@
     "mandir",
     "wood",
     "lighting",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.22,
@@ -17,45 +17,79 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/wall_panel_fluted_a",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.0
-    },
-    {
-      "tex": "interior_arch/marble_makrana_a",
-      "color": "#ffffff",
-      "roughness": 0.24,
-      "metalness": 0.0
-    },
-    {
+      "name": "teak_frame",
+      "color": "#b8845c",
+      "roughness": 0.42,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        1.2
+      ]
     },
     {
-      "color": "#ffd380",
-      "roughness": 0.3,
+      "name": "teak_dark",
+      "color": "#8e6240",
+      "roughness": 0.48,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_weathered_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "makrana_marble",
+      "color": "#f2ede3",
+      "roughness": 0.22,
+      "metalness": 0.02,
+      "tex": "interior_arch/marble_makrana_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "antique_brass",
+      "color": "#c89b42",
+      "roughness": 0.28,
+      "metalness": 0.86,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "warm_led",
+      "color": "#ffe7b8",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#ffd380",
-      "emissiveIntensity": 2.6
+      "emissive": "#ffb85c",
+      "emissiveIntensity": 2.2
     },
     {
-      "color": "#cfd4da",
-      "roughness": 0.24,
-      "metalness": 0.9
+      "name": "mandir_backdrop",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.15,
+      "tex": "interior_arch/mandir_backdrop_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     }
   ],
   "variants": [
     {
       "name": "burma_teak",
       "partColors": [
-        null,
-        null,
+        "#b8845c",
+        "#8e6240",
         "#c9966b",
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -65,7 +99,8 @@
         null,
         "#7a4e32",
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -75,7 +110,8 @@
         null,
         "#dfb585",
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -85,7 +121,8 @@
         null,
         "#528a8c",
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -95,7 +132,8 @@
         null,
         "#e8e0cf",
         null,
-        null
+        null,
+        "#ffffff"
       ]
     }
   ],
@@ -104,60 +142,313 @@
       "op": "box",
       "size": [
         1.2,
-        2.2,
-        0.04
+        2.18,
+        0.03
       ],
       "pos": [
-        0.0,
-        1.1,
-        -0.18
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.76,
-        1.32,
-        0.05
-      ],
-      "pos": [
-        0.0,
-        1.42,
-        -0.14
+        0,
+        1.11,
+        -0.195
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.8,
-        1.36,
-        0.02
+        1.22,
+        0.06,
+        0.33
       ],
       "pos": [
-        0.0,
-        1.42,
-        -0.165
+        0,
+        2.19,
+        -0.055
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.016,
+        0.025
+      ],
+      "pos": [
+        0,
+        2.152,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        2.14,
+        0.032
+      ],
+      "pos": [
+        -0.06,
+        1.07,
+        -0.167
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        2.14,
+        0.032
+      ],
+      "pos": [
+        -0.142,
+        1.07,
+        -0.167
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        2.14,
+        0.032
+      ],
+      "pos": [
+        -0.224,
+        1.07,
+        -0.167
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        2.14,
+        0.032
+      ],
+      "pos": [
+        -0.306,
+        1.07,
+        -0.167
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        2.14,
+        0.032
+      ],
+      "pos": [
+        -0.388,
+        1.07,
+        -0.167
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        2.14,
+        0.032
+      ],
+      "pos": [
+        -0.47,
+        1.07,
+        -0.167
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.034,
+        2.14,
+        0.032
+      ],
+      "pos": [
+        -0.552,
+        1.07,
+        -0.167
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        1.22,
+        0.018
+      ],
+      "pos": [
+        0,
+        1.48,
+        -0.149
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        1.18,
+        0.028
+      ],
+      "pos": [
+        0,
+        1.48,
+        -0.131
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.94,
+        0.014
+      ],
+      "pos": [
+        0,
+        1.52,
+        -0.113
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0,
+        1.99,
+        -0.111
       ],
       "mat": 3
     },
     {
       "op": "box",
       "size": [
-        1.16,
-        0.32,
-        0.4
+        0.58,
+        0.016,
+        0.022
       ],
       "pos": [
-        0.0,
-        0.56,
+        0,
+        1.05,
+        -0.111
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.14
+      ],
+      "pos": [
+        0,
+        2.08,
+        0.02
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.042,
+        0.065
+      ],
+      "pos": [
+        0,
+        2.0,
+        0.02
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "pos": [
+        0,
+        1.965,
+        0.02
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.22,
+        0.36
+      ],
+      "pos": [
+        0,
+        0.67,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.16,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.67,
+        0.182
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.67,
+        0.202
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.036,
+        0.42
+      ],
+      "pos": [
+        0,
+        0.798,
         0.0
       ],
       "mat": 2
@@ -165,16 +456,103 @@
     {
       "op": "box",
       "size": [
-        1.18,
-        0.03,
-        0.42
+        0.56,
+        0.055,
+        0.2
       ],
       "pos": [
-        0.0,
-        0.735,
-        0.0
+        0,
+        0.842,
+        -0.04
       ],
-      "mat": 1
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        0,
+        0.89,
+        -0.05
+      ],
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0,
+        0.95,
+        -0.05
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.026,
+        0.045
+      ],
+      "pos": [
+        0,
+        1.0,
+        -0.05
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        -0.24,
+        0.828,
+        0.08
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.24,
+        0.852,
+        0.08
+      ],
+      "seg": 6,
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.018,
+        1.34
+      ],
+      "pos": [
+        -0.44,
+        1.49,
+        0.08
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -305,5 +683,5 @@
       "mat": 2
     }
   ],
-  "notes": "1.2m contemporary Jaipur flat pooja wall: fluted teak backing, backlit Makrana marble halo panel, and floating drawer console. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v7 GTA-6 sculpted rebuild: 14 real 3D fluted teak battens, backlit Makrana marble sanctum with warm LED halo, lotus mandala inset, turned brass colonnettes, hanging temple bell, stepped deity plinth, brass kalash, and twin glowing diyas."
 }

@@ -193,3 +193,24 @@ Following an additional visual critique against the GTA-6 bar, 12 high-visibilit
 - **`python3 tools/objects/build_index.py`**: exit 0
 - **`npx tsc --noEmit`**: PASS (0 errors)
 - **`npm run build`**: `✓ Compiled successfully in 618ms`
+
+---
+
+## v7 Built-in Millwork & Hero Interior Furniture Overhaul (2026-12-13)
+
+Following a 12-asset visual audit across `builtin`, `ceiling`, `column`, `partition`, and `stair`, 10 high-visibility `builtin` hero millwork/furniture recipes and the kitchen backsplash texture were rebuilt from scratch and verified through a two-pass native-vision loop:
+
+- **TV Entertainment Walls (`tv_entertainment_wall_3m.a`, `tv_panel_wall_2_4m.a`, `tv_panel_compact_1_8m.a`)**: Rebuilt with real 3D vertical fluted Burma teak battens, backlit Makrana marble TV accent panels with warm 2700K LED halos, ultra-slim TV + soundbar silhouettes, floating shaker media consoles with brass pulls, and lit display towers with ceramic/brass decor (788 / 764 / 324 LOD0 tris, `class:detail`).
+- **Window Diwan Nook (`window_diwan_nook_1_8m.a`)**: Rebuilt with recessed toe-kick plinth, 3 carved shaker drawers with antique brass pulls, turned teak spindle armrests with brass finials, Sanganeri block-print gadda mattress with maroon base welt, brass-buttoned marigold bolsters, and 3 angled Jaipur throw cushions (980 LOD0 tris).
+- **Study Desk Nook (`study_desk_nook_1_5m.a`)**: Rebuilt with 3-drawer teak pedestal, beveled desktop + brass cable grommet, framed cork pinboard, twin overhead bookshelves with 13 stacked hardcover books, brass desk lamp, and warm under-shelf LED task lighting (508 LOD0 tris).
+- **Mandir Trio (`mandir_fluted_modern_1_2m.a`, `mandir_marble_corner.a`, `mandir_shelf_compact.a`)**: Rebuilt with 14 real 3D vertical fluted teak battens, backlit Makrana marble sanctum, gold-and-maroon lotus mandala backdrop, turned brass colonnettes, hanging temple bell, shikhara dome + kalash spire, stepped deity plinth, and twin glowing brass diyas (940 / 612 / 612 LOD0 tris).
+- **Reading & Bunk Alcoves (`reading_alcove_1_6m.a`, `bunk_nook_alcove_2_1m.a`)**: Rebuilt with under-seat/under-bed storage drawers + brass pulls, Sanganeri block-print cushions/mattresses, bolsters & pillows, overhead bookshelf with books, upper safety guardrail, 5-rung teak access ladder, and warm recessed reading sconces (344 / 384 LOD0 tris).
+- **Kitchen Backsplash Texture (`backsplash_mosaic_a.png`)**: Upgraded to a 128×128 handmade glazed cream/ivory subway tile map with beveled grout shading and a Jaipur terracotta diamond accent border, verified on `kitchen_platform_complete_2_4m.a`.
+- **Two-Pass Vision Polish**: Native-vision inspection of initial v7 renders caught two subtle issues — (1) `burma_teak` dark variant tint double-darkening `teak_polished_a.png` on the TV walls and fluted mandir, and (2) the maroon piping slab sitting on top of the diwan mattress hiding the Sanganeri block-print top. Both were fixed, re-captured, and re-verified (`w4-0984.png`–`w4-0993.png`, 60 committed PNGs total, 993 total inspected frames in `fleet/part4/w4/vision-ledger.jsonl`).
+
+### v7 Final CLI Gate Outputs
+- `npm run objects:qa -- --category interior_arch`: `294 recipes — PASS (0 errors), 0 warning(s)`
+- `npm run tex:qa -- --category interior_arch`: `Summary: 50 file(s), 0 errors, 29 warning(s)`
+- `python3 tools/objects/build_index.py`: exit 0 (294 `interior_arch` recipes indexed, zero drift)
+- `npx tsc --noEmit`: `TSC_OK` (exit 0)
+- `npm run build`: `✓ Compiled successfully in 352ms` / `✓ Generating static pages using 1 worker (5/5) in 193ms`

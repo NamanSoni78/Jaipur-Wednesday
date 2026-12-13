@@ -8,7 +8,7 @@
     "mandir",
     "marble",
     "corner",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.62,
@@ -17,143 +17,302 @@
   ],
   "materials": [
     {
+      "name": "makrana_marble",
+      "color": "#f2ede3",
+      "roughness": 0.22,
+      "metalness": 0.02,
       "tex": "interior_arch/marble_makrana_a",
-      "color": "#ffffff",
-      "roughness": 0.24,
-      "metalness": 0.0
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     },
     {
-      "color": "#cfa43a",
-      "roughness": 0.3,
-      "metalness": 0.62
+      "name": "teak_frame",
+      "color": "#b8845c",
+      "roughness": 0.42,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.2,
+        1.2
+      ]
     },
     {
-      "color": "#ffbe55",
-      "roughness": 0.3,
+      "name": "antique_brass",
+      "color": "#c89b42",
+      "roughness": 0.28,
+      "metalness": 0.86,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "warm_led",
+      "color": "#ffe7b8",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#ffbe55",
-      "emissiveIntensity": 2.6
+      "emissive": "#ffb85c",
+      "emissiveIntensity": 2.2
     },
     {
-      "color": "#cfd4da",
-      "roughness": 0.24,
-      "metalness": 0.9
+      "name": "mandir_backdrop",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.15,
+      "tex": "interior_arch/mandir_backdrop_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     }
   ],
   "parts": [
     {
       "op": "box",
       "size": [
-        0.58,
-        0.04,
-        0.58
+        0.6,
+        0.045,
+        0.6
       ],
       "pos": [
-        0.0,
-        0.02,
-        0.0
+        0,
+        0.08,
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.58,
-        0.68,
-        0.03
+        0.54,
+        0.06,
+        0.54
       ],
       "pos": [
-        0.0,
-        0.36,
-        -0.275
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
+        0,
         0.03,
-        0.68,
-        0.58
+        0
       ],
-      "pos": [
-        -0.275,
-        0.36,
-        0.0
-      ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.36,
-        0.04,
-        0.36
-      ],
-      "pos": [
-        -0.09,
-        0.16,
-        -0.09
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
-        0.12,
-        0.28
-      ],
-      "pos": [
-        -0.22,
-        0.09,
-        -0.1
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.28,
-        0.12,
-        0.04
-      ],
-      "pos": [
-        -0.1,
-        0.09,
-        -0.22
-      ],
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.032,
-        0.018,
+        0.56,
+        0.5,
         0.024
       ],
       "pos": [
-        0.12,
-        0.052,
-        0.12
+        0,
+        0.35,
+        -0.29
       ],
-      "mat": 1,
-      "seg": 8
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.4,
+        0.014
+      ],
+      "pos": [
+        0,
+        0.35,
+        -0.274
+      ],
+      "mat": 4
     },
     {
       "op": "cyl",
       "size": [
-        0.012,
         0.018,
-        0.028
+        0.022,
+        0.48
       ],
       "pos": [
-        0.12,
-        0.076,
-        0.12
+        -0.245,
+        0.34,
+        0.245
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.03,
+        0.055
+      ],
+      "pos": [
+        -0.245,
+        0.115,
+        0.245
       ],
       "mat": 2,
-      "seg": 6
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.03,
+        0.055
+      ],
+      "pos": [
+        -0.245,
+        0.57,
+        0.245
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.04,
+        0.62
+      ],
+      "pos": [
+        0,
+        0.58,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.032,
+        0.52
+      ],
+      "pos": [
+        0,
+        0.616,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.1,
+        0.045
+      ],
+      "pos": [
+        0,
+        0.65,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.042
+      ],
+      "pos": [
+        0,
+        0.68,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.016,
+        0.038
+      ],
+      "pos": [
+        0,
+        0.71,
+        0
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.012,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.556,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.028,
+        0.044
+      ],
+      "pos": [
+        0,
+        0.51,
+        0.03
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3472,
+        0.04,
+        0.2604
+      ],
+      "pos": [
+        0,
+        0.12,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        -0.1488,
+        0.11,
+        0.124
+      ],
+      "seg": 8,
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.015
+      ],
+      "pos": [
+        -0.1488,
+        0.13,
+        0.124
+      ],
+      "seg": 6,
+      "mat": 3,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -300,7 +459,7 @@
       "mat": 0
     }
   ],
-  "notes": "60cm Makrana white marble corner pooja mandir platform with stepped deity pedestal. 128px textures used for crisp architectural relief, stone veining, and tile grout readability.",
+  "notes": "v7 GTA-6 sculpted rebuild: Makrana marble sanctum, turned brass colonnettes, shikhara dome finial, hanging temple bell, lotus mandala backdrop, and twin glowing brass diyas.",
   "variants": [
     {
       "name": "makrana_ivory",
@@ -308,7 +467,8 @@
         "#f0eadf",
         "#cfa43a",
         "#ffbe55",
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -317,7 +477,8 @@
         "#e2bebc",
         "#cfa43a",
         "#ffbe55",
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -326,7 +487,8 @@
         "#d6c3a5",
         "#cfa43a",
         "#ffbe55",
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -335,7 +497,8 @@
         "#a8b8ab",
         "#cfa43a",
         "#ffbe55",
-        null
+        null,
+        "#ffffff"
       ]
     }
   ]
