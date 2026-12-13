@@ -17,135 +17,165 @@
   ],
   "materials": [
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#ffffff",
-      "roughness": 0.45,
+      "name": "plastic_pot",
+      "color": "#a84432",
+      "roughness": 0.52,
       "metalness": 0.0
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "terracotta_red",
+      "name": "classic_jaipur",
       "partColors": [
-        "#c45b43",
-        null
+        "#a84432",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "garden_green",
+      "name": "sun_weathered",
       "partColors": [
-        "#4c7a4c",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "bazaar_blue",
+      "name": "chuna_washed",
       "partColors": [
-        "#3a6b99",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "marigold_yellow",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d9a326",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "faded_pink",
+      "name": "deep_rust",
       "partColors": [
-        "#d97b8f",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.24,
-        0.163,
-        0.42
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.1584,
+          0.0041
+        ],
+        [
+          0.1632,
+          0.033
+        ],
+        [
+          0.2218,
+          0.2064
+        ],
+        [
+          0.2323,
+          0.3385
+        ],
+        [
+          0.2534,
+          0.3756
+        ],
+        [
+          0.2534,
+          0.4066
+        ],
+        [
+          0.2284,
+          0.4128
+        ]
       ],
+      "seg": 12,
       "pos": [
         0,
-        0.21,
+        0,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.254,
-        0.254,
-        0.042
+        0.22176,
+        0.22176,
+        0.0258
       ],
       "pos": [
         0,
-        0.399,
+        0.3956,
         0
       ],
-      "seg": 10,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.206,
-        0.206,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.395,
-        0
-      ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.24,
-        0.163,
-        0.42
+        0.24816,
+        0.16368000000000002,
+        0.4128
       ],
       "pos": [
         0,
-        0.21,
+        0.2064,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.22176,
+        0.22176,
+        0.0258
+      ],
+      "pos": [
+        0,
+        0.3956,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.24,
-        0.163,
-        0.42
+        0.24816,
+        0.16368000000000002,
+        0.4128
       ],
       "pos": [
         0,
-        0.21,
+        0.2064,
         0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Large heavy-duty plastic planter tub for rooftop vegetable gardening."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

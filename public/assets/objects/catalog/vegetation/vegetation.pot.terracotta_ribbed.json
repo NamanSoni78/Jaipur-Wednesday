@@ -16,52 +16,54 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/terracotta_fresh_a",
-      "color": "#ffffff",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "terracotta",
+      "color": "#c4714c",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "tex": "vegetation/terracotta_fresh_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "aged_clay",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#c4714c",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "kiln_fresh",
+      "name": "sun_weathered",
       "partColors": [
-        "#e89c78",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
       "name": "chuna_washed",
       "partColors": [
-        "#e8dfd0",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "jaipur_pink_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d97b8f",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "dusty_ochre",
+      "name": "deep_rust",
       "partColors": [
-        "#d4a872",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
@@ -74,83 +76,106 @@
           0.0
         ],
         [
-          0.136,
-          0.002
+          0.1308,
+          0.0037
         ],
         [
-          0.184,
-          0.319
+          0.1347,
+          0.03
         ],
         [
-          0.208,
-          0.334
+          0.1831,
+          0.1872
         ],
         [
-          0.208,
-          0.378
+          0.1918,
+          0.307
         ],
         [
-          0.176,
-          0.38
+          0.2093,
+          0.3407
+        ],
+        [
+          0.2093,
+          0.3688
+        ],
+        [
+          0.1843,
+          0.3744
         ]
       ],
+      "seg": 12,
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.172,
-        0.172,
-        0.03
+        0.18312,
+        0.18312,
+        0.0234
       ],
       "pos": [
         0,
-        0.355,
+        0.3588,
         0
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.2,
-        0.136,
-        0.38
+        0.20492,
+        0.13516,
+        0.3744
       ],
       "pos": [
         0,
-        0.19,
+        0.1872,
         0
       ],
-      "seg": 7,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.18312,
+        0.18312,
+        0.0234
+      ],
+      "pos": [
+        0,
+        0.3588,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.2,
-        0.136,
-        0.38
+        0.20492,
+        0.13516,
+        0.3744
       ],
       "pos": [
         0,
-        0.19,
+        0.1872,
         0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Wheel-ribbed decorative clay planter."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

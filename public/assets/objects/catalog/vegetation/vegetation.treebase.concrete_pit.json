@@ -17,155 +17,145 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/cement_planter_a",
-      "color": "#ffffff",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "name": "ring",
+      "color": "#a89886",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "tex": "vegetation/cement_planter_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#584636",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "dry_earth",
+      "name": "jaipur_street",
       "partColors": [
-        "#ffffff",
-        "#ffffff"
+        "#a89886",
+        "#584636"
       ]
     },
     {
-      "name": "damp_watered",
+      "name": "dusty_ochre",
       "partColors": [
-        "#a89680",
-        "#8a7866"
+        "#b8a288",
+        "#685644"
       ]
     },
     {
-      "name": "chuna_brick",
+      "name": "monsoon_damp",
       "partColors": [
-        "#e6dfd1",
-        "#ffffff"
+        "#8c8274",
+        "#44362a"
       ]
     },
     {
-      "name": "jaipur_pink",
+      "name": "chuna_bright",
       "partColors": [
-        "#d98a96",
-        "#ffffff"
+        "#ece6da",
+        "#5a4838"
       ]
     }
   ],
   "parts": [
     {
-      "op": "box",
+      "op": "cyl",
+      "mat": 0,
       "size": [
-        1.24,
-        0.04,
-        1.24
+        0.627072,
+        0.640136,
+        0.1118
       ],
       "pos": [
         0,
-        0.02,
+        0.0559,
         0
       ],
-      "mat": 1
+      "seg": 12
     },
     {
-      "op": "box",
+      "op": "cyl",
+      "mat": 1,
       "size": [
-        1.4,
-        0.12,
-        0.12
+        0.496432,
+        0.496432,
+        0.11960000000000001
       ],
       "pos": [
         0,
-        0.06,
-        0.64
-      ],
-      "mat": 0,
-      "mirror": "z"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.12,
-        0.12,
-        1.16
-      ],
-      "pos": [
-        0.64,
-        0.06,
+        0.059800000000000006,
         0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "seg": 12
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
+      "mat": 0,
       "size": [
-        1.24,
-        0.04,
-        1.24
+        0.627072,
+        0.640136,
+        0.1118
       ],
       "pos": [
         0,
-        0.02,
+        0.0559,
         0
       ],
-      "mat": 1
+      "seg": 8
     },
     {
-      "op": "box",
+      "op": "cyl",
+      "mat": 1,
       "size": [
-        1.4,
-        0.12,
-        0.12
+        0.496432,
+        0.496432,
+        0.11960000000000001
       ],
       "pos": [
         0,
-        0.06,
-        0.64
-      ],
-      "mat": 0,
-      "mirror": "z"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.12,
-        0.12,
-        1.16
-      ],
-      "pos": [
-        0.64,
-        0.06,
+        0.059800000000000006,
         0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "seg": 8
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
+      "mat": 0,
       "size": [
-        1.4,
-        0.12,
-        1.4
+        0.627072,
+        0.640136,
+        0.1118
       ],
       "pos": [
         0,
-        0.06,
+        0.0559,
         0
       ],
-      "mat": 0
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.496432,
+        0.496432,
+        0.11960000000000001
+      ],
+      "pos": [
+        0,
+        0.059800000000000006,
+        0
+      ],
+      "seg": 6
     }
   ],
-  "notes": "Paved sidewalk square concrete tree pit framing urban street trees."
+  "notes": "GTA-6 rebuild: 128px wood/stone/wire/bark textures, detailed 3D municipal tree guard / root flare geometry."
 }

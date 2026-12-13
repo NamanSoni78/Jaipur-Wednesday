@@ -16,132 +16,152 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/cement_planter_a",
-      "color": "#ffffff",
+      "name": "cement_pot",
+      "color": "#b4afa6",
       "roughness": 0.9,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "tex": "vegetation/cement_planter_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "weathered_raw",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#b4afa6",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "jaipur_pink",
+      "name": "sun_weathered",
       "partColors": [
-        "#d98a96",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "chuna_white",
+      "name": "chuna_washed",
       "partColors": [
-        "#e8e2d5",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "terracotta_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#c77355",
-        null
+        "#c8844c",
+        "#48382a"
+      ]
+    },
+    {
+      "name": "deep_rust",
+      "partColors": [
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.32,
-        0.272,
-        0.48
+        0.33463999999999994,
+        0.26344,
+        0.46059999999999995
       ],
       "pos": [
         0,
-        0.24,
+        0.23029999999999998,
         0
       ],
-      "seg": 6,
-      "smooth": false,
-      "mat": 0
+      "seg": 6
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.346,
-        0.346,
-        0.067
+        0.29904,
+        0.29904,
+        0.0294
       ],
       "pos": [
         0,
-        0.446,
+        0.45080000000000003,
         0
       ],
-      "seg": 6,
-      "smooth": false,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.275,
-        0.275,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.455,
-        0
-      ],
-      "seg": 8,
-      "mat": 1
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.32,
-        0.272,
-        0.48
+        0.33463999999999994,
+        0.26344,
+        0.46059999999999995
       ],
       "pos": [
         0,
-        0.24,
+        0.23029999999999998,
         0
       ],
-      "seg": 6,
-      "smooth": false,
-      "mat": 0
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.29904,
+        0.29904,
+        0.0294
+      ],
+      "pos": [
+        0,
+        0.45080000000000003,
+        0
+      ],
+      "seg": 6
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.32,
-        0.272,
-        0.48
+        0.33463999999999994,
+        0.26344,
+        0.46059999999999995
       ],
       "pos": [
         0,
-        0.24,
+        0.23029999999999998,
         0
       ],
-      "seg": 5,
-      "smooth": false,
-      "mat": 0
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.29904,
+        0.29904,
+        0.0294
+      ],
+      "pos": [
+        0,
+        0.45080000000000003,
+        0
+      ],
+      "seg": 6
     }
   ],
-  "notes": "Hexagonal civic concrete planter used along Jaipur promenades."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

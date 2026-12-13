@@ -16,141 +16,202 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/terracotta_aged_a",
-      "color": "#ffffff",
-      "roughness": 0.86,
-      "metalness": 0.0
+      "name": "terracotta",
+      "color": "#c4714c",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "tex": "vegetation/terracotta_fresh_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
-    },
-    {
-      "tex": "samples/rust_metal_a",
-      "color": "#3a3d40",
-      "roughness": 0.55,
-      "metalness": 0.75
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "aged_clay",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null,
-        null
+        "#c4714c",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "kiln_fresh",
+      "name": "sun_weathered",
       "partColors": [
-        "#e89c78",
-        null,
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
       "name": "chuna_washed",
       "partColors": [
-        "#e8dfd0",
-        null,
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "jaipur_pink_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d97b8f",
-        null,
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "dusty_ochre",
+      "name": "deep_rust",
       "partColors": [
-        "#d4a872",
-        null,
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.752,
-        0.206,
-        0.25
+        0.7871999999999999,
+        0.035,
+        0.28031999999999996
       ],
       "pos": [
         0,
-        0.103,
+        0.0175,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.8,
-        0.036,
-        0.272
+        0.7051999999999999,
+        0.16,
+        0.25111999999999995
       ],
       "pos": [
         0,
-        0.222,
+        0.115,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.704,
-        0.04,
-        0.223
+        0.8036,
+        0.055,
+        0.04
       ],
       "pos": [
         0,
         0.22,
-        0
+        0.12307999999999998
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.8036,
+        0.055,
+        0.04
       ],
-      "mat": 1
+      "pos": [
+        0,
+        0.22,
+        -0.12307999999999998
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.04,
+        0.055,
+        0.20615999999999995
+      ],
+      "pos": [
+        0.3818,
+        0.22,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.04,
+        0.055,
+        0.20615999999999995
+      ],
+      "pos": [
+        -0.3818,
+        0.22,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        0.7071999999999999,
+        0.025,
+        0.20031999999999994
+      ],
+      "pos": [
+        0,
+        0.2,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.8,
-        0.24,
-        0.272
+        0.7544,
+        0.22,
+        0.26864
       ],
       "pos": [
         0,
-        0.12,
+        0.11,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        0.656,
+        0.02,
+        0.2336
       ],
-      "mat": 0
+      "pos": [
+        0,
+        0.2225,
+        0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.8,
-        0.24,
-        0.272
+        0.7544,
+        0.22,
+        0.26864
       ],
       "pos": [
         0,
-        0.12,
+        0.11,
         0
-      ],
-      "mat": 0
+      ]
     }
   ],
-  "notes": "Classic terracotta balcony window box with rolled clay rim."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

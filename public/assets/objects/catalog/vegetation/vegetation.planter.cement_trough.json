@@ -16,123 +16,202 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/cement_planter_a",
-      "color": "#ffffff",
+      "name": "cement_pot",
+      "color": "#b4afa6",
       "roughness": 0.9,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "tex": "vegetation/cement_planter_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "weathered_raw",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#b4afa6",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "jaipur_pink",
+      "name": "sun_weathered",
       "partColors": [
-        "#d98a96",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "chuna_white",
+      "name": "chuna_washed",
       "partColors": [
-        "#e8e2d5",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "terracotta_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#c77355",
-        null
+        "#c8844c",
+        "#48382a"
+      ]
+    },
+    {
+      "name": "deep_rust",
+      "partColors": [
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.128,
-        0.396,
-        0.375
+        1.1712,
+        0.06594,
+        0.41087999999999997
       ],
       "pos": [
         0,
-        0.198,
+        0.03297,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.2,
-        0.069,
-        0.408
+        1.0492,
+        0.30144,
+        0.36807999999999996
       ],
       "pos": [
         0,
-        0.426,
+        0.21666,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.056,
-        0.04,
-        0.335
+        1.1956,
+        0.10361999999999999,
+        0.04708
       ],
       "pos": [
         0,
-        0.44,
-        0
+        0.41447999999999996,
+        0.18617999999999998
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        1.1956,
+        0.10361999999999999,
+        0.04708
       ],
-      "mat": 1
+      "pos": [
+        0,
+        0.41447999999999996,
+        -0.18617999999999998
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.04708,
+        0.10361999999999999,
+        0.32528
+      ],
+      "pos": [
+        0.57426,
+        0.41447999999999996,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.04708,
+        0.10361999999999999,
+        0.32528
+      ],
+      "pos": [
+        -0.57426,
+        0.41447999999999996,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        1.07704,
+        0.0471,
+        0.31672
+      ],
+      "pos": [
+        0,
+        0.3768,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.2,
-        0.46,
-        0.408
+        1.1224,
+        0.41447999999999996,
+        0.39376
       ],
       "pos": [
         0,
-        0.23,
+        0.20723999999999998,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        0.976,
+        0.03768,
+        0.34240000000000004
       ],
-      "mat": 0
+      "pos": [
+        0,
+        0.41919,
+        0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.2,
-        0.46,
-        0.408
+        1.1224,
+        0.41447999999999996,
+        0.39376
       ],
       "pos": [
         0,
-        0.23,
+        0.20723999999999998,
         0
-      ],
-      "mat": 0
+      ]
     }
   ],
-  "notes": "1.2m modular municipal concrete street planter for dividers and sidewalks."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

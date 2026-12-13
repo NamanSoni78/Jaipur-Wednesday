@@ -17,131 +17,201 @@
   ],
   "materials": [
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#ffffff",
-      "roughness": 0.45,
+      "name": "plastic_pot",
+      "color": "#a84432",
+      "roughness": 0.52,
       "metalness": 0.0
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "terracotta_red",
+      "name": "classic_jaipur",
       "partColors": [
-        "#c45b43",
-        null
+        "#a84432",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "garden_green",
+      "name": "sun_weathered",
       "partColors": [
-        "#4c7a4c",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "bazaar_blue",
+      "name": "chuna_washed",
       "partColors": [
-        "#3a6b99",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "marigold_yellow",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d9a326",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "faded_pink",
+      "name": "deep_rust",
       "partColors": [
-        "#d97b8f",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.313,
-        0.282,
-        0.313
+        0.34559999999999996,
+        0.046340000000000006,
+        0.34559999999999996
       ],
       "pos": [
         0,
-        0.141,
+        0.023170000000000003,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.34,
-        0.045,
-        0.34
+        0.3096,
+        0.21184000000000003,
+        0.3096
       ],
       "pos": [
         0,
-        0.298,
+        0.15226,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
-      "op": "cyl",
+      "op": "box",
+      "mat": 0,
       "size": [
-        0.146,
-        0.146,
-        0.03
+        0.3528,
+        0.07282000000000001,
+        0.04
       ],
       "pos": [
         0,
-        0.295,
-        0
+        0.29128000000000004,
+        0.1564
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.3528,
+        0.07282000000000001,
+        0.04
       ],
-      "seg": 8,
-      "mat": 1
+      "pos": [
+        0,
+        0.29128000000000004,
+        -0.1564
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.04,
+        0.07282000000000001,
+        0.2728
+      ],
+      "pos": [
+        0.1564,
+        0.29128000000000004,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.04,
+        0.07282000000000001,
+        0.2728
+      ],
+      "pos": [
+        -0.1564,
+        0.29128000000000004,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        0.26559999999999995,
+        0.033100000000000004,
+        0.26559999999999995
+      ],
+      "pos": [
+        0,
+        0.26480000000000004,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.34,
-        0.32,
-        0.34
+        0.3312,
+        0.29128000000000004,
+        0.3312
       ],
       "pos": [
         0,
-        0.16,
+        0.14564000000000002,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        0.288,
+        0.026480000000000004,
+        0.288
       ],
-      "mat": 0
+      "pos": [
+        0,
+        0.29459,
+        0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.34,
-        0.32,
-        0.34
+        0.3312,
+        0.29128000000000004,
+        0.3312
       ],
       "pos": [
         0,
-        0.16,
+        0.14564000000000002,
         0
-      ],
-      "mat": 0
+      ]
     }
   ],
-  "notes": "Square colored plastic planter for apartment railings and ledges."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

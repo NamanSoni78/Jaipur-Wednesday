@@ -16,180 +16,254 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/terracotta_aged_a",
-      "color": "#ffffff",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "terracotta",
+      "color": "#c4714c",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "tex": "vegetation/terracotta_fresh_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "aged_clay",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#c4714c",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "kiln_fresh",
+      "name": "sun_weathered",
       "partColors": [
-        "#e89c78",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
       "name": "chuna_washed",
       "partColors": [
-        "#e8dfd0",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "jaipur_pink_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d97b8f",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "dusty_ochre",
+      "name": "deep_rust",
       "partColors": [
-        "#d4a872",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cyl",
-      "size": [
-        0.18,
-        0.12,
-        0.28
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.1116,
+          0.003
+        ],
+        [
+          0.1149,
+          0.0236
+        ],
+        [
+          0.1512,
+          0.1476
+        ],
+        [
+          0.1584,
+          0.2421
+        ],
+        [
+          0.1728,
+          0.2686
+        ],
+        [
+          0.1728,
+          0.2908
+        ],
+        [
+          0.1478,
+          0.2952
+        ]
       ],
+      "seg": 8,
       "pos": [
         0,
-        0.14,
+        0.0,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
-      "op": "cyl",
-      "size": [
-        0.19,
-        0.19,
-        0.03
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.1116,
+          0.003
+        ],
+        [
+          0.1149,
+          0.0236
+        ],
+        [
+          0.1512,
+          0.1476
+        ],
+        [
+          0.1584,
+          0.2421
+        ],
+        [
+          0.1728,
+          0.2686
+        ],
+        [
+          0.1728,
+          0.2908
+        ],
+        [
+          0.1478,
+          0.2952
+        ]
       ],
+      "seg": 8,
       "pos": [
         0,
-        0.27,
+        0.14759999999999998,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
-      "op": "cyl",
-      "size": [
-        0.18,
-        0.12,
-        0.28
+      "op": "lathe",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.1116,
+          0.003
+        ],
+        [
+          0.1149,
+          0.0236
+        ],
+        [
+          0.1512,
+          0.1476
+        ],
+        [
+          0.1584,
+          0.2421
+        ],
+        [
+          0.1728,
+          0.2686
+        ],
+        [
+          0.1728,
+          0.2908
+        ],
+        [
+          0.1478,
+          0.2952
+        ]
       ],
+      "seg": 8,
       "pos": [
         0,
-        0.3,
+        0.29519999999999996,
         0
       ],
-      "seg": 10,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.19,
-        0.19,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.43,
-        0
-      ],
-      "seg": 10,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.18,
-        0.12,
-        0.28
-      ],
-      "pos": [
-        0,
-        0.46,
-        0
-      ],
-      "seg": 10,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.19,
-        0.19,
-        0.03
-      ],
-      "pos": [
-        0,
-        0.59,
-        0
-      ],
-      "seg": 10,
       "mat": 0
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.19,
-        0.12,
-        0.6
+        0.16920000000000002,
+        0.11520000000000001,
+        0.29519999999999996
       ],
       "pos": [
         0,
-        0.3,
+        0.14759999999999998,
         0
       ],
-      "seg": 7,
-      "mat": 0
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 0,
+      "size": [
+        0.16920000000000002,
+        0.11520000000000001,
+        0.29519999999999996
+      ],
+      "pos": [
+        0,
+        0.29519999999999996,
+        0
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 0,
+      "size": [
+        0.16920000000000002,
+        0.11520000000000001,
+        0.29519999999999996
+      ],
+      "pos": [
+        0,
+        0.44279999999999997,
+        0
+      ],
+      "seg": 6
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.19,
-        0.12,
-        0.6
+        0.16920000000000002,
+        0.11520000000000001,
+        0.5903999999999999
       ],
       "pos": [
         0,
-        0.3,
+        0.29519999999999996,
         0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Three nested empty clay gamlas stacked beside a garden shed or nursery."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

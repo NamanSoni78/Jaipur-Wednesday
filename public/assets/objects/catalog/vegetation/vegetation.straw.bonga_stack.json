@@ -17,115 +17,131 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/straw_dry_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "straw",
+      "color": "#d8be7a",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "tex": "vegetation/straw_dry_a"
     }
   ],
   "variants": [
     {
-      "name": "golden_wheat",
+      "name": "golden_bhoosa",
       "partColors": [
-        "#ffffff"
+        "#d8be7a"
       ]
     },
     {
       "name": "sun_bleached",
       "partColors": [
-        "#e0d4b4"
+        "#e2d29c"
       ]
     },
     {
-      "name": "dusty_bajra",
+      "name": "aged_stack",
       "partColors": [
-        "#c7b28a"
+        "#b89e64"
       ]
     },
     {
-      "name": "weathered_grey",
+      "name": "damp_base",
       "partColors": [
-        "#b5aa96"
+        "#a48e58"
       ]
     }
   ],
   "parts": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.92,
-        0.85,
-        0.9
+        0.8553599999999999,
+        0.9123839999999999,
+        0.9157500000000001
       ],
       "pos": [
         0,
-        0.45,
+        0.45787500000000003,
         0
       ],
-      "seg": 12,
-      "mat": 0
+      "seg": 10
     },
     {
       "op": "cone",
+      "mat": 0,
       "size": [
-        0.98,
-        1.15
+        0.8743679999999999,
+        1.0989000000000002
       ],
       "pos": [
         0,
-        1.45,
+        1.4652,
         0
       ],
-      "seg": 12,
-      "mat": 0
+      "seg": 10
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.92,
-        0.85,
-        0.9
+        0.8553599999999999,
+        0.9123839999999999,
+        0.9157500000000001
       ],
       "pos": [
         0,
-        0.45,
+        0.45787500000000003,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 6
     },
     {
       "op": "cone",
+      "mat": 0,
       "size": [
-        0.98,
-        1.15
+        0.8743679999999999,
+        1.0989000000000002
       ],
       "pos": [
         0,
-        1.45,
+        1.4652,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 6
     }
   ],
   "lod2": [
     {
-      "op": "cone",
+      "op": "cyl",
+      "mat": 0,
       "size": [
-        0.98,
-        2.0
+        0.8553599999999999,
+        0.9123839999999999,
+        0.9157500000000001
       ],
       "pos": [
         0,
-        1.0,
+        0.45787500000000003,
         0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 6
+    },
+    {
+      "op": "cone",
+      "mat": 0,
+      "size": [
+        0.8743679999999999,
+        1.0989000000000002
+      ],
+      "pos": [
+        0,
+        1.4652,
+        0
+      ],
+      "seg": 6
     }
   ],
-  "notes": "Traditional North Indian conical straw/bhusa storage stack (bonga/kupi) with peaked thatch roof."
+  "notes": "GTA-6 rebuild: 128px straw botanical/ground textures, curved 3D organic geometry with spherical normals."
 }

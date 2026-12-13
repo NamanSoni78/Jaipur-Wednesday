@@ -16,123 +16,202 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/sandstone_jaipur_a",
-      "color": "#ffffff",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "name": "sandstone_pot",
+      "color": "#c9866b",
+      "roughness": 0.86,
+      "metalness": 0.0,
+      "tex": "vegetation/sandstone_jaipur_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "weathered_raw",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#c9866b",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "jaipur_pink",
+      "name": "sun_weathered",
       "partColors": [
-        "#d98a96",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "chuna_white",
+      "name": "chuna_washed",
       "partColors": [
-        "#e8e2d5",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "terracotta_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#c77355",
-        null
+        "#c8844c",
+        "#48382a"
+      ]
+    },
+    {
+      "name": "deep_rust",
+      "partColors": [
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.034,
-        0.413,
-        0.344
+        1.0752000000000002,
+        0.06860000000000001,
+        0.37824
       ],
       "pos": [
         0,
-        0.206,
+        0.034300000000000004,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.1,
-        0.072,
-        0.374
+        0.9632000000000001,
+        0.3136,
+        0.33884000000000003
       ],
       "pos": [
         0,
-        0.444,
+        0.22540000000000002,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        0.968,
-        0.04,
-        0.307
+        1.0976000000000001,
+        0.10779999999999999,
+        0.043340000000000004
       ],
       "pos": [
         0,
-        0.46,
-        0
+        0.43119999999999997,
+        0.17139000000000001
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        1.0976000000000001,
+        0.10779999999999999,
+        0.043340000000000004
       ],
-      "mat": 1
+      "pos": [
+        0,
+        0.43119999999999997,
+        -0.17139000000000001
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.043340000000000004,
+        0.10779999999999999,
+        0.29944000000000004
+      ],
+      "pos": [
+        0.5271300000000001,
+        0.43119999999999997,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "size": [
+        0.043340000000000004,
+        0.10779999999999999,
+        0.29944000000000004
+      ],
+      "pos": [
+        -0.5271300000000001,
+        0.43119999999999997,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        0.9885200000000002,
+        0.049,
+        0.29156000000000004
+      ],
+      "pos": [
+        0,
+        0.392,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.1,
-        0.48,
-        0.374
+        1.0304000000000002,
+        0.43119999999999997,
+        0.36248
       ],
       "pos": [
         0,
-        0.24,
+        0.21559999999999999,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 1,
+      "size": [
+        0.8960000000000001,
+        0.0392,
+        0.31520000000000004
       ],
-      "mat": 0
+      "pos": [
+        0,
+        0.4361,
+        0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.1,
-        0.48,
-        0.374
+        1.0304000000000002,
+        0.43119999999999997,
+        0.36248
       ],
       "pos": [
         0,
-        0.24,
+        0.21559999999999999,
         0
-      ],
-      "mat": 0
+      ]
     }
   ],
-  "notes": "Carved pink sandstone rectangular planter box for Walled City courtyards."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

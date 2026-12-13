@@ -17,171 +17,124 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/straw_dry_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "straw",
+      "color": "#d8be7a",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "tex": "vegetation/straw_dry_a"
     }
   ],
   "variants": [
     {
-      "name": "golden_wheat",
+      "name": "golden_bhoosa",
       "partColors": [
-        "#ffffff"
+        "#d8be7a"
       ]
     },
     {
       "name": "sun_bleached",
       "partColors": [
-        "#e0d4b4"
+        "#e2d29c"
       ]
     },
     {
-      "name": "dusty_bajra",
+      "name": "aged_stack",
       "partColors": [
-        "#c7b28a"
+        "#b89e64"
       ]
     },
     {
-      "name": "weathered_grey",
+      "name": "damp_base",
       "partColors": [
-        "#b5aa96"
+        "#a48e58"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.0,
-        0.44,
-        0.52
+        1.5962,
+        0.801,
+        1.12792
       ],
       "pos": [
-        -0.28,
-        0.22,
-        0
-      ],
-      "rot": [
         0,
-        6,
+        0.4005,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.0,
-        0.44,
-        0.52
+        1.2492,
+        0.4005,
+        0.88272
       ],
       "pos": [
-        0.32,
-        0.22,
-        0.26
+        0,
+        0.6408,
+        0
       ],
       "rot": [
         0,
-        -10,
+        12,
         0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.44,
-        0.52
-      ],
-      "pos": [
-        0.0,
-        0.66,
-        0.12
-      ],
-      "rot": [
-        0,
-        4,
-        0
-      ],
-      "mat": 0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.0,
-        0.44,
-        0.52
+        1.5962,
+        0.801,
+        1.12792
       ],
       "pos": [
-        -0.28,
-        0.22,
-        0
-      ],
-      "rot": [
         0,
-        6,
+        0.4005,
         0
-      ],
-      "mat": 0
+      ]
     },
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.0,
-        0.44,
-        0.52
+        1.2492,
+        0.4005,
+        0.88272
       ],
       "pos": [
-        0.32,
-        0.22,
-        0.26
+        0,
+        0.6408,
+        0
       ],
       "rot": [
         0,
-        -10,
+        12,
         0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.44,
-        0.52
-      ],
-      "pos": [
-        0.0,
-        0.66,
-        0.12
-      ],
-      "rot": [
-        0,
-        4,
-        0
-      ],
-      "mat": 0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.45,
-        0.88,
-        0.82
+        1.5962,
+        0.801,
+        1.12792
       ],
       "pos": [
         0,
-        0.44,
-        0.1
-      ],
-      "mat": 0
+        0.4005,
+        0
+      ]
     }
   ],
-  "notes": "Three stacked rectangular straw bales for cattle fodder stalls."
+  "notes": "GTA-6 rebuild: 128px straw botanical/ground textures, curved 3D organic geometry with spherical normals."
 }

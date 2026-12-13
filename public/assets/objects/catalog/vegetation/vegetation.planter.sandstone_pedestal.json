@@ -16,45 +16,54 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/sandstone_jaipur_a",
-      "color": "#ffffff",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "name": "sandstone_pot",
+      "color": "#c9866b",
+      "roughness": 0.86,
+      "metalness": 0.0,
+      "tex": "vegetation/sandstone_jaipur_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "weathered_raw",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#c9866b",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "jaipur_pink",
+      "name": "sun_weathered",
       "partColors": [
-        "#d98a96",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "chuna_white",
+      "name": "chuna_washed",
       "partColors": [
-        "#e8e2d5",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "terracotta_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#c77355",
-        null
+        "#c8844c",
+        "#48382a"
+      ]
+    },
+    {
+      "name": "deep_rust",
+      "partColors": [
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
@@ -67,83 +76,106 @@
           0.0
         ],
         [
-          0.149,
-          0.002
+          0.1624,
+          0.0076
         ],
         [
-          0.113,
-          0.125
+          0.1673,
+          0.0607
         ],
         [
-          0.27,
-          0.429
+          0.2632,
+          0.3792
         ],
         [
-          0.194,
-          0.671
+          0.1792,
+          0.6219
         ],
         [
-          0.238,
-          0.78
+          0.2464,
+          0.6901
+        ],
+        [
+          0.2464,
+          0.747
+        ],
+        [
+          0.2214,
+          0.7584
         ]
       ],
+      "seg": 12,
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.232,
-        0.232,
-        0.03
+        0.21280000000000002,
+        0.21280000000000002,
+        0.03950000000000001
       ],
       "pos": [
         0,
-        0.755,
+        0.7268000000000001,
         0
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.243,
-        0.162,
-        0.78
+        0.24080000000000001,
+        0.1736,
+        0.7584
       ],
       "pos": [
         0,
-        0.39,
+        0.3792,
         0
       ],
-      "seg": 7,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.21280000000000002,
+        0.21280000000000002,
+        0.03950000000000001
+      ],
+      "pos": [
+        0,
+        0.7268000000000001,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.243,
-        0.162,
-        0.78
+        0.24080000000000001,
+        0.1736,
+        0.7584
       ],
       "pos": [
         0,
-        0.39,
+        0.3792,
         0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Hand-chiseled pink-buff Rajasthan sandstone urn planter for heritage hotels & palaces."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

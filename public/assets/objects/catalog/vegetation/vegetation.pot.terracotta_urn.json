@@ -16,52 +16,54 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/terracotta_aged_a",
-      "color": "#ffffff",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "terracotta",
+      "color": "#c4714c",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "tex": "vegetation/terracotta_fresh_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "aged_clay",
+      "name": "classic_jaipur",
       "partColors": [
-        "#ffffff",
-        null
+        "#c4714c",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "kiln_fresh",
+      "name": "sun_weathered",
       "partColors": [
-        "#e89c78",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
       "name": "chuna_washed",
       "partColors": [
-        "#e8dfd0",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "jaipur_pink_paint",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d97b8f",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "dusty_ochre",
+      "name": "deep_rust",
       "partColors": [
-        "#d4a872",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
@@ -74,83 +76,106 @@
           0.0
         ],
         [
-          0.116,
-          0.002
+          0.1276,
+          0.0066
         ],
         [
-          0.088,
-          0.109
+          0.1314,
+          0.053
         ],
         [
-          0.21,
-          0.374
+          0.2068,
+          0.3312
         ],
         [
-          0.151,
-          0.585
+          0.1408,
+          0.5432
         ],
         [
-          0.185,
-          0.68
+          0.1936,
+          0.6028
+        ],
+        [
+          0.1936,
+          0.6525
+        ],
+        [
+          0.1686,
+          0.6624
         ]
       ],
+      "seg": 12,
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.181,
-        0.181,
-        0.03
+        0.16720000000000002,
+        0.16720000000000002,
+        0.034499999999999996
       ],
       "pos": [
         0,
-        0.655,
+        0.6348,
         0
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.189,
-        0.126,
-        0.68
+        0.1892,
+        0.1364,
+        0.6623999999999999
       ],
       "pos": [
         0,
-        0.34,
+        0.33119999999999994,
         0
       ],
-      "seg": 7,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.16720000000000002,
+        0.16720000000000002,
+        0.034499999999999996
+      ],
+      "pos": [
+        0,
+        0.6348,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.189,
-        0.126,
-        0.68
+        0.1892,
+        0.1364,
+        0.6623999999999999
       ],
       "pos": [
         0,
-        0.34,
+        0.33119999999999994,
         0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Sculpted Rajasthani terracotta garden urn for haveli niches."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

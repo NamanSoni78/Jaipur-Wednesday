@@ -16,82 +16,108 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/cactus_skin_a",
-      "color": "#ffffff",
-      "roughness": 0.76,
+      "name": "cactus_flesh",
+      "color": "#d4f0c4",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "tex": "vegetation/cactus_skin_a"
+    },
+    {
+      "name": "bloom",
+      "color": "#f8cc38",
+      "roughness": 0.55,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "dusty_sage",
+      "name": "desert_sage",
       "partColors": [
-        "#ffffff"
+        "#d4f0c4",
+        "#f8cc38"
       ]
     },
     {
-      "name": "desert_olive",
+      "name": "blue_agave",
       "partColors": [
-        "#c7c48e"
+        "#b8e4dc",
+        "#fae068"
       ]
     },
     {
-      "name": "blue_green",
+      "name": "sun_olive",
       "partColors": [
-        "#9ebfb0"
+        "#d8e8a8",
+        "#f4a448"
       ]
     },
     {
-      "name": "sun_stressed",
+      "name": "dusty_aravalli",
       "partColors": [
-        "#d4be8a"
+        "#cce0b4",
+        "#f4c442"
       ]
     }
   ],
   "parts": [
     {
       "op": "sphere",
+      "mat": 0,
       "size": [
-        0.17
+        0.134784
       ],
       "pos": [
-        0.0,
-        0.17,
-        0.0
+        0,
+        0.134784,
+        0
       ],
-      "seg": 7,
-      "mat": 0
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.03773952,
+        0.024261119999999997,
+        0.024261119999999997
+      ],
+      "pos": [
+        0,
+        0.25878527999999995,
+        0
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
       "op": "sphere",
+      "mat": 0,
       "size": [
-        0.17
+        0.134784
       ],
       "pos": [
-        0.0,
-        0.17,
-        0.0
+        0,
+        0.134784,
+        0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 6
     }
   ],
   "lod2": [
     {
       "op": "sphere",
+      "mat": 0,
       "size": [
-        0.17
+        0.134784
       ],
       "pos": [
         0,
-        0.17,
+        0.134784,
         0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 5
     }
   ],
-  "notes": "Ribbed spherical ornamental barrel cactus for rockeries."
+  "notes": "GTA-6 rebuild: 128px ribbed succulent texture, sculpted 3D blade rosettes / euphorbia candelabra / prickly pear pads."
 }

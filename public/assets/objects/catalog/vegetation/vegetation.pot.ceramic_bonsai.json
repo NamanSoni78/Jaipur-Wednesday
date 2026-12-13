@@ -17,52 +17,54 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/ceramic_glazed_a",
-      "color": "#ffffff",
-      "roughness": 0.28,
-      "metalness": 0.0
+      "name": "ceramic_pot",
+      "color": "#d8e4ec",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "tex": "vegetation/ceramic_glazed_a"
     },
     {
-      "tex": "vegetation/soil_dark_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "name": "soil",
+      "color": "#4e3c2e",
+      "roughness": 0.96,
+      "metalness": 0.0,
+      "tex": "vegetation/soil_dark_a"
     }
   ],
   "variants": [
     {
-      "name": "jaipur_blue",
+      "name": "classic_jaipur",
       "partColors": [
-        "#3a6ea5",
-        null
+        "#d8e4ec",
+        "#4e3c2e"
       ]
     },
     {
-      "name": "turquoise_glaze",
+      "name": "sun_weathered",
       "partColors": [
-        "#3f8f96",
-        null
+        "#b87c5c",
+        "#5c4a3a"
       ]
     },
     {
-      "name": "ivory_crackle",
+      "name": "chuna_washed",
       "partColors": [
-        "#f0e8d8",
-        null
+        "#dcd4c8",
+        "#4a3a2c"
       ]
     },
     {
-      "name": "mustard_glaze",
+      "name": "ochre_terracotta",
       "partColors": [
-        "#d9a441",
-        null
+        "#c8844c",
+        "#48382a"
       ]
     },
     {
-      "name": "terracotta_glaze",
+      "name": "deep_rust",
       "partColors": [
-        "#c46348",
-        null
+        "#9e523a",
+        "#443426"
       ]
     }
   ],
@@ -75,79 +77,106 @@
           0.0
         ],
         [
-          0.137,
-          0.002
+          0.1271,
+          0.0014
         ],
         [
-          0.221,
-          0.067
+          0.1309,
+          0.0113
         ],
         [
-          0.197,
-          0.129
+          0.2218,
+          0.0705
         ],
         [
-          0.178,
-          0.14
+          0.2171,
+          0.1156
+        ],
+        [
+          0.2125,
+          0.1283
+        ],
+        [
+          0.2125,
+          0.1389
+        ],
+        [
+          0.1875,
+          0.141
         ]
       ],
+      "seg": 12,
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 10,
       "mat": 0
     },
     {
       "op": "cyl",
+      "mat": 1,
       "size": [
-        0.181,
-        0.181,
-        0.03
+        0.19404,
+        0.19404,
+        0.009
       ],
       "pos": [
         0,
-        0.115,
+        0.135,
         0
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 12
     }
   ],
   "lod1": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.21,
-        0.147,
-        0.14
+        0.21714,
+        0.13398,
+        0.141
       ],
       "pos": [
         0,
-        0.07,
+        0.0705,
         0
       ],
-      "seg": 7,
-      "mat": 0
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
+      "size": [
+        0.19404,
+        0.19404,
+        0.009
+      ],
+      "pos": [
+        0,
+        0.135,
+        0
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
+      "mat": 0,
       "size": [
-        0.21,
-        0.147,
-        0.14
+        0.21714,
+        0.13398,
+        0.141
       ],
       "pos": [
         0,
-        0.07,
+        0.0705,
         0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 6
     }
   ],
-  "notes": "Wide low glazed ceramic bonsai tray."
+  "notes": "GTA-6 rebuild: 128px terracotta/ceramic/sandstone/soil textures, smooth turned lathe profile & grounded soil fill."
 }

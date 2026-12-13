@@ -17,110 +17,86 @@
   ],
   "materials": [
     {
-      "tex": "vegetation/straw_dry_a",
-      "color": "#ffffff",
-      "roughness": 0.95,
-      "metalness": 0.0
-    },
-    {
-      "tex": "vegetation/bark_kikar_a",
-      "color": "#ffffff",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "straw",
+      "color": "#d8be7a",
+      "roughness": 0.94,
+      "metalness": 0.0,
+      "tex": "vegetation/straw_dry_a"
     }
   ],
   "variants": [
     {
-      "name": "golden_wheat",
+      "name": "golden_bhoosa",
       "partColors": [
-        "#ffffff",
-        null
+        "#d8be7a"
       ]
     },
     {
       "name": "sun_bleached",
       "partColors": [
-        "#e0d4b4",
-        null
+        "#e2d29c"
       ]
     },
     {
-      "name": "dusty_bajra",
+      "name": "aged_stack",
       "partColors": [
-        "#c7b28a",
-        null
+        "#b89e64"
       ]
     },
     {
-      "name": "weathered_grey",
+      "name": "damp_base",
       "partColors": [
-        "#b5aa96",
-        null
+        "#a48e58"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.0,
-        0.44,
-        0.52
+        0.9384,
+        0.423,
+        0.5152000000000001
       ],
       "pos": [
         0,
-        0.22,
+        0.2115,
         0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.02,
-        0.46,
-        0.54
-      ],
-      "pos": [
-        -0.26,
-        0.23,
-        0
-      ],
-      "mat": 1,
-      "mirror": "x"
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.0,
-        0.44,
-        0.52
+        0.9384,
+        0.423,
+        0.5152000000000001
       ],
       "pos": [
         0,
-        0.22,
+        0.2115,
         0
-      ],
-      "mat": 0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
+      "mat": 0,
       "size": [
-        1.0,
-        0.44,
-        0.52
+        0.9384,
+        0.423,
+        0.5152000000000001
       ],
       "pos": [
         0,
-        0.22,
+        0.2115,
         0
-      ],
-      "mat": 0
+      ]
     }
   ],
-  "notes": "Compressed twine-tied rectangular fodder bale."
+  "notes": "GTA-6 rebuild: 128px straw botanical/ground textures, curved 3D organic geometry with spherical normals."
 }
