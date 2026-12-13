@@ -186,3 +186,22 @@ Following a second visual quality review, **31 additional recipes** across five 
    - `doors.indian.decal.nimbu_mirchi`, `doors.indian.nameplate.jharokha_brass`, `doors.indian.toran.bandhani`.
    - Native vision caught `nimbu_mirchi`'s bottom charcoal (`koyla`) rendering as an unrotated cube because `rot` was written in radians instead of spec degrees → converted to degrees and rebuilt as a 2-piece tilted faceted organic charcoal lump. Verified PASS in DAY.
 6. **Updated Evidence & Ledger**: Curated QA gallery now at **60 PNGs** (at cap, every PNG ≤200 KB); `fleet/part4/w2/vision-ledger.jsonl` updated to **1,120 verified entries**; `qa_objects.py --category doors` **300 PASS, 0 errors, 0 warnings**.
+
+---
+
+## 12. V4 High-Visibility Sub-Family Sculptural Overhaul (13 Recipes)
+
+Following V3, a fourth native-vision audit targeted six remaining high-visibility archetypes across `indian`, `special`, and `panel` that still showed flat 2D cutouts, floating rails, missing handles, or rough box-and-stick geometry:
+
+| Archetype | Recipes Rebuilt | Before Defect (Native Vision) | V4 Sculptural Fix | Result |
+| --- | --- | --- | --- | --- |
+| **Dried Mango Toran** | `doors.indian.toran.mango_dried` | 4 flat 2D alpha-card ovals on thin sticks (52 tris) | 12 extruded 3D curled mango leaves on braided jute cord with marigold buds (`class:hero`, 1900 tris) | **PASS** (Day + Golden) |
+| **Wrought-Iron Security Gates** | `double_wrought_gate`, `wrought_floral`, `vertical_bar_gate` | Flat 2D alpha-cutout scrollwork plane pretending to be 3D iron | True 3D wrought-iron pickets, crossed X-bars, brass rosettes, spear finials, twin pulls, hammered kickplate & barrel hinges (`class:hero`/`detail`) | **PASS** (Day + Golden) |
+| **Commercial Fire-Exit Doors** | `double_panic`, `single_panic`, `wired_vision` | Flat red slabs, floating closer bricks, no vision-lites, dark `#66201c` variant | Recessed wired-glass vision-lites, 3D crash panic bars, articulated scissor-arm closers, hooded emissive EXIT box (`emissiveIntensity: 2.2`), brightened industrial crimson `fire_red` (`#d83a32` / `#c42d26`) | **PASS** (Day + Night) |
+| **Sliding Barn Track Door** | `doors.special.barn.sliding_track` | Floating steel rail with no standoffs, tiny dot wheels, flat planks | Overhead steel track with 5 wall standoffs & end-stops, spoked trolley wheels, bolted J-straps, 6 relief planks, Z/X braces, corner iron brackets & forged pull (`class:hero`, 1272 tris) | **PASS** (Day + Golden) |
+| **Residential 6/4-Panel Doors** | `six.double_main`, `six.molded_brass_studs`, `four.double_residential`, `four.colonial_stepped` | Missing door handles, locks/escutcheons, kickplates, and cornice crown | Added brass escutcheons, lever handles, twin brass kickplates, central astragal, cornice crown, and base plinths | **PASS** (Day + Golden) |
+| **Forged Iron Kundi Hasp** | `doors.indian.hasp.kundi_iron` | 3 rough grey boxes with a pinched/twisted dark loop (90 tris) | Hammered beveled plates, 8 patinated dome rivets, 3-knuckle hinge barrel, slotted tongue, and seamless 6-segment tangent-aligned U-staple (`class:detail`, 1056 tris) | **PASS** (Day + Golden) |
+
+- **Vision Ledger**: +20 V4 entries (6 BEFORE-FAIL + 1 fire-albedo mid-loop FAIL + 13 AFTER-PASS) → **1,140 total inspected frames**.
+- **Curated Gallery**: Replaced 6 older V1 pre-pass PNGs with `v4_hero_01`..`v4_hero_06` (60 PNGs total, all ≤200 KB).
+- **Automated Gates**: `qa_objects.py --category doors` → **300 PASS, 0 errors, 0 warnings**; `qa_textures.py --category doors` → **0 errors**.
