@@ -65,6 +65,16 @@
       "color": "#f0c694",
       "roughness": 0.78,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
@@ -78,7 +88,8 @@
         "#c7beaf",
         null,
         "#f4cb54",
-        "#f0c694"
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
@@ -91,7 +102,8 @@
         "#ccc6ba",
         null,
         "#f4cb54",
-        "#f0c694"
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
@@ -104,7 +116,8 @@
         "#ffac91",
         null,
         "#f4cb54",
-        "#f0c694"
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
@@ -117,7 +130,8 @@
         "#cbbea4",
         null,
         "#f4cb54",
-        "#f0c694"
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -583,6 +597,24 @@
         0.0
       ],
       "mat": 6
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        1.06,
+        0.0
+      ],
+      "size": [
+        0.7958,
+        0.7632
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [

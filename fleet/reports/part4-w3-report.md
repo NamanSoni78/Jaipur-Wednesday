@@ -171,3 +171,29 @@ Following owner review after Pass-3, a full Pass-4 geometric sculpture and mater
 - **Vision Loop & Curated Evidence**:
   - Vision ledger updated to **964 entries / 962 distinct frames** (including 2 Pass-4 FAIL → fix → PASS micro-polish loops on `windows.ac.aged.yellowed` and `windows.planter.concrete.jaipur`).
   - Curated Pass-4 ≤ 200 KB evidence added to `research/qa/part4-w3/`: `p4_audit_18families_v4.png` plus 7 transformed family hero frames (`p4_security_shards.png`, `p4_planter_jaipur.png`, `p4_ac_aged.png`, `p4_sliding_alu.png`, `p4_glassblock_2x6.png`, `p4_louver_bath.png`, `p4_exhaust_cage.png`).
+
+---
+
+## 10) Pass-5 — Interior Parallax & Night Glow, Cream-Enamel AC with Condenser Fins, Multi-Petal Planter Foliage & Dense Broken-Glass Crest
+
+Following continued owner feedback, a targeted Pass-5 visual realism overhaul resolved the remaining "boxy/toy-like" tells spotted in full-res `1280×800` inspection:
+
+### Key Pass-5 Upgrades
+- **Warm Interior Parallax & Automatic Night Glow** (`interior_curtain_warm_a.png`, `emissive: "#ffbe6b"`, `emissiveIntensity: 0.55`):
+  - Added a recessed warm interior room/curtain backing plane behind the sky-reflective outer glass on `sliding`, `bay`, `fixed`, `casement`, `louver`, `glassblock`, closed `shutter`, and `jharokha` (kept open shutters clear pass-through openings). Leverages the engine's `interior` dusk/night dimmer so windows have true 3D parallax depth in daylight and glow warmly at golden hour & night.
+- **`ac.*` (11) & `ac_condenser_fins_a.png` + `ac_front_louver_a.png`**:
+  - Replaced muddy brown/orange casing & variant `partColors` with authentic sun-bleached off-white/cream-grey appliance enamel (`#f2eee4` / `#ebe6d8`), added a deep dark intake shadow cavity (`#14181c`), cyan `24°C` digital LED readout, smooth 12-seg dark charcoal rotary knobs, and rear metallic condenser cooling fins.
+- **`planter.*` (10) & `planter_foliage_cutout.png`**:
+  - Eliminated all round `sphere` berry-like balls; replaced with rich dark potting soil bed, 1.45× fuller multi-angle emerald leaf tufts + drooping front vine tendrils, and multi-petal 3D marigold & bougainvillea blossom clusters.
+- **`security.*` (6)**:
+  - Upgraded to weathered grey cement coping with a dense, staggered double-row overlapping crest of jagged broken bottle-glass shards (emerald, amber, aqua, clear).
+- **`jharokha.*` (27)**:
+  - Replaced dark muddy slate roof eaves with sunlit weathered red Jaipur sandstone (`#dfa07c`) and added warm interior night glow behind the carved `jaali` screens.
+
+### Pass-5 Gate Verification
+- `qa_objects.py --category windows`: **360 recipes — PASS (0 errors), 0 warning(s)**
+- `qa_textures.py --category windows`: **59 file(s), 0 errors**
+- `build_index.py`: **0 drift**
+- `npx tsc --noEmit` & `npm run build`: **PASS**
+- **Vision Ledger**: **972 entries / 970 distinct frames** (`fleet/part4/w3/vision-ledger.jsonl`)
+- **Curated Evidence**: 6 new Pass-5 ≤ 200 KB PNGs (`p5_audit_18families_golden.png`, `p5_audit_18families_night.png`, `p5_ac_aged.png`, `p5_planter_jaipur.png`, `p5_security_shards.png`, `p5_jharokha_sandstone.png`) added to `research/qa/part4-w3/`.

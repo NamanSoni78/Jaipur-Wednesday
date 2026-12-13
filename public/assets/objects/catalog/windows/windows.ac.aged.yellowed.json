@@ -19,25 +19,25 @@
   "materials": [
     {
       "tex": "samples/plastic_worn_a",
-      "color": "#ddca93",
-      "roughness": 0.62,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
       "tex": "windows/ac_front_louver_a",
-      "color": "#e4d29d",
-      "roughness": 0.58,
+      "color": "#f4f2ec",
+      "roughness": 0.42,
       "metalness": 0.05
     },
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e6decb",
-      "roughness": 0.62,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.14
     },
     {
-      "color": "#d3c7bc",
-      "roughness": 0.8,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.12,
       "tex": "windows/ac_casing_aged_a"
     },
@@ -49,14 +49,14 @@
     },
     {
       "tex": "windows/iron_rusted_grime_a",
-      "color": "#e0915f",
-      "roughness": 0.38,
+      "color": "#b87a56",
+      "roughness": 0.55,
       "metalness": 0.18
     },
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e4d6ba",
-      "roughness": 0.62,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
@@ -67,8 +67,8 @@
     },
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e8e0ce",
-      "roughness": 0.44,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.04
     },
     {
@@ -78,8 +78,8 @@
       "metalness": 0.24
     },
     {
-      "color": "#48525c",
-      "roughness": 0.34,
+      "color": "#24282e",
+      "roughness": 0.3,
       "metalness": 0.16
     },
     {
@@ -92,61 +92,86 @@
       "color": "#dce4ea",
       "roughness": 0.42,
       "metalness": 0.05
+    },
+    {
+      "color": "#14181c",
+      "roughness": 0.92,
+      "metalness": 0.05
+    },
+    {
+      "tex": "windows/ac_condenser_fins_a",
+      "color": "#dce4ea",
+      "roughness": 0.4,
+      "metalness": 0.48
+    },
+    {
+      "color": "#262b30",
+      "roughness": 0.28,
+      "metalness": 0.22
     }
   ],
   "variants": [
     {
       "name": "sun_yellowed",
       "partColors": [
-        "#ddca92",
-        "#e4d29c",
-        "#ffc292",
-        null,
+        "#ebe6d8",
+        "#ebe6d8",
+        "#ebe6d8",
+        "#ebe6d8",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#ebe6d8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#ebe6d8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     },
     {
       "name": "vintage_beige",
       "partColors": [
-        "#cfbe97",
-        "#d7c6a1",
-        "#ffc299",
-        null,
+        "#f0eee8",
+        "#f0eee8",
+        "#f0eee8",
+        "#f0eee8",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#f0eee8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#f0eee8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     },
     {
       "name": "faded_ivory",
       "partColors": [
-        "#e5d8b5",
-        "#ebdebd",
-        "#ffc28f",
-        null,
+        "#f0eee8",
+        "#f0eee8",
+        "#f0eee8",
+        "#f0eee8",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#f0eee8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#f0eee8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     }
   ],
@@ -769,6 +794,34 @@
         -0.03
       ],
       "mat": 11
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.0544,
+        0.22,
+        0.294
+      ],
+      "size": [
+        0.3808,
+        0.2992,
+        0.008
+      ],
+      "mat": 13
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.22,
+        -0.308
+      ],
+      "size": [
+        0.5712,
+        0.3608,
+        0.006
+      ],
+      "mat": 14
     }
   ],
   "lod1": [

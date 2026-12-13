@@ -49,9 +49,9 @@
       "doubleSided": true
     },
     {
-      "tex": "windows/slate_kota_a",
-      "color": "#d4c8b4",
-      "roughness": 0.58,
+      "tex": "windows/sandstone_red_a",
+      "color": "#dfa07c",
+      "roughness": 0.76,
       "metalness": 0.08
     },
     {
@@ -70,6 +70,16 @@
       "color": "#f0c694",
       "roughness": 0.78,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
@@ -83,7 +93,8 @@
         "#b1bcb1",
         null,
         "#f4cb54",
-        "#f0c694"
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
@@ -96,7 +107,8 @@
         "#b2bcb1",
         null,
         "#f4cb54",
-        "#f0c694"
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
@@ -109,7 +121,8 @@
         "#b1bcb1",
         null,
         "#f4cb54",
-        "#f0c694"
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
@@ -122,7 +135,8 @@
         "#b1bcb1",
         null,
         "#f4cb54",
-        "#f0c694"
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -1350,6 +1364,24 @@
         0.0
       ],
       "mat": 6
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        1.218,
+        0.0
+      ],
+      "size": [
+        1.1086,
+        0.8784
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [

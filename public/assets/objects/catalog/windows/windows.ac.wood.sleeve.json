@@ -24,14 +24,14 @@
     },
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e8e1d0",
-      "roughness": 0.58,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.12
     },
     {
       "tex": "windows/ac_front_louver_a",
-      "color": "#efe8d8",
-      "roughness": 0.58,
+      "color": "#f4f2ec",
+      "roughness": 0.42,
       "metalness": 0.05
     },
     {
@@ -48,14 +48,14 @@
     },
     {
       "tex": "windows/iron_rusted_grime_a",
-      "color": "#e0915f",
-      "roughness": 0.38,
+      "color": "#b87a56",
+      "roughness": 0.55,
       "metalness": 0.18
     },
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e4d6ba",
-      "roughness": 0.62,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
@@ -66,8 +66,8 @@
     },
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e8e0ce",
-      "roughness": 0.44,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.04
     },
     {
@@ -77,8 +77,8 @@
       "metalness": 0.24
     },
     {
-      "color": "#48525c",
-      "roughness": 0.34,
+      "color": "#24282e",
+      "roughness": 0.3,
       "metalness": 0.16
     },
     {
@@ -91,6 +91,22 @@
       "color": "#dce4ea",
       "roughness": 0.42,
       "metalness": 0.05
+    },
+    {
+      "color": "#14181c",
+      "roughness": 0.92,
+      "metalness": 0.05
+    },
+    {
+      "tex": "windows/ac_condenser_fins_a",
+      "color": "#dce4ea",
+      "roughness": 0.4,
+      "metalness": 0.48
+    },
+    {
+      "color": "#262b30",
+      "roughness": 0.28,
+      "metalness": 0.22
     }
   ],
   "variants": [
@@ -98,72 +114,84 @@
       "name": "teak_sleeve",
       "partColors": [
         "#dc9c6c",
-        "#e8e1d0",
-        "#efe8d8",
+        "#f0eee8",
+        "#f0eee8",
         "#76b2c1",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#f0eee8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#f0eee8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     },
     {
       "name": "painted_indigo_frame",
       "partColors": [
         "#7dabdf",
-        "#e5dac4",
-        "#ede2cc",
+        "#f0eee8",
+        "#f0eee8",
         "#81acd2",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#f0eee8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#f0eee8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     },
     {
       "name": "painted_cream_frame",
       "partColors": [
         "#ded1b4",
-        "#e6dece",
-        "#eee6d6",
+        "#f0eee8",
+        "#f0eee8",
         "#c8bba1",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#f0eee8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#f0eee8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     },
     {
       "name": "dark_sheesham",
       "partColors": [
         "#db9c6f",
-        "#e1d6be",
-        "#e9dec6",
+        "#f0eee8",
+        "#f0eee8",
         "#d59d73",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#f0eee8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#f0eee8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     }
   ],
@@ -811,6 +839,34 @@
         ]
       ],
       "mat": 12
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.0624,
+        0.27,
+        0.294
+      ],
+      "size": [
+        0.4368,
+        0.3672,
+        0.008
+      ],
+      "mat": 13
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.27,
+        -0.308
+      ],
+      "size": [
+        0.6552,
+        0.4428,
+        0.006
+      ],
+      "mat": 14
     }
   ],
   "lod1": [

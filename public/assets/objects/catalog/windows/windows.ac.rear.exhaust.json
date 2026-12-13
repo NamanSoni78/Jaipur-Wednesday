@@ -19,8 +19,8 @@
   "materials": [
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e2dac8",
-      "roughness": 0.62,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.12
     },
     {
@@ -34,13 +34,13 @@
     },
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e6decb",
-      "roughness": 0.62,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.14
     },
     {
-      "color": "#c1cad1",
-      "roughness": 0.85,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.12,
       "tex": "windows/ac_casing_aged_a"
     },
@@ -52,14 +52,14 @@
     },
     {
       "tex": "windows/iron_rusted_grime_a",
-      "color": "#e0915f",
-      "roughness": 0.38,
+      "color": "#b87a56",
+      "roughness": 0.55,
       "metalness": 0.18
     },
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e4d6ba",
-      "roughness": 0.62,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
@@ -70,8 +70,8 @@
     },
     {
       "tex": "windows/ac_casing_aged_a",
-      "color": "#e8e0ce",
-      "roughness": 0.44,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.04
     },
     {
@@ -81,8 +81,8 @@
       "metalness": 0.24
     },
     {
-      "color": "#48525c",
-      "roughness": 0.34,
+      "color": "#24282e",
+      "roughness": 0.3,
       "metalness": 0.16
     },
     {
@@ -95,61 +95,86 @@
       "color": "#dce4ea",
       "roughness": 0.42,
       "metalness": 0.05
+    },
+    {
+      "color": "#14181c",
+      "roughness": 0.92,
+      "metalness": 0.05
+    },
+    {
+      "tex": "windows/ac_condenser_fins_a",
+      "color": "#dce4ea",
+      "roughness": 0.4,
+      "metalness": 0.48
+    },
+    {
+      "color": "#262b30",
+      "roughness": 0.28,
+      "metalness": 0.22
     }
   ],
   "variants": [
     {
       "name": "weathered_cream",
       "partColors": [
-        "#e2dac8",
+        "#f0eee8",
         "#929aa3",
-        "#ffc296",
-        null,
+        "#f0eee8",
+        "#f0eee8",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#f0eee8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#f0eee8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     },
     {
       "name": "aged_beige",
       "partColors": [
-        "#d4c6a5",
+        "#f0eee8",
         "#929aa1",
-        "#ffc28f",
-        null,
+        "#f0eee8",
+        "#f0eee8",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#f0eee8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#f0eee8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     },
     {
       "name": "rust_streaked",
       "partColors": [
-        "#cabeae",
+        "#f0eee8",
         "#909ba4",
-        "#ffc28f",
-        null,
+        "#f0eee8",
+        "#f0eee8",
         "#939ea7",
         "#d88d5c",
-        "#e4d6b9",
+        "#f0eee8",
         "#bbc0c1",
-        "#e8e0ce",
+        "#f0eee8",
         "#e6edf2",
         "#48525c",
         "#bcc6cf",
-        "#dce4ea"
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     }
   ],
@@ -819,6 +844,34 @@
         ]
       ],
       "mat": 12
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.0544,
+        0.23,
+        0.314
+      ],
+      "size": [
+        0.3808,
+        0.3264,
+        0.008
+      ],
+      "mat": 13
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.23,
+        -0.328
+      ],
+      "size": [
+        0.5712,
+        0.3936,
+        0.006
+      ],
+      "mat": 14
     }
   ],
   "lod1": [
