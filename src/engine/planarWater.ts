@@ -1,11 +1,45 @@
 import * as THREE from "three";
 
+const OFF = -1e5;
+interface WaterTile {
+  planes: THREE.Box3[];
+  query: WebGLQuery | null;
+  active: boolean;
+  pending: boolean;
+  visible: boolean;
+  checkAt: number;
+}
+
+// The terrain worker concatenates all the water polygons of a tile. Its
+// first polygon may be an entirely different pond at a different elevation.
+function waterPlanes(geometry: THREE.BufferGeometry) {
+  const positions = geometry.getAttribute("position");
+  const boxes = new Map<number, THREE.Box3>();
+  const point = new THREE.Vector3();
+  for (let i = 0; i < positions.count; i++) {
+    point.fromBufferAttribute(positions, i);
+    let bounds = boxes.get(point.y);
+    if (!bounds) boxes.set(point.y, (bounds = new THREE.Box3()));
+    bounds.expandByPoint(point);
+  }
+  return Array.from(boxes.values());
+}
+
 /** One projective probe shared by coplanar water tiles. Other elevations
  * retain sky IBL. Oblique near clipping excludes submerged terrain. */
 export class PlanarWater {
   readonly target = new THREE.WebGLRenderTarget(512, 288, { type: THREE.HalfFloatType });
   readonly matrix = new THREE.Matrix4();
-  readonly level = { value: -1e5 };
+  readonly level = { value: OFF };
+  private readonly tiles = new Map<THREE.Mesh, WaterTile>();
+  private gl?: WebGL2RenderingContext;
+  private canvas?: HTMLCanvasElement;
+  private clock = 0;
+  private frameCamera?: THREE.Camera;
+  private dirty = true;
+  private readonly lastView = new THREE.Matrix4();
+  private readonly lastProjection = new THREE.Matrix4();
+  readonly stats = { renders: 0, samples: 0, occluded: 0, reused: 0, visible: 0 };
   private readonly eye = new THREE.PerspectiveCamera();
   private readonly direction = new THREE.Vector3();
   private readonly clip = new THREE.Vector4();
@@ -15,6 +49,65 @@ export class PlanarWater {
   private readonly vp = new THREE.Matrix4();
   private last = -1e6;
 
+  // Use the real transparent water draw against the main opaque depth. A
+  // sphere/frustum overlap by itself would redraw the city even for a tank
+  // behind a wall. Never request a result until WebGL signals availability.
+  observe(mesh: THREE.Mesh) {
+    const tile: WaterTile = {
+      planes: waterPlanes(mesh.geometry),
+      query: null,
+      active: false,
+      pending: false,
+      visible: false,
+      checkAt: 0,
+    };
+    this.tiles.set(mesh, tile);
+    mesh.onBeforeRender = (_renderer, _scene, camera) => {
+      const gl = this.gl;
+      if (!gl || camera !== this.frameCamera || tile.pending || this.clock < tile.checkAt) return;
+      tile.query ??= gl.createQuery();
+      if (!tile.query) {
+        tile.visible = true;
+        return;
+      }
+      gl.beginQuery(gl.ANY_SAMPLES_PASSED, tile.query);
+      tile.active = true;
+    };
+    mesh.onAfterRender = () => {
+      if (!tile.active || !this.gl) return;
+      this.gl.endQuery(this.gl.ANY_SAMPLES_PASSED);
+      tile.pending = true;
+      tile.active = false;
+      this.stats.samples++;
+      tile.checkAt = this.clock + 0.1;
+    };
+    const release = () => {
+      mesh.geometry.removeEventListener("dispose", release);
+      if (tile.query) this.gl?.deleteQuery(tile.query);
+      this.tiles.delete(mesh);
+      this.dirty = true;
+    };
+    mesh.geometry.addEventListener("dispose", release);
+  }
+
+  private readonly reset = () => {
+    for (const tile of this.tiles.values()) {
+      tile.query = null;
+      tile.active = tile.visible = tile.pending = false;
+      tile.checkAt = 0;
+    }
+    this.level.value = OFF;
+    this.dirty = true;
+  };
+
+  dispose() {
+    this.canvas?.removeEventListener("webglcontextrestored", this.reset);
+    for (const tile of this.tiles.values()) if (tile.query) this.gl?.deleteQuery(tile.query);
+    this.tiles.clear();
+    this.gl = undefined;
+    this.target.dispose();
+  }
+
   render(
     renderer: THREE.WebGLRenderer,
     scene: THREE.Scene,
@@ -22,43 +115,70 @@ export class PlanarWater {
     water: THREE.Material,
     time: number,
     size: number,
+    changed = false,
   ) {
-    if (!size) {
-      this.level.value = -1e5;
+    if (!size || !this.tiles.size) {
+      this.level.value = OFF;
       return;
     }
-    if (time - this.last < (size >= 512 ? 0.05 : 0.1)) return;
+    if (!this.gl) {
+      this.gl = renderer.getContext() as WebGL2RenderingContext;
+      this.canvas = renderer.domElement;
+      this.canvas.addEventListener("webglcontextrestored", this.reset);
+    }
+    this.frameCamera = camera;
+    this.clock = time;
+    this.dirty ||= changed;
+    this.stats.visible = 0;
+    const gl = this.gl;
     camera.updateMatrixWorld();
     this.frustum.setFromProjectionMatrix(
       this.vp.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
     );
     let nearest = Infinity,
-      y = -1e5;
-    for (const group of scene.children) {
-      if (!group.visible || !group.userData.chunk) continue;
-      for (const mesh of group.children) {
-        if (
-          !(mesh instanceof THREE.Mesh) ||
-          mesh.material !== water ||
-          !mesh.visible ||
-          !this.frustum.intersectsObject(mesh)
-        )
-          continue;
-        const g = mesh.geometry;
-        if (!g.boundingBox) g.computeBoundingBox();
-        const d = g.boundingBox.distanceToPoint(camera.position);
-        if (d < nearest && d < 650 && g.attributes.position.count) {
-          const planeY = g.attributes.position.getY(0);
-          if (planeY >= camera.position.y) continue;
-          y = planeY;
+      y = OFF;
+    for (const [mesh, tile] of this.tiles) {
+      if (!mesh.visible || !mesh.parent?.visible) continue;
+      if (tile.pending && gl.getQueryParameter(tile.query!, gl.QUERY_RESULT_AVAILABLE)) {
+        tile.visible = Boolean(gl.getQueryParameter(tile.query!, gl.QUERY_RESULT));
+        tile.pending = false;
+        if (!tile.visible) this.stats.occluded++;
+      }
+      if (!tile.visible) continue;
+      for (const box of tile.planes) {
+        if (box.min.y >= camera.position.y || !this.frustum.intersectsBox(box)) continue;
+        const d = box.distanceToPoint(camera.position);
+        if (d >= 650) continue;
+        this.stats.visible++;
+        if (d < nearest) {
           nearest = d;
+          y = box.min.y;
         }
       }
     }
+    if (y === OFF) {
+      this.level.value = OFF;
+      return;
+    }
+    const height = Math.max(1, Math.round(size / camera.aspect));
+    if (this.level.value === y && size === this.target.width && height === this.target.height) {
+      const moving =
+        !this.lastView.equals(camera.matrixWorldInverse) ||
+        !this.lastProjection.equals(camera.projectionMatrix);
+      // Wave motion uses the original projection, independently of reflection
+      // refresh. Reuse a stationary view between sky updates.
+      const period = moving || this.dirty ? (size >= 512 ? 0.05 : 0.1) : 0.75;
+      if (time - this.last < period) {
+        this.stats.reused++;
+        return;
+      }
+    }
     this.level.value = y;
-    if (!Number.isFinite(nearest)) return;
+    this.dirty = false;
     this.last = time;
-    this.target.setSize(size, Math.round(size / camera.aspect));
+    this.lastView.copy(camera.matrixWorldInverse);
+    this.lastProjection.copy(camera.projectionMatrix);
+    this.target.setSize(size, height);
     const eye = this.eye;
     eye.position.copy(camera.position);
     eye.position.y = 2 * y - eye.position.y;
@@ -83,7 +203,7 @@ export class PlanarWater {
       (1 + p[10]) / p[14],
     );
     if (Math.abs(c.dot(q)) < 1e-6) {
-      this.level.value = -1e5;
+      this.level.value = OFF;
       return;
     }
     c.multiplyScalar(2 / c.dot(q));
@@ -102,6 +222,7 @@ export class PlanarWater {
       renderer.setRenderTarget(this.target);
       renderer.clear();
       renderer.render(scene, eye);
+      this.stats.renders++;
     } finally {
       renderer.setRenderTarget(old);
       renderer.shadowMap.autoUpdate = auto;

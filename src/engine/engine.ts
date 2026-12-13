@@ -977,7 +977,8 @@ export async function createEngine(
       postfx.setPixelRatio(pixelRatio * resolution.scale);
     }
     packed?.visibility?.update(camera, settings.lodBias ?? 0);
-    if (heroesGLB.update(camera, settings.renderDistance, settings.layers.buildings)) shadowR1Pending = true;
+    const heroChanged = heroesGLB.update(camera, settings.renderDistance, settings.layers.buildings);
+    if (heroChanged) shadowR1Pending = true;
 
     // W34: stratified night-city light rig + dusk emissive modulation (~12 Hz)
     if (elapsed - lastEmissiveUpdateT >= 0.08) {
@@ -1043,7 +1044,8 @@ export async function createEngine(
     if (settings.layers.water) {
       const tier = settings.qualityTier;
       water.probe.render(renderer, scene, camera, water.material, elapsed,
-        tier === "potato" ? 192 : tier === "low" ? 256 : tier === "ultra" ? 768 : 512);
+        tier === "potato" ? 192 : tier === "low" ? 256 : tier === "ultra" ? 768 : 512,
+        heroChanged || r1Changed || renderer.shadowMap.needsUpdate);
     }
     postfx.render();
     terrain.overlay.draw(camera);
@@ -1269,6 +1271,7 @@ export async function createEngine(
         moonLightFactor: Math.round(sky.state.moonLightFactor * 1000) / 1000,
         sunIntensity: Math.round(sky.sun.intensity * 1000) / 1000,
         castShadow: sky.sun.castShadow,
+        planar: { ...water.probe.stats, level: water.probe.level.value },
         calibration: {
           exposure: renderer.toneMappingExposure,
           sun: sky.sun.color.getHexString(),

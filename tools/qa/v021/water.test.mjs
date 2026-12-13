@@ -14,9 +14,13 @@ test("reflection camera uses the visible plane and restores the main render on f
   camera.position.set(0, 20, 40);
   camera.lookAt(0, 12, 0);
   const probe = new PlanarWater();
+  const mesh = tile.children[0];
+  probe.observe(mesh);
   let target = "original",
     renders = 0;
   const renderer = {
+    domElement: new EventTarget(),
+    getContext: () => ({ createQuery: () => null }),
     getRenderTarget: () => target,
     setRenderTarget: (t) => {
       target = t;
@@ -32,6 +36,9 @@ test("reflection camera uses the visible plane and restores the main render on f
       throw Error("lost context");
     },
   };
+  probe.render(renderer, scene, camera, water, 0, 256);
+  mesh.onBeforeRender(renderer, scene, camera);
+  mesh.onAfterRender(renderer, scene, camera);
   assert.throws(() => probe.render(renderer, scene, camera, water, 1, 256), /lost context/);
   assert.equal(target, "original");
   assert.equal(water.visible, true);
@@ -40,5 +47,89 @@ test("reflection camera uses the visible plane and restores the main render on f
   probe.render(renderer, scene, camera, water, 2, 256);
   assert.equal(renders, 1);
   assert.ok(probe.level.value < -1000);
-  probe.target.dispose();
+  probe.dispose();
+});
+
+test("hidden water never redraws the city and pending queries never block", () => {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(64, 1.5, 0.1, 400);
+  camera.position.set(0, 10, 0);
+  camera.lookAt(0, 5, -30);
+  const geometry = new THREE.BufferGeometry();
+  // Distant reservoir and nearer pond share a terrain tile.
+  geometry.setAttribute(
+    "position",
+    new THREE.Float32BufferAttribute(
+      [3, 7, -120, 6, 7, -120, 6, 7, -108, -2, 5, -28, 2, 5, -28, 2, 5, -32],
+      3,
+    ),
+  );
+  const mesh = new THREE.Mesh(geometry);
+  const probe = new PlanarWater();
+  scene.add(mesh);
+  probe.observe(mesh);
+  let ready = false,
+    passed = false,
+    active = false,
+    deleted = false;
+  const gl = {
+    ANY_SAMPLES_PASSED: 1,
+    QUERY_RESULT_AVAILABLE: 2,
+    QUERY_RESULT: 3,
+    createQuery: () => ({}),
+    deleteQuery: () => {
+      deleted = true;
+    },
+    beginQuery: () => {
+      assert.ok(!active);
+      active = true;
+    },
+    endQuery: () => {
+      assert.ok(active);
+      active = false;
+    },
+    getQueryParameter(_query, name) {
+      if (name === 2) return ready;
+      assert.ok(ready, "never request a pending query result");
+      return passed;
+    },
+  };
+  const renderer = {
+    getContext: () => gl,
+    domElement: new EventTarget(),
+    shadowMap: {},
+    getRenderTarget: () => null,
+    setRenderTarget() {},
+    clear() {},
+    render() {},
+  };
+  const draw = (t, changed) => {
+    probe.render(renderer, scene, camera, mesh.material, t, 256, changed);
+    mesh.onBeforeRender(renderer, scene, camera);
+    mesh.onAfterRender(renderer, scene, camera);
+    return probe.stats.renders;
+  };
+  assert.equal(draw(0), 0);
+  assert.equal(draw(0.1), 0);
+  assert.equal(probe.stats.samples, 1);
+  ready = true;
+  assert.equal(draw(0.2), 0);
+  assert.equal(probe.stats.occluded, 1);
+  passed = true;
+  assert.equal(draw(0.4), 1);
+  assert.equal(probe.level.value, 5);
+  assert.equal(draw(0.6), 1);
+  assert.equal(probe.stats.reused, 1);
+  assert.equal(draw(0.8, true), 2);
+  camera.position.x += 0.2;
+  assert.equal(draw(1.0), 3);
+  renderer.domElement.dispatchEvent(new Event("webglcontextrestored"));
+  assert.equal(draw(1.2), 3);
+  assert.equal(draw(1.4), 4);
+  geometry.dispose();
+  assert.ok(deleted);
+  probe.render(renderer, scene, camera, mesh.material, 3, 256);
+  assert.equal(probe.stats.renders, 4);
+  assert.ok(probe.level.value < -1000);
+  probe.dispose();
 });

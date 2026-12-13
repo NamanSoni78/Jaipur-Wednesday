@@ -966,6 +966,7 @@ export class ChunkStreamer {
       const waterGeo = this.toGeometry(d.water);
       if (waterGeo) {
         const waterMesh = new THREE.Mesh(waterGeo, this.water.material);
+        this.water.probe.observe(waterMesh);
         waterMesh.userData.layer = "water";
         waterMesh.receiveShadow = false;
         waterMesh.visible = this.layers.water;

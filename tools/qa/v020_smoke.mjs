@@ -146,6 +146,7 @@ for (const s of SHOTS) {
         fallbacks: p.fallbacks,
         hitches: st.streamHitches,
         jsHeapMb: st.jsHeapMb,
+        planar: window.__jwSky?.getState()?.planar,
       };
     });
     await page.screenshot({ path: OUT + "/" + s.name + ".png", timeout: 90_000 });
@@ -155,6 +156,7 @@ for (const s of SHOTS) {
       stats.tris > 0 &&
       stats.part2 > 0 &&
       stats.materials > 0 &&
+      (s.name !== "jal-high-night" || stats.planar?.renders > 0) &&
       (!process.env.EXPECT_BACKEND || (stats.backend === process.env.EXPECT_BACKEND && !stats.fallbacks));
     if (!ok) failures++;
     console.log(

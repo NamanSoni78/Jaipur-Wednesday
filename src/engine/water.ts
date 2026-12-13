@@ -61,6 +61,7 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
   const material = new THREE.ShaderMaterial({
     name: "water",
     side: THREE.DoubleSide,
+    forceSinglePass: true, // a surface with no volume, one depth-tested draw per tile
     transparent: true,
     depthWrite: false,
     vertexColors: true,
@@ -349,7 +350,7 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
       uniforms.uMonsoon.value = Math.max(0, Math.min(1, amount));
     },
     dispose() {
-      probe.target.dispose();
+      probe.dispose();
       material.dispose();
       if (!normalTexture) tex.dispose();
     },
