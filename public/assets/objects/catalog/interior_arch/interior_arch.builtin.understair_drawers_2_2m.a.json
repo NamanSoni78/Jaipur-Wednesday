@@ -7,7 +7,7 @@
     "builtin",
     "understair",
     "storage",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.22,
@@ -16,34 +16,58 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
+      "name": "teak_carcass",
+      "color": "#c9966b",
       "roughness": 0.44,
-      "metalness": 0.0
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.4,
+        1.2
+      ]
     },
     {
-      "tex": "interior_arch/wardrobe_laminate_a",
-      "color": "#ffffff",
-      "roughness": 0.38,
-      "metalness": 0.0
+      "name": "plaster_stringer",
+      "color": "#ece6d8",
+      "roughness": 0.78,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.5,
+        1.2
+      ]
     },
     {
-      "color": "#cfa43a",
+      "name": "teak_trim",
+      "color": "#8f5c38",
+      "roughness": 0.4,
+      "metalness": 0.05,
+      "tex": "interior_arch/wood_beam_old_a",
+      "uvScale": [
+        1.2,
+        1.0
+      ]
+    },
+    {
+      "name": "brass_handle",
+      "color": "#efc65a",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.46
     },
     {
-      "color": "#cfd4da",
-      "roughness": 0.24,
-      "metalness": 0.9
+      "name": "linen_stack",
+      "color": "#d8cfbe",
+      "roughness": 0.86,
+      "metalness": 0.01
     }
   ],
   "variants": [
     {
       "name": "burma_teak",
       "partColors": [
-        null,
         "#c9966b",
+        null,
+        null,
         null,
         null
       ]
@@ -51,8 +75,9 @@
     {
       "name": "dark_sheesham",
       "partColors": [
-        null,
         "#7a4e32",
+        null,
+        null,
         null,
         null
       ]
@@ -60,8 +85,9 @@
     {
       "name": "honey_oak",
       "partColors": [
-        null,
         "#dfb585",
+        null,
+        null,
         null,
         null
       ]
@@ -69,8 +95,9 @@
     {
       "name": "painted_teal",
       "partColors": [
-        null,
         "#528a8c",
+        null,
+        null,
         null,
         null
       ]
@@ -78,8 +105,9 @@
     {
       "name": "painted_ivory",
       "partColors": [
-        null,
         "#e8e0cf",
+        null,
+        null,
         null,
         null
       ]
@@ -89,128 +117,422 @@
     {
       "op": "box",
       "size": [
-        0.7,
-        0.55,
-        0.78
-      ],
-      "pos": [
-        -0.74,
-        0.275,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.7,
-        1.1,
-        0.78
+        2.18,
+        0.08,
+        0.8
       ],
       "pos": [
         0.0,
-        0.55,
+        0.04,
         0.0
       ],
-      "mat": 0
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.7,
-        1.65,
+        0.52,
+        0.56,
         0.78
       ],
       "pos": [
-        0.74,
-        0.825,
+        -0.82,
+        0.36,
         0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.64,
-        0.48,
-        0.03
-      ],
-      "pos": [
-        -0.74,
-        0.27,
-        0.4
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.64,
-        0.48,
-        0.03
+        0.54,
+        0.9,
+        0.78
       ],
       "pos": [
-        0.0,
-        0.27,
-        0.4
+        -0.28,
+        0.53,
+        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.64,
-        0.48,
-        0.03
+        0.54,
+        1.24,
+        0.78
       ],
       "pos": [
-        0.0,
+        0.26,
+        0.7,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        1.54,
+        0.78
+      ],
+      "pos": [
         0.8,
-        0.4
+        0.85,
+        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.64,
-        0.48,
-        0.03
+        0.56,
+        0.035,
+        0.82
       ],
       "pos": [
-        0.74,
-        0.27,
-        0.4
+        -0.82,
+        0.655,
+        0.0
       ],
-      "mat": 1
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.64,
-        0.48,
-        0.03
+        0.58,
+        0.035,
+        0.82
       ],
       "pos": [
-        0.74,
+        -0.28,
+        0.995,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.035,
+        0.82
+      ],
+      "pos": [
+        0.26,
+        1.335,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.035,
+        0.82
+      ],
+      "pos": [
         0.8,
-        0.4
+        1.635,
+        0.0
       ],
-      "mat": 1
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.64,
-        0.48,
-        0.03
+        0.46,
+        0.28,
+        0.025
       ],
       "pos": [
-        0.74,
-        1.34,
+        -0.82,
+        0.34,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        -0.82,
+        0.36,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.28,
+        0.025
+      ],
+      "pos": [
+        -0.28,
+        0.3,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        -0.28,
+        0.32,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.28,
+        0.025
+      ],
+      "pos": [
+        -0.28,
+        0.68,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        -0.28,
+        0.7,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.28,
+        0.025
+      ],
+      "pos": [
+        0.26,
+        0.28,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        0.26,
+        0.3,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.28,
+        0.025
+      ],
+      "pos": [
+        0.26,
+        0.64,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        0.26,
+        0.66,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.28,
+        0.025
+      ],
+      "pos": [
+        0.26,
+        1.0,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        0.26,
+        1.02,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.28,
+        0.025
+      ],
+      "pos": [
+        0.8,
+        0.28,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        0.8,
+        0.3,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.28,
+        0.025
+      ],
+      "pos": [
+        0.8,
+        0.64,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        0.8,
+        0.66,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.28,
+        0.025
+      ],
+      "pos": [
+        0.8,
+        1.0,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        0.8,
+        1.02,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.28,
+        0.025
+      ],
+      "pos": [
+        0.8,
+        1.36,
+        0.402
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.024,
+        0.018
+      ],
+      "pos": [
+        0.8,
+        1.38,
+        0.418
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.06,
         0.4
       ],
-      "mat": 1
+      "pos": [
+        0.8,
+        1.38,
+        0.16
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -301,5 +623,5 @@
       "mat": 0
     }
   ],
-  "notes": "2.2m stepped under-stair pull-out drawer bank (6 deep drawers). 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v9 hero rebuild: 4-bay stepped under-stair drawer unit with plaster stringer, teak tread caps, 10 framed teak drawers with brass cup pulls, and skirting plinth."
 }

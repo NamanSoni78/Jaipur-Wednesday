@@ -17,48 +17,71 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/granite_black_a",
-      "color": "#ffffff",
-      "roughness": 0.22,
-      "metalness": 0.05
-    },
-    {
-      "tex": "interior_arch/backsplash_mosaic_a",
-      "color": "#ffffff",
-      "roughness": 0.38,
-      "metalness": 0.0
-    },
-    {
-      "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
+      "name": "cabinet_teak",
+      "color": "#c9966b",
       "roughness": 0.44,
-      "metalness": 0.0
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.4,
+        1.2
+      ]
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dce0",
-      "roughness": 0.4,
-      "metalness": 0.48
+      "name": "granite_black",
+      "color": "#26292d",
+      "roughness": 0.18,
+      "metalness": 0.06,
+      "tex": "interior_arch/granite_black_a",
+      "uvScale": [
+        1.5,
+        1.5
+      ]
     },
     {
-      "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
-    },
-    {
-      "color": "#cfd4da",
+      "name": "backsplash_tile",
+      "color": "#ffffff",
       "roughness": 0.24,
-      "metalness": 0.9
+      "metalness": 0.02,
+      "tex": "interior_arch/backsplash_mosaic_a",
+      "uvScale": [
+        1.6,
+        1.0
+      ]
+    },
+    {
+      "name": "stainless_steel",
+      "color": "#c8cfd6",
+      "roughness": 0.26,
+      "metalness": 0.86
+    },
+    {
+      "name": "brass_copper",
+      "color": "#d4844a",
+      "roughness": 0.3,
+      "metalness": 0.5
+    },
+    {
+      "name": "dark_iron",
+      "color": "#22252a",
+      "roughness": 0.48,
+      "metalness": 0.72
+    },
+    {
+      "name": "spice_jar",
+      "color": "#d4a64a",
+      "roughness": 0.25,
+      "metalness": 0.04
     }
   ],
   "variants": [
     {
       "name": "burma_teak",
       "partColors": [
-        null,
-        null,
         "#c9966b",
+        null,
+        null,
+        null,
         null,
         null,
         null
@@ -67,9 +90,10 @@
     {
       "name": "dark_sheesham",
       "partColors": [
-        null,
-        null,
         "#7a4e32",
+        null,
+        null,
+        null,
         null,
         null,
         null
@@ -78,9 +102,10 @@
     {
       "name": "honey_oak",
       "partColors": [
-        null,
-        null,
         "#dfb585",
+        null,
+        null,
+        null,
         null,
         null,
         null
@@ -89,9 +114,10 @@
     {
       "name": "painted_teal",
       "partColors": [
-        null,
-        null,
         "#528a8c",
+        null,
+        null,
+        null,
         null,
         null,
         null
@@ -100,9 +126,10 @@
     {
       "name": "painted_ivory",
       "partColors": [
-        null,
-        null,
         "#e8e0cf",
+        null,
+        null,
+        null,
         null,
         null,
         null
@@ -113,75 +140,283 @@
     {
       "op": "box",
       "size": [
-        2.0,
-        0.82,
-        0.58
+        1.98,
+        0.8,
+        0.6
       ],
       "pos": [
         0.0,
-        0.41,
-        -0.6
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        2.0,
-        0.045,
-        0.64
-      ],
-      "pos": [
-        0.0,
-        0.8425,
-        -0.58
+        0.4,
+        -0.59
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        2.0,
-        0.56,
-        0.025
+        0.6,
+        0.8,
+        1.18
       ],
       "pos": [
-        0.0,
-        1.145,
-        -0.885
+        -0.69,
+        0.4,
+        0.28
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.58,
-        0.82,
-        1.18
+        2.01,
+        0.045,
+        0.64
       ],
       "pos": [
-        -0.71,
-        0.41,
-        0.28
+        0.0,
+        0.823,
+        -0.58
       ],
-      "mat": 2
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
         0.64,
         0.045,
-        1.2
+        1.21
       ],
       "pos": [
         -0.68,
-        0.8425,
+        0.823,
+        0.29
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.56,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        1.14,
+        -0.885
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.56,
+        1.76
+      ],
+      "pos": [
+        -0.985,
+        1.14,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.52,
+        0.018,
+        0.42
+      ],
+      "pos": [
+        0.56,
+        0.846,
+        -0.57
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.012,
+        0.34
+      ],
+      "pos": [
+        0.56,
+        0.849,
+        -0.57
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.016,
+        0.22
+      ],
+      "pos": [
+        0.56,
+        0.96,
+        -0.76
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.02,
+        0.12
+      ],
+      "pos": [
+        0.56,
+        1.07,
+        -0.71
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.045,
+        0.62
+      ],
+      "pos": [
+        -0.66,
+        0.868,
+        0.26
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.07,
+        0.015
+      ],
+      "pos": [
+        -0.66,
+        0.896,
+        0.1
+      ],
+      "seg": 12,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.07,
+        0.015
+      ],
+      "pos": [
+        -0.66,
+        0.896,
+        0.42
+      ],
+      "seg": 12,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.085,
+        0.11
+      ],
+      "pos": [
+        -0.66,
+        0.96,
+        0.1
+      ],
+      "seg": 12,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.2,
+        0.02
+      ],
+      "pos": [
+        -0.04,
+        0.66,
+        -0.28
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.44,
+        0.02
+      ],
+      "pos": [
+        -0.04,
+        0.3,
+        -0.28
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.66,
+        0.02
+      ],
+      "pos": [
+        0.58,
+        0.41,
+        -0.28
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.015,
+        0.02
+      ],
+      "pos": [
+        -0.04,
+        0.66,
+        -0.265
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.015,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0.36,
+        0.46,
+        -0.265
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.14,
+        0.5
+      ],
+      "pos": [
+        -0.38,
+        0.41,
         0.3
       ],
       "mat": 0
@@ -189,78 +424,61 @@
     {
       "op": "box",
       "size": [
-        0.025,
-        0.56,
-        1.78
+        0.02,
+        0.14,
+        0.015
       ],
       "pos": [
-        -0.985,
-        1.145,
-        0.0
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.42,
-        0.018,
-        0.52
-      ],
-      "pos": [
-        -0.68,
-        0.87,
-        0.35
+        -0.365,
+        0.48,
+        0.3
       ],
       "mat": 3
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          -0.9,
-          0.87,
-          0.35
-        ],
-        [
-          -0.9,
-          1.1,
-          0.35
-        ],
-        [
-          -0.8,
-          1.12,
-          0.35
-        ],
-        [
-          -0.76,
-          1.05,
-          0.35
-        ]
-      ],
-      "r": 0.011,
-      "mat": 3,
-      "seg": 5
-    },
-    {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        2.016,
-        0.045,
-        0.025
+        0.032,
+        0.032,
+        0.11
       ],
       "pos": [
-        0,
-        0.85,
-        0.895
+        -0.2,
+        0.9,
+        -0.74
       ],
-      "mat": 0
+      "seg": 10,
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.11
+      ],
+      "pos": [
+        -0.11,
+        0.9,
+        -0.74
+      ],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.04,
+        0.13
+      ],
+      "pos": [
+        0.02,
+        0.91,
+        -0.74
+      ],
+      "seg": 10,
+      "mat": 3
     }
   ],
   "lod1": [
@@ -323,5 +541,5 @@
       "mat": 2
     }
   ],
-  "notes": "2m x 1.8m L-shaped modular Indian granite kitchen platform with corner return sink and mosaic backsplash. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v9 hero rebuild: L-shaped Indian kitchen counter with black granite top, mosaic backsplash, SS sink + gooseneck tap, 2-burner gas stove with copper kettle, shuttered cabinets, and spice jars."
 }

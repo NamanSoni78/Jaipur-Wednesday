@@ -6,7 +6,7 @@
     "interior",
     "niche",
     "corner",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.44,
@@ -15,21 +15,52 @@
   ],
   "materials": [
     {
+      "name": "teak_wood",
+      "color": "#c9966b",
+      "roughness": 0.42,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.0
+      "uvScale": [
+        1.0,
+        1.2
+      ]
     },
     {
-      "tex": "interior_arch/marble_makrana_a",
-      "color": "#ffffff",
-      "roughness": 0.24,
-      "metalness": 0.0
+      "name": "plaster_corner",
+      "color": "#ece6d8",
+      "roughness": 0.78,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.0,
+        1.4
+      ]
     },
     {
-      "color": "#cfa43a",
+      "name": "brass_accent",
+      "color": "#efc65a",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.46
+    },
+    {
+      "name": "terracotta_pot",
+      "color": "#c46844",
+      "roughness": 0.78,
+      "metalness": 0.02
+    },
+    {
+      "name": "foliage_green",
+      "color": "#4d7c42",
+      "roughness": 0.72,
+      "metalness": 0.02
+    },
+    {
+      "name": "warm_flame",
+      "color": "#ffd27a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9e32",
+      "emissiveIntensity": 2.4
     }
   ],
   "variants": [
@@ -37,6 +68,9 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
+        null,
+        null,
         null,
         null
       ]
@@ -46,6 +80,9 @@
       "partColors": [
         "#7a4e32",
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -53,6 +90,9 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
+        null,
+        null,
         null,
         null
       ]
@@ -62,6 +102,9 @@
       "partColors": [
         "#528a8c",
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -69,6 +112,9 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
+        null,
+        null,
         null,
         null
       ]
@@ -80,25 +126,81 @@
       "size": [
         0.42,
         1.2,
-        0.03
+        0.028
       ],
       "pos": [
         0.0,
         0.6,
-        -0.2
+        -0.205
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        1.2,
+        0.42
+      ],
+      "pos": [
+        -0.205,
+        0.6,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        1.2,
+        0.04
+      ],
+      "pos": [
+        -0.19,
+        0.6,
+        -0.19
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.03,
+        0.035,
         1.2,
+        0.035
+      ],
+      "pos": [
+        0.195,
+        0.6,
+        -0.19
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        1.2,
+        0.035
+      ],
+      "pos": [
+        -0.19,
+        0.6,
+        0.195
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.045,
         0.42
       ],
       "pos": [
-        -0.2,
-        0.6,
+        0.0,
+        1.195,
         0.0
       ],
       "mat": 0
@@ -106,58 +208,154 @@
     {
       "op": "box",
       "size": [
-        0.36,
-        0.03,
-        0.36
+        0.42,
+        0.045,
+        0.42
       ],
       "pos": [
-        -0.02,
-        0.04,
-        -0.02
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.03,
-        0.36
-      ],
-      "pos": [
-        -0.02,
-        0.44,
-        -0.02
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.03,
-        0.36
-      ],
-      "pos": [
-        -0.02,
-        0.84,
-        -0.02
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.03,
-        0.36
-      ],
-      "pos": [
-        -0.02,
-        1.18,
-        -0.02
+        0.0,
+        0.023,
+        0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.028,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.028,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.66,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        0.028,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.96,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.365,
+        0.175
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.685,
+        0.175
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.04,
+        0.09
+      ],
+      "pos": [
+        -0.04,
+        0.72,
+        -0.04
+      ],
+      "seg": 12,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.065
+      ],
+      "pos": [
+        -0.04,
+        0.795,
+        -0.04
+      ],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.026,
+        0.04
+      ],
+      "pos": [
+        -0.02,
+        0.995,
+        -0.02
+      ],
+      "seg": 12,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "pos": [
+        -0.02,
+        1.03,
+        -0.02
+      ],
+      "seg": 8,
+      "mat": 5
     }
   ],
   "lod1": [
@@ -318,5 +516,5 @@
       "mat": 0
     }
   ],
-  "notes": "42cm x 120cm corner built-in display niche with 3 Makrana marble shelves. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v9 hero rebuild: 3-tier corner shelf niche with teak stiles, brass gallery rails, terracotta planter, and glowing brass diya."
 }

@@ -233,3 +233,21 @@ Audited all 294 `interior_arch` recipes by part count and rebuilt the **13 lowes
 - `python3 tools/objects/build_index.py`: exit 0 (294 `interior_arch` recipes indexed, zero drift)
 - `npx tsc --noEmit`: `TSC PASS` (exit 0)
 - `npm run build`: `✓ Generating static pages using 1 worker (5/5) in 1546ms`
+
+---
+
+## v9 Final Low-Part Built-in, Niche, Passthrough, Wall & Stair Polish (2026-12-13)
+
+Rebuilt the remaining **14 low-part architectural recipes** across `builtin` (6), `niche` (3), `passthrough` (2), `wall` (2), and `stair` (1) as `class:detail` with exact bbox fit, synced `partColors`, and GTA-6-grade material/silhouette articulation:
+
+- **Built-in Architectural Storage & Mezzanines (`loft_rcc_open_2m.a`, `cupboard_corner_1m.a`, `mezzanine_edge_2m.a`, `kitchen_l_corner_2m.a`, `understair_drawers_2_2m.a`, `wardrobe_sliding_2m.a`)**: RCC loft slab with teak fascia, stacked boxes, steel trunk, and warm underside LED strip; flush triangular corner teak cupboard with recessed panels and brass hardware; mezzanine balcony edge with Kota-tile deck, teak fascia apron, wrought-iron balusters, and brass finials; L-corner black granite kitchen counter with glazed backsplash, teal cabinets, and brass canisters; solid stepped RCC under-stair enclosure with 6 graduated teak drawers and brass pulls; and dual-track sliding wardrobe with teak + frosted-glass panels and overhead loft (`352 / 432 / 828 / 508 / 360 / 352` LOD0 tris).
+- **Niches, Passthroughs & Half-Height Walls (`bathroom_soap_recess.a`, `corner_shelf_niche.a`, `display_lit_1shelf.a`, `teak_frame_1_5m.a`, `kitchen_hatch_2m.a`, `half_kitchen_counter_2m.a`, `half_display_2m.a`)**: Sandstone & glazed mosaic bathroom soap recess with warm top LED and toiletries; 3-tier corner teak & brass niche with Jaipur blue pottery and books; gallery-lit single-shelf glass display niche; carved Burma teak passthrough frame with chamfered jambs and brass rosettes; Makrana-marble kitchen service hatch with louvered shutters, brass kulhads, and chai tray; bullnose black granite half-height kitchen counter; and fluted teak & brass half-height display partition with cubby LEDs (`268 / 608 / 404 / 236 / 904 / 172 / 488` LOD0 tris).
+- **Floating Teak Staircase (`flight_6step_floating_teak.a`)**: Central black steel spine supporting 6 floating Burma teak treads with brass anti-slip nosing strips and a sloped teak-and-steel handrail (`336` LOD0 tris).
+- **Two-Pass Native Vision Loop (32 frames inspected: `w4-1019.png`–`w4-1050.png`)**: Initial 28-frame capture passed 12/14 recipes (24 frames) and caught 2 honest FAILs (4 frames): (1) `mezzanine_edge_2m.a` had minor front-corner z-fighting between the plaster slab and teak fascia apron (fixed by recessing the plaster slab to `z=-0.015`, depth `0.99m`); (2) `flight_6step_floating_teak.a` had `rot=[-32.7, 0, 0]` tilting the spine and handrail opposite to the step slope (fixed to `+32.7°` with aligned steel posts). Both were re-captured and verified PASS in native vision (14 curated PNGs rotated into `research/qa/part4-w4/`, maintaining 60 PNGs total and **1,050 total inspected frames** in `fleet/part4/w4/vision-ledger.jsonl`).
+
+### v9 Final CLI Gate Outputs
+- `npm run objects:qa -- --category interior_arch`: `294 recipes — PASS (0 errors), 0 warning(s)`
+- `npm run tex:qa -- --category interior_arch`: `Summary: 50 file(s), 0 errors, 29 warning(s)`
+- `python3 tools/objects/build_index.py`: exit 0 (294 `interior_arch` recipes indexed, zero drift)
+- `npx tsc --noEmit`: exit 0
+- `npm run build`: `✓ Compiled successfully in 589ms` / `✓ Generating static pages using 1 worker (5/5) in 285ms`
