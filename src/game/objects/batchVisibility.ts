@@ -20,11 +20,12 @@ export class BatchVisibility {
 
   constructor(private readonly state: Visibility) {}
 
-  add(batch: THREE.BatchedMesh, spheres: Float32Array) {
+  add(batch: THREE.BatchedMesh, spheres: Float32Array, ids?: Uint16Array) {
     const id = this.vacant.pop() ?? this.slots.length;
     this.slots[id] = batch;
     this.state.add(id, spheres);
     batch.userData.cullId = id;
+    batch.userData.lodIds = ids;
     batch.userData.visibleCount = spheres.length / 5;
     this.visible += spheres.length / 5;
     this.count += spheres.length / 5;
@@ -40,6 +41,7 @@ export class BatchVisibility {
     this.visible -= batch.userData.visibleCount;
     this.count -= batch.instanceCount;
     delete batch.userData.cullId;
+    delete batch.userData.lodIds;
   }
 
   update(camera: THREE.PerspectiveCamera, bias: number) {
@@ -73,11 +75,21 @@ export class BatchVisibility {
       const changes = this.state.changes();
       for (let i = 0; i < changes.length; i++) {
         const v = changes[i],
-          on = v >>> 31;
-        const batch = this.slots[(v >>> 16) & 0x7fff];
-        batch.setVisibleAt(v & 0xffff, on === 1);
-        this.visible += on * 2 - 1;
-        batch.userData.visibleCount += on * 2 - 1;
+          lod = v >>> 30,
+          instance = v & 0xffff;
+        const batch = this.slots[(v >>> 16) & 0x3fff];
+        const ids = batch.userData.lodIds as Uint16Array | undefined;
+        const show = lod !== 3;
+        if (show && ids) {
+          const id = ids[3 * instance + lod];
+          if (batch.getGeometryIdAt(instance) !== id) batch.setGeometryIdAt(instance, id);
+        }
+        if (batch.getVisibleAt(instance) !== show) {
+          batch.setVisibleAt(instance, show);
+          const delta = show ? 1 : -1;
+          this.visible += delta;
+          batch.userData.visibleCount += delta;
+        }
       }
     }
     this.lastMs = performance.now() - started;

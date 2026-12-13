@@ -23,7 +23,12 @@ import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
 import { sourceGeometry, SourceCatalog } from "./sourceCity";
 import { Part2TextureArray, type Part2Bucket } from "./part2Atlas";
-import { Part2BakePool, type BakedChunkResult, type WorkerRecipeMeta } from "./part2Worker";
+import {
+  Part2BakePool,
+  type BakedChunkResult,
+  type BakedLayerChunk,
+  type WorkerRecipeMeta,
+} from "./part2Worker";
 
 const PART2_URL = "/world/part2";
 /** a missing/hung zones.json may hold chunk dispatch at most this long (ms) */
@@ -423,6 +428,58 @@ function layerForRecipe(recipe: PlaceableRecipe): Part2LayerKey {
 
 /* --------------------- merged recipe geometry cache --------------------- */
 
+// The transport contract partitions dense layers into quadrants. With
+// instance-level visibility we can share each recipe's geometry across those
+// quadrants. Keep matrix spans as views into the original worker buffer.
+function coalesceLayers(chunk: BakedChunkResult): BakedChunkResult {
+  const layers: BakedLayerChunk[] = [];
+  const order = ["roads", "buildings", "trees", "lights"] as const;
+  for (const key of order) {
+    const parts = chunk.layers.filter((l) => l.layer === key);
+    if (!parts.length) continue;
+    if (parts.length === 1) {
+      layers.push(parts[0]);
+      continue;
+    }
+    const sphere = new THREE.Sphere();
+    const other = new THREE.Sphere();
+    const byRecipe = new Map<string, BakedLayerChunk["groups"]>();
+    let totalInstances = 0;
+    for (const part of parts) {
+      other.center.fromArray(part.sphere);
+      other.radius = part.sphere[3];
+      sphere.union(other);
+      totalInstances += part.totalInstances;
+      for (const group of part.groups) {
+        const same = byRecipe.get(group.recipeId);
+        if (same) same.push(group);
+        else byRecipe.set(group.recipeId, [group]);
+      }
+    }
+    const groups: BakedLayerChunk["groups"] = [];
+    for (const spans of byRecipe.values()) groups.push(...spans);
+    const { x, y, z } = sphere.center;
+    layers.push({ layer: key, quadrant: -1, totalInstances, groups, sphere: [x, y, z, sphere.radius] });
+  }
+  return { ...chunk, layers };
+}
+
+// Preserve the full precision delivery format. Quantize only the GPU copy
+// after the interpreter/parity boundary. SNORM8 maps directly to [-1,1]
+// and only the normal direction is needed after the normal-matrix transform.
+function gpuGeometry(g: THREE.BufferGeometry) {
+  const attr = g.getAttribute("normal");
+  if (attr && !attr.normalized) {
+    const src = attr.array;
+    const dst = new Int8Array(src.length);
+    for (let i = 0; i < src.length; i++) {
+      dst[i] = Math.round(127 * Math.max(-1, Math.min(1, src[i])));
+    }
+    g.setAttribute("normal", new THREE.BufferAttribute(dst, 3, true));
+  }
+  return g;
+}
+
 interface CachedRecipeGeo {
   key: string;
   recipeId: string;
@@ -432,6 +489,7 @@ interface CachedRecipeGeo {
   /** distinct texture ids referenced by this recipe (for atlas ref-counting) */
   texIds: string[];
   bbox: readonly number[];
+  lower?: [Buckets | undefined, Buckets | undefined];
 }
 
 interface ActiveBucketGroup {
@@ -442,6 +500,10 @@ interface ActiveBucketGroup {
   matrices: Float32Array;
   colors: Float32Array;
   geoId: number;
+  mid?: THREE.BufferGeometry;
+  far?: THREE.BufferGeometry;
+  midId: number;
+  farId: number;
 }
 
 /** Stateful incremental BatchedMesh builder so dense layers never exceed 5 ms */
@@ -454,6 +516,7 @@ interface ActiveBucketBuild {
   groupIdx: number;
   instIdx: number;
   spheres?: Float32Array;
+  lodIds?: Uint16Array;
   retainedTexIds: string[];
   sphere: [number, number, number, number];
   /** cursor position in layerData.groups after this sub-batch completes */
@@ -462,6 +525,7 @@ interface ActiveBucketBuild {
 }
 
 interface PendingUpload {
+  done?: () => void;
   parent: THREE.Object3D;
   key: string;
   i: number;
@@ -473,6 +537,8 @@ interface PendingUpload {
   baked: BakedChunkResult;
   prepared: Map<string, CachedRecipeGeo>;
   delivered: Map<string, Buckets>;
+  mid?: Map<string, Buckets>;
+  far?: Map<string, Buckets>;
   /** Phase 1: incremental recipe prep cursor */
   prepLayerIdx: number;
   prepGroupIdx: number;
@@ -733,7 +799,13 @@ export class Part2Loader {
    * Enqueues a chunk's handmade BatchedMeshes for frame-budgeted upload once
    * its placement fetch + off-thread worker matrix bake completes.
    */
-  async attachChunkGroup(parent: THREE.Object3D, i: number, j: number, ring: Part2Ring): Promise<boolean> {
+  async attachChunkGroup(
+    parent: THREE.Object3D,
+    i: number,
+    j: number,
+    ring: Part2Ring,
+    done?: () => void,
+  ): Promise<boolean> {
     if (!part2Settings.enabled || this.disposed) return false;
     this.debug.pendingBuilds++;
     try {
@@ -744,6 +816,7 @@ export class Part2Loader {
       const lod = this.lodForRing(ring);
       let recipes = entry.recipes;
       let delivered = new Map<string, Buckets>();
+      let mid: Map<string, Buckets> | undefined, far: Map<string, Buckets> | undefined;
       const prepared = new Map<string, CachedRecipeGeo>();
       if (this.packed && recipes === this.packed.recipes) {
         const missing = new Map<string, PackedRecipe>();
@@ -757,10 +830,28 @@ export class Part2Loader {
         if (missing.size) {
           try {
             delivered = await this.packed.meshes([...missing.values()], lod);
+            if (lod < 2 && !this.disposed && parent.parent) {
+              // Skip additional buffers for already tiny meshes. Store just
+              // one instance transform and swap geometry IDs on LOD changes.
+              const complex: PackedRecipe[] = [];
+              for (const [id, buckets] of delivered) {
+                const r = missing.get(id)!;
+                if (r.category !== "roads" && BUCKETS.some((b) => (buckets[b]?.index?.count ?? 0) > 126)) {
+                  complex.push(r);
+                }
+              }
+              if (complex.length) {
+                [mid, far] = await Promise.all([
+                  lod === 0 ? this.packed.meshes(complex, 1) : undefined,
+                  this.packed.meshes(complex, 2),
+                ]);
+              }
+            }
           } catch (e) {
             if (this.disposed || !parent.parent) return false;
             console.warn("[JW] source geometry fallback", e);
             this.debug.fallbacks++;
+            delivered.clear();
             await objectLibrary.loadIndex();
             const sources = new Map<string, RenderRecipe>();
             await Promise.all(
@@ -774,6 +865,7 @@ export class Part2Loader {
       const cx = CHUNK_ORIGIN_M + (i + 0.5) * CHUNK_SIZE_M;
       const cz = CHUNK_ORIGIN_M + (j + 0.5) * CHUNK_SIZE_M;
       this.uploadQueue.push({
+        done,
         parent,
         key: part2ChunkKey(i, j),
         i,
@@ -793,6 +885,8 @@ export class Part2Loader {
         recipes,
         prepared,
         delivered,
+        mid,
+        far,
         emitters: entry.emitters,
       });
       this.debug.uploadQueueDepth = this.uploadQueue.length;
@@ -825,6 +919,7 @@ export class Part2Loader {
       if (!q.parent.parent) {
         if (q.activeBuild) this.abortActiveBuild(q.activeBuild);
         this.uploadQueue.splice(idx, 1);
+        q.done?.();
       }
     }
     if (this.uploadQueue.length === 0) return -1;
@@ -913,6 +1008,9 @@ export class Part2Loader {
             const recipe = job.recipes.get(grp.recipeId);
             if (recipe) {
               const geo = this.prepareGeo(recipe, job.lod, job.delivered.get(recipe.id));
+              if (job.mid?.has(recipe.id) || job.far?.has(recipe.id)) {
+                geo.lower = [job.mid?.get(recipe.id), job.far?.get(recipe.id)];
+              }
               job.prepared.set(recipe.id, geo);
             }
           }
@@ -991,6 +1089,7 @@ export class Part2Loader {
         if (job.ring === 1 && job.emitters.length > 0) {
           job.parent.userData.part2Lights = job.emitters;
         }
+        job.done?.();
       } else {
         break;
       }
@@ -1053,8 +1152,17 @@ export class Part2Loader {
         continue;
       }
 
-      const vCount = posAttr.count;
-      const iCount = idxAttr.count;
+      const lower = geoEntry.lower;
+      let mid = lower?.[0]?.[bucket];
+      let far = lower?.[1]?.[bucket];
+      // Some recipes repeat the exact near op list in one of their LODs.
+      if ((mid?.index?.count ?? Infinity) >= idxAttr.count) mid = undefined;
+      if ((far?.index?.count ?? Infinity) >= (mid?.index?.count ?? idxAttr.count)) far = undefined;
+      const reuse = groups.length && groups[groups.length - 1].geo === geo;
+      const vCount = reuse
+        ? 0
+        : posAttr.count + (mid?.attributes.position.count ?? 0) + (far?.attributes.position.count ?? 0);
+      const iCount = reuse ? 0 : idxAttr.count + (mid?.index?.count ?? 0) + (far?.index?.count ?? 0);
       const remainingInGroup = grp.count - gInstOff;
       if (remainingInGroup <= 0) {
         gIdx++;
@@ -1087,6 +1195,10 @@ export class Part2Loader {
         matrices: grp.matrices,
         colors: grp.colors,
         geoId: -1,
+        mid,
+        far,
+        midId: -1,
+        farId: -1,
       });
 
       gInstOff += take;
@@ -1118,6 +1230,7 @@ export class Part2Loader {
       groupIdx: 0,
       instIdx: 0,
       spheres: this.packed?.visibility ? new Float32Array(maxInstances * 5) : undefined,
+      lodIds: groups.some((g) => g.mid || g.far) ? new Uint16Array(maxInstances * 3) : undefined,
       retainedTexIds: [],
       sphere: layerData.sphere,
       nextGroupOffset: gIdx,
@@ -1134,8 +1247,16 @@ export class Part2Loader {
     const bm = ab.bm;
     while (ab.groupIdx < ab.groups.length) {
       const ag = ab.groups[ab.groupIdx];
+      if (ag.geoId === -1 && ab.groupIdx > 0 && ag.geo === ab.groups[ab.groupIdx - 1].geo) {
+        const previous = ab.groups[ab.groupIdx - 1];
+        ag.geoId = previous.geoId;
+        ag.midId = previous.midId;
+        ag.farId = previous.farId;
+      }
       if (ag.geoId === -1) {
-        ag.geoId = bm.addGeometry(ag.geo);
+        ag.geoId = bm.addGeometry(gpuGeometry(ag.geo));
+        ag.midId = ag.mid ? bm.addGeometry(gpuGeometry(ag.mid)) : ag.geoId;
+        ag.farId = ag.far ? bm.addGeometry(gpuGeometry(ag.far)) : ag.midId;
         for (const tid of ag.geoEntry.texIds) {
           this.atlas.acquireLayer(tid, true);
           ab.retainedTexIds.push(tid);
@@ -1148,6 +1269,12 @@ export class Part2Loader {
         const instId = bm.addInstance(ag.geoId);
         _tmpMat4.fromArray(ag.matrices, srcIdx * 16);
         bm.setMatrixAt(instId, _tmpMat4);
+        if (ab.lodIds) {
+          const k = instId * 3;
+          ab.lodIds[k] = ag.geoId;
+          ab.lodIds[k + 1] = ag.midId;
+          ab.lodIds[k + 2] = ag.farId;
+        }
         if (ab.spheres) {
           const m = _tmpMat4.elements;
           const box = ag.geoEntry.bbox;
@@ -1184,12 +1311,32 @@ export class Part2Loader {
     const bm = ab.bm;
     const [sx, sy, sz, sr] = ab.sphere;
     const sphere = new THREE.Sphere(new THREE.Vector3(sx, sy, sz), sr);
+    if (ab.spheres) {
+      const v = ab.spheres;
+      let x0 = Infinity,
+        y0 = Infinity,
+        z0 = Infinity,
+        x1 = -Infinity,
+        y1 = -Infinity,
+        z1 = -Infinity;
+      for (let j = 0; j < v.length; j += 5) {
+        const r = v[j + 3];
+        x0 = Math.min(x0, v[j] - r);
+        y0 = Math.min(y0, v[j + 1] - r);
+        z0 = Math.min(z0, v[j + 2] - r);
+        x1 = Math.max(x1, v[j] + r);
+        y1 = Math.max(y1, v[j + 1] + r);
+        z1 = Math.max(z1, v[j + 2] + r);
+      }
+      sphere.center.set((x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5);
+      sphere.radius = 0.5 * Math.hypot(x1 - x0, y1 - y0, z1 - z0);
+    }
     bm.boundingSphere = sphere;
     bm.geometry.boundingSphere = sphere.clone();
 
     bm.userData.layer = ab.layer;
     bm.userData.part2 = true;
-    if (ab.spheres) this.packed?.visibility?.add(bm, ab.spheres);
+    if (ab.spheres) this.packed?.visibility?.add(bm, ab.spheres, ab.lodIds);
     bm.userData.part2TexIds = ab.retainedTexIds;
 
     if (ab.bucket === "cutout") {
@@ -1352,7 +1499,7 @@ export class Part2Loader {
     for (let k = 0; k < this.bakeSamples.length; k++) sum += this.bakeSamples[k];
     this.debug.workerBakeAvgMs = Math.round((sum / this.bakeSamples.length) * 100) / 100;
     const emitters = this.extractChunkLights(baked, recipes);
-    const entry = { baked, recipes, emitters };
+    const entry = { baked: this.packed?.visibility ? coalesceLayers(baked) : baked, recipes, emitters };
     this.bakedCache.set(baked.key, entry);
     if (this.bakedCache.size > PLACEMENT_CACHE_MAX) {
       const oldest = this.bakedCache.keys().next().value;
@@ -1399,6 +1546,8 @@ export class Part2Loader {
     for (const [k, entry] of this.geoCache) {
       if (this.geoCache.size <= this.quality.geoCacheMax) break;
       for (const g of Object.values(entry.buckets)) g?.dispose();
+      if (entry.lower)
+        for (const level of entry.lower) if (level) for (const g of Object.values(level)) g?.dispose();
       this.geoCache.delete(k);
       this.debug.geoCacheEvictions++;
     }
@@ -1465,6 +1614,8 @@ export class Part2Loader {
     this.uploadQueue.length = 0;
     for (const entry of this.geoCache.values()) {
       for (const g of Object.values(entry.buckets)) g?.dispose();
+      if (entry.lower)
+        for (const level of entry.lower) if (level) for (const g of Object.values(level)) g?.dispose();
     }
     this.geoCache.clear();
     this.bakedCache.clear();
