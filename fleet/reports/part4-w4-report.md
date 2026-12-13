@@ -291,3 +291,16 @@ Rebuilt the remaining **14 low-part architectural recipes** across `builtin` (6)
   - **Ceilings (4)**: `kadi_patia_2m.a`, `kadi_patia_3m.a` (authentic Jaipur *kadi-patia* exposed timber joists + stone patia soffit); `teak_rafters_2m.a`, `teak_rafters_3m.a` (plaster ceiling slabs with exposed dark teak rafters and perimeter cornice framing).
 - **Vision QA**: 56 new frames captured & inspected across 7 contact sheets (`w4-1161.png`–`w4-1216.png`) — **28/28 PASS** (`day` + `night` for the 3 emissive cove panels; `day` + `golden` for the other 25).
 - **Cumulative totals**: **294/294** recipes covered, **1,216 inspected frames** in `fleet/part4/w4/vision-ledger.jsonl`, **60 curated PNGs** (≤125 KB each) in `research/qa/part4-w4/`.
+
+---
+
+## v13 Quality Push — 28 Remaining High-Visibility `class:default` Builtin / Stair / Trim / Ceiling / Wall Recipes Upgraded to `class:detail`
+
+- **Scope rebuilt (28 recipes, bboxes strictly preserved ±0 cm)**:
+  - **Builtin (1 — last remaining default builtin)**: `kitchen_overhead_cabinet_1_8m.a` (warm Burma teak carcass, 4 framed glass-inset doors, stepped crown cornice, brass pulls, balanced warm under-cabinet LED verified at NIGHT).
+  - **Stairs (6 — last remaining default stairs)**: `flight_3step_kota.a`, `flight_3step_marble.a`, `flight_6step_kota.a`, `flight_6step_marble.a`, `flight_6step_red_oxide.a`, `flight_6step_terrazzo.a` (overhanging bullnose treads in Kota green, Makrana marble, red-oxide glaze, and mosaic terrazzo; plaster risers, anti-slip nosings, solid masonry backing, dark cheek skirting).
+  - **Trim (1 — last remaining default architrave)**: `architrave_fluted_1_2m.a` (fluted teak jambs, dentil cornice header, stepped plinth blocks).
+  - **Ceilings (15)**: `baffle_linear_2m.a`, `pop_cove_corner_1m.a`, `pop_cove_strip_3m.a`, `pop_tray_cove_2m.a`, `pop_tray_cove_3m.a` (all 5 emissive ceilings verified at NIGHT for balanced warm cove glow); `bamboo_chatai_2m.a`, `bamboo_chatai_3m.a` (woven bamboo herringbone panels with teak battens); `grid_acoustic_1m.a`, `grid_acoustic_2m.a`, `grid_acoustic_3m.a` (suspended T-bar mineral-fiber grids); `pop_teak_rafters_3m.a`; `sheet_cement_2m.a`, `sheet_cement_3m.a`, `sheet_gi_2m.a`, `sheet_gi_3m.a` (corrugated fiber-cement and galvanized iron sheets with MS purlins and fasteners).
+  - **Walls (5)**: `painted_brick_1m.a`, `painted_brick_2m.a` (mortar-course brick relief, teak dado rail, vertical conduit & switchboard, skirting, cornice); `plaster_oldcity_2m.a` (Jaipur old-city lime-plaster wall with recessed *ala* niche, wooden shelf, shuttered niche, skirting, cornice); `plaster_corner_l.a`, `plaster_junction_t.a` (wrap-around L-corner and T-junction walls with skirting, dado rail, switchboard plate, and cornice).
+- **Vision QA**: 56 new frames captured & inspected across 7 contact sheets (`w4-1217.png`–`w4-1272.png`) — **28/28 PASS** (`day` + `night` for the 6 emissive recipes; `day` + `golden` for the other 22).
+- **Cumulative totals**: **294/294** recipes covered, **1,272 inspected frames** in `fleet/part4/w4/vision-ledger.jsonl`, **60 curated PNGs** (max 120.6 KB ≤ 200 KB) in `research/qa/part4-w4/`.
