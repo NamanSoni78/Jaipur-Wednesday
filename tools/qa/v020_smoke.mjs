@@ -64,7 +64,10 @@ for (const s of SHOTS) {
     )
       consoleErrors.push(text.slice(0, 1600));
   });
-  page.on("pageerror", (e) => pageErrors.push(String(e).slice(0, 500)));
+  page.on("pageerror", (e) => {
+    if (process.env.VERBOSE && !pageErrors.length) console.error(String(e).slice(0, 500));
+    pageErrors.push(String(e).slice(0, 500));
+  });
   page.on("crash", () => pageErrors.push("Renderer crashed"));
   const heartbeat =
     process.env.VERBOSE &&

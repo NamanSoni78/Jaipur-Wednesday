@@ -1016,6 +1016,12 @@ export class Part2Loader {
               const geo = this.prepareGeo(recipe, job.lod, job.delivered.get(recipe.id));
               if (job.mid?.has(recipe.id) || job.far?.has(recipe.id)) {
                 geo.lower = [job.mid?.get(recipe.id), job.far?.get(recipe.id)];
+                // Every LOD shares the BatchedMesh vertex layout.
+                for (const level of geo.lower) if (level) {
+                  for (const g of Object.values(level)) if (g && !g.hasAttribute("aPane")) {
+                    this.atlas.styles.preparePanes(g);
+                  }
+                }
               }
               job.prepared.set(recipe.id, geo);
             }
