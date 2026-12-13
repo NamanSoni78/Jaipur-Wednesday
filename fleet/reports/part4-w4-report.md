@@ -167,3 +167,29 @@ Route (app)
 
 BUILD_EXIT:0
 ```
+
+---
+
+## v6 True GTA-6 Sculpted Geometry & Weathering Overhaul (Native Vision Audit Loop)
+
+Following an additional visual critique against the GTA-6 bar, 12 high-visibility renders were audited pixel-by-pixel, exposing 8 subtle visual defects (`w4-0943`–`w4-0950`) that automated QA had missed (spandrel air gap on `passthrough.arched_wall_2m.a`, 3×2 blotch grid tiling in `plaster_damp_a.png`, stair-step blocky `wooden_todaa_pair.a`, plain posts/planks on pilasters/beams, chunky flat arch frame on `niche.aala_mandir_arched.a`, plain wedge winders, and a flat dark cabinet on `builtin.mandir_wall_unit_grand.a`).
+
+### What Was Rebuilt in v6
+1. **11 Toroidal-Periodic 128×128 Textures** (zero repeating blotch grids, baked directional sunlight micro-relief): `plaster_damp_a.png`, `plaster_interior_a.png`, `marble_makrana_a.png`, `sandstone_carved_a.png`, `teak_polished_a.png`, `teak_weathered_a.png`, `wood_beam_old_a.png`, `kota_green_a.png`, `kota_blue_a.png`, `mandir_backdrop_a.png` (ornate maroon-and-gold 16/12-petal lotus mandala + filigree border), and `brass_aged_a.png` (hammered antique brass).
+2. **35 Recipes Sculpted Across 8 Sub-Families**:
+   - `builtin.mandir_wall_unit_grand.a` (`class:hero`, 2,360 tris): rebuilt from scratch with recessed toe-kick, 3 shaker-beveled Burma teak doors with brass knobs, overhanging Makrana marble puja counter, 4 turned jharokha pillars, cusped Mughal toran arch + 3 hanging brass bells, twin glowing pedestal diyas + warm cove lights, lotus mandala sanctum backdrop, and 3-tier upward-tapering Rajput shikhara dome crown with brass kalash + twin flanking chhatris. (First v6 vision check `w4-0951` caught an inverted shikhara drum `cyl` taper; fixed to `[0.12, 0.22, 0.16]` and re-verified PASS in `w4-0952`/`w4-0953`.)
+   - All 8 arched `arch` recipes (`double_arcade_3m.a` 924 tris, `mughal_cusped_3m.a` 856 tris, etc.): added 3D protruding curved sandstone archivolts hugging exact arch/cusp curves, 3D spandrel lotus medallions + brass bosses, 3D dentil cornice brackets, and recessed carved pier panels.
+   - `passthrough.arched_wall_2m.a` (`class:detail`, 600 tris): watertight flush `op:raw` spandrel (`x=[-0.60,0]`, `z=±0.08`, zero gap/z-step), 3D curved sandstone archivolt, keystone, jamb pilasters, and 2-tier marble serving sill with corbels.
+   - `niche.aala_mandir_arched.a` (`class:detail`, 788 tris): 3D curved marble archivolt, fluted colonnettes with brass capitals/plinths, hanging brass temple bell, twin glowing diyas, and lotus mandala backdrop.
+   - `junction.wooden_todaa_pair.a` (`class:detail`, 388 tris): graceful beveled S-scroll `extrude` Rajput todaa arms, turned lotus-bud pendant drops with finials, molded bolster cap, and brass rosette bosses.
+   - All 9 `pilaster` recipes (`class:detail`, 208 tris): 3-stepped beveled plinths, twin fluted vertical shaft ribs, carved central panel + brass boss, and flared 3-tier Rajput corbelled bracket capitals.
+   - All 9 `beam` recipes (`class:detail`, 256–300 tris): 2-tier stepped soffit moldings, top ceiling flange, recessed carved side coffer panels + brass bosses, and bolted brass/iron end-strap brackets with rivets.
+   - All 5 `stair.winder_*` recipes (`class:detail`, 344–440 tris): beveled overhanging bullnose `extrude` treads + turned central newel post with brass collar rings and brass finial sphere.
+
+### v6 Final Verification
+- **Vision Ledger**: 964 total inspected frames (`w4-0952`–`w4-0964` all PASS in `research/qa/part4-w4/`, 60 PNGs total, max 194.9 KB, 0 unmatched).
+- **`npm run objects:qa -- --category interior_arch`**: `294 recipes — PASS (0 errors), 0 warning(s)`
+- **`npm run tex:qa -- --category interior_arch`**: `Summary: 50 file(s), 0 errors, 29 warning(s)`
+- **`python3 tools/objects/build_index.py`**: exit 0
+- **`npx tsc --noEmit`**: PASS (0 errors)
+- **`npm run build`**: `✓ Compiled successfully in 618ms`

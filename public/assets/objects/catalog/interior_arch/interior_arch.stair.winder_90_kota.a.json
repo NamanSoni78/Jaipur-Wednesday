@@ -9,7 +9,7 @@
     "structural",
     "corner",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.22,
@@ -28,6 +28,12 @@
       "color": "#ece6d8",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/brass_aged_a",
+      "color": "#e5be5c",
+      "roughness": 0.34,
+      "metalness": 0.84
     }
   ],
   "variants": [
@@ -35,6 +41,7 @@
       "name": "natural",
       "partColors": [
         "#ffffff",
+        null,
         null
       ]
     },
@@ -42,6 +49,7 @@
       "name": "warm_aged",
       "partColors": [
         "#e6dcc8",
+        null,
         null
       ]
     },
@@ -49,6 +57,7 @@
       "name": "dusty_worn",
       "partColors": [
         "#cfc9be",
+        null,
         null
       ]
     }
@@ -130,7 +139,8 @@
           0.5,
           0.6167
         ]
-      }
+      },
+      "bevel": true
     },
     {
       "op": "extrude",
@@ -216,7 +226,8 @@
           0.5,
           0.7583
         ]
-      }
+      },
+      "bevel": true
     },
     {
       "op": "extrude",
@@ -294,7 +305,66 @@
           0.5,
           0.9
         ]
-      }
+      },
+      "bevel": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.058,
+        0.45
+      ],
+      "pos": [
+        -0.53,
+        0.225,
+        0.53
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.04
+      ],
+      "pos": [
+        -0.53,
+        0.02,
+        0.53
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.066,
+        0.066,
+        0.032
+      ],
+      "pos": [
+        -0.53,
+        0.4,
+        0.53
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.048
+      ],
+      "pos": [
+        -0.53,
+        0.475,
+        0.53
+      ],
+      "seg": 8,
+      "mat": 2
     }
   ],
   "lod1": [
@@ -421,7 +491,8 @@
           0.5,
           0.7583
         ]
-      }
+      },
+      "bevel": true
     },
     {
       "op": "extrude",

@@ -27,6 +27,12 @@
       "color": "#ece6d8",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "tex": "interior_arch/brass_aged_a",
+      "color": "#e5be5c",
+      "roughness": 0.34,
+      "metalness": 0.84
     }
   ],
   "variants": [
@@ -34,6 +40,7 @@
       "name": "natural",
       "partColors": [
         "#ffffff",
+        null,
         null
       ]
     },
@@ -41,6 +48,7 @@
       "name": "warm_aged",
       "partColors": [
         "#e6dcc8",
+        null,
         null
       ]
     },
@@ -48,6 +56,7 @@
       "name": "dusty_worn",
       "partColors": [
         "#cfc9be",
+        null,
         null
       ]
     }
@@ -129,7 +138,8 @@
           0.0,
           0.6167
         ]
-      }
+      },
+      "bevel": true
     },
     {
       "op": "extrude",
@@ -215,7 +225,8 @@
           0.0,
           0.7583
         ]
-      }
+      },
+      "bevel": true
     },
     {
       "op": "extrude",
@@ -293,7 +304,8 @@
           0.575,
           0.9
         ]
-      }
+      },
+      "bevel": true
     },
     {
       "op": "extrude",
@@ -371,7 +383,8 @@
           0.0,
           0.0417
         ]
-      }
+      },
+      "bevel": true
     },
     {
       "op": "extrude",
@@ -457,7 +470,8 @@
           0.0,
           0.1833
         ]
-      }
+      },
+      "bevel": true
     },
     {
       "op": "extrude",
@@ -535,7 +549,66 @@
           0.0,
           0.325
         ]
-      }
+      },
+      "bevel": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.052,
+        0.058,
+        0.96
+      ],
+      "pos": [
+        0.0,
+        0.48,
+        0.54
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.068,
+        0.068,
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.54
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.066,
+        0.066,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.91,
+        0.54
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.048
+      ],
+      "pos": [
+        0.0,
+        0.985,
+        0.54
+      ],
+      "seg": 8,
+      "mat": 2
     }
   ],
   "lod1": [
