@@ -122,3 +122,26 @@ TSC_OK (0 errors)
 - **6 Round-2 fix verifications**: `fix_exhaust.*`, `fix_sill.kota.*`, `fix_casement.teak_double_open*`, `fix_shutter.batten.double_open*`
 - **10 V4 batch-16 family sheets**: `v4_*__batch16_golden.png`
 - **8 V5 in-situ context scenes**: `v5_ctx_*.png` (day, golden, and night)
+
+---
+
+## 8) Pass-3 True GTA-6 Sunlit PBR & Geometry Overhaul (Full-Res Vision Verified)
+
+Following a full-resolution (`1280×800`) native-vision audit of the Pass-2 heroes, Pass-3 eliminated the remaining lighting and geometry defects across all **360 recipes** and **57 textures**:
+
+1. **Eliminated Three.js Double-Darkening Without HDRI EnvMap**:
+   - Lifted all 57 textures in `public/assets/objects/tex/windows/*.png` to sunlit, high-value PBR albedo (darkest texture raised from luma `84.8` → `149.1`).
+   - Capped `metalness` at `≤ 0.18` on iron/steel/painted-metal/grills/shutters/exhausts/ACs and `≤ 0.24` on bright aluminum/brass across all 360 recipes, and lifted base + all `variants[i].partColors` to sunlit Jaipur luminance floors.
+   - Replaced dark `samples/rust_metal_a` on AC rear casings, exhausts, and lintels with sunlit `windows/*` textures; lifted jharokha `slate_kota_a` canopy roofs so zero roofs render black.
+2. **Rebuilt 3 Hero 128×128 Textures**:
+   - `glass_tinted_dusty_a.png`: bright cerulean sky-to-gold reflective gradient with diagonal sun-reflection bands (`color: #f0f9ff`, `roughness: 0.10`, `opacity: 0.80`).
+   - `planter_foliage_cutout.png`: vibrant sunlit emerald/lime foliage bursting with glowing marigolds and rani-magenta bougainvillea (`color: #ffffff`).
+   - `ac_front_louver_a.png`: crisp sunlit cream louver grille with clean control-panel recess (removed duplicate painted dials so 3D octagon dials sit cleanly).
+3. **Resolved 4 Family-Wide Geometry Artifacts**:
+   - `shutter.*` (open/half): removed floating Pass-2 wide rain hood and floating outer-wing hinge boxes.
+   - `lintel.*` (concrete/plaster): harmonized cornice/keystone/dentil trim to sunlit cream limestone and removed overlapping end blocks.
+   - `planter.*`: removed flat front-face sticker box; replaced rigid equal-height plane row with 5 varied-height, varied-angle lush organic foliage tufts.
+   - `sliding.*`: removed floating Pass-2 center blocks sitting in the middle of the glass panes while preserving real stile handles.
+4. **Updated Vision Ledger & Technical Gates**:
+   - Appended 24 full-resolution Pass-3 verified frames (18 golden family heroes, 4 `batch=16` golden sheets, 2 night emissives) → **954 total ledger entries / 952 distinct frames** (`fleet/part4/w3/vision-ledger.jsonl`), with 25 new Pass-3 curated PNGs in `research/qa/part4-w3/` (all ≤ 195 KB).
+   - Re-verified all 5 hard technical gates: `qa_objects.py` (`360 PASS, 0 errors, 0 warnings`), `qa_textures.py` (`57 files, 0 errors`), `build_index.py` (0 drift), `npx tsc --noEmit` (0 errors), `npm run build` (clean production build).
