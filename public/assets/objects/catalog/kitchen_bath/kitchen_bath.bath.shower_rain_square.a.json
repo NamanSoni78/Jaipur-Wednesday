@@ -17,10 +17,10 @@
   ],
   "materials": [
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -218,5 +218,28 @@
       "mat": 1
     }
   ],
-  "notes": "Modern 20cm square chrome rain shower head on horizontal square wall arm."
+  "notes": "Modern 20cm square chrome rain shower head on horizontal square wall arm.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#f2f6fa",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null
+      ]
+    }
+  ]
 }

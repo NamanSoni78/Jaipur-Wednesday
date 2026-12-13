@@ -19,57 +19,66 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#cfd4da",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/spice_masala_a",
       "color": "#e8b620",
       "roughness": 0.92,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/spice_masala_a",
       "color": "#b8281c",
       "roughness": 0.92,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/spice_masala_a",
       "color": "#b08c48",
       "roughness": 0.92,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/spice_masala_a",
       "color": "#7c5e3a",
       "roughness": 0.92,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/spice_masala_a",
       "color": "#322620",
       "roughness": 0.92,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/spice_masala_a",
       "color": "#6b432a",
       "roughness": 0.92,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/spice_masala_a",
       "color": "#c99f46",
       "roughness": 0.92,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     }
   ],
   "parts": [
@@ -614,5 +623,49 @@
       "capped": false
     }
   ],
-  "notes": "Open 22cm steel masala dabba revealing 7 inner spice katoris (haldi, mirchi, dhaniya, jeera, rai, garam masala, methi), tiny spoon, and lid resting alongside."
+  "notes": "Open 22cm steel masala dabba revealing 7 inner spice katoris (haldi, mirchi, dhaniya, jeera, rai, garam masala, methi), tiny spoon, and lid resting alongside.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

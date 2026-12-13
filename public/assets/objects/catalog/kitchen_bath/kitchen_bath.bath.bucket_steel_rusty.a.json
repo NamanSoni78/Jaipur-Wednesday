@@ -21,13 +21,15 @@
       "tex": "samples/rust_metal_a",
       "color": "#b8805c",
       "roughness": 0.82,
-      "metalness": 0.45
+      "metalness": 0.45,
+      "side": "double"
     },
     {
       "tex": "samples/rust_metal_a",
       "color": "#8c5c3e",
       "roughness": 0.82,
-      "metalness": 0.45
+      "metalness": 0.45,
+      "side": "double"
     }
   ],
   "parts": [
@@ -194,5 +196,28 @@
       "seg": 4
     }
   ],
-  "notes": "Weathered, rusted old galvanized metal balti bucket for slums, courtyards, and construction corners."
+  "notes": "Weathered, rusted old galvanized metal balti bucket for slums, courtyards, and construction corners.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#b8805c",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null
+      ]
+    }
+  ]
 }

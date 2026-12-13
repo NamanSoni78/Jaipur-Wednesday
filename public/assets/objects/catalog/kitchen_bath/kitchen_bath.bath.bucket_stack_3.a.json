@@ -21,25 +21,28 @@
       "tex": "kitchen_bath/plastic_bucket_a",
       "color": "#3578b8",
       "roughness": 0.48,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/plastic_bucket_a",
       "color": "#d66882",
       "roughness": 0.48,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/plastic_bucket_a",
       "color": "#d99226",
       "roughness": 0.48,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     }
   ],
   "parts": [
@@ -293,5 +296,34 @@
       "capped": false
     }
   ],
-  "notes": "Nested stack of 3 colorful Indian plastic bath buckets (sky blue, Jaipur pink, marigold)."
+  "notes": "Nested stack of 3 colorful Indian plastic bath buckets (sky blue, Jaipur pink, marigold).",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#3578b8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

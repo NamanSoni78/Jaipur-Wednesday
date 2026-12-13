@@ -19,22 +19,25 @@
   ],
   "materials": [
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#bfc6cc",
-      "roughness": 0.38,
-      "metalness": 0.84
+      "tex": "kitchen_bath/steel_hammered_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
-      "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#d4d8dc",
-      "roughness": 0.3,
-      "metalness": 0.86
+      "tex": "kitchen_bath/steel_hammered_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
       "tex": "samples/rust_metal_a",
       "color": "#7a685c",
       "roughness": 0.72,
-      "metalness": 0.45
+      "metalness": 0.45,
+      "side": "double"
     }
   ],
   "parts": [
@@ -305,5 +308,31 @@
       "seg": 4
     }
   ],
-  "notes": "Tall 85cm galvanized steel traditional Rajasthani wheat/grain kothi bin with bottom scoop chute and top lid."
+  "notes": "Tall 85cm galvanized steel traditional Rajasthani wheat/grain kothi bin with bottom scoop chute and top lid.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null,
+        null
+      ]
+    }
+  ]
 }

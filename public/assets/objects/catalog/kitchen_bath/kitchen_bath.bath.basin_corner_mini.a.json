@@ -18,15 +18,15 @@
   "materials": [
     {
       "tex": "kitchen_bath/ceramic_glazed_a",
-      "color": "#f2efe8",
+      "color": "#f4f2ec",
       "roughness": 0.22,
-      "metalness": 0.0
+      "metalness": 0.04
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -238,5 +238,31 @@
       "seg": 4
     }
   ],
-  "notes": "Compact triangular wall-mounted Indian corner ceramic washbasin with pillar tap and chrome bottle trap."
+  "notes": "Compact triangular wall-mounted Indian corner ceramic washbasin with pillar tap and chrome bottle trap.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#f4f2ec",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null,
+        null
+      ]
+    }
+  ]
 }

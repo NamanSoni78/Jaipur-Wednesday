@@ -21,19 +21,22 @@
       "tex": "kitchen_bath/pickle_jar_barni_a",
       "color": "#e8dfd2",
       "roughness": 0.28,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/ceramic_aged_a",
       "color": "#5a3822",
       "roughness": 0.36,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/ceramic_aged_a",
       "color": "#d8cfb8",
       "roughness": 0.36,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     }
   ],
   "parts": [
@@ -378,5 +381,31 @@
       "seg": 4
     }
   ],
-  "notes": "Pair of weathered Indian glazed ceramic pickle barnis in medium and small sizes."
+  "notes": "Pair of weathered Indian glazed ceramic pickle barnis in medium and small sizes.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#e8dfd2",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null,
+        null
+      ]
+    }
+  ]
 }

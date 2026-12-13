@@ -17,10 +17,10 @@
   ],
   "materials": [
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     },
     {
       "tex": "kitchen_bath/towel_terry_a",
@@ -252,5 +252,31 @@
       "mat": 2
     }
   ],
-  "notes": "60cm double-bar chrome towel rack draped with two contrasting cotton terry bath towels."
+  "notes": "60cm double-bar chrome towel rack draped with two contrasting cotton terry bath towels.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#f2f6fa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null,
+        null
+      ]
+    }
+  ]
 }

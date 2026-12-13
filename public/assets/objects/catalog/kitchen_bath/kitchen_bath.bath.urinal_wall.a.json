@@ -20,13 +20,13 @@
       "tex": "kitchen_bath/ceramic_glazed_a",
       "color": "#f4f2ec",
       "roughness": 0.22,
-      "metalness": 0.0
+      "metalness": 0.04
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -249,5 +249,31 @@
       "mat": 0
     }
   ],
-  "notes": "Wall-mounted white ceramic urinal with top chrome push flush valve and lower waste trap."
+  "notes": "Wall-mounted white ceramic urinal with top chrome push flush valve and lower waste trap.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#f4f2ec",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null,
+        null
+      ]
+    }
+  ]
 }

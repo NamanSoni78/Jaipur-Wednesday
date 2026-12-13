@@ -18,15 +18,15 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     },
     {
-      "tex": "kitchen_bath/drain_grate_cutout",
-      "color": "#dce0e4",
-      "roughness": 0.25,
-      "metalness": 0.9,
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48,
       "alphaTest": 0.5,
       "side": "double"
     }
@@ -181,5 +181,28 @@
       ]
     }
   ],
-  "notes": "15cm square stainless steel bathroom floor drain cover with cutout jaali grate."
+  "notes": "15cm square stainless steel bathroom floor drain cover with cutout jaali grate.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#f2f6fa",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null
+      ]
+    }
+  ]
 }

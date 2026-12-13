@@ -19,18 +19,18 @@
   "materials": [
     {
       "tex": "kitchen_bath/glass_jar_a",
-      "color": "#e4f0f4",
-      "roughness": 0.1,
-      "metalness": 0.0,
+      "color": "#eef6fc",
+      "roughness": 0.14,
+      "metalness": 0.1,
       "transparent": true,
       "opacity": 0.38,
       "side": "double"
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#dce2e6",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     },
     {
       "tex": "kitchen_bath/rubber_hose_a",
@@ -676,5 +676,40 @@
       "capped": false
     }
   ],
-  "notes": "Trio of graduated airtight glass storage jars with orange rubber gaskets, wire clip-lock bails, and dry pulses."
+  "notes": "Trio of graduated airtight glass storage jars with orange rubber gaskets, wire clip-lock bails, and dry pulses.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#eef6fc",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

@@ -19,15 +19,17 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#c4c9ce",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     }
   ],
   "parts": [
@@ -237,5 +239,28 @@
       "seg": 4
     }
   ],
-  "notes": "2-liter stainless steel Indian milk can (doodh dolchi) with tight recessed lid and arched wire bail handle."
+  "notes": "2-liter stainless steel Indian milk can (doodh dolchi) with tight recessed lid and arched wire bail handle.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#eef3f8",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null
+      ]
+    }
+  ]
 }

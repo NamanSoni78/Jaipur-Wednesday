@@ -19,18 +19,18 @@
   "materials": [
     {
       "tex": "kitchen_bath/glass_jar_a",
-      "color": "#e4f0f4",
-      "roughness": 0.1,
-      "metalness": 0.0,
+      "color": "#eef6fc",
+      "roughness": 0.14,
+      "metalness": 0.1,
       "transparent": true,
       "opacity": 0.4,
       "side": "double"
     },
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     },
     {
       "tex": "kitchen_bath/spice_masala_a",
@@ -732,5 +732,40 @@
       "seg": 4
     }
   ],
-  "notes": "Shelf row of 4 glass masala jars filled with turmeric, red chili, cumin, and coriander."
+  "notes": "Shelf row of 4 glass masala jars filled with turmeric, red chili, cumin, and coriander.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#eef6fc",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

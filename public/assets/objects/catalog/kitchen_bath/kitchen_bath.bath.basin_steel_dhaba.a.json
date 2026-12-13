@@ -19,21 +19,21 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     },
     {
-      "tex": "kitchen_bath/brass_aged_a",
-      "color": "#d4a442",
-      "roughness": 0.34,
-      "metalness": 0.88
+      "tex": "kitchen_bath/brass_hammered_a",
+      "color": "#f8d46a",
+      "roughness": 0.26,
+      "metalness": 0.44
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dadd",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     }
   ],
   "parts": [
@@ -226,5 +226,31 @@
       "mat": 0
     }
   ],
-  "notes": "Wall-mounted commercial stainless steel dhaba/eatery handwash basin with brass wall tap."
+  "notes": "Wall-mounted commercial stainless steel dhaba/eatery handwash basin with brass wall tap.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#f2f6fa",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null,
+        null
+      ]
+    }
+  ]
 }
