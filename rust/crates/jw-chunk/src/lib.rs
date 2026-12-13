@@ -8,6 +8,7 @@ pub mod mesh;
 pub mod visibility;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
+pub mod weather;
 
 use jw_fmt::{invalid, words, Reader};
 use std::io::Result;

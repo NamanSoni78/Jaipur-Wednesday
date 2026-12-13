@@ -33,15 +33,6 @@ function addHeapObject(obj) {
     return idx;
 }
 
-let WASM_VECTOR_LEN = 0;
-
-function passArray8ToWasm0(arg, malloc) {
-    const ptr = malloc(arg.length * 1, 1) >>> 0;
-    getUint8ArrayMemory0().set(arg, ptr / 1);
-    WASM_VECTOR_LEN = arg.length;
-    return ptr;
-}
-
 let cachedDataViewMemory0 = null;
 
 function getDataViewMemory0() {
@@ -49,6 +40,37 @@ function getDataViewMemory0() {
         cachedDataViewMemory0 = new DataView(wasm.memory.buffer);
     }
     return cachedDataViewMemory0;
+}
+
+function getArrayU8FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
+}
+/**
+ * @param {number} seed
+ * @returns {Uint8Array}
+ */
+export function cloud_field(seed) {
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+        wasm.cloud_field(retptr, seed);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        var v1 = getArrayU8FromWasm0(r0, r1).slice();
+        wasm.__wbindgen_export_0(r0, r1 * 1, 1);
+        return v1;
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+    }
+}
+
+let WASM_VECTOR_LEN = 0;
+
+function passArray8ToWasm0(arg, malloc) {
+    const ptr = malloc(arg.length * 1, 1) >>> 0;
+    getUint8ArrayMemory0().set(arg, ptr / 1);
+    WASM_VECTOR_LEN = arg.length;
+    return ptr;
 }
 
 function getObject(idx) { return heap[idx]; }
@@ -64,11 +86,6 @@ function takeObject(idx) {
     dropObject(idx);
     return ret;
 }
-
-function getArrayU8FromWasm0(ptr, len) {
-    ptr = ptr >>> 0;
-    return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
-}
 /**
  * @param {Uint8Array} bytes
  * @param {number} generation
@@ -78,7 +95,7 @@ function getArrayU8FromWasm0(ptr, len) {
 export function decode_chunk(bytes, generation, item) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_0);
+        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_1);
         const len0 = WASM_VECTOR_LEN;
         wasm.decode_chunk(retptr, ptr0, len0, generation, item);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -89,7 +106,7 @@ export function decode_chunk(bytes, generation, item) {
             throw takeObject(r2);
         }
         var v2 = getArrayU8FromWasm0(r0, r1).slice();
-        wasm.__wbindgen_export_1(r0, r1 * 1, 1);
+        wasm.__wbindgen_export_0(r0, r1 * 1, 1);
         return v2;
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
@@ -104,7 +121,7 @@ export function decode_chunk(bytes, generation, item) {
 export function decode_catalog(bytes, generation) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_0);
+        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_1);
         const len0 = WASM_VECTOR_LEN;
         wasm.decode_catalog(retptr, ptr0, len0, generation);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -115,7 +132,7 @@ export function decode_catalog(bytes, generation) {
             throw takeObject(r2);
         }
         var v2 = getArrayU8FromWasm0(r0, r1).slice();
-        wasm.__wbindgen_export_1(r0, r1 * 1, 1);
+        wasm.__wbindgen_export_0(r0, r1 * 1, 1);
         return v2;
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
@@ -131,7 +148,7 @@ export function decode_catalog(bytes, generation) {
 export function decode_atlas(bytes, generation, edge) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_0);
+        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_1);
         const len0 = WASM_VECTOR_LEN;
         wasm.decode_atlas(retptr, ptr0, len0, generation, edge);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -142,7 +159,7 @@ export function decode_atlas(bytes, generation, edge) {
             throw takeObject(r2);
         }
         var v2 = getArrayU8FromWasm0(r0, r1).slice();
-        wasm.__wbindgen_export_1(r0, r1 * 1, 1);
+        wasm.__wbindgen_export_0(r0, r1 * 1, 1);
         return v2;
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
@@ -157,7 +174,7 @@ export function decode_atlas(bytes, generation, edge) {
 export function evaluate_recipe(json, lod) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-        const ptr0 = passArray8ToWasm0(json, wasm.__wbindgen_export_0);
+        const ptr0 = passArray8ToWasm0(json, wasm.__wbindgen_export_1);
         const len0 = WASM_VECTOR_LEN;
         wasm.evaluate_recipe(retptr, ptr0, len0, lod);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -168,7 +185,7 @@ export function evaluate_recipe(json, lod) {
             throw takeObject(r2);
         }
         var v2 = getArrayU8FromWasm0(r0, r1).slice();
-        wasm.__wbindgen_export_1(r0, r1 * 1, 1);
+        wasm.__wbindgen_export_0(r0, r1 * 1, 1);
         return v2;
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
@@ -263,7 +280,7 @@ export class MeshPage {
     constructor(bytes, generation, item) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_0);
+            const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_1);
             const len0 = WASM_VECTOR_LEN;
             wasm.meshpage_new(retptr, ptr0, len0, generation, item);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -286,7 +303,7 @@ export class MeshPage {
     build(ids) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArray32ToWasm0(ids, wasm.__wbindgen_export_0);
+            const ptr0 = passArray32ToWasm0(ids, wasm.__wbindgen_export_1);
             const len0 = WASM_VECTOR_LEN;
             wasm.meshpage_build(retptr, this.__wbg_ptr, ptr0, len0);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -297,7 +314,7 @@ export class MeshPage {
                 throw takeObject(r2);
             }
             var v2 = getArrayU8FromWasm0(r0, r1).slice();
-            wasm.__wbindgen_export_1(r0, r1 * 1, 1);
+            wasm.__wbindgen_export_0(r0, r1 * 1, 1);
             return v2;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
@@ -319,7 +336,7 @@ export class MeshPage {
                 throw takeObject(r2);
             }
             var v1 = getArrayU8FromWasm0(r0, r1).slice();
-            wasm.__wbindgen_export_1(r0, r1 * 1, 1);
+            wasm.__wbindgen_export_0(r0, r1 * 1, 1);
             return v1;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
@@ -360,7 +377,7 @@ export class Terrain {
     constructor(raw, res, side) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArray8ToWasm0(raw, wasm.__wbindgen_export_0);
+            const ptr0 = passArray8ToWasm0(raw, wasm.__wbindgen_export_1);
             const len0 = WASM_VECTOR_LEN;
             wasm.terrain_new(retptr, ptr0, len0, res, side);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -385,9 +402,9 @@ export class Terrain {
     ray(origin, direction, limit) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArrayF64ToWasm0(origin, wasm.__wbindgen_export_0);
+            const ptr0 = passArrayF64ToWasm0(origin, wasm.__wbindgen_export_1);
             const len0 = WASM_VECTOR_LEN;
-            const ptr1 = passArrayF64ToWasm0(direction, wasm.__wbindgen_export_0);
+            const ptr1 = passArrayF64ToWasm0(direction, wasm.__wbindgen_export_1);
             const len1 = WASM_VECTOR_LEN;
             wasm.terrain_ray(retptr, this.__wbg_ptr, ptr0, len0, ptr1, len1, limit);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -406,7 +423,7 @@ export class Terrain {
     grade(queries) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArrayF64ToWasm0(queries, wasm.__wbindgen_export_0);
+            const ptr0 = passArrayF64ToWasm0(queries, wasm.__wbindgen_export_1);
             const len0 = WASM_VECTOR_LEN;
             wasm.terrain_grade(retptr, this.__wbg_ptr, ptr0, len0);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -417,7 +434,7 @@ export class Terrain {
                 throw takeObject(r2);
             }
             var v2 = getArrayF64FromWasm0(r0, r1).slice();
-            wasm.__wbindgen_export_1(r0, r1 * 8, 8);
+            wasm.__wbindgen_export_0(r0, r1 * 8, 8);
             return v2;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
@@ -445,7 +462,7 @@ export class Terrain {
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
             var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
             var v1 = getArrayF64FromWasm0(r0, r1).slice();
-            wasm.__wbindgen_export_1(r0, r1 * 8, 8);
+            wasm.__wbindgen_export_0(r0, r1 * 8, 8);
             return v1;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
@@ -478,7 +495,7 @@ export class Terrain {
                 throw takeObject(r2);
             }
             var v1 = getArrayF32FromWasm0(r0, r1).slice();
-            wasm.__wbindgen_export_1(r0, r1 * 4, 4);
+            wasm.__wbindgen_export_0(r0, r1 * 4, 4);
             return v1;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
@@ -503,7 +520,7 @@ export class Terrain {
     static from_pack(bytes, generation) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_0);
+            const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_1);
             const len0 = WASM_VECTOR_LEN;
             wasm.terrain_from_pack(retptr, ptr0, len0, generation);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -527,7 +544,7 @@ export class Terrain {
     road_mask(x0, z0, edge, boxes) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArrayF64ToWasm0(boxes, wasm.__wbindgen_export_0);
+            const ptr0 = passArrayF64ToWasm0(boxes, wasm.__wbindgen_export_1);
             const len0 = WASM_VECTOR_LEN;
             wasm.terrain_road_mask(retptr, this.__wbg_ptr, x0, z0, edge, ptr0, len0);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -538,7 +555,7 @@ export class Terrain {
                 throw takeObject(r2);
             }
             var v2 = getArrayU8FromWasm0(r0, r1).slice();
-            wasm.__wbindgen_export_1(r0, r1 * 1, 1);
+            wasm.__wbindgen_export_0(r0, r1 * 1, 1);
             return v2;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);
@@ -570,7 +587,7 @@ export class Visibility {
     add(id, data) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArrayF32ToWasm0(data, wasm.__wbindgen_export_0);
+            const ptr0 = passArrayF32ToWasm0(data, wasm.__wbindgen_export_1);
             const len0 = WASM_VECTOR_LEN;
             wasm.visibility_add(retptr, this.__wbg_ptr, id, ptr0, len0);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -601,7 +618,7 @@ export class Visibility {
     update(view) {
         try {
             const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
-            const ptr0 = passArrayF32ToWasm0(view, wasm.__wbindgen_export_0);
+            const ptr0 = passArrayF32ToWasm0(view, wasm.__wbindgen_export_1);
             const len0 = WASM_VECTOR_LEN;
             wasm.visibility_update(retptr, this.__wbg_ptr, ptr0, len0);
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
@@ -625,7 +642,7 @@ export class Visibility {
             var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
             var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
             var v1 = getArrayU32FromWasm0(r0, r1).slice();
-            wasm.__wbindgen_export_1(r0, r1 * 4, 4);
+            wasm.__wbindgen_export_0(r0, r1 * 4, 4);
             return v1;
         } finally {
             wasm.__wbindgen_add_to_stack_pointer(16);

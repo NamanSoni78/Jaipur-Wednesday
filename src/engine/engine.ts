@@ -28,7 +28,7 @@ import {
 import { loadWorldFiles, resolveUrl, worldToLatLon } from "./manifest";
 import { createFrameMeter } from "./performance";
 import { ResolutionGovernor } from "./resolution";
-import { getDelivery } from "@/wasm/runtime";
+import { getDelivery, loadKernel } from "@/wasm/runtime";
 import { PackedCity } from "../game/objects/packedCity";
 import { part2Settings } from "../game/objects/part2Loader";
 import { TerrainSystem } from "./terrain";
@@ -326,14 +326,16 @@ export async function createEngine(
   /* ---------------- load world data ---------------- */
   const [files, delivery] = await Promise.all([loadWorldFiles(), getDelivery()]);
   const { manifest, atlas, landmarks } = files;
-  const [heightfield, materials] = await Promise.all([Heightfield.load(
+  const [heightfield, materials, cloudPixels] = await Promise.all([Heightfield.load(
     resolveUrl("world/heightmap.bin"),
     manifest.heightmap.res,
     manifest.sizeM,
     delivery,
-  ), createMaterialLibrary(atlas, renderer.capabilities.getMaxAnisotropy())]);
+  ), createMaterialLibrary(atlas, renderer.capabilities.getMaxAnisotropy()),
+    delivery.wasm ? loadKernel().then((k) => k.cloud_field(0x4a57)).catch(() => undefined) : undefined,
+  ]);
 
-  const sky: SkySystem = createSkySystem(scene, new THREE.Vector3());
+  const sky: SkySystem = createSkySystem(scene, new THREE.Vector3(), cloudPixels);
   const water: WaterSystem = createWaterSystem(materials.waterNormal);
   let monsoonOverride: number | undefined;
   // W35: Dravyavati River dry-season (0) vs monsoon (1) toggle via URL param or QA hook
@@ -515,6 +517,7 @@ export async function createEngine(
   postfx.setBloom(settings.bloom);
   if (settings.smaa !== undefined) postfx.setSMAA(settings.smaa);
   if (activeTierCfg) postfx.setGradeEnabled(activeTierCfg.grade);
+  sky.setCloudQuality(settings.qualityTier ?? "high");
   sky.setShadowsEnabled(settings.shadows);
   if (lab) {
     if (lab.ao !== undefined) postfx.setAO(lab.ao);
@@ -1194,6 +1197,7 @@ export async function createEngine(
       });
       if (settings.shadowMapSize === cfg.shadowMapSize) sky.setShadowMapSize(cfg.shadowMapSize, cfg.shadowBoxHalfM);
       shadowDirty = true;
+      sky.setCloudQuality(tier);
       postfx.setTier(tier);
       postfx.setSMAA(cfg.smaa);
       postfx.setGradeEnabled(cfg.grade);

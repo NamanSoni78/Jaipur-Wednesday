@@ -23,6 +23,8 @@
 
 import * as THREE from "three";
 import { Sky } from "three/addons/objects/Sky.js";
+import { cloudNoise } from "./cloudNoise";
+import type { QualityTier } from "./types";
 import {
   buildStarfieldBuffers,
   computeCelestialMatrix,
@@ -259,6 +261,7 @@ export interface SkySystem {
   updateEnvironment: (renderer: THREE.WebGLRenderer, scene: THREE.Scene) => void;
   setShadowMapSize: (size: number, halfM?: number) => void;
   setShadowsEnabled: (on: boolean) => void;
+  setCloudQuality: (tier: QualityTier) => void;
   dispose: () => void;
 }
 
@@ -775,6 +778,8 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
     uniform float cloudCoverage;
     uniform float cloudDensity;
     uniform float cloudElevation;
+    uniform highp sampler2D uWeather;
+    uniform int uCloudSteps;
     uniform float time;
 
     uniform float uSkyExposure;
@@ -821,22 +826,6 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
       return mix( mix( a, b, u.x ), mix( c, d, u.x ), u.y );
     }
 
-    // 2D Worley billow noise (inverted distance -> puffy cauliflower cumulus cells)
-    float worley2D( vec2 p ) {
-      vec2 n = floor( p );
-      vec2 f = fract( p );
-      float md = 1.0;
-      for ( int j = -1; j <= 1; j++ ) {
-        for ( int i = -1; i <= 1; i++ ) {
-          vec2 g = vec2( float( i ), float( j ) );
-          vec2 o = hash22( n + g );
-          vec2 r = g + o - f;
-          md = min( md, dot( r, r ) );
-        }
-      }
-      return 1.0 - clamp( sqrt( md ), 0.0, 1.0 );
-    }
-
     const mat2 ROT = mat2( 0.80, 0.60, -0.60, 0.80 );
 
     float fbm4( vec2 p ) {
@@ -869,28 +858,20 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
     /* ---------------- 3D Volumetric Cumulus Density Field ---------------- */
 
     // Height fraction h in [0, 1] inside the cloud slab (1.7 km -> 3.4 km)
-    float sampleCumulusDensity( vec2 xz, float h, float coverage, float monsoon ) {
-      // Wind drift (faster during monsoon)
-      vec2 wind = vec2( time * 0.018, time * 0.007 );
-      vec2 p = xz * 0.00024 + wind;
-
-      // Macro weather coverage field
-      float baseShape = fbm4( p );
-      // Cauliflower cumulus billows via Worley + FBM blend
-      float billows = worley2D( p * 2.3 + vec2( 3.1, -1.7 ) ) * 0.65 + vnoise( p * 4.7 ) * 0.35;
-      float shape = mix( baseShape, baseShape * 0.68 + billows * 0.42, 0.72 );
-
-      // Vertical cumulus profile: flat condensation base (0.0 -> 0.16), towering rounded top (0.55 -> 1.0)
-      float bottomGrad = smoothstep( 0.0, 0.18, h );
-      float topGrad = 1.0 - smoothstep( mix( 0.48, 0.68, monsoon ), 1.0, h );
-      float heightProfile = bottomGrad * topGrad;
-
-      // Erode upper edges with fine detail for realistic wispy cumulus tops
-      float detail = vnoise( p * 7.8 + vec2( h * 2.1, -h * 1.6 ) );
-      float thresh = mix( 0.72, 0.28, clamp( coverage, 0.0, 1.0 ) );
-      float d = smoothstep( thresh, thresh + mix( 0.34, 0.24, monsoon ), shape * ( 0.78 + 0.36 * heightProfile ) );
-      d = max( 0.0, d - detail * 0.26 * ( 0.35 + 0.65 * h ) );
-      return d * heightProfile;
+    // One 30.72 km weather tile. Vary the erosion domain with height so
+    // the cap and base are related, but are not parallel copies. Select
+    // the footprint from the spacing along the ray, even inside a branch.
+    float sampleCumulusDensity(vec2 xz, float h, float lod, float cover) {
+      vec2 p = xz / 30720. + vec2(.14,.66) + time*vec2(.00057,.00019);
+      vec4 body=textureLod(uWeather,p+vec2(.013,-.003)*h,lod);
+      vec2 shear=vec2(.08,-.04)*h+vec2(.046,-.029)*body.a;
+      vec4 edge=textureLod(uWeather,p*3.4+shear,lod+1.16);
+      float shape=.76*body.x+.24*body.y+.14*(edge.z-.5)+.09*(edge.y-.5);
+      float depth=shape-(.68-.42*cover);
+      float base=smoothstep(.015,.16,h+.09*(body.z-.5));
+      float top=clamp(.22+2.85*depth,.14,1.);
+      float profile=1.-smoothstep(.58*top,top,h);
+      return base*profile*smoothstep(-.024,.19,depth);
     }
 
     /* ---------------- Ozone-Aware Physical Sky Gradient ---------------- */
@@ -1055,30 +1036,31 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
       float transmittance = 1.0;
 
       // 12-step silky-smooth volumetric ray-march with 4-step sun-shadow optical depth (zero SMAA grain!)
-      const int STEPS = 8;
+      int steps = uCloudSteps;
       if ( marchLen > 20.0 && cloudCoverage > 0.02 ) {
-        float dt = marchLen / float( STEPS );
-        // Deterministic centered midpoint (no white-noise stipple under SMAA)
-        float jitter = 0.5;
+        float dt = marchLen / float( steps );
+        float alongRay = dt * length(dir.xz);
+        float mip = clamp(log2(max(1.,alongRay/265.)),0.,3.8);
+        // Broad direction-space variation de-correlates low-elevation
+        // sample bands. Use the same ray positions in reflections.
+        float jitter = .24+.52*textureLod(uWeather,dir.xz*.74,1.).a;
         float effDensity = cloudDensity * mix( 0.95, 1.55, uOvercast );
 
-        for ( int i = 0; i < STEPS; i++ ) {
-          float fi = ( float( i ) + jitter ) / float( STEPS );
+        for ( int i = 0; i < 16; i++ ) {
+          if(i>=steps) break;
+          float fi = ( float( i ) + jitter ) / float( steps );
           float t = t0 + fi * marchLen;
           vec3 pos = dir * t;
-          float d = sampleCumulusDensity( pos.xz, fi, cloudCoverage, uOvercast );
+          float d = sampleCumulusDensity( pos.xz, fi, mip, cloudCoverage );
 
           if ( d > 0.002 ) {
-            // 4-step sun-direction optical depth (real 3D self-shadowing!)
+            // Two sun-direction samples at increasing distances.
             float sunOD = 0.0;
-            vec3 sunStep = sunDir * 320.0;
-            vec3 sp = pos;
-            float sh = fi;
-            float dH = max( sunDir.y, 0.08 ) * 0.14;
-            for ( int s = 0; s < 3; s++ ) {
-              sp += sunStep;
-              sh = min( 1.0, sh + dH );
-              sunOD += sampleCumulusDensity( sp.xz, sh, cloudCoverage, uOvercast );
+            float sh = max( sunDir.y, 0.02 );
+            if( dayVis>.001 ){
+              sunOD = sampleCumulusDensity(pos.xz+sunDir.xz*260.,min(fi+sh*.16,1.),mip+.35,cloudCoverage);
+              if(steps>7) sunOD+=1.65*sampleCumulusDensity(pos.xz+sunDir.xz*790.,min(fi+sh*.47,1.),mip+.67,cloudCoverage);
+              else sunOD*=1.82;
             }
 
             // Beer-Lambert attenuation + Powder-Sugar multi-scattering
@@ -1122,8 +1104,9 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
         float tCirrus = 8500.0 / max( dir.y, 0.04 );
         vec2 cUV = dir.xz * tCirrus * 0.000055 + vec2( time * 0.008, -time * 0.003 );
         // Domain-warped stretched ice-crystal filaments
-        vec2 warp = vec2( fbm4( cUV * 1.6 ), fbm4( cUV * 1.6 + vec2( 5.2, 1.3 ) ) );
-        float cNoise = fbm4( cUV * vec2( 2.8, 0.9 ) + warp * 0.85 );
+        vec2 warp=textureLod(uWeather,cUV*.086,1.5).ra-.5;
+        vec4 ice=textureLod(uWeather,cUV*vec2(.28,.071)+warp*.082,0.);
+        float cNoise = mix(ice.x,ice.z,.38);
         float cirrusMask = smoothstep( mix( 0.58, 0.64, uKiteMode ), 0.86, cNoise ) * smoothstep( 0.04, 0.22, dir.y );
         float cirrusAlpha = cirrusMask * mix( 0.42, 0.30, uKiteMode ) * ( 1.0 - uOvercast );
 
@@ -1140,7 +1123,7 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
       }
 
       // Aerial perspective: distant clouds near horizon dissolve smoothly into the sky/haze
-      float horizFade = smoothstep( 0.015, 0.14, dir.y );
+      float horizFade = smoothstep( 0.035, 0.22, dir.y );
       float alpha = ( 1.0 - transmittance ) * horizFade;
       vec3 finalCloud = mix( baseSky, accumLight / max( 1.0 - transmittance, 1e-4 ), horizFade );
       return vec4( finalCloud, alpha );
@@ -1149,7 +1132,7 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
     /* ---------------- Main Fragment ---------------- */
 
     void main() {
-      vec3 dir = normalize( vWorldPosition );
+      vec3 dir = normalize( vWorldPosition - cameraPosition );
       vec3 sunDir = normalize( vSunDirection );
       float upY = max( 0.0, dir.y );
 
@@ -1698,7 +1681,7 @@ function createStarfieldObject(): StarfieldObject {
  *  CREATE SKY SYSTEM                                                         *
  * ========================================================================== */
 
-export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3): SkySystem {
+export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, cloudPixels?: Uint8Array): SkySystem {
   const group = new THREE.Group();
   group.name = "skySystem";
   scene.add(group);
@@ -1710,6 +1693,15 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   (sky.material.uniforms.cloudScale.value as number) = 0.00018;
   (sky.material.uniforms.cloudSpeed.value as number) = 0.000014;
   const skyBag = patchSkyDomeShader(sky, true);
+  const weather = cloudNoise(cloudPixels);
+  sky.material.uniforms.uWeather = { value: weather };
+  sky.material.uniforms.uCloudSteps = { value: 12 };
+  // Render opaque geometry first. The dome writes no depth and its
+  // projected Z is the far plane. Covered sky fragments can exit in early Z.
+  sky.renderOrder = 100;
+  function setCloudQuality(tier: QualityTier) {
+    sky.material.uniforms.uCloudSteps.value = tier === "potato" ? 6 : tier === "low" ? 8 : tier === "ultra" ? 16 : 12;
+  }
   group.add(sky);
 
   // Dedicated env scene for PMREM IBL
@@ -2177,6 +2169,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     moonObj.dispose();
     sky.geometry.dispose();
     sky.material.dispose();
+    weather.dispose();
     envSky.geometry.dispose();
     envSky.material.dispose();
     if (scene.environment === envRT?.texture) scene.environment = null;
@@ -2208,6 +2201,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     updateEnvironment,
     setShadowMapSize,
     setShadowsEnabled,
+    setCloudQuality,
     dispose,
   };
 

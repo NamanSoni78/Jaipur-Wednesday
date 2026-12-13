@@ -8,6 +8,11 @@ fn error(e: impl std::fmt::Display) -> JsValue {
 }
 
 #[wasm_bindgen]
+pub fn cloud_field(seed: u32) -> Vec<u8> {
+    super::weather::cloud_field(seed)
+}
+
+#[wasm_bindgen]
 pub fn decode_chunk(bytes: &[u8], generation: u32, item: u32) -> Result<Vec<u8>, JsValue> {
     unpack(bytes, Kind::Chunk, generation, item)
         .and_then(expand)

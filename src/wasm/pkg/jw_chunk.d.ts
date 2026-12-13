@@ -1,5 +1,6 @@
 /* tslint:disable */
 /* eslint-disable */
+export function cloud_field(seed: number): Uint8Array;
 export function decode_chunk(bytes: Uint8Array, generation: number, item: number): Uint8Array;
 export function decode_catalog(bytes: Uint8Array, generation: number): Uint8Array;
 export function decode_atlas(bytes: Uint8Array, generation: number, edge: number): Uint8Array;
@@ -43,6 +44,7 @@ export interface InitOutput {
   readonly __wbg_meshpage_free: (a: number, b: number) => void;
   readonly __wbg_terrain_free: (a: number, b: number) => void;
   readonly __wbg_visibility_free: (a: number, b: number) => void;
+  readonly cloud_field: (a: number, b: number) => void;
   readonly decode_atlas: (a: number, b: number, c: number, d: number, e: number) => void;
   readonly decode_catalog: (a: number, b: number, c: number, d: number) => void;
   readonly decode_chunk: (a: number, b: number, c: number, d: number, e: number) => void;
@@ -66,8 +68,8 @@ export interface InitOutput {
   readonly visibility_remove: (a: number, b: number) => void;
   readonly visibility_update: (a: number, b: number, c: number, d: number) => void;
   readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
-  readonly __wbindgen_export_0: (a: number, b: number) => number;
-  readonly __wbindgen_export_1: (a: number, b: number, c: number) => void;
+  readonly __wbindgen_export_0: (a: number, b: number, c: number) => void;
+  readonly __wbindgen_export_1: (a: number, b: number) => number;
 }
 
 export type SyncInitInput = BufferSource | WebAssembly.Module;
