@@ -27,6 +27,18 @@
       "color": "#b8b3aa",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/plaster_weathered_a",
+      "color": "#cfc6b6",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/damp_algae_stain_a",
+      "color": "#8e867c",
+      "roughness": 0.9,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -34,21 +46,27 @@
       "name": "raw_red",
       "partColors": [
         "#ffffff",
-        null
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "dusty_clay",
       "partColors": [
         "#dfd2c4",
-        null
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     },
     {
       "name": "dark_kiln",
       "partColors": [
         "#b89c8e",
-        null
+        null,
+        "#cfc6b6",
+        "#8e867c"
       ]
     }
   ],
@@ -100,6 +118,48 @@
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "size": [
+        1.9238,
+        0.12,
+        0.217
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.885,
+        0.313,
+        0
+      ],
+      "size": [
+        0.11,
+        0.5738,
+        0.221
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.885,
+        0.313,
+        0
+      ],
+      "size": [
+        0.11,
+        0.5738,
+        0.221
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -150,6 +210,20 @@
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.06,
+        0
+      ],
+      "size": [
+        1.9238,
+        0.12,
+        0.217
+      ],
+      "mat": 3
     }
   ],
   "lod2": [

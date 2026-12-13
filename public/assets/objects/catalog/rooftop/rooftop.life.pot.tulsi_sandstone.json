@@ -8,7 +8,7 @@
     "life",
     "pots",
     "plants",
-    "class:vegetation"
+    "class:hero"
   ],
   "bbox": [
     0.564,
@@ -17,195 +17,531 @@
   ],
   "materials": [
     {
-      "tex": "rooftop/terracotta_pot_a",
-      "color": "#ffffff",
-      "roughness": 0.85,
+      "tex": "rooftop/sandstone_jaipur_a",
+      "color": "#c8826a",
+      "roughness": 0.84,
       "metalness": 0.0
     },
     {
-      "tex": "rooftop/potted_foliage_cutout",
-      "color": "#ffffff",
-      "roughness": 0.85,
-      "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
-    },
-    {
-      "tex": "rooftop/marigold_foliage_cutout",
-      "color": "#ffffff",
-      "roughness": 0.85,
-      "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
-    },
-    {
       "tex": "rooftop/plaster_weathered_a",
-      "color": "#e496a4",
+      "color": "#ece4d6",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "color": "#38261e",
       "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "tex": "rooftop/sandstone_jaipur_a",
-      "color": "#e2b494",
-      "roughness": 0.86,
-      "metalness": 0.0
-    },
-    {
-      "tex": "samples/plastic_worn_a",
-      "color": "#d8d6ce",
-      "roughness": 0.52,
-      "metalness": 0.0
-    },
-    {
-      "tex": "samples/rust_metal_a",
-      "color": "#ffffff",
-      "roughness": 0.75,
+      "color": "#c8983a",
+      "roughness": 0.34,
       "metalness": 0.45
+    },
+    {
+      "color": "#ffbb44",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff9922",
+      "emissiveIntensity": 2.6
+    },
+    {
+      "color": "#3e2e20",
+      "roughness": 0.95,
+      "metalness": 0.0
+    },
+    {
+      "color": "#5e4630",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "tex": "rooftop/potted_foliage_cutout",
+      "color": "#3e7834",
+      "roughness": 0.72,
+      "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.56,
-        0.1,
-        0.56
-      ],
       "pos": [
-        0.0,
+        0,
         0.05,
-        0.0
+        0
       ],
-      "mat": 4
-    },
-    {
-      "op": "box",
       "size": [
-        0.42,
-        0.52,
-        0.42
-      ],
-      "pos": [
-        0.0,
-        0.36,
-        0.0
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.54,
+        0.564,
         0.1,
-        0.54
-      ],
-      "pos": [
-        0.0,
-        0.67,
-        0.0
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.46,
-        0.08,
-        0.46
-      ],
-      "pos": [
-        0.0,
-        0.76,
-        0.0
+        0.564
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.48,
-        0.52
-      ],
+      "op": "box",
       "pos": [
-        0.0,
-        1.02,
-        0.0
+        0,
+        0.13,
+        0
+      ],
+      "size": [
+        0.485,
+        0.06,
+        0.485
       ],
       "mat": 1
     },
     {
-      "op": "plane",
-      "size": [
-        0.48,
-        0.52
+      "op": "box",
+      "pos": [
+        0,
+        0.44,
+        0
       ],
+      "size": [
+        0.3835,
+        0.56,
+        0.3835
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1861,
+        0.44,
+        -0.1861
+      ],
+      "size": [
+        0.045,
+        0.56,
+        0.045
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1861,
+        0.44,
+        0.1861
+      ],
+      "size": [
+        0.045,
+        0.56,
+        0.045
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.1861,
+        0.44,
+        -0.1861
+      ],
+      "size": [
+        0.045,
+        0.56,
+        0.045
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.1861,
+        0.44,
+        0.1861
+      ],
+      "size": [
+        0.045,
+        0.56,
+        0.045
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.46,
+        0.1918
+      ],
+      "size": [
+        0.16,
+        0.2,
+        0.04
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.57,
+        0.203
+      ],
+      "size": [
+        0.22,
+        0.035,
+        0.07
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.35,
+        0.2087
+      ],
+      "size": [
+        0.2,
+        0.025,
+        0.08
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        0.375,
+        0.2087
+      ],
+      "size": [
+        0.04,
+        0.032,
+        0.025
+      ],
+      "seg": 12,
+      "mat": 3,
+      "smooth": true
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0,
+        0.41,
+        0.2087
+      ],
+      "size": [
+        0.017
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "size": [
+        0.4738,
+        0.06,
+        0.4738
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "size": [
+        0.5302,
+        0.09,
+        0.5302
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.87,
+        0
+      ],
+      "size": [
+        0.4399,
+        0.02,
+        0.4399
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0,
+        0.99,
+        0
+      ],
+      "size": [
+        0.015,
+        0.015,
+        0.24
+      ],
+      "seg": 8,
+      "mat": 6,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.07,
+        1.05,
+        0.05
+      ],
+      "size": [
+        0.009,
+        0.009,
+        0.16
+      ],
+      "seg": 6,
+      "mat": 6,
+      "smooth": true,
+      "rot": [
+        22,
+        0,
+        -24
+      ]
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.098,
+        1.12,
+        0.07
+      ],
+      "size": [
+        0.09
+      ],
+      "seg": 8,
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.07,
+        1.06,
+        0.04
+      ],
+      "size": [
+        0.009,
+        0.009,
+        0.16
+      ],
+      "seg": 6,
+      "mat": 6,
+      "smooth": true,
+      "rot": [
+        18,
+        0,
+        26
+      ]
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        -0.098,
+        1.13,
+        0.056
+      ],
+      "size": [
+        0.088
+      ],
+      "seg": 8,
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.04,
+        1.04,
+        -0.07
+      ],
+      "size": [
+        0.009,
+        0.009,
+        0.15
+      ],
+      "seg": 6,
+      "mat": 6,
+      "smooth": true,
+      "rot": [
+        -24,
+        0,
+        -14
+      ]
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.056,
+        1.11,
+        -0.098
+      ],
+      "size": [
+        0.088
+      ],
+      "seg": 8,
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.05,
+        1.07,
+        -0.06
+      ],
+      "size": [
+        0.009,
+        0.009,
+        0.16
+      ],
+      "seg": 6,
+      "mat": 6,
+      "smooth": true,
+      "rot": [
+        -20,
+        0,
+        20
+      ]
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        -0.07,
+        1.14,
+        -0.084
+      ],
+      "size": [
+        0.085
+      ],
+      "seg": 8,
+      "mat": 7
+    },
+    {
+      "op": "cyl",
       "pos": [
         0.0,
-        1.02,
+        1.15,
         0.0
       ],
-      "mat": 1,
+      "size": [
+        0.009,
+        0.009,
+        0.14
+      ],
+      "seg": 6,
+      "mat": 6,
+      "smooth": true,
       "rot": [
-        0.0,
-        90.0,
-        0.0
+        0,
+        0,
+        0
       ]
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.0,
+        1.164,
+        0.0
+      ],
+      "size": [
+        0.098
+      ],
+      "seg": 8,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0,
+        1.207,
+        0
+      ],
+      "size": [
+        0.07
+      ],
+      "seg": 8,
+      "mat": 7
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.56,
-        0.1,
-        0.56
-      ],
       "pos": [
-        0.0,
+        0,
         0.05,
-        0.0
+        0
       ],
-      "mat": 4
-    },
-    {
-      "op": "box",
       "size": [
-        0.42,
-        0.52,
-        0.42
-      ],
-      "pos": [
-        0.0,
-        0.36,
-        0.0
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.54,
+        0.564,
         0.1,
-        0.54
+        0.564
       ],
-      "pos": [
-        0.0,
-        0.67,
-        0.0
-      ],
-      "mat": 4
+      "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.46,
-        0.08,
-        0.46
-      ],
       "pos": [
-        0.0,
-        0.76,
-        0.0
+        0,
+        0.13,
+        0
+      ],
+      "size": [
+        0.485,
+        0.06,
+        0.485
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "size": [
+        0.3835,
+        0.56,
+        0.3835
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.75,
+        0
+      ],
+      "size": [
+        0.4738,
+        0.06,
+        0.4738
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "size": [
+        0.5302,
+        0.09,
+        0.5302
       ],
       "mat": 0
     }
@@ -213,45 +549,45 @@
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.56,
-        0.1,
-        0.56
-      ],
       "pos": [
-        0.0,
+        0,
         0.05,
-        0.0
+        0
       ],
-      "mat": 4
-    },
-    {
-      "op": "box",
       "size": [
-        0.42,
-        0.52,
-        0.42
-      ],
-      "pos": [
-        0.0,
-        0.36,
-        0.0
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.54,
+        0.564,
         0.1,
-        0.54
+        0.564
       ],
+      "mat": 0
+    },
+    {
+      "op": "box",
       "pos": [
-        0.0,
-        0.67,
-        0.0
+        0,
+        0.44,
+        0
       ],
-      "mat": 4
+      "size": [
+        0.3835,
+        0.56,
+        0.3835
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.82,
+        0
+      ],
+      "size": [
+        0.5302,
+        0.09,
+        0.5302
+      ],
+      "mat": 0
     }
   ],
   "notes": "Jaipur rooftop potted greenery / Tulsi Vrindavan (tulsi_stone). Reference: Indian home terraces & sacred basil planters.",
@@ -260,48 +596,52 @@
       "name": "terracotta",
       "partColors": [
         "#b85c3a",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#ece4d6",
+        "#38261e",
+        "#c8983a",
+        "#ffbb44",
+        "#3e2e20",
+        "#5e4630",
+        "#3e7834"
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
         "#df8b9b",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#ece4d6",
+        "#38261e",
+        "#c8983a",
+        "#ffbb44",
+        "#3e2e20",
+        "#5e4630",
+        "#3e7834"
       ]
     },
     {
       "name": "chuna_cream",
       "partColors": [
         "#e4dcd0",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#ece4d6",
+        "#38261e",
+        "#c8983a",
+        "#ffbb44",
+        "#3e2e20",
+        "#5e4630",
+        "#3e7834"
       ]
     },
     {
       "name": "weathered_grey",
       "partColors": [
         "#8c9196",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        "#ece4d6",
+        "#38261e",
+        "#c8983a",
+        "#ffbb44",
+        "#3e2e20",
+        "#5e4630",
+        "#3e7834"
       ]
     }
   ]

@@ -69,3 +69,30 @@ Following the owner's feedback demanding true 1:1 GTA-6 fidelity across the enti
 1. **Missing Parabolic Dishes (`rooftop.antenna.dth.*`)**: Native vision caught that 6 DTH dishes rendered only poles because `lathe` used `pts` instead of the schema's `profile` key → rebuilt all 6 dishes with `profile`, then caught and fixed rear azimuth mount protrusion (`z = -0.035`) on second inspection → **PASS** (`gta6_dth_dish_red_day.png`).
 2. **Sideways Mumty Ventilators (`rooftop.structure.mumty.*`)**: Native vision caught legacy ventilator frames protruding along X and colliding with the new window chhajja → rotated frames flush (`[0.06, 0.44, 0.62]`) and raised to `y = 2.08` across all 12 mumtys → **PASS** (`gta6_mumty_plain_std_day.png`).
 3. **Floating AC Wall Brackets (`rooftop.bundle.mumty_landing.a`)**: Grounded brackets flush into the mumty wall and added insulated copper refrigerant piping → **PASS** (`gta6_bundle_mumty_landing_day.png`, `gta6_bundle_mumty_landing_golden.png`).
+
+---
+
+## Pass 3 — Final 100% 128×128 Texture & Architectural/Mechanical GTA-6 Overhaul
+
+Following Round 2 owner feedback, all remaining 64×64 rooftop textures and remaining under-detailed sub-families were upgraded to true 1:1 GTA-6 fidelity and verified in `/objectlab`:
+
+### 1. 100% 128×128 Texture Library (`42/42` PNGs, 0 QA Errors)
+- Upgraded the remaining 22 64×64 textures in `public/assets/objects/tex/rooftop/` to 128×128 Lanczos-supersampled crisp PBR textures (polycrystalline solar PV cells, corrugated GI & asbestos sheets, brushed stainless steel, painted timber & bamboo, terracotta/marble/sandstone, damp algae stains, rusted iron, wire mesh, fabric weaves, and weathered Jaipur plaster).
+- `python3 tools/textures/qa_textures.py --category rooftop`: **42 file(s), 0 errors**.
+
+### 2. 57 Pass 3 Architectural & Mechanical Rebuilds (8 Sub-Families)
+- **Silent Canopy Generators (`rooftop.appliance.gen.canopy_5kva/15kva/25kva`, 3 recipes, `class:detail`)**: Kirloskar-green weathered acoustic enclosure, 3D louvered access doors, chrome handles & hinges, red E-stop button, front-right + side illuminated green AMF digital LCD displays, top acoustic silencer drum, rain-flapper exhaust stack, lifting lugs, and steel skid base.
+- **Solar Water Heaters (`rooftop.solar.heater.etc_*` & `fpc_*`, 14 recipes, `class:detail`/`hero`)**: Individual 3D evacuated borosilicate glass tubes casting slatted shadows (ETC) and visible copper absorber pipes under dark glazing (FPC), insulated stainless tank drum with cobalt end-caps, brass vent riser, and anchor-padded steel stand.
+- **Tilted Solar PV Arrays (`rooftop.solar.array.*`, 11 recipes, `class:detail`)**: 3D aluminum panel mullions, anodized mid/end clamps, underside purlins, rear DC isolator enclosure with conduit drop, and crisp 128×128 polycrystalline cell texture.
+- **Pigeon Coops & Aviaries (`rooftop.structure.pigeon.coop_*`, `aviary_mesh`, 4 recipes, `class:detail`)**: Multi-tier Jaipur Kabootar Khana with individual 3D cubbies, wire-mesh fronts, wooden landing ledges & dowels, brass padlock/latch, scalloped decorative fascia discs, flush rear-sloping corrugated GI rain roof, and iron leg stand.
+- **Tulsi Vrindavans (`rooftop.life.pot.tulsi_pink/plain/sandstone`, 3 recipes, `class:hero`)**: Stepped Jaipur-pink/sandstone chabutra with corner pilasters, recessed diya niche with glowing night flame, soil bed, branching woody stem, and lush dark-green tulsi canopy.
+- **Commercial Stainless Water Coolers (`rooftop.appliance.watercooler.ss_40l/80l`, 2 recipes, `class:detail`)**: Brushed stainless cabinet, 3 recessed blue/chrome push-taps, slotted stainless drip tray, louvered compressor grille, and 4 rubber-footed legs.
+- **Rooftop Temple Niche (`rooftop.structure.utility.temple_niche`, 1 recipe, `class:hero`)**: Stepped terracotta-pink plinth, fluted Makrana-stone pillars, recessed garbhagriha, hanging brass temple bell, vermilion murti, glowing brass diya at night, lotus-ribbed dome, and brass kalash finial.
+- **Straight Plain, Brick & Coping Parapets (`rooftop.parapet.plain.*`, `brick.*`, `coping.*`, 19 recipes)**: Added weathered damp basal plinths, 3D vertical stone pilasters, horizontal dado moldings, and khurra rain-drain slots.
+
+### 3. Pass 3 Vision Verification & Live Fix Loops
+- Inspected **17 additional Pass 3 frames** across DAY, GOLDEN, and NIGHT (`fleet/part4/w6/vision-ledger.jsonl` total: **1,023 verified entries**).
+- Caught and fixed **2 visual defects** via native vision before final PASS:
+  1. `rooftop.appliance.gen.canopy_15kva` (NIGHT): AMF green LCD display was originally on `-X` out of the front 3/4 view → added front-right `+Z` AMF bezel + glowing green LCD above the red E-stop, re-captured, verified PASS.
+  2. `rooftop.structure.pigeon.coop_painted` (DAY): Corrugated roof initially sloped upward toward the rear (`+6° X`), leaving a wedge gap → flipped to `-4° X` rear rain runoff seated flush on the enclosure, re-captured, verified PASS.
+- Added 10 compressed Pass 3 showcase renders (`research/qa/part4-w6/gta6_p3_*.png`, 102–126 KB each).
