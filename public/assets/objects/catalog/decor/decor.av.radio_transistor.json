@@ -7,7 +7,7 @@
     "interior",
     "electronics",
     "audio",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.28,
@@ -16,39 +16,33 @@
   ],
   "materials": [
     {
-      "color": "#4b535e",
-      "roughness": 0.42,
-      "metalness": 0.18
+      "color": "#2a2624",
+      "roughness": 0.48,
+      "metalness": 0.08
     },
     {
-      "color": "#2f343b",
-      "roughness": 0.45,
-      "metalness": 0.12
-    },
-    {
-      "color": "#d8dfe6",
-      "roughness": 0.28,
-      "metalness": 0.48,
+      "color": "#d8e0e8",
+      "roughness": 0.24,
+      "metalness": 0.58,
       "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#8c5a34",
-      "roughness": 0.52,
+      "color": "#ffdf99",
+      "roughness": 0.25,
       "metalness": 0.0,
-      "tex": "decor/wood_sheesham_a"
-    },
-    {
-      "color": "#ffffff",
-      "roughness": 0.45,
-      "metalness": 0.0,
-      "tex": "decor/radio_front_a"
-    },
-    {
-      "color": "#ffcf70",
-      "roughness": 0.2,
-      "metalness": 0.0,
+      "tex": "decor/radio_front_a",
       "emissive": "#ffaa33",
-      "emissiveIntensity": 2.6
+      "emissiveIntensity": 1.5
+    },
+    {
+      "color": "#d92b2b",
+      "roughness": 0.4,
+      "metalness": 0.0
+    },
+    {
+      "color": "#1a1816",
+      "roughness": 0.72,
+      "metalness": 0.15
     }
   ],
   "variants": [
@@ -59,8 +53,7 @@
         null,
         null,
         null,
-        "#ffffff",
-        "#ffcf70"
+        "#ffffff"
       ]
     },
     {
@@ -70,8 +63,7 @@
         null,
         null,
         null,
-        "#ffffff",
-        "#ffcf70"
+        "#ffffff"
       ]
     },
     {
@@ -81,126 +73,206 @@
         null,
         null,
         null,
-        "#ffffff",
-        "#ffcf70"
+        "#ffffff"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.2688,
-        0.1584,
-        0.0774
-      ],
       "pos": [
         0,
-        0.0828,
+        0.072,
         0
       ],
-      "mat": 3
+      "size": [
+        0.2632,
+        0.1368,
+        0.0774
+      ],
+      "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.2408,
-        0.1296,
-        0.016
-      ],
       "pos": [
         0,
-        0.0864,
-        0.0391
+        0.072,
+        0.0396
+      ],
+      "size": [
+        0.2464,
+        0.1224,
+        0.0036
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.0448,
+        0.0648,
+        0.0414
+      ],
+      "size": [
+        0.1344,
+        0.0936,
+        0.0027
       ],
       "mat": 4
     },
     {
-      "op": "cyl",
-      "size": [
-        0.02,
-        0.02,
-        0.022
-      ],
+      "op": "box",
       "pos": [
-        -0.0896,
+        0.07,
+        0.1008,
+        0.0414
+      ],
+      "size": [
+        0.084,
+        0.0396,
+        0.0027
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0616,
+        0.1008,
+        0.0432
+      ],
+      "size": [
+        0.0056,
+        0.0342,
+        0.0013
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0504,
         0.0432,
-        0.041
+        0.0441
+      ],
+      "size": [
+        0.0144,
+        0.0144,
+        0.009
       ],
       "seg": 10,
-      "mat": 2,
+      "mat": 1,
       "rot": [
         90,
         0,
         0
-      ],
-      "mirror": "x"
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.004,
-        0.005,
-        0.0504
-      ],
       "pos": [
         0.0952,
-        0.1498,
-        -0.018
+        0.0432,
+        0.0441
+      ],
+      "size": [
+        0.0144,
+        0.0144,
+        0.009
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.0952,
+          0.1404,
+          0
+        ],
+        [
+          -0.084,
+          0.171,
+          0
+        ],
+        [
+          0.084,
+          0.171,
+          0
+        ],
+        [
+          0.0952,
+          0.1404,
+          0
+        ]
+      ],
+      "r": 0.0058,
+      "seg": 8,
+      "rSeg": 5,
+      "mat": 1,
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.1008,
+        0.1393,
+        -0.0216
+      ],
+      "size": [
+        0.0029,
+        0.0043,
+        0.0756
       ],
       "seg": 6,
-      "mat": 2,
+      "mat": 1,
       "rot": [
         0,
         0,
-        -18
+        24
       ]
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [
-        0.2688,
-        0.1584,
-        0.0774
-      ],
       "pos": [
         0,
-        0.0828,
+        0.072,
         0
       ],
-      "mat": 3
-    },
-    {
-      "op": "box",
       "size": [
-        0.2408,
-        0.1296,
-        0.016
+        0.2632,
+        0.1368,
+        0.0774
       ],
-      "pos": [
-        0,
-        0.0864,
-        0.0391
-      ],
-      "mat": 4
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.2688,
-        0.1584,
-        0.0774
-      ],
       "pos": [
         0,
-        0.0828,
+        0.072,
         0
       ],
-      "mat": 3
+      "size": [
+        0.2632,
+        0.1368,
+        0.0774
+      ],
+      "mat": 0
     }
   ],
   "notes": "Iconic Indian wooden-trimmed tabletop transistor radio with analog tuning dial and carry handle. | Rebuilt AV radio with readable slate/walnut body and sculpted speaker drivers"

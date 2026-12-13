@@ -7,7 +7,7 @@
     "interior",
     "showpiece",
     "heritage",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.28,
@@ -16,19 +16,42 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.9,
+      "color": "#e5c9a8",
+      "roughness": 0.62,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
+      "color": "#d92b4b",
+      "roughness": 0.72,
       "metalness": 0.0,
       "tex": "decor/fabric_bandhani_a"
     },
     {
-      "color": "#e6c298",
-      "roughness": 0.65,
+      "color": "#1f4e8c",
+      "roughness": 0.72,
+      "metalness": 0.0,
+      "tex": "decor/fabric_brocade_a"
+    },
+    {
+      "color": "#f2c89b",
+      "roughness": 0.62,
       "metalness": 0.0
     },
     {
-      "color": "#242220",
-      "roughness": 0.6,
+      "color": "#f5df96",
+      "roughness": 0.28,
+      "metalness": 0.5,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#f29f05",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#1a1a1a",
+      "roughness": 0.65,
       "metalness": 0.0
     }
   ],
@@ -38,7 +61,11 @@
       "partColors": [
         "#ffffff",
         null,
-        null
+        null,
+        "#f2c89b",
+        "#f5df96",
+        "#f29f05",
+        "#1a1a1a"
       ]
     },
     {
@@ -46,7 +73,11 @@
       "partColors": [
         "#f5c458",
         null,
-        null
+        null,
+        "#f2c89b",
+        "#f5df96",
+        "#f29f05",
+        "#1a1a1a"
       ]
     },
     {
@@ -54,69 +85,252 @@
       "partColors": [
         "#f098aa",
         null,
-        null
+        null,
+        "#f2c89b",
+        "#f5df96",
+        "#f29f05",
+        "#1a1a1a"
       ]
     }
   ],
   "parts": [
     {
-      "op": "cone",
-      "size": [
-        0.055,
-        0.2
-      ],
+      "op": "box",
       "pos": [
-        -0.075,
-        0.1,
+        0,
+        0.0084,
         0
       ],
-      "seg": 8,
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "sphere",
       "size": [
-        0.026
+        0.2576,
+        0.0168,
+        0.105
       ],
-      "pos": [
-        -0.075,
-        0.22,
-        0
-      ],
-      "seg": 6,
-      "mat": 1,
-      "mirror": "x"
+      "mat": 0
     },
     {
       "op": "cyl",
-      "size": [
-        0.028,
-        0.024,
-        0.022
-      ],
       "pos": [
-        -0.075,
-        0.248,
+        -0.0672,
+        0.1344,
         0
       ],
-      "seg": 8,
-      "mat": 0,
-      "mirror": "x"
+      "size": [
+        0.005,
+        0.005,
+        0.2408
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0672,
+        0.1344,
+        0
+      ],
+      "size": [
+        0.005,
+        0.005,
+        0.2408
+      ],
+      "seg": 6,
+      "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.18,
-        0.012,
-        0.07
-      ],
       "pos": [
         0,
-        0.006,
+        0.2576,
         0
       ],
+      "size": [
+        0.2184,
+        0.0112,
+        0.0196
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "pos": [
+        -0.0672,
+        0.0952,
+        0
+      ],
+      "size": [
+        0.0504,
+        0.1176
+      ],
+      "seg": 10,
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.0672,
+        0.0448,
+        0
+      ],
+      "size": [
+        0.049,
+        0.0518,
+        0.014
+      ],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.0672,
+        0.1624,
+        0
+      ],
+      "size": [
+        0.0308,
+        0.0364,
+        0.0448
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        -0.0672,
+        0.2044,
+        0
+      ],
+      "size": [
+        0.0252
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.0672,
+        0.224,
+        0
+      ],
+      "size": [
+        0.0308,
+        0.0266,
+        0.0224
+      ],
+      "seg": 10,
+      "mat": 5,
+      "rot": [
+        8,
+        0,
+        -10
+      ]
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.0672,
+        0.1988,
+        0.0238
+      ],
+      "size": [
+        0.0224,
+        0.005,
+        0.0056
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cone",
+      "pos": [
+        0.0672,
+        0.0924,
+        0
+      ],
+      "size": [
+        0.056,
+        0.1232
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0672,
+        0.0392,
+        0
+      ],
+      "size": [
+        0.0546,
+        0.0574,
+        0.014
+      ],
+      "seg": 10,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0672,
+        0.1596,
+        0
+      ],
+      "size": [
+        0.0266,
+        0.0322,
+        0.042
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.0672,
+        0.1988,
+        0
+      ],
+      "size": [
+        0.0238
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cone",
+      "pos": [
+        0.0672,
+        0.2156,
+        -0.0056
+      ],
+      "size": [
+        0.0308,
+        0.0336
+      ],
+      "seg": 8,
+      "mat": 5,
+      "rot": [
+        -15,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.0672,
+        0.21,
+        0.021
+      ],
+      "size": [
+        0.0062
+      ],
+      "seg": 6,
+      "mat": 4
     }
   ],
   "lod1": [

@@ -16,15 +16,20 @@
   ],
   "materials": [
     {
-      "color": "#a82428",
-      "roughness": 0.92,
-      "metalness": 0.0,
-      "tex": "samples/fabric_weave_a"
+      "color": "#b81d24",
+      "roughness": 0.82,
+      "metalness": 0.0
     },
     {
-      "color": "#f0e6cc",
-      "roughness": 0.9,
+      "color": "#f5efe2",
+      "roughness": 0.88,
       "metalness": 0.0
+    },
+    {
+      "color": "#f5df96",
+      "roughness": 0.26,
+      "metalness": 0.5,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
@@ -32,90 +37,117 @@
       "name": "classic_crimson",
       "partColors": [
         "#a82428",
-        "#f0e6cc"
+        "#f0e6cc",
+        "#f5df96"
       ]
     },
     {
       "name": "aged_maroon",
       "partColors": [
         "#782024",
-        "#dfd4b8"
+        "#dfd4b8",
+        "#f5df96"
       ]
     },
     {
       "name": "saffron_cloth",
       "partColors": [
         "#c87224",
-        "#f0e6cc"
+        "#f0e6cc",
+        "#f5df96"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.32,
-        0.045,
-        0.2
-      ],
       "pos": [
         0,
-        0.0225,
+        0.0672,
         0
+      ],
+      "size": [
+        0.3384,
+        0.1152,
+        0.2208
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.31,
-        0.045,
-        0.19
-      ],
       "pos": [
-        0,
-        0.068,
+        0.0108,
+        0.0672,
         0
       ],
-      "rot": [
-        0,
-        4,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
       "size": [
-        0.3,
-        0.042,
-        0.19
-      ],
-      "pos": [
-        0,
-        0.112,
-        0
-      ],
-      "rot": [
-        0,
-        -3,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.02,
-        0.14,
-        0.21
-      ],
-      "pos": [
-        0,
-        0.07,
-        0
+        0.3096,
+        0.0928,
+        0.2064
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.0672,
+        0
+      ],
+      "size": [
+        0.3456,
+        0.1216,
+        0.0192
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1368,
+        0.0672,
+        -0.06
+      ],
+      "size": [
+        0.0576,
+        0.12,
+        0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.1368,
+        0.0672,
+        0.06
+      ],
+      "size": [
+        0.0576,
+        0.12,
+        0.012
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.018,
+        0.1376,
+        0
+      ],
+      "size": [
+        0.0128,
+        0.0096,
+        0.2232
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        0,
+        22,
+        90
+      ]
     }
   ],
   "lod1": [

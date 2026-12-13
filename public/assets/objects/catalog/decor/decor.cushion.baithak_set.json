@@ -17,22 +17,27 @@
   ],
   "materials": [
     {
-      "color": "#f2ece0",
-      "roughness": 0.95,
+      "color": "#f2ebe0",
+      "roughness": 0.88,
       "metalness": 0.0,
-      "tex": "samples/fabric_weave_a"
+      "tex": "decor/fabric_sanganeri_a"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.92,
+      "color": "#c92a3e",
+      "roughness": 0.84,
+      "metalness": 0.0,
+      "tex": "decor/fabric_bandhani_a"
+    },
+    {
+      "color": "#1f4e8c",
+      "roughness": 0.84,
       "metalness": 0.0,
       "tex": "decor/fabric_brocade_a"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.94,
-      "metalness": 0.0,
-      "tex": "decor/fabric_bandhani_a"
+      "color": "#f5df96",
+      "roughness": 0.35,
+      "metalness": 0.4
     }
   ],
   "variants": [
@@ -41,7 +46,8 @@
       "partColors": [
         "#f2ece0",
         "#ffffff",
-        "#ffffff"
+        "#ffffff",
+        "#f5df96"
       ]
     },
     {
@@ -49,7 +55,8 @@
       "partColors": [
         "#e8b8c2",
         "#ffffff",
-        "#ffffff"
+        "#ffffff",
+        "#f5df96"
       ]
     },
     {
@@ -57,64 +64,131 @@
       "partColors": [
         "#e0c282",
         "#ffffff",
-        "#ffffff"
+        "#ffffff",
+        "#f5df96"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        1.8,
-        0.11,
-        0.9
-      ],
       "pos": [
         0,
-        0.055,
+        0.0768,
         0
+      ],
+      "size": [
+        1.7664,
+        0.144,
+        0.8836
       ],
       "mat": 0
     },
     {
-      "op": "cyl",
-      "size": [
-        0.1,
-        0.1,
-        0.62
-      ],
-      "pos": [
-        -0.54,
-        0.21,
-        -0.3
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "seg": 10,
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
       "op": "box",
-      "size": [
-        0.4,
-        0.36,
-        0.12
-      ],
       "pos": [
         0,
-        0.28,
-        -0.32
-      ],
-      "rot": [
-        -15,
-        0,
+        0.1488,
         0
       ],
+      "size": [
+        1.7848,
+        0.0144,
+        0.893
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.7176,
+        0.2208,
+        -0.094
+      ],
+      "size": [
+        0.0864,
+        0.0864,
+        0.6392
+      ],
+      "seg": 12,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.7176,
+        0.2208,
+        -0.094
+      ],
+      "size": [
+        0.0864,
+        0.0864,
+        0.6392
+      ],
+      "seg": 12,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        -0.7176,
+        0.2208,
+        0.2444
+      ],
+      "size": [
+        0.048
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.7176,
+        0.2208,
+        0.2444
+      ],
+      "size": [
+        0.048
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        -0.2944,
+        0.2976,
+        -0.2256
+      ],
+      "size": [
+        0.1536
+      ],
+      "seg": 8,
       "mat": 2
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.2944,
+        0.2976,
+        -0.2256
+      ],
+      "size": [
+        0.1536
+      ],
+      "seg": 8,
+      "mat": 1
     }
   ],
   "lod1": [

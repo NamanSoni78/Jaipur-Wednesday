@@ -8,7 +8,7 @@
     "electronics",
     "appliance",
     "kitchen",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.44,
@@ -17,22 +17,38 @@
   ],
   "materials": [
     {
-      "color": "#e6e0d4",
-      "roughness": 0.4,
-      "metalness": 0.05,
-      "tex": "samples/plastic_worn_a"
+      "color": "#f2ede2",
+      "roughness": 0.36,
+      "metalness": 0.05
     },
     {
-      "color": "#cfd4da",
+      "color": "#d8e2ec",
       "roughness": 0.24,
-      "metalness": 0.48,
-      "tex": "samples/steel_brush_a"
+      "metalness": 0.58,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#26292e",
+      "color": "#dcebf5",
+      "roughness": 0.12,
+      "metalness": 0.05,
+      "opacity": 0.45
+    },
+    {
+      "color": "#26282e",
+      "roughness": 0.55,
+      "metalness": 0.08
+    },
+    {
+      "color": "#ff3322",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ff2211",
+      "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#a32638",
       "roughness": 0.45,
-      "metalness": 0.1,
-      "tex": "decor/plastic_dark_elec"
+      "metalness": 0.05
     }
   ],
   "variants": [
@@ -41,7 +57,10 @@
       "partColors": [
         "#e6e0d4",
         null,
-        null
+        null,
+        "#26282e",
+        "#ff3322",
+        "#a32638"
       ]
     },
     {
@@ -49,7 +68,10 @@
       "partColors": [
         "#9e2b2b",
         null,
-        null
+        null,
+        "#26282e",
+        "#ff3322",
+        "#a32638"
       ]
     },
     {
@@ -57,82 +79,155 @@
       "partColors": [
         "#d97b8f",
         null,
-        null
+        null,
+        "#26282e",
+        "#ff3322",
+        "#a32638"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.42,
-        0.08,
-        0.26
-      ],
       "pos": [
         0,
-        0.04,
+        0.015,
         0
+      ],
+      "size": [
+        0.4136,
+        0.03,
+        0.2464
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0,
+        0.072,
+        0
+      ],
+      "size": [
+        0.4048,
+        0.096,
+        0.2352
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.15,
-        0.2,
-        0.22
-      ],
       "pos": [
-        -0.13,
-        0.18,
+        0,
+        0.114,
         0
+      ],
+      "size": [
+        0.4092,
+        0.015,
+        0.238
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.1144,
+        0.174,
+        0
+      ],
+      "size": [
+        0.1496,
+        0.132,
+        0.1848
       ],
       "mat": 0
     },
     {
-      "op": "cyl",
-      "size": [
-        0.115,
-        0.115,
-        0.18
-      ],
+      "op": "box",
       "pos": [
-        0.09,
-        0.17,
+        0.1144,
+        0.144,
+        0.0952
+      ],
+      "size": [
+        0.0616,
+        0.03,
+        0.0112
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "pos": [
+        0.088,
+        0.144,
+        0.1008
+      ],
+      "size": [
+        0.0075
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        -0.0792,
+        0.168,
         0
       ],
-      "seg": 12,
+      "size": [
+        0.1008,
+        0.0948,
+        0.144
+      ],
+      "seg": 16,
       "mat": 1
     },
     {
       "op": "cyl",
-      "size": [
-        0.118,
-        0.118,
-        0.018
-      ],
       "pos": [
-        0.09,
-        0.27,
+        -0.0792,
+        0.246,
         0
       ],
-      "seg": 12,
+      "size": [
+        0.0927,
+        0.1028,
+        0.024
+      ],
+      "seg": 14,
       "mat": 2
     },
     {
-      "op": "box",
-      "size": [
-        0.22,
-        0.025,
-        0.03
-      ],
+      "op": "cyl",
       "pos": [
-        0.02,
-        0.285,
+        -0.0792,
+        0.267,
         0
       ],
-      "mat": 2
+      "size": [
+        0.0222,
+        0.0262,
+        0.027
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0176,
+        0.252,
+        0
+      ],
+      "size": [
+        0.2112,
+        0.021,
+        0.056
+      ],
+      "mat": 0
     }
   ],
   "lod1": [
