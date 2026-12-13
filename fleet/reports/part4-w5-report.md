@@ -224,3 +224,19 @@ Following a visual audit of 8 more catalog assets in `/objectlab`, 6 remaining l
 
 - **Vision ledger total**: **935 inspected frames** (100% of 296 recipes covered, every FAIL closed by a verified PASS).
 - **Curated QA evidence**: **50 PNGs** in `research/qa/part4-w5/` (all ≤105 KB), refreshed with all 6 Pass-7 AFTER renders (`w5-0941.png`–`w5-0946.png`).
+
+## 14. Pass-8: Museum Vitrines, Johari Wall & Emporium Showcases, Jali Arbor & Drying Balcony
+
+Following an audit of remaining low-part-count showcase and architectural assets in `/objectlab`, 6 more props were rebuilt to GTA-6 detail, LODs regenerated (`build_lods.py`), and re-verified via native vision across golden hour and day lighting:
+
+| Asset ID | BEFORE Defect (Native Vision) | Pass-8 GTA-6 Rebuild | AFTER Verdict |
+| --- | --- | --- | --- |
+| `glass.showcase.museum.pedestal.a` | Plain brown box plinth + single generic pot (`w5-0947.png`) | 25-part Albert Hall vitrine with stepped sandstone plinth & cornice, brass museum plaque, crimson velvet riser, ornate brass & emerald Mughal *Kalash*, and twin corner stands | **PASS** (`w5-0953.png`) |
+| `glass.showcase.museum.table.a` | Completely empty glass-topped table (`w5-0948.png`) | 31-part royal manuscript table with sheesham stretchers, brass escutcheon, crimson velvet easel + illuminated Mughal folio, brass magnifying glass, 6 gold *Mohur* coins on velvet tray, and warm LED rail | **PASS** (`w5-0954.png`) |
+| `glass.showcase.jewelry.wall.a` | Empty top shelf; 3 bare yellow discs on bottom (`w5-0949.png`) | 33-part Johari Bazaar wall cabinet with brass corner brackets, 3 ruby-velvet necklace busts with gold *Polki* necklaces, twin bangle cones, inclined earring cards, and 3 velvet ring boxes | **PASS** (`w5-0955.png`) |
+| `glass.showcase.shop.tall.a` | Generic colored boxes & tapered cylinders (`w5-0950.png`) | 41-part Jaipur Emporium tower with brass *urli* bowl, teal blue-pottery vase, figurine, silk saree gift boxes with gold ribbons, brass *diyas*, 3 ceramic jars with brass lids, and brass *kalash* | **PASS** (`w5-0956.png`) |
+| `stairs_balconies.pergolas.arbor.courtyard_jali_220` | Bare 4-post frame + flat bench + flat jali screen (`w5-0951.png`) | 25-part heritage jali arbor with sandstone plinths & corbel brackets, slatted rafters, marigold cushion + twin crimson bolsters, hanging glowing brass lantern, and climbing creeper vines | **PASS** (`w5-0957.png`) |
+| `stairs_balconies.balconies.drying.saree_line_300` | Sparse 2-saree balcony on bare floor (`w5-0952.png`) | 30-part lived-in drying balcony with 4 colorful hanging garments, 8 red clothespins, draped handrail towel, blue laundry bucket + mug, and twin terracotta flower pots | **PASS** (`w5-0958.png`) |
+
+- **Vision ledger total**: **947 inspected frames** (100% of 296 recipes covered, every FAIL closed by a verified PASS).
+- **Curated QA evidence**: **50 PNGs** in `research/qa/part4-w5/` (all ≤200 KB), refreshed with all 6 Pass-8 AFTER renders (`w5-0953.png`–`w5-0958.png`).
