@@ -240,3 +240,19 @@ Following an audit of remaining low-part-count showcase and architectural assets
 
 - **Vision ledger total**: **947 inspected frames** (100% of 296 recipes covered, every FAIL closed by a verified PASS).
 - **Curated QA evidence**: **50 PNGs** in `research/qa/part4-w5/` (all ≤200 KB), refreshed with all 6 Pass-8 AFTER renders (`w5-0953.png`–`w5-0958.png`).
+
+## 15. Pass-9: Wall Shelf, Mirror Cabinet, Stair Railing, Mandir Brass Rope, Ornate Sandstone Chajja & Heritage Jali Parapet
+
+Following a Pass-9 audit of remaining showcase, mirror, railing, chajja, and terrace parapet recipes in `/objectlab`, 6 more assets were rebuilt with rich architectural and lived-in detail, LODs regenerated (`build_lods.py`), and re-verified via native vision across day and golden-hour lighting:
+
+| Asset ID | BEFORE Defect (Native Vision) | Pass-9 GTA-6 Rebuild | AFTER Verdict |
+| --- | --- | --- | --- |
+| `glass.showcase.shelf.wall.a` | Bare thin glass slab with minimal bracket detail and sparse props (`w5-0959.png`) | Sculpted 4-part brackets, wall bar, front gallery rail, trinket tray + brass box, twin amber perfume vials, and ceramic diffuser (`536/12/12` tris, 3 variants) | **PASS** (`w5-0965.png`) |
+| `glass.mirror.bathroom.cabinet.a` | Plain mirror box lacking lower niche, towel rail, and toiletries (`w5-0960.png`) | Framed upper mirror cabinet + open lower toiletry niche, bottom towel rail, toothbrush cup/brushes, soap dish, and shampoo bottle (`364/24/12` tris, 4 variants) | **PASS** (`w5-0966.png`) |
+| `glass.special.railing.stair.a` | Flat angled glass rail missing spider clamps, base shoes, and mid stringer (`w5-0961.png`) | 3 posts with base shoes, 6 spider clamps, sloped top handrail (`L=1.66, y=1.36`) + mid stringer (`L=1.64, y=0.56`), and twin sloped tempered glass panels (`324/64/20` tris, 3 variants) | **PASS** (`w5-0967.png`) |
+| `stairs_balconies.railings.temple.brass_rope_200` | Stiff rope and plain stanchions missing temple lotus finials and garland (`w5-0962.png`) | Stepped brass stanchions with lotus/kalash finials, brass hooks + tassels, 7-segment catenary crimson velvet rope, and center marigold garland (`864/64/36` tris, 3 variants) | **PASS** (`w5-0968.png`) |
+| `stairs_balconies.chajjas.bracket.sandstone_ornate_240` | Basic angled slab missing carved *todaa* corbel brackets and dentils (`w5-0963.png`) | 3 stepped *todaa* corbel brackets with lotus drops, 8 carved dentil blocks, and sloped sandstone slab with drip lip & coping (`300/48/24` tris, 2 variants) | **PASS** (`w5-0969.png`) |
+| `stairs_balconies.balconies.terrace.heritage_jali_300` | Plain parapet block missing stepped plinth, finialed pilasters, and carved jali screens (`w5-0964.png`) | Stepped plinth, dado wall, sill band, 3 pilasters with capitals & pyramid finials, non-overlapping coping rails, and 2 carved jali panels (`160/64/24` tris, 3 variants) | **PASS** (`w5-0970.png`) |
+
+- **Vision ledger total**: **959 inspected frames** (100% of 296 recipes covered, every FAIL closed by a verified PASS).
+- **Curated QA evidence**: **50 PNGs** in `research/qa/part4-w5/` (all ≤200 KB), refreshed with all 6 Pass-9 AFTER renders (`w5-0965.png`–`w5-0970.png`).
