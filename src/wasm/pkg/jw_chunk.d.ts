@@ -25,6 +25,14 @@ export class Terrain {
   surface(x: number, z: number, chunk: number, n: number): number;
   static from_pack(bytes: Uint8Array, generation: number): Terrain;
 }
+export class Visibility {
+  free(): void;
+  add(id: number, data: Float32Array): void;
+  constructor();
+  remove(id: number): void;
+  update(view: Float32Array): number;
+  changes(): Uint32Array;
+}
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
@@ -32,6 +40,7 @@ export interface InitOutput {
   readonly memory: WebAssembly.Memory;
   readonly __wbg_meshpage_free: (a: number, b: number) => void;
   readonly __wbg_terrain_free: (a: number, b: number) => void;
+  readonly __wbg_visibility_free: (a: number, b: number) => void;
   readonly decode_atlas: (a: number, b: number, c: number, d: number, e: number) => void;
   readonly decode_catalog: (a: number, b: number, c: number, d: number) => void;
   readonly decode_chunk: (a: number, b: number, c: number, d: number, e: number) => void;
@@ -47,6 +56,11 @@ export interface InitOutput {
   readonly terrain_normal: (a: number, b: number, c: number, d: number, e: number) => void;
   readonly terrain_ray: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
   readonly terrain_surface: (a: number, b: number, c: number, d: number, e: number) => number;
+  readonly visibility_add: (a: number, b: number, c: number, d: number, e: number) => void;
+  readonly visibility_changes: (a: number, b: number) => void;
+  readonly visibility_new: () => number;
+  readonly visibility_remove: (a: number, b: number) => void;
+  readonly visibility_update: (a: number, b: number, c: number, d: number) => void;
   readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
   readonly __wbindgen_export_0: (a: number, b: number) => number;
   readonly __wbindgen_export_1: (a: number, b: number, c: number) => void;

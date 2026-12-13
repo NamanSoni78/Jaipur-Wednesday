@@ -115,3 +115,28 @@ impl Terrain {
         Ok(out)
     }
 }
+
+#[wasm_bindgen]
+pub struct Visibility(super::visibility::Visibility);
+
+#[wasm_bindgen]
+impl Visibility {
+    #[wasm_bindgen(constructor)]
+    pub fn new() -> Visibility {
+        Visibility(super::visibility::Visibility::default())
+    }
+    pub fn add(&mut self, id: u32, data: &[f32]) -> Result<(), JsValue> {
+        self.0.add(id, data).map_err(error)
+    }
+    pub fn remove(&mut self, id: u32) {
+        self.0.remove(id);
+    }
+    pub fn update(&mut self, view: &[f32]) -> Result<usize, JsValue> {
+        self.0
+            .update(view.try_into().map_err(|_| error("bad view"))?);
+        Ok(self.0.changes().len())
+    }
+    pub fn changes(&self) -> Vec<u32> {
+        self.0.changes().to_vec()
+    }
+}

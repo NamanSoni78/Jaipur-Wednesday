@@ -5,6 +5,7 @@
 #[cfg(not(target_arch = "wasm32"))]
 pub mod bake;
 pub mod mesh;
+pub mod visibility;
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 
