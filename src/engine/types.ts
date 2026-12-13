@@ -202,7 +202,7 @@ export const QUALITY_TIERS: Record<QualityTier, QualityTierConfig> = {
     ao: false,
     bloom: false,
     smaa: false,
-    grade: false,
+    grade: true,
     texTileSize: 64,
     texMaxLayers: 256,
     geoCacheMax: 600,

@@ -61,9 +61,63 @@ export class SurfaceTable {
         data[idx + 10] = half(color.b);
       }
       data[idx + 11] = half(recipe.id.startsWith("roads.seg.") ? (i === 0 ? 1 : 2) : 0);
+      const shop =
+        /bazaar|shop|retail|market|store|office/.test(recipe.id) ||
+        recipe.tags?.some((t) => /bazaar|retail|shop/.test(t));
+      const backing = recipe.category === "windows" && /^#(161210|181614)$/i.test(m.color ?? "");
+      const glass = /glass_tinted|glass_pane|glass\/pane/.test(m.tex ?? "");
+      const pane =
+        backing ||
+        (recipe.category.startsWith("handmade_") &&
+          !!m.emissive &&
+          (recipe.tags?.includes("building") || /residential|craft|villa|house/.test(recipe.id)));
+      // Fourth lane is render-only. Keep the authored palette in lanes 0-2.
+      data[idx + 12] = half(pane ? (shop ? 2 : 1) : glass ? 3 : 0);
+      if (pane || glass) {
+        data[idx + 4] = half(backing ? 0.43 : 0.18);
+        data[idx + 5] = half(0.24);
+      }
       this.dirty.add(idx >>> 12);
     }
     return base;
+  }
+
+  // Hash each box face in recipe space so LOD reordering, a new batch or
+  // a moving camera cannot change occupancy. Non-box panels use the pivot.
+  preparePanes(g: THREE.BufferGeometry) {
+    const { position: p, aStyle: style } = g.attributes;
+    const ids = new Uint8Array(p.count);
+    const indices = g.index?.array;
+    if (indices)
+      for (let i = 0; i + 5 < indices.length; i += 6) {
+        const a = indices[i];
+        if (!this.data[style.getX(a) * 16 + 12]) continue;
+        let loX = Infinity,
+          loY = Infinity,
+          loZ = Infinity,
+          hiX = -Infinity,
+          hiY = -Infinity,
+          hiZ = -Infinity;
+        for (let j = i; j < i + 6; j++) {
+          const v = indices[j],
+            x = p.getX(v),
+            y = p.getY(v),
+            z = p.getZ(v);
+          loX = Math.min(loX, x);
+          hiX = Math.max(hiX, x);
+          loY = Math.min(loY, y);
+          hiY = Math.max(hiY, y);
+          loZ = Math.min(loZ, z);
+          hiZ = Math.max(hiZ, z);
+        }
+        const seed =
+          ((Math.round((hiX + loX) * 2) * 31) ^
+            (Math.round((hiY + loY) * 2) * 57) ^
+            (Math.round((hiZ + loZ) * 2) * 17)) &
+          255;
+        for (let j = i; j < i + 6; j++) ids[indices[j]] = seed;
+      }
+    g.setAttribute("aPane", new THREE.Uint8BufferAttribute(ids, 1, true));
   }
 
   setLayer(id: string, layer: number) {

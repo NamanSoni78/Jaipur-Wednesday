@@ -1,3 +1,4 @@
+import { lightFieldGLSL, type NightField } from "./nightField";
 import * as THREE from "three";
 
 // Four-by-four 512px tiles in the V2 ground atlas. Compute gradients before
@@ -69,12 +70,13 @@ vec3 leaves=terrainTile(vec2(1.,1.),turn*world*.24);
 float roadMetres=(texture2D(uRoadDistance,(world-uTerrainOrigin)/400.).r*255.-128.)*.03125;
 float asphalt=smoothstep(-.28,.06,roadMetres)*uRoadsEnabled;
 float shoulder=smoothstep(-3.5+.85*medium,-.52,roadMetres)*uRoadsEnabled;
-float scree=smoothstep(.029,.193,slope + .052*(medium-.5));
+float outcrop=smoothstep(83.,164.,vTerrain.y);
+float scree=smoothstep(.027,.16,slope + .048*(medium-.5)+outcrop*(.025+.14*(broad-.5)));
 float grove=vLandUse.y*(1.-scree);
 float urban=clamp(vLandUse.x*.87+shoulder,0.,1.)*(1.-scree);
-float meadow=smoothstep(.28,.57,cover + grove*.29 - urban*.23 - vLandUse.z*.22);
+float meadow=smoothstep(.29,.63,cover + grove*.18 - urban*.23 - vLandUse.z*.22 - outcrop*.075);
 vec3 dry=loam*vec3(.82,.93,1.04);
-vec3 scrub=grass*mix(vec3(.52,.92,.52),vec3(.85,1.18,.72),medium);
+vec3 scrub=grass*mix(vec3(.49,.71,.51),vec3(.86,1.14,.72),medium);
 vec3 field=mix(dry,scrub,meadow);
 field=mix(field,leaves*vec3(.66,.95,.76),grove*(.22+.46*medium));
 float strata=sin(vTerrain.y*1.8 + broad*7. + medium*2.6);
@@ -87,7 +89,7 @@ terrain=mix(terrain,urbanGround,urban);
 terrain=mix(terrain,mix(gritColor*vec3(.61,.69,.76),paved,urban*.85),shoulder);
 terrain*=.87 + .16*broad + .07*grit*nearField;
 terrain*=1.-.26*shoulder*smoothstep(-.65,-.06,roadMetres);
-vec3 tar=vec3(.051,.056,.061)*(.77+.51*gritColor.r+.08*medium);
+vec3 tar=vec3(.063,.068,.074)*(.82+.43*gritColor.r+.075*medium);
 terrain=mix(terrain,tar,asphalt);
 float damp=clamp(uRain*(.48+medium*.72+asphalt*.3),0.,1.);
 diffuseColor.rgb*=terrain*(1.-.28*damp);
@@ -99,10 +101,12 @@ export function terrainMaterial(
   distance: THREE.DataTexture,
   rain: THREE.IUniform<number>,
   roads: THREE.IUniform<number>,
+  night: NightField,
 ) {
   const material = prototype.clone();
   material.customProgramCacheKey = () => "jw-ground-splat-v1";
   material.onBeforeCompile = (shader) => {
+    night.bind(shader.uniforms);
     shader.uniforms.uTerrainOrigin = { value: origin };
     shader.uniforms.uRoadDistance = { value: distance };
     shader.uniforms.uRain = rain;
@@ -135,10 +139,13 @@ vLandUse=vec3(city,forest,shore);`,
       .replace(
         "#include <map_pars_fragment>",
         `#include <map_pars_fragment>
-${terrainCommon}`,
+${terrainCommon}
+${lightFieldGLSL}`,
       )
       .replace("#include <map_fragment>", terrainColor)
       .replace("#include <color_fragment>", "")
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(viewMatrix));`)
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>

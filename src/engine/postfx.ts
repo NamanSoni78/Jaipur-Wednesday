@@ -156,7 +156,7 @@ const ColorGradeShader = {
       vec4 tex = texture2D(tDiffuse, vUv);
       vec3 c = max(tex.rgb, vec3(0.0));
 
-      // 1. Multiplicative-only shadow detail recovery (0.04..0.34 luma):
+      // 1. Multiplicative shadow detail recovery (0.04..0.34 luma):
       //    opens architectural detail in shaded alleys while keeping deep night
       //    skies and true darks rich instead of lifting them to grey milk.
       float luma0 = dot(c, LUMA_W);
@@ -173,8 +173,9 @@ const ColorGradeShader = {
       // 3. Soft filmic highlight shoulder rolloff above 0.82 so sunlit chuna
       //    plaster and golden sun glow compress smoothly without clipping.
       vec3 over = max(c - vec3(0.82), vec3(0.0));
-      vec3 rolled = vec3(0.82) + over / (vec3(1.0) + over * (1.35 + uShoulder * 2.6));
-      c = mix(c, rolled, clamp(uShoulder * 1.7, 0.0, 1.0));
+      // Affect only the excess. Mixing .82 back into *all* pixels was
+      // lifting near-black to a flat, brown pedestal at golden hour.
+      c = min(c,vec3(0.82)) + over / (vec3(1.) + over * uShoulder * 3.15);
 
       // 4. Split-tone 3-way grade: cool shadow lift + warm midtone tint + sunlit gain
       float luma2 = dot(c, LUMA_W);
@@ -241,7 +242,10 @@ const ColorGradeShader = {
       float vig = 1.0 - dot(d, d) * uVignette * 1.55;
       c *= clamp(vig, 0.74, 1.0);
 
-      gl_FragColor = vec4(clamp(c, 0.0, 1.0), tex.a);
+      // A smooth toe after hue operations keeps saturated lamps from
+      // crushing their weak channels without flooring every dark colour.
+      c = sqrt(max(c,vec3(0.))*max(c,vec3(0.)) + vec3(.00306));
+      gl_FragColor = vec4(min(c,vec3(1.0)), tex.a);
     }
   `,
 };

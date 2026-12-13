@@ -200,6 +200,7 @@ for (const [index, s] of shots.entries()) {
       startup,
       travel,
       pss,
+      sky: await page.evaluate(() => window.__jwSky?.getState?.()),
       heap: sample.heap,
       alloc: sample.alloc,
       st: sample.st,

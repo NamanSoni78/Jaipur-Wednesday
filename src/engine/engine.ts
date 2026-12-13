@@ -66,258 +66,50 @@ interface LookAnchor {
   grade: ColorGradeParams;
 }
 
-/**
- * Per-hour look-dev anchors (W14).
- * Calibrated against Three.js Sky HDR radiance (2.0-6.0 sky dome, ~60,800 sun
- * disc) + ACESFilmic single-pass tone mapping so daytime skies stay rich blue
- * without milk-wash (BUG-0021) and night ramps +1.35 EV with city illumination
- * (BUG-0022).
- */
+// D58 key and cool sky fill at noon. The sun and the emissive materials
+// are responsible for warmth. Keep the display transform close to neutral.
+const dayGrade: ColorGradeParams = {
+  contrast: 1.045, saturation: 1.035, vibrance: 0.075, grain: 0.004,
+  lift: [0.021,0.031,0.045], midTint: [1,1.004,1.011], gain: [1,1,1.006],
+  vignette: 0.085, shadowRecover: 0.12, shoulder: 0.16,
+  pinkGuard: 0.16, greenTame: 0.10, warmth: 0,
+};
+const goldGrade: ColorGradeParams = {
+  ...dayGrade, contrast: 1.04, saturation: 1.015, vibrance: 0.055,
+  midTint: [0.994,1.003,1.02], gain: [1,1,1.008], shoulder: 0.21,
+  lift: [0.029,0.043,0.065], shadowRecover: 0.15,
+};
+const nightGrade: ColorGradeParams = {
+  ...dayGrade, contrast: 1.025, saturation: 1.016, vibrance: 0.054,
+  lift: [0.044,0.055,0.082], midTint: [.997,1,1.012],
+  gain: [1.006,1.001,1.002], vignette: .083, shadowRecover: .22, shoulder: .22,
+};
+const clearBloom = { strength: .15, threshold: 2.25, radius: .38, knee: .34, maxInput: 4.5 };
+const duskBloom = { strength: .21, threshold: 1.88, radius: .42, knee: .37, maxInput: 4.0 };
+const nightBloom = { strength: .25, threshold: 1.12, radius: .36, knee: .29, maxInput: 3.25 };
+const nightLook: LookAnchor = {
+  t: 0, exposure: 1.48, sunI: 0.46, hemiI: 1.60, envI: .78, aoI: .32,
+  windowsI: 1.06, lightsI: 1.84, bloom: nightBloom, grade: nightGrade,
+};
+
+// These are solar-elevation keys. The Jaipur ephemeris maps local clock
+// time onto them so the onset of dusk follows the season.
 export const W14_LOOK_ANCHORS: readonly LookAnchor[] = [
-  {
-    // Deep Night LUT (GTA-6 midnight): deep midnight-indigo sky, rich silhouettes, glowing 2200K sodium pop
-    t: 0.0,
-    exposure: 1.08,
-    sunI: 0.58,
-    hemiI: 0.84,
-    envI: 0.32,
-    aoI: 0.44,
-    windowsI: 2.35,
-    lightsI: 4.8,
-    bloom: { strength: 0.66, threshold: 0.92, radius: 0.56, knee: 0.42, maxInput: 7.5 },
-    grade: {
-      contrast: 1.18,
-      saturation: 1.16,
-      vibrance: 0.24,
-      grain: 0.018,
-      lift: [-0.008, -0.004, 0.010],
-      midTint: [0.95, 0.99, 1.05],
-      gain: [1.10, 1.01, 0.90],
-      vignette: 0.22,
-      shadowRecover: 0.05,
-      shoulder: 0.12,
-      pinkGuard: 0.14,
-      greenTame: 0.20,
-      warmth: -0.02,
-    },
-  },
-  {
-    // Pre-Dawn Blue Hour
-    t: 5.3,
-    exposure: 1.28,
-    sunI: 0.62,
-    hemiI: 0.70,
-    envI: 0.32,
-    aoI: 0.48,
-    windowsI: 1.55,
-    lightsI: 3.2,
-    bloom: { strength: 0.48, threshold: 1.10, radius: 0.50, knee: 0.42, maxInput: 6.8 },
-    grade: {
-      contrast: 1.15,
-      saturation: 1.12,
-      vibrance: 0.22,
-      grain: 0.015,
-      lift: [-0.004, -0.002, 0.012],
-      midTint: [0.98, 0.99, 1.03],
-      gain: [1.08, 1.00, 0.92],
-      vignette: 0.18,
-      shadowRecover: 0.06,
-      shoulder: 0.13,
-      pinkGuard: 0.16,
-      greenTame: 0.22,
-      warmth: 0.01,
-    },
-  },
-  {
-    // Jaipur Dawn: glowing coral-peach sandstone, deep cool shadows
-    t: 6.3,
-    exposure: 0.84,
-    sunI: 2.25,
-    hemiI: 0.54,
-    envI: 0.46,
-    aoI: 0.68,
-    windowsI: 0.70,
-    lightsI: 1.2,
-    bloom: { strength: 0.24, threshold: 2.4, radius: 0.42, knee: 0.42, maxInput: 5.2 },
-    grade: {
-      contrast: 1.18,
-      saturation: 1.14,
-      vibrance: 0.26,
-      grain: 0.013,
-      lift: [-0.004, -0.006, 0.010],
-      midTint: [1.03, 1.00, 0.96],
-      gain: [1.10, 1.00, 0.89],
-      vignette: 0.16,
-      shadowRecover: 0.07,
-      shoulder: 0.14,
-      pinkGuard: 0.18,
-      greenTame: 0.24,
-      warmth: 0.07,
-    },
-  },
-  {
-    // Crisp Morning: vivid sunlit Rajasthan sky & warm mineral stone
-    t: 8.5,
-    exposure: 0.74,
-    sunI: 2.85,
-    hemiI: 0.60,
-    envI: 0.50,
-    aoI: 0.72,
-    windowsI: 0.0,
-    lightsI: 0.0,
-    bloom: { strength: 0.14, threshold: 3.1, radius: 0.36, knee: 0.44, maxInput: 4.8 },
-    grade: {
-      contrast: 1.17,
-      saturation: 1.12,
-      vibrance: 0.22,
-      grain: 0.012,
-      lift: [-0.007, -0.004, 0.006],
-      midTint: [1.01, 1.00, 0.98],
-      gain: [1.05, 1.01, 0.95],
-      vignette: 0.12,
-      shadowRecover: 0.06,
-      shoulder: 0.13,
-      pinkGuard: 0.18,
-      greenTame: 0.25,
-      warmth: 0.03,
-    },
-  },
-  {
-    // Midday LUT (GTA-6 sunlit Rajasthan): crisp azure sky, rich terracotta-pink, deep grounded shadows
-    t: 12.0,
-    exposure: 0.72,
-    sunI: 3.10,
-    hemiI: 0.62,
-    envI: 0.50,
-    aoI: 0.74,
-    windowsI: 0.0,
-    lightsI: 0.0,
-    bloom: { strength: 0.12, threshold: 3.5, radius: 0.34, knee: 0.44, maxInput: 4.5 },
-    grade: {
-      contrast: 1.18,
-      saturation: 1.12,
-      vibrance: 0.22,
-      grain: 0.012,
-      lift: [-0.008, -0.004, 0.006],
-      midTint: [1.01, 1.00, 0.99],
-      gain: [1.05, 1.01, 0.95],
-      vignette: 0.12,
-      shadowRecover: 0.05,
-      shoulder: 0.13,
-      pinkGuard: 0.18,
-      greenTame: 0.26,
-      warmth: 0.02,
-    },
-  },
-  {
-    // Late Afternoon: golden sun building, rich warm Aravalli ridges
-    t: 16.5,
-    exposure: 0.78,
-    sunI: 3.20,
-    hemiI: 0.56,
-    envI: 0.48,
-    aoI: 0.75,
-    windowsI: 0.22,
-    lightsI: 0.25,
-    bloom: { strength: 0.18, threshold: 3.6, radius: 0.36, knee: 0.42, maxInput: 4.6 },
-    grade: {
-      contrast: 1.19,
-      saturation: 1.15,
-      vibrance: 0.26,
-      grain: 0.013,
-      lift: [-0.006, -0.007, 0.008],
-      midTint: [1.04, 1.00, 0.95],
-      gain: [1.10, 1.01, 0.88],
-      vignette: 0.15,
-      shadowRecover: 0.06,
-      shoulder: 0.14,
-      pinkGuard: 0.20,
-      greenTame: 0.26,
-      warmth: 0.07,
-    },
-  },
-  {
-    // Golden Hour LUT (GTA-6 signature): coral-amber sun, velvety Jaipur pinks,
-    // deep cool indigo-violet shadows, Kodak-style filmic highlight rolloff
-    t: 17.4,
-    exposure: 0.80,
-    sunI: 3.30,
-    hemiI: 0.56,
-    envI: 0.48,
-    aoI: 0.76,
-    windowsI: 0.65,
-    lightsI: 0.90,
-    bloom: { strength: 0.22, threshold: 3.6, radius: 0.38, knee: 0.40, maxInput: 4.8 },
-    grade: {
-      contrast: 1.20,
-      saturation: 1.16,
-      vibrance: 0.28,
-      grain: 0.014,
-      lift: [-0.006, -0.008, 0.010],
-      midTint: [1.05, 1.00, 0.94],
-      gain: [1.12, 1.00, 0.85],
-      vignette: 0.17,
-      shadowRecover: 0.07,
-      shoulder: 0.15,
-      pinkGuard: 0.20,
-      greenTame: 0.26,
-      warmth: 0.09,
-    },
-  },
-  {
-    // Jaipur Dusk / Twilight
-    t: 19.3,
-    exposure: 1.06,
-    sunI: 1.35,
-    hemiI: 0.48,
-    envI: 0.36,
-    aoI: 0.54,
-    windowsI: 1.65,
-    lightsI: 3.1,
-    bloom: { strength: 0.48, threshold: 1.20, radius: 0.50, knee: 0.42, maxInput: 6.8 },
-    grade: {
-      contrast: 1.17,
-      saturation: 1.15,
-      vibrance: 0.25,
-      grain: 0.016,
-      lift: [-0.006, -0.005, 0.012],
-      midTint: [1.00, 0.99, 1.02],
-      gain: [1.10, 0.99, 0.88],
-      vignette: 0.20,
-      shadowRecover: 0.06,
-      shoulder: 0.13,
-      pinkGuard: 0.16,
-      greenTame: 0.22,
-      warmth: 0.02,
-    },
-  },
-  {
-    // Night LUT (21:00+)
-    t: 21.0,
-    exposure: 1.08,
-    sunI: 0.58,
-    hemiI: 0.84,
-    envI: 0.32,
-    aoI: 0.44,
-    windowsI: 2.35,
-    lightsI: 4.8,
-    bloom: { strength: 0.66, threshold: 0.92, radius: 0.56, knee: 0.42, maxInput: 7.5 },
-    grade: {
-      contrast: 1.18,
-      saturation: 1.16,
-      vibrance: 0.24,
-      grain: 0.018,
-      lift: [-0.008, -0.004, 0.010],
-      midTint: [0.95, 0.99, 1.05],
-      gain: [1.10, 1.01, 0.90],
-      vignette: 0.22,
-      shadowRecover: 0.05,
-      shoulder: 0.12,
-      pinkGuard: 0.14,
-      greenTame: 0.20,
-      warmth: -0.02,
-    },
-  },
+  nightLook,
+  { ...nightLook, t: 5.3, exposure: 1.4, hemiI: 1.53, windowsI: .79, lightsI: 1.28 },
+  { t: 6.3, exposure: 1.18, sunI: 1.65, hemiI: 1.32, envI: .70, aoI: .46,
+    windowsI: .28, lightsI: .42, bloom: duskBloom, grade: goldGrade },
+  { t: 8.5, exposure: 1.08, sunI: 2.98, hemiI: 1.26, envI: .67, aoI: .55,
+    windowsI: 0, lightsI: 0, bloom: clearBloom, grade: dayGrade },
+  { t: 12, exposure: 1.05, sunI: 3.17, hemiI: 1.32, envI: .65, aoI: .57,
+    windowsI: 0, lightsI: 0, bloom: clearBloom, grade: dayGrade },
+  { t: 16.5, exposure: 1.055, sunI: 2.91, hemiI: 1.28, envI: .65, aoI: .53,
+    windowsI: 0, lightsI: 0, bloom: clearBloom, grade: dayGrade },
+  { t: 17.4, exposure: 1.085, sunI: 2.82, hemiI: 1.31, envI: .67, aoI: .48,
+    windowsI: .025, lightsI: 0, bloom: duskBloom, grade: goldGrade },
+  { t: 19.3, exposure: 1.24, sunI: 1.38, hemiI: 1.48, envI: .69, aoI: .42,
+    windowsI: .76, lightsI: 1.09, bloom: duskBloom, grade: goldGrade },
+  { ...nightLook, t: 21 },
 ];
 
 function lerpNum(a: number, b: number, t: number): number {
@@ -392,26 +184,10 @@ function sampleLook(hours: number): LookAnchor {
   };
 }
 
-/** W14 night ambient floor + pooled streetlight constants (BUG-0022).
- *  V0.15: ambient floor lifted after VLM night review ("too much pure black") —
- *  sky/ground bounce raised so unlit facades stay readable as silhouettes. */
-
-const NIGHT_HEMI_SKY = new THREE.Color(0x34446a);
-const NIGHT_HEMI_GROUND = new THREE.Color(0x241b14);
-const NIGHT_MOON_COLOR = new THREE.Color(0x88a0c2);
-
-const STREETLIGHT_POOL_SIZE = 32;
-const STREETLIGHT_COLOR = 0xffb85c;
-const STREETLIGHT_DISTANCE = 28;
-const STREETLIGHT_DECAY = 1.6;
-const STREETLIGHT_PEAK_INTENSITY = 30; // V0.15: 42 blew ground pools to
-// snow-white at night exposure 1.78; 30 keeps warm pools readable
-const STREETLIGHT_MAX_RANGE_SQ = 110 * 110;
-const STREETLIGHT_BULB_Y_OFFSET = 6.0;
-/** W16 (PERF-A): non-forced bulb rescans wait at least this long — R1 chunk
- *  arrivals change the R1 count on every staggered-upload frame and used to
- *  trigger a full candidate re-scan + sort on each of those frames (night) */
-const LIGHT_POOL_MIN_INTERVAL_MS = 400;
+// Cool upper hemisphere, softer neutral reflected light under awnings.
+const NIGHT_HEMI_SKY = new THREE.Color(0x829cd2);
+const NIGHT_HEMI_GROUND = new THREE.Color(0x867d82);
+const NIGHT_MOON_COLOR = new THREE.Color(0xbdd2ff);
 
 /* ------------------------------ event bus ------------------------------ */
 
@@ -662,15 +438,7 @@ export async function createEngine(
   }
 
   /* ---------------- W34 tiered shadow calibration ---------------- */
-  sky.setShadowMapSize(settings.shadowMapSize);
-  const shadowExtent = (half: number) => {
-    const shadowCamera = sky.sun.shadow.camera;
-    shadowCamera.left = shadowCamera.bottom = -half;
-    shadowCamera.right = shadowCamera.top = half;
-    shadowCamera.updateProjectionMatrix();
-  };
-  if (activeTierCfg) shadowExtent(activeTierCfg.shadowBoxHalfM);
-
+  sky.setShadowMapSize(settings.shadowMapSize, activeTierCfg?.shadowBoxHalfM);
   /* ---------------- W34 stratified night-city light rig ---------------- */
   const nightLights: NightLightRig = createNightLightRig(
     scene,
@@ -683,7 +451,7 @@ export async function createEngine(
   const packed = part2Settings.enabled
     ? await PackedCity.open(renderer, delivery, settings.qualityTier === "potato")
     : undefined;
-  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body);
+  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field);
   const streamer = new ChunkStreamer(
     scene,
     heightfield,
@@ -947,7 +715,7 @@ export async function createEngine(
     //  - Daytime sun attenuated softly during monsoon overcast
     //  - Night moonlight is dim blue-grey scaled by real lunar phase & altitude (never a second sun)
     const daySunI = currentLook.sunI * (1 - st.overcast * 0.56);
-    const moonSunI = 0.04 + 0.34 * st.moonLightFactor;
+    const moonSunI = 0.095 + 0.56 * st.moonLightFactor;
     sky.sun.intensity = lerpNum(daySunI, moonSunI, nf);
     if (nf > 0) {
       sky.sun.color.lerp(NIGHT_MOON_COLOR, nf);
@@ -972,13 +740,13 @@ export async function createEngine(
     water.setSky(st.sunDir, sky.sun.color, sky.hemi.color);
     water.setFog(st.fogColor, effectiveFogDensity);
 
-    // W14 auto-exposure ramp (day EV 0 -> night +1.35 EV) + postfx parameters
+    // Solar exposure curve and display-referred grade
     renderer.toneMappingExposure = currentLook.exposure;
     postfx.setAOIntensity(currentLook.aoI);
     postfx.setBloomParams(currentLook.bloom);
     postfx.setColorGrade(currentLook.grade);
     updateObjectEmissives(timeOfDay, elapsed);
-    nightLights.update(camera, timeOfDay, sky.state.nightFactor, elapsed, settings.layers.lights, streamer.countRing1(), true);
+    nightLights.update(camera, timeOfDay, sky.state.sunElevationDeg, elapsed, settings.layers.lights, streamer.countRing1(), true);
 
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.color.copy(st.fogColor);
@@ -1215,7 +983,7 @@ export async function createEngine(
     nightLights.update(
       camera,
       timeOfDay,
-      sky.state.nightFactor,
+      sky.state.sunElevationDeg,
       elapsed,
       settings.layers.lights,
       streamer.countRing1(),
@@ -1257,7 +1025,7 @@ export async function createEngine(
     if (sky.environmentDirty && now - lastEnvT > 2000) {
       lastEnvT = now;
       sky.updateEnvironment(renderer, scene);
-      scene.environmentIntensity = currentLook.envI;
+      scene.environmentIntensity = currentLook.envI * (1 - sky.state.overcast * .25);
     }
 
     // celestial animation (clouds, star scintillation, light-pollution gradient, moon/star centering)
@@ -1370,8 +1138,9 @@ export async function createEngine(
         streamer.setRenderDistance(next.renderDistance);
       }
       if (next.fogDensity !== prev.fogDensity) {
-        if (scene.fog instanceof THREE.FogExp2) scene.fog.density = next.fogDensity;
-        water.setFog(sky.state.fogColor, next.fogDensity);
+        const effective = sky.state.fogDensity * (next.fogDensity / LOOK_PRESETS.fogDensity);
+        if (scene.fog instanceof THREE.FogExp2) scene.fog.density = effective;
+        water.setFog(sky.state.fogColor, effective);
       }
       if (next.pixelRatio !== prev.pixelRatio || next.qualityTier !== prev.qualityTier ||
           next.dynamicResolution !== prev.dynamicResolution) {
@@ -1387,7 +1156,7 @@ export async function createEngine(
         shadowDirty = true;
       }
       if (next.shadowMapSize !== prev.shadowMapSize) {
-        sky.setShadowMapSize(next.shadowMapSize);
+        sky.setShadowMapSize(next.shadowMapSize, next.qualityTier && QUALITY_TIERS[next.qualityTier].shadowBoxHalfM);
         nightLights.setQualityTier(next.shadowMapSize);
         shadowDirty = true;
       }
@@ -1398,7 +1167,7 @@ export async function createEngine(
         if (next.layers.lights !== prev.layers.lights) {
           nightLights.markDirty();
           updateObjectEmissives(timeOfDay, elapsed);
-    nightLights.update(camera, timeOfDay, sky.state.nightFactor, elapsed, settings.layers.lights, streamer.countRing1(), true);
+    nightLights.update(camera, timeOfDay, sky.state.sunElevationDeg, elapsed, settings.layers.lights, streamer.countRing1(), true);
         }
       }
     },
@@ -1411,7 +1180,7 @@ export async function createEngine(
         geoCacheMax: cfg.geoCacheMax,
         anisotropy: cfg.anisotropy,
       });
-      shadowExtent(cfg.shadowBoxHalfM);
+      if (settings.shadowMapSize === cfg.shadowMapSize) sky.setShadowMapSize(cfg.shadowMapSize, cfg.shadowBoxHalfM);
       shadowDirty = true;
       postfx.setTier(tier);
       postfx.setSMAA(cfg.smaa);
@@ -1473,7 +1242,7 @@ export async function createEngine(
   applyTime();
   sky.update(0, camera);
   sky.updateEnvironment(renderer, scene);
-  scene.environmentIntensity = currentLook.envI;
+  scene.environmentIntensity = currentLook.envI * (1 - sky.state.overcast * .25);
 
   if (typeof window !== "undefined") {
     (window as unknown as Record<string, unknown>).__jwSky = {
@@ -1491,6 +1260,20 @@ export async function createEngine(
         moonLightFactor: Math.round(sky.state.moonLightFactor * 1000) / 1000,
         sunIntensity: Math.round(sky.sun.intensity * 1000) / 1000,
         castShadow: sky.sun.castShadow,
+        calibration: {
+          exposure: renderer.toneMappingExposure,
+          sun: sky.sun.color.getHexString(),
+          key: sky.sun.intensity,
+          sky: sky.hemi.color.getHexString(),
+          ground: sky.hemi.groundColor.getHexString(),
+          ambient: sky.hemi.intensity,
+          probe: scene.environmentIntensity,
+          fog: scene.fog instanceof THREE.FogExp2 ? scene.fog.density : 0,
+          grade: postfx.gradeEnabled ? currentLook.grade : null,
+          bloom: settings.bloom ? currentLook.bloom : null,
+          shadowHalfM: sky.sun.castShadow ? sky.sun.shadow.camera.right : 0,
+          shadowMap: sky.sun.castShadow ? sky.sun.shadow.mapSize.x : 0,
+        },
         nightFactor: Math.round(sky.state.nightFactor * 1000) / 1000,
         lightPollution: Math.round(sky.state.lightPollution * 1000) / 1000,
         limitingMag: sky.state.limitingMag,

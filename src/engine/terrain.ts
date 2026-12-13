@@ -1,4 +1,6 @@
+import type { NightField } from "./nightField";
 import * as THREE from "three";
+import { coverRoadJoints } from "./roadJoints";
 import { GradeOverlay } from "./gradeOverlay";
 import type { Heightfield } from "./heightfield";
 import { terrainMaterial } from "./terrainMaterial";
@@ -67,6 +69,7 @@ export class TerrainSystem {
     private readonly scene: THREE.Scene,
     private readonly prototype: THREE.MeshStandardMaterial,
     host: HTMLElement,
+    readonly night: NightField,
   ) {
     this.overlay = new GradeOverlay(field, host);
     const grid = field.lattice();
@@ -110,7 +113,7 @@ export class TerrainSystem {
 float dist=distance(position.xz,cameraPosition.xz);
 vHill=smoothstep(max(130.,uFarStart-470.),uFarStart+1150.,dist);
 vSlope=clamp(dot(normal,normalize(vec3(-.45,1.,-.3))),0.,1.);
-transformed.y-=62.*(1.-smoothstep(max(50.,uFarStart-630.),max(85.,uFarStart-310.),dist));`,
+transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.),dist));`,
         );
       shader.fragmentShader = shader.fragmentShader
         .replace(
@@ -137,7 +140,7 @@ transformed.y-=62.*(1.-smoothstep(max(50.,uFarStart-630.),max(85.,uFarStart-310.
   register(group: THREE.Group, mesh: THREE.Mesh, i: number, j: number, ring: number) {
     const origin = new THREE.Vector2(i * SIDE - 4000, j * SIDE - 4000);
     const mask = maskTexture();
-    const surface = terrainMaterial(this.prototype, origin, mask, this.rain, this.roads);
+    const surface = terrainMaterial(this.prototype, origin, mask, this.rain, this.roads, this.night);
     mesh.material = surface;
     this.byGroup.set(group, {
       i,
@@ -188,7 +191,7 @@ transformed.y-=62.*(1.-smoothstep(max(50.,uFarStart-630.),max(85.,uFarStart-310.
           spans.push(x, z, c, s, width, depth);
           const dx = x - tile.origin.x,
             dz = z - tile.origin.y;
-          if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 7)
+          if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 18)
             fringe.push(x, z, c, s, width, depth);
         }
       }
@@ -242,7 +245,7 @@ transformed.y-=62.*(1.-smoothstep(max(50.,uFarStart-630.),max(85.,uFarStart-310.
     }
     const n = tile.edge;
     if (length === 0 && tile.mask.image.width === 1) return;
-    const data = this.field.roadMask(tile.origin.x, tile.origin.y, n, boxes);
+    const data = this.field.roadMask(tile.origin.x, tile.origin.y, n, coverRoadJoints(boxes));
     if (tile.mask.image.width !== n) tile.mask.dispose();
     tile.mask.image = { width: n, height: n, data };
     tile.mask.needsUpdate = true;
@@ -259,6 +262,7 @@ transformed.y-=62.*(1.-smoothstep(max(50.,uFarStart-630.),max(85.,uFarStart-310.
     this.dirty.delete(tile);
     this.byGroup.delete(group);
     this.overlay.remove(group);
+    this.night.version++;
     tile.mask.dispose();
     tile.surface.dispose();
   }

@@ -1,3 +1,4 @@
+import { lightFieldGLSL } from "@/engine/nightField";
 /** Shared BatchedMesh PBR and depth materials. Signed layer IDs select the
  * resident 64/128 BC7 arrays. A bounded PNG LRU remains usable without
  * delivery packs or BPTC support. Both paths use the same material table. */
@@ -165,6 +166,7 @@ export class Part2TextureArray {
     const enableMicroNormal = bucket !== "transparent";
     mat.customProgramCacheKey = () => `part2-uber-${bucket}-v5-${roadStride}`;
     mat.onBeforeCompile = (shader) => {
+      this.terrain?.night.bind(shader.uniforms);
       if (roadStride && this.terrain) {
         shader.uniforms.uGroundGrid = { value: this.terrain.heights };
         shader.uniforms.uGroundStride = { value: roadStride };
@@ -179,6 +181,8 @@ export class Part2TextureArray {
           "#include <common>",
           `#include <common>
 ${styleVertex}
+attribute float aPane;
+flat varying vec2 vPane;
 ${roadStride ? roadGradeGLSL : ""}
 varying vec4 vPbr;
 varying vec3 vEmissive;
@@ -188,6 +192,12 @@ varying vec2 vAtlasUv;`,
         .replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
+vPane=vec2(surface(3).r,aPane);
+#ifdef USE_BATCHING
+  vec3 address=fract(batchingMatrix[3].xyz*vec3(.1031,.11369,.13787));
+  address+=dot(address,address.yzx+19.19);
+  vPane.y=fract((address.x+address.y)*address.z+aPane);
+#endif
 ${roadStride ? gradeVertex : ""}`,
         )
         .replace(
@@ -230,6 +240,8 @@ vAtlasUv = uv;`,
           "#include <common>",
           `#include <common>
 ${sampleArray}
+${lightFieldGLSL}
+flat varying vec2 vPane;
 ${roadStride ? "varying vec4 vRoad; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
 varying vec4 vPbr;
@@ -270,7 +282,26 @@ ${microNormalChunk}`,
         .replace(
           "#include <emissivemap_fragment>",
           `#include <emissivemap_fragment>
-totalEmissiveRadiance += vEmissive;`,
+vec3 worldN=normal*mat3(viewMatrix);
+vec3 worldP=cameraPosition-vViewPosition*mat3(viewMatrix);
+float power=uNight.x*uNight.w;
+if(vPane.x>.5 && vPane.x<2.5) {
+  float seed=vPane.y;
+  float open=vPane.x>1.5 ? .91*uNight.y : .51*uNight.z;
+  float lit=1.-smoothstep(open-.035,open+.035,seed);
+  float warmth=fract(seed*27.47);
+  vec3 lamp=warmth<.55?vec3(1.,.49,.17):warmth<.86?vec3(1.,.75,.44):vec3(.66,.83,1.);
+  float nearPane=1.-smoothstep(30.,84.,length(vViewPosition));
+  vec2 pane=fract(vAtlasUv);
+  float rim=smoothstep(.01,.08,min(min(pane.x,1.-pane.x),min(pane.y,1.-pane.y)));
+  float curtain=.82+.08*sin(pane.x*26.+seed*17.)+.1*pane.y;
+  float shape=mix(.76,rim*curtain,nearPane);
+  diffuseColor.rgb=mix(vec3(.067,.123,.164),vec3(.016,.03,.049),uNight.x);
+  totalEmissiveRadiance+=power*lamp*shape*(.018+lit*(.34+.49*fract(seed*13.3)));
+} else {
+  totalEmissiveRadiance+=power*vEmissive/(1.+.48*max(vEmissive.r,max(vEmissive.g,vEmissive.b)));
+}
+totalEmissiveRadiance+=diffuseColor.rgb*poolAt(worldP,worldN);`,
         );
     };
 

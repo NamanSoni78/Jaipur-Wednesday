@@ -198,7 +198,8 @@ function classifyRecipeLight(recipe: RenderRecipe): RecipeLightSpec | null {
       }
     }
   }
-  if (!emHexStr || (maxEmI < 0.8 && !recipe.anchors?.lightEmit)) return null;
+  if (!recipe.anchors?.lightEmit && (!emHexStr || maxEmI < 0.8)) return null;
+  emHexStr ??= "#ffe2aa";
   // Skip vehicle tail/headlights & tiny micro indicator LEDs from point-light pool
   if (cat === "vehicles" || cat === "power_infra" || cat === "micro_details" || cat === "roads") {
     return null;
@@ -276,7 +277,7 @@ function classifyRecipeLight(recipe: RenderRecipe): RecipeLightSpec | null {
     cat === "interior_arch" ||
     cat === "decor" ||
     id.startsWith("lights.wall.") ||
-    id.startsWith("lights.work.")
+    id.startsWith("lights.work.") || (!!anch && !id.startsWith("lights.festive.") && cat !== "signage")
   ) {
     const isNeon = id.includes("neon") || id.includes("signbox");
     return {
@@ -1093,6 +1094,7 @@ export class Part2Loader {
         // W34 (ported): attach night-light emitters when a Ring-1 chunk goes live
         if (job.ring === 1 && job.emitters.length > 0) {
           job.parent.userData.part2Lights = job.emitters;
+          if (this.terrain) this.terrain.night.version++;
         }
         job.done?.();
       } else {
@@ -1351,7 +1353,7 @@ export class Part2Loader {
       bm.customDepthMaterial = this.atlas.cutoutDepthMaterial;
     }
     // Ring 1 buildings, lights, and alpha-tested cutout foliage/jalis cast crisp shadows
-    bm.castShadow = job.ring === 1 && ab.bucket !== "transparent";
+    bm.castShadow = job.ring === 1 && ab.bucket !== "transparent" && ab.layer !== "roads";
     bm.receiveShadow = true;
     bm.visible = this.layerVisible(ab.layer);
     return bm;
@@ -1539,6 +1541,7 @@ export class Part2Loader {
     if (this.terrain && recipe.id.startsWith("roads.seg.") && buckets.opaque) {
       roadGrid(buckets.opaque, lod);
     }
+    for (const geo of Object.values(buckets)) if (geo) this.atlas.styles.preparePanes(geo);
     const key = recipe.id + "|" + lod;
     const texIds = this.packed?.arrays
       ? []

@@ -20,8 +20,11 @@ export function roadGrid(g: THREE.BufferGeometry, lod: number): THREE.BufferGeom
     styles: number[] = [],
     indices: number[] = [];
   const steps = (a: number, b: number) => {
+    // Bottom faces are below the DEM. Preserve their winding and avoid
+    // tessellating hidden area. Share top and side edge step counts.
+    if (normal[3 * a + 1] < -0.5) return 1;
     const m = Math.hypot(src[3 * b] - src[3 * a], src[3 * b + 2] - src[3 * a + 2]);
-    return Math.min(14, Math.max(1, Math.ceil(m / (lod === 0 ? 1.65 : 3.6))));
+    return Math.min(14, Math.max(1, Math.ceil(m / (lod === 0 ? 2.6 : 5.2))));
   };
   for (let i = 0; i < idx.length; i += 6) {
     let p = -1,

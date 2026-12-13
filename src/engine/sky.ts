@@ -257,7 +257,7 @@ export interface SkySystem {
   update: (dt: number, camera: THREE.Camera) => void;
   updateShadow: (camera: THREE.Camera) => void;
   updateEnvironment: (renderer: THREE.WebGLRenderer, scene: THREE.Scene) => void;
-  setShadowMapSize: (size: number) => void;
+  setShadowMapSize: (size: number, halfM?: number) => void;
   setShadowsEnabled: (on: boolean) => void;
   dispose: () => void;
 }
@@ -301,15 +301,15 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
  */
 export function fogDensityMultiplier(elevationDeg: number): number {
   if (elevationDeg <= 0) {
-    return lerp(0.86, 1.02, smoothstep(-10, 0, elevationDeg));
+    return lerp(0.76, 0.91, smoothstep(-10, 0, elevationDeg));
   }
   if (elevationDeg <= 14) {
-    return 1.05;
+    return 0.91;
   }
   if (elevationDeg <= 34) {
-    return lerp(1.05, 0.76, smoothstep(14, 34, elevationDeg));
+    return lerp(0.91, 0.68, smoothstep(14, 34, elevationDeg));
   }
-  return lerp(0.76, 0.68, smoothstep(34, 60, elevationDeg));
+  return lerp(0.68, 0.60, smoothstep(34, 60, elevationDeg));
 }
 
 /**
@@ -421,16 +421,16 @@ function sampleHorizonFogColor(
   // W32 V2: GTA-6 Golden-hour / dawn coral-apricot & dusty-rose haze (0..22 deg)
   const lowSunWeight = (1 - smoothstep(6, 24, elevationDeg)) * smoothstep(-3, 4, elevationDeg);
   if (lowSunWeight > 0.001) {
-    const warmHorizon = new THREE.Color(0xe8976a);
-    out.lerp(warmHorizon, lowSunWeight * 0.62);
+    const warmHorizon = new THREE.Color(0xe9beaa);
+    out.lerp(warmHorizon, lowSunWeight * 0.40);
   }
 
   // Smooth blend into deep midnight-indigo + whisper of warm Jaipur city haze
   const nightBlend = 1 - smoothstep(-6, 3, elevationDeg);
   if (nightBlend > 0.001) {
-    const nightCol = new THREE.Color(0x070d1c);
+    const nightCol = new THREE.Color(0x253555);
     out.lerp(nightCol, nightBlend);
-    const cityGlow = new THREE.Color().setRGB(0.075, 0.034, 0.012, THREE.LinearSRGBColorSpace);
+    const cityGlow = new THREE.Color().setRGB(0.058, 0.042, 0.066, THREE.LinearSRGBColorSpace);
     out.lerp(cityGlow, nightBlend * (0.08 + 0.42 * lightPollution));
   }
   return out;
@@ -460,19 +460,19 @@ interface ElevationAtmosphere {
 }
 
 const _cNight = new THREE.Color(0x88a0c2);
-const _cDusk = new THREE.Color(0xff8444);
-const _cGolden = new THREE.Color(0xffbe76);
-const _cMorning = new THREE.Color(0xffeeda);
-const _cNoon = new THREE.Color(0xfff9ee);
+const _cDusk = new THREE.Color(0xff9c72);
+const _cGolden = new THREE.Color(0xffd4a2);
+const _cMorning = new THREE.Color(0xfff7ed);
+const _cNoon = new THREE.Color(0xfffbf4);
 
 const _hNightSky = new THREE.Color(0x18233e);
 const _hBlueHrSky = new THREE.Color(0x52648f);
-const _hGoldenSky = new THREE.Color(0xf6c397);
-const _hDaySky = new THREE.Color(0x8ec2ea);
+const _hGoldenSky = new THREE.Color(0xa0bfe8);
+const _hDaySky = new THREE.Color(0xb4d4fa);
 
 const _hNightGnd = new THREE.Color(0x0c0e16);
-const _hGoldenGnd = new THREE.Color(0x463022);
-const _hDayGnd = new THREE.Color(0x5c4234);
+const _hGoldenGnd = new THREE.Color(0xb0998b);
+const _hDayGnd = new THREE.Color(0xb1ada7);
 
 function evaluateAtmosphere(
   elevationDeg: number,
@@ -532,15 +532,15 @@ function evaluateAtmosphere(
   skyExposure = lerp(skyExposure, 0.128, kHighDay);
 
   let cloudCoverage = lerp(0.28, 0.44, kTwilight);
-  cloudCoverage = lerp(cloudCoverage, 0.46, kHorizon);
-  cloudCoverage = lerp(cloudCoverage, 0.38, kHighDay);
+  cloudCoverage = lerp(cloudCoverage, 0.35, kHorizon);
+  cloudCoverage = lerp(cloudCoverage, 0.31, kHighDay);
 
   let cloudDensity = lerp(0.45, 0.72, kHorizon);
   cloudDensity = lerp(cloudDensity, 0.65, kHighDay);
   let cloudElevation = 0.50;
 
   // Golden-hour Aravalli rim-lit dust band peaks between 1° and 13°
-  let goldenDust = smoothstep(-2.5, 4.5, elevationDeg) * (1 - smoothstep(10.0, 22.0, elevationDeg));
+  let goldenDust = 0.56 * smoothstep(-2.5, 4.5, elevationDeg) * (1 - smoothstep(10.0, 22.0, elevationDeg));
   let overcast = 0.0;
   let fogScale = fogDensityMultiplier(elevationDeg);
   let sunScale = 1.0;
@@ -935,7 +935,7 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
       horizDay += vec3( 0.10, 0.06, 0.01 ) * pow( sunForward, 3.0 ) * ( 1.0 - uKiteMode * 0.65 );
 
       vec3 horizGoldenAnti = vec3( 0.56, 0.42, 0.44 ); // warm rose-sand antisolar haze
-      vec3 horizGoldenSun  = vec3( 1.28, 0.58, 0.22 ); // glowing Rajasthan golden-apricot
+      vec3 horizGoldenSun  = vec3( 1.11, 0.635, 0.33 ); // glowing Rajasthan golden-apricot
       vec3 horizGolden = mix( horizGoldenAnti, horizGoldenSun, pow( sunForward, 1.65 ) );
 
       vec3 horizSunsetAnti = vec3( 0.22, 0.14, 0.24 ); // Belt of Venus rose-violet
@@ -986,7 +986,7 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
         if ( showSunDisc > 0.5 ) {
           float sunAng = acos( clamp( cosTheta, -1.0, 1.0 ) );
           float discRadius = mix( 0.0115, 0.0092, kDay );
-          float discEdge = smoothstep( discRadius * 1.18, discRadius * 0.72, sunAng );
+          float discEdge = 1. - smoothstep( discRadius * 0.72, discRadius * 1.18, sunAng );
           float limbDark = pow( clamp( 1.0 - ( sunAng / max( discRadius, 1e-4 ) ) * 0.65, 0.0, 1.0 ), 0.38 );
           vec3 discCol = mix( vec3( 3.2, 0.95, 0.26 ), vec3( 3.8, 2.55, 1.35 ), smoothstep( 0.0, 10.0, sunElDeg ) );
           discCol = mix( discCol, vec3( 4.2, 4.0, 3.6 ), kDay );
@@ -1103,8 +1103,8 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
               float moonCos = dot( dir, uMoonDirection );
               float moonPhase = hgPhase( moonCos, 0.68 ) * 1.8 + 0.25;
               vec3 moonLit = vec3( 0.032, 0.046, 0.078 ) * moonPhase * exp( -sunOD * 0.4 ) * uMoonIllum * moonUp;
-              vec3 cityUnder = vec3( 0.095, 0.042, 0.014 ) * uLightPollution * ( 1.0 - fi * 0.7 ) * uHorizonGlowStrength;
-              vec3 nightCloud = vec3( 0.004, 0.006, 0.013 ) + moonLit + cityUnder;
+              vec3 cityUnder = vec3( 0.052, 0.034, 0.039 ) * uLightPollution * ( 1.0 - fi * 0.7 ) * uHorizonGlowStrength;
+              vec3 nightCloud = vec3( 0.012, 0.019, 0.036 ) + moonLit + cityUnder;
               stepLight = mix( stepLight, nightCloud, uNightFactor );
             }
 
@@ -1159,8 +1159,8 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
       // 2. Night sky: deep velvet zenith, Aravalli oxygen airglow, moonlight Rayleigh scatter,
       //    Jaipur sodium city-glow dome, organic domain-warped Milky Way + Great Rift, & meteors
       if ( uNightFactor > 0.001 ) {
-        vec3 nightZenith = vec3( 0.0016, 0.0034, 0.0108 );
-        vec3 nightHoriz  = vec3( 0.0075, 0.0135, 0.0290 );
+        vec3 nightZenith = vec3( 0.008, 0.018, 0.045 );
+        vec3 nightHoriz  = vec3( 0.024, 0.040, 0.075 );
         vec3 nightBase   = mix( nightHoriz, nightZenith, pow( upY, 0.50 ) );
 
         // Subtle natural dark-sky oxygen airglow band (8°..20° elevation in Aravalli wilderness only)
@@ -1180,7 +1180,7 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
         float domeReach = mix( 10.5, 4.2, uLightPollution );
         float horizCurve = exp( -upY * domeReach );
         float dirMask = mix( 0.12 + 0.88 * pow( towardCity, 2.6 ), 1.0, uLightPollution * 0.85 );
-        vec3 cityDome = vec3( 0.088, 0.039, 0.013 ) * horizCurve * dirMask * uHorizonGlowStrength * ( 0.26 + 0.86 * uLightPollution );
+        vec3 cityDome = vec3( 0.050, 0.032, 0.025 ) * horizCurve * dirMask * uHorizonGlowStrength * ( 0.26 + 0.86 * uLightPollution );
         vec3 cityZenithWash = vec3( 0.010, 0.010, 0.018 ) * uLightPollution * ( 1.0 - horizCurve );
 
         // Organic 5-octave domain-warped Milky Way star-clouds + Great Rift dark dust lanes
@@ -1271,7 +1271,10 @@ function patchSkyDomeShader(skyMesh: Sky, isVisualDome: boolean): SkyUniformBag 
       }
 
       // 4. Seamless horizon-to-fog blending below dir.y = 0.03 (ZERO flat grey void or red seam!)
-      float belowBlend = smoothstep( 0.035, -0.045, dir.y );
+      // uSkyExposure also drives the analytical horizon sample on the CPU.
+      // Both domes retain the same middle grey through the weather transition.
+      skyCol *= mix(0.87 + 0.45 * uSkyExposure, 1., uNightFactor);
+      float belowBlend = 1. - smoothstep( -0.045, 0.035, dir.y );
       skyCol = mix( skyCol, uHorizonFogColor, belowBlend );
 
       gl_FragColor = vec4( max( skyCol, vec3( 0.0 ) ), 1.0 );
@@ -1787,13 +1790,11 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
   let atmosphereMode: AtmosphereMode = "clear";
   let environmentDirty = true;
   let envRT: THREE.WebGLRenderTarget | null = null;
+  let pmrem: THREE.PMREMGenerator | undefined;
   let shadowsRequested = true;
   let cloudClock = 0;
 
   const DEFAULT_FOG_DENSITY = LOOK_PRESETS.fogDensity;
-  let currentFogScale = 1.0;
-  let userFogBase = DEFAULT_FOG_DENSITY;
-  let lastWrittenFog = -1;
 
   // Observer light-pollution cache (updated smoothly per camera move)
   let lpSample: LightPollutionSample = computeLightPollution(1000, 1500);
@@ -1909,8 +1910,9 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
       state.fogColor,
     );
 
-    currentFogScale = atm.fogScale;
-    state.fogDensity = DEFAULT_FOG_DENSITY * currentFogScale;
+    // engine.applyTime applies the user's multiplier exactly once. Reading
+    // fog.density back on shadow updates used to compound the atmosphere.
+    state.fogDensity = DEFAULT_FOG_DENSITY * atm.fogScale;
 
     // 8. Apply to Three.js lights & fog
     sun.color.copy(state.sunColor);
@@ -1921,8 +1923,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
 
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.color.copy(state.fogColor);
-      lastWrittenFog = userFogBase * currentFogScale;
-      scene.fog.density = lastWrittenFog;
+      scene.fog.density = state.fogDensity;
     }
 
     // 9. Update celestial rotation matrix (LST + Jaipur latitude)
@@ -2085,16 +2086,10 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     }
   }
 
+  const up = new THREE.Vector3();
+  const right = new THREE.Vector3();
+  const trueUp = new THREE.Vector3();
   function updateShadow(camera: THREE.Camera) {
-    // Re-apply elevation-aware fog scaling if engine.ts reset fog.density
-    if (scene.fog instanceof THREE.FogExp2) {
-      if (Math.abs(scene.fog.density - lastWrittenFog) > 1e-9) {
-        userFogBase = scene.fog.density;
-        lastWrittenFog = userFogBase * currentFogScale;
-        scene.fog.density = lastWrittenFog;
-      }
-    }
-
     // Target ahead of the camera
     camera.getWorldDirection(sunAltitude);
     // W34 (ported): adaptive look-ahead + golden-hour low-sun stretch so long
@@ -2108,18 +2103,23 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     const mapSize = sun.shadow.mapSize.x;
     const worldUnitsPerTexel = (currentBoxHalfM * 2) / mapSize;
     const dir = state.sunDir;
-    const up = Math.abs(dir.y) > 0.99 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
-    const right = new THREE.Vector3().crossVectors(up, dir).normalize();
-    const trueUp = new THREE.Vector3().crossVectors(dir, right).normalize();
+    if (Math.abs(dir.y) > 0.99) up.set(1, 0, 0);
+    else up.set(0, 1, 0);
+    right.crossVectors(up, dir).normalize();
+    trueUp.crossVectors(dir, right).normalize();
     const rx =
       Math.round((right.x * targetX + right.y * camera.position.y + right.z * targetZ) / worldUnitsPerTexel) *
       worldUnitsPerTexel;
     const ry =
       Math.round((trueUp.x * targetX + trueUp.y * camera.position.y + trueUp.z * targetZ) / worldUnitsPerTexel) *
       worldUnitsPerTexel;
-    const snappedX = right.x * rx + trueUp.x * ry;
-    const snappedY = right.y * rx + trueUp.y * ry;
-    const snappedZ = right.z * rx + trueUp.z * ry;
+    // Restore the depth component after snapping the other two axes.
+    // Otherwise the shadow volume tracks a plane through the world origin
+    // and clips nearby streets several kilometres from the centre.
+    const rz = dir.x * targetX + dir.y * camera.position.y + dir.z * targetZ;
+    const snappedX = right.x * rx + trueUp.x * ry + dir.x * rz;
+    const snappedY = right.y * rx + trueUp.y * ry + dir.y * rz;
+    const snappedZ = right.z * rx + trueUp.z * ry + dir.z * rz;
     sunTarget.position.set(snappedX, snappedY, snappedZ);
     const pullBack = 580 + lowSunStretch * 100;
     sun.position.set(
@@ -2136,18 +2136,20 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     environmentDirty = false;
     lastEnvHours = lastTimeHours;
     lastEnvMode = atmosphereMode;
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const rt = pmrem.fromScene(envScene, 0.04);
+    // r187 clamps scene probes to 256px. Keep its convolution targets
+    // warm across the time cycle. The procedural dome has no solar disc
+    // in the probe, since the directional BRDF already handles the sun.
+    pmrem ??= new THREE.PMREMGenerator(renderer);
+    const rt = pmrem.fromScene(envScene, 0, 0.1, 1000000);
     if (envRT) envRT.dispose();
     envRT = rt;
     targetScene.environment = rt.texture;
-    targetScene.environmentIntensity = LOOK_PRESETS.envIntensity;
-    pmrem.dispose();
+
   }
 
-  function setShadowMapSize(size: number) {
+  function setShadowMapSize(size: number, halfM?: number) {
     // W34: per-tier shadow frustum + bias + PCF radius calibration
-    currentBoxHalfM = size <= 1024 ? 115 : size >= 4096 ? 175 : 140;
+    currentBoxHalfM = halfM ?? (size <= 1024 ? 96 : size >= 4096 ? 180 : 130);
     sun.shadow.camera.left = -currentBoxHalfM;
     sun.shadow.camera.right = currentBoxHalfM;
     sun.shadow.camera.top = currentBoxHalfM;
@@ -2156,6 +2158,7 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     sun.shadow.normalBias = size <= 1024 ? 0.065 : size >= 4096 ? 0.020 : 0.036;
     sun.shadow.radius = size <= 1024 ? 1.5 : size >= 4096 ? 2.2 : 2.0;
     sun.shadow.camera.updateProjectionMatrix();
+    if (sun.shadow.mapSize.x === size && sun.shadow.mapSize.y === size) return;
     sun.shadow.mapSize.set(size, size);
     if (sun.shadow.map) {
       sun.shadow.map.dispose();
@@ -2176,6 +2179,9 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3):
     sky.material.dispose();
     envSky.geometry.dispose();
     envSky.material.dispose();
+    if (scene.environment === envRT?.texture) scene.environment = null;
+    pmrem?.dispose();
+    sun.shadow.dispose();
     if (envRT) envRT.dispose();
     scene.remove(group);
     scene.remove(sunTarget);
