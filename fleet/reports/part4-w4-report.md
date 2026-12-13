@@ -214,3 +214,22 @@ Following a 12-asset visual audit across `builtin`, `ceiling`, `column`, `partit
 - `python3 tools/objects/build_index.py`: exit 0 (294 `interior_arch` recipes indexed, zero drift)
 - `npx tsc --noEmit`: `TSC_OK` (exit 0)
 - `npm run build`: `✓ Compiled successfully in 352ms` / `✓ Generating static pages using 1 worker (5/5) in 193ms`
+
+---
+
+## v8 Low-Part Built-in, Partition & Niche Hero Rebuild (2026-12-13)
+
+Audited all 294 `interior_arch` recipes by part count and rebuilt the **13 lowest-part (3–10 parts) high-visibility recipes** across `builtin` (8), `partition` (3), and `niche` (2) from scratch as `class:detail` with exact bbox fit, synced `partColors`, and authentic Jaipur architectural storytelling:
+
+- **Under-Stair Built-ins (`understair_washbasin_1_8m.a`, `understair_shoerack_2m.a`, `understair_inverter_cabinet_1_2m.a`)**: Solid stepped RCC stair-soffit enclosures with risers, Makrana marble counters, white porcelain vessel basin & chrome swan-neck mixer, silvery-blue LED-backlit brass mirror, ventilated louvered teak doors, Sanganeri padded bench + rolled towels, 3D shoe pairs, tubular inverter battery, sine-wave inverter with green/amber status LEDs, and MCB distribution box (`900 / 924 / 656` LOD0 tris).
+- **Indian Kitchen, Pantry & Wall Almirah (`kitchen_lpg_bay_1_5m.a`, `kitchen_kota_1_8m.a`, `pantry_marble_counter_1_5m.a`, `tv_console_ledge_1_5m.a`, `almirah_cement_shelves_1_2m.a`)**: Black granite & green Kota-stone counters, glazed subway tile backsplashes, 2-burner stove, pressure cooker, red 14.2kg LPG cylinder, recessed stainless steel sink & drainboard, terracotta matka, Makrana marble pantry with illuminated crockery hutch & Jaipur blue pottery, cantilevered fluted-teak TV console with soundbar/DTH/router, and recessed lime-plaster & Kota-stone wall almirah with folded Sanganeri/indigo/marigold quilts, steel trunk, and books (`832 / 932 / 920 / 480 / 600` LOD0 tris).
+- **Jaipur Partitions (`jaali_brass_1_5m.a`, `jaali_folding_screen.a`, `louver_shelf_2m.a`)**: Floor-to-ceiling gleaming gold-brass `±38°` 3D crossed diamond lattice & `45°` 8-pointed Mughal star medallion partition on a Makrana marble plinth with warm grazing LED; 3-panel freestanding zigzag carved teak & Mughal brass jaali folding screen with barrel hinges and brass finials; vertical 3D fluted teak louver & illuminated floating display shelf partition with Jaipur blue pottery and potted foliage (`552 / 1068 / 1088` LOD0 tris).
+- **Architectural Niches (`aala_double_tier.a`, `display_lit_3shelf.a`)**: Double-tier cusped-arch Jaipur haveli *aala* niche in carved sandstone & terracotta backing with glowing brass diya, marigold bowl, and brass kalash; tall illuminated 3-shelf architectural display niche with dark teak liner, toughened glass shelves, warm LED downlights, and pottery/books (`656 / 884` LOD0 tris).
+- **Two-Pass Native Vision Loop (25 frames inspected: `w4-0994.png`–`w4-1018.png`)**: Initial capture passed 11/13 recipes (17 frames) and caught 2 honest FAILs (4 frames): (1) `understair_washbasin_1_8m.a` had brown-tinted porcelain from a legacy `partColors[4]` override, pitch-black mirror glass (`metalness: 0.90`), and open stepped soffit gaps; (2) `jaali_brass_1_5m.a` had dark bronze brass (`metalness: 0.88`) and radian rotations instead of degrees (`0.62`/`0.785` vs `±38°`/`45°`). Both were fixed, re-captured, and verified PASS in native vision (13 curated PNGs committed in `research/qa/part4-w4/`, 60 PNGs total, **1,018 total inspected frames** in `fleet/part4/w4/vision-ledger.jsonl`).
+
+### v8 Final CLI Gate Outputs
+- `npm run objects:qa -- --category interior_arch`: `294 recipes — PASS (0 errors), 0 warning(s)`
+- `npm run tex:qa -- --category interior_arch`: `Summary: 50 file(s), 0 errors, 29 warning(s)`
+- `python3 tools/objects/build_index.py`: exit 0 (294 `interior_arch` recipes indexed, zero drift)
+- `npx tsc --noEmit`: `TSC PASS` (exit 0)
+- `npm run build`: `✓ Generating static pages using 1 worker (5/5) in 1546ms`

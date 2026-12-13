@@ -8,7 +8,7 @@
     "tv_unit",
     "wood",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.52,
@@ -17,30 +17,71 @@
   ],
   "materials": [
     {
+      "name": "teak_polished",
+      "color": "#b8845c",
+      "roughness": 0.4,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        1.2
+      ]
     },
     {
-      "tex": "interior_arch/granite_black_a",
-      "color": "#ffffff",
-      "roughness": 0.22,
-      "metalness": 0.05
+      "name": "teak_weathered",
+      "color": "#926644",
+      "roughness": 0.48,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_weathered_a",
+      "uvScale": [
+        1.1,
+        1.1
+      ]
     },
     {
-      "color": "#cfd4da",
-      "roughness": 0.24,
-      "metalness": 0.9
+      "name": "antique_brass",
+      "color": "#cfa045",
+      "roughness": 0.26,
+      "metalness": 0.88,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "matte_iron",
+      "color": "#23262b",
+      "roughness": 0.52,
+      "metalness": 0.45
+    },
+    {
+      "name": "warm_led",
+      "color": "#ffe7b8",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffb85c",
+      "emissiveIntensity": 2.1
+    },
+    {
+      "name": "status_green",
+      "color": "#6ef08c",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#22dd55",
+      "emissiveIntensity": 2.4
     }
   ],
   "variants": [
     {
       "name": "burma_teak",
       "partColors": [
-        "#c9966b",
+        "#b8845c",
+        "#8e6240",
         null,
-        null
+        "#23262b",
+        "#ffe7b8",
+        "#6ef08c"
       ]
     },
     {
@@ -48,7 +89,10 @@
       "partColors": [
         "#7a4e32",
         null,
-        null
+        null,
+        "#23262b",
+        "#ffe7b8",
+        "#6ef08c"
       ]
     },
     {
@@ -56,7 +100,10 @@
       "partColors": [
         "#dfb585",
         null,
-        null
+        null,
+        "#23262b",
+        "#ffe7b8",
+        "#6ef08c"
       ]
     },
     {
@@ -64,7 +111,10 @@
       "partColors": [
         "#528a8c",
         null,
-        null
+        null,
+        "#23262b",
+        "#ffe7b8",
+        "#6ef08c"
       ]
     },
     {
@@ -72,7 +122,10 @@
       "partColors": [
         "#e8e0cf",
         null,
-        null
+        null,
+        "#23262b",
+        "#ffe7b8",
+        "#6ef08c"
       ]
     }
   ],
@@ -81,12 +134,12 @@
       "op": "box",
       "size": [
         1.5,
-        0.26,
+        0.028,
         0.36
       ],
       "pos": [
         0.0,
-        0.13,
+        0.266,
         0.0
       ],
       "mat": 0
@@ -94,31 +147,514 @@
     {
       "op": "box",
       "size": [
-        1.52,
-        0.03,
-        0.38
+        1.5,
+        0.028,
+        0.36
       ],
       "pos": [
         0.0,
-        0.275,
+        0.054,
         0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.24,
+        0.36
+      ],
+      "pos": [
+        -0.735,
+        0.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.24,
+        0.36
+      ],
+      "pos": [
+        0.735,
+        0.16,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.2,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.16,
+        -0.165
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.72,
+        0.025,
         0.2,
-        0.02
+        0.34
       ],
       "pos": [
-        -0.365,
-        0.13,
-        0.185
+        -0.26,
+        0.16,
+        -0.01
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.2,
+        0.34
+      ],
+      "pos": [
+        0.26,
+        0.16,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.185,
+        0.022
+      ],
+      "pos": [
+        -0.5,
+        0.16,
+        0.165
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        -0.692,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        -0.644,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        -0.596,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        -0.548,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        -0.5,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        -0.452,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        -0.404,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        -0.356,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        -0.308,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        -0.5,
+        0.242,
+        0.182
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.45,
+        0.185,
+        0.022
+      ],
+      "pos": [
+        0.5,
+        0.16,
+        0.165
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        0.308,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        0.356,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        0.404,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        0.452,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        0.5,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        0.548,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        0.596,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        0.644,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.175,
+        0.012
+      ],
+      "pos": [
+        0.692,
+        0.16,
+        0.178
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.5,
+        0.242,
+        0.182
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.24,
+        0.045,
+        0.18
+      ],
+      "pos": [
+        -0.08,
+        0.095,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.007,
+        0.007,
+        0.01
+      ],
+      "pos": [
+        -0.16,
+        0.095,
+        0.112
+      ],
+      "seg": 6,
+      "mat": 5,
+      "rot": [
+        1.5708,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.032,
+        0.12
+      ],
+      "pos": [
+        0.14,
+        0.088,
+        0.01
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.11
+      ],
+      "pos": [
+        0.09,
+        0.14,
+        -0.04
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.11
+      ],
+      "pos": [
+        0.19,
+        0.14,
+        -0.04
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.038,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.299,
+        0.05
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.006,
+        0.008
+      ],
+      "pos": [
+        0.0,
+        0.299,
+        0.089
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.4,
+        0.014,
+        0.025
+      ],
+      "pos": [
+        0.0,
+        0.034,
+        -0.06
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -167,5 +703,5 @@
       "mat": 0
     }
   ],
-  "notes": "1.5m floating teak & granite TV media console ledge. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v8 GTA-6 rebuild: floating cantilevered fluted-teak TV console ledge with brass edge pulls, soundbar, DTH set-top box with live LED, dual-antenna router, and underside warm LED glow strip."
 }

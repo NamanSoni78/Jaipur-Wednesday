@@ -6,7 +6,7 @@
     "interior",
     "niche",
     "heritage",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.8,
@@ -15,21 +15,64 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
-    },
-    {
+      "name": "jaipur_sandstone",
+      "color": "#d89b78",
+      "roughness": 0.78,
+      "metalness": 0.0,
       "tex": "interior_arch/sandstone_carved_a",
-      "color": "#e5c5a8",
-      "roughness": 0.86,
+      "uvScale": [
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "name": "lime_plaster",
+      "color": "#ece3d5",
+      "roughness": 0.84,
+      "metalness": 0.0,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "name": "terracotta_clay",
+      "color": "#b85a3a",
+      "roughness": 0.76,
       "metalness": 0.0
     },
     {
-      "tex": "interior_arch/marble_makrana_a",
-      "color": "#ffffff",
-      "roughness": 0.24,
+      "name": "antique_brass",
+      "color": "#cfa045",
+      "roughness": 0.26,
+      "metalness": 0.88,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "diya_flame",
+      "color": "#fff0b8",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#ff9922",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "name": "warm_led",
+      "color": "#ffe7b8",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffb85c",
+      "emissiveIntensity": 2.1
+    },
+    {
+      "name": "marigold_accent",
+      "color": "#d9822b",
+      "roughness": 0.72,
       "metalness": 0.0
     }
   ],
@@ -39,7 +82,11 @@
       "partColors": [
         "#ece6d8",
         null,
-        null
+        null,
+        "#cfa045",
+        "#fff0b8",
+        "#ffe7b8",
+        "#d9822b"
       ]
     },
     {
@@ -47,7 +94,11 @@
       "partColors": [
         "#e5a3b0",
         null,
-        null
+        null,
+        "#cfa045",
+        "#fff0b8",
+        "#ffe7b8",
+        "#d9822b"
       ]
     },
     {
@@ -55,7 +106,11 @@
       "partColors": [
         "#e7d8b9",
         null,
-        null
+        null,
+        "#cfa045",
+        "#fff0b8",
+        "#ffe7b8",
+        "#d9822b"
       ]
     },
     {
@@ -63,7 +118,11 @@
       "partColors": [
         "#dfba72",
         null,
-        null
+        null,
+        "#cfa045",
+        "#fff0b8",
+        "#ffe7b8",
+        "#d9822b"
       ]
     },
     {
@@ -71,7 +130,11 @@
       "partColors": [
         "#bfd0be",
         null,
-        null
+        null,
+        "#cfa045",
+        "#fff0b8",
+        "#ffe7b8",
+        "#d9822b"
       ]
     },
     {
@@ -79,7 +142,11 @@
       "partColors": [
         "#8ea6bf",
         null,
-        null
+        null,
+        "#cfa045",
+        "#fff0b8",
+        "#ffe7b8",
+        "#d9822b"
       ]
     }
   ],
@@ -88,86 +155,551 @@
       "op": "box",
       "size": [
         0.76,
-        1.48,
+        1.44,
         0.04
       ],
       "pos": [
         0.0,
         0.74,
-        -0.11
+        -0.125
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.78,
+        0.06,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.1,
-        1.48,
-        0.24
-      ],
-      "pos": [
-        -0.33,
-        0.74,
-        -0.01
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.78,
-        0.05,
-        0.28
-      ],
-      "pos": [
-        0.0,
-        0.025,
-        0.01
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.58,
+        0.72,
         0.04,
         0.24
       ],
       "pos": [
         0.0,
-        0.72,
-        0.0
+        0.08,
+        -0.01
       ],
-      "mat": 2
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
         0.78,
-        0.08,
-        0.26
+        0.07,
+        0.28
       ],
       "pos": [
         0.0,
         1.46,
         0.0
       ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.04,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        1.405,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.32,
+        0.24
+      ],
+      "pos": [
+        -0.32,
+        0.74,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.24,
+        0.04
+      ],
+      "pos": [
+        -0.32,
+        0.74,
+        0.12
+      ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.58,
+        0.13,
+        0.05,
+        0.26
+      ],
+      "pos": [
+        -0.32,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.05,
+        0.26
+      ],
+      "pos": [
+        -0.32,
+        1.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        1.32,
+        0.24
+      ],
+      "pos": [
+        0.32,
+        0.74,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.06,
+        1.24,
         0.04
       ],
       "pos": [
-        0.0,
-        1.38,
-        0.09
+        0.32,
+        0.74,
+        0.12
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.05,
+        0.26
+      ],
+      "pos": [
+        0.32,
+        0.12,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.13,
+        0.05,
+        0.26
+      ],
+      "pos": [
+        0.32,
+        1.36,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.055,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        -0.21,
+        0.63,
+        -0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -0.42
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.06,
+        0.22
+      ],
+      "pos": [
+        -0.1,
+        0.67,
+        -0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -0.78
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        0.21,
+        0.63,
+        -0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        0.42
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.06,
+        0.22
+      ],
+      "pos": [
+        0.1,
+        0.67,
+        -0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        0.78
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.065,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.695,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.014,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.645,
+        -0.08
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        1.34,
+        -0.01
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        -0.21,
+        1.27,
+        -0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -0.42
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.06,
+        0.22
+      ],
+      "pos": [
+        -0.1,
+        1.31,
+        -0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        -0.78
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.07,
+        0.22
+      ],
+      "pos": [
+        0.21,
+        1.27,
+        -0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        0.42
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.06,
+        0.22
+      ],
+      "pos": [
+        0.1,
+        1.31,
+        -0.01
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        0.78
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.065,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        1.335,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.014,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        1.285,
+        -0.08
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.038,
+        0.045
+      ],
+      "pos": [
+        0.0,
+        0.125,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.028,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.175,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.042,
+        0.065
+      ],
+      "pos": [
+        0.18,
+        0.135,
+        -0.02
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.055
+      ],
+      "pos": [
+        0.18,
+        0.19,
+        -0.02
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.072,
+        0.055,
+        0.15
+      ],
+      "pos": [
+        -0.06,
+        0.855,
+        -0.01
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.068,
+        0.05
+      ],
+      "pos": [
+        -0.06,
+        0.955,
+        -0.01
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.065,
+        0.042,
+        0.045
+      ],
+      "pos": [
+        0.14,
+        0.8,
+        0.01
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.036
+      ],
+      "pos": [
+        0.14,
+        0.84,
+        0.01
+      ],
+      "seg": 6,
+      "mat": 6
     }
   ],
   "lod1": [
@@ -288,5 +820,5 @@
       "mat": 1
     }
   ],
-  "notes": "Two-tier recessed haveli display wall niche with sandstone cornice and marble shelves. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v8 GTA-6 rebuild: authentic Jaipur haveli double-tier cusped-arch aala wall niche in carved sandstone & terracotta backing, with glowing brass diya flame, pooja bell, brass kalash, marigold bowl, and concealed arch uplights."
 }
