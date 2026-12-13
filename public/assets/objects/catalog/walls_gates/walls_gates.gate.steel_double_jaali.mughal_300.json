@@ -19,37 +19,37 @@
   "materials": [
     {
       "tex": "walls_gates/metal_sheet_painted_a",
-      "color": "#5f6267",
+      "color": "#707379",
       "roughness": 0.45,
-      "metalness": 0.42
+      "metalness": 0.24
     },
     {
       "tex": "walls_gates/gate_jaali_mughal_cutout",
-      "color": "#656b73",
+      "color": "#6d747c",
       "roughness": 0.42,
-      "metalness": 0.42,
+      "metalness": 0.24,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#f0d47e",
+      "color": "#f4d87c",
       "roughness": 0.32,
-      "metalness": 0.72,
+      "metalness": 0.5,
       "tex": "walls_gates/metal_brass_aged_a"
     },
     {
       "tex": "walls_gates/metal_sheet_painted_a",
-      "color": "#686d74",
-      "roughness": 0.54,
-      "metalness": 0.42
+      "color": "#6e737b",
+      "roughness": 0.52,
+      "metalness": 0.24
     }
   ],
   "variants": [
     {
       "name": "charcoal_black",
       "partColors": [
-        "#545a62",
-        "#687078",
+        "#6a717b",
+        "#6a727a",
         null,
         null
       ]
@@ -58,7 +58,7 @@
       "name": "jaipur_royal_blue",
       "partColors": [
         "#5075ae",
-        "#365682",
+        "#4a76b3",
         null,
         null
       ]
@@ -66,8 +66,8 @@
     {
       "name": "heritage_green",
       "partColors": [
-        "#527d62",
-        "#365c44",
+        "#548165",
+        "#4e8562",
         null,
         null
       ]
@@ -75,8 +75,8 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#ab5250",
-        "#7d3634",
+        "#b15553",
+        "#bb514e",
         null,
         null
       ]
@@ -85,7 +85,7 @@
       "name": "weathered_brown",
       "partColors": [
         "#8e6b58",
-        "#6a4c3a",
+        "#8f674e",
         null,
         null
       ]
@@ -265,6 +265,292 @@
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.15
+      ],
+      "pos": [
+        -1.475,
+        0.36,
+        0.025
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.15
+      ],
+      "pos": [
+        -1.475,
+        0.984,
+        0.025
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.15
+      ],
+      "pos": [
+        -1.475,
+        1.64,
+        0.025
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.26,
+        0.095
+      ],
+      "pos": [
+        0.0,
+        1.04,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.28,
+        0.12
+      ],
+      "pos": [
+        -0.09,
+        1.04,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.34
+      ],
+      "pos": [
+        -0.14,
+        1.04,
+        0.055
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.34
+      ],
+      "pos": [
+        -0.14,
+        1.04,
+        -0.055
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.42
+      ],
+      "pos": [
+        0.05,
+        0.22,
+        0.048
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.032,
+        0.088
+      ],
+      "pos": [
+        -0.75,
+        0.22,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.032,
+        0.088
+      ],
+      "pos": [
+        -0.75,
+        0.54,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.34,
+        0.088
+      ],
+      "pos": [
+        -0.24,
+        0.38,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.34,
+        0.088
+      ],
+      "pos": [
+        -1.26,
+        0.38,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.085
+      ],
+      "pos": [
+        -0.14,
+        2.0,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.14,
+        1.955,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.085
+      ],
+      "pos": [
+        -0.58,
+        2.0,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.58,
+        1.955,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.085
+      ],
+      "pos": [
+        -1.02,
+        2.0,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -1.02,
+        1.955,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.022,
+        0.085
+      ],
+      "pos": [
+        -1.46,
+        2.0,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -487,5 +773,5 @@
       0.0
     ]
   },
-  "notes": "Jaipur CNC laser-cut jaali double steel gate (3.0m W x 2.05m H). Modern & heritage Jaipur bungalow gate with geometric/Mughal laser-cut screen and brass pull handles."
+  "notes": "Jaipur CNC laser-cut jaali double steel gate (3.0m W x 2.05m H). Modern & heritage Jaipur bungalow gate with geometric/Mughal laser-cut screen and brass pull handles. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

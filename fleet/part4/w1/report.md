@@ -181,3 +181,33 @@ Route (app): /, /_not-found, /objectlab
 1. **Part-5 / Engine — `"auto"` variant fallback (`196` placements)**: World chunks reference variant `"auto"` on `walls_gates.pillar.masonry_square.h220` (`186`), `walls_gates.wall.sandstone_ashlar.h220_w3` (`9`), and `walls_gates.gate.steel_double_bars.w360_fresh` (`1`). Either replace `"auto"` with a real variant name in Part-5 placement scripts or ensure the engine gracefully falls back to the default variant when `"auto"` is requested.
 2. **Part-3 / Part-5 — Terrain burial**: Zero `walls_gates` recipes have negative-Y geometry (`lo[1] < -0.02m`). Any wall appearing buried in terrain is caused by terrain heightmap/placement elevation (`y` offset), not catalog geometry.
 3. **Part-5 — Diagonal & tilted bbox spans**: The `12` `corner45` walls, `gate.steel_double_bars.w300_ajar`, and `site.bollard.damaged_tilted` have `span_x < W - 0.15m` by design; place them using their center pivot and `bbox` bounds accordingly.
+
+---
+
+## 9. V2 Overhaul — Heavy-Geometry Rebuild, 128×128 High-Res Textures & PBR Calibration
+
+Following owner review requesting true GTA-6 visual fidelity beyond V1, all **348 recipes** and **21 primary textures** received a second-pass overhaul:
+
+### 9.1 128×128 High-Resolution Texture Upgrade (21 of 35 textures)
+- Upgraded 21 key masonry, wood, metal, and cutout textures from `64×64` to crisp `128×128` (10 from high-res raw organic sources, 5 newly generated organic masonry/wood/brass maps, and 6 vector cutouts rendered at 4× supersampled `512×512` → `128×128` RGBA). All files are `<= 44.1 KB`, and every recipe referencing a 128px texture carries explicit `notes` justification per `PART1-OBJECT-SPEC`.
+
+### 9.2 Architectural Heavy-Geometry Rebuild (All 348 Recipes)
+| Sub-family | V1 LOD0 Tris | V2 LOD0 Tris | Architectural Detail Added |
+| --- | --- | --- | --- |
+| **Straight Walls (`w1`/`w3`)** | ~72 | **240–336** | 3-step moulded plinths, projecting end + center pilasters with capitals, dado & frieze rails, recessed panel moldings, dentil corbels under 2-tier overhanging coping, weep-holes, staggered exposed masonry relief |
+| **Wood Haveli Gates (`wood_double.*`)** | ~264 | **1,192–2,992** | True 3D pointed Rajput arch header (`extrude`), deeply coffered 3D panels, brass *kilas* dome studs, twin 3D brass *kunda* knockers, forged strap hinges with barrels, central slide-bolt |
+| **Laser-Cut Jaali Gates (`steel_double_jaali.*`)** | ~448 | **1,112–1,648** | 3D hinge barrels, lockbox, twin brass pull handles, drop-bolt, beveled brass kick-plate moldings, spearhead finials, and 3D Rajput crest arch (`extrude`) on hero gates |
+| **Carved Sandstone Pillars (`sandstone_carved.*`)** | ~168 | **744** | 3-tier plinth, 4 fluted corner pilasters, deep 4-sided stepped *mihrab* arch niches, 4 carved corbel brackets, 3-tier overhanging *chajja* cornice, sculpted lotus *kalash* finial (`lathe`) |
+| **Heritage Bollards (`site.bollard.*`)** | ~80 | **208–264** | Smooth turned `lathe` cast-iron/steel heritage profiles with contrasting neck collars |
+| **Copings, Fences & Pillars** | ~40–140 | **60–392** | Dentil bed moldings, expansion joints, post base plates, brass collars, spear/ball finials |
+
+### 9.3 PBR Material Calibration & V2 Vision Fix Loop
+- Calibrated enamel steel/iron (`metalness: 0.24`, `roughness: 0.38–0.52`, lifted dark albedos `min_lum >= 0.44`), aged brass (`metalness: 0.50`, `roughness: 0.32`, `#f4d87c`), and warm teak (`metalness: 0.0`, `roughness: 0.70`, `min_lum >= 0.56`) so shadowed faces retain crisp readable form under golden-hour and night lighting.
+- **V2 Vision Catch & Fix**: Native vision inspection of `walls_gates.gate.steel_double_jaali.hero_haveli_420` in daylight caught low contrast between the pale `#d8c49a` jaali cutout (`mat 1`) and the warm backlit diffuser (`mat 3`). Updated `mat 1` on `hero_haveli_420` and `hero_palace_480` to deep forged bronze-charcoal (`#5f5750`, `metalness: 0.28`, `roughness: 0.40`), rebuilt LODs/index, re-captured on exclusive port `3041`, and visually confirmed razor-sharp Mughal and geometric jaali fretwork across DAY, GOLDEN, and NIGHT.
+- **Total Vision Ledger**: **907** inspected frames (`fleet/part4/w1/vision-ledger.jsonl`), with 15 key hero/BA/V4/V5 QA evidence PNGs in `research/qa/part4-w1/` refreshed to V2 renders (all `<= 158 KB`).
+
+### 9.4 V2 Final Gate Outputs
+- `npm run objects:qa -- --category walls_gates`: **348 recipes — PASS (0 errors), 0 warning(s)**
+- `npm run tex:qa -- --category walls_gates`: **35 file(s), 0 errors** (21 expected `W-128` advisories, justified in recipe `notes`)
+- `npx tsc --noEmit`: **EXIT 0**
+- `npm run build`: **EXIT 0**

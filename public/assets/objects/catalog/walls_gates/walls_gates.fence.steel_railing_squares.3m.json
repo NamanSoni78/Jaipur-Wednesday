@@ -18,15 +18,15 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#646a72",
+      "color": "#6d747c",
       "roughness": 0.48,
-      "metalness": 0.42
+      "metalness": 0.24
     },
     {
       "tex": "walls_gates/gate_jaali_geo_cutout",
-      "color": "#656d75",
+      "color": "#6c747d",
       "roughness": 0.48,
-      "metalness": 0.42,
+      "metalness": 0.24,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -41,16 +41,16 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#62676c",
-        "#606870",
+        "#6c7177",
+        "#69727b",
         null
       ]
     },
     {
       "name": "park_green",
       "partColors": [
-        "#507b60",
-        "#345c44",
+        "#548165",
+        "#4b8663",
         null
       ]
     },
@@ -58,23 +58,23 @@
       "name": "jaipur_royal_blue",
       "partColors": [
         "#5075ab",
-        "#345684",
+        "#4877b7",
         null
       ]
     },
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#a65250",
-        "#7c3634",
+        "#ae5654",
+        "#ba514e",
         null
       ]
     },
     {
       "name": "rusted_iron",
       "partColors": [
-        "#6e4634",
-        "#7e523c",
+        "#9a6249",
+        "#996349",
         null
       ]
     }
@@ -155,6 +155,65 @@
         0
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.035,
+        0.075
+      ],
+      "pos": [
+        -1.465,
+        0.14,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.035,
+        0.075
+      ],
+      "pos": [
+        -1.465,
+        1.06,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.032,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.055
+      ],
+      "pos": [
+        -1.465,
+        1.17,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -247,5 +306,5 @@
       "mat": 2
     }
   ],
-  "notes": "Modular Jaipur geometric square-grid steel railing fence panel (3m). Tiles edge-to-edge on boundary dwarf walls or standalone concrete kerbs."
+  "notes": "Modular Jaipur geometric square-grid steel railing fence panel (3m). Tiles edge-to-edge on boundary dwarf walls or standalone concrete kerbs. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

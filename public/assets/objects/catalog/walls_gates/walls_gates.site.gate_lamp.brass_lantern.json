@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "walls_gates/metal_brass_aged_a",
-      "color": "#e8c464",
-      "roughness": 0.34,
-      "metalness": 0.68
+      "color": "#f4d87c",
+      "roughness": 0.32,
+      "metalness": 0.5
     },
     {
       "color": "#f4dca8",
@@ -32,9 +32,9 @@
     },
     {
       "tex": "walls_gates/metal_brass_aged_a",
-      "color": "#e8c464",
+      "color": "#f4d87c",
       "roughness": 0.32,
-      "metalness": 0.72
+      "metalness": 0.5
     }
   ],
   "variants": [
@@ -51,7 +51,7 @@
       "partColors": [
         "#e8c464",
         "#d6ecff",
-        "#d4b464"
+        "#d8b766"
       ]
     },
     {
@@ -197,6 +197,34 @@
         0
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2808,
+        0.025,
+        0.2808
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.04,
+        0.065
+      ],
+      "pos": [
+        0.0,
+        0.405,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8
     }
   ],
   "lod1": [
@@ -361,5 +389,5 @@
       0.0
     ]
   },
-  "notes": "Small modular gate pillar / compound wall lamp (brass_lantern) with warm emissive lens and lightEmit anchor for NIGHT lighting."
+  "notes": "Small modular gate pillar / compound wall lamp (brass_lantern) with warm emissive lens and lightEmit anchor for NIGHT lighting. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

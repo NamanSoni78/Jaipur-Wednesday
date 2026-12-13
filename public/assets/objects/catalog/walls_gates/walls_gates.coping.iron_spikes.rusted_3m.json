@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "samples/rust_metal_a",
-      "color": "#4c525a",
+      "color": "#6c747f",
       "roughness": 0.45,
-      "metalness": 0.56
+      "metalness": 0.24
     },
     {
       "tex": "walls_gates/concrete_precast_a",
@@ -34,28 +34,28 @@
     {
       "name": "black_enamel",
       "partColors": [
-        "#4e545c",
+        "#69717c",
         null
       ]
     },
     {
       "name": "forest_green",
       "partColors": [
-        "#537064",
+        "#5b7b6e",
         null
       ]
     },
     {
       "name": "rusted_iron",
       "partColors": [
-        "#7a4834",
+        "#a25f45",
         null
       ]
     },
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#6c2e2c",
+        "#bc504d",
         null
       ]
     }
@@ -234,6 +234,80 @@
       ],
       "seg": 4,
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.025,
+        0.246
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        0.025
+      ],
+      "pos": [
+        -1.08,
+        0.09,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        0.025
+      ],
+      "pos": [
+        -0.36,
+        0.09,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        0.025
+      ],
+      "pos": [
+        0.36,
+        0.09,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.026,
+        0.025
+      ],
+      "pos": [
+        1.08,
+        0.09,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 6
     }
   ],
   "lod1": [

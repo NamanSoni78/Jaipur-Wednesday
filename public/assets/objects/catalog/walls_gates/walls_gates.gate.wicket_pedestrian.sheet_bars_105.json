@@ -18,22 +18,22 @@
   "materials": [
     {
       "tex": "walls_gates/metal_sheet_painted_a",
-      "color": "#566068",
+      "color": "#69757f",
       "roughness": 0.5,
-      "metalness": 0.42
+      "metalness": 0.24
     },
     {
       "tex": "walls_gates/fence_railing_spears_cutout",
-      "color": "#6b737b",
+      "color": "#6c747c",
       "roughness": 0.48,
-      "metalness": 0.42,
+      "metalness": 0.24,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#f0d47e",
+      "color": "#f4d87c",
       "roughness": 0.32,
-      "metalness": 0.72,
+      "metalness": 0.5,
       "tex": "walls_gates/metal_brass_aged_a"
     },
     {
@@ -47,8 +47,8 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#545a62",
-        "#687078",
+        "#6a717b",
+        "#6a727a",
         null,
         null
       ]
@@ -57,7 +57,7 @@
       "name": "jaipur_royal_blue",
       "partColors": [
         "#5075ae",
-        "#365682",
+        "#4a76b3",
         null,
         null
       ]
@@ -65,8 +65,8 @@
     {
       "name": "heritage_green",
       "partColors": [
-        "#527d62",
-        "#365c44",
+        "#548165",
+        "#4e8562",
         null,
         null
       ]
@@ -74,8 +74,8 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#ab5250",
-        "#7d3634",
+        "#b15553",
+        "#bb514e",
         null,
         null
       ]
@@ -84,7 +84,7 @@
       "name": "weathered_brown",
       "partColors": [
         "#8e6b58",
-        "#6a4c3a",
+        "#8f674e",
         null,
         null
       ]
@@ -204,6 +204,80 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.12
+      ],
+      "pos": [
+        -0.5,
+        0.35,
+        0.02
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.12
+      ],
+      "pos": [
+        -0.5,
+        1.482,
+        0.02
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.2,
+        0.075
+      ],
+      "pos": [
+        0.435,
+        0.98,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.18
+      ],
+      "pos": [
+        0.435,
+        0.98,
+        0.048
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.18
+      ],
+      "pos": [
+        0.435,
+        0.98,
+        -0.048
+      ],
+      "mat": 2,
+      "seg": 6
     }
   ],
   "lod1": [
@@ -318,5 +392,5 @@
       0.0
     ]
   },
-  "notes": "Single-leaf pedestrian wicket gate (1.05m W x 1.90m H, sheet_bars) for residential side entries and compound wall walkways."
+  "notes": "Single-leaf pedestrian wicket gate (1.05m W x 1.90m H, sheet_bars) for residential side entries and compound wall walkways. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

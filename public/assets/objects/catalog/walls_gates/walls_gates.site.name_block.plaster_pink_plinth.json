@@ -30,9 +30,9 @@
       "metalness": 0.1
     },
     {
-      "color": "#e8c464",
-      "roughness": 0.34,
-      "metalness": 0.68,
+      "color": "#f4d87c",
+      "roughness": 0.32,
+      "metalness": 0.5,
       "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
@@ -139,6 +139,62 @@
         0.152
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.06,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.73,
+        0.055,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        1.072,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.016
+      ],
+      "pos": [
+        -0.2482,
+        0.748,
+        0.168
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.016
+      ],
+      "pos": [
+        -0.2482,
+        0.484,
+        0.168
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -215,5 +271,5 @@
       "mat": 0
     }
   ],
-  "notes": "Standalone Jaipur house name-block / address pedestal (plaster_pink_plinth, 1.10m H) positioned beside residential compound gates."
+  "notes": "Standalone Jaipur house name-block / address pedestal (plaster_pink_plinth, 1.10m H) positioned beside residential compound gates. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

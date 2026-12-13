@@ -19,7 +19,7 @@
     {
       "tex": "walls_gates/wood_gate_aged_a",
       "color": "#ffffff",
-      "roughness": 0.78,
+      "roughness": 0.7,
       "metalness": 0.0
     },
     {
@@ -29,9 +29,9 @@
       "metalness": 0.0
     },
     {
-      "color": "#f0d47e",
+      "color": "#f4d87c",
       "roughness": 0.32,
-      "metalness": 0.72,
+      "metalness": 0.5,
       "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
@@ -55,7 +55,7 @@
     {
       "name": "painted_teal",
       "partColors": [
-        "#4c868a",
+        "#5da3a8",
         null,
         null
       ]
@@ -63,7 +63,7 @@
     {
       "name": "painted_indigo",
       "partColors": [
-        "#3a5478",
+        "#6795d5",
         null,
         null
       ]
@@ -149,6 +149,80 @@
       ],
       "seg": 6,
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.12
+      ],
+      "pos": [
+        -0.475,
+        0.35,
+        0.02
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.12
+      ],
+      "pos": [
+        -0.475,
+        1.521,
+        0.02
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.2,
+        0.075
+      ],
+      "pos": [
+        0.41,
+        0.98,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.18
+      ],
+      "pos": [
+        0.41,
+        0.98,
+        0.048
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.013,
+        0.013,
+        0.18
+      ],
+      "pos": [
+        0.41,
+        0.98,
+        -0.048
+      ],
+      "mat": 2,
+      "seg": 6
     }
   ],
   "lod1": [
@@ -205,5 +279,5 @@
       0.0
     ]
   },
-  "notes": "Single-leaf pedestrian wicket gate (1.00m W x 1.95m H, wood) for residential side entries and compound wall walkways."
+  "notes": "Single-leaf pedestrian wicket gate (1.00m W x 1.95m H, wood) for residential side entries and compound wall walkways. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }
