@@ -272,3 +272,19 @@ Following Pass 9, six additional high-visibility assets across `glass` (3) and `
 
 - **Vision Ledger**: 12 rows appended (`w5-0971.png`–`w5-0982.png`), bringing total audited frames to **971**.
 - **Curated QA Gallery**: `research/qa/part4-w5/` maintained at 50 quantized PNGs (all ≤200 KB) by rotating the 6 oldest frames out for `w5-0977.png`–`w5-0982.png`.
+
+## 17. Pass 11 — 1:1 GTA-6 Hero Showcase Upgrades (`w5-0983`–`w5-0994`)
+
+Six additional hero assets (3 `glass` + 3 `stairs_balconies`) were audited BEFORE in `/objectlab` (`w5-0983.png`–`w5-0988.png`, all FAIL), rebuilt to full lived-in 1:1 GTA-6 detail with authentic Jaipur architectural & everyday micro-storytelling, regenerated with full LOD chains and `index.json`, and vision-verified AFTER (`w5-0989.png`–`w5-0994.png`, 6/6 PASS).
+
+| Shot (AFTER) | Recipe ID | Category | Lighting | LOD0 Tris | Key 1:1 GTA-6 Upgrades Verified via Native Vision |
+| --- | --- | --- | --- | --- | --- |
+| `w5-0989.png` | `glass.partition.teller.a` | `glass` | `day` | 904 | Brushed steel teller frame, LED canopy strip, radial talk-through speaker grille with brass rivets, stainless deal tray with ₹500/₹200 cash bundles & rubber stamp, UPI QR acrylic stand, pen cup, ledger & receipt pad on teak counter. |
+| `w5-0990.png` | `glass.mirror.almirah.unit.a` | `glass` | `day` | 760 | Godrej steel almirah with left louver vents, bevelled full-length mirror with brass corner clips, twin chrome handles, keyhole & padlock, rubber feet, and stacked red metal trunk + folded linen boxes on top. |
+| `w5-0991.png` | `glass.showcase.shelf.tiered.a` | `glass` | `day` | 1,182 | 4-tier chrome & glass retail display with wood drawer base, cornice, gift boxes, Jaipur blue pottery & ceramics, brassware & stacked bangles, and colorful masala/sweet jars & mithai boxes. |
+| `w5-0992.png` | `stairs_balconies.balconies.proj.grand_420_scroll` | `stairs_balconies` | `golden` | 1,190 | 4.2m cantilevered Jaipur haveli balcony with carved sandstone corbel brackets, ornate wrought-iron scroll railing, draped indigo shawl, crimson runner carpet, brass chai table with cups, and terracotta/blue-pottery planters. |
+| `w5-0993.png` | `stairs_balconies.stairs.mumty.heritage_pink` | `stairs_balconies` | `golden` | 1,184 | Jaipur pink-plaster rooftop stairwell mumty with white chuna corner quoins, sandstone plinth & step, recessed paneled teak door, octagonal stone jaali vent (`grill_jali_oct_a_cutout`), bracketed sandstone chajja, scalloped merlon parapet crown, ribbed black Sintex tank with PVC downpipe, and leaning bamboo ladder. |
+| `w5-0994.png` | `stairs_balconies.pergolas.arbor.wood_bench_200` | `stairs_balconies` | `golden` | 1,182 | Jaipur courtyard teak garden arbor with sandstone plinths, knee-braced pergola rafters, side lattice trellises, contoured slatted bench with crimson mattress & saffron bolster takias, twin glowing hanging brass lanterns, alpha-cutout climbing creeper vines (`creeper_vine_cutout`), and smooth `seg=6` magenta bougainvillea blossom clusters. |
+
+- **Vision Ledger Total**: **983** verified entries (`fleet/part4/w5/vision-ledger.jsonl`).
+- **Curated QA Gallery**: **50** quantized PNGs in `research/qa/part4-w5/` (rotated 6 oldest out, added `w5-0989.png`–`w5-0994.png`, all ≤200 KB).
