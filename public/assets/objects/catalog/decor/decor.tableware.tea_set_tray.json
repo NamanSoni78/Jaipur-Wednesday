@@ -15,16 +15,22 @@
   ],
   "materials": [
     {
+      "color": "#8c5a34",
+      "roughness": 0.52,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
+    },
+    {
       "color": "#ffffff",
-      "roughness": 0.22,
+      "roughness": 0.26,
       "metalness": 0.05,
       "tex": "decor/ceramic_blue_jaipur"
     },
     {
-      "color": "#684226",
-      "roughness": 0.55,
-      "metalness": 0.0,
-      "tex": "decor/wood_sheesham_a"
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
@@ -32,21 +38,24 @@
       "name": "blue_pottery",
       "partColors": [
         "#ffffff",
-        "#684226"
+        "#684226",
+        "#dfb552"
       ]
     },
     {
       "name": "bone_china",
       "partColors": [
         "#f4f0e6",
-        "#5a3820"
+        "#5a3820",
+        "#dfb552"
       ]
     },
     {
       "name": "terracotta_kulhad",
       "partColors": [
         "#c26440",
-        "#684226"
+        "#684226",
+        "#dfb552"
       ]
     }
   ],
@@ -54,106 +63,241 @@
     {
       "op": "box",
       "size": [
-        0.36,
-        0.018,
-        0.24
+        0.3648,
+        0.0144,
+        0.2392
       ],
       "pos": [
         0,
-        0.009,
+        0.0072,
         0
       ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0648
+      ],
+      "pos": [
+        -0.0532,
+        0.0792,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.0532,
+        0.0216
+      ],
+      "pos": [
+        -0.0532,
+        0.1404,
+        0
+      ],
+      "seg": 6,
       "mat": 1
     },
     {
       "op": "sphere",
       "size": [
-        0.062
+        0.0171
       ],
       "pos": [
-        -0.07,
-        0.078,
+        -0.0532,
+        0.1584,
         0
       ],
-      "seg": 10,
-      "mat": 0
+      "seg": 6,
+      "mat": 2
     },
     {
       "op": "cyl",
       "size": [
-        0.032,
-        0.024,
-        0.068
+        0.0091,
+        0.0182,
+        0.0684
       ],
       "pos": [
-        0.08,
-        0.052,
-        0.045
+        0.0228,
+        0.1008,
+        0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 6,
+      "mat": 1,
+      "rot": [
+        0,
+        0,
+        -52
+      ]
     },
     {
       "op": "cyl",
       "size": [
-        0.032,
-        0.024,
-        0.068
+        0.0464,
+        0.0464,
+        0.0185
       ],
       "pos": [
-        0.08,
-        0.052,
-        -0.045
+        -0.1216,
+        0.09,
+        0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0285,
+        0.022,
+        0.0612
+      ],
+      "pos": [
+        0.0912,
+        0.045,
+        0.0468
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0285,
+        0.022,
+        0.0612
+      ],
+      "pos": [
+        0.1064,
+        0.045,
+        -0.0468
+      ],
+      "seg": 6,
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.36,
-        0.02,
-        0.24
+        0.3648,
+        0.0144,
+        0.2392
       ],
       "pos": [
         0,
-        0.01,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.12,
-        0.12,
-        0.12
-      ],
-      "pos": [
-        -0.07,
-        0.08,
+        0.0072,
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0648
+      ],
+      "pos": [
+        -0.0532,
+        0.0792,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.038,
+        0.0532,
+        0.0216
+      ],
+      "pos": [
+        -0.0532,
+        0.1404,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0464,
+        0.0464,
+        0.0185
+      ],
+      "pos": [
+        -0.1216,
+        0.09,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0285,
+        0.022,
+        0.0612
+      ],
+      "pos": [
+        0.0912,
+        0.045,
+        0.0468
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0285,
+        0.022,
+        0.0612
+      ],
+      "pos": [
+        0.1064,
+        0.045,
+        -0.0468
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.36,
-        0.14,
-        0.24
+        0.3648,
+        0.0144,
+        0.2392
       ],
       "pos": [
         0,
-        0.07,
+        0.0072,
         0
       ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0648
+      ],
+      "pos": [
+        -0.0532,
+        0.0792,
+        0
+      ],
+      "seg": 4,
       "mat": 1
     }
   ],
-  "notes": "Drawing-room wooden serving tray with ceramic teapot and two chai cups."
+  "notes": "Drawing-room wooden serving tray with ceramic teapot and two chai cups. | Rebuilt Jaipur blue-pottery tea set with spouted teapot, handle, and 2 cups"
 }

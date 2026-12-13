@@ -16,16 +16,20 @@
   ],
   "materials": [
     {
-      "color": "#202328",
-      "roughness": 0.4,
-      "metalness": 0.1,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#4b535e",
+      "roughness": 0.42,
+      "metalness": 0.18
     },
     {
-      "color": "#22ee66",
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
+    },
+    {
+      "color": "#4ce08a",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#22ee66",
+      "emissive": "#38d97c",
       "emissiveIntensity": 2.2
     }
   ],
@@ -34,21 +38,24 @@
       "name": "black",
       "partColors": [
         "#202328",
-        "#22ee66"
+        "#22ee66",
+        "#4ce08a"
       ]
     },
     {
       "name": "white",
       "partColors": [
         "#eceae4",
-        "#33aaff"
+        "#33aaff",
+        "#4ce08a"
       ]
     },
     {
       "name": "grey",
       "partColors": [
         "#585e68",
-        "#22ee66"
+        "#22ee66",
+        "#4ce08a"
       ]
     }
   ],
@@ -56,13 +63,13 @@
     {
       "op": "box",
       "size": [
-        0.2,
-        0.032,
-        0.13
+        0.2024,
+        0.0456,
+        0.126
       ],
       "pos": [
         0,
-        0.02,
+        0.0247,
         0
       ],
       "mat": 0
@@ -70,59 +77,139 @@
     {
       "op": "box",
       "size": [
-        0.06,
-        0.008,
-        0.006
+        0.1848,
+        0.0114,
+        0.105
       ],
       "pos": [
         0,
-        0.022,
-        0.066
+        0.0513,
+        0
       ],
       "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.005,
-        0.007,
-        0.14
+        0.004,
+        0.004,
+        0.008
       ],
       "pos": [
-        -0.08,
-        0.1,
-        -0.05
+        -0.0528,
+        0.0266,
+        0.0638
       ],
       "seg": 6,
-      "mat": 0
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     },
     {
       "op": "cyl",
       "size": [
-        0.005,
-        0.007,
-        0.14
+        0.004,
+        0.004,
+        0.008
       ],
       "pos": [
-        0.08,
-        0.1,
-        -0.05
+        -0.0176,
+        0.0266,
+        0.0638
       ],
       "seg": 6,
-      "mat": 0
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.008
+      ],
+      "pos": [
+        0.0176,
+        0.0266,
+        0.0638
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.004,
+        0.004,
+        0.008
+      ],
+      "pos": [
+        0.0528,
+        0.0266,
+        0.0638
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.009,
+        0.1368
+      ],
+      "pos": [
+        -0.0792,
+        0.114,
+        -0.048
+      ],
+      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.009,
+        0.1368
+      ],
+      "pos": [
+        0.0792,
+        0.114,
+        -0.048
+      ],
+      "seg": 8,
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.2,
-        0.035,
-        0.13
+        0.2024,
+        0.0456,
+        0.126
       ],
       "pos": [
         0,
-        0.02,
+        0.0247,
         0
       ],
       "mat": 0
@@ -130,34 +217,33 @@
     {
       "op": "box",
       "size": [
-        0.01,
-        0.13,
-        0.01
+        0.1848,
+        0.0114,
+        0.105
       ],
       "pos": [
-        -0.08,
-        0.1,
-        -0.05
+        0,
+        0.0513,
+        0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.2,
-        0.04,
-        0.13
+        0.2024,
+        0.0456,
+        0.126
       ],
       "pos": [
         0,
-        0.02,
+        0.0247,
         0
       ],
       "mat": 0
     }
   ],
-  "notes": "Standard dual-antenna broadband WiFi router with glowing green indicator strip."
+  "notes": "Standard dual-antenna broadband WiFi router with glowing green indicator strip. | Rebuilt 2-antenna slate-grey Wi-Fi router with discrete LEDs"
 }

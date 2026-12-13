@@ -19,22 +19,25 @@
   ],
   "materials": [
     {
-      "color": "#ece7da",
-      "roughness": 0.48,
-      "metalness": 0.02,
-      "tex": "samples/plastic_worn_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#2c2e32",
+      "color": "#e4dccb",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "color": "#2f343b",
       "roughness": 0.45,
-      "metalness": 0.05,
-      "tex": "decor/plastic_dark_elec"
+      "metalness": 0.12
     },
     {
-      "color": "#cfd6dc",
+      "color": "#d8dfe6",
       "roughness": 0.28,
-      "metalness": 0.88,
-      "tex": "samples/steel_brush_a"
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     }
   ],
   "variants": [
@@ -43,7 +46,8 @@
       "partColors": [
         "#ece7da",
         "#2c2e32",
-        "#cfd6dc"
+        "#cfd6dc",
+        "#d8dfe6"
       ]
     },
     {
@@ -51,7 +55,8 @@
       "partColors": [
         "#dcd2bc",
         "#36302a",
-        "#b8b4ac"
+        "#b8b4ac",
+        "#d8dfe6"
       ]
     },
     {
@@ -59,7 +64,8 @@
       "partColors": [
         "#f2f2ee",
         "#3a3c40",
-        "#d4dae0"
+        "#d4dae0",
+        "#d8dfe6"
       ]
     }
   ],
@@ -67,65 +73,45 @@
     {
       "op": "box",
       "size": [
-        0.088,
-        0.115,
-        0.042
+        0.0922,
+        0.1186,
+        0.0613
       ],
       "pos": [
         0,
-        0.06,
-        0.021
+        0.0617,
+        -0.035
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.072,
-        0.012,
-        0.006
+        0.0806,
+        0.1037,
+        0.0263
       ],
       "pos": [
         0,
-        0.102,
-        0.044
+        0.0617,
+        0.0058
       ],
       "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.024,
-        0.026,
-        0.008
+        0.023,
+        0.0269,
+        0.0613
       ],
       "pos": [
         0,
-        0.052,
-        0.045
+        0.0667,
+        0.038
       ],
-      "mat": 2,
-      "seg": 12,
-      "rot": [
-        90,
-        0,
-        0
-      ]
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.015,
-        0.018,
-        0.018
-      ],
-      "pos": [
-        0,
-        0.052,
-        0.056
-      ],
+      "seg": 14,
       "mat": 0,
-      "seg": 10,
       "rot": [
         90,
         0,
@@ -135,52 +121,75 @@
     {
       "op": "box",
       "size": [
-        0.006,
-        0.024,
-        0.01
+        0.008,
+        0.0192,
+        0.0204
       ],
       "pos": [
         0,
-        0.056,
-        0.064
+        0.0741,
+        0.0657
       ],
-      "mat": 1,
-      "rot": [
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0211,
+        0.0198,
+        0.0204
+      ],
+      "pos": [
         0,
-        0,
-        -28
-      ]
+        0.0222,
+        0.0204
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.088,
-        0.115,
-        0.042
+        0.0922,
+        0.1186,
+        0.0613
       ],
       "pos": [
         0,
-        0.06,
-        0.021
+        0.0617,
+        -0.035
       ],
       "mat": 0
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.018,
-        0.02,
-        0.02
+        0.0806,
+        0.1037,
+        0.0263
       ],
       "pos": [
         0,
-        0.052,
-        0.052
+        0.0617,
+        0.0058
       ],
-      "mat": 1,
-      "seg": 8,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.023,
+        0.0269,
+        0.0613
+      ],
+      "pos": [
+        0,
+        0.0667,
+        0.038
+      ],
+      "seg": 7,
+      "mat": 0,
       "rot": [
         90,
         0,
@@ -192,17 +201,31 @@
     {
       "op": "box",
       "size": [
-        0.088,
-        0.115,
-        0.058
+        0.0922,
+        0.1186,
+        0.0613
       ],
       "pos": [
         0,
-        0.06,
-        0.029
+        0.0617,
+        -0.035
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0806,
+        0.1037,
+        0.0263
+      ],
+      "pos": [
+        0,
+        0.0617,
+        0.0058
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Classic Indian surface-mount 5-step rotary ceiling fan regulator box (~8.8 \u00d7 11.5 \u00d7 6.8 cm) with vented top slot and numbered step dial."
+  "notes": "Classic Indian surface-mount 5-step rotary ceiling fan regulator box (~8.8 × 11.5 × 6.8 cm) with vented top slot and numbered step dial. | Rebuilt modular wall fan regulator switchplate with stepped rotary dial"
 }

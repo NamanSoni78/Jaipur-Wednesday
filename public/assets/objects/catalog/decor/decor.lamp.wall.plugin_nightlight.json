@@ -19,18 +19,22 @@
   ],
   "materials": [
     {
-      "color": "#ece8de",
-      "roughness": 0.48,
-      "metalness": 0.02,
-      "tex": "samples/plastic_worn_a"
+      "color": "#fff2d6",
+      "roughness": 0.25,
+      "metalness": 0.0,
+      "emissive": "#ffcf7a",
+      "emissiveIntensity": 2.4
     },
     {
-      "color": "#ffdfb0",
-      "roughness": 0.3,
-      "metalness": 0.0,
-      "emissive": "#ffa840",
-      "emissiveIntensity": 2.6,
-      "side": "double"
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#dcd8d0",
+      "roughness": 0.42,
+      "metalness": 0.08
     }
   ],
   "variants": [
@@ -38,116 +42,122 @@
       "name": "warm_amber",
       "partColors": [
         "#ece8de",
-        "#ffdfb0"
+        "#ffdfb0",
+        "#ffdd99"
       ]
     },
     {
       "name": "soft_pink",
       "partColors": [
         "#ece8de",
-        "#ffb8cc"
+        "#ffb8cc",
+        "#ffdd99"
       ]
     },
     {
       "name": "cool_blue",
       "partColors": [
         "#ece8de",
-        "#98d2ff"
+        "#98d2ff",
+        "#ffdd99"
       ]
     }
   ],
   "parts": [
     {
       "op": "box",
-      "size": [
-        0.048,
-        0.062,
-        0.022
-      ],
+      "mat": 2,
       "pos": [
         0,
-        0.04,
-        0.011
+        0.03703,
+        -0.04424
       ],
-      "mat": 0
+      "size": [
+        0.04224,
+        0.04508,
+        0.05688
+      ]
     },
     {
       "op": "cyl",
-      "size": [
-        0.026,
-        0.028,
-        0.032
-      ],
+      "mat": 1,
       "pos": [
         0,
-        0.045,
-        0.036
+        0.03703,
+        -0.00948
       ],
-      "mat": 1,
-      "seg": 10,
       "rot": [
         90,
         0,
         0
-      ]
+      ],
+      "size": [
+        0.02944,
+        0.02944,
+        0.0158
+      ],
+      "seg": 12
     },
     {
       "op": "sphere",
-      "size": [
-        0.025
-      ],
+      "mat": 0,
       "pos": [
         0,
-        0.045,
-        0.05
+        0.03703,
+        0.01264
       ],
+      "size": [
+        0.02688
+      ],
+      "seg": 10
+    },
+    {
+      "op": "cyl",
       "mat": 1,
-      "seg": 8
+      "pos": [
+        0,
+        0.03703,
+        0.01264
+      ],
+      "size": [
+        0.004,
+        0.004,
+        0.06279
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
     {
-      "op": "box",
-      "size": [
-        0.048,
-        0.062,
-        0.022
-      ],
+      "op": "cyl",
+      "mat": 0,
       "pos": [
         0,
-        0.04,
-        0.011
+        0.04025,
+        0
       ],
-      "mat": 0
-    },
-    {
-      "op": "sphere",
       "size": [
-        0.026
+        0.02816,
+        0.02816,
+        0.07084
       ],
-      "pos": [
-        0,
-        0.045,
-        0.042
-      ],
-      "mat": 1,
-      "seg": 6
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "box",
-      "size": [
-        0.05,
-        0.065,
-        0.055
-      ],
+      "mat": 0,
       "pos": [
         0,
-        0.042,
-        0.028
+        0.03703,
+        0
       ],
-      "mat": 1
+      "size": [
+        0.048,
+        0.060375,
+        0.1185
+      ]
     }
   ],
   "anchors": {
@@ -157,5 +167,5 @@
       0.06
     ]
   },
-  "notes": "Compact Indian 2-pin socket plug-in LED night light (~7 cm tall) with translucent glowing dome shell."
+  "notes": "Compact Indian 2-pin socket plug-in LED night light (~7 cm tall) with translucent glowing dome shell. | Rebuilt Indian plug-in nightlight with crisp housing, pins, and glowing warm dome"
 }

@@ -15,28 +15,27 @@
   ],
   "materials": [
     {
-      "color": "#1a1c20",
-      "roughness": 0.25,
-      "metalness": 0.3,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "color": "#2a4a78",
-      "roughness": 0.1,
-      "metalness": 0.05,
-      "emissive": "#4488cc",
-      "emissiveIntensity": 1.2
+      "color": "#1e3a5f",
+      "roughness": 0.14,
+      "metalness": 0.15,
+      "emissive": "#2a5d9c",
+      "emissiveIntensity": 1.6
     },
     {
-      "color": "#e8e4dc",
-      "roughness": 0.6,
-      "metalness": 0.0
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#6b4428",
-      "roughness": 0.55,
-      "metalness": 0.0,
-      "tex": "decor/wood_sheesham_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     }
   ],
   "variants": [
@@ -72,133 +71,183 @@
     {
       "op": "box",
       "size": [
-        0.08,
-        0.015,
-        0.09
+        0.1064,
+        0.016,
+        0.1064
       ],
       "pos": [
         0,
-        0.0075,
+        0.008,
         0
       ],
-      "mat": 3
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.075,
-        0.15,
-        0.01
+        0.0812,
+        0.1344,
+        0.012
       ],
       "pos": [
         0,
-        0.085,
-        -0.005
-      ],
-      "rot": [
-        -18,
-        0,
+        0.0832,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "rot": [
+        -16,
+        0,
+        0
+      ]
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.068,
-        0.138
+        0.0728,
+        0.1184,
+        0.006
       ],
       "pos": [
         0,
-        0.086,
-        0.002
+        0.0832,
+        0.008
       ],
+      "mat": 1,
       "rot": [
-        -18,
+        -16,
         0,
         0
-      ],
-      "mat": 1
+      ]
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          0,
-          0.016,
-          0.015
-        ],
-        [
-          0.03,
-          0.012,
-          0.04
-        ],
-        [
-          0.055,
-          0.01,
-          -0.02
-        ],
-        [
-          0.04,
-          0.01,
-          -0.06
-        ]
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.0728
       ],
-      "r": 0.003,
-      "seg": 4,
-      "mat": 2
+      "pos": [
+        0,
+        0.0128,
+        -0.0336
+      ],
+      "seg": 6,
+      "mat": 3,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.08,
-        0.015,
-        0.09
+        0.1064,
+        0.016,
+        0.1064
       ],
       "pos": [
         0,
-        0.0075,
+        0.008,
         0
       ],
-      "mat": 3
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.075,
-        0.15,
+        0.0812,
+        0.1344,
         0.012
       ],
       "pos": [
         0,
-        0.085,
+        0.0832,
         0
       ],
+      "mat": 0,
       "rot": [
-        -18,
+        -16,
         0,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0728,
+        0.1184,
+        0.006
       ],
-      "mat": 0
+      "pos": [
+        0,
+        0.0832,
+        0.008
+      ],
+      "mat": 1,
+      "rot": [
+        -16,
+        0,
+        0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.08,
-        0.14,
-        0.08
+        0.1064,
+        0.016,
+        0.1064
       ],
       "pos": [
         0,
-        0.07,
+        0.008,
         0
       ],
-      "mat": 0
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0812,
+        0.1344,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.0832,
+        0
+      ],
+      "mat": 0,
+      "rot": [
+        -16,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0728,
+        0.1184,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.0832,
+        0.008
+      ],
+      "mat": 1,
+      "rot": [
+        -16,
+        0,
+        0
+      ]
     }
   ],
-  "notes": "Bedside/desk smartphone propped on wooden stand with coiled USB charging cable."
+  "notes": "Bedside/desk smartphone propped on wooden stand with coiled USB charging cable. | Rebuilt realistic smartphone with bezel, subtle lockscreen, and USB cable"
 }

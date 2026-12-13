@@ -16,16 +16,20 @@
   ],
   "materials": [
     {
-      "color": "#202328",
-      "roughness": 0.4,
-      "metalness": 0.1,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#22ee66",
+      "color": "#4b535e",
+      "roughness": 0.42,
+      "metalness": 0.18
+    },
+    {
+      "color": "#4ce08a",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#22ee66",
+      "emissive": "#38d97c",
       "emissiveIntensity": 2.2
     }
   ],
@@ -34,21 +38,24 @@
       "name": "black",
       "partColors": [
         "#202328",
-        "#22ee66"
+        "#22ee66",
+        "#4ce08a"
       ]
     },
     {
       "name": "white",
       "partColors": [
         "#eceae4",
-        "#33aaff"
+        "#33aaff",
+        "#4ce08a"
       ]
     },
     {
       "name": "grey",
       "partColors": [
         "#585e68",
-        "#22ee66"
+        "#22ee66",
+        "#4ce08a"
       ]
     }
   ],
@@ -56,28 +63,44 @@
     {
       "op": "box",
       "size": [
-        0.18,
-        0.14,
-        0.04
+        0.2024,
+        0.1332,
+        0.0576
       ],
       "pos": [
         0,
-        0.08,
+        0.0684,
         0
       ],
       "mat": 0
     },
     {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.008,
+        0.0504
+      ],
+      "pos": [
+        -0.0748,
+        0.1548,
+        0
+      ],
+      "seg": 8,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
       "op": "box",
       "size": [
-        0.06,
-        0.008,
-        0.006
+        0.1408,
+        0.012,
+        0.01
       ],
       "pos": [
         0,
-        0.05,
-        0.022
+        0.1008,
+        0.0292
       ],
       "mat": 1
     },
@@ -85,79 +108,114 @@
       "op": "cyl",
       "size": [
         0.005,
-        0.007,
-        0.14
+        0.005,
+        0.008
       ],
       "pos": [
-        -0.08,
-        0.11,
-        -0.02
+        -0.0396,
+        0.0432,
+        0.0292
       ],
       "seg": 6,
-      "mat": 0
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     },
     {
       "op": "cyl",
       "size": [
         0.005,
-        0.007,
-        0.14
+        0.005,
+        0.008
       ],
       "pos": [
-        0.08,
-        0.11,
-        -0.02
+        -0.0132,
+        0.0432,
+        0.0292
       ],
       "seg": 6,
-      "mat": 0
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.008
+      ],
+      "pos": [
+        0.0132,
+        0.0432,
+        0.0292
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.008
+      ],
+      "pos": [
+        0.0396,
+        0.0432,
+        0.0292
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.18,
-        0.14,
-        0.04
+        0.2024,
+        0.1332,
+        0.0576
       ],
       "pos": [
         0,
-        0.08,
+        0.0684,
         0
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.01,
-        0.13,
-        0.01
-      ],
-      "pos": [
-        -0.08,
-        0.1,
-        -0.02
-      ],
-      "mat": 0,
-      "mirror": "x"
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.18,
-        0.14,
-        0.05
+        0.2024,
+        0.1332,
+        0.0576
       ],
       "pos": [
         0,
-        0.07,
+        0.0684,
         0
       ],
       "mat": 0
     }
   ],
-  "notes": "Wall-mounted JioFiber/Airtel Xstream fiber modem box."
+  "notes": "Wall-mounted JioFiber/Airtel Xstream fiber modem box. | Rebuilt off-white Indian fiber ONT wall router with 4 discrete status LEDs"
 }

@@ -16,21 +16,40 @@
   ],
   "materials": [
     {
-      "color": "#5a3820",
-      "roughness": 0.55,
+      "color": "#4b535e",
+      "roughness": 0.42,
+      "metalness": 0.18
+    },
+    {
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
+    },
+    {
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
+    },
+    {
+      "color": "#8c5a34",
+      "roughness": 0.52,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#1e2024",
-      "roughness": 0.5,
-      "metalness": 0.1,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#4ce08a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#38d97c",
+      "emissiveIntensity": 2.2
     },
     {
-      "color": "#a89052",
-      "roughness": 0.3,
-      "metalness": 0.85
+      "color": "#ffcf70",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -39,7 +58,10 @@
       "partColors": [
         "#5a3820",
         "#1e2024",
-        "#a89052"
+        "#a89052",
+        "#8c5a34",
+        "#4ce08a",
+        "#ffcf70"
       ]
     },
     {
@@ -47,7 +69,10 @@
       "partColors": [
         "#242220",
         "#16181c",
-        "#b8bec6"
+        "#b8bec6",
+        "#8c5a34",
+        "#4ce08a",
+        "#ffcf70"
       ]
     },
     {
@@ -55,7 +80,10 @@
       "partColors": [
         "#8a5832",
         "#222428",
-        "#c9a227"
+        "#c9a227",
+        "#8c5a34",
+        "#4ce08a",
+        "#ffcf70"
       ]
     }
   ],
@@ -63,29 +91,29 @@
     {
       "op": "box",
       "size": [
-        0.22,
-        0.88,
-        0.26
+        0.2584,
+        0.8832,
+        0.252
       ],
       "pos": [
-        -0.26,
-        0.46,
+        -0.2128,
+        0.4416,
         0
       ],
-      "mat": 0,
+      "mat": 3,
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.24,
-        0.025,
-        0.28
+        0.2128,
+        0.7912,
+        0.016
       ],
       "pos": [
-        -0.26,
-        0.0125,
-        0
+        -0.2128,
+        0.4416,
+        0.1275
       ],
       "mat": 1,
       "mirror": "x"
@@ -93,64 +121,64 @@
     {
       "op": "cyl",
       "size": [
-        0.068,
-        0.068,
-        0.012
+        0.0836,
+        0.0836,
+        0.014
       ],
       "pos": [
-        -0.26,
-        0.68,
-        0.13
+        -0.2128,
+        0.276,
+        0.1305
       ],
-      "rot": [
-        90,
-        0,
-        0
-      ],
-      "seg": 10,
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.068,
-        0.068,
-        0.012
-      ],
-      "pos": [
-        -0.26,
-        0.44,
-        0.13
-      ],
-      "rot": [
-        90,
-        0,
-        0
-      ],
-      "seg": 10,
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.028,
-        0.028,
-        0.012
-      ],
-      "pos": [
-        -0.26,
-        0.82,
-        0.13
-      ],
-      "rot": [
-        90,
-        0,
-        0
-      ],
-      "seg": 8,
+      "seg": 14,
       "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0836,
+        0.0836,
+        0.014
+      ],
+      "pos": [
+        -0.2128,
+        0.5152,
+        0.1305
+      ],
+      "seg": 14,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0836,
+        0.0836,
+        0.014
+      ],
+      "pos": [
+        -0.2128,
+        0.7176,
+        0.1305
+      ],
+      "seg": 14,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ],
       "mirror": "x"
     }
   ],
@@ -158,31 +186,16 @@
     {
       "op": "box",
       "size": [
-        0.22,
-        0.9,
-        0.26
+        0.2584,
+        0.8832,
+        0.252
       ],
       "pos": [
-        -0.26,
-        0.45,
+        -0.2128,
+        0.4416,
         0
       ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.14,
-        0.56,
-        0.02
-      ],
-      "pos": [
-        -0.26,
-        0.56,
-        0.132
-      ],
-      "mat": 1,
+      "mat": 3,
       "mirror": "x"
     }
   ],
@@ -190,18 +203,18 @@
     {
       "op": "box",
       "size": [
-        0.22,
-        0.9,
-        0.26
+        0.2584,
+        0.8832,
+        0.252
       ],
       "pos": [
-        -0.26,
-        0.45,
+        -0.2128,
+        0.4416,
         0
       ],
-      "mat": 0,
+      "mat": 3,
       "mirror": "x"
     }
   ],
-  "notes": "Pair of 92cm floor-standing hi-fi wooden stereo speakers with dual drivers and gold tweeter."
+  "notes": "Pair of 92cm floor-standing hi-fi wooden stereo speakers with dual drivers and gold tweeter. | Rebuilt AV tower with readable slate/walnut body and sculpted speaker drivers"
 }

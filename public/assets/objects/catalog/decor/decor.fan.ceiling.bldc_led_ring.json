@@ -27,7 +27,7 @@
     {
       "color": "#cfd6dc",
       "roughness": 0.28,
-      "metalness": 0.88,
+      "metalness": 0.48,
       "tex": "samples/steel_brush_a"
     },
     {
@@ -36,6 +36,13 @@
       "metalness": 0.0,
       "emissive": "#c8e8ff",
       "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#fff8e8",
+      "roughness": 0.15,
+      "metalness": 0.0,
+      "emissive": "#fff2d6",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -44,7 +51,8 @@
       "partColors": [
         "#f0efe9",
         "#cfd6dc",
-        "#eef8ff"
+        "#eef8ff",
+        "#fff8e8"
       ]
     },
     {
@@ -52,7 +60,8 @@
       "partColors": [
         "#2e3034",
         "#8a929a",
-        "#fff2d4"
+        "#fff2d4",
+        "#fff8e8"
       ]
     },
     {
@@ -60,7 +69,8 @@
       "partColors": [
         "#d8c298",
         "#cfa340",
-        "#fff4dc"
+        "#fff4dc",
+        "#fff8e8"
       ]
     }
   ],
@@ -123,7 +133,7 @@
         0
       ],
       "mat": 0,
-      "seg": 12
+      "seg": 10
     },
     {
       "op": "cyl",
@@ -267,44 +277,59 @@
         0
       ],
       "mat": 2,
-      "seg": 12
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.115,
+        0.115,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.0586,
+        0
+      ],
+      "seg": 10,
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.06,
+        0.062,
         0.032,
-        0.05
+        0.055
       ],
       "pos": [
         0,
-        0.335,
+        0.3325,
         0
       ],
       "mat": 0,
-      "seg": 6
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.011,
-        0.011,
-        0.271
-      ],
-      "pos": [
-        0,
-        0.2045,
-        0
-      ],
-      "mat": 1,
       "seg": 5
     },
     {
       "op": "cyl",
       "size": [
-        0.105,
+        0.026,
+        0.058,
+        0.048
+      ],
+      "pos": [
+        0,
+        0.093,
+        0
+      ],
+      "mat": 0,
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1008,
         0.105,
         0.048
       ],
@@ -314,7 +339,22 @@
         0
       ],
       "mat": 0,
-      "seg": 8
+      "seg": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.108,
+        0.108,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.045,
+        0
+      ],
+      "mat": 1,
+      "seg": 5
     },
     {
       "op": "box",
@@ -376,104 +416,66 @@
     {
       "op": "cyl",
       "size": [
-        0.085,
-        0.085,
-        0.008
+        0.115,
+        0.115,
+        0.018
       ],
       "pos": [
         0,
-        0.018,
+        0.0586,
         0
       ],
-      "mat": 2,
-      "seg": 6
+      "seg": 5,
+      "mat": 3
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.022,
-        0.315,
-        0.022
+        0.062,
+        0.032,
+        0.055
       ],
       "pos": [
         0,
-        0.2025,
+        0.3325,
         0
       ],
-      "mat": 1
+      "mat": 0,
+      "seg": 4,
+      "capped": false
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.1943,
-        0.048,
-        0.1943
+        0.1008,
+        0.105,
+        0.048
       ],
       "pos": [
         0,
         0.045,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "seg": 4
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.12,
-        0.005,
-        0.52
+        0.115,
+        0.115,
+        0.018
       ],
       "pos": [
-        0.0,
-        0.045,
-        0.34
-      ],
-      "mat": 0,
-      "rot": [
         0,
-        0.0,
-        8.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.12,
-        0.005,
-        0.52
+        0.0586,
+        0
       ],
-      "pos": [
-        0.2944,
-        0.045,
-        -0.17
-      ],
-      "mat": 0,
-      "rot": [
-        0,
-        120.0,
-        8.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.12,
-        0.005,
-        0.52
-      ],
-      "pos": [
-        -0.2944,
-        0.045,
-        -0.17
-      ],
-      "mat": 0,
-      "rot": [
-        0,
-        240.0,
-        8.0
-      ]
+      "seg": 4,
+      "mat": 3,
+      "capped": false
     }
   ],
   "anchors": {
@@ -483,5 +485,5 @@
       0.0
     ]
   },
-  "notes": "Energy-saving Indian Atomberg/Orient BLDC 1200 mm ceiling fan with slim motor disc and integrated bottom LED indicator ring."
+  "notes": "Energy-saving Indian Atomberg/Orient BLDC 1200 mm ceiling fan with slim motor disc and integrated bottom LED indicator ring. | Added glowing BLDC under-hub LED ring for night visibility"
 }

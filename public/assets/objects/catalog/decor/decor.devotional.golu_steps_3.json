@@ -16,16 +16,32 @@
   ],
   "materials": [
     {
-      "color": "#7a4c28",
-      "roughness": 0.65,
+      "color": "#8c5a34",
+      "roughness": 0.52,
       "metalness": 0.0,
-      "tex": "samples/teak_panel_a"
+      "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.92,
+      "color": "#c9362b",
+      "roughness": 0.8,
       "metalness": 0.0,
       "tex": "decor/fabric_brocade_a"
+    },
+    {
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#f5b82e",
+      "roughness": 0.55,
+      "metalness": 0.1
+    },
+    {
+      "color": "#2a7b88",
+      "roughness": 0.55,
+      "metalness": 0.1
     }
   ],
   "variants": [
@@ -33,21 +49,30 @@
       "name": "maroon_cloth",
       "partColors": [
         "#7a4c28",
-        "#ffffff"
+        "#ffffff",
+        "#dfb552",
+        "#f5b82e",
+        "#2a7b88"
       ]
     },
     {
       "name": "saffron_cloth",
       "partColors": [
         "#7a4c28",
-        "#e8a838"
+        "#e8a838",
+        "#dfb552",
+        "#f5b82e",
+        "#2a7b88"
       ]
     },
     {
       "name": "ivory_cloth",
       "partColors": [
         "#5c381e",
-        "#f0e8d4"
+        "#f0e8d4",
+        "#dfb552",
+        "#f5b82e",
+        "#2a7b88"
       ]
     }
   ],
@@ -55,41 +80,122 @@
     {
       "op": "box",
       "size": [
-        0.9,
-        0.16,
-        0.22
+        0.8832,
+        0.1667,
+        0.2221
       ],
       "pos": [
         0,
-        0.08,
-        0.22
+        0.0833,
+        0.2267
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.88,
-        0.008,
-        0.21
+        0.8924,
+        0.012,
+        0.2267
       ],
       "pos": [
         0,
-        0.164,
-        0.22
+        0.1727,
+        0.2267
       ],
       "mat": 1
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.9,
-        0.32,
-        0.22
+        0.026,
+        0.056
+      ],
+      "pos": [
+        -0.276,
+        0.1955,
+        0.2267
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.276,
+        0.2307,
+        0.2267
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.026,
+        0.056
       ],
       "pos": [
         0,
-        0.16,
+        0.1955,
+        0.2267
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        0,
+        0.2307,
+        0.2267
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.026,
+        0.056
+      ],
+      "pos": [
+        0.276,
+        0.1955,
+        0.2267
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        0.276,
+        0.2307,
+        0.2267
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8832,
+        0.3333,
+        0.2221
+      ],
+      "pos": [
+        0,
+        0.1667,
         0.0
       ],
       "mat": 0
@@ -97,105 +203,91 @@
     {
       "op": "box",
       "size": [
-        0.88,
-        0.008,
-        0.21
+        0.8924,
+        0.012,
+        0.2267
       ],
       "pos": [
         0,
-        0.324,
+        0.3393,
         0.0
       ],
       "mat": 1
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.9,
-        0.48,
-        0.22
+        0.026,
+        0.056
       ],
       "pos": [
-        0,
-        0.24,
-        -0.22
+        -0.276,
+        0.3621,
+        0.0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.88,
-        0.008,
-        0.21
-      ],
-      "pos": [
-        0,
-        0.484,
-        -0.22
-      ],
-      "mat": 1
+      "seg": 6,
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.9,
-        0.16,
-        0.22
+        0.8832,
+        0.1667,
+        0.2221
       ],
       "pos": [
         0,
-        0.08,
-        0.22
+        0.0833,
+        0.2267
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.9,
-        0.32,
-        0.22
+        0.8832,
+        0.3333,
+        0.2221
       ],
       "pos": [
         0,
-        0.16,
+        0.1667,
         0.0
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.9,
-        0.48,
-        0.22
-      ],
-      "pos": [
-        0,
-        0.24,
-        -0.22
-      ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.9,
-        0.325,
-        0.66
+        0.8832,
+        0.1667,
+        0.2221
       ],
       "pos": [
         0,
-        0.1625,
-        0
+        0.0833,
+        0.2267
       ],
-      "mat": 1
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.8832,
+        0.3333,
+        0.2221
+      ],
+      "pos": [
+        0,
+        0.1667,
+        0.0
+      ],
+      "mat": 0
     }
   ],
-  "notes": "Tiered 3-step Navratri Golu / festival idol display stand draped in brocade cloth."
+  "notes": "Tiered 3-step Navratri Golu / festival idol display stand draped in brocade cloth. | Rebuilt 3-tier festive cloth-draped Golu steps with colorful dolls"
 }

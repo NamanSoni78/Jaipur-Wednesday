@@ -15,29 +15,30 @@
   ],
   "materials": [
     {
-      "color": "#f5f2ea",
+      "color": "#ede9e1",
       "roughness": 0.28,
-      "metalness": 0.05,
-      "tex": "decor/marble_makrana_a"
+      "metalness": 0.04
     },
     {
-      "color": "#3e2e20",
-      "roughness": 0.95,
+      "color": "#4d3624",
+      "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.75,
+      "color": "#8c5a34",
+      "roughness": 0.52,
       "metalness": 0.0,
-      "tex": "samples/neem_leaves_cutout",
-      "alphaTest": 0.5,
-      "side": "double"
+      "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#dfd4be",
-      "roughness": 0.92,
-      "metalness": 0.0,
-      "tex": "samples/fabric_weave_a"
+      "color": "#3d8242",
+      "roughness": 0.45,
+      "metalness": 0.04
+    },
+    {
+      "color": "#4c9448",
+      "roughness": 0.54,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -47,7 +48,8 @@
         "#f5f2ea",
         null,
         "#ffffff",
-        null
+        null,
+        "#4c9448"
       ]
     },
     {
@@ -56,7 +58,8 @@
         "#c46642",
         null,
         "#e8f2dc",
-        null
+        null,
+        "#4c9448"
       ]
     },
     {
@@ -65,7 +68,8 @@
         "#d97b8f",
         null,
         "#ffffff",
-        null
+        null,
+        "#4c9448"
       ]
     },
     {
@@ -74,7 +78,8 @@
         "#efeae0",
         null,
         "#d8f0d0",
-        null
+        null,
+        "#4c9448"
       ]
     }
   ],
@@ -82,188 +87,254 @@
     {
       "op": "cyl",
       "size": [
-        0.07,
-        0.0518,
-        0.11
+        0.0832,
+        0.0639,
+        0.1218
       ],
       "pos": [
         0,
-        0.055,
-        0
-      ],
-      "seg": 12,
-      "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.063,
-        0.063,
-        0.012
-      ],
-      "pos": [
-        0,
-        0.102,
-        0
-      ],
-      "seg": 10,
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1672,
-        0.16
-      ],
-      "pos": [
-        0,
-        0.182,
-        0
-      ],
-      "rot": [
-        10,
-        0,
-        0
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1672,
-        0.16
-      ],
-      "pos": [
-        0,
-        0.182,
-        0
-      ],
-      "rot": [
-        10,
-        45,
-        0
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1672,
-        0.16
-      ],
-      "pos": [
-        0,
-        0.182,
-        0
-      ],
-      "rot": [
-        10,
-        90,
-        0
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1672,
-        0.16
-      ],
-      "pos": [
-        0,
-        0.182,
-        0
-      ],
-      "rot": [
-        10,
-        135,
-        0
-      ],
-      "mat": 2
-    }
-  ],
-  "lod1": [
-    {
-      "op": "cyl",
-      "size": [
-        0.07,
-        0.0525,
-        0.11
-      ],
-      "pos": [
-        0,
-        0.055,
-        0
-      ],
-      "seg": 8,
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1628,
-        0.16
-      ],
-      "pos": [
-        0,
-        0.182,
-        0
-      ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1628,
-        0.16
-      ],
-      "pos": [
-        0,
-        0.182,
-        0
-      ],
-      "rot": [
-        0,
-        90,
-        0
-      ],
-      "mat": 2
-    }
-  ],
-  "lod2": [
-    {
-      "op": "cyl",
-      "size": [
-        0.07,
-        0.0525,
-        0.11
-      ],
-      "pos": [
-        0,
-        0.055,
+        0.0609,
         0
       ],
       "seg": 6,
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.1584,
-        0.16
+        0.0755,
+        0.0755,
+        0.0116
       ],
       "pos": [
         0,
-        0.182,
+        0.1189,
         0
       ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0106,
+        0.0145,
+        0.0696
+      ],
+      "pos": [
+        0,
+        0.1508,
+        0
+      ],
+      "seg": 6,
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0068,
+        0.0087,
+        0.0638
+      ],
+      "pos": [
+        -0.0155,
+        0.1856,
+        0.0077
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        12,
+        0,
+        26
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0068,
+        0.0087,
+        0.0638
+      ],
+      "pos": [
+        0.0155,
+        0.1856,
+        -0.0077
+      ],
+      "seg": 6,
+      "mat": 2,
+      "rot": [
+        -12,
+        0,
+        -26
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0194
+      ],
+      "pos": [
+        0.0407,
+        0.1914,
+        0.0
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0194
+      ],
+      "pos": [
+        0.0268,
+        0.2204,
+        0.0305
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0194
+      ],
+      "pos": [
+        -0.0052,
+        0.2494,
+        0.0403
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0194
+      ],
+      "pos": [
+        -0.0337,
+        0.1914,
+        0.0227
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0194
+      ],
+      "pos": [
+        -0.0393,
+        0.2204,
+        -0.0104
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0194
+      ],
+      "pos": [
+        -0.0181,
+        0.2494,
+        -0.0364
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0194
+      ],
+      "pos": [
+        0.0154,
+        0.1914,
+        -0.0376
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0194
+      ],
+      "pos": [
+        0.0384,
+        0.2204,
+        -0.0133
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0232
+      ],
+      "pos": [
+        0,
+        0.2552,
+        0
+      ],
+      "seg": 6,
+      "mat": 4
     }
   ],
-  "notes": "Compact Crassula jade lucky plant for study tables and office desks."
+  "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.0832,
+        0.0639,
+        0.1218
+      ],
+      "pos": [
+        0,
+        0.0609,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0755,
+        0.0755,
+        0.0116
+      ],
+      "pos": [
+        0,
+        0.1189,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    }
+  ],
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.0832,
+        0.0639,
+        0.1218
+      ],
+      "pos": [
+        0,
+        0.0609,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    }
+  ],
+  "notes": "Compact Crassula jade lucky plant for study tables and office desks. | Rebuilt branching woody jade plant with plump oval leaves in white ceramic pot"
 }

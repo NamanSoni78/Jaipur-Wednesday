@@ -16,115 +16,173 @@
   "materials": [
     {
       "color": "#ffffff",
-      "roughness": 0.22,
+      "roughness": 0.26,
       "metalness": 0.05,
       "tex": "decor/ceramic_blue_jaipur"
+    },
+    {
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
     {
       "name": "cobalt_classic",
       "partColors": [
-        "#ffffff"
+        "#ffffff",
+        "#dfb552"
       ]
     },
     {
       "name": "turquoise",
       "partColors": [
-        "#d6f2f5"
+        "#d6f2f5",
+        "#dfb552"
       ]
     },
     {
       "name": "warm_ivory",
       "partColors": [
-        "#f5eee0"
+        "#f5eee0",
+        "#dfb552"
       ]
     }
   ],
   "parts": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.055,
-          0.0
-        ],
-        [
-          0.092,
-          0.11
-        ],
-        [
-          0.094,
-          0.2
-        ],
-        [
-          0.046,
-          0.28
-        ],
-        [
-          0.058,
-          0.33
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 14,
-      "mat": 0
+      "seg": 18,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0518,
+          0.002
+        ],
+        [
+          0.0902,
+          0.1292
+        ],
+        [
+          0.0826,
+          0.2244
+        ],
+        [
+          0.0403,
+          0.2856
+        ],
+        [
+          0.0557,
+          0.3332
+        ]
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0456,
+        0.0456,
+        0.0075
+      ],
+      "pos": [
+        0,
+        0.2788,
+        0
+      ],
+      "seg": 12,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.055,
-          0.0
-        ],
-        [
-          0.092,
-          0.11
-        ],
-        [
-          0.094,
-          0.2
-        ],
-        [
-          0.046,
-          0.28
-        ],
-        [
-          0.058,
-          0.33
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 9,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0518,
+          0.002
+        ],
+        [
+          0.0902,
+          0.1292
+        ],
+        [
+          0.0826,
+          0.2244
+        ],
+        [
+          0.0403,
+          0.2856
+        ],
+        [
+          0.0557,
+          0.3332
+        ]
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
-      "size": [
-        0.072,
-        0.084,
-        0.3196
-      ],
+      "op": "lathe",
       "pos": [
         0,
-        0.1598,
+        0,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0518,
+          0.002
+        ],
+        [
+          0.0902,
+          0.1292
+        ],
+        [
+          0.0826,
+          0.2244
+        ],
+        [
+          0.0403,
+          0.2856
+        ],
+        [
+          0.0557,
+          0.3332
+        ]
+      ]
     }
   ],
-  "notes": "Iconic Jaipur Blue Pottery hand-glazed floral quartz-ceramic vase (34cm)."
+  "notes": "Iconic Jaipur Blue Pottery hand-glazed floral quartz-ceramic vase (34cm). | Rebuilt smooth 18-seg baluster vase with rim detail and calibrated PBR"
 }

@@ -16,23 +16,33 @@
   ],
   "materials": [
     {
-      "color": "#e8e6e0",
-      "roughness": 0.42,
-      "metalness": 0.15,
-      "tex": "samples/plastic_worn_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#22252a",
+      "color": "#ffffff",
       "roughness": 0.3,
-      "metalness": 0.75,
-      "tex": "samples/steel_brush_a"
+      "metalness": 0.15,
+      "tex": "decor/microwave_front_a"
     },
     {
-      "color": "#22cc55",
-      "roughness": 0.25,
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
+    },
+    {
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
+    },
+    {
+      "color": "#4ce08a",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#22cc55",
-      "emissiveIntensity": 1.5
+      "emissive": "#38d97c",
+      "emissiveIntensity": 2.2
     }
   ],
   "variants": [
@@ -41,7 +51,9 @@
       "partColors": [
         "#e8e6e0",
         "#22252a",
-        null
+        null,
+        "#2f343b",
+        "#4ce08a"
       ]
     },
     {
@@ -49,7 +61,9 @@
       "partColors": [
         "#ece8dc",
         "#7a8088",
-        null
+        null,
+        "#2f343b",
+        "#4ce08a"
       ]
     },
     {
@@ -57,129 +71,194 @@
       "partColors": [
         "#2a2d32",
         "#9aa0a8",
-        null
+        null,
+        "#2f343b",
+        "#4ce08a"
       ]
     }
   ],
   "parts": [
     {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        -0.184,
+        0.008,
+        0.1368
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        -0.184,
+        0.008,
+        -0.1368
+      ],
+      "seg": 8,
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
       "op": "box",
       "size": [
-        0.4416,
-        0.2576,
-        0.3384
+        0.4508,
+        0.2632,
+        0.324
       ],
       "pos": [
         0,
-        0.1344,
-        0
+        0.1428,
+        -0.0108
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.0552,
-        0.0168,
-        0.0504
-      ],
-      "pos": [
-        -0.1748,
-        0.0084,
-        0.1224
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.0552,
-        0.0168,
-        0.0504
-      ],
-      "pos": [
-        -0.1748,
-        0.0084,
-        -0.1224
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.3496,
-        0.1568,
-        0.015
+        0.4324,
+        0.2408,
+        0.018
       ],
       "pos": [
         0,
-        0.1456,
-        0.1692
+        0.1428,
+        0.1548
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
+        0.018,
+        0.1736,
+        0.026
+      ],
+      "pos": [
+        0.0644,
+        0.1428,
+        0.1692
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.022,
+        0.026
+      ],
+      "pos": [
+        0.0644,
+        0.2212,
+        0.162
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.022,
+        0.026
+      ],
+      "pos": [
+        0.0644,
+        0.0644,
+        0.162
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
         0.0552,
-        0.0336,
-        0.014
+        0.0224,
+        0.008
       ],
       "pos": [
         0.1564,
-        0.1904,
-        0.171
+        0.2184,
+        0.1602
       ],
-      "mat": 2
+      "mat": 4
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.4416,
-        0.2632,
-        0.3384
+        0.016,
+        0.016,
+        0.016
       ],
       "pos": [
-        0,
-        0.1344,
-        0
+        -0.184,
+        0.008,
+        0.1368
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.3404,
-        0.1512,
-        0.015
+        0.4508,
+        0.2632,
+        0.324
       ],
       "pos": [
         0,
-        0.1456,
-        0.1692
-      ],
-      "mat": 1
-    }
-  ],
-  "lod2": [
-    {
-      "op": "box",
-      "size": [
-        0.46,
-        0.28,
-        0.36
-      ],
-      "pos": [
-        0,
-        0.14,
-        0
+        0.1428,
+        -0.0108
       ],
       "mat": 0
     }
   ],
-  "notes": "20L countertop microwave oven with dark glass door and rotary timer dials."
+  "lod2": [
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.016
+      ],
+      "pos": [
+        -0.184,
+        0.008,
+        0.1368
+      ],
+      "seg": 4,
+      "mat": 3,
+      "mirror": "x",
+      "capped": false
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4508,
+        0.2632,
+        0.324
+      ],
+      "pos": [
+        0,
+        0.1428,
+        -0.0108
+      ],
+      "mat": 0
+    }
+  ],
+  "notes": "20L countertop microwave oven with dark glass door and rotary timer dials. | Rebuilt microwave with crisp front door/keypad texture, 3D handle, and LED display"
 }

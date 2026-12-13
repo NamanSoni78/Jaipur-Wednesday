@@ -15,9 +15,15 @@
   ],
   "materials": [
     {
-      "color": "#b86b40",
+      "color": "#d97c4a",
       "roughness": 0.34,
-      "metalness": 0.86,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
+    },
+    {
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     }
   ],
@@ -25,106 +31,154 @@
     {
       "name": "copper",
       "partColors": [
-        "#b86b40"
+        "#b86b40",
+        "#dfb552"
       ]
     },
     {
       "name": "antique_brass",
       "partColors": [
-        "#c9a227"
+        "#c9a227",
+        "#dfb552"
       ]
     },
     {
       "name": "patina_green",
       "partColors": [
-        "#588878"
+        "#588878",
+        "#dfb552"
       ]
     }
   ],
   "parts": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.055,
-          0.0
-        ],
-        [
-          0.1,
-          0.14
-        ],
-        [
-          0.095,
-          0.24
-        ],
-        [
-          0.045,
-          0.32
-        ],
-        [
-          0.06,
-          0.37
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 14,
-      "mat": 0
+      "seg": 18,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0486,
+          0.002
+        ],
+        [
+          0.0929,
+          0.1292
+        ],
+        [
+          0.0972,
+          0.228
+        ],
+        [
+          0.0444,
+          0.2964
+        ],
+        [
+          0.057,
+          0.3648
+        ]
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0323,
+        0.0323,
+        0.0106
+      ],
+      "pos": [
+        0.0676,
+        0.2812,
+        0
+      ],
+      "seg": 12,
+      "mat": 0,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.055,
-          0.0
-        ],
-        [
-          0.1,
-          0.14
-        ],
-        [
-          0.095,
-          0.24
-        ],
-        [
-          0.045,
-          0.32
-        ],
-        [
-          0.06,
-          0.37
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 9,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0486,
+          0.002
+        ],
+        [
+          0.0929,
+          0.1292
+        ],
+        [
+          0.0972,
+          0.228
+        ],
+        [
+          0.0444,
+          0.2964
+        ],
+        [
+          0.057,
+          0.3648
+        ]
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
-      "size": [
-        0.0792,
-        0.0924,
-        0.3572
-      ],
+      "op": "lathe",
       "pos": [
         0,
-        0.1786,
+        0,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0486,
+          0.002
+        ],
+        [
+          0.0929,
+          0.1292
+        ],
+        [
+          0.0972,
+          0.228
+        ],
+        [
+          0.0444,
+          0.2964
+        ],
+        [
+          0.057,
+          0.3648
+        ]
+      ]
     }
   ],
-  "notes": "Hammered copper decorative amphora vase."
+  "notes": "Hammered copper decorative amphora vase. | Rebuilt smooth 18-seg amphora vase with rim detail and calibrated PBR"
 }

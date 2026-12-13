@@ -16,30 +16,33 @@
   ],
   "materials": [
     {
-      "color": "#ebe8e0",
-      "roughness": 0.4,
-      "metalness": 0.05,
-      "tex": "samples/plastic_worn_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.85,
+      "color": "#4b535e",
+      "roughness": 0.42,
+      "metalness": 0.18
+    },
+    {
+      "color": "#c9a468",
+      "roughness": 0.88,
       "metalness": 0.0,
       "tex": "decor/cooler_pad_a"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.4,
-      "metalness": 0.5,
-      "tex": "decor/fan_grille_cutout",
-      "alphaTest": 0.5,
-      "side": "double"
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "color": "#26292e",
-      "roughness": 0.55,
-      "metalness": 0.3,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "tex": "decor/fan_grille_cutout",
+      "alphaTest": 0.4,
+      "side": "double"
     }
   ],
   "variants": [
@@ -49,7 +52,8 @@
         "#9aa2a8",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -58,7 +62,8 @@
         "#dfd8c4",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -67,7 +72,8 @@
         "#4c7c82",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -76,7 +82,8 @@
         "#8c6852",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     }
   ],
@@ -85,191 +92,174 @@
       "op": "box",
       "size": [
         0.3264,
-        0.44,
-        0.2632
+        0.1152,
+        0.2576
       ],
       "pos": [
         0,
-        0.26,
+        0.0599,
         0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.2184,
-        0.2816
+        0.3264,
+        0.3456,
+        0.2576
       ],
       "pos": [
-        -0.1649,
-        0.2952,
-        0
-      ],
-      "rot": [
         0,
-        -90,
+        0.288,
         0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.2184,
-        0.2816
+        0.0952,
+        0.0952,
+        0.026
       ],
       "pos": [
-        0.1649,
-        0.2952,
-        0
-      ],
-      "rot": [
         0,
+        0.2784,
+        0.126
+      ],
+      "seg": 16,
+      "mat": 3,
+      "rot": [
         90,
+        0,
         0
-      ],
-      "mat": 1
+      ]
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.272,
-        0.2816
+        0.0884,
+        0.0884,
+        0.01
       ],
       "pos": [
         0,
-        0.2952,
-        -0.133
+        0.2784,
+        0.1316
       ],
+      "seg": 16,
+      "mat": 4,
       "rot": [
+        90,
         0,
-        180,
         0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1836,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.2304,
+        0.133
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.2244,
-        0.2288,
-        0.02
+        0.1836,
+        0.018,
+        0.022
       ],
       "pos": [
         0,
-        0.3216,
-        0.1302
+        0.2784,
+        0.133
       ],
-      "mat": 3
+      "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.2108,
-        0.2112
+        0.1836,
+        0.018,
+        0.022
       ],
       "pos": [
         0,
-        0.3216,
-        0.1338
+        0.3264,
+        0.133
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.2688,
+        0.196
+      ],
+      "pos": [
+        0.1649,
+        0.2784,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2516,
+        0.2688,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.2784,
+        -0.1302
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.0816,
-        0.04,
-        0.015
+        0.2448,
+        0.0432,
+        0.024
       ],
       "pos": [
-        -0.0952,
-        0.1104,
-        0.1322
+        0,
+        0.4368,
+        0.1288
       ],
       "mat": 3
     },
     {
       "op": "cyl",
       "size": [
-        0.016,
-        0.016,
-        0.02
+        0.018,
+        0.018,
+        0.024
       ],
       "pos": [
-        0.0748,
-        0.1104,
-        0.133
+        -0.0544,
+        0.4368,
+        0.1344
       ],
+      "seg": 8,
+      "mat": 0,
       "rot": [
         90,
         0,
         0
       ],
-      "seg": 6,
-      "mat": 3
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.016,
-        0.016,
-        0.02
-      ],
-      "pos": [
-        0.1156,
-        0.1104,
-        0.133
-      ],
-      "rot": [
-        90,
-        0,
-        0
-      ],
-      "seg": 6,
-      "mat": 3
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.02,
-        0.02,
-        0.02
-      ],
-      "pos": [
-        -0.1292,
-        0.02,
-        0.1008
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "seg": 6,
-      "mat": 3,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.02,
-        0.02,
-        0.02
-      ],
-      "pos": [
-        -0.1292,
-        0.02,
-        -0.1008
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "seg": 6,
-      "mat": 3,
       "mirror": "x"
     }
   ],
@@ -278,42 +268,29 @@
       "op": "box",
       "size": [
         0.3264,
-        0.44,
-        0.2632
+        0.1152,
+        0.2576
       ],
       "pos": [
         0,
-        0.26,
+        0.0599,
         0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.2108,
-        0.2112
-      ],
-      "pos": [
-        0,
-        0.3216,
-        0.1338
-      ],
-      "mat": 2
-    },
-    {
       "op": "box",
       "size": [
-        0.306,
-        0.04,
-        0.2408
+        0.3264,
+        0.3456,
+        0.2576
       ],
       "pos": [
         0,
-        0.02,
+        0.288,
         0
       ],
-      "mat": 3
+      "mat": 0
     }
   ],
   "lod2": [
@@ -321,16 +298,30 @@
       "op": "box",
       "size": [
         0.3264,
-        0.48,
-        0.2632
+        0.1152,
+        0.2576
       ],
       "pos": [
         0,
-        0.24,
+        0.0599,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3264,
+        0.3456,
+        0.2576
+      ],
+      "pos": [
+        0,
+        0.288,
         0
       ],
       "mat": 0
     }
   ],
-  "notes": "Compact desk/tabletop evaporative air cooler (12L tank) for study tables and shops."
+  "notes": "Compact desk/tabletop evaporative air cooler (12L tank) for study tables and shops. | Rebuilt plastic Jaipur air cooler with circular blower grille, louvers, khas pads"
 }

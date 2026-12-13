@@ -16,21 +16,20 @@
   ],
   "materials": [
     {
-      "color": "#d49a38",
-      "roughness": 0.35,
-      "metalness": 0.08,
-      "tex": "samples/plastic_worn_a"
-    },
-    {
-      "color": "#d4d8de",
-      "roughness": 0.2,
-      "metalness": 0.92,
-      "tex": "samples/steel_brush_a"
-    },
-    {
-      "color": "#3a281c",
-      "roughness": 0.5,
+      "color": "#ebe3d5",
+      "roughness": 0.34,
       "metalness": 0.05
+    },
+    {
+      "color": "#a82e3f",
+      "roughness": 0.34,
+      "metalness": 0.08
+    },
+    {
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     }
   ],
   "variants": [
@@ -71,43 +70,58 @@
     {
       "op": "cyl",
       "size": [
-        0.12,
-        0.105,
-        0.095
+        0.1098,
+        0.0938,
+        0.0922
       ],
       "pos": [
         0,
-        0.048,
+        0.0461,
         0
       ],
-      "seg": 14,
+      "seg": 18,
       "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.124,
-        0.124,
-        0.025
+        0.1121,
+        0.1121,
+        0.0115
       ],
       "pos": [
         0,
-        0.105,
+        0.095,
         0
       ],
-      "seg": 14,
+      "seg": 18,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0938,
+        0.1098,
+        0.0288
+      ],
+      "pos": [
+        0,
+        0.1152,
+        0
+      ],
+      "seg": 18,
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.06,
-        0.018,
-        0.02
+        0.048,
+        0.0144,
+        0.0183
       ],
       "pos": [
         0,
-        0.125,
+        0.1354,
         0
       ],
       "mat": 2
@@ -115,52 +129,111 @@
     {
       "op": "box",
       "size": [
-        0.022,
-        0.022,
-        0.055
+        0.0297,
+        0.0202,
+        0.0297
       ],
       "pos": [
-        -0.126,
-        0.075,
+        0.1121,
+        0.0806,
         0
       ],
-      "mat": 2,
-      "mirror": "x"
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0297,
+        0.0202,
+        0.0297
+      ],
+      "pos": [
+        -0.1121,
+        0.0806,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.122,
-        0.108,
-        0.12
+        0.1098,
+        0.0938,
+        0.0922
       ],
       "pos": [
         0,
-        0.06,
+        0.0461,
         0
       ],
-      "seg": 8,
+      "seg": 9,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1121,
+        0.1121,
+        0.0115
+      ],
+      "pos": [
+        0,
+        0.095,
+        0
+      ],
+      "seg": 9,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0938,
+        0.1098,
+        0.0288
+      ],
+      "pos": [
+        0,
+        0.1152,
+        0
+      ],
+      "seg": 9,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.122,
-        0.11,
-        0.12
+        0.1098,
+        0.0938,
+        0.0922
       ],
       "pos": [
         0,
-        0.06,
+        0.0461,
         0
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0938,
+        0.1098,
+        0.0288
+      ],
+      "pos": [
+        0,
+        0.1152,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
     }
   ],
-  "notes": "Every Indian dining table's staple: Milton/Cello insulated roti hot-case casserole (2500ml)."
+  "notes": "Every Indian dining table's staple: Milton/Cello insulated roti hot-case casserole (2500ml). | Rebuilt ivory-and-maroon Milton insulated casserole with steel rim and handles"
 }

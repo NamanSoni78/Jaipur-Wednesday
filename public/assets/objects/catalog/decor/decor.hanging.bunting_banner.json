@@ -16,22 +16,30 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.92,
-      "metalness": 0.0,
-      "tex": "decor/toran_fabric_cutout",
-      "side": "double"
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     },
     {
-      "color": "#684226",
-      "roughness": 0.6,
-      "metalness": 0.0,
-      "tex": "decor/wood_sheesham_a"
+      "color": "#d94e1f",
+      "roughness": 0.78,
+      "metalness": 0.0
     },
     {
-      "color": "#d9a521",
-      "roughness": 0.35,
-      "metalness": 0.8
+      "color": "#f2b705",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#1d8a8a",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c93654",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -40,7 +48,9 @@
       "partColors": [
         "#ffffff",
         "#684226",
-        "#d9a521"
+        "#d9a521",
+        "#1d8a8a",
+        "#c93654"
       ]
     },
     {
@@ -48,7 +58,9 @@
       "partColors": [
         "#f5e2c6",
         "#5a3820",
-        "#d9a521"
+        "#d9a521",
+        "#1d8a8a",
+        "#c93654"
       ]
     },
     {
@@ -56,7 +68,9 @@
       "partColors": [
         "#c6d4e8",
         "#3a281c",
-        "#c8ccd0"
+        "#c8ccd0",
+        "#1d8a8a",
+        "#c93654"
       ]
     }
   ],
@@ -64,94 +78,428 @@
     {
       "op": "cyl",
       "size": [
-        0.012,
-        0.012,
-        1.48
+        0.005,
+        0.005,
+        1.4784
       ],
       "pos": [
         0,
-        0.32,
+        0.3312,
         0
       ],
+      "seg": 6,
+      "mat": 0,
       "rot": [
         0,
         0,
         90
-      ],
-      "seg": 8,
-      "mat": 1
+      ]
     },
     {
-      "op": "sphere",
+      "op": "cone",
       "size": [
-        0.02
+        0.0282,
+        0.0756
       ],
       "pos": [
-        -0.74,
-        0.32,
-        0
-      ],
-      "seg": 6,
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.4,
-        0.26
-      ],
-      "pos": [
-        0,
+        -0.6468,
         0.18,
-        0.008
+        0.0
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        180,
+        0,
+        0
+      ]
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        1.4,
-        0.025,
-        0.012
+        0.0282,
+        0.0756
       ],
       "pos": [
-        0,
-        0.04,
-        0.008
+        -0.4312,
+        0.18,
+        0.0
       ],
-      "mat": 2
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        -0.2156,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 4,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.2156,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.4312,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.6468,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        180,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        1.4,
-        0.28
+        0.005,
+        0.005,
+        1.4784
       ],
       "pos": [
         0,
-        0.17,
-        0.008
+        0.3312,
+        0
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        -0.6468,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        -0.4312,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        -0.2156,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 4,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.2156,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.4312,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.6468,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        180,
+        0,
+        0
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        1.4,
-        0.28
+        0.005,
+        0.005,
+        1.4784
       ],
       "pos": [
         0,
-        0.17,
-        0.008
+        0.3312,
+        0
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        -0.2156,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.0,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 4,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.2156,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.4312,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.0282,
+        0.0756
+      ],
+      "pos": [
+        0.6468,
+        0.18,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3,
+      "rot": [
+        180,
+        0,
+        0
+      ]
     }
   ],
-  "notes": "Colorful triangular fabric bunting banner strung across living rooms for celebrations."
+  "notes": "Colorful triangular fabric bunting banner strung across living rooms for celebrations. | Rebuilt festive bunting banner with 7 individual 3D triangular pennants | Rebuilt festive bunting banner with 7 individual 3D triangular pennants"
 }

@@ -16,30 +16,38 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.94,
+      "color": "#d94e34",
+      "roughness": 0.86,
       "metalness": 0.0,
-      "tex": "decor/fabric_bandhani_a",
-      "side": "double"
+      "tex": "decor/fabric_bandhani_a"
+    },
+    {
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
     {
       "name": "bandhani_red",
       "partColors": [
-        "#ffffff"
+        "#ffffff",
+        "#dfb552"
       ]
     },
     {
       "name": "marigold",
       "partColors": [
-        "#e6aa42"
+        "#e6aa42",
+        "#dfb552"
       ]
     },
     {
       "name": "teal",
       "partColors": [
-        "#589698"
+        "#589698",
+        "#dfb552"
       ]
     }
   ],
@@ -47,52 +55,128 @@
     {
       "op": "cyl",
       "size": [
-        0.46,
-        0.48,
-        0.28
+        0.4328,
+        0.4328,
+        0.018
       ],
       "pos": [
         0,
-        0.14,
+        0.288,
         0
       ],
-      "seg": 14,
+      "seg": 20,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.4328,
+        0.4704,
+        0.276
+      ],
+      "pos": [
+        0,
+        0.144,
+        0
+      ],
+      "seg": 20,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.4704,
+        0.4704,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.006,
+        0
+      ],
+      "seg": 20,
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.46,
-        0.48,
-        0.28
+        0.4328,
+        0.4328,
+        0.018
       ],
       "pos": [
         0,
-        0.14,
+        0.288,
         0
       ],
-      "seg": 8,
+      "seg": 10,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.4328,
+        0.4704,
+        0.276
+      ],
+      "pos": [
+        0,
+        0.144,
+        0
+      ],
+      "seg": 10,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.4704,
+        0.4704,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.006,
+        0
+      ],
+      "seg": 10,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.46,
-        0.48,
-        0.28
+        0.4328,
+        0.4328,
+        0.018
       ],
       "pos": [
         0,
-        0.14,
+        0.288,
         0
       ],
-      "seg": 6,
+      "seg": 5,
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.4328,
+        0.4704,
+        0.276
+      ],
+      "pos": [
+        0,
+        0.144,
+        0
+      ],
+      "seg": 5,
       "mat": 0
     }
   ],
-  "notes": "Round caf\u00e9/side-table cloth with flared skirt."
+  "notes": "Round café/side-table cloth with flared skirt. | Rebuilt gently flared draped round tablecloth with gold hem border | Rebuilt gently flared draped round tablecloth with gold hem border"
 }

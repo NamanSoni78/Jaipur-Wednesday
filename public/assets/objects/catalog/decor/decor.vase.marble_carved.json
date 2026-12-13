@@ -15,116 +15,174 @@
   ],
   "materials": [
     {
-      "color": "#f4f1ea",
-      "roughness": 0.28,
-      "metalness": 0.0,
+      "color": "#f0ede6",
+      "roughness": 0.26,
+      "metalness": 0.04,
       "tex": "decor/marble_makrana_a"
+    },
+    {
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
     {
       "name": "white_makrana",
       "partColors": [
-        "#f4f1ea"
+        "#f4f1ea",
+        "#dfb552"
       ]
     },
     {
       "name": "pink_marble",
       "partColors": [
-        "#e8c6cc"
+        "#e8c6cc",
+        "#dfb552"
       ]
     },
     {
       "name": "green_marble",
       "partColors": [
-        "#789682"
+        "#789682",
+        "#dfb552"
       ]
     }
   ],
   "parts": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.052,
-          0.0
-        ],
-        [
-          0.082,
-          0.09
-        ],
-        [
-          0.08,
-          0.18
-        ],
-        [
-          0.042,
-          0.24
-        ],
-        [
-          0.056,
-          0.275
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 14,
-      "mat": 0
+      "seg": 18,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0467,
+          0.002
+        ],
+        [
+          0.0812,
+          0.1064
+        ],
+        [
+          0.0743,
+          0.1848
+        ],
+        [
+          0.0363,
+          0.2352
+        ],
+        [
+          0.0501,
+          0.2744
+        ]
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.041,
+        0.041,
+        0.0066
+      ],
+      "pos": [
+        0,
+        0.2296,
+        0
+      ],
+      "seg": 12,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "lathe",
-      "profile": [
-        [
-          0.052,
-          0.0
-        ],
-        [
-          0.082,
-          0.09
-        ],
-        [
-          0.08,
-          0.18
-        ],
-        [
-          0.042,
-          0.24
-        ],
-        [
-          0.056,
-          0.275
-        ]
-      ],
       "pos": [
         0,
         0,
         0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 9,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0467,
+          0.002
+        ],
+        [
+          0.0812,
+          0.1064
+        ],
+        [
+          0.0743,
+          0.1848
+        ],
+        [
+          0.0363,
+          0.2352
+        ],
+        [
+          0.0501,
+          0.2744
+        ]
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
-      "size": [
-        0.0648,
-        0.0756,
-        0.2632
-      ],
+      "op": "lathe",
       "pos": [
         0,
-        0.1316,
+        0,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "profile": [
+        [
+          0.001,
+          0
+        ],
+        [
+          0.0467,
+          0.002
+        ],
+        [
+          0.0812,
+          0.1064
+        ],
+        [
+          0.0743,
+          0.1848
+        ],
+        [
+          0.0363,
+          0.2352
+        ],
+        [
+          0.0501,
+          0.2744
+        ]
+      ]
     }
   ],
-  "notes": "Lathe-turned white Makrana marble tabletop vase."
+  "notes": "Lathe-turned white Makrana marble tabletop vase. | Rebuilt smooth 18-seg baluster vase with rim detail and calibrated PBR"
 }

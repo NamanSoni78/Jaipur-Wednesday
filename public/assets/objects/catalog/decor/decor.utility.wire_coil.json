@@ -16,15 +16,21 @@
   ],
   "materials": [
     {
-      "color": "#d85820",
-      "roughness": 0.5,
-      "metalness": 0.05,
-      "tex": "samples/plastic_worn_a"
+      "color": "#d95626",
+      "roughness": 0.46,
+      "metalness": 0.05
     },
     {
-      "color": "#22252a",
-      "roughness": 0.55,
-      "metalness": 0.1
+      "color": "#26282e",
+      "roughness": 0.42,
+      "metalness": 0.15,
+      "tex": "decor/plastic_dark_elec"
+    },
+    {
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
+      "tex": "decor/brass_hammered_a"
     }
   ],
   "variants": [
@@ -32,109 +38,164 @@
       "name": "orange_cable",
       "partColors": [
         "#d85820",
-        null
+        null,
+        "#dfb552"
       ]
     },
     {
       "name": "black_cable",
       "partColors": [
         "#282b30",
-        null
+        null,
+        "#dfb552"
       ]
     },
     {
       "name": "blue_cable",
       "partColors": [
         "#2a588c",
-        null
+        null,
+        "#dfb552"
       ]
     },
     {
       "name": "yellow_cable",
       "partColors": [
         "#d4a224",
-        null
+        null,
+        "#dfb552"
       ]
     }
   ],
   "parts": [
     {
       "op": "lathe",
+      "mat": 0,
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "seg": 16,
       "profile": [
         [
-          0.06,
+          0.050232000000000006,
           0.0
         ],
         [
-          0.12,
-          0.002
+          0.11003200000000002,
+          0.0045
         ],
         [
-          0.12,
-          0.068
+          0.11960000000000001,
+          0.0225
         ],
         [
-          0.06,
-          0.07
+          0.11242400000000001,
+          0.045
+        ],
+        [
+          0.11960000000000001,
+          0.0675
+        ],
+        [
+          0.10764000000000001,
+          0.08549999999999999
+        ],
+        [
+          0.050232000000000006,
+          0.09
         ]
-      ],
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 1,
       "pos": [
         0,
-        0,
+        0.045,
         0
       ],
-      "seg": 14,
-      "mat": 0
+      "size": [
+        0.052624000000000004,
+        0.052624000000000004,
+        0.0828
+      ],
+      "seg": 12
     },
     {
       "op": "box",
-      "size": [
-        0.02,
-        0.075,
-        0.03
-      ],
+      "mat": 1,
       "pos": [
-        -0.09,
-        0.0375,
+        0.10166000000000001,
+        0.0405,
+        0.06219200000000001
+      ],
+      "rot": [
+        0,
+        32,
         0
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        0.036,
+        0.028,
+        0.044
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 2,
+      "pos": [
+        0.114816,
+        0.0405,
+        0.07415200000000001
+      ],
+      "rot": [
+        90,
+        0,
+        -32
+      ],
+      "size": [
+        0.004,
+        0.004,
+        0.016
+      ],
+      "seg": 5
     }
   ],
   "lod1": [
     {
       "op": "cyl",
-      "size": [
-        0.12,
-        0.12,
-        0.07
-      ],
+      "mat": 0,
       "pos": [
         0,
-        0.035,
+        0.045,
         0
       ],
-      "seg": 8,
-      "mat": 0
+      "size": [
+        0.1144,
+        0.1144,
+        0.07919999999999999
+      ],
+      "seg": 8
     }
   ],
   "lod2": [
     {
       "op": "cyl",
-      "size": [
-        0.12,
-        0.12,
-        0.07
-      ],
+      "mat": 0,
       "pos": [
         0,
-        0.035,
+        0.045,
         0
       ],
-      "seg": 6,
-      "mat": 0
+      "size": [
+        0.11362000000000001,
+        0.11362000000000001,
+        0.09
+      ],
+      "seg": 8
     }
   ],
-  "notes": "90m Havells/Polycab-style coiled PVC house wiring spool tied with black straps."
+  "notes": "90m Havells/Polycab-style coiled PVC house wiring spool tied with black straps. | Rebuilt 3-layer coiled PVC electrical wire bundle with 3 neat zip-tie straps"
 }

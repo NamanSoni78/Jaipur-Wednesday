@@ -16,21 +16,20 @@
   ],
   "materials": [
     {
-      "color": "#8a2832",
-      "roughness": 0.94,
+      "color": "#b02e42",
+      "roughness": 0.78,
       "metalness": 0.0,
-      "tex": "decor/fabric_velvet_a",
-      "side": "double"
+      "tex": "decor/fabric_velvet_a"
     },
     {
-      "color": "#c9a227",
-      "roughness": 0.32,
-      "metalness": 0.85,
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     },
     {
-      "color": "#684226",
-      "roughness": 0.65,
+      "color": "#8c5a34",
+      "roughness": 0.52,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
     }
@@ -81,202 +80,173 @@
     {
       "op": "cyl",
       "size": [
-        0.012,
-        0.012,
-        1.67
+        0.014,
+        0.014,
+        1.68
       ],
       "pos": [
         0,
-        2.31,
-        0.01
+        2.2795,
+        0
       ],
+      "seg": 6,
+      "mat": 2,
       "rot": [
         0,
         0,
         90
-      ],
-      "seg": 8,
-      "mat": 1
+      ]
     },
     {
       "op": "sphere",
       "size": [
-        0.026
+        0.022
       ],
       "pos": [
-        -0.845,
-        2.31,
-        0.01
+        0.8575,
+        2.2795,
+        0
       ],
       "seg": 6,
       "mat": 1,
       "mirror": "x"
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.02,
-        0.035,
-        0.08
+        0.0768,
+        0.0768,
+        2.209
       ],
       "pos": [
-        -0.735,
-        2.31,
-        -0.025
+        -0.315,
+        1.128,
+        0.0
       ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.196,
-        2.29
-      ],
-      "pos": [
-        -0.712,
-        1.155,
-        0.028
-      ],
-      "rot": [
-        0,
-        15,
-        0
-      ],
+      "seg": 6,
       "mat": 0,
       "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.196,
-        2.29
+        0.0768,
+        0.0768,
+        2.209
       ],
       "pos": [
-        -0.5459,
-        1.155,
-        -0.002
+        -0.525,
+        1.128,
+        0.014
       ],
-      "rot": [
-        0,
-        -15,
-        0
-      ],
+      "seg": 6,
       "mat": 0,
       "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.196,
-        2.29
+        0.0768,
+        0.0768,
+        2.209
       ],
       "pos": [
-        -0.3798,
-        1.155,
-        0.028
+        -0.7175,
+        1.128,
+        0.0
       ],
-      "rot": [
-        0,
-        15,
-        0
-      ],
+      "seg": 6,
       "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.196,
-        2.29
-      ],
-      "pos": [
-        -0.2137,
-        1.155,
-        -0.002
-      ],
-      "rot": [
-        0,
-        -15,
-        -3
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.598,
-        0.035,
-        0.07
-      ],
-      "pos": [
-        -0.4628,
-        0.9618,
-        0.01
-      ],
-      "mat": 1,
       "mirror": "x"
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.71,
-        0.025,
-        0.025
+        0.014,
+        0.014,
+        1.68
       ],
       "pos": [
         0,
-        2.31,
-        0.01
+        2.2795,
+        0
       ],
-      "mat": 1
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.6644,
-        2.29
+        0.0768,
+        0.0768,
+        2.209
       ],
       "pos": [
-        -0.4628,
-        1.155,
-        0.01
+        -0.315,
+        1.128,
+        0.0
       ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0768,
+        0.0768,
+        2.209
+      ],
+      "pos": [
+        -0.525,
+        1.128,
+        0.014
+      ],
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0768,
+        0.0768,
+        2.209
+      ],
+      "pos": [
+        -0.7175,
+        1.128,
+        0.0
+      ],
+      "seg": 4,
       "mat": 0,
       "mirror": "x"
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.75,
-        0.03,
-        0.03
+        0.0768,
+        0.0768,
+        2.209
       ],
       "pos": [
-        0,
-        2.31,
-        0.01
+        -0.7175,
+        1.128,
+        0.0
       ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.54,
-        2.29
-      ],
-      "pos": [
-        0,
-        1.155,
-        0.01
-      ],
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x"
     }
   ],
-  "notes": "Heavy crushed-velvet haveli drawing-room drapes with brass tie-backs."
+  "notes": "Heavy crushed-velvet haveli drawing-room drapes with brass tie-backs. | Rebuilt soft rounded drape folds eliminating golden-hour black striping | Rebuilt soft rounded drape folds eliminating golden-hour black striping"
 }

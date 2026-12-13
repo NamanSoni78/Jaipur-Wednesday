@@ -16,28 +16,21 @@
   ],
   "materials": [
     {
-      "color": "#1b1e22",
-      "roughness": 0.38,
-      "metalness": 0.15,
-      "tex": "decor/plastic_dark_elec"
-    },
-    {
-      "color": "#ffffff",
-      "roughness": 0.1,
-      "metalness": 0.05,
-      "tex": "decor/tv_screen_off"
-    },
-    {
-      "color": "#4a5058",
-      "roughness": 0.35,
-      "metalness": 0.75,
-      "tex": "samples/steel_brush_a"
-    },
-    {
-      "color": "#d97b8f",
-      "roughness": 0.92,
+      "color": "#f2ebe0",
+      "roughness": 0.82,
       "metalness": 0.0,
       "tex": "decor/fabric_sanganeri_a"
+    },
+    {
+      "color": "#c9362b",
+      "roughness": 0.78,
+      "metalness": 0.0,
+      "tex": "decor/fabric_brocade_a"
+    },
+    {
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     }
   ],
   "variants": [
@@ -46,8 +39,7 @@
       "partColors": [
         "#1b1e22",
         null,
-        "#4a5058",
-        null
+        "#4a5058"
       ]
     },
     {
@@ -55,8 +47,7 @@
       "partColors": [
         "#333840",
         null,
-        "#7a8088",
-        null
+        "#7a8088"
       ]
     },
     {
@@ -64,8 +55,7 @@
       "partColors": [
         "#3e3932",
         null,
-        "#b8a278",
-        null
+        "#b8a278"
       ]
     }
   ],
@@ -73,192 +63,147 @@
     {
       "op": "box",
       "size": [
-        0.98,
-        0.55,
-        0.036
+        0.4508,
+        0.022,
+        0.1804
       ],
       "pos": [
         0,
-        0.365,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.7252,
-        0.341,
-        0.024
-      ],
-      "pos": [
-        0,
-        0.332,
-        -0.028
-      ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.944,
-        0.506
-      ],
-      "pos": [
-        0,
-        0.369,
-        0.019
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.98,
-        0.014,
-        0.038
-      ],
-      "pos": [
-        0,
-        0.097,
-        0.0
+        0.011,
+        0
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.026,
-        0.09,
-        0.028
+        0.08,
+        0.1024,
+        0.04
       ],
       "pos": [
-        -0.3332,
-        0.045,
-        0
+        0,
+        0.0576,
+        -0.0132
       ],
-      "mat": 2,
-      "mirror": "x"
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.032,
-        0.016,
-        0.2024
+        0.9604,
+        0.512,
+        0.0924
       ],
       "pos": [
-        -0.3332,
-        0.008,
+        0,
+        0.3584,
         0
       ],
-      "mat": 2,
-      "mirror": "x"
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.99,
-        0.012,
-        0.06
+        0.9604,
+        0.0576,
+        0.0968
       ],
       "pos": [
         0,
-        0.634,
-        0.0
+        0.1088,
+        0
       ],
-      "mat": 3
+      "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.9408,
-        0.1925
+        0.9604,
+        0.018,
+        0.0968
       ],
       "pos": [
         0,
-        0.541,
-        0.022
-      ],
-      "mat": 3,
-      "rot": [
-        -3,
-        0,
+        0.6208,
         0
-      ]
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.98,
-        0.55,
-        0.045
+        0.4508,
+        0.022,
+        0.1804
       ],
       "pos": [
         0,
-        0.365,
-        0.0
+        0.011,
+        0
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.94,
-        0.505
-      ],
-      "pos": [
-        0,
-        0.365,
-        0.024
-      ],
-      "mat": 1
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.441,
-        0.09,
-        0.187
+        0.9604,
+        0.512,
+        0.0924
       ],
       "pos": [
         0,
-        0.045,
+        0.3584,
         0
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9604,
+        0.0576,
+        0.0968
+      ],
+      "pos": [
+        0,
+        0.1088,
+        0
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.98,
-        0.55,
-        0.05
+        0.4508,
+        0.022,
+        0.1804
       ],
       "pos": [
         0,
-        0.365,
-        0.0
+        0.011,
+        0
       ],
-      "mat": 0
+      "mat": 2
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.94,
-        0.5
+        0.9604,
+        0.512,
+        0.0924
       ],
       "pos": [
         0,
-        0.365,
-        0.027
+        0.3584,
+        0
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
-  "notes": "Authentic Indian household detail: 43-inch LED TV with a folded Sanganeri cotton dust cover draped across the top bezel."
+  "notes": "Authentic Indian household detail: 43-inch LED TV with a folded Sanganeri cotton dust cover draped across the top bezel. | Rebuilt full draped Sanganeri TV dust cover with brocade hem"
 }

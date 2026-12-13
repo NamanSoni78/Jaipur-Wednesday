@@ -15,29 +15,31 @@
   ],
   "materials": [
     {
-      "color": "#b85c3a",
-      "roughness": 0.78,
-      "metalness": 0.05,
+      "color": "#d97a52",
+      "roughness": 0.72,
+      "metalness": 0.0,
       "tex": "decor/terracotta_a"
     },
     {
-      "color": "#3e2e20",
-      "roughness": 0.95,
+      "color": "#4d3624",
+      "roughness": 0.92,
       "metalness": 0.0
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.75,
+      "color": "#8c5a34",
+      "roughness": 0.52,
       "metalness": 0.0,
-      "tex": "samples/neem_leaves_cutout",
-      "alphaTest": 0.5,
-      "side": "double"
+      "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#dfd4be",
-      "roughness": 0.92,
-      "metalness": 0.0,
-      "tex": "samples/fabric_weave_a"
+      "color": "#2f6b36",
+      "roughness": 0.58,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4c9448",
+      "roughness": 0.54,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -47,7 +49,8 @@
         "#b85c3a",
         null,
         "#ffffff",
-        null
+        null,
+        "#4c9448"
       ]
     },
     {
@@ -56,7 +59,8 @@
         "#c46642",
         null,
         "#e8f2dc",
-        null
+        null,
+        "#4c9448"
       ]
     },
     {
@@ -65,7 +69,8 @@
         "#d97b8f",
         null,
         "#ffffff",
-        null
+        null,
+        "#4c9448"
       ]
     },
     {
@@ -74,7 +79,8 @@
         "#efeae0",
         null,
         "#d8f0d0",
-        null
+        null,
+        "#4c9448"
       ]
     }
   ],
@@ -82,188 +88,246 @@
     {
       "op": "cyl",
       "size": [
-        0.11,
-        0.0814,
-        0.1
+        0.1195,
+        0.0956,
+        0.0836
       ],
       "pos": [
         0,
-        0.05,
+        0.0418,
         0
       ],
-      "seg": 12,
+      "seg": 16,
       "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.099,
-        0.099,
-        0.012
+        0.1082,
+        0.1082,
+        0.0152
       ],
       "pos": [
         0,
-        0.092,
+        0.0836,
         0
       ],
-      "seg": 10,
+      "seg": 14,
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.2174,
-        0.26
+        0.0151,
+        0.0227,
+        0.114
       ],
       "pos": [
-        0,
-        0.217,
+        -0.0101,
+        0.1292,
         0
       ],
+      "seg": 8,
+      "mat": 2,
       "rot": [
-        10,
         0,
-        0
-      ],
-      "mat": 2
+        0,
+        -18
+      ]
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.2174,
-        0.26
+        0.0101,
+        0.0151,
+        0.1064
       ],
       "pos": [
-        0,
-        0.217,
-        0
+        0.0076,
+        0.2128,
+        0.005
       ],
+      "seg": 8,
+      "mat": 2,
       "rot": [
-        10,
-        45,
-        0
-      ],
-      "mat": 2
+        8,
+        0,
+        22
+      ]
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.2174,
-        0.26
+        0.0076,
+        0.0113,
+        0.0836
       ],
       "pos": [
-        0,
-        0.217,
-        0
+        -0.0252,
+        0.1976,
+        -0.0063
       ],
+      "seg": 8,
+      "mat": 2,
       "rot": [
-        10,
-        90,
-        0
-      ],
-      "mat": 2
+        0,
+        0,
+        42
+      ]
     },
     {
-      "op": "plane",
+      "op": "sphere",
       "size": [
-        0.2174,
-        0.26
+        0.0453
+      ],
+      "pos": [
+        -0.0403,
+        0.2432,
+        -0.0076
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0503
+      ],
+      "pos": [
+        0.0302,
+        0.2736,
+        0.0126
+      ],
+      "seg": 8,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0554
       ],
       "pos": [
         0,
-        0.217,
+        0.3192,
         0
       ],
-      "rot": [
-        10,
-        135,
-        0
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0403
       ],
-      "mat": 2
+      "pos": [
+        -0.0126,
+        0.3496,
+        0.0101
+      ],
+      "seg": 8,
+      "mat": 4
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.11,
-        0.0825,
-        0.1
+        0.1195,
+        0.0956,
+        0.0836
       ],
       "pos": [
         0,
-        0.05,
+        0.0418,
         0
       ],
       "seg": 8,
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.2116,
-        0.26
+        0.1082,
+        0.1082,
+        0.0152
       ],
       "pos": [
         0,
-        0.217,
+        0.0836,
         0
       ],
-      "rot": [
-        0,
-        0,
-        0
-      ],
-      "mat": 2
+      "seg": 7,
+      "mat": 1
     },
     {
-      "op": "plane",
+      "op": "sphere",
       "size": [
-        0.2116,
-        0.26
+        0.0453
+      ],
+      "pos": [
+        -0.0403,
+        0.2432,
+        -0.0076
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0503
+      ],
+      "pos": [
+        0.0302,
+        0.2736,
+        0.0126
+      ],
+      "seg": 4,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0554
       ],
       "pos": [
         0,
-        0.217,
+        0.3192,
         0
       ],
-      "rot": [
-        0,
-        90,
-        0
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0403
       ],
-      "mat": 2
+      "pos": [
+        -0.0126,
+        0.3496,
+        0.0101
+      ],
+      "seg": 4,
+      "mat": 4
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.11,
-        0.0825,
-        0.1
+        0.1195,
+        0.0956,
+        0.0836
       ],
       "pos": [
         0,
-        0.05,
+        0.0418,
         0
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.2059,
-        0.26
-      ],
-      "pos": [
-        0,
-        0.217,
-        0
-      ],
-      "mat": 2
     }
   ],
-  "notes": "Shallow terracotta bonsai pot with miniature indoor ficus foliage."
+  "notes": "Shallow terracotta bonsai pot with miniature indoor ficus foliage. | Rebuilt gnarled branching terracotta bonsai with 4 tiered 3D foliage pads"
 }

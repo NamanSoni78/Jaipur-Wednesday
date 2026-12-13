@@ -16,24 +16,26 @@
   ],
   "materials": [
     {
-      "color": "#684226",
-      "roughness": 0.55,
+      "color": "#8c5a34",
+      "roughness": 0.52,
       "metalness": 0.0,
       "tex": "decor/wood_sheesham_a"
     },
     {
       "color": "#ffffff",
-      "roughness": 0.45,
+      "roughness": 0.55,
       "metalness": 0.0,
-      "tex": "decor/photo_family_sepia"
+      "tex": "decor/art_deity_ganesh"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.85,
-      "metalness": 0.0,
-      "tex": "decor/toran_marigold_cutout",
-      "alphaTest": 0.5,
-      "side": "double"
+      "color": "#ff9e1b",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d62828",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -42,7 +44,8 @@
       "partColors": [
         "#684226",
         null,
-        null
+        null,
+        "#d62828"
       ]
     },
     {
@@ -50,7 +53,8 @@
       "partColors": [
         "#c9a227",
         null,
-        null
+        null,
+        "#d62828"
       ]
     },
     {
@@ -58,7 +62,8 @@
       "partColors": [
         "#4a2e1a",
         null,
-        null
+        null,
+        "#d62828"
       ]
     }
   ],
@@ -66,101 +71,129 @@
     {
       "op": "box",
       "size": [
-        0.36,
-        0.46,
-        0.028
+        0.384,
+        0.4608,
+        0.0384
       ],
       "pos": [
         0,
-        0.23,
-        0
+        0.24,
+        -0.008
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.28,
-        0.38
+        0.328,
+        0.3936,
+        0.012
       ],
       "pos": [
         0,
-        0.23,
-        0.016
+        0.24,
+        0.0144
       ],
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "sphere",
       "size": [
-        0.38,
-        0.26
+        0.0176
       ],
       "pos": [
-        0,
-        0.34,
-        0.026
+        -0.16,
+        0.1728,
+        0.024
       ],
+      "seg": 6,
       "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0176
+      ],
+      "pos": [
+        -0.12,
+        0.282,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0176
+      ],
+      "pos": [
+        -0.08,
+        0.36,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0176
+      ],
+      "pos": [
+        -0.04,
+        0.4068,
+        0.024
+      ],
+      "seg": 6,
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.36,
-        0.46,
-        0.028
+        0.384,
+        0.4608,
+        0.0384
       ],
       "pos": [
         0,
-        0.23,
-        0
+        0.24,
+        -0.008
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.28,
-        0.38
+        0.328,
+        0.3936,
+        0.012
       ],
       "pos": [
         0,
-        0.23,
-        0.016
+        0.24,
+        0.0144
       ],
       "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.38,
-        0.26
-      ],
-      "pos": [
-        0,
-        0.34,
-        0.026
-      ],
-      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.36,
-        0.46,
-        0.03
+        0.384,
+        0.4608,
+        0.0384
       ],
       "pos": [
         0,
-        0.23,
-        0
+        0.24,
+        -0.008
       ],
       "mat": 0
     }
   ],
-  "notes": "Deeply authentic Indian home wall fixture: framed elder/deity portrait draped with a marigold mala garland."
+  "notes": "Deeply authentic Indian home wall fixture: framed elder/deity portrait draped with a marigold mala garland. | Rebuilt deity frame draped with 3D marigold and rose mala beads"
 }

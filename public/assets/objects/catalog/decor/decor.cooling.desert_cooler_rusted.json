@@ -16,30 +16,34 @@
   ],
   "materials": [
     {
-      "color": "#7e6a56",
-      "roughness": 0.65,
-      "metalness": 0.55,
-      "tex": "samples/rust_metal_a"
+      "color": "#a89f96",
+      "roughness": 0.62,
+      "metalness": 0.3,
+      "tex": "decor/metal_dusty_fan"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.85,
+      "color": "#8c4a2b",
+      "roughness": 0.78,
+      "metalness": 0.15
+    },
+    {
+      "color": "#c9a468",
+      "roughness": 0.88,
       "metalness": 0.0,
       "tex": "decor/cooler_pad_a"
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.4,
-      "metalness": 0.5,
-      "tex": "decor/fan_grille_cutout",
-      "alphaTest": 0.5,
-      "side": "double"
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
     },
     {
-      "color": "#26292e",
-      "roughness": 0.55,
-      "metalness": 0.3,
-      "tex": "decor/plastic_dark_elec"
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.25,
+      "tex": "decor/fan_grille_cutout",
+      "alphaTest": 0.4,
+      "side": "double"
     }
   ],
   "variants": [
@@ -49,7 +53,8 @@
         "#9aa2a8",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -58,7 +63,8 @@
         "#dfd8c4",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -67,7 +73,8 @@
         "#4c7c82",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     },
     {
@@ -76,7 +83,8 @@
         "#8c6852",
         null,
         null,
-        null
+        null,
+        "#ffffff"
       ]
     }
   ],
@@ -85,66 +93,12 @@
       "op": "box",
       "size": [
         0.6528,
-        0.96,
-        0.6016
+        0.2976,
+        0.5888
       ],
       "pos": [
         0,
-        0.76,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.4992,
-        0.6144
-      ],
-      "pos": [
-        -0.3298,
-        0.8368,
-        0
-      ],
-      "rot": [
-        0,
-        -90,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.4992,
-        0.6144
-      ],
-      "pos": [
-        0.3298,
-        0.8368,
-        0
-      ],
-      "rot": [
-        0,
-        90,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.544,
-        0.6144
-      ],
-      "pos": [
-        0,
-        0.8368,
-        -0.304
-      ],
-      "rot": [
-        0,
-        180,
+        0.1548,
         0
       ],
       "mat": 1
@@ -152,168 +106,161 @@
     {
       "op": "box",
       "size": [
-        0.4488,
-        0.4992,
-        0.02
+        0.6528,
+        0.8928,
+        0.5888
       ],
       "pos": [
         0,
-        0.8944,
-        0.2976
+        0.744,
+        0
       ],
-      "mat": 3
+      "mat": 0
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.4216,
-        0.4608
+        0.1904,
+        0.1904,
+        0.026
       ],
       "pos": [
         0,
-        0.8944,
-        0.3059
+        0.7192,
+        0.288
+      ],
+      "seg": 16,
+      "mat": 3,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1768,
+        0.1768,
+        0.01
+      ],
+      "pos": [
+        0,
+        0.7192,
+        0.3008
+      ],
+      "seg": 16,
+      "mat": 4,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3672,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.5952,
+        0.304
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3672,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.7192,
+        0.304
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3672,
+        0.018,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.8432,
+        0.304
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.6944,
+        0.448
+      ],
+      "pos": [
+        0.3298,
+        0.7192,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5032,
+        0.6944,
+        0.024
+      ],
+      "pos": [
+        0,
+        0.7192,
+        -0.2976
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.1632,
-        0.04,
-        0.015
+        0.4896,
+        0.1116,
+        0.024
       ],
       "pos": [
-        -0.1904,
-        0.4336,
-        0.3021
+        0,
+        1.1284,
+        0.2944
       ],
       "mat": 3
     },
     {
       "op": "cyl",
       "size": [
-        0.016,
-        0.016,
-        0.02
+        0.018,
+        0.018,
+        0.024
       ],
       "pos": [
-        0.1496,
-        0.4336,
-        0.304
+        -0.1088,
+        1.1284,
+        0.3072
       ],
+      "seg": 8,
+      "mat": 0,
       "rot": [
         90,
         0,
         0
       ],
-      "seg": 6,
-      "mat": 3
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.016,
-        0.016,
-        0.02
-      ],
-      "pos": [
-        0.2312,
-        0.4336,
-        0.304
-      ],
-      "rot": [
-        90,
-        0,
-        0
-      ],
-      "seg": 6,
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        0.03,
-        0.23,
-        0.03
-      ],
-      "pos": [
-        -0.2992,
-        0.165,
-        0.2688
-      ],
-      "mat": 3,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.03,
-        0.23,
-        0.03
-      ],
-      "pos": [
-        -0.2992,
-        0.165,
-        -0.2688
-      ],
-      "mat": 3,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.6256,
-        0.025,
-        0.5632
-      ],
-      "pos": [
-        0,
-        0.268,
-        0
-      ],
-      "mat": 3
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.025,
-        0.025,
-        0.02
-      ],
-      "pos": [
-        -0.2992,
-        0.025,
-        0.2688
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "seg": 6,
-      "mat": 3,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.025,
-        0.025,
-        0.02
-      ],
-      "pos": [
-        -0.2992,
-        0.025,
-        -0.2688
-      ],
-      "rot": [
-        0,
-        0,
-        90
-      ],
-      "seg": 6,
-      "mat": 3,
       "mirror": "x"
     }
   ],
@@ -322,42 +269,29 @@
       "op": "box",
       "size": [
         0.6528,
-        0.96,
-        0.6016
+        0.2976,
+        0.5888
       ],
       "pos": [
         0,
-        0.76,
+        0.1548,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.4216,
-        0.4608
-      ],
-      "pos": [
-        0,
-        0.8944,
-        0.3059
-      ],
-      "mat": 2
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.612,
-        0.28,
-        0.5504
+        0.6528,
+        0.8928,
+        0.5888
       ],
       "pos": [
         0,
-        0.14,
+        0.744,
         0
       ],
-      "mat": 3
+      "mat": 0
     }
   ],
   "lod2": [
@@ -365,16 +299,30 @@
       "op": "box",
       "size": [
         0.6528,
-        1.24,
-        0.6016
+        0.2976,
+        0.5888
       ],
       "pos": [
         0,
-        0.62,
+        0.1548,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6528,
+        0.8928,
+        0.5888
+      ],
+      "pos": [
+        0,
+        0.744,
         0
       ],
       "mat": 0
     }
   ],
-  "notes": "Heavily weathered multi-summer desert cooler with mineral water-scale patina and rusted sheet-metal panels."
+  "notes": "Heavily weathered multi-summer desert cooler with mineral water-scale patina and rusted sheet-metal panels. | Rebuilt rusted Jaipur air cooler with circular blower grille, louvers, khas pads"
 }

@@ -16,29 +16,37 @@
   ],
   "materials": [
     {
-      "color": "#ffffff",
-      "roughness": 0.94,
+      "color": "#d6b47e",
+      "roughness": 0.9,
       "metalness": 0.0,
       "tex": "decor/rug_jute_a"
+    },
+    {
+      "color": "#8c6239",
+      "roughness": 0.92,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "natural_jute",
       "partColors": [
-        "#ffffff"
+        "#ffffff",
+        "#8c6239"
       ]
     },
     {
       "name": "bleached_tan",
       "partColors": [
-        "#efe6d0"
+        "#efe6d0",
+        "#8c6239"
       ]
     },
     {
       "name": "charcoal_jute",
       "partColors": [
-        "#7a7670"
+        "#7a7670",
+        "#8c6239"
       ]
     }
   ],
@@ -46,49 +54,63 @@
     {
       "op": "cyl",
       "size": [
-        0.65,
-        0.65,
-        0.014
+        0.624,
+        0.624,
+        0.0225
       ],
       "pos": [
         0,
-        0.007,
+        0.0114,
         0
       ],
-      "seg": 16,
-      "mat": 0
+      "seg": 24,
+      "mat": 1
     },
     {
       "op": "cyl",
       "size": [
         0.624,
         0.624,
-        0.013
+        0.012
       ],
       "pos": [
-        -0.221,
-        0.0065,
+        0,
+        0.0222,
         0
       ],
-      "seg": 12,
-      "mat": 0,
-      "mirror": "x"
+      "seg": 24,
+      "mat": 0
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.65,
-        0.65,
-        0.014
+        0.624,
+        0.624,
+        0.0225
       ],
       "pos": [
         0,
-        0.007,
+        0.0114,
         0
       ],
-      "seg": 8,
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.624,
+        0.624,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.0222,
+        0
+      ],
+      "seg": 12,
       "mat": 0
     }
   ],
@@ -96,18 +118,33 @@
     {
       "op": "cyl",
       "size": [
-        0.65,
-        0.65,
-        0.014
+        0.624,
+        0.624,
+        0.0225
       ],
       "pos": [
         0,
-        0.007,
+        0.0114,
         0
       ],
-      "seg": 8,
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.624,
+        0.624,
+        0.012
+      ],
+      "pos": [
+        0,
+        0.0222,
+        0
+      ],
+      "seg": 6,
       "mat": 0
     }
   ],
-  "notes": "Oval braided jute floor rug for dining or veranda seating."
+  "notes": "Oval braided jute floor rug for dining or veranda seating. | Rebuilt smooth 24-segment braided jute rug with stitched border | Rebuilt smooth 24-segment braided jute rug with stitched border"
 }

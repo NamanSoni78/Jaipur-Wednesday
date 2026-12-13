@@ -16,23 +16,27 @@
   ],
   "materials": [
     {
-      "color": "#ece8dc",
-      "roughness": 0.42,
-      "metalness": 0.15,
-      "tex": "samples/plastic_worn_a"
+      "color": "#eceae4",
+      "roughness": 0.38,
+      "metalness": 0.05
     },
     {
-      "color": "#cfd4da",
-      "roughness": 0.3,
-      "metalness": 0.75,
-      "tex": "samples/steel_brush_a"
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#22cc55",
-      "roughness": 0.25,
+      "color": "#2f343b",
+      "roughness": 0.45,
+      "metalness": 0.12
+    },
+    {
+      "color": "#4ce08a",
+      "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#22cc55",
-      "emissiveIntensity": 1.5
+      "emissive": "#38d97c",
+      "emissiveIntensity": 2.2
     }
   ],
   "variants": [
@@ -41,7 +45,8 @@
       "partColors": [
         "#ece8dc",
         "#cfd4da",
-        null
+        null,
+        "#4ce08a"
       ]
     },
     {
@@ -49,7 +54,8 @@
       "partColors": [
         "#ece8dc",
         "#7a8088",
-        null
+        null,
+        "#4ce08a"
       ]
     },
     {
@@ -57,129 +63,240 @@
       "partColors": [
         "#2a2d32",
         "#9aa0a8",
-        null
+        null,
+        "#4ce08a"
       ]
     }
   ],
   "parts": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.0864,
-        0.3312,
-        0.0846
+        0.0359,
+        0.0378,
+        0.0216
       ],
       "pos": [
         0,
-        0.1728,
+        0.0108,
         0
       ],
-      "mat": 0
+      "seg": 14,
+      "mat": 2
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.0108,
-        0.0216,
-        0.0126
-      ],
-      "pos": [
-        -0.0342,
-        0.0108,
-        0.0306
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.0108,
-        0.0216,
-        0.0126
-      ],
-      "pos": [
-        -0.0342,
-        0.0108,
-        -0.0306
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.0684,
-        0.2016,
-        0.015
+        0.0197,
+        0.0325,
+        0.0576
       ],
       "pos": [
         0,
-        0.1872,
-        0.0423
+        0.0504,
+        0
       ],
+      "seg": 14,
       "mat": 1
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.0108,
-        0.0432,
-        0.014
+        0.0091,
+        0.0098,
+        0.1152
       ],
       "pos": [
-        0.0306,
-        0.2448,
-        0.0427
+        0,
+        0.1368,
+        0
+      ],
+      "seg": 12,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0234,
+        0.0204,
+        0.144
+      ],
+      "pos": [
+        0,
+        0.2664,
+        0
+      ],
+      "seg": 14,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0181,
+        0.0234,
+        0.0216
+      ],
+      "pos": [
+        0,
+        0.3456,
+        0
+      ],
+      "seg": 14,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0098,
+        0.036,
+        0.0076
+      ],
+      "pos": [
+        0,
+        0.2736,
+        0.0219
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.008,
+        0.008,
+        0.006
+      ],
+      "pos": [
+        0,
+        0.3096,
+        0.0227
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.0864,
-        0.3384,
-        0.0846
+        0.0359,
+        0.0378,
+        0.0216
       ],
       "pos": [
         0,
-        0.1728,
+        0.0108,
         0
       ],
+      "seg": 7,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0197,
+        0.0325,
+        0.0576
+      ],
+      "pos": [
+        0,
+        0.0504,
+        0
+      ],
+      "seg": 7,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0091,
+        0.0098,
+        0.1152
+      ],
+      "pos": [
+        0,
+        0.1368,
+        0
+      ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0234,
+        0.0204,
+        0.144
+      ],
+      "pos": [
+        0,
+        0.2664,
+        0
+      ],
+      "seg": 7,
       "mat": 0
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.0666,
-        0.1944,
-        0.015
+        0.0181,
+        0.0234,
+        0.0216
       ],
       "pos": [
         0,
-        0.1872,
-        0.0423
+        0.3456,
+        0
       ],
-      "mat": 1
+      "seg": 7,
+      "mat": 2
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.09,
-        0.36,
-        0.09
+        0.0359,
+        0.0378,
+        0.0216
       ],
       "pos": [
         0,
-        0.18,
+        0.0108,
         0
       ],
+      "seg": 4,
+      "mat": 2,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0197,
+        0.0325,
+        0.0576
+      ],
+      "pos": [
+        0,
+        0.0504,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0234,
+        0.0204,
+        0.144
+      ],
+      "pos": [
+        0,
+        0.2664,
+        0
+      ],
+      "seg": 4,
       "mat": 0
     }
   ],
-  "notes": "Countertop/wall-cradled electric hand blender for lassi and dal."
+  "notes": "Countertop/wall-cradled electric hand blender for lassi and dal. | Rebuilt 3D immersion hand blender with steel bell guard, shaft, motor grip"
 }

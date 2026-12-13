@@ -17,21 +17,25 @@
   ],
   "materials": [
     {
-      "color": "#e6e2d6",
+      "color": "#e4dccb",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "color": "#2f343b",
       "roughness": 0.45,
-      "metalness": 0.05,
-      "tex": "samples/plastic_worn_a"
+      "metalness": 0.12
     },
     {
-      "color": "#ffffff",
-      "roughness": 0.35,
-      "metalness": 0.05,
-      "tex": "decor/ac_louver_front"
+      "color": "#4b535e",
+      "roughness": 0.42,
+      "metalness": 0.18
     },
     {
-      "color": "#26292e",
-      "roughness": 0.5,
-      "metalness": 0.1
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     }
   ],
   "variants": [
@@ -40,7 +44,8 @@
       "partColors": [
         "#e6e2d6",
         null,
-        null
+        null,
+        "#d8dfe6"
       ]
     },
     {
@@ -48,7 +53,8 @@
       "partColors": [
         "#f2f0ea",
         null,
-        null
+        null,
+        "#d8dfe6"
       ]
     },
     {
@@ -56,7 +62,8 @@
       "partColors": [
         "#d8cea8",
         null,
-        null
+        null,
+        "#d8dfe6"
       ]
     }
   ],
@@ -64,57 +71,168 @@
     {
       "op": "box",
       "size": [
-        0.66,
-        0.43,
-        0.18
+        0.6664,
+        0.432,
+        0.1936
       ],
       "pos": [
         0,
-        0.215,
-        0
+        0.225,
+        -0.0088
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.6,
-        0.36
+        0.4216,
+        0.342,
+        0.024
       ],
       "pos": [
-        0,
-        0.22,
-        0.092
+        -0.0952,
+        0.225,
+        0.0924
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.12,
-        0.16,
-        0.018
+        0.408,
+        0.018,
+        0.02
       ],
       "pos": [
-        0.22,
-        0.18,
-        0.092
+        -0.0952,
+        0.09,
+        0.0968
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.408,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        -0.0952,
+        0.153,
+        0.0968
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.408,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        -0.0952,
+        0.216,
+        0.0968
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.408,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        -0.0952,
+        0.279,
+        0.0968
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.408,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        -0.0952,
+        0.342,
+        0.0968
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1632,
+        0.342,
+        0.024
+      ],
+      "pos": [
+        0.2312,
+        0.225,
+        0.0924
       ],
       "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.2312,
+        0.297,
+        0.099
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.2312,
+        0.207,
+        0.099
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.66,
-        0.43,
-        0.18
+        0.6664,
+        0.432,
+        0.1936
       ],
       "pos": [
         0,
-        0.215,
-        0
+        0.225,
+        -0.0088
       ],
       "mat": 0
     }
@@ -123,17 +241,17 @@
     {
       "op": "box",
       "size": [
-        0.66,
-        0.43,
-        0.18
+        0.6664,
+        0.432,
+        0.1936
       ],
       "pos": [
         0,
-        0.215,
-        0
+        0.225,
+        -0.0088
       ],
       "mat": 0
     }
   ],
-  "notes": "Interior room-facing fascia of a classic 1.5-ton Indian window air conditioner (Voltas/O-General)."
+  "notes": "Interior room-facing fascia of a classic 1.5-ton Indian window air conditioner (Voltas/O-General). | Rebuilt classic Indian window AC with louvered grille and twin rotary knobs"
 }

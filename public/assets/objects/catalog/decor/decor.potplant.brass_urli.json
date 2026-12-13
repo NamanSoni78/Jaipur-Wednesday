@@ -17,26 +17,29 @@
   ],
   "materials": [
     {
-      "color": "#c9a227",
-      "roughness": 0.32,
-      "metalness": 0.88,
+      "color": "#dfb552",
+      "roughness": 0.34,
+      "metalness": 0.45,
       "tex": "decor/brass_hammered_a"
     },
     {
-      "color": "#2c6878",
-      "roughness": 0.08,
-      "metalness": 0.0,
-      "transparent": true,
-      "opacity": 0.72
+      "color": "#3898a8",
+      "roughness": 0.14,
+      "metalness": 0.2
     },
     {
-      "color": "#f59a1f",
-      "roughness": 0.75,
+      "color": "#ff9e1b",
+      "roughness": 0.65,
       "metalness": 0.0
     },
     {
-      "color": "#d42b2b",
-      "roughness": 0.75,
+      "color": "#e85d88",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "color": "#4c9448",
+      "roughness": 0.54,
       "metalness": 0.0
     }
   ],
@@ -47,7 +50,8 @@
         "#c9a227",
         "#2c6878",
         "#f59a1f",
-        "#d42b2b"
+        "#d42b2b",
+        "#4c9448"
       ]
     },
     {
@@ -56,7 +60,8 @@
         "#b86c42",
         "#2c6878",
         "#e87898",
-        "#ffbe26"
+        "#ffbe26",
+        "#4c9448"
       ]
     },
     {
@@ -65,132 +70,220 @@
         "#9c7c32",
         "#2c6878",
         "#ffbe26",
-        "#f58a1f"
+        "#f58a1f",
+        "#4c9448"
       ]
     }
   ],
   "parts": [
     {
-      "op": "lathe",
-      "profile": [
-        [
-          0.09,
-          0.0
-        ],
-        [
-          0.165,
-          0.04
-        ],
-        [
-          0.175,
-          0.095
-        ],
-        [
-          0.185,
-          0.108
-        ],
-        [
-          0.165,
-          0.112
-        ]
+      "op": "cyl",
+      "size": [
+        0.1751,
+        0.1131,
+        0.0924
       ],
       "pos": [
         0,
-        0,
+        0.0476,
         0
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.16,
-        0.16,
-        0.01
+        0.1824,
+        0.1751,
+        0.0196
       ],
       "pos": [
         0,
-        0.085,
+        0.098,
         0
       ],
-      "seg": 8,
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1605,
+        0.1605,
+        0.0084
+      ],
+      "pos": [
+        0,
+        0.0952,
+        0
+      ],
+      "seg": 6,
       "mat": 1
     },
     {
-      "op": "sphere",
+      "op": "box",
       "size": [
-        0.022
-      ],
-      "pos": [
-        -0.06,
-        0.098,
-        0.04
-      ],
-      "seg": 4,
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.02
+        0.0762,
+        0.0372,
+        0.0762
       ],
       "pos": [
         0,
-        0.098,
-        -0.06
+        0.1092,
+        0
       ],
-      "seg": 4,
       "mat": 3
     },
     {
       "op": "sphere",
       "size": [
-        0.018
+        0.0168
       ],
       "pos": [
-        0.02,
-        0.098,
-        0.02
+        0.0766,
+        0.1064,
+        0.0365
       ],
-      "seg": 4,
+      "seg": 6,
       "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0154
+      ],
+      "pos": [
+        -0.0693,
+        0.1064,
+        -0.0438
+      ],
+      "seg": 6,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0154
+      ],
+      "pos": [
+        -0.0474,
+        0.1064,
+        0.0693
+      ],
+      "seg": 6,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0365,
+        0.0365,
+        0.008
+      ],
+      "pos": [
+        0.062,
+        0.1008,
+        -0.0584
+      ],
+      "seg": 6,
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0328,
+        0.0328,
+        0.008
+      ],
+      "pos": [
+        -0.0803,
+        0.1008,
+        0.0182
+      ],
+      "seg": 6,
+      "mat": 4
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.175,
-        0.12,
-        0.11
+        0.1751,
+        0.1131,
+        0.0924
       ],
       "pos": [
         0,
-        0.055,
+        0.0476,
         0
       ],
-      "seg": 8,
+      "seg": 4,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1824,
+        0.1751,
+        0.0196
+      ],
+      "pos": [
+        0,
+        0.098,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1605,
+        0.1605,
+        0.0084
+      ],
+      "pos": [
+        0,
+        0.0952,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.175,
-        0.12,
-        0.11
+        0.1751,
+        0.1131,
+        0.0924
       ],
       "pos": [
         0,
-        0.055,
+        0.0476,
         0
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1824,
+        0.1751,
+        0.0196
+      ],
+      "pos": [
+        0,
+        0.098,
+        0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
     }
   ],
-  "notes": "Welcoming Jaipur foyer/living-room hammered brass Urli bowl filled with water and floating marigold & rose blossoms."
+  "notes": "Welcoming Jaipur foyer/living-room hammered brass Urli bowl filled with water and floating marigold & rose blossoms. | Rebuilt gleaming warm brass urli bowl with water and floating lotus/marigolds"
 }

@@ -19,24 +19,21 @@
   ],
   "materials": [
     {
-      "color": "#7c7870",
-      "roughness": 0.72,
-      "metalness": 0.55,
-      "tex": "decor/metal_dusty_fan"
+      "color": "#d4d2cc",
+      "roughness": 0.36,
+      "metalness": 0.42,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#5e4a3c",
-      "roughness": 0.78,
-      "metalness": 0.6,
-      "tex": "samples/rust_metal_a"
-    },
-    {
-      "color": "#8c8880",
+      "color": "#2f343b",
       "roughness": 0.45,
-      "metalness": 0.6,
-      "tex": "decor/fan_grille_cutout",
-      "alphaTest": 0.5,
-      "side": "double"
+      "metalness": 0.12
+    },
+    {
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     }
   ],
   "variants": [
@@ -69,52 +66,60 @@
     {
       "op": "box",
       "size": [
-        0.32,
-        0.32,
-        0.022
+        0.3214,
+        0.0456,
+        0.0734
       ],
       "pos": [
         0,
-        0.16,
-        0.065
+        0.3032,
+        0
       ],
       "mat": 0
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.135,
-        0.135,
-        0.095
+        0.3214,
+        0.0456,
+        0.0734
       ],
       "pos": [
         0,
-        0.16,
-        0.05
-      ],
-      "mat": 0,
-      "seg": 16,
-      "rot": [
-        90,
-        0,
+        0.0228,
         0
       ],
-      "capped": false
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0459,
+        0.2412,
+        0.0734
+      ],
+      "pos": [
+        -0.141,
+        0.163,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "cyl",
       "size": [
-        0.042,
-        0.042,
-        0.075
+        0.1369,
+        0.1369,
+        0.1061
       ],
       "pos": [
         0,
-        0.16,
-        0.055
+        0.163,
+        0
       ],
+      "seg": 18,
       "mat": 1,
-      "seg": 12,
       "rot": [
         90,
         0,
@@ -122,120 +127,61 @@
       ]
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.26,
-        0.26
+        0.0329,
+        0.0329,
+        0.1469
       ],
       "pos": [
         0,
-        0.16,
-        0.006
+        0.163,
+        0
       ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.26,
-        0.012,
-        0.01
-      ],
-      "pos": [
-        0,
-        0.16,
-        0.02
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.012,
-        0.26,
-        0.01
-      ],
-      "pos": [
-        0,
-        0.16,
-        0.02
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.052,
-        0.095,
-        0.005
-      ],
-      "pos": [
-        0.0,
-        0.232,
-        0.075
-      ],
-      "mat": 0,
+      "seg": 12,
+      "mat": 2,
       "rot": [
+        90,
         0,
-        18,
         0
       ]
     },
     {
       "op": "box",
       "size": [
-        0.052,
-        0.095,
-        0.005
+        0.2122,
+        0.0383,
+        0.012
       ],
       "pos": [
-        0.072,
-        0.16,
-        0.075
-      ],
-      "mat": 0,
-      "rot": [
         0,
+        0.163,
+        0.0245
+      ],
+      "mat": 2,
+      "rot": [
         18,
-        -90
+        0,
+        0
       ]
     },
     {
       "op": "box",
       "size": [
-        0.052,
-        0.095,
-        0.005
+        0.0383,
+        0.2122,
+        0.012
       ],
       "pos": [
-        0.0,
-        0.088,
-        0.075
+        0,
+        0.163,
+        0.0245
       ],
-      "mat": 0,
+      "mat": 2,
       "rot": [
         0,
         18,
-        -180
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.052,
-        0.095,
-        0.005
-      ],
-      "pos": [
-        -0.072,
-        0.16,
-        0.075
-      ],
-      "mat": 0,
-      "rot": [
-        0,
-        18,
-        -270
+        0
       ]
     }
   ],
@@ -243,100 +189,102 @@
     {
       "op": "box",
       "size": [
-        0.32,
-        0.32,
-        0.022
+        0.3214,
+        0.0456,
+        0.0734
       ],
       "pos": [
         0,
-        0.16,
-        0.065
+        0.3032,
+        0
       ],
       "mat": 0
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.135,
-        0.135,
-        0.095
+        0.3214,
+        0.0456,
+        0.0734
       ],
       "pos": [
         0,
-        0.16,
-        0.05
-      ],
-      "mat": 0,
-      "seg": 10,
-      "rot": [
-        90,
-        0,
+        0.0228,
         0
       ],
-      "capped": false
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0459,
+        0.2412,
+        0.0734
+      ],
+      "pos": [
+        -0.141,
+        0.163,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "cyl",
       "size": [
-        0.042,
-        0.042,
-        0.07
+        0.1369,
+        0.1369,
+        0.1061
       ],
       "pos": [
         0,
-        0.16,
-        0.055
+        0.163,
+        0
       ],
+      "seg": 9,
       "mat": 1,
-      "seg": 8,
       "rot": [
         90,
         0,
         0
       ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.26
-      ],
-      "pos": [
-        0,
-        0.16,
-        0.075
-      ],
-      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.32,
-        0.32,
-        0.095
+        0.3214,
+        0.0456,
+        0.0734
       ],
       "pos": [
         0,
-        0.16,
-        0.05
+        0.3032,
+        0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.26,
-        0.26
+        0.1369,
+        0.1369,
+        0.1061
       ],
       "pos": [
         0,
-        0.16,
-        0.098
+        0.163,
+        0
       ],
-      "mat": 2
+      "seg": 4,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
-  "notes": "Heavy-duty 300 mm (12 in) Indian kitchen metal-blade exhaust fan mounted in a square painted steel frame with grease-patina finish."
+  "notes": "Heavy-duty 300 mm (12 in) Indian kitchen metal-blade exhaust fan mounted in a square painted steel frame with grease-patina finish. | Rebuilt metal exhaust fan with brushed steel frame, shroud, and 4-blade impeller"
 }

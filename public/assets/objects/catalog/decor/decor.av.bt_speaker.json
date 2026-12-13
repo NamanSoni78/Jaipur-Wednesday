@@ -16,28 +16,40 @@
   ],
   "materials": [
     {
-      "color": "#22252a",
+      "color": "#4b535e",
+      "roughness": 0.42,
+      "metalness": 0.18
+    },
+    {
+      "color": "#2f343b",
       "roughness": 0.45,
-      "metalness": 0.15,
-      "tex": "decor/plastic_dark_elec"
+      "metalness": 0.12
     },
     {
-      "color": "#3a4048",
-      "roughness": 0.4,
-      "metalness": 0.2
+      "color": "#d8dfe6",
+      "roughness": 0.28,
+      "metalness": 0.48,
+      "tex": "decor/metal_brushed_steel"
     },
     {
-      "color": "#b8bec6",
-      "roughness": 0.3,
-      "metalness": 0.85,
-      "tex": "samples/steel_brush_a"
+      "color": "#8c5a34",
+      "roughness": 0.52,
+      "metalness": 0.0,
+      "tex": "decor/wood_sheesham_a"
     },
     {
-      "color": "#33bbff",
+      "color": "#4ce08a",
       "roughness": 0.2,
       "metalness": 0.0,
-      "emissive": "#33bbff",
+      "emissive": "#38d97c",
       "emissiveIntensity": 2.2
+    },
+    {
+      "color": "#ffcf70",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffaa33",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -47,7 +59,9 @@
         "#22252a",
         null,
         null,
-        null
+        null,
+        "#4ce08a",
+        "#ffcf70"
       ]
     },
     {
@@ -56,7 +70,9 @@
         "#8c929a",
         null,
         null,
-        null
+        null,
+        "#4ce08a",
+        "#ffcf70"
       ]
     },
     {
@@ -65,127 +81,132 @@
         "#5c3a22",
         null,
         null,
-        null
+        null,
+        "#4ce08a",
+        "#ffcf70"
       ]
     }
   ],
   "parts": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.22,
-        0.08,
-        0.09
+        0.0414,
+        0.0414,
+        0.1892
       ],
       "pos": [
         0,
-        0.05,
+        0.045,
         0
       ],
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.0264,
-        0.01,
-        0.0126
+        0.0396,
+        0.0396,
+        0.016
       ],
       "pos": [
-        -0.0836,
-        0.005,
-        0.0306
+        0.0968,
+        0.045,
+        0
       ],
+      "seg": 14,
       "mat": 2,
+      "rot": [
+        0,
+        0,
+        90
+      ],
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.0264,
+        0.0616,
         0.01,
-        0.0126
-      ],
-      "pos": [
-        -0.0836,
-        0.005,
-        -0.0306
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.2024,
-        0.0672
+        0.016
       ],
       "pos": [
         0,
-        0.05,
-        0.046
+        0.0864,
+        0
       ],
-      "mat": 1
+      "mat": 2
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.014,
-        0.01,
+        0.008,
+        0.008,
         0.008
       ],
       "pos": [
-        0.0792,
-        0.045,
-        0.048
+        0,
+        0.0486,
+        0.0414
       ],
-      "mat": 3
+      "seg": 8,
+      "mat": 4,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.22,
-        0.09,
-        0.09
+        0.0414,
+        0.0414,
+        0.1892
       ],
       "pos": [
         0,
         0.045,
         0
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.198,
-        0.072
-      ],
-      "pos": [
+      "seg": 8,
+      "mat": 0,
+      "rot": [
         0,
-        0.045,
-        0.047
-      ],
-      "mat": 1
+        0,
+        90
+      ]
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.22,
-        0.09,
-        0.09
+        0.0414,
+        0.0414,
+        0.1892
       ],
       "pos": [
         0,
         0.045,
         0
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     }
   ],
-  "notes": "Modern portable Bluetooth tabletop speaker with mesh grille."
+  "notes": "Modern portable Bluetooth tabletop speaker with mesh grille. | Rebuilt AV bt with readable slate/walnut body and sculpted speaker drivers"
 }
