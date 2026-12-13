@@ -241,3 +241,39 @@ Following a second owner pushback demanding true GTA-6 architectural craftsmansh
 - `npm run tex:qa -- --category walls_gates`: **36 file(s), 0 errors** (36 expected `W-128` advisories, justified in recipe `notes`)
 - `npx tsc --noEmit`: **EXIT 0**
 - `npm run build`: **EXIT 0**
+
+## 11. V4 — True GTA-6 Architectural Sculpture & Material Scale Overhaul
+
+Following further owner feedback pushing every hero and street-level asset to true GTA-6 architectural density, a fourth comprehensive pass regenerated **7 core masonry & plaster textures** at real-world brick/course scale, sculpted **141 recipes** across all 6 sub-families (`wall: 60`, `pillar: 30`, `gate: 16`, `fence: 15`, `coping: 14`, `site: 6`), and executed a rigorous 2-stage native-vision FAIL→FIX verification loop (34 additional frames → **964 total**).
+
+### 11.1 World-Scale `128×128` Masonry & Plaster Textures (7 Regenerated)
+- Re-authored 7 primary wall textures in `public/assets/objects/tex/walls_gates/` to eliminate oversized "toy brick" tiling and flat plaster noise:
+  - `brick_red_jaipur_a.png`, `brick_painted_worn_a.png` (real-scale running-bond clay courses with mortar depth & kiln-fired variation)
+  - `sandstone_pink_carved_a.png`, `sandstone_buff_a.png` (Karauli/Jaipur ashlar courses with chiselled dressing & weathered joints)
+  - `plaster_pink_fresh_a.png`, `plaster_pink_weathered_a.png` (subtle lime-wash trowel grain, sun-bleach streaks, and monsoon plinth patina)
+  - `stone_rubble_aravalli_a.png` (7-course Aravalli random-rubble masonry with recessed lime mortar)
+
+### 11.2 Sculptural Geometry Overhaul (141 Recipes)
+- **Walls (60 recipes)**: Sculpted Rajput ogee blind-arch spandrels (`rajput_arch_spandrels`) and segmental brick arch headers (`segmental_arch_header`) with sandstone keystones, kangura merlons, recessed diya niches, soldier-course copings, quoin piers, iron tie-plates, and battered 2-tier Aravalli rubble plinths.
+- **Pillars (30 recipes)**: Recessed Rajput arch niches, corner pilasters, chajja drip-cornices, turned kalash finials, rustication grooves, and isolated brass house-number plaques (`B-42`) with mitered 3D brass frames, corner studs, and mail-slot hoods.
+- **Gates (16 recipes)**: Wrought-iron pedestrian wickets with arched forged crests/rings, collapsible scissor-lattice grills on solid steel roller tracks, corrugated rolling shutters with overhead drum hoods, and aged-brass lockboxes, handles, hinges, and roller wheels.
+- **Fences (15 recipes)**: Forged steel circle-scroll and square-frame railings with welded channel rails and spear tips.
+- **Copings (14 recipes)**: Crenellated Jaipur kangura lotus merlons, interlocking terracotta ridge tiles, and multi-pronged trident anti-climb iron spikes.
+- **Site Elements (6 recipes)**: Heritage brass gate lanterns with turned lower/upper mounting collars seating all 4 forged corner ribs cleanly into the pedestal and pagoda roof, paired with calibrated warm tungsten night emissives.
+
+### 11.3 V4 Native Vision FAIL→FIX Loop (34 Frames: 21 V4.1 + 13 V4.2 → 964 Total)
+V4.1 inspection across 21 representative hero frames yielded **8 PASS** and **13 FAIL**, exposing **6 real visual defects** that were all fixed and re-verified **13/13 PASS** in V4.2:
+1. **CW Polygon Winding & `mirror: "z"` Normal Flip** (`wall.pink_weathered`, `wall.pink_fresh`, `wall.sandstone_ashlar`, `wall.brick_red`, `wall.pink_peeling`, `pillar.masonry_square`): Reversed `rajput_arch_spandrels` and `segmental_arch_header` winding to strict CCW and replaced `mirror: "z"` with explicit front/back extrusions, eliminating all dark/inverted faces.
+2. **Artificial Peeling Patches** (`wall.pink_peeling`, `wall.mixed_patch`): Removed the two boxy flat relief patches so weathering reads naturally through texture and brick arches.
+3. **Stretched Rubble Side UVs** (`wall.stone_rubble`): Replaced the rotated trapezoid extrude with a 2-tier battered `box` rubble wall + seepage plinth + sandstone string course so `stone_rubble_aravalli_a.png` maps upright in crisp horizontal courses.
+4. **Plaque Texture Bleed** (`pillar.with_house_number.*`): Isolated `plaque_mat = 2` exclusively onto the front `"B-42"` plaque, restoring concrete trim (`trim_mat = 1`) and aged brass (`brass_mat = 3`) on the mitered frame, corner studs, and mail slot.
+5. **Alpha-Cutout Speckles on Solid Steel** (`gate.wicket_pedestrian.*`, `gate.collapsible_grill.*`): Removed `alphaTest` material slot `mat = 1` from solid steel tracks, rings, and hardware; assigned solid steel (`mat = 0`) and aged brass (`mat = 2`) for lockboxes, handles, hinges, and roller wheels.
+6. **Lantern Rib Hover Gap** (`site.gate_lamp.*`): Added turned brass lower (`h = 0.032`) and upper (`h = 0.024`) collars seating all 4 forged corner ribs cleanly into the pedestal and pagoda roof (verified in both golden hour and night renders).
+
+- **Total Vision Ledger**: **964** inspected frames (`fleet/part4/w1/vision-ledger.jsonl`), with **21** new V4 showcase PNGs committed to `research/qa/part4-w1/` (**76 PNGs total**, every file `<= 200 KB`).
+
+### 11.4 V4 Final Gate Outputs
+- `npm run objects:qa -- --category walls_gates`: **348 recipes — PASS (0 errors), 0 warning(s)**
+- `npm run tex:qa -- --category walls_gates`: **36 file(s), 0 errors** (36 expected `W-128` advisories, all justified in recipe `notes`)
+- `npx tsc --noEmit`: **EXIT 0**
+- `npm run build`: **EXIT 0**
