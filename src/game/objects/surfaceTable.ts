@@ -33,6 +33,13 @@ export class SurfaceTable {
     this.base.set(recipe.id, base);
     const variants = "hasVariants" in recipe ? recipe.hasVariants : !!recipe.variants?.length;
     const data = this.data;
+    const palace = /^handmade_z08\.jalmahal\.(facade|corner|bangaldar)\./.test(recipe.id);
+    const building = recipe.tags?.includes("building");
+    const retail = /showroom|highway_plaza/.test(recipe.id);
+    const shop =
+      retail ||
+      /bazaar|shop|retail|market|store|office/.test(recipe.id) ||
+      recipe.tags?.some((t) => /bazaar|retail|shop/.test(t));
     for (let i = 0; i < recipe.materials.length; i++) {
       const m = recipe.materials[i],
         idx = (base + i) * 16;
@@ -61,21 +68,29 @@ export class SurfaceTable {
         data[idx + 10] = half(color.b);
       }
       data[idx + 11] = half(recipe.id.startsWith("roads.seg.") ? (i === 0 ? 1 : 2) : 0);
-      const shop =
-        /bazaar|shop|retail|market|store|office/.test(recipe.id) ||
-        recipe.tags?.some((t) => /bazaar|retail|shop/.test(t));
       const backing = recipe.category === "windows" && /^#(161210|181614)$/i.test(m.color ?? "");
       const glass = /glass_tinted|glass_pane|glass\/pane/.test(m.tex ?? "");
+      // A few authoring palettes use glossy near-black polished stone as
+      // the glass on thin building inserts. Do not change actual countertops.
+      const polished =
+        building &&
+        m.tex === "theme/stone_granite_black_polished" &&
+        (m.roughness ?? 1) < 0.16 &&
+        /^#1[8bcd]2[34]2[bce]$/i.test(m.color ?? "");
+      const sign = !!m.emissive && color.b > color.r * 1.5;
       const pane =
         backing ||
+        polished ||
         (recipe.category.startsWith("handmade_") &&
+          !sign &&
           !!m.emissive &&
-          (recipe.tags?.includes("building") || /residential|craft|villa|house/.test(recipe.id)));
+          (building || /residential|craft|villa|house/.test(recipe.id)));
       // Fourth lane is render-only. Keep the authored palette in lanes 0-2.
-      data[idx + 12] = half(pane ? (shop ? 2 : 1) : glass ? 3 : 0);
+      data[idx + 12] = half(pane ? (retail ? 4 : shop ? 2 : 1) : glass ? 3 : 0);
+      data[idx + 13] = half(palace ? (/^#2(81b16|b1d18)$/i.test(m.color ?? "") ? 2 : 1) : 0);
       if (pane || glass) {
-        data[idx + 4] = half(backing ? 0.43 : 0.18);
-        data[idx + 5] = half(0.24);
+        data[idx + 4] = half(backing ? 0.36 : 0.15);
+        data[idx + 5] = half(retail ? 0.41 : 0.24);
       }
       this.dirty.add(idx >>> 12);
     }

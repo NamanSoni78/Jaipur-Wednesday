@@ -14,6 +14,7 @@ export class NightField {
   readonly map = new THREE.DataTexture(this.pixels, EDGE, EDGE, THREE.RGBAFormat);
   readonly origin = new THREE.Vector3();
   readonly phase = new THREE.Vector4(0, 1, 1, 1);
+  private focusY = 0;
   private readonly tint = new THREE.Color();
   version = 0;
   count = 0;
@@ -45,14 +46,15 @@ export class NightField {
     return (
       Math.abs(p.x - this.origin.x - HALF) >= SNAP ||
       Math.abs(p.z - this.origin.z - HALF) >= SNAP ||
-      Math.abs(p.y - this.origin.y - 128) > 64
+      Math.abs(p.y - this.focusY) > 64
     );
   }
 
-  begin(p: THREE.Vector3) {
+  begin(p: THREE.Vector3, groundY = p.y) {
+    this.focusY = p.y;
     this.origin.set(
       Math.round(p.x / SNAP) * SNAP - HALF,
-      Math.floor(p.y) - 128,
+      Math.floor(groundY) - 128,
       Math.round(p.z / SNAP) * SNAP - HALF,
     );
     this.pixels.fill(0);

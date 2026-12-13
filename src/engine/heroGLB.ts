@@ -22,6 +22,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { prepareSandstone, finishPalace } from "./heritage";
 import type { Heightfield } from "./heightfield";
 
 interface HeroItem {
@@ -107,6 +108,7 @@ export function loadHeroGLBs(
   scene: THREE.Scene,
   heightfield: Heightfield,
   manifests: string[] | null = null,
+  phase = new THREE.Vector4(),
 ): HeroGLBSystem {
   const group = new THREE.Group();
   group.name = "heroGLBs";
@@ -153,6 +155,14 @@ export function loadHeroGLBs(
                 return;
               }
               const root = gltf.animations.length ? gltf.scene : consolidate(gltf.scene);
+              if (item.file.startsWith("a3_") && !gltf.animations.length) {
+                const palace = item.file === "a3_hawa_mahal.glb";
+                root.traverse((mesh) => {
+                  if (!(mesh instanceof THREE.Mesh) || !(mesh.material instanceof THREE.MeshStandardMaterial)) return;
+                  const count = prepareSandstone(mesh.geometry, palace);
+                  if (palace && count) finishPalace(mesh.material, phase);
+                });
+              }
               root.position.set(item.x, item.y ?? heightfield.heightAt(item.x, item.z) - 0.4, item.z);
               root.rotation.y = item.ry ?? 0;
               root.scale.setScalar(item.s ?? 1);

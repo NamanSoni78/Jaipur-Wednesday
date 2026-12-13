@@ -164,7 +164,7 @@ export class Part2TextureArray {
     const texArray = this.texture;
     const isTransparent = bucket === "transparent";
     const enableMicroNormal = bucket !== "transparent";
-    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v5-${roadStride}`;
+    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v6-${roadStride}`;
     mat.onBeforeCompile = (shader) => {
       this.terrain?.night.bind(shader.uniforms);
       if (roadStride && this.terrain) {
@@ -182,7 +182,8 @@ export class Part2TextureArray {
           `#include <common>
 ${styleVertex}
 attribute float aPane;
-flat varying vec2 vPane;
+flat varying vec3 vPane;
+varying vec3 vFacade;
 ${roadStride ? roadGradeGLSL : ""}
 varying vec4 vPbr;
 varying vec3 vEmissive;
@@ -192,7 +193,8 @@ varying vec2 vAtlasUv;`,
         .replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
-vPane=vec2(surface(3).r,aPane);
+vPane=vec3(surface(3).r,aPane,surface(3).g);
+vFacade=position;
 #ifdef USE_BATCHING
   vec3 address=fract(batchingMatrix[3].xyz*vec3(.1031,.11369,.13787));
   address+=dot(address,address.yzx+19.19);
@@ -241,7 +243,8 @@ vAtlasUv = uv;`,
           `#include <common>
 ${sampleArray}
 ${lightFieldGLSL}
-flat varying vec2 vPane;
+flat varying vec3 vPane;
+varying vec3 vFacade;
 ${roadStride ? "varying vec4 vRoad; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
 varying vec4 vPbr;
@@ -285,21 +288,59 @@ ${microNormalChunk}`,
 vec3 worldN=normal*mat3(viewMatrix);
 vec3 worldP=cameraPosition-vViewPosition*mat3(viewMatrix);
 float power=uNight.x*uNight.w;
-if(vPane.x>.5 && vPane.x<2.5) {
-  float seed=vPane.y;
+if (vPane.x > .5 && (vPane.x < 2.5 || vPane.x > 3.5)) {
+  bool broad = vPane.x > 3.5;
+  vec2 panel = vAtlasUv;
+  if (broad) {
+    // Divide long shopfront ribbons at the glazing bars. Reuse local UVs
+    // for side walls to avoid swimming as the camera moves.
+    panel.x*=5.;
+  }
+  float seed=fract(vPane.y+floor(panel.x)*.38197);
   float open=vPane.x>1.5 ? .91*uNight.y : .51*uNight.z;
   float lit=1.-smoothstep(open-.035,open+.035,seed);
   float warmth=fract(seed*27.47);
   vec3 lamp=warmth<.55?vec3(1.,.49,.17):warmth<.86?vec3(1.,.75,.44):vec3(.66,.83,1.);
   float nearPane=1.-smoothstep(30.,84.,length(vViewPosition));
-  vec2 pane=fract(vAtlasUv);
-  float rim=smoothstep(.01,.08,min(min(pane.x,1.-pane.x),min(pane.y,1.-pane.y)));
+  vec2 pane=fract(panel);
+  vec2 edge=min(pane,1.-pane);
+  float rim=smoothstep(.01,.08,min(edge.x,edge.y));
   float curtain=.82+.08*sin(pane.x*26.+seed*17.)+.1*pane.y;
+  vec3 reflected = reflect(-normalize(vViewPosition)*mat3(viewMatrix),worldN);
+  float horizon=smoothstep(-.16,.34,reflected.y+(fract(seed*9.3)-.5)*.057);
+  float bar = broad ? 1.-smoothstep(.004,.02,edge.x) : 0.;
   float shape=mix(.76,rim*curtain,nearPane);
-  diffuseColor.rgb=mix(vec3(.067,.123,.164),vec3(.016,.03,.049),uNight.x);
-  totalEmissiveRadiance+=power*lamp*shape*(.018+lit*(.34+.49*fract(seed*13.3)));
+  vec3 tint=mix(vec3(.032,.061,.087),vec3(.10,.196,.259),horizon);
+  diffuseColor.rgb = mix(tint,vec3(.016,.03,.049),uNight.x);
+  // Glancing reflections still come from the shared sky PMREM. The extra
+  // transmitted light is strongest under a clear sky, absent after dusk.
+  vec3 skyThrough=vec3(.069,.141,.22)*(.06+.94*horizon)*(1.-uNight.x);
+  float reveal=1.-.8*bar*nearPane;
+  diffuseColor.rgb*=reveal;
+  totalEmissiveRadiance+=reveal*(skyThrough*(.63+.28*pane.y)+power*lamp*shape*(.018+lit*(.34+.49*fract(seed*13.3))));
 } else {
   totalEmissiveRadiance+=power*vEmissive/(1.+.48*max(vEmissive.r,max(vEmissive.g,vEmissive.b)));
+}
+if(vPane.z>.5) {
+  // Small lighting coves on actual palace piers. Evaluate in recipe space
+  // so the warm response and dark opening reflect in the same water pass.
+  float h=max(0.,vFacade.y);
+  float pier=abs(fract(vFacade.x/1.85)-.5)*1.85;
+  float widen=.16+min(h,8.)*.055;
+  float mask=exp(-pier*pier/(widen*widen));
+  float wash=(.24+1.73*mask)/(1.+.15*max(h-1.6,0.));
+  float fade=smoothstep(.52,1.85,h)*(1.-.57*smoothstep(8.,13.,h));
+  if(vPane.z>1.5) {
+    vec2 panel=fract(vAtlasUv);
+    vec2 p=vec2(panel.x-.5,max(0.,panel.y-.68)*1.77);
+    float arch=1.-smoothstep(.4,.49,length(p));
+    float grille=1.-smoothstep(.06,.17,abs(fract(panel.x*3.)-.5));
+    float light=.12+.28*smoothstep(.25,.68,vPane.y);
+    totalEmissiveRadiance+=power*vec3(1.,.52,.16)*arch*light*(1.-.72*grille);
+  } else {
+    diffuseColor.rgb=mix(diffuseColor.rgb,sqrt(max(diffuseColor.rgb,vec3(0.))),.6);
+    totalEmissiveRadiance+=power*diffuseColor.rgb*vec3(1.45,.86,.29)*wash*fade;
+  }
 }
 totalEmissiveRadiance+=diffuseColor.rgb*poolAt(worldP,worldN);`,
         );

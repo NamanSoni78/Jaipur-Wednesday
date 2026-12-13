@@ -111,6 +111,7 @@ export function createNightLightRig(
   scene: THREE.Scene,
   proceduralBulbMaterial: THREE.Material,
   initialShadowMapSize: number,
+  heightAt?: (x: number, z: number) => number,
 ): NightLightRig {
   const field = new NightField();
   const group = new THREE.Group();
@@ -228,7 +229,7 @@ export function createNightLightRig(
 
   function rebuild(p: THREE.Vector3) {
     const start = performance.now();
-    field.begin(p);
+    field.begin(p, heightAt?.(p.x, p.z));
     debug.halos = 0;
     candidates.length = 0;
     for (let i = 0; i < scene.children.length; i++) {

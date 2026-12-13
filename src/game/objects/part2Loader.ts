@@ -198,7 +198,19 @@ function classifyRecipeLight(recipe: RenderRecipe): RecipeLightSpec | null {
       }
     }
   }
-  if (!recipe.anchors?.lightEmit && (!emHexStr || maxEmI < 0.8)) return null;
+  if (!recipe.anchors?.lightEmit && (!emHexStr || maxEmI < 0.8)) {
+    // The market catalog includes open sales counters and shop signs with
+    // no lamp geometry. A low-watt downlight gives the bay warm spill.
+    // Posters, closed shutters, billboards and plain walls remain dark.
+    if (!/^(signage\.(biz|shop)\.|market\.shop\.counter\.|handmade_z23\.sign\.)/.test(id)) return null;
+    const counter = id.startsWith("market.");
+    return {
+      stratum: "shop_interior", colorHex: counter ? 0xffb46b : 0xffd498,
+      intensity: counter ? 19 : 16, distance: 14, decay: 2,
+      isSodium: false, isFlickerSign: false,
+      localOffset: [0, counter ? (recipe.bbox?.[1] ?? 1) + 1.1 : (recipe.bbox?.[1] ?? 1) * .84, .32],
+    };
+  }
   emHexStr ??= "#ffe2aa";
   // Skip vehicle tail/headlights & tiny micro indicator LEDs from point-light pool
   if (cat === "vehicles" || cat === "power_infra" || cat === "micro_details" || cat === "roads") {
@@ -465,6 +477,15 @@ function coalesceLayers(chunk: BakedChunkResult): BakedChunkResult {
     layers.push({ layer: key, quadrant: -1, totalInstances, groups, sphere: [x, y, z, sphere.radius] });
   }
   return { ...chunk, layers };
+}
+
+// The reduced palace bays lose every opening and the corners lose their
+// supports. Keep the full, shared geometry for these few silhouette pieces.
+// Rail combines multiple materials into a single blurred slab in LOD1.
+const palaceBay = /^handmade_z08\.jalmahal\.(facade|corner|bangaldar)\./;
+function catalogLod(id: string, requested: Lod): Lod {
+  if (requested === 1 && (palaceBay.test(id) || /^handmade_z18\.rail\.(diesel_loco|boxcar|track_ballast)/.test(id))) return 0;
+  return requested;
 }
 
 // Preserve the full precision delivery format. Quantize only the GPU copy
@@ -829,19 +850,29 @@ export class Part2Loader {
         for (const layer of entry.baked.layers)
           for (const g of layer.groups) {
             if (prepared.has(g.recipeId) || missing.has(g.recipeId)) continue;
-            const hit = this.cachedGeo(g.recipeId, lod);
+            const hit = this.cachedGeo(g.recipeId, catalogLod(g.recipeId, lod));
             if (hit) prepared.set(g.recipeId, hit);
             else missing.set(g.recipeId, this.packed.recipes.get(g.recipeId)!);
           }
         if (missing.size) {
           try {
-            delivered = await this.packed.meshes([...missing.values()], lod);
+            const normal: PackedRecipe[] = [], full: PackedRecipe[] = [];
+            for (const r of missing.values()) {
+              (catalogLod(r.id, lod) === lod ? normal : full).push(r);
+            }
+            const [regular, detailed] = await Promise.all([
+              this.packed.meshes(normal, lod),
+              full.length ? this.packed.meshes(full, 0) : undefined,
+            ]);
+            delivered = regular;
+            if (detailed) for (const [key, mesh] of detailed) delivered.set(key, mesh);
             if (lod < 2 && !this.disposed && parent.parent) {
               // Skip additional buffers for already tiny meshes. Store just
               // one instance transform and swap geometry IDs on LOD changes.
               const complex: PackedRecipe[] = [];
               for (const [id, buckets] of delivered) {
                 const r = missing.get(id)!;
+                if (catalogLod(id, lod) !== lod || palaceBay.test(id)) continue;
                 if (r.category !== "roads" && BUCKETS.some((b) => (buckets[b]?.index?.count ?? 0) > 126)) {
                   complex.push(r);
                 }
@@ -1013,7 +1044,7 @@ export class Part2Loader {
           if (!job.prepared.has(grp.recipeId)) {
             const recipe = job.recipes.get(grp.recipeId);
             if (recipe) {
-              const geo = this.prepareGeo(recipe, job.lod, job.delivered.get(recipe.id));
+              const geo = this.prepareGeo(recipe, catalogLod(recipe.id, job.lod), job.delivered.get(recipe.id));
               if (job.mid?.has(recipe.id) || job.far?.has(recipe.id)) {
                 geo.lower = [job.mid?.get(recipe.id), job.far?.get(recipe.id)];
                 // Every LOD shares the BatchedMesh vertex layout.

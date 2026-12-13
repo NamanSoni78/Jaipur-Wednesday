@@ -44,3 +44,15 @@ test("solar dusk, shop closing and lights toggle are independent", () => {
   assert.equal(f.setTime(1, -50, false), 0);
   f.dispose();
 });
+
+test("high aerial cameras keep pools at the surveyed street elevation", () => {
+  const f = new NightField();
+  const camera = new Vector3(0, 480, 0);
+  f.begin(camera, 54);
+  f.stamp({ x: 8.5, z: 11.5, y: 63.2, intensity: 52, colorHex: 0xffab55, stratum: "street", distance: 38 });
+  const k = 4 * ((11 - f.origin.z) * 512 + 8 - f.origin.x);
+  assert.ok(f.pixels[k] > 0);
+  assert.equal(f.pixels[k + 3] + f.origin.y, 63);
+  assert.equal(f.moved(camera), false);
+  f.dispose();
+});

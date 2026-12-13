@@ -350,11 +350,6 @@ export async function createEngine(
     };
   }
 
-  // V0.11: hand-authored hero meshes (Mech3D/Blender GLBs). Silent no-op
-  // when public/world/heroes/ has no manifest — chunk-data heroes are the
-  // baseline system (scripts/pipeline/06_heroes.py).
-  const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield, delivery.heroes);
-
   const heightAt = (x: number, z: number) => heightfield.heightAt(x, z);
 
   /* ---------------- settings (localStorage) ---------------- */
@@ -447,6 +442,7 @@ export async function createEngine(
     scene,
     materials.bulb,
     settings.shadowMapSize,
+    heightAt,
   );
   let lastEmissiveUpdateT = -1;
 
@@ -454,6 +450,11 @@ export async function createEngine(
   const packed = part2Settings.enabled
     ? await PackedCity.open(renderer, delivery, settings.qualityTier === "potato")
     : undefined;
+  // V0.11: hand-authored hero meshes (Mech3D/Blender GLBs). Silent no-op
+  // when public/world/heroes/ has no manifest — chunk-data heroes are the
+  // baseline system (scripts/pipeline/06_heroes.py).
+  const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield, delivery.heroes, nightLights.field.phase);
+
   const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field);
   const streamer = new ChunkStreamer(
     scene,
