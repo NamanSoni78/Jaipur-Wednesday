@@ -46,25 +46,31 @@ def build_contact_sheet(image_entries, out_path, cols=4, thumb_w=320, thumb_h=20
     sheet.save(out_path, optimize=True)
 
 
+def _click_ctrl(page, label, want_active=True):
+    page.evaluate(
+        """([label, want]) => {
+            const btns = Array.from(document.querySelectorAll('.lab-controls button.lab-btn'));
+            const b = btns.find(el => (el.textContent || '').trim() === label);
+            if (!b) return;
+            const active = b.classList.contains('active');
+            if (active !== want) b.click();
+        }""",
+        [label, want_active],
+    )
+
+
 def set_light(page, light):
     label = {"day": "DAY", "golden": "GOLDEN", "night": "NIGHT"}[light]
-    btn = page.locator(".lab-controls button.lab-btn", has_text=label).first
-    if "active" not in (btn.get_attribute("class") or ""):
-        btn.click()
+    _click_ctrl(page, label, True)
 
 
 def set_lod(page, lod):
     label = f"LOD{lod}" if lod in (0, 1, 2) else "AUTO"
-    btn = page.locator(".lab-controls button.lab-btn", has_text=label).first
-    if "active" not in (btn.get_attribute("class") or ""):
-        btn.click()
+    _click_ctrl(page, label, True)
 
 
 def set_toggle(page, label, want):
-    btn = page.locator(".lab-controls button.lab-btn", has_text=label).first
-    is_active = "active" in (btn.get_attribute("class") or "")
-    if is_active != want:
-        btn.click()
+    _click_ctrl(page, label, bool(want))
 
 
 def capture_batch_in_fresh_browser(p, base, out_dir, batch_assets, by_asset, skip_existing):
@@ -115,7 +121,7 @@ def capture_batch_in_fresh_browser(p, base, out_dir, batch_assets, by_asset, ski
                     search.fill(a)
                     page.wait_for_timeout(100)
                     page.locator("button.lab-obj", has_text=a).first.click(timeout=6000)
-                    page.wait_for_timeout(550)
+                    page.wait_for_timeout(280)
                     current_asset = a
                 except Exception:
                     page.goto(f"{base}/objectlab?object={a}&light=day&lod=0&refcube=1", wait_until="domcontentloaded", timeout=30000)
@@ -141,7 +147,7 @@ def capture_batch_in_fresh_browser(p, base, out_dir, batch_assets, by_asset, ski
                         set_lod(page, j.get("lod", 0))
                         set_toggle(page, "1M", bool(j.get("refcube", False)))
                         set_toggle(page, "BBOX", bool(j.get("bbox", False)))
-                        page.wait_for_timeout(j.get("waitMs", 380))
+                        page.wait_for_timeout(j.get("waitMs", 220))
                     stats = page.evaluate("() => window.__OBJECTLAB__ ? window.__OBJECTLAB__.stats : null")
                     page.screenshot(path=out_file, animations="disabled", timeout=20000)
                     results.append({**j, "ok": True, "stats": stats})
@@ -210,7 +216,7 @@ def run_spa_mode(args):
         entries = [
             {
                 "path": os.path.join(args.out, j["frame"]),
-                "label": f"{j['asset'].replace('market.', '')} [{j['shot']}]",
+                "label": f"{j['asset'].replace('market.', '')} [{j.get('shot', j.get('light', ''))}]",
             }
             for j in jobs
         ]

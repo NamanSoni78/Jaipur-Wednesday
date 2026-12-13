@@ -24,13 +24,13 @@
       "tex": "samples/teak_panel_b"
     },
     {
-      "color": "#2e5e3a",
+      "color": "#45774b",
       "roughness": 0.58,
       "metalness": 0.15,
       "tex": "samples/paint_worn_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#646364",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
@@ -64,6 +64,31 @@
       "roughness": 0.88,
       "metalness": 0.0,
       "tex": "market/wood_crate_a"
+    },
+    {
+      "color": "#c92e28",
+      "roughness": 0.65,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e88a1e",
+      "roughness": 0.65,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8c228",
+      "roughness": 0.65,
+      "metalness": 0.0
+    },
+    {
+      "color": "#5ea332",
+      "roughness": 0.65,
+      "metalness": 0.0
+    },
+    {
+      "color": "#9e2a4a",
+      "roughness": 0.65,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -72,6 +97,11 @@
       "partColors": [
         null,
         "#3f7f86",
+        null,
+        null,
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -90,6 +120,11 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -98,6 +133,11 @@
       "partColors": [
         null,
         "#7a2e2e",
+        null,
+        null,
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -116,6 +156,11 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -124,6 +169,11 @@
       "partColors": [
         null,
         "#d97b8f",
+        null,
+        null,
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -266,7 +316,7 @@
         0.32,
         -0.3595
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 1,
       "rot": [
         0.0,
@@ -400,7 +450,7 @@
         0.32,
         0.3125
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 1,
       "rot": [
         0.0,
@@ -558,139 +608,30 @@
       "mat": 7
     },
     {
-      "op": "cone",
-      "size": [
-        0.22,
-        0.22
-      ],
-      "pos": [
-        -0.52,
-        1.015,
-        -0.3035
-      ],
-      "seg": 6,
-      "mat": 3
-    },
-    {
       "op": "sphere",
       "size": [
-        0.0924
+        0.112
       ],
       "pos": [
         -0.52,
         1.0634,
         -0.3035
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 3
     },
     {
-      "op": "cone",
-      "size": [
-        0.23,
-        0.23
-      ],
-      "pos": [
-        0.0,
-        1.02,
-        -0.3035
-      ],
-      "seg": 6,
-      "mat": 4
-    },
-    {
       "op": "sphere",
       "size": [
-        0.0966
-      ],
-      "pos": [
-        0.0,
-        1.0706,
-        -0.3035
-      ],
-      "seg": 5,
-      "mat": 4
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.22,
-        0.22
-      ],
-      "pos": [
-        0.52,
-        1.015,
-        -0.3035
-      ],
-      "seg": 6,
-      "mat": 5
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.0924
-      ],
-      "pos": [
-        0.52,
-        1.0634,
-        -0.3035
-      ],
-      "seg": 5,
-      "mat": 5
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.21,
-        0.18
-      ],
-      "pos": [
-        -0.45,
-        0.775,
-        0.1765
-      ],
-      "seg": 6,
-      "mat": 4
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.0882
+        0.107
       ],
       "pos": [
         -0.45,
         0.8146,
         0.1765
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 4
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.21,
-        0.18
-      ],
-      "pos": [
-        0.05,
-        0.775,
-        0.1765
-      ],
-      "seg": 6,
-      "mat": 3
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.0882
-      ],
-      "pos": [
-        0.05,
-        0.8146,
-        0.1765
-      ],
-      "seg": 5,
-      "mat": 3
     },
     {
       "op": "tube",
@@ -737,6 +678,214 @@
       "r": 0.04,
       "seg": 4,
       "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        -0.529,
+        0.768,
+        -0.224
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        -0.44,
+        0.768,
+        -0.136
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        -0.351,
+        0.768,
+        -0.224
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        -0.396,
+        0.842,
+        -0.18
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        -0.089,
+        0.768,
+        -0.136
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        0.089,
+        0.768,
+        -0.224
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        0.089,
+        0.768,
+        -0.136
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        0.351,
+        0.768,
+        -0.224
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        0.44,
+        0.768,
+        -0.224
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        0.529,
+        0.768,
+        -0.136
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        0.396,
+        0.842,
+        -0.18
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        -0.309,
+        0.768,
+        0.264
+      ],
+      "seg": 4,
+      "mat": 11
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        -0.22,
+        0.768,
+        0.264
+      ],
+      "seg": 4,
+      "mat": 11
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        -0.264,
+        0.842,
+        0.22
+      ],
+      "seg": 4,
+      "mat": 11
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        -0.176,
+        0.842,
+        0.22
+      ],
+      "seg": 4,
+      "mat": 11
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.058
+      ],
+      "pos": [
+        0.22,
+        0.768,
+        0.176
+      ],
+      "seg": 4,
+      "mat": 12
     }
   ],
   "lod1": [
@@ -794,7 +943,7 @@
         0.32,
         -0.3595
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1,
       "rot": [
         0.0,
@@ -817,7 +966,7 @@
         0.32,
         0.3125
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1,
       "rot": [
         0.0,
@@ -841,48 +990,6 @@
         -0.3035
       ],
       "mat": 7
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.22,
-        0.22
-      ],
-      "pos": [
-        -0.52,
-        1.015,
-        -0.3035
-      ],
-      "seg": 4,
-      "mat": 3
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.23,
-        0.23
-      ],
-      "pos": [
-        0.0,
-        1.02,
-        -0.3035
-      ],
-      "seg": 4,
-      "mat": 4
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.22,
-        0.22
-      ],
-      "pos": [
-        0.52,
-        1.015,
-        -0.3035
-      ],
-      "seg": 4,
-      "mat": 5
     }
   ],
   "lod2": [
@@ -915,5 +1022,5 @@
       "mat": 7
     }
   ],
-  "notes": "Jaipur phal-wala 4-wheel fruit cart with stepped wooden display riser, mango/orange/apple pyramids and yellow banana hands. Reference: MI Road & Tonk Road fruit carts."
+  "notes": "Jaipur phal-wala 4-wheel fruit cart with stepped wooden display riser, mango/orange/apple pyramids and yellow banana hands. Reference: MI Road & Tonk Road fruit carts. Rebuilt W15: replaced smooth blob cones with individually composed produce clusters and lifted weathered cart wood."
 }

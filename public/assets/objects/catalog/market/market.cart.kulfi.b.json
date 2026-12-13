@@ -30,13 +30,13 @@
       "tex": "market/kulfi_art_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#646364",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
     },
     {
-      "color": "#b82222",
+      "color": "#d8322e",
       "roughness": 0.92,
       "metalness": 0.0,
       "tex": "samples/fabric_weave_a",
@@ -60,6 +60,18 @@
       "metalness": 0.0,
       "emissive": "#ffbb55",
       "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#ffd28a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffbe5c",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.85
     }
   ],
   "variants": [
@@ -70,6 +82,8 @@
         null,
         null,
         "#b82222",
+        null,
+        null,
         null,
         null,
         null
@@ -84,6 +98,8 @@
         "#e69d2c",
         null,
         null,
+        null,
+        null,
         null
       ]
     },
@@ -96,6 +112,8 @@
         "#d97b8f",
         null,
         null,
+        null,
+        null,
         null
       ]
     },
@@ -106,6 +124,8 @@
         null,
         null,
         "#3f7f86",
+        null,
+        null,
         null,
         null,
         null
@@ -692,6 +712,20 @@
       ],
       "seg": 6,
       "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        -0.28,
+        1.828,
+        0.12
+      ],
+      "seg": 6,
+      "mat": 7,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -817,5 +851,5 @@
       -0.0268
     ]
   },
-  "notes": "4-wheel Jaipur evening kulfi-falooda cart with twin red-cloth matka pots, Rajasthani floral panels, saffron-pink striped shamiana canopy, and glowing warm overhead bulb for night markets."
+  "notes": "4-wheel Jaipur evening kulfi-falooda cart with twin red-cloth matka pots, Rajasthani floral panels, saffron-pink striped shamiana canopy, and glowing warm overhead bulb for night markets. Polished W15: lifted weathered wood/metal albedos, added calibrated warm 3000K night bulb/burner glow."
 }

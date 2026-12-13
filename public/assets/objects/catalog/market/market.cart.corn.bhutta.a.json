@@ -25,7 +25,7 @@
       "tex": "samples/teak_panel_b"
     },
     {
-      "color": "#3a3c40",
+      "color": "#646364",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
@@ -53,6 +53,23 @@
       "metalness": 0.0,
       "tex": "market/bamboo_weave_a",
       "side": "double"
+    },
+    {
+      "color": "#ffd28a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffbe5c",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.85
+    },
+    {
+      "color": "#e8b828",
+      "roughness": 0.72,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -60,6 +77,9 @@
       "name": "jaipur_teal",
       "partColors": [
         "#3f7f86",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -75,6 +95,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -82,6 +105,9 @@
       "name": "maroon",
       "partColors": [
         "#7a2e2e",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -97,6 +123,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -104,6 +133,9 @@
       "name": "jaipur_pink",
       "partColors": [
         "#d97b8f",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -598,6 +630,86 @@
         18.0,
         0.0
       ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.032,
+        0.18
+      ],
+      "pos": [
+        -0.18,
+        0.76,
+        0.16
+      ],
+      "rot": [
+        90,
+        0,
+        12
+      ],
+      "seg": 6,
+      "mat": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.032,
+        0.18
+      ],
+      "pos": [
+        -0.06,
+        0.76,
+        0.16
+      ],
+      "rot": [
+        90,
+        0,
+        12
+      ],
+      "seg": 6,
+      "mat": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.032,
+        0.18
+      ],
+      "pos": [
+        0.06,
+        0.76,
+        0.16
+      ],
+      "rot": [
+        90,
+        0,
+        12
+      ],
+      "seg": 6,
+      "mat": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.032,
+        0.18
+      ],
+      "pos": [
+        0.18,
+        0.76,
+        0.16
+      ],
+      "rot": [
+        90,
+        0,
+        12
+      ],
+      "seg": 6,
+      "mat": 8
     }
   ],
   "lod1": [
@@ -858,5 +970,5 @@
       -0.3386
     ]
   },
-  "notes": "Monsoon/winter Jaipur bhutta-wala handcart with iron charcoal sigri brazier, glowing orange embers, roasting yellow cobs, green unhusked corn pile, and bamboo hand fan."
+  "notes": "Monsoon/winter Jaipur bhutta-wala handcart with iron charcoal sigri brazier, glowing orange embers, roasting yellow cobs, green unhusked corn pile, and bamboo hand fan. Polished W15: lifted weathered wood/metal albedos, added calibrated warm 3000K night bulb/burner glow."
 }

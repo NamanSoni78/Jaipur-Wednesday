@@ -30,7 +30,7 @@
       "tex": "samples/paint_worn_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#5f5e5f",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
@@ -65,14 +65,28 @@
       "color": "#ffffff",
       "roughness": 0.3,
       "metalness": 0.0,
-      "emissive": "#fff0cc",
-      "emissiveIntensity": 3.0
+      "emissive": "#ffd28a",
+      "emissiveIntensity": 2.5
     },
     {
       "color": "#ffffff",
       "roughness": 0.5,
       "metalness": 0.0,
       "tex": "market/rate_board_chai_a"
+    },
+    {
+      "tex": "market/awning_stripe_a",
+      "color": "#f5ead6",
+      "roughness": 0.9,
+      "metalness": 0.0,
+      "side": "double"
+    },
+    {
+      "color": "#ffd28a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffbb55",
+      "emissiveIntensity": 2.6
     }
   ],
   "variants": [
@@ -81,6 +95,8 @@
       "partColors": [
         null,
         "#d97b2a",
+        null,
+        null,
         null,
         null,
         null,
@@ -101,6 +117,8 @@
         null,
         null,
         null,
+        null,
+        null,
         null
       ]
     },
@@ -115,6 +133,8 @@
         null,
         null,
         null,
+        null,
+        null,
         null
       ]
     },
@@ -123,6 +143,8 @@
       "partColors": [
         null,
         "#3f7f86",
+        null,
+        null,
         null,
         null,
         null,
@@ -728,7 +750,7 @@
         2.02,
         0.5038
       ],
-      "mat": 7
+      "mat": 9
     },
     {
       "op": "cyl",
@@ -744,6 +766,19 @@
       ],
       "seg": 8,
       "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0,
+        1.854,
+        0.15
+      ],
+      "seg": 6,
+      "mat": 10
     }
   ],
   "lod1": [
@@ -843,7 +878,7 @@
         2.02,
         0.5038
       ],
-      "mat": 7
+      "mat": 9
     },
     {
       "op": "cyl",
@@ -926,5 +961,5 @@
       0.5638
     ]
   },
-  "notes": "HERO complete evening pav-bhaji food cart justified by rich multi-system detail: 4-wheel stainless cart, 80cm tava, glass pav/snack display showcase, LPG cylinder, canopy frame, and bright glowing overhead tube-light fascia for Jaipur night bazaars."
+  "notes": "HERO complete evening pav-bhaji food cart justified by rich multi-system detail: 4-wheel stainless cart, 80cm tava, glass pav/snack display showcase, LPG cylinder, canopy frame, and bright glowing overhead tube-light fascia for Jaipur night bazaars. Rebuilt W15: replaced blown-out white canopy with weathered awning_stripe_a, lifted wood/metal albedo, added warm 3000K night bulb."
 }

@@ -17,70 +17,76 @@
   ],
   "materials": [
     {
-      "color": "#d6ba78",
-      "roughness": 0.88,
-      "metalness": 0.0,
       "tex": "market/bamboo_weave_a",
-      "side": "double"
-    },
-    {
-      "color": "#3a3c40",
-      "roughness": 0.62,
-      "metalness": 0.7,
-      "tex": "samples/rust_metal_a"
-    },
-    {
-      "color": "#e62e38",
-      "roughness": 0.22,
+      "color": "#cfa462",
+      "roughness": 0.85,
       "metalness": 0.0
     },
     {
-      "color": "#f2c422",
+      "color": "#e03830",
       "roughness": 0.22,
-      "metalness": 0.0
+      "metalness": 0.05
     },
     {
-      "color": "#2288e6",
+      "color": "#f2b824",
       "roughness": 0.22,
-      "metalness": 0.0
+      "metalness": 0.05
     },
     {
-      "color": "#e6489a",
+      "color": "#2a84d6",
       "roughness": 0.22,
-      "metalness": 0.0
+      "metalness": 0.05
+    },
+    {
+      "color": "#2fa85a",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "color": "#d43b8c",
+      "roughness": 0.22,
+      "metalness": 0.05
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.82
     }
   ],
   "variants": [
     {
-      "name": "red_lead",
+      "name": "festival_bright",
       "partColors": [
         null,
-        null,
-        "#e62e38",
-        null,
-        null,
+        "#e03830",
+        "#f2b824",
+        "#2a84d6",
+        "#2fa85a",
+        "#d43b8c",
         null
       ]
     },
     {
-      "name": "green_lead",
+      "name": "holi_neon",
       "partColors": [
         null,
-        null,
-        "#2eb848",
-        null,
-        null,
+        "#e84a9a",
+        "#f5d028",
+        "#22b8c9",
+        "#6ec932",
+        "#ff6a22",
         null
       ]
     },
     {
-      "name": "orange_lead",
+      "name": "jaipur_sunset",
       "partColors": [
         null,
-        null,
-        "#f07c20",
-        null,
-        null,
+        "#df8b9b",
+        "#e09224",
+        "#c43d2d",
+        "#ffd25a",
+        "#b53a6e",
         null
       ]
     }
@@ -89,42 +95,75 @@
     {
       "op": "cyl",
       "size": [
-        0.14,
-        0.16,
-        0.1
+        0.24,
+        0.18,
+        0.26
       ],
       "pos": [
-        0.0,
-        0.05,
-        0.01
-      ],
-      "seg": 7,
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.02,
-        0.024,
-        2.15
-      ],
-      "pos": [
-        0.0,
-        1.12,
-        0.01
+        0,
+        0.13,
+        0
       ],
       "seg": 6,
       "mat": 0
     },
     {
-      "op": "sphere",
+      "op": "cyl",
       "size": [
-        0.14
+        0.022,
+        0.026,
+        1.95
       ],
       "pos": [
-        0.0,
-        2.28,
-        0.01
+        0,
+        1.05,
+        0
+      ],
+      "seg": 6,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.34
+      ],
+      "pos": [
+        0.14,
+        0.34,
+        0.06
+      ],
+      "rot": [
+        0,
+        0,
+        -14
+      ],
+      "seg": 6,
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.13
+      ],
+      "pos": [
+        0,
+        2.26,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.12
+      ],
+      "pos": [
+        -0.17,
+        2.14,
+        0.1
       ],
       "seg": 4,
       "mat": 2
@@ -132,12 +171,12 @@
     {
       "op": "sphere",
       "size": [
-        0.14
+        0.12
       ],
       "pos": [
-        -0.2,
-        2.12,
-        0.13
+        0.17,
+        2.14,
+        0.1
       ],
       "seg": 4,
       "mat": 3
@@ -145,12 +184,12 @@
     {
       "op": "sphere",
       "size": [
-        0.14
+        0.12
       ],
       "pos": [
-        0.2,
+        -0.16,
         2.1,
-        0.11
+        -0.12
       ],
       "seg": 4,
       "mat": 4
@@ -158,12 +197,12 @@
     {
       "op": "sphere",
       "size": [
-        0.14
+        0.12
       ],
       "pos": [
-        0.0,
+        0.16,
         2.1,
-        -0.21
+        -0.12
       ],
       "seg": 4,
       "mat": 5
@@ -171,25 +210,25 @@
     {
       "op": "sphere",
       "size": [
-        0.14
+        0.11
       ],
       "pos": [
-        -0.18,
-        1.9,
-        -0.13
+        0,
+        1.98,
+        0.18
       ],
       "seg": 4,
-      "mat": 4
+      "mat": 5
     },
     {
       "op": "sphere",
       "size": [
-        0.14
+        0.11
       ],
       "pos": [
-        0.18,
-        1.9,
-        -0.11
+        0,
+        1.98,
+        -0.18
       ],
       "seg": 4,
       "mat": 2
@@ -197,12 +236,12 @@
     {
       "op": "sphere",
       "size": [
-        0.14
+        0.11
       ],
       "pos": [
-        0.0,
-        1.88,
-        0.21
+        -0.2,
+        1.92,
+        0
       ],
       "seg": 4,
       "mat": 3
@@ -210,27 +249,42 @@
   ],
   "lod1": [
     {
-      "op": "sphere",
+      "op": "cyl",
       "size": [
-        0.14
+        0.24,
+        0.18,
+        0.26
       ],
       "pos": [
-        0.0,
-        2.1,
-        -0.21
+        0,
+        0.13,
+        0
       ],
       "seg": 4,
-      "mat": 5
+      "mat": 0
     },
     {
       "op": "sphere",
       "size": [
-        0.14
+        0.13
       ],
       "pos": [
-        -0.18,
-        1.9,
-        -0.13
+        0,
+        2.26,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.12
+      ],
+      "pos": [
+        -0.16,
+        2.1,
+        -0.12
       ],
       "seg": 4,
       "mat": 4
@@ -238,44 +292,46 @@
     {
       "op": "sphere",
       "size": [
-        0.14
+        0.12
       ],
       "pos": [
-        0.18,
-        1.9,
-        -0.11
+        0.16,
+        2.1,
+        -0.12
       ],
       "seg": 4,
-      "mat": 2
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.14
-      ],
-      "pos": [
-        0.0,
-        1.88,
-        0.21
-      ],
-      "seg": 4,
-      "mat": 3
+      "mat": 5
     }
   ],
   "lod2": [
     {
-      "op": "sphere",
+      "op": "cyl",
       "size": [
-        0.14
+        0.24,
+        0.18,
+        0.26
       ],
       "pos": [
-        0.0,
-        1.88,
-        0.21
+        0,
+        0.13,
+        0
       ],
       "seg": 4,
-      "mat": 3
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.13
+      ],
+      "pos": [
+        0,
+        2.26,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
-  "notes": "Freestanding bamboo balloon-cluster pole (7 glossy balloons) for mela grounds, parks, and bazaar corners."
+  "notes": "Rebuilt W15: woven vendor basket base, bamboo pole, brass hand-pump, and 9 glossy festival balloons."
 }

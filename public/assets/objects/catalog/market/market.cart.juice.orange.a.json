@@ -30,7 +30,7 @@
       "tex": "samples/paint_worn_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#646364",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
@@ -52,6 +52,16 @@
       "transparent": true,
       "opacity": 0.42,
       "side": "double"
+    },
+    {
+      "color": "#e87a1a",
+      "roughness": 0.65,
+      "metalness": 0.0
+    },
+    {
+      "color": "#9ec438",
+      "roughness": 0.65,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -60,6 +70,8 @@
       "partColors": [
         null,
         "#e69d2c",
+        null,
+        null,
         null,
         null,
         null,
@@ -74,6 +86,8 @@
         null,
         null,
         null,
+        null,
+        null,
         null
       ]
     },
@@ -85,6 +99,8 @@
         null,
         null,
         null,
+        null,
+        null,
         null
       ]
     },
@@ -93,6 +109,8 @@
       "partColors": [
         null,
         "#b52a2a",
+        null,
+        null,
         null,
         null,
         null,
@@ -233,7 +251,7 @@
         0.29,
         -0.3376
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 1,
       "rot": [
         0.0,
@@ -367,7 +385,7 @@
         0.29,
         0.2768
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 1,
       "rot": [
         0.0,
@@ -551,7 +569,7 @@
         0.9,
         0.0696
       ],
-      "seg": 7,
+      "seg": 6,
       "mat": 0
     },
     {
@@ -575,58 +593,17 @@
       ]
     },
     {
-      "op": "cone",
-      "size": [
-        0.26,
-        0.25
-      ],
-      "pos": [
-        0.06,
-        0.81,
-        -0.1704
-      ],
-      "seg": 7,
-      "mat": 3
-    },
-    {
       "op": "sphere",
       "size": [
-        0.1092
+        0.12
       ],
       "pos": [
         0.06,
         0.865,
         -0.1704
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 3
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.24,
-        0.22
-      ],
-      "pos": [
-        0.52,
-        0.795,
-        -0.1704
-      ],
-      "seg": 7,
-      "mat": 4
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.1008
-      ],
-      "pos": [
-        0.52,
-        0.8434,
-        -0.1704
-      ],
-      "seg": 5,
-      "mat": 4
     },
     {
       "op": "cyl",
@@ -687,6 +664,149 @@
       ],
       "seg": 6,
       "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.329,
+        0.768,
+        -0.004
+      ],
+      "seg": 4,
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.329,
+        0.768,
+        0.084
+      ],
+      "seg": 4,
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.24,
+        0.768,
+        0.084
+      ],
+      "seg": 4,
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.151,
+        0.768,
+        -0.004
+      ],
+      "seg": 4,
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.284,
+        0.842,
+        0.04
+      ],
+      "seg": 4,
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.196,
+        0.842,
+        0.04
+      ],
+      "seg": 4,
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.211,
+        0.768,
+        0.084
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.3,
+        0.768,
+        -0.004
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.389,
+        0.768,
+        -0.004
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.389,
+        0.768,
+        0.084
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.344,
+        0.842,
+        0.04
+      ],
+      "seg": 4,
+      "mat": 7
     }
   ],
   "lod1": [
@@ -802,7 +922,7 @@
         0.29,
         -0.3376
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1,
       "rot": [
         0.0,
@@ -825,7 +945,7 @@
         0.29,
         0.2768
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1,
       "rot": [
         0.0,
@@ -866,23 +986,9 @@
       "mat": 0
     },
     {
-      "op": "cone",
-      "size": [
-        0.26,
-        0.25
-      ],
-      "pos": [
-        0.06,
-        0.81,
-        -0.1704
-      ],
-      "seg": 4,
-      "mat": 3
-    },
-    {
       "op": "sphere",
       "size": [
-        0.1092
+        0.12
       ],
       "pos": [
         0.06,
@@ -891,33 +997,6 @@
       ],
       "seg": 4,
       "mat": 3
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.24,
-        0.22
-      ],
-      "pos": [
-        0.52,
-        0.795,
-        -0.1704
-      ],
-      "seg": 4,
-      "mat": 4
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.1008
-      ],
-      "pos": [
-        0.52,
-        0.8434,
-        -0.1704
-      ],
-      "seg": 4,
-      "mat": 4
     }
   ],
   "lod2": [
@@ -1038,33 +1117,18 @@
       "smooth": false
     },
     {
-      "op": "cone",
+      "op": "sphere",
       "size": [
-        0.26,
-        0.25
+        0.12
       ],
       "pos": [
         0.06,
-        0.81,
+        0.865,
         -0.1704
       ],
       "seg": 4,
       "mat": 3
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.24,
-        0.22
-      ],
-      "pos": [
-        0.52,
-        0.795,
-        -0.1704
-      ],
-      "seg": 4,
-      "mat": 4
     }
   ],
-  "notes": "Jaipur citrus-juice cart with heavy cast-iron hand-lever juicer, bright orange and green mousambi sweet-lime pyramids, and clean glass tumbler row."
+  "notes": "Jaipur citrus-juice cart with heavy cast-iron hand-lever juicer, bright orange and green mousambi sweet-lime pyramids, and clean glass tumbler row. Rebuilt W15: replaced smooth blob cones with individually composed produce clusters and lifted weathered cart wood."
 }
