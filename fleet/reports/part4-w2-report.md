@@ -271,3 +271,18 @@ Following V8, a programmatic audit of the lowest part-count remaining recipes (2
 
 - **Vision Audit (V9)**: 6 BEFORE-FAIL + 12 AFTER-PASS frames (6 DAY + 6 GOLDEN) inspected via native vision; **1,234 total audited entries** in `fleet/part4/w2/vision-ledger.jsonl`.
 - **Curated Gallery**: Replaced 6 older V1 hero PNGs with `v9_hero_01`..`v9_hero_06` (`60` PNGs total, max `198,150` bytes).
+
+---
+
+## 18. V10 Sculptural Overhaul — Indian Emblems, Forged Hardware, Door Sweeps & Thresholds
+
+A follow-up catalog audit targeted the next **16 lowest part-count recipes** (2–6 primitives) across 5 sub-families (`indian.decal`, `hw.handle`/`hw.lock`, `indian.shoe`/`indian.hasp`, `hw.misc`, and `frame.threshold`). Native vision inspection of 6 representative BEFORE renders flagged jagged low-poly discs, broken ring seams, raw pipe pulls, and bare wedge/latch blocks. All 16 recipes were rebuilt to GTA-6 sculptural standards (including a second native-vision fix loop that caught and resolved an inverted Om decal UV on `ganesh_om_medallion` and a Three.js `TubeGeometry` Frenet-frame twist on `ring_forged`, solved via mathematically seamless `lathe` torus geometry):
+
+1. **Indian Door Emblems & Sacred Medallions (3 recipes)**: `doors.indian.decal.ganesh_om_medallion`, `kalash_emblem`, `shubh_labh_pair` — rebuilt with 24-seg beveled brass backplates, 12 perimeter lotus bosses, upright Om/Shubh-Labh faces, lathe-turned brass Kalash urn with lotus foot & waist/neck collars, fanned green mango leaves, and sculpted coconut topper.
+2. **Iconic Door Pulls & Forged Hardware (5 recipes)**: `doors.hw.handle.pull_glass_b2b`, `drop_bail_brass`, `ring_forged`, `pull_flush_recessed`, `doors.hw.lock.barn_slide_iron` — rebuilt with chamfered brushed-steel glass-clamping rosettes & rubber gaskets, seamless `lathe` torus forged iron ring pull & 4 pyramid-head nails, true recessed sliding-door finger cavity, and heavy wrought-iron barn latch with 6 rivets & U-catch cradle.
+3. **Door Sweeps, Kickplates & Shutter Floor Hasp (4 recipes)**: `doors.indian.shoe.brass_corner_wrap`, `double_twin_steel`, `galv_monsoon`, `doors.indian.hasp.shutter_floor_loop` — rebuilt with beveled wrap flanges, countersunk/domed fasteners, angled monsoon rain-deflector hood with extruded triangular end gussets, and a welded-iron floor anchor plate with 4 hex bolts & forged U-shackle loop.
+4. **Door Wedges & Chrome Peephole (3 recipes)**: `doors.hw.misc.stopper_wood_wedge`, `stopper_rubber_wedge`, `peephole_chrome_flap` — rebuilt with extruded tapered wedge bodies, full EPDM rubber soles, 5–6 carved anti-slip traction ribs, rear pull-rings, and a 24-seg brushed-chrome wide-angle peephole with curved fisheye glass lens and swivel privacy flap.
+5. **Commercial Ribbed Aluminum Threshold (1 recipe)**: `doors.frame.threshold.aluminum_ribbed` — rebuilt with a single extruded trapezoidal ramp profile, central dark vinyl thermal-break insert, 5 longitudinal anti-slip traction ribs, and 8 countersunk screws.
+
+- **Vision Audit (V10)**: 6 BEFORE-FAIL + 2 pass-1 vision-caught FAILs + 12 AFTER-PASS renders (6 DAY + 6 GOLDEN) inspected via native vision; **1,254 total audited entries** in `fleet/part4/w2/vision-ledger.jsonl`.
+- **Curated Gallery**: Replaced 6 older V2/V3 hero PNGs with `v10_hero_01`..`v10_hero_06` (`60` PNGs total, max ≤200 KB).
