@@ -331,7 +331,7 @@ export async function createEngine(
     manifest.heightmap.res,
     manifest.sizeM,
     delivery,
-  ), createMaterialLibrary(atlas, renderer.capabilities.getMaxAnisotropy()),
+  ), createMaterialLibrary(atlas, renderer.capabilities.getMaxAnisotropy(), renderer, delivery),
     delivery.wasm ? loadKernel().then((k) => k.cloud_field(0x4a57)).catch(() => undefined) : undefined,
   ]);
 
@@ -457,7 +457,7 @@ export async function createEngine(
   // baseline system (scripts/pipeline/06_heroes.py).
   const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield, delivery.heroes, nightLights.field.phase);
 
-  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field);
+  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body, nightLights.field, materials.groundLayers);
   const streamer = new ChunkStreamer(
     scene,
     heightfield,

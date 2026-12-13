@@ -142,15 +142,15 @@ export function decode_catalog(bytes, generation) {
 /**
  * @param {Uint8Array} bytes
  * @param {number} generation
- * @param {number} edge
+ * @param {number} item
  * @returns {Uint8Array}
  */
-export function decode_atlas(bytes, generation, edge) {
+export function decode_atlas(bytes, generation, item) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
         const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_export_1);
         const len0 = WASM_VECTOR_LEN;
-        wasm.decode_atlas(retptr, ptr0, len0, generation, edge);
+        wasm.decode_atlas(retptr, ptr0, len0, generation, item);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
         var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
         var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);

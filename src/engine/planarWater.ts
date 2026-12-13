@@ -180,6 +180,7 @@ export class PlanarWater {
     this.lastProjection.copy(camera.projectionMatrix);
     this.target.setSize(size, height);
     const eye = this.eye;
+    eye.userData.planarWater = true;
     eye.position.copy(camera.position);
     eye.position.y = 2 * y - eye.position.y;
     camera.getWorldDirection(this.direction);

@@ -1,3 +1,4 @@
+import { bc7Levels } from "@/wasm/texture";
 import * as THREE from "three";
 import { BatchVisibility } from "./batchVisibility";
 import {
@@ -34,35 +35,7 @@ export interface TextureArrays {
 }
 
 function compressedArray(schedule: ArraySchedule, ktx: Uint8Array, skip: number) {
-  const view = new DataView(ktx.buffer, ktx.byteOffset, ktx.byteLength);
-  const depth = view.getUint32(32, true);
-  if (
-    depth !== schedule.names.length ||
-    view.getUint32(40, true) !== schedule.mips.length ||
-    view.getUint32(44, true) !== 0 ||
-    view.getUint32(36, true) !== 1
-  ) {
-    throw Error("Invalid KTX2 array descriptor");
-  }
-  const levels = [];
-  let size = 0;
-  for (let i = skip; i < schedule.mips.length; i++) {
-    const offset = Number(view.getBigUint64(80 + 24 * i, true));
-    const length = Number(view.getBigUint64(88 + 24 * i, true));
-    const width = schedule.edge >> i;
-    if (
-      !width ||
-      offset % 16 ||
-      length !== schedule.mips[i] ||
-      length !== Math.ceil(width / 4) ** 2 * 16 * depth ||
-      offset + length > ktx.byteLength
-    )
-      throw Error("Invalid BC7 mip span");
-    const pixels = ktx.subarray(offset, offset + length);
-    levels.push({ data: skip ? pixels.slice() : pixels, width, height: width });
-    size += length;
-  }
-  const edge = schedule.edge >> skip;
+  const { levels, edge, depth, size } = bc7Levels(schedule, ktx, skip);
   const texture = new THREE.CompressedArrayTexture(levels, edge, edge, depth, THREE.RGBA_BPTC_Format);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = texture.wrapT = THREE.RepeatWrapping;

@@ -5,6 +5,13 @@ export interface ArraySchedule {
   mips: number[];
   bytes: number;
 }
+export interface TileSchedule {
+  item: 512 | 513;
+  edge: 512;
+  layers: number;
+  bytes: number;
+  mips: number[];
+}
 export interface PackManifest {
   version: 1;
   generation: number;
@@ -12,6 +19,7 @@ export interface PackManifest {
   recipes: number;
   chunks: string[];
   textures: ArraySchedule[];
+  terrain?: { color: TileSchedule; normals: TileSchedule } | null;
 }
 export interface Delivery {
   packs: PackManifest | null;

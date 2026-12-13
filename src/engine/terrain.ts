@@ -70,6 +70,7 @@ export class TerrainSystem {
     private readonly prototype: THREE.MeshStandardMaterial,
     host: HTMLElement,
     readonly night: NightField,
+    private readonly groundLayers?: THREE.CompressedArrayTexture,
   ) {
     this.overlay = new GradeOverlay(field, host);
     const grid = field.lattice();
@@ -140,7 +141,7 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   register(group: THREE.Group, mesh: THREE.Mesh, i: number, j: number, ring: number) {
     const origin = new THREE.Vector2(i * SIDE - 4000, j * SIDE - 4000);
     const mask = maskTexture();
-    const surface = terrainMaterial(this.prototype, origin, mask, this.rain, this.roads, this.night);
+    const surface = terrainMaterial(this.prototype, origin, mask, this.rain, this.roads, this.night, this.groundLayers);
     mesh.material = surface;
     this.byGroup.set(group, {
       i,

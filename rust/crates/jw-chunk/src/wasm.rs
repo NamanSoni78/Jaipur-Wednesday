@@ -27,15 +27,20 @@ pub fn decode_catalog(bytes: &[u8], generation: u32) -> Result<Vec<u8>, JsValue>
 }
 
 #[wasm_bindgen]
-pub fn decode_atlas(bytes: &[u8], generation: u32, edge: u32) -> Result<Vec<u8>, JsValue> {
-    let ktx = unpack(bytes, Kind::Atlas, generation, edge).map_err(error)?;
+pub fn decode_atlas(bytes: &[u8], generation: u32, item: u32) -> Result<Vec<u8>, JsValue> {
+    let ktx = unpack(bytes, Kind::Atlas, generation, item).map_err(error)?;
+    let (edge, format) = if item == 513 {
+        (512_u32, 145_u32)
+    } else {
+        (item, 146_u32)
+    };
     if ktx.len() < 80
         || ktx[..12] != *b"\xabKTX 20\xbb\r\n\x1a\n"
-        || ktx[12..16] != 146u32.to_le_bytes()
+        || ktx[12..16] != format.to_le_bytes()
         || ktx[20..24] != edge.to_le_bytes()
         || ktx[24..28] != edge.to_le_bytes()
     {
-        return Err(error("expected BC7 sRGB KTX2 array"));
+        return Err(error("expected BC7 KTX2 array"));
     }
     Ok(ktx.to_vec())
 }

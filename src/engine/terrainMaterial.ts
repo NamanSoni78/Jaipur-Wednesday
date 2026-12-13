@@ -23,7 +23,12 @@ float jwNoise(vec2 p) {
   return mix(mix(jwHash(i),jwHash(i+vec2(1.,0.)),f.x),
              mix(jwHash(i+vec2(0.,1.)),jwHash(i+vec2(1.)),f.x),f.y);
 }
-#ifdef USE_MAP
+#ifdef JW_GROUND_TILES
+uniform highp sampler2DArray uGroundLayers;
+vec3 terrainTile(vec2 tile, vec2 q) {
+  return texture(uGroundLayers, vec3(q, tile.x+4.*tile.y)).rgb;
+}
+#elif defined(USE_MAP)
 vec3 terrainTile(vec2 tile, vec2 q) {
   vec2 dx=dFdx(q), dy=dFdy(q);
   float size=max(length(dx),length(dy));
@@ -102,11 +107,14 @@ export function terrainMaterial(
   rain: THREE.IUniform<number>,
   roads: THREE.IUniform<number>,
   night: NightField,
+  groundLayers?: THREE.CompressedArrayTexture,
 ) {
   const material = prototype.clone();
-  material.customProgramCacheKey = () => "jw-ground-splat-v1";
+  if (groundLayers) material.defines = { ...material.defines, JW_GROUND_TILES: 1 };
+  material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v1" : "jw-ground-splat-v1");
   material.onBeforeCompile = (shader) => {
     night.bind(shader.uniforms);
+    if (groundLayers) shader.uniforms.uGroundLayers = { value: groundLayers };
     shader.uniforms.uTerrainOrigin = { value: origin };
     shader.uniforms.uRoadDistance = { value: distance };
     shader.uniforms.uRain = rain;
@@ -144,8 +152,11 @@ ${lightFieldGLSL}`,
       )
       .replace("#include <map_fragment>", terrainColor)
       .replace("#include <color_fragment>", "")
-      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
-totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(viewMatrix));`)
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(viewMatrix));`,
+      )
       .replace(
         "#include <roughnessmap_fragment>",
         `#include <roughnessmap_fragment>
@@ -158,8 +169,12 @@ roughnessFactor = mix(.94-.13*asphalt, .47-.19*asphalt, damp);`,
   // Surface detail follows the same world axes at all three stream rings.
   vec2 u = world * .235;
   vec2 uDx = dFdx(u), uDy = dFdy(u);
+#ifdef JW_GROUND_TILES
+  vec3 micro = textureGrad(normalMap,u,uDx,uDy).xyz*2.-1.;
+#else
   vec2 packedUV = (vec2(2.,0.)+.015+.97*fract(u))*.25;
   vec3 micro = textureGrad(normalMap,packedUV,uDx*.25,uDy*.25).xyz*2.-1.;
+#endif
   vec3 delta = mat3(viewMatrix)*vec3(micro.x,0.,-micro.y);
   normal = normalize(normal+delta*(.055+.14*scree+.04*grit)*nearField);
 #endif`,

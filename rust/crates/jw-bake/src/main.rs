@@ -48,10 +48,15 @@ fn generate(catalog_only: bool, paths: &[PathBuf], staging: &Path) -> Result<()>
         );
         (chunks, n)
     };
+    let terrain = if catalog_only {
+        None
+    } else {
+        Some(texture::terrain(staging, generation)?)
+    };
     let pages = files::originals(staging, generation, paths)?;
     let manifest = json!({
         "version":VERSION,"generation":generation,"pageSize":catalog::PAGE,"recipes":recipes,
-        "chunks":chunks,"placements":total,"textures":schedule,"sourcePages":pages,
+        "chunks":chunks,"placements":total,"textures":schedule,"terrain":terrain,"sourcePages":pages,
         "sourceCount":paths.len(),"catalogOnly":catalog_only
     });
     fs::write(

@@ -152,4 +152,73 @@ export async function checkTextures(asset, sources) {
     stats.texels,
   );
   assert(psnr >= 30 && stats.disagreements === 0, "BC7 quality regression");
+  if (!asset.manifest.catalogOnly) await checkTerrain(asset);
+}
+
+async function checkTerrain(asset) {
+  const root = "public/world/atlas/";
+  const rgba = (name) =>
+    sharp(root + name + ".png")
+      .flip()
+      .ensureAlpha()
+      .raw()
+      .toBuffer();
+  for (const [key, srgb, layers, item] of [
+    ["color", true, 6, 512],
+    ["normals", false, 2, 513],
+  ]) {
+    const tile = asset.manifest.terrain[key];
+    assert.equal(tile.item, item);
+    assert.equal(tile.edge, 512);
+    assert.equal(tile.layers, layers);
+    const file = read(decode_atlas(asset.pack("a" + item), asset.manifest.generation, item));
+    assert.equal(file.pixelWidth, 512);
+    assert.equal(file.pixelHeight, 512);
+    assert.equal(file.layerCount, layers);
+    assert.equal(file.vkFormat, srgb ? 146 : 145);
+    assert.equal(file.dataFormatDescriptor[0].transferFunction, srgb ? 2 : 1);
+    assert.equal(file.levels.length, 10);
+    assert.deepEqual(
+      file.levels.map((l) => l.levelData.byteLength),
+      tile.mips,
+    );
+    assert.equal(
+      tile.bytes,
+      tile.mips.reduce((a, b) => a + b, 0),
+    );
+    for (const [i, len] of tile.mips.entries())
+      assert.equal(len, Math.ceil((512 >> i) / 4) ** 2 * 16 * layers);
+    const atlas = await rgba(srgb ? "ground_atlas" : "ground_normal");
+    assert.equal(atlas.length, 2048 * 2048 * 4);
+    const scores = [];
+    for (let layer = 0; layer < layers; layer++) {
+      const source = !srgb && layer === 1 ? await rgba("water_normal") : Buffer.alloc(512 * 512 * 4);
+      assert.equal(source.length, 512 * 512 * 4);
+      if (srgb || layer === 0) {
+        const i = srgb ? layer : 2;
+        const left = (i % 4) * 512,
+          bottom = (i >> 2) * 512;
+        for (let row = 0; row < 512; row++) {
+          const start = ((bottom + row) * 2048 + left) * 4;
+          atlas.copy(source, row * 2048, start, start + 2048);
+        }
+      }
+      const stride = 512 * 512;
+      const stats = { rgb: 0, count: 0, alpha: 0, texels: 0, disagreements: 0 };
+      compareBC7(file.levels[0].levelData.subarray(layer * stride, (layer + 1) * stride), 512, source, stats);
+      assert.equal(stats.disagreements, 0);
+      scores.push(10 * Math.log10((255 ** 2 * stats.count) / stats.rgb));
+    }
+    console.log(
+      "KTX2 BC7 terrain",
+      key,
+      tile.bytes,
+      "GPU bytes, per-layer PSNR dB",
+      scores.map((v) => v.toFixed(2)).join(" "),
+    );
+    assert(
+      scores.every((v) => v > 30),
+      "terrain quality regression",
+    );
+  }
 }

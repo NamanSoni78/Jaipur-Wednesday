@@ -3,7 +3,7 @@
 export function cloud_field(seed: number): Uint8Array;
 export function decode_chunk(bytes: Uint8Array, generation: number, item: number): Uint8Array;
 export function decode_catalog(bytes: Uint8Array, generation: number): Uint8Array;
-export function decode_atlas(bytes: Uint8Array, generation: number, edge: number): Uint8Array;
+export function decode_atlas(bytes: Uint8Array, generation: number, item: number): Uint8Array;
 export function evaluate_recipe(json: Uint8Array, lod: number): Uint8Array;
 export class MeshPage {
   free(): void;

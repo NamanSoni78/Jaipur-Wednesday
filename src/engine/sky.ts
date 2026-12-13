@@ -1618,7 +1618,7 @@ function createStarfieldObject(): StarfieldObject {
         float luma = dot( aColor, vec3( 0.2126, 0.7152, 0.0722 ) );
         vColor = mix( vec3( luma ), aColor, 1.45 );
         // Only 1st-magnitude jewels (Sirius, Rigel, Betelgeuse, Vega, Capella, etc.) get delicate diffraction spikes
-        vJewel = aLayer < 0.5 ? smoothstep( 1.35, -0.35, aMag ) : 0.0;
+        vJewel = aLayer < 0.5 ? 1.0 - smoothstep( -0.35, 1.35, aMag ) : 0.0;
 
         vec3 worldOffset = hDir * uRadius;
         vec4 mvPosition = modelViewMatrix * vec4( worldOffset, 1.0 );
@@ -1628,7 +1628,10 @@ function createStarfieldObject(): StarfieldObject {
         float baseSize = aLayer > 0.5
           ? mix( 1.55, 2.35, clamp( ( 6.2 - aMag ) / 1.5, 0.0, 1.0 ) )
           : mix( 1.85, 4.9, clamp( ( 4.8 - aMag ) / 5.6, 0.0, 1.0 ) ) + vJewel * 3.2;
-        gl_PointSize = clamp( baseSize * uPixelRatio, 1.5, 9.0 );
+        float pixels = baseSize * uPixelRatio;
+        gl_PointSize = clamp( pixels, 1.5, 9.0 );
+        // Preserve coverage when a star falls below the rasterizer footprint.
+        vAlpha *= min( 1., pixels*pixels / 2.25 );
       }
     `,
     fragmentShader: /* glsl */ `
@@ -1664,6 +1667,14 @@ function createStarfieldObject(): StarfieldObject {
 
   const points = new THREE.Points(geo, mat);
   points.name = "jaipurStarfield";
+  const viewport = new THREE.Vector4();
+  points.onBeforeRender = (renderer, _scene, camera) => {
+    // The mirror is downsampled to 108–576 rows. Screen-sized point sprites
+    // would turn into large white flakes when projected back on the lake.
+    uniforms.uPixelRatio.value = camera.userData.planarWater
+      ? Math.min(0.7, renderer.getCurrentViewport(viewport).w / 900)
+      : Math.min(renderer.getPixelRatio(), 2);
+  };
   points.frustumCulled = false;
   points.renderOrder = 1;
 
@@ -2037,9 +2048,6 @@ export function createSkySystem(scene: THREE.Scene, sunAltitude: THREE.Vector3, 
       u.time.value = cloudClock * (atmosphereMode === "monsoon" ? 2.6 : 1.0);
     }
     starfield.uniforms.uTime.value = cloudClock;
-    if (typeof window !== "undefined") {
-      starfield.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
-    }
 
     // 2. Keep star dome and Moon centered on camera (zero parallax)
     starfield.points.position.copy(camera.position);

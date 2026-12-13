@@ -8,6 +8,8 @@
 import * as THREE from "three";
 import type { AtlasManifest } from "./types";
 import { resolveUrl } from "./manifest";
+import { bc7Levels } from "@/wasm/texture";
+import { loadKernel, requestAsset, type Delivery, type TileSchedule } from "@/wasm/runtime";
 
 export interface MaterialLibrary {
   buildings: THREE.MeshStandardMaterial;
@@ -21,6 +23,7 @@ export interface MaterialLibrary {
   tank: THREE.MeshStandardMaterial;
   chhatri: THREE.MeshStandardMaterial;
   waterNormal: THREE.Texture | null;
+  groundLayers?: THREE.CompressedArrayTexture;
   textures: THREE.Texture[];
   useLegacy: (layer: "buildings" | "roads") => void;
   setWindowGlow: (intensity: number) => void;
@@ -88,9 +91,49 @@ function loadTexture(
   });
 }
 
+async function loadGroundArrays(renderer: THREE.WebGLRenderer, delivery: Delivery, anisotropy: number) {
+  const packs = delivery.packs;
+  if (!packs?.terrain || !delivery.compressed || !renderer.extensions.has("EXT_texture_compression_bptc")) return;
+  const { color, normals } = packs.terrain;
+  if (color.item !== 512 || color.layers !== 6 || normals.item !== 513 || normals.layers !== 2) {
+    throw Error("Unrecognized terrain schedule");
+  }
+  async function read(tile: TileSchedule, generation: number) {
+    const [data, kernel] = await Promise.all([requestAsset("a" + tile.item, generation), loadKernel()]);
+    return bc7Levels(tile, kernel.decode_atlas(data, generation, tile.item));
+  }
+  const [albedo, normal] = await Promise.all([read(color, packs.generation), read(normals, packs.generation)]);
+  const layers = new THREE.CompressedArrayTexture(
+    albedo.levels, albedo.edge, albedo.edge, albedo.depth, THREE.RGBA_BPTC_Format,
+  );
+  layers.name = "Jaipur · terrain";
+  layers.colorSpace = THREE.SRGBColorSpace;
+  function normalMap(layer: number) {
+    const mips = normal.levels.map(({ width, height, data }) => {
+      const stride = data.byteLength / normal.depth;
+      return { width, height, data: data.subarray(layer * stride, (layer + 1) * stride) };
+    });
+    return new THREE.CompressedTexture(mips, normal.edge, normal.edge, THREE.RGBA_BPTC_Format);
+  }
+  const ground = normalMap(0), water = normalMap(1);
+  ground.name = "Jaipur · terrain normals";
+  water.name = "Jaipur · water normals";
+  for (const t of [layers, ground, water]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.generateMipmaps = false;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    t.anisotropy = anisotropy;
+    t.needsUpdate = true;
+  }
+  return { layers, ground, water };
+}
+
 export async function createMaterialLibrary(
   atlas: AtlasManifest,
   maxAnisotropy: number,
+  renderer?: THREE.WebGLRenderer,
+  delivery?: Delivery,
 ): Promise<MaterialLibrary> {
   const base = resolveUrl("world/atlas/");
   const anisotropy = Math.min(4, maxAnisotropy);
@@ -107,7 +150,14 @@ export async function createMaterialLibrary(
     });
   };
 
-  const [groundAlbedo, groundNormal, waterNormal] = await Promise.all([
+  const packed = renderer && delivery
+    ? await loadGroundArrays(renderer, delivery, anisotropy).catch((e) => {
+        console.warn("[terrain] using PNG sources", e);
+        return undefined;
+      })
+    : undefined;
+  if (packed) textures.push(packed.layers, packed.ground, packed.water);
+  const [groundAlbedo, groundNormal, waterNormal] = packed ? [null, packed.ground, packed.water] : await Promise.all([
     load(atlas.ground.images.albedo, true),
     load(atlas.ground.images.normal, false),
     load(atlas.water.normal, false, true),
@@ -232,6 +282,7 @@ export async function createMaterialLibrary(
     tank,
     chhatri,
     waterNormal,
+    groundLayers: packed?.layers,
     textures,
     useLegacy,
     setWindowGlow: (intensity: number) => {

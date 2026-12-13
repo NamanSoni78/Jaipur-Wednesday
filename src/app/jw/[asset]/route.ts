@@ -4,7 +4,7 @@ import { join } from "node:path";
 // Only delivery packs are routable. The exact JSON archive stays offline.
 const directory = join(process.cwd(), "rust", "baked");
 const publicDir = join(process.cwd(), "public");
-const assets = /^(?:catalog|height|a(?:64|128)|m[012]_\d{1,4}|c\d{1,3}_\d{1,3})\.jw$/;
+const assets = /^(?:catalog|height|a(?:64|128|512|513)|m[012]_\d{1,4}|c\d{1,3}_\d{1,3})\.jw$/;
 const noStore = { "Cache-Control": "no-store" };
 
 async function manifest() {
@@ -19,6 +19,9 @@ async function manifest() {
       stat(join(publicDir, "assets/objects/index.json")),
       stat(join(publicDir, "world/part2/zones.json")),
       stat(join(publicDir, "world/heightmap.bin")),
+      stat(join(publicDir, "world/atlas/ground_atlas.png")),
+      stat(join(publicDir, "world/atlas/ground_normal.png")),
+      stat(join(publicDir, "world/atlas/water_normal.png")),
     ]);
     if (files.some((file) => file.mtimeMs > stamp.mtimeMs)) return null;
     return data;

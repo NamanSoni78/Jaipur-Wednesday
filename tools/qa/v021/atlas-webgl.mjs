@@ -13,10 +13,11 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage();
 try {
-  for (const schedule of pack.manifest.textures) {
+  for (const schedule of [...pack.manifest.textures, ...Object.values(pack.manifest.terrain ?? {})]) {
     const edge = schedule.edge;
-    const file = read(decode_atlas(pack.pack("a" + edge), pack.manifest.generation, edge));
-    const count = 16;
+    const item = schedule.item ?? edge;
+    const file = read(decode_atlas(pack.pack("a" + item), pack.manifest.generation, item));
+    const count = Math.min(16, file.layerCount);
     const indices = Array.from({ length: count }, (_, i) =>
       Math.floor(((file.layerCount - 1) * i) / (count - 1)),
     );
@@ -25,7 +26,7 @@ try {
     const expected = data.map((d) => decodeBC7(d, edge));
     const bytes = (x) => Buffer.concat(x).toString("base64");
     const report = await page.evaluate(
-      ({ edge, count, bc7, reference }) => {
+      ({ edge, count, bc7, reference, srgb }) => {
         const canvas = document.createElement("canvas");
         canvas.width = edge;
         canvas.height = edge * count;
@@ -52,7 +53,7 @@ try {
            int n=textureSize(t,0).x;
            ivec2 p=ivec2(gl_FragCoord.xy);
            vec4 c=texelFetch(t,ivec3(p.x,p.y%n,p.y/n),0);
-           col=vec4(mix(c.rgb*12.92,1.055*pow(c.rgb,vec3(1./2.4))-.055,greaterThan(c.rgb,vec3(.0031308))),c.a);
+           col=${srgb ? "vec4(mix(c.rgb*12.92,1.055*pow(c.rgb,vec3(1./2.4))-.055,greaterThan(c.rgb,vec3(.0031308))),c.a)" : "c"};
          }`,
           ],
         ]) {
@@ -65,7 +66,7 @@ try {
         gl.linkProgram(program);
         gl.useProgram(program);
         const target = gl.TEXTURE_2D_ARRAY,
-          format = ext.COMPRESSED_SRGB_ALPHA_BPTC_UNORM_EXT;
+          format = srgb ? ext.COMPRESSED_SRGB_ALPHA_BPTC_UNORM_EXT : ext.COMPRESSED_RGBA_BPTC_UNORM_EXT;
         gl.bindTexture(target, gl.createTexture());
         gl.texStorage3D(target, 1, format, edge, edge, count);
         const decode = (data) => Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
@@ -83,9 +84,9 @@ try {
           max = Math.max(max, delta);
           diff += Number(delta > 2);
         }
-        return { edge, layers: count, error: gl.getError(), max, disagreements: diff };
+        return { edge, srgb, layers: count, error: gl.getError(), max, disagreements: diff };
       },
-      { edge, count, bc7: bytes(data), reference: bytes(expected) },
+      { edge, count, srgb: file.vkFormat === 146, bc7: bytes(data), reference: bytes(expected) },
     );
     console.log(report);
     assert.equal(report.error, 0);

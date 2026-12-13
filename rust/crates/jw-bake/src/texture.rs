@@ -13,14 +13,20 @@ use std::{
 
 type Pixel = [u8; 4];
 
-fn decode(path: &Path) -> Result<(usize, Vec<Pixel>)> {
+fn decode(path: &Path, world: bool) -> Result<(usize, Vec<Pixel>)> {
     let mut decoder = png::Decoder::new(BufReader::new(File::open(path)?));
     decoder.set_transformations(png::Transformations::normalize_to_color8());
     let mut reader = decoder.read_info().map_err(|e| invalid(e.to_string()))?;
     let n = reader.info().width as usize;
-    if reader.info().height as usize != n || !matches!(n, 64 | 128) {
+    if reader.info().height as usize != n
+        || !(if world {
+            matches!(n, 512 | 2048)
+        } else {
+            matches!(n, 64 | 128)
+        })
+    {
         return Err(invalid(format!(
-            "expected square 64 or 128px texture: {}",
+            "unexpected texture dimensions: {}",
             path.display()
         )));
     }
@@ -90,16 +96,32 @@ fn compress(dst: &mut Vec<u8>, pixels: &[Pixel], n: usize) {
     }
 }
 
-fn ktx(edge: u32, layers: u32, levels: &[Vec<u8>]) -> Vec<u8> {
+fn ktx(edge: u32, layers: u32, levels: &[Vec<u8>], srgb: bool) -> Vec<u8> {
     // KTX2 level offsets are 64 bit. Store the tail first and align every
-    // image to the 16-byte block size. BC7 sRGB, BT.709, straight alpha.
+    // image to the 16-byte block size. BC7, BT.709 primaries, straight alpha.
     let count = levels.len() as u32;
     let dfd = 80 + count * 24;
     let mut out = b"\xabKTX 20\xbb\r\n\x1a\n".to_vec();
     words(
         &mut out,
         &[
-            146, 1, edge, edge, 0, layers, 1, count, 0, dfd, 44, 0, 0, 0, 0, 0, 0,
+            if srgb { 146 } else { 145 },
+            1,
+            edge,
+            edge,
+            0,
+            layers,
+            1,
+            count,
+            0,
+            dfd,
+            44,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
         ],
     );
     out.resize(dfd as usize, 0);
@@ -109,7 +131,7 @@ fn ktx(edge: u32, layers: u32, levels: &[Vec<u8>]) -> Vec<u8> {
             44,
             0,
             2 | (40 << 16),
-            134 | (1 << 8) | (2 << 16),
+            134 | (1 << 8) | ((if srgb { 2 } else { 1 }) << 16),
             0x0303,
             16,
             0,
@@ -132,6 +154,17 @@ fn ktx(edge: u32, layers: u32, levels: &[Vec<u8>]) -> Vec<u8> {
     out
 }
 
+fn linear_light() -> [f32; 256] {
+    std::array::from_fn(|i| {
+        let v = i as f32 / 255.;
+        if v <= 0.04045 {
+            v / 12.92
+        } else {
+            ((v + 0.055) / 1.055).powf(2.4)
+        }
+    })
+}
+
 pub fn write(dir: &Path, generation: u32, paths: &[PathBuf]) -> Result<Vec<Value>> {
     let root = PathBuf::from(ROOT).join("tex");
     let mut arrays = BTreeMap::new();
@@ -145,20 +178,13 @@ pub fn write(dir: &Path, generation: u32, paths: &[PathBuf]) -> Result<Vec<Value
             .with_extension("")
             .to_string_lossy()
             .replace('\\', "/");
-        let (edge, pixels) = decode(path)?;
+        let (edge, pixels) = decode(path, false)?;
         arrays
             .entry(edge)
             .or_insert_with(Vec::new)
             .push((key, pixels));
     }
-    let linear = std::array::from_fn(|i| {
-        let v = i as f32 / 255.;
-        if v <= 0.04045 {
-            v / 12.92
-        } else {
-            ((v + 0.055) / 1.055).powf(2.4)
-        }
-    });
+    let linear = linear_light();
     let mut schedule = Vec::new();
     for (edge, mut textures) in arrays {
         textures.insert(0, (String::new(), vec![[255; 4]; edge * edge]));
@@ -175,7 +201,7 @@ pub fn write(dir: &Path, generation: u32, paths: &[PathBuf]) -> Result<Vec<Value
             }
             names.push(id);
         }
-        let data = ktx(edge as u32, names.len() as u32, &levels);
+        let data = ktx(edge as u32, names.len() as u32, &levels, true);
         let bytes = levels.iter().map(Vec::len).sum::<usize>();
         println!(
             "BC7 sRGB {edge}px · {} PNGs + white · {} mips · {bytes} GPU bytes",
@@ -195,16 +221,117 @@ pub fn write(dir: &Path, generation: u32, paths: &[PathBuf]) -> Result<Vec<Value
     Ok(schedule)
 }
 
+// Normal maps contain signed directions. Average the vectors and normalize,
+// without applying a color transfer function on either side of the filter.
+fn normal_mip(pixels: &[Pixel], n: usize) -> Vec<Pixel> {
+    let mut out = Vec::with_capacity(n * n / 4);
+    for y in (0..n).step_by(2) {
+        for x in (0..n).step_by(2) {
+            let i = y * n + x;
+            let sum: [f32; 3] = std::array::from_fn(|k| {
+                [i, i + 1, i + n, i + n + 1]
+                    .iter()
+                    .map(|&j| f32::from(pixels[j][k]) - 127.5)
+                    .sum()
+            });
+            let len = sum.iter().map(|x| x * x).sum::<f32>().sqrt();
+            let mut pixel = [128, 128, 255, 255];
+            if len > 1e-5 {
+                for k in 0..3 {
+                    pixel[k] = (127.5 + sum[k] * (127.5 / len)).round() as u8;
+                }
+            }
+            out.push(pixel);
+        }
+    }
+    out
+}
+
+fn ground_images(name: &str, count: usize, start: usize) -> Result<Vec<Vec<Pixel>>> {
+    let path = Path::new("public/world/atlas").join(name);
+    let (edge, atlas) = decode(&path, true)?;
+    let grid = edge / 512;
+    if start + count > grid * grid {
+        return Err(invalid("ground atlas extent"));
+    }
+    Ok((start..start + count)
+        .map(|i| {
+            let base = (i / grid * edge + i % grid) * 512;
+            let mut tile = Vec::with_capacity(512 * 512);
+            for row in 0..512 {
+                let k = base + row * edge;
+                tile.extend_from_slice(&atlas[k..k + 512]);
+            }
+            tile
+        })
+        .collect())
+}
+
+/// Only six of sixteen ground tiles contain art. Slicing before filtering
+/// also prevents black seams at coarse mip levels. Normal and water maps
+/// share a linear BC7 container but have independent texture samplers.
+pub fn terrain(dir: &Path, generation: u32) -> Result<Value> {
+    let image = ground_images("ground_atlas.png", 6, 0)?;
+    let mut normals = ground_images("ground_normal.png", 1, 2)?;
+    normals.extend(ground_images("water_normal.png", 1, 0)?);
+    let linear = linear_light();
+    let mut result = json!({});
+    for (key, item, srgb, images) in [
+        ("color", 512, true, image),
+        ("normals", 513, false, normals),
+    ] {
+        let layers = images.len();
+        let mut levels = vec![Vec::new(); 10];
+        for mut pixels in images {
+            let mut edge = 512;
+            for level in &mut levels {
+                compress(level, &pixels, edge);
+                if edge > 1 {
+                    pixels = if srgb {
+                        mipmap(&pixels, edge, &linear)
+                    } else {
+                        normal_mip(&pixels, edge)
+                    };
+                    edge /= 2;
+                }
+            }
+        }
+        let bytes = levels.iter().map(Vec::len).sum::<usize>();
+        let payload = ktx(512, layers as u32, &levels, srgb);
+        write_pack(
+            dir,
+            &format!("a{item}"),
+            Kind::Atlas,
+            generation,
+            item,
+            &payload,
+        )?;
+        println!("BC7 terrain {key} · {layers} layers · {bytes} GPU bytes");
+        result[key] = json!({"item":item,"edge":512,"layers":layers,"bytes":bytes,"mips":levels.iter().map(Vec::len).collect::<Vec<_>>()});
+    }
+    Ok(result)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn normal_tiles_use_linear_transfer() {
+        assert_eq!(
+            normal_mip(&[[128, 128, 255, 255]; 4], 2),
+            [[128, 128, 255, 255]]
+        );
+        let file = ktx(1, 1, &[vec![0; 16]], false);
+        assert_eq!(file[12], 145);
+        assert_eq!(file[80 + 24 + 14], 1);
+    }
     #[test]
     fn bc7_mip_tail() {
         let block = [[255, 255, 255, 255]; 16];
         let mut dst = Vec::new();
         compress(&mut dst, &block[..1], 1);
         assert_eq!(dst.len(), 16);
-        let file = ktx(1, 1, &[dst]);
+        let file = ktx(1, 1, &[dst], true);
         assert_eq!(file.len() % 16, 0);
         let offset = u64::from_le_bytes(file[80..88].try_into().unwrap()) as usize;
         assert_eq!(file.len() - offset, 16);
