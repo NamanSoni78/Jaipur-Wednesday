@@ -232,6 +232,8 @@ self.onmessage = function(ev) {
 `;
 
 interface PendingJob {
+  worker: Worker;
+  retry: () => void;
   resolve: (r: BakedChunkResult) => void;
   reject: (err: unknown) => void;
 }
@@ -265,9 +267,20 @@ export class Part2BakePool {
               job.resolve(result);
             }
           };
-          w.onerror = (err) => {
-            console.warn("[part2Worker] worker error", err);
+          const fallback = () => {
+            const index = this.workers.indexOf(w);
+            if (index < 0) return;
+            this.workers.splice(index, 1);
+            this.rr = 0;
+            w.terminate();
+            for (const [id, job] of this.pending) {
+              if (job.worker !== w) continue;
+              this.pending.delete(id);
+              job.retry();
+            }
           };
+          w.onerror = fallback;
+          w.onmessageerror = fallback;
           this.workers.push(w);
         }
       } catch {
@@ -288,8 +301,16 @@ export class Part2BakePool {
     const worker = this.workers[this.rr];
     this.rr = (this.rr + 1) % this.workers.length;
     return new Promise<BakedChunkResult>((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
-      worker.postMessage({ id, key, placements, recipeMeta });
+      const retry = () => {
+        try { resolve(this.bakeSync(key, placements, recipeMeta)); }
+        catch (e) { reject(e); }
+      };
+      this.pending.set(id, { worker, resolve, reject, retry });
+      try { worker.postMessage({ id, key, placements, recipeMeta }); }
+      catch {
+        this.pending.delete(id);
+        retry();
+      }
     });
   }
 
@@ -435,6 +456,7 @@ export class Part2BakePool {
   dispose(): void {
     for (const w of this.workers) w.terminate();
     this.workers.length = 0;
+    for (const job of this.pending.values()) job.reject(new Error("Worker closed"));
     this.pending.clear();
     if (this.blobUrl) URL.revokeObjectURL(this.blobUrl);
   }

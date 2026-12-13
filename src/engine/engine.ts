@@ -26,6 +26,10 @@ import {
   type Landmark,
 } from "./types";
 import { loadWorldFiles, resolveUrl, worldToLatLon } from "./manifest";
+import { createFrameMeter } from "./performance";
+import { getDelivery } from "@/wasm/runtime";
+import { PackedCity } from "../game/objects/packedCity";
+import { part2Settings } from "../game/objects/part2Loader";
 import { Heightfield } from "./heightfield";
 import { createMaterialLibrary } from "./materials";
 import { createSkySystem, LOOK_PRESETS, type AtmosphereMode, type SkySystem } from "./sky";
@@ -499,6 +503,7 @@ export async function createEngine(
     throw new Error("WebGL2 not available on this device or browser.");
   }
 
+  const meter = process.env.NODE_ENV === "development" ? createFrameMeter(probe) : undefined;
   const bus = new EngineBus();
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -541,14 +546,14 @@ export async function createEngine(
   const camera = new THREE.PerspectiveCamera(55, 1, 0.4, 9500);
 
   /* ---------------- load world data ---------------- */
-  const files = await loadWorldFiles();
+  const [files, delivery] = await Promise.all([loadWorldFiles(), getDelivery()]);
   const { manifest, atlas, landmarks } = files;
-  const heightfield = await Heightfield.load(
+  const [heightfield, materials] = await Promise.all([Heightfield.load(
     resolveUrl("world/heightmap.bin"),
     manifest.heightmap.res,
     manifest.sizeM,
-  );
-  const materials = await createMaterialLibrary(atlas, renderer.capabilities.getMaxAnisotropy());
+    delivery,
+  ), createMaterialLibrary(atlas, renderer.capabilities.getMaxAnisotropy())]);
 
   const sky: SkySystem = createSkySystem(scene, new THREE.Vector3());
   const water: WaterSystem = createWaterSystem(materials.waterNormal);
@@ -567,7 +572,7 @@ export async function createEngine(
   // V0.11: hand-authored hero meshes (Mech3D/Blender GLBs). Silent no-op
   // when public/world/heroes/ has no manifest — chunk-data heroes are the
   // baseline system (scripts/pipeline/06_heroes.py).
-  const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield);
+  const heroesGLB: HeroGLBSystem = loadHeroGLBs(scene, heightfield, delivery.heroes);
 
   const heightAt = (x: number, z: number) => heightfield.heightAt(x, z);
 
@@ -664,6 +669,9 @@ export async function createEngine(
   let lastEmissiveUpdateT = -1;
 
   /* ---------------- streamer ---------------- */
+  const packed = part2Settings.enabled
+    ? await PackedCity.open(renderer, delivery, settings.qualityTier === "potato")
+    : undefined;
   const streamer = new ChunkStreamer(
     scene,
     heightfield,
@@ -687,8 +695,10 @@ export async function createEngine(
           texTileSize: activeTierCfg.texTileSize,
           texMaxLayers: activeTierCfg.texMaxLayers,
           geoCacheMax: activeTierCfg.geoCacheMax,
+          anisotropy: activeTierCfg.anisotropy,
         }
       : undefined,
+    packed,
   );
   if (activeTierCfg) {
     streamer.setRingConfig(
@@ -1061,6 +1071,7 @@ export async function createEngine(
       jsHeapMb: readJsHeapMb(),
       gpu: gpuAdapter,
     };
+    if (meter) stats.perf = meter.sample(streamer.deliveryStats, stats.jsHeapMb);
     if (typeof window !== "undefined") {
       (window as unknown as Record<string, unknown>).__ENGINE_STATS = stats;
     }
@@ -1122,10 +1133,11 @@ export async function createEngine(
     if (disposed) return;
     raf = requestAnimationFrame(frame);
     const rawFrameMs = Math.max(0.1, now - lastT);
+    meter?.frame(rawFrameMs);
     const dt = Math.min(0.05, Math.max(0.0001, rawFrameMs / 1000));
     lastT = now;
     elapsed += dt;
-    fps = fps * 0.92 + (1 / dt) * 0.08;
+    fps = fps * 0.92 + (1000 / rawFrameMs) * 0.08;
 
     // camera control: bench > teleport > intro > freecam
     if (bench.active) {
@@ -1161,6 +1173,8 @@ export async function createEngine(
     camera.getWorldDirection(tmpDir);
     streamer.update(camera.position, tmpDir, elapsed);
     streamer.processUploads(rawFrameMs);
+    packed?.visibility?.update(camera, settings.lodBias ?? 0);
+    if (heroesGLB.update(camera, settings.renderDistance, settings.layers.buildings)) shadowR1Pending = true;
 
     // W34: stratified night-city light rig + dusk emissive modulation (~12 Hz)
     if (elapsed - lastEmissiveUpdateT >= 0.08) {
@@ -1418,8 +1432,10 @@ export async function createEngine(
       sky.dispose();
       water.dispose();
       heroesGLB.dispose();
+      heightfield.dispose();
       materials.dispose();
       renderer.dispose();
+      meter?.dispose();
       scene.clear();
       bus.clear();
     },

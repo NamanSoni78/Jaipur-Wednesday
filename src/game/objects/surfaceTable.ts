@@ -1,0 +1,85 @@
+import * as THREE from "three";
+import type { PackedCity, RenderRecipe } from "./packedCity";
+
+const half = THREE.DataUtils.toHalfFloat;
+const color = new THREE.Color();
+
+/** Four RGBA16F texels per material. The two-byte style address in the
+ * geometry never changes when the fallback PNG LRU reuses a texture layer. */
+export class SurfaceTable {
+  private readonly data = new Uint16Array(65536 * 16);
+  readonly texture = new THREE.DataTexture(this.data, 1024, 256, THREE.RGBAFormat, THREE.HalfFloatType);
+  private readonly base = new Map<string, number>();
+  private readonly dependents = new Map<string, number[]>();
+  private readonly dirty = new Set<number>();
+  private next = 1;
+
+  constructor(private readonly packed?: PackedCity) {
+    this.texture.needsUpdate = true;
+    this.texture.name = "Jaipur surface parameters";
+    if (packed)
+      for (const recipe of packed.recipes.values()) {
+        this.next = Math.max(this.next, recipe.styleBase + recipe.materials.length);
+      }
+  }
+
+  register(recipe: RenderRecipe) {
+    const old = this.base.get(recipe.id);
+    if (old !== undefined) return old;
+    const baked = this.packed?.recipes.get(recipe.id);
+    const base = baked?.styleBase ?? this.next;
+    if (!baked) this.next += recipe.materials.length;
+    if (this.next > 65536) throw Error("Catalog exceeds v1 material table");
+    this.base.set(recipe.id, base);
+    const variants = "hasVariants" in recipe ? recipe.hasVariants : !!recipe.variants?.length;
+    const data = this.data;
+    for (let i = 0; i < recipe.materials.length; i++) {
+      const m = recipe.materials[i],
+        idx = (base + i) * 16;
+      const tint = variants && i === 0;
+      color.set(tint ? "#ffffff" : (m.color ?? "#ffffff"));
+      data[idx] = half(color.r);
+      data[idx + 1] = half(color.g);
+      data[idx + 2] = half(color.b);
+      data[idx + 3] = half(tint ? 1 : 0);
+      data[idx + 4] = half(m.roughness ?? 0.85);
+      data[idx + 5] = half(m.metalness ?? 0);
+      if (m.tex) {
+        const layers = this.packed?.arrays?.slots;
+        if (layers) data[idx + 6] = half(layers.get(m.tex) ?? 0);
+        else {
+          const rows = this.dependents.get(m.tex) ?? [];
+          rows.push(idx);
+          this.dependents.set(m.tex, rows);
+        }
+      }
+      data[idx + 7] = half(m.opacity ?? 1);
+      if (m.emissive) {
+        color.set(m.emissive).multiplyScalar(m.emissiveIntensity ?? 1);
+        data[idx + 8] = half(color.r);
+        data[idx + 9] = half(color.g);
+        data[idx + 10] = half(color.b);
+      }
+      this.dirty.add(idx >>> 12);
+    }
+    return base;
+  }
+
+  setLayer(id: string, layer: number) {
+    const rows = this.dependents.get(id);
+    if (!rows) return;
+    const value = half(layer);
+    for (const offset of rows) {
+      if (this.data[offset + 6] === value) continue;
+      this.data[offset + 6] = value;
+      this.dirty.add(offset >>> 12);
+    }
+  }
+
+  flush() {
+    if (!this.dirty.size) return;
+    for (const row of this.dirty) this.texture.addUpdateRange(row * 4096, 4096);
+    this.dirty.clear();
+    this.texture.needsUpdate = true;
+  }
+}

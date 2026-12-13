@@ -44,8 +44,7 @@ export async function GET(request: Request, context: { params: Promise<{ asset: 
     const bytes = await readFile(join(directory, asset + ".gz"));
     return new Response(new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength), {
       headers: {
-        "Content-Type": "application/octet-stream",
-        "Content-Encoding": "gzip",
+        "Content-Type": "application/gzip",
         "Cache-Control": "private, no-cache",
         "X-Content-Type-Options": "nosniff",
       },

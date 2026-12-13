@@ -1,23 +1,9 @@
 /**
  * part2Loader.ts — Part-2 handmade-world runtime (PART2-WORLD-SPEC §9, W31 v3 Scale Architecture).
  *
- * Loads `public/world/part2/zones.json` and, for every chunk owned by a part2
- * zone, builds the handmade placements as WebGL2 THREE.BatchedMeshes sharing a
- * single bounded LRU DataArrayTexture atlas + 3 uber-materials (opaque, cutout,
- * transparent) — reducing draw calls from 50,000+ to < 200 at Ring 1+2 combined
- * while preserving 100% of handmade placements, PBR roughness/metalness/opacity,
- * emissives, selective mat-0 variants (aVarMask), micro-normal relief, cutout
- * shadows, and textures.
- *
- * Key v3 scale invariants:
- *   - Camera-distance + Ring priority upload queue with Phase-1 & Phase-2 job pinning
- *     (Ring 1 closest to player always completes first even on Ultra's 175-chunk load)
- *   - Mega-chunk sub-batching (≤ 4,096 instances / ≤ 196,608 verts per BatchedMesh)
- *     + off-thread 2×2 spatial quadrant splitting (> 3,000 pl) for iGPU-safe < 4 ms
- *     allocations and 50–75% tighter frustum culling inside dense Old City chunks
- *   - True incremental BatchedMesh assembly (128-instance time slices under 5 ms budget)
- *   - Off-thread 2-worker matrix/variant/quadrant/sphere bake pool (zero-copy Transferable)
- *   - Ref-counted true-LRU geometry + texture caches (zero GPU use-after-free)
+ * Demand-paged WASM buffers and a bounded JSON fallback feed the same
+ * BatchedMeshes. Each geometry stores a uint16 surface index. Matrices,
+ * variant tint, light anchors and shadow ownership follow W31/W34.
  *
  * Contract with src/engine/chunkStreamer.ts (SPEC §9 — preserved):
  *   - `init()`                          fetch the index once (absent → no zones).
@@ -26,20 +12,18 @@
  *   - `attachChunkGroup(parent, i, j, ring)`
  *                                       enqueue the chunk for budgeted BatchedMesh upload.
  *   - `processUploads(budgetMs, cx, cz)` drain pending uploads inside the 5 ms frame budget.
- *   - `onGroupDisposed(group)`          release geometry & texture ref-counts on stream-out.
+ *   - `onGroupDisposed(group)`          release texture references and cull slots on stream-out.
  *   - `dispose()`                       called from the streamer's dispose().
  */
 
 import * as THREE from "three";
 import { objectLibrary } from "./library";
-import { evaluateGeometry, type Lod } from "./interpreter";
-import { classOf, type MaterialSpec, type PlaceableRecipe } from "./types";
+import type { Lod } from "./interpreter";
+import type { PlaceableRecipe } from "./types";
+import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
+import { sourceGeometry, SourceCatalog } from "./sourceCity";
 import { Part2TextureArray, type Part2Bucket } from "./part2Atlas";
-import {
-  Part2BakePool,
-  type BakedChunkResult,
-  type WorkerRecipeMeta,
-} from "./part2Worker";
+import { Part2BakePool, type BakedChunkResult, type WorkerRecipeMeta } from "./part2Worker";
 
 const PART2_URL = "/world/part2";
 /** a missing/hung zones.json may hold chunk dispatch at most this long (ms) */
@@ -144,11 +128,7 @@ export interface Part2QualityConfig {
 }
 
 /** W34: Semantic night-light strata for stratified pool allocation. */
-export type Part2LightStratum =
-  | "street"
-  | "shop_interior"
-  | "bazaar_festive"
-  | "temple_deepam";
+export type Part2LightStratum = "street" | "shop_interior" | "bazaar_festive" | "temple_deepam";
 
 /** World-space light emitter extracted from Ring-1 Part-2 placements. */
 export interface Part2LightEmitter {
@@ -176,8 +156,6 @@ export interface DuskShutterMeta {
   lastProgress: number;
 }
 
-const DEG = Math.PI / 180;
-
 function hashPos01(x: number, z: number): number {
   const h = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453;
   return h - Math.floor(h);
@@ -197,7 +175,7 @@ interface RecipeLightSpec {
 const _tmpColor = new THREE.Color();
 
 /** Classify a recipe into a W34 light emitter spec (null = non-light object). */
-function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
+function classifyRecipeLight(recipe: RenderRecipe): RecipeLightSpec | null {
   const id = recipe.id.toLowerCase();
   const cat = recipe.category.toLowerCase();
 
@@ -213,7 +191,7 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
       }
     }
   }
-  if (!emHexStr || maxEmI < 0.8) return null;
+  if (!emHexStr || (maxEmI < 0.8 && !recipe.anchors?.lightEmit)) return null;
   // Skip vehicle tail/headlights & tiny micro indicator LEDs from point-light pool
   if (cat === "vehicles" || cat === "power_infra" || cat === "micro_details" || cat === "roads") {
     return null;
@@ -249,17 +227,10 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
   // 2. Streetlights (sodium 2200K, heritage 2700K, LED cobra/highmast)
   if (id.startsWith("lights.post.") || id.startsWith("lights.head.")) {
     const isSodium =
-      id.includes("sodium") ||
-      id.includes("sox") ||
-      id.includes("heritage") ||
-      id.includes("bowl");
+      id.includes("sodium") || id.includes("sox") || id.includes("heritage") || id.includes("bowl");
     const isCoolLed = id.includes("highmast") || id.includes("solar") || id.includes("hoarding");
     const isHighMast = id.includes("highmast") || id.includes("triple") || id.includes("twin");
-    const colorHex = isCoolLed
-      ? 0xd6e6ff
-      : id.includes("sodium") || id.includes("sox")
-        ? 0xff9e3c
-        : 0xffbf66;
+    const colorHex = isCoolLed ? 0xd6e6ff : id.includes("sodium") || id.includes("sox") ? 0xff9e3c : 0xffbf66;
     return {
       stratum: "street",
       colorHex,
@@ -284,7 +255,7 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
       colorHex: 0xbfe2ff, // 6000K cool fluorescent/LED spill (GTA-6 warm/cool contrast)
       intensity: 34,
       distance: 23,
-      decay: 1.50,
+      decay: 1.5,
       isSodium: false,
       isFlickerSign: true,
       localOffset,
@@ -306,7 +277,7 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
       colorHex: isNeon ? _tmpColor.set(emHexStr).getHex() : 0xffd084,
       intensity: isNeon ? 30 : 32,
       distance: isNeon ? 21 : 22,
-      decay: 1.50,
+      decay: 1.5,
       isSodium: false,
       isFlickerSign: isNeon,
       localOffset,
@@ -339,13 +310,25 @@ function classifyRecipeLight(recipe: PlaceableRecipe): RecipeLightSpec | null {
  */
 function clusterEmitters(raw: Part2LightEmitter[]): Part2LightEmitter[] {
   const out: Part2LightEmitter[] = [];
-  const cells = new Map<string, {
-    sumX: number; sumY: number; sumZ: number;
-    sumR: number; sumG: number; sumB: number;
-    maxI: number; maxD: number; decay: number;
-    count: number; stratum: Part2LightStratum;
-    seed: number; isSodium: boolean; isFlickerSign: boolean;
-  }>();
+  const cells = new Map<
+    string,
+    {
+      sumX: number;
+      sumY: number;
+      sumZ: number;
+      sumR: number;
+      sumG: number;
+      sumB: number;
+      maxI: number;
+      maxD: number;
+      decay: number;
+      count: number;
+      stratum: Part2LightStratum;
+      seed: number;
+      isSodium: boolean;
+      isFlickerSign: boolean;
+    }
+  >();
 
   const cTmp = new THREE.Color();
   for (let i = 0; i < raw.length; i++) {
@@ -362,11 +345,20 @@ function clusterEmitters(raw: Part2LightEmitter[]): Part2LightEmitter[] {
     let cell = cells.get(key);
     if (!cell) {
       cell = {
-        sumX: e.x, sumY: e.y, sumZ: e.z,
-        sumR: cTmp.r, sumG: cTmp.g, sumB: cTmp.b,
-        maxI: e.intensity, maxD: e.distance, decay: e.decay,
-        count: 1, stratum: e.stratum,
-        seed: e.seed, isSodium: e.isSodium, isFlickerSign: e.isFlickerSign,
+        sumX: e.x,
+        sumY: e.y,
+        sumZ: e.z,
+        sumR: cTmp.r,
+        sumG: cTmp.g,
+        sumB: cTmp.b,
+        maxI: e.intensity,
+        maxD: e.distance,
+        decay: e.decay,
+        count: 1,
+        stratum: e.stratum,
+        seed: e.seed,
+        isSodium: e.isSodium,
+        isFlickerSign: e.isFlickerSign,
       };
       cells.set(key, cell);
     } else {
@@ -429,13 +421,6 @@ function layerForRecipe(recipe: PlaceableRecipe): Part2LayerKey {
   }
 }
 
-function bucketForMaterial(spec: MaterialSpec | undefined): Part2Bucket {
-  if (!spec) return "opaque";
-  if (spec.alphaTest !== undefined && spec.alphaTest > 0) return "cutout";
-  if (spec.transparent === true && (spec.opacity ?? 1) < 0.99) return "transparent";
-  return "opaque";
-}
-
 /* --------------------- merged recipe geometry cache --------------------- */
 
 interface CachedRecipeGeo {
@@ -446,10 +431,7 @@ interface CachedRecipeGeo {
   buckets: Partial<Record<Part2Bucket, THREE.BufferGeometry>>;
   /** distinct texture ids referenced by this recipe (for atlas ref-counting) */
   texIds: string[];
-  /** true if recipe belongs to a shadow-casting built class */
-  castsShadow: boolean;
-  /** active chunk BatchedMeshes holding a reference */
-  refCount: number;
+  bbox: readonly number[];
 }
 
 interface ActiveBucketGroup {
@@ -471,7 +453,7 @@ interface ActiveBucketBuild {
   groups: ActiveBucketGroup[];
   groupIdx: number;
   instIdx: number;
-  retainedGeoKeys: string[];
+  spheres?: Float32Array;
   retainedTexIds: string[];
   sphere: [number, number, number, number];
   /** cursor position in layerData.groups after this sub-batch completes */
@@ -489,6 +471,8 @@ interface PendingUpload {
   ring: Part2Ring;
   lod: Lod;
   baked: BakedChunkResult;
+  prepared: Map<string, CachedRecipeGeo>;
+  delivered: Map<string, Buckets>;
   /** Phase 1: incremental recipe prep cursor */
   prepLayerIdx: number;
   prepGroupIdx: number;
@@ -499,12 +483,22 @@ interface PendingUpload {
   buildGroupInstOffset: number;
   activeBuild: ActiveBucketBuild | null;
   /** recipes needed for this chunk (already loaded into memory) */
-  recipes: Map<string, PlaceableRecipe>;
+  recipes: ReadonlyMap<string, RenderRecipe>;
   /** W34: clustered night-light emitters (attached on Ring-1 completion) */
   emitters: Part2LightEmitter[];
 }
 
 export interface Part2Debug {
+  backend: "wasm-bc7" | "wasm-png" | "js-png";
+  pendingBuilds: number;
+  fallbacks: number;
+  wasmMs: number;
+  wasmTotalMs: number;
+  workerPagesMb: number;
+  workerQueue: number;
+  cullMs: number;
+  visibleInstances: number;
+  totalInstances: number;
   enabled: boolean;
   settled: boolean;
   zones: number;
@@ -535,7 +529,7 @@ const _tmpMat4 = new THREE.Matrix4();
 /** W31 baked cache entry: worker result + recipes + W34 night-light emitters */
 interface BakedCacheEntry {
   baked: BakedChunkResult;
-  recipes: Map<string, PlaceableRecipe>;
+  recipes: ReadonlyMap<string, RenderRecipe>;
   emitters: Part2LightEmitter[];
 }
 
@@ -545,13 +539,14 @@ export class Part2Loader {
   /** true-LRU cache of worker-baked chunk placements */
   private readonly bakedCache = new Map<string, BakedCacheEntry>();
   private readonly pendingChunks = new Map<string, Promise<BakedCacheEntry | null>>();
-  /** true-LRU ref-counted (recipeId|lod) geometry cache */
+  /** LRU CPU sources. BatchedMesh copies all attribute and index data. */
   private readonly geoCache = new Map<string, CachedRecipeGeo>();
   /** 5 ms frame-budgeted BatchedMesh upload queue */
   private readonly uploadQueue: PendingUpload[] = [];
 
   private atlas: Part2TextureArray;
-  private readonly bakePool: Part2BakePool;
+  private bakePool?: Part2BakePool;
+  private readonly source = new SourceCatalog();
   private quality: Part2QualityConfig = { ...DEFAULT_PART2_QUALITY };
   /** W35: overlay zones (e.g. z_vibes) keyed by chunk */
   private readonly overlaysByChunk = new Map<string, Part2Zone[]>();
@@ -563,6 +558,16 @@ export class Part2Loader {
   private readonly layerVisible: (layer: Part2LayerKey) => boolean;
 
   readonly debug: Part2Debug = {
+    backend: "js-png",
+    pendingBuilds: 0,
+    fallbacks: 0,
+    wasmMs: 0,
+    wasmTotalMs: 0,
+    workerPagesMb: 0,
+    workerQueue: 0,
+    cullMs: 0,
+    visibleInstances: 0,
+    totalInstances: 0,
     enabled: part2Settings.enabled,
     settled: false,
     zones: 0,
@@ -591,6 +596,7 @@ export class Part2Loader {
   constructor(
     layerVisible: (layer: Part2LayerKey) => boolean,
     initialQuality?: Partial<Part2QualityConfig>,
+    private readonly packed?: PackedCity,
   ) {
     this.layerVisible = layerVisible;
     if (initialQuality) {
@@ -600,8 +606,9 @@ export class Part2Loader {
       this.quality.texTileSize,
       this.quality.texMaxLayers,
       this.quality.anisotropy ?? 4,
+      packed,
     );
-    this.bakePool = new Part2BakePool(2);
+    this.debug.backend = packed ? (packed.arrays ? "wasm-bc7" : "wasm-png") : "js-png";
     this.debug.lodBias = this.quality.lodBias;
     this.debug.texAtlasCapacity = this.quality.texMaxLayers;
 
@@ -636,7 +643,7 @@ export class Part2Loader {
       this.initPromise = Promise.resolve();
       return this.initPromise;
     }
-    void objectLibrary.loadIndex().catch(() => undefined);
+    if (!this.packed) void objectLibrary.loadIndex().catch(() => undefined);
 
     const settle = fetch(`${PART2_URL}/zones.json`)
       .then((r) => (r.ok ? (r.json() as Promise<Part2ZonesIndex>) : null))
@@ -719,49 +726,83 @@ export class Part2Loader {
 
   prefetchChunk(i: number, j: number): void {
     if (!this.hasContentFor(i, j)) return;
-    void this.ensureChunk(i, j);
+    void this.ensureChunk(i, j).catch(() => undefined);
   }
 
   /**
    * Enqueues a chunk's handmade BatchedMeshes for frame-budgeted upload once
    * its placement fetch + off-thread worker matrix bake completes.
    */
-  async attachChunkGroup(
-    parent: THREE.Object3D,
-    i: number,
-    j: number,
-    ring: Part2Ring,
-  ): Promise<boolean> {
+  async attachChunkGroup(parent: THREE.Object3D, i: number, j: number, ring: Part2Ring): Promise<boolean> {
     if (!part2Settings.enabled || this.disposed) return false;
-    const entry = await this.ensureChunk(i, j);
-    if (!entry || entry.baked.layers.length === 0) return false;
-    if (this.disposed || !parent.parent) return false;
+    this.debug.pendingBuilds++;
+    try {
+      const entry = await this.ensureChunk(i, j);
+      if (!entry || entry.baked.layers.length === 0) return false;
+      if (this.disposed || !parent.parent) return false;
 
-    const lod = this.lodForRing(ring);
-    const cx = CHUNK_ORIGIN_M + (i + 0.5) * CHUNK_SIZE_M;
-    const cz = CHUNK_ORIGIN_M + (j + 0.5) * CHUNK_SIZE_M;
-    this.uploadQueue.push({
-      parent,
-      key: part2ChunkKey(i, j),
-      i,
-      j,
-      cx,
-      cz,
-      ring,
-      lod,
-      baked: entry.baked,
-      prepLayerIdx: 0,
-      prepGroupIdx: 0,
-      buildLayerIdx: 0,
-      buildBucketIdx: 0,
-      buildGroupOffset: 0,
-      buildGroupInstOffset: 0,
-      activeBuild: null,
-      recipes: entry.recipes,
-      emitters: entry.emitters,
-    });
-    this.debug.uploadQueueDepth = this.uploadQueue.length;
-    return true;
+      const lod = this.lodForRing(ring);
+      let recipes = entry.recipes;
+      let delivered = new Map<string, Buckets>();
+      const prepared = new Map<string, CachedRecipeGeo>();
+      if (this.packed && recipes === this.packed.recipes) {
+        const missing = new Map<string, PackedRecipe>();
+        for (const layer of entry.baked.layers)
+          for (const g of layer.groups) {
+            if (prepared.has(g.recipeId) || missing.has(g.recipeId)) continue;
+            const hit = this.cachedGeo(g.recipeId, lod);
+            if (hit) prepared.set(g.recipeId, hit);
+            else missing.set(g.recipeId, this.packed.recipes.get(g.recipeId)!);
+          }
+        if (missing.size) {
+          try {
+            delivered = await this.packed.meshes([...missing.values()], lod);
+          } catch (e) {
+            if (this.disposed || !parent.parent) return false;
+            console.warn("[JW] source geometry fallback", e);
+            this.debug.fallbacks++;
+            await objectLibrary.loadIndex();
+            const sources = new Map<string, RenderRecipe>();
+            await Promise.all(
+              [...missing.keys()].map(async (id) => sources.set(id, await this.source.load(id))),
+            );
+            recipes = sources;
+          }
+        }
+      }
+      if (this.disposed || !parent.parent) return false;
+      const cx = CHUNK_ORIGIN_M + (i + 0.5) * CHUNK_SIZE_M;
+      const cz = CHUNK_ORIGIN_M + (j + 0.5) * CHUNK_SIZE_M;
+      this.uploadQueue.push({
+        parent,
+        key: part2ChunkKey(i, j),
+        i,
+        j,
+        cx,
+        cz,
+        ring,
+        lod,
+        baked: entry.baked,
+        prepLayerIdx: 0,
+        prepGroupIdx: 0,
+        buildLayerIdx: 0,
+        buildBucketIdx: 0,
+        buildGroupOffset: 0,
+        buildGroupInstOffset: 0,
+        activeBuild: null,
+        recipes,
+        prepared,
+        delivered,
+        emitters: entry.emitters,
+      });
+      this.debug.uploadQueueDepth = this.uploadQueue.length;
+      return true;
+    } catch (e) {
+      if (!this.disposed) console.error("[JW] chunk build failed", i, j, e);
+      return false;
+    } finally {
+      this.debug.pendingBuilds--;
+    }
   }
 
   private lodForRing(ring: Part2Ring): Lod {
@@ -831,10 +872,6 @@ export class Part2Loader {
 
   private abortActiveBuild(ab: ActiveBucketBuild): void {
     ab.bm.dispose();
-    for (const gk of ab.retainedGeoKeys) {
-      const entry = this.geoCache.get(gk);
-      if (entry && entry.refCount > 0) entry.refCount--;
-    }
     for (const tid of ab.retainedTexIds) {
       this.atlas.releaseLayer(tid);
     }
@@ -872,9 +909,12 @@ export class Part2Loader {
             break;
           }
           const grp = layerData.groups[job.prepGroupIdx];
-          const recipe = job.recipes.get(grp.recipeId);
-          if (recipe) {
-            this.getOrBuildRecipeGeo(recipe, job.lod);
+          if (!job.prepared.has(grp.recipeId)) {
+            const recipe = job.recipes.get(grp.recipeId);
+            if (recipe) {
+              const geo = this.prepareGeo(recipe, job.lod, job.delivered.get(recipe.id));
+              job.prepared.set(recipe.id, geo);
+            }
           }
           job.prepGroupIdx++;
         }
@@ -956,6 +996,7 @@ export class Part2Loader {
       }
     }
 
+    this.atlas.styles.flush();
     const dur = performance.now() - start;
     this.recordUploadSample(dur, budgetMs);
     this.debug.uploadQueueDepth = this.uploadQueue.length;
@@ -992,13 +1033,12 @@ export class Part2Loader {
 
     while (gIdx < layerData.groups.length) {
       const grp = layerData.groups[gIdx];
-      const recipe = job.recipes.get(grp.recipeId);
-      if (!recipe) {
+      const geoEntry = job.prepared.get(grp.recipeId);
+      if (!geoEntry) {
         gIdx++;
         gInstOff = 0;
         continue;
       }
-      const geoEntry = this.getOrBuildRecipeGeo(recipe, job.lod);
       const geo = geoEntry.buckets[bucket];
       if (!geo) {
         gIdx++;
@@ -1065,7 +1105,7 @@ export class Part2Loader {
     const bm = new THREE.BatchedMesh(maxInstances, maxVerts, maxIndices, mat);
     const qTag = layerData.quadrant >= 0 ? `:q${layerData.quadrant}` : "";
     bm.name = `p2:${job.key}:${layerData.layer}${qTag}:${bucket}:r${job.ring}`;
-    bm.perObjectFrustumCulled = false;
+    bm.perObjectFrustumCulled = !this.packed?.visibility;
     bm.sortObjects = false;
     bm.frustumCulled = true;
 
@@ -1077,7 +1117,7 @@ export class Part2Loader {
       groups,
       groupIdx: 0,
       instIdx: 0,
-      retainedGeoKeys: [],
+      spheres: this.packed?.visibility ? new Float32Array(maxInstances * 5) : undefined,
       retainedTexIds: [],
       sphere: layerData.sphere,
       nextGroupOffset: gIdx,
@@ -1096,8 +1136,6 @@ export class Part2Loader {
       const ag = ab.groups[ab.groupIdx];
       if (ag.geoId === -1) {
         ag.geoId = bm.addGeometry(ag.geo);
-        ag.geoEntry.refCount++;
-        ab.retainedGeoKeys.push(ag.geoEntry.key);
         for (const tid of ag.geoEntry.texIds) {
           this.atlas.acquireLayer(tid, true);
           ab.retainedTexIds.push(tid);
@@ -1110,6 +1148,20 @@ export class Part2Loader {
         const instId = bm.addInstance(ag.geoId);
         _tmpMat4.fromArray(ag.matrices, srcIdx * 16);
         bm.setMatrixAt(instId, _tmpMat4);
+        if (ab.spheres) {
+          const m = _tmpMat4.elements;
+          const box = ag.geoEntry.bbox;
+          const h = box[1] * Math.abs(m[5]);
+          const w = box[0] * Math.sqrt(m[0] * m[0] + m[2] * m[2]);
+          const d = box[2] * Math.sqrt(m[8] * m[8] + m[10] * m[10]);
+          const r = 0.5 * Math.sqrt(h * h + w * w + d * d);
+          const k = instId * 5;
+          ab.spheres[k] = m[12];
+          ab.spheres[k + 1] = m[13] + h * 0.5;
+          ab.spheres[k + 2] = m[14];
+          ab.spheres[k + 3] = r + 1;
+          ab.spheres[k + 4] = Math.max(95, r * 190);
+        }
         const ci = srcIdx * 3;
         _tmpColor.setRGB(ag.colors[ci], ag.colors[ci + 1], ag.colors[ci + 2]);
         bm.setColorAt(instId, _tmpColor);
@@ -1137,7 +1189,7 @@ export class Part2Loader {
 
     bm.userData.layer = ab.layer;
     bm.userData.part2 = true;
-    bm.userData.part2GeoKeys = ab.retainedGeoKeys;
+    if (ab.spheres) this.packed?.visibility?.add(bm, ab.spheres);
     bm.userData.part2TexIds = ab.retainedTexIds;
 
     if (ab.bucket === "cutout") {
@@ -1151,20 +1203,13 @@ export class Part2Loader {
   }
 
   /**
-   * Release geometry & texture ref-counts when a chunk group is disposed by
-   * ChunkStreamer.disposeGroup(), allowing true-LRU eviction to reclaim VRAM.
+   * Release pinned PNG slots and the WASM visibility batch on stream-out.
    */
   onGroupDisposed(group: THREE.Group): void {
     for (const child of group.children) {
       if (!child.userData?.part2) continue;
       this.debug.activeBatchedMeshes = Math.max(0, this.debug.activeBatchedMeshes - 1);
-      const geoKeys = child.userData.part2GeoKeys as string[] | undefined;
-      if (geoKeys) {
-        for (const gk of geoKeys) {
-          const entry = this.geoCache.get(gk);
-          if (entry && entry.refCount > 0) entry.refCount--;
-        }
-      }
+      this.packed?.visibility?.remove(child as THREE.BatchedMesh);
       const texIds = child.userData.part2TexIds as string[] | undefined;
       if (texIds) {
         for (const tid of texIds) this.atlas.releaseLayer(tid);
@@ -1173,10 +1218,7 @@ export class Part2Loader {
     this.evictGeoCacheIfNeeded();
   }
 
-  private async ensureChunk(
-    i: number,
-    j: number,
-  ): Promise<BakedCacheEntry | null> {
+  private async ensureChunk(i: number, j: number): Promise<BakedCacheEntry | null> {
     const key = part2ChunkKey(i, j);
     const hit = this.bakedCache.get(key);
     if (hit) {
@@ -1192,220 +1234,160 @@ export class Part2Loader {
     for (const ov of overlays) sources.push(ov);
     let p = this.pendingChunks.get(key);
     if (!p) {
-      p = Promise.all(
-        sources.map((src) =>
-          fetch(`${PART2_URL}/${src.id}/chunks/${key}.json`)
-            .then((r) => (r.ok ? (r.json() as Promise<Part2ChunkFile>) : null))
-            .catch((err) => {
-              console.warn(`[part2] chunk ${key} (${src.id}) failed to load`, err);
-              return null;
-            }),
-        ),
-      ).then(async (files) => {
-          // W35: merge owner zone + overlay zone placements (e.g. z_vibes)
-          const merged: Part2Placement[] = [];
-          for (const file of files) {
-            if (file && Array.isArray(file.placements)) {
-              for (const pl of file.placements) merged.push(pl);
-            }
-          }
-          if (merged.length === 0) {
-            return null;
-          }
-          const valid: Part2Placement[] = [];
-          const recipeIds = new Set<string>();
-          for (const pl of merged) {
-            if (
-              pl && typeof pl.ref === "string" && pl.ref !== "" &&
-              Array.isArray(pl.pos) && pl.pos.length === 3 &&
-              pl.pos.every((n) => typeof n === "number" && Number.isFinite(n))
-            ) {
-              valid.push(pl);
-              recipeIds.add(pl.ref);
-            }
-          }
-          if (valid.length === 0) return null;
-
-          await objectLibrary.loadIndex().catch(() => undefined);
-
-          const recipes = new Map<string, PlaceableRecipe>();
-          await Promise.all(
-            [...recipeIds].map(async (id) => {
-              try {
-                recipes.set(id, await objectLibrary.loadRecipe(id));
-              } catch {
-                // Unknown recipe skipped gracefully
-              }
-            }),
-          );
-
-          const recipeMeta: Record<string, WorkerRecipeMeta> = Object.create(null);
-          for (const [id, recipe] of recipes) {
-            const variantNames: string[] = [];
-            const variantColors: Array<[number, number, number] | null> = [];
-            for (const v of recipe.variants ?? []) {
-              variantNames.push(v.name);
-              let hex: string | null = null;
-              if (v.partColors) {
-                for (const c of v.partColors) {
-                  if (c) { hex = c; break; }
-                }
-              }
-              if (hex) {
-                _tmpColor.set(hex);
-                variantColors.push([_tmpColor.r, _tmpColor.g, _tmpColor.b]);
-              } else {
-                variantColors.push(null);
-              }
-            }
-            let baseColor: [number, number, number] | null = null;
-            if (variantNames.length > 0 && recipe.materials[0]?.color) {
-              _tmpColor.set(recipe.materials[0].color);
-              baseColor = [_tmpColor.r, _tmpColor.g, _tmpColor.b];
-            }
-            recipeMeta[id] = {
-              layer: layerForRecipe(recipe),
-              variantNames,
-              variantColors,
-              baseColor,
-            };
-          }
-
-          const baked = await this.bakePool.bake(key, valid, recipeMeta);
-          this.bakeSamples.push(baked.bakeMs);
-          if (this.bakeSamples.length > 32) this.bakeSamples.shift();
-          let sum = 0;
-          for (let k = 0; k < this.bakeSamples.length; k++) sum += this.bakeSamples[k];
-          this.debug.workerBakeAvgMs = Math.round((sum / this.bakeSamples.length) * 100) / 100;
-
-          const emitters = this.extractChunkLights(valid, recipes);
-          const entry = { baked, recipes, emitters };
-          this.bakedCache.set(key, entry);
-          if (this.bakedCache.size > PLACEMENT_CACHE_MAX) {
-            const oldest = this.bakedCache.keys().next().value as string | undefined;
-            if (oldest !== undefined) this.bakedCache.delete(oldest);
-          }
-          this.debug.chunksLoaded++;
-          this.debug.placements += baked.totalPlacements;
-          return entry;
-        })
-        .finally(() => {
-          this.pendingChunks.delete(key);
-        });
+      p = this.fetchChunk(key, sources).finally(() => this.pendingChunks.delete(key));
       this.pendingChunks.set(key, p);
     }
     return p;
   }
 
-  /**
-   * Evaluate a recipe at `lod` and merge its parts per alpha bucket (opaque,
-   * cutout, transparent) into single BufferGeometries with baked vertex color,
-   * aPbr (roughness, metalness, texLayer, opacity), aEmissive (r, g, b),
-   * and aVarMask (1.0 on variant-enabled mat 0 so non-0 trims never double-tint).
-   */
-  private getOrBuildRecipeGeo(recipe: PlaceableRecipe, lod: Lod): CachedRecipeGeo {
-    const key = `${recipe.id}|lod${lod}`;
+  private async fetchChunk(key: string, sources: Part2Zone[]): Promise<BakedCacheEntry | null> {
+    if (this.packed) {
+      try {
+        const baked = await this.packed.chunk(key);
+        if (this.disposed) return null;
+        return this.cacheChunk(baked, this.packed.recipes);
+      } catch (e) {
+        if (this.disposed) return null;
+        this.debug.fallbacks++;
+        console.warn("[JW] source chunk fallback", key, e);
+      }
+    }
+    const files = await Promise.all(
+      sources.map((src) =>
+        fetch(`${PART2_URL}/${src.id}/chunks/${key}.json`)
+          .then((r) => (r.ok ? (r.json() as Promise<Part2ChunkFile>) : null))
+          .catch((err) => {
+            console.warn(`[part2] chunk ${key} (${src.id}) failed to load`, err);
+            return null;
+          }),
+      ),
+    );
+    if (this.disposed) return null;
+    // W35: merge owner zone + overlay zone placements (e.g. z_vibes)
+    const merged: Part2Placement[] = [];
+    for (const file of files) {
+      if (file && Array.isArray(file.placements)) {
+        for (const pl of file.placements) merged.push(pl);
+      }
+    }
+    if (merged.length === 0) {
+      return null;
+    }
+    const valid: Part2Placement[] = [];
+    const recipeIds = new Set<string>();
+    for (const pl of merged) {
+      if (
+        pl &&
+        typeof pl.ref === "string" &&
+        pl.ref !== "" &&
+        Array.isArray(pl.pos) &&
+        pl.pos.length === 3 &&
+        pl.pos.every((n) => typeof n === "number" && Number.isFinite(n))
+      ) {
+        valid.push(pl);
+        recipeIds.add(pl.ref);
+      }
+    }
+    if (valid.length === 0) return null;
+
+    await objectLibrary.loadIndex().catch(() => undefined);
+
+    const recipes = new Map<string, PlaceableRecipe>();
+    await Promise.all(
+      [...recipeIds].map(async (id) => {
+        try {
+          recipes.set(id, await this.source.load(id));
+        } catch {
+          // Unknown recipe skipped gracefully
+        }
+      }),
+    );
+
+    const recipeMeta: Record<string, WorkerRecipeMeta> = Object.create(null);
+    for (const [id, recipe] of recipes) {
+      const variantNames: string[] = [];
+      const variantColors: Array<[number, number, number] | null> = [];
+      for (const v of recipe.variants ?? []) {
+        variantNames.push(v.name);
+        let hex: string | null = null;
+        if (v.partColors) {
+          for (const c of v.partColors) {
+            if (c) {
+              hex = c;
+              break;
+            }
+          }
+        }
+        if (hex) {
+          _tmpColor.set(hex);
+          variantColors.push([_tmpColor.r, _tmpColor.g, _tmpColor.b]);
+        } else {
+          variantColors.push(null);
+        }
+      }
+      let baseColor: [number, number, number] | null = null;
+      if (variantNames.length > 0 && recipe.materials[0]?.color) {
+        _tmpColor.set(recipe.materials[0].color);
+        baseColor = [_tmpColor.r, _tmpColor.g, _tmpColor.b];
+      }
+      recipeMeta[id] = {
+        layer: layerForRecipe(recipe),
+        variantNames,
+        variantColors,
+        baseColor,
+      };
+    }
+
+    if (this.disposed) return null;
+    this.bakePool ??= new Part2BakePool(2);
+    const baked = await this.bakePool.bake(key, valid, recipeMeta);
+    if (this.disposed) return null;
+    return this.cacheChunk(baked, recipes);
+  }
+
+  private cacheChunk(baked: BakedChunkResult, recipes: ReadonlyMap<string, RenderRecipe>): BakedCacheEntry {
+    this.bakeSamples.push(baked.bakeMs);
+    if (this.bakeSamples.length > 32) this.bakeSamples.shift();
+    let sum = 0;
+    for (let k = 0; k < this.bakeSamples.length; k++) sum += this.bakeSamples[k];
+    this.debug.workerBakeAvgMs = Math.round((sum / this.bakeSamples.length) * 100) / 100;
+    const emitters = this.extractChunkLights(baked, recipes);
+    const entry = { baked, recipes, emitters };
+    this.bakedCache.set(baked.key, entry);
+    if (this.bakedCache.size > PLACEMENT_CACHE_MAX) {
+      const oldest = this.bakedCache.keys().next().value;
+      if (oldest !== undefined) this.bakedCache.delete(oldest);
+    }
+    this.debug.chunksLoaded++;
+    this.debug.placements += baked.totalPlacements;
+    return entry;
+  }
+
+  private cachedGeo(id: string, lod: Lod) {
+    const key = id + "|" + lod;
     const hit = this.geoCache.get(key);
     if (hit) {
       this.geoCache.delete(key);
       this.geoCache.set(key, hit);
       this.debug.geoCacheHits++;
-      return hit;
     }
+    return hit;
+  }
+
+  private prepareGeo(recipe: RenderRecipe, lod: Lod, packed?: Buckets): CachedRecipeGeo {
+    const hit = this.cachedGeo(recipe.id, lod);
+    if (hit) return hit;
     this.debug.geoCacheMisses++;
-
-    const ev = evaluateGeometry(recipe, lod);
-    const byBucket: Record<
-      Part2Bucket,
-      { pos: number[]; nor: number[]; uv: number[]; col: number[]; pbr: number[]; em: number[]; vm: number[]; idx: number[] }
-    > = {
-      opaque: { pos: [], nor: [], uv: [], col: [], pbr: [], em: [], vm: [], idx: [] },
-      cutout: { pos: [], nor: [], uv: [], col: [], pbr: [], em: [], vm: [], idx: [] },
-      transparent: { pos: [], nor: [], uv: [], col: [], pbr: [], em: [], vm: [], idx: [] },
-    };
-
-    const texIds = new Set<string>();
-    const hasVariants = (recipe.variants?.length ?? 0) > 0;
-
-    for (const part of ev.parts) {
-      const spec = recipe.materials[part.mat] ?? {};
-      const bucket = bucketForMaterial(spec);
-      const dst = byBucket[bucket];
-
-      const isVariantSlot = hasVariants && part.mat === 0;
-      if (isVariantSlot) {
-        _tmpColor.setRGB(1, 1, 1);
-      } else {
-        _tmpColor.set(spec.color ?? "#ffffff");
-      }
-      const cr = _tmpColor.r;
-      const cg = _tmpColor.g;
-      const cb = _tmpColor.b;
-      const varMask = isVariantSlot ? 1.0 : 0.0;
-
-      const rough = spec.roughness ?? 0.85;
-      const metal = spec.metalness ?? 0.0;
-      const opacity = spec.opacity ?? 1.0;
-      let texLayer = 0;
-      if (spec.tex) {
-        texIds.add(spec.tex);
-        texLayer = this.atlas.acquireLayer(spec.tex, false);
-      }
-
-      let er = 0, eg = 0, eb = 0;
-      if (spec.emissive) {
-        _tmpColor.set(spec.emissive);
-        const ei = spec.emissiveIntensity ?? 1.0;
-        er = _tmpColor.r * ei;
-        eg = _tmpColor.g * ei;
-        eb = _tmpColor.b * ei;
-      }
-
-      const vBase = dst.pos.length / 3;
-      const vCount = part.positions.length / 3;
-      for (let vi = 0; vi < vCount; vi++) {
-        dst.pos.push(part.positions[vi * 3], part.positions[vi * 3 + 1], part.positions[vi * 3 + 2]);
-        dst.nor.push(part.normals[vi * 3], part.normals[vi * 3 + 1], part.normals[vi * 3 + 2]);
-        dst.uv.push(part.uvs[vi * 2], part.uvs[vi * 2 + 1]);
-        dst.col.push(cr, cg, cb);
-        dst.pbr.push(rough, metal, texLayer, opacity);
-        dst.em.push(er, eg, eb);
-        dst.vm.push(varMask);
-      }
-      for (let ii = 0; ii < part.indices.length; ii++) {
-        dst.idx.push(vBase + part.indices[ii]);
-      }
-    }
-
-    const buckets: Partial<Record<Part2Bucket, THREE.BufferGeometry>> = {};
-    for (const b of BUCKETS) {
-      const d = byBucket[b];
-      if (d.idx.length === 0) continue;
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(d.pos), 3));
-      g.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(d.nor), 3));
-      g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(d.uv), 2));
-      g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(d.col), 3));
-      g.setAttribute("aPbr", new THREE.BufferAttribute(new Float32Array(d.pbr), 4));
-      g.setAttribute("aEmissive", new THREE.BufferAttribute(new Float32Array(d.em), 3));
-      g.setAttribute("aVarMask", new THREE.BufferAttribute(new Float32Array(d.vm), 1));
-      g.setIndex(new THREE.BufferAttribute(new Uint32Array(d.idx), 1));
-      g.computeBoundingSphere();
-      buckets[b] = g;
-    }
-
-    const entry: CachedRecipeGeo = {
-      key,
-      recipeId: recipe.id,
-      lod,
-      buckets,
-      texIds: [...texIds],
-      castsShadow: classOf(recipe) !== "vegetation",
-      refCount: 0,
-    };
+    const base = this.atlas.styles.register(recipe);
+    if (!packed && !("parts" in recipe)) throw Error("Missing geometry " + recipe.id);
+    const buckets = packed ?? sourceGeometry(recipe as PlaceableRecipe, lod, base);
+    const key = recipe.id + "|" + lod;
+    const texIds = this.packed?.arrays
+      ? []
+      : [...new Set(recipe.materials.flatMap((m) => (m.tex ? [m.tex] : [])))];
+    const entry = { key, recipeId: recipe.id, lod, buckets, texIds, bbox: recipe.bbox ?? [1, 1, 1] };
     this.geoCache.set(key, entry);
     this.evictGeoCacheIfNeeded();
-    this.debug.geoCacheSize = this.geoCache.size;
     return entry;
   }
 
@@ -1416,7 +1398,6 @@ export class Part2Loader {
     }
     for (const [k, entry] of this.geoCache) {
       if (this.geoCache.size <= this.quality.geoCacheMax) break;
-      if (entry.refCount > 0) continue;
       for (const g of Object.values(entry.buckets)) g?.dispose();
       this.geoCache.delete(k);
       this.debug.geoCacheEvictions++;
@@ -1425,6 +1406,16 @@ export class Part2Loader {
   }
 
   private syncAtlasDebug(): void {
+    const packed = this.packed;
+    if (packed) {
+      this.debug.wasmMs = packed.lastWasmMs;
+      this.debug.wasmTotalMs = packed.totalWasmMs;
+      this.debug.workerPagesMb = packed.pageBytes / 1048576;
+      this.debug.workerQueue = packed.queueDepth;
+      this.debug.cullMs = packed.visibility?.lastMs ?? 0;
+      this.debug.visibleInstances = packed.visibility?.visible ?? 0;
+      this.debug.totalInstances = packed.visibility?.count ?? 0;
+    }
     const st = this.atlas.stats();
     this.debug.texAtlasLayers = st.usedLayers;
     this.debug.texAtlasLoaded = st.loadedLayers;
@@ -1433,55 +1424,36 @@ export class Part2Loader {
     this.debug.geoCacheSize = this.geoCache.size;
   }
 
-  /**
-   * W34 (adapted to W31 architecture): Extract clustered world-space light
-   * emitters from a chunk's raw placements + loaded recipe map. Uses
-   * recipe.anchors.lightEmit transformed into world space, then spatially
-   * pools shop_interior (7 m) and bazaar_festive (9 m) emitters.
-   */
-  extractChunkLights(
-    placements: Part2Placement[],
-    recipes: Map<string, PlaceableRecipe>,
-  ): Part2LightEmitter[] {
+  /** Both workers supply the exact same affine lanes. Apply the actual
+   * lightEmit anchor, including non-uniform scale and rotations, only once. */
+  private extractChunkLights(baked: BakedChunkResult, recipes: ReadonlyMap<string, RenderRecipe>) {
     const raw: Part2LightEmitter[] = [];
-    const specCache = new Map<string, RecipeLightSpec | null>();
-    for (let idx = 0; idx < placements.length; idx++) {
-      const pl = placements[idx];
-      let spec = specCache.get(pl.ref);
-      if (spec === undefined) {
-        const recipe = recipes.get(pl.ref);
-        spec = recipe ? classifyRecipeLight(recipe) : null;
-        specCache.set(pl.ref, spec);
+    for (const layer of baked.layers)
+      for (const group of layer.groups) {
+        const recipe = recipes.get(group.recipeId);
+        const spec = recipe && classifyRecipeLight(recipe);
+        if (!spec) continue;
+        const [ox, oy, oz] = spec.localOffset;
+        const m = group.matrices;
+        for (let j = 0; j < m.length; j += 16) {
+          const wx = m[j + 12] + ox * m[j] + oz * m[j + 8];
+          const wy = m[j + 13] + oy * m[j + 5];
+          const wz = m[j + 14] + ox * m[j + 2] + oz * m[j + 10];
+          raw.push({
+            x: wx,
+            y: wy,
+            z: wz,
+            colorHex: spec.colorHex,
+            intensity: spec.intensity,
+            distance: spec.distance,
+            decay: spec.decay,
+            stratum: spec.stratum,
+            seed: hashPos01(wx, wz),
+            isSodium: spec.isSodium,
+            isFlickerSign: spec.isFlickerSign,
+          });
+        }
       }
-      if (!spec) continue;
-      const [ox, oy, oz] = spec.localOffset;
-      const rad = (pl.rotY ?? 0) * DEG;
-      const cs = Math.cos(rad);
-      const sn = Math.sin(rad);
-      const s = pl.scale ?? 1;
-      const sx = typeof s === "number" ? s : s[0];
-      const sy = typeof s === "number" ? s : s[1];
-      const sz = typeof s === "number" ? s : s[2];
-      const lx = ox * sx;
-      const ly = oy * sy;
-      const lz = oz * sz;
-      const wx = pl.pos[0] + lx * cs + lz * sn;
-      const wy = pl.pos[1] + ly;
-      const wz = pl.pos[2] - lx * sn + lz * cs;
-      raw.push({
-        x: wx,
-        y: wy,
-        z: wz,
-        colorHex: spec.colorHex,
-        intensity: spec.intensity,
-        distance: spec.distance,
-        decay: spec.decay,
-        stratum: spec.stratum,
-        seed: hashPos01(wx, wz),
-        isSodium: spec.isSodium,
-        isFlickerSign: spec.isFlickerSign,
-      });
-    }
     return raw.length > 0 ? clusterEmitters(raw) : [];
   }
 
@@ -1500,6 +1472,8 @@ export class Part2Loader {
     this.ownerByChunk.clear();
     this.zones = [];
     this.atlas.dispose();
-    this.bakePool.dispose();
+    this.bakePool?.dispose();
+    this.source.dispose();
+    this.packed?.dispose();
   }
 }

@@ -1,27 +1,24 @@
-/**
- * part2Atlas.ts — WebGL2 DataArrayTexture Atlas & Uber-Materials for Part-2 (W31 v3).
- *
- * Collapses hundreds of small object textures (16–128 px PNGs) into a single
- * bounded LRU THREE.DataArrayTexture (sampler2DArray) with:
- *   - Native hardware REPEAT wrapping & mipmapping (zero UV atlas bleeding)
- *   - Incremental WebGL2 texSubImage3D layer updates via `addLayerUpdate(layer)`
- *     (uploads only dirty 16–64 KB slices instead of re-uploading the whole 64 MB array)
- *   - Ref-counted true-LRU eviction (never evicts textures pinned by live chunks)
- *   - Per-vertex authored PBR: roughness, metalness, texLayer, per-material opacity (`aPbr.w`)
- *   - Selective per-part variant tinting (`aVarMask`): tints only mat 0 on variant-enabled
- *     recipes so white Makrana marble trims, gold finials, and dark teak doors never
- *     double-darken under BatchedMesh.setColorAt()
- *   - Zero-VRAM screen-space micro-normal relief (`dFdx`/`dFdy` height-from-luma)
- *     so sandstone, brick, and plaster catch grazing golden-hour sunlight without
- *     extra normal-map VRAM, smoothly distance-faded to prevent distant shimmer
- *   - Custom alpha-tested depth material (`cutoutDepthMaterial`) so jalis, arches,
- *     and foliage cast crisp cutout shadows instead of solid boxes.
- *
- * Compatible with THREE.BatchedMesh (Three 0.187), shadows, PMREM IBL, FogExp2,
- * ACESFilmic, GTAO, SMAA, and Bloom.
- */
-
+/** Shared BatchedMesh PBR and depth materials. Signed layer IDs select the
+ * resident 64/128 BC7 arrays. A bounded PNG LRU remains usable without
+ * delivery packs or BPTC support. Both paths use the same material table. */
+import type { PackedCity } from "./packedCity";
+import { SurfaceTable } from "./surfaceTable";
 import * as THREE from "three";
+
+const styleVertex = `
+attribute float aStyle;
+uniform highp sampler2D uStyle;
+vec4 surface(int lane) {
+  int i = int(aStyle);
+  return texelFetch(uStyle, ivec2((i % 256)*4 + lane, i / 256), 0);
+}`;
+const sampleArray = `
+uniform highp sampler2DArray uTexArray;
+uniform highp sampler2DArray uLarge;
+vec4 sampleLayer(float layer, vec2 uv) {
+  if (layer < -0.5) return texture(uLarge, vec3(uv, -layer));
+  return texture(uTexArray, vec3(uv, layer));
+}`;
 
 const TEX_BASE = "/assets/objects/tex";
 
@@ -52,7 +49,10 @@ export interface Part2AtlasStats {
 export class Part2TextureArray {
   readonly tileSize: number;
   readonly maxLayers: number;
-  readonly texture: THREE.DataArrayTexture;
+  readonly texture: THREE.DataArrayTexture | THREE.CompressedArrayTexture;
+  readonly styles: SurfaceTable;
+  private pending: SlotEntry[] = [];
+  private requests = 0;
   private readonly data: Uint8Array;
   private readonly layerStride: number;
 
@@ -72,33 +72,45 @@ export class Part2TextureArray {
   /** Alpha-tested depth material so cutout jalis/foliage cast accurate shadows */
   readonly cutoutDepthMaterial: THREE.MeshDepthMaterial;
 
-  constructor(tileSize = 64, maxLayers = 512, anisotropy = 4) {
+  constructor(
+    tileSize = 64,
+    maxLayers = 512,
+    anisotropy = 4,
+    private readonly packed?: PackedCity,
+  ) {
+    this.styles = new SurfaceTable(packed);
+    const arrays = packed?.arrays;
     this.tileSize = tileSize;
     // Layer 0 is reserved white; clamp to WebGL2 safe range
-    this.maxLayers = Math.max(16, Math.min(1024, maxLayers));
+    this.maxLayers = arrays?.slots.size ?? Math.max(16, Math.min(1024, maxLayers));
     this.layerStride = tileSize * tileSize * 4;
-    this.data = new Uint8Array(this.layerStride * this.maxLayers);
+    this.data = new Uint8Array(arrays ? 0 : this.layerStride * this.maxLayers);
+    if (arrays) {
+      this.texture = arrays.regular;
+      this.loadedCount = arrays.slots.size;
+      this.setAnisotropy(anisotropy);
+    } else {
+      // Fill layer 0 and initial layers with solid white so loading textures never flash black
+      this.data.fill(255);
 
-    // Fill layer 0 and initial layers with solid white so loading textures never flash black
-    this.data.fill(255);
+      // Populate free stack (1 .. maxLayers-1) in reverse so pop() yields 1, 2, 3...
+      for (let l = this.maxLayers - 1; l >= 1; l--) {
+        this.freeLayers.push(l);
+      }
 
-    // Populate free stack (1 .. maxLayers-1) in reverse so pop() yields 1, 2, 3...
-    for (let l = this.maxLayers - 1; l >= 1; l--) {
-      this.freeLayers.push(l);
+      const tex = new THREE.DataArrayTexture(this.data, tileSize, tileSize, this.maxLayers);
+      tex.format = THREE.RGBAFormat;
+      tex.type = THREE.UnsignedByteType;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      tex.anisotropy = anisotropy;
+      tex.needsUpdate = true;
+      this.texture = tex;
     }
-
-    const tex = new THREE.DataArrayTexture(this.data, tileSize, tileSize, this.maxLayers);
-    tex.format = THREE.RGBAFormat;
-    tex.type = THREE.UnsignedByteType;
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-    tex.minFilter = THREE.LinearMipmapLinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    tex.generateMipmaps = true;
-    tex.anisotropy = anisotropy;
-    tex.needsUpdate = true;
-    this.texture = tex;
 
     this.materials = {
       opaque: this.createUberMaterial("opaque"),
@@ -112,6 +124,7 @@ export class Part2TextureArray {
     const clamped = Math.max(1, Math.min(16, aniso));
     if (this.texture.anisotropy !== clamped) {
       this.texture.anisotropy = clamped;
+      if (this.packed?.arrays) this.packed.arrays.large.anisotropy = clamped;
     }
   }
 
@@ -120,7 +133,7 @@ export class Part2TextureArray {
       color: 0xffffff,
       roughness: 1.0,
       metalness: 1.0,
-      vertexColors: true,
+      vertexColors: false,
     });
 
     if (bucket === "cutout") {
@@ -136,56 +149,40 @@ export class Part2TextureArray {
     const texArray = this.texture;
     const isTransparent = bucket === "transparent";
     const enableMicroNormal = bucket !== "transparent";
-    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v3`;
+    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v4`;
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uTexArray = { value: texArray };
+      shader.uniforms.uLarge = { value: this.packed?.arrays?.large ?? texArray };
+      shader.uniforms.uStyle = { value: this.styles.texture };
 
       shader.vertexShader = shader.vertexShader
         .replace(
           "#include <common>",
           `#include <common>
-attribute vec4 aPbr;
-attribute vec3 aEmissive;
-attribute float aVarMask;
+${styleVertex}
 varying vec4 vPbr;
 varying vec3 vEmissive;
+varying vec3 vSurfaceColor;
 varying vec2 vAtlasUv;`,
         )
         .replace(
-          "#include <begin_vertex>",
-          `#include <begin_vertex>
-vPbr = aPbr;
-vEmissive = aEmissive;
-vAtlasUv = uv;`,
-        )
-        .replace(
           "#include <color_vertex>",
-          `#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR ) || defined( USE_BATCHING_COLOR )
-  vColor = vec4( 1.0 );
-#endif
-#ifdef USE_COLOR_ALPHA
-  vColor *= color;
-#elif defined( USE_COLOR )
-  vColor.rgb *= color;
-#endif
-#ifdef USE_INSTANCING_COLOR
-  vColor.rgb *= instanceColor.rgb;
-#endif
+          `vec4 baseTint = surface(0);
+vSurfaceColor = baseTint.rgb;
 #ifdef USE_BATCHING_COLOR
-  if ( aVarMask > 0.5 ) {
-    vColor *= getBatchingColor( getIndirectIndex( gl_DrawID ) );
-  }
-#endif`,
+  if (baseTint.a > 0.5) vSurfaceColor *= getBatchingColor(getIndirectIndex(gl_DrawID)).rgb;
+#endif
+vPbr = surface(1);
+vEmissive = surface(2).rgb;
+vAtlasUv = uv;`,
         );
 
-      const opacityChunk = isTransparent
-        ? `diffuseColor.a *= clamp(vPbr.w, 0.05, 1.0);`
-        : "";
+      const opacityChunk = isTransparent ? `diffuseColor.a *= clamp(vPbr.w, 0.05, 1.0);` : "";
 
       const microNormalChunk = enableMicroNormal
-        ? `if (vPbr.z > 0.5 && p2TexLuma >= 0.0) {
+        ? `if (abs(vPbr.z) > 0.5 && p2TexLuma >= 0.0) {
   float p2ViewDist = length(vViewPosition);
-  float p2BumpFade = smoothstep(160.0, 18.0, p2ViewDist) * (1.0 - metalnessFactor * 0.8);
+  float p2BumpFade = (1.0 - smoothstep(18.0, 160.0, p2ViewDist)) * (1.0 - metalnessFactor * 0.8);
   if (p2BumpFade > 0.01) {
     vec3 p2dPosX = dFdx(vViewPosition);
     vec3 p2dPosY = dFdy(vViewPosition);
@@ -207,17 +204,19 @@ vAtlasUv = uv;`,
         .replace(
           "#include <common>",
           `#include <common>
-uniform highp sampler2DArray uTexArray;
+${sampleArray}
+varying vec3 vSurfaceColor;
 varying vec4 vPbr;
 varying vec3 vEmissive;
 varying vec2 vAtlasUv;`,
         )
+        .replace("#include <color_fragment>", "diffuseColor.rgb *= vSurfaceColor;")
         .replace(
           "#include <map_fragment>",
           `#include <map_fragment>
 float p2TexLuma = -1.0;
-if (vPbr.z > 0.5) {
-  vec4 p2Sample = texture(uTexArray, vec3(vAtlasUv, floor(vPbr.z + 0.5)));
+if (abs(vPbr.z) > 0.5) {
+  vec4 p2Sample = sampleLayer(vPbr.z, vAtlasUv);
   diffuseColor *= p2Sample;
   p2TexLuma = dot(p2Sample.rgb, vec3(0.299, 0.587, 0.114));
 }
@@ -254,35 +253,37 @@ totalEmissiveRadiance += vEmissive;`,
       side: THREE.DoubleSide,
     });
     const texArray = this.texture;
-    mat.customProgramCacheKey = () => "part2-cutout-depth-v3";
+    mat.customProgramCacheKey = () => "part2-cutout-depth-v4";
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uTexArray = { value: texArray };
+      shader.uniforms.uLarge = { value: this.packed?.arrays?.large ?? texArray };
+      shader.uniforms.uStyle = { value: this.styles.texture };
       shader.vertexShader = shader.vertexShader
         .replace(
           "#include <common>",
           `#include <common>
-attribute vec4 aPbr;
+${styleVertex}
 varying float vTexLayer;
 varying vec2 vAtlasUv;`,
         )
         .replace(
           "#include <begin_vertex>",
           `#include <begin_vertex>
-vTexLayer = aPbr.z;
+vTexLayer = surface(1).z;
 vAtlasUv = uv;`,
         );
       shader.fragmentShader = shader.fragmentShader
         .replace(
           "#include <common>",
           `#include <common>
-uniform highp sampler2DArray uTexArray;
+${sampleArray}
 varying float vTexLayer;
 varying vec2 vAtlasUv;`,
         )
         .replace(
           "#include <alphatest_fragment>",
-          `if (vTexLayer > 0.5) {
-  float p2Alpha = texture(uTexArray, vec3(vAtlasUv, floor(vTexLayer + 0.5))).a;
+          `if (abs(vTexLayer) > 0.5) {
+  float p2Alpha = sampleLayer(vTexLayer, vAtlasUv).a;
   if (p2Alpha < 0.45) discard;
 }
 #include <alphatest_fragment>`,
@@ -297,11 +298,13 @@ varying vec2 vAtlasUv;`,
    * Returns 0 if the atlas is completely full of pinned active textures.
    */
   acquireLayer(texId: string, retain = false): number {
+    if (this.packed?.arrays) return this.packed.arrays.slots.get(texId) ?? 0;
     const existing = this.slots.get(texId);
     if (existing) {
       this.slots.delete(texId);
       this.slots.set(texId, existing);
       if (retain) existing.refCount++;
+      if (existing.loaded) this.styles.setLayer(texId, existing.layer);
       return existing.layer;
     }
 
@@ -312,6 +315,7 @@ varying vec2 vAtlasUv;`,
           layer = entry.layer;
           if (entry.loaded) this.loadedCount = Math.max(0, this.loadedCount - 1);
           this.slots.delete(k);
+          this.styles.setLayer(k, 0);
           this.evictions++;
           break;
         }
@@ -332,7 +336,8 @@ varying vec2 vAtlasUv;`,
       loaded: false,
     };
     this.slots.set(texId, entry);
-    this.loadTextureIntoLayer(texId, entry);
+    this.pending.push(entry);
+    this.pump();
     return layer;
   }
 
@@ -353,11 +358,22 @@ varying vec2 vAtlasUv;`,
     return this.ctx2d;
   }
 
+  private pump() {
+    while (!this.disposed && this.requests < 10 && this.pending.length) {
+      const entry = this.pending.shift()!;
+      if (entry !== this.slots.get(entry.texId)) continue;
+      this.requests++;
+      this.loadTextureIntoLayer(entry.texId, entry);
+    }
+  }
+
   private loadTextureIntoLayer(texId: string, entry: SlotEntry): void {
     if (this.disposed || typeof Image === "undefined") return;
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => {
+      this.requests--;
+      this.pump();
       if (this.disposed) return;
       if (this.slots.get(texId) !== entry) return;
       const ctx = this.getCanvasCtx();
@@ -375,9 +391,12 @@ varying vec2 vAtlasUv;`,
         entry.loaded = true;
         this.loadedCount++;
       }
+      this.styles.setLayer(texId, entry.layer);
       this.markLayerDirty(entry.layer);
     };
     img.onerror = () => {
+      this.requests--;
+      this.pump();
       // Missing texture silently retains white fallback in its layer
     };
     img.src = `${TEX_BASE}/${texId}.png`;
@@ -397,6 +416,7 @@ varying vec2 vAtlasUv;`,
    * (`DataArrayTexture.addLayerUpdate`), avoiding full-array re-uploads.
    */
   flushNow(): void {
+    this.styles.flush();
     if (this.disposed || this.dirtyLayers.size === 0) return;
     const tex = this.texture as THREE.DataArrayTexture & {
       addLayerUpdate?: (layerIndex: number) => void;
@@ -412,11 +432,11 @@ varying vec2 vAtlasUv;`,
 
   stats(): Part2AtlasStats {
     // RGBA8 + 1.33x mipmap pyramid overhead
-    const bytes = this.layerStride * this.maxLayers * 1.333;
+    const bytes = this.packed?.arrays?.bytes ?? this.layerStride * this.maxLayers * 1.333;
     return {
       tileSize: this.tileSize,
       maxLayers: this.maxLayers,
-      usedLayers: this.slots.size,
+      usedLayers: this.packed?.arrays?.slots.size ?? this.slots.size,
       loadedLayers: this.loadedCount,
       evictions: this.evictions,
       vramMb: Math.round((bytes / (1024 * 1024)) * 10) / 10,
@@ -433,7 +453,9 @@ varying vec2 vAtlasUv;`,
     this.dirtyLayers.clear();
     this.slots.clear();
     this.freeLayers.length = 0;
-    this.texture.dispose();
+    this.pending.length = 0;
+    if (!this.packed?.arrays) this.texture.dispose();
+    this.styles.texture.dispose();
     this.materials.opaque.dispose();
     this.materials.cutout.dispose();
     this.materials.transparent.dispose();

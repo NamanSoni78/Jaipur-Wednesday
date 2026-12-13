@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { BatchVisibility } from "./batchVisibility";
 import {
   loadKernel,
   requestAsset,
@@ -204,6 +205,7 @@ export class PackedCity {
   private readonly worker: Worker;
   private catalog: PackedRecipe[] = [];
   arrays?: TextureArrays;
+  visibility?: BatchVisibility;
   pageBytes = 0;
   lastWasmMs = 0;
   totalWasmMs = 0;
@@ -229,8 +231,8 @@ export class PackedCity {
       if (data.error) pending.reject(new Error(data.error));
       else pending.resolve(data);
     };
-    this.worker.onerror = () => this.dispose();
-    this.worker.onmessageerror = () => this.dispose();
+    this.worker.onerror = () => this.stop();
+    this.worker.onmessageerror = () => this.stop();
   }
 
   static async open(
@@ -260,6 +262,7 @@ export class PackedCity {
         }),
       ]);
       city.arrays = arrays;
+      city.visibility = new BatchVisibility(new kernel.Visibility());
       city.catalog = JSON.parse(new TextDecoder().decode(kernel.decode_catalog(data, packs.generation)));
       if (city.catalog.length !== packs.recipes) throw Error("Catalog count mismatch");
       for (const [i, r] of city.catalog.entries()) {
@@ -330,7 +333,7 @@ export class PackedCity {
     return out;
   }
 
-  dispose() {
+  private stop() {
     if (this.closed) return;
     this.closed = true;
     this.worker.terminate();
@@ -340,6 +343,13 @@ export class PackedCity {
     }
     this.pending.clear();
     this.geometryRequests.clear();
+  }
+
+  dispose() {
+    this.stop();
+    this.visibility?.dispose();
+    this.arrays?.regular.dispose();
+    this.arrays?.large.dispose();
     this.recipes.clear();
     this.indices.clear();
     this.catalog = [];

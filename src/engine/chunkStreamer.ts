@@ -34,6 +34,7 @@ import type {
 } from "./types";
 import type { MaterialLibrary } from "./materials";
 import type { WaterSystem } from "./water";
+import type { PackedCity } from "../game/objects/packedCity";
 import type { Heightfield } from "./heightfield";
 import { resolveUrl } from "./manifest";
 import {
@@ -47,12 +48,10 @@ import {
 const R1_MAX_M = 580;
 const R2_MAX_M = 1250;
 const R1_MIN_M = 290; // guarantees camera's own chunk (center <= 283 m) is always R1
-/** adaptive upload thresholds (W13): 0 uploads on heavy frames with a small
- * backlog; W16/PERF-A: fast-frame backlog drains are additionally bounded by
+/** Adaptive upload thresholds: fast-frame backlog drains are additionally bounded by
  * the hard wall-clock budget below, not by a fixed chunk count */
 const UPLOAD_BACKLOG_THRESHOLD = 6;
 const FAST_FRAME_MS = 12;
-const SLOW_FRAME_MS = 24;
 const BUILD_SAMPLE_WINDOW = 64;
 /** chunk-center distance past R3 before we tear a chunk down */
 const DISPOSE_MARGIN_M = 150;
@@ -245,6 +244,7 @@ export class ChunkStreamer {
     renderDistanceM: number,
     cb: StreamerCallbacks,
     part2Quality?: Partial<Part2QualityConfig>,
+    packed?: PackedCity,
   ) {
     this.scene = scene;
     this.manifest = manifest;
@@ -295,7 +295,7 @@ export class ChunkStreamer {
 
     // P2 (SPEC §9): init() fetches /world/part2/zones.json once — an absent
     // index resolves immediately (zero behavior change when no zones exist).
-    this.part2 = new Part2Loader((layer) => this.layerVisible(layer), part2Quality);
+    this.part2 = new Part2Loader((layer) => this.layerVisible(layer), part2Quality, packed);
     void this.part2
       .init()
       .catch(() => undefined)
@@ -340,8 +340,7 @@ export class ChunkStreamer {
 
   /**
    * Adaptive frame-time-aware geometry upload drain (W13, hardened W16/PERF-A):
-   * - lastFrameMs > 24 ms and queue <= 6 -> 0 uploads (avoid stacking a hitch)
-   * - otherwise at least 1 upload per frame (safety valve prevents starvation)
+   * - keep draining even when every frame exceeds 24 ms (iGPU, software GL)
    * - W16: beyond the first upload, the drain is bounded by a hard wall-clock
    *   budget (UPLOAD_TIME_BUDGET_MS) plus a per-frame cap instead of a fixed
    *   chunk count, so a burst of worker completions can never stack enough
@@ -352,12 +351,14 @@ export class ChunkStreamer {
   processUploads(lastFrameMs = 16.6): number {
     const start = performance.now();
     const depth = this.uploadQueue.length;
+    // A long frame coincident with streaming, independently of the cause.
+    if (lastFrameMs > 100 && (depth || this.part2.debug.uploadQueueDepth || this.part2.debug.pendingBuilds)) {
+      this.streamHitches++;
+    }
     let uploaded = 0;
     if (depth > 0) {
       let allowed = 1; // W13 safety valve: exactly one upload
-      if (lastFrameMs > SLOW_FRAME_MS && depth <= UPLOAD_BACKLOG_THRESHOLD) {
-        allowed = 0; // heavy frame + small backlog: add no upload cost at all
-      } else if (lastFrameMs < FAST_FRAME_MS && depth > UPLOAD_BACKLOG_THRESHOLD) {
+      if (lastFrameMs < FAST_FRAME_MS && depth > UPLOAD_BACKLOG_THRESHOLD) {
         allowed = MAX_UPLOADS_PER_FRAME; // fast frame + backlog: drain within budget
       }
       while (uploaded < allowed && this.uploadQueue.length > 0) {
@@ -375,7 +376,6 @@ export class ChunkStreamer {
         if (data.ring === 1) this.ring1Dirty = true;
         uploaded++;
       }
-      if (uploaded > 1) this.streamHitches++;
     }
     // W31: drain Part-2 BatchedMesh uploads inside the SAME 5 ms wall-clock budget
     const spent = performance.now() - start;
@@ -448,6 +448,8 @@ export class ChunkStreamer {
       if (rec.group) this.applyLayerVisibility(rec.group);
     }
   }
+
+  get deliveryStats() { return this.part2.debug; }
 
   getStats(): StreamerStats {
     let r1 = 0;
@@ -896,6 +898,7 @@ export class ChunkStreamer {
     const roofs = sup?.buildings
       ? null
       : this.makeMesh(d.roofs, this.materials.roofs, "buildings", castShadows, true);
+    if (buildings || roofs) this.materials.useLegacy("buildings");
     if (roofs) {
       roofs.userData.layerKey = "roofs";
       group.add(roofs);
@@ -904,7 +907,10 @@ export class ChunkStreamer {
     const roads = sup?.roads
       ? null
       : this.makeMesh(d.roads, this.materials.roads, "roads", false, true);
-    if (roads) group.add(roads);
+    if (roads) {
+      this.materials.useLegacy("roads");
+      group.add(roads);
+    }
 
     if (d.water) {
       const waterGeo = this.toGeometry(d.water);
@@ -1039,9 +1045,9 @@ export class ChunkStreamer {
     // their instance buffers while the shared cached geometries survive.
     // Resolves as a microtask when prefetched, after the fetch otherwise
     // (progressive zone load); a chunk streamed out mid-fetch attaches nothing.
-    if (sup || this.part2.hasContentFor(d.i, d.j)) void this.part2.attachChunkGroup(group, d.i, d.j, d.ring);
-
-    if (group.children.length === 0) return null;
+    if (sup || this.part2.hasContentFor(d.i, d.j)) {
+      void this.part2.attachChunkGroup(group, d.i, d.j, d.ring);
+    } else if (group.children.length === 0) return null;
     return group;
   }
 

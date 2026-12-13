@@ -381,6 +381,7 @@ export interface DrawCallsByLayer {
 }
 
 export interface HudStats {
+  perf?: import("./performance").FrameMetrics;
   fps: number;
   drawCalls: number;
   triangles: number;

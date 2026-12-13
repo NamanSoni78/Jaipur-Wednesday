@@ -22,6 +22,7 @@ export interface MaterialLibrary {
   chhatri: THREE.MeshStandardMaterial;
   waterNormal: THREE.Texture | null;
   textures: THREE.Texture[];
+  useLegacy: (layer: "buildings" | "roads") => void;
   setWindowGlow: (intensity: number) => void;
   setBulbGlow: (intensity: number) => void;
   dispose: () => void;
@@ -147,46 +148,60 @@ export async function createMaterialLibrary(
     });
   };
 
-  const facadeAlbedo = await load(atlas.facades.images.albedo, true);
-  const facadeNormal = await load(atlas.facades.images.normal, false);
-  const facadeRough = await load(atlas.facades.images.rough, false);
-  const facadeEmissive = await load(atlas.facades.images.emissive, true);
-  const roofAlbedo = await load(atlas.roofs.images.albedo, true);
-  const roofNormal = await load(atlas.roofs.images.normal, false);
-  const roadAlbedo = await load(atlas.roads.images.albedo, true);
-  const roadNormal = await load(atlas.roads.images.normal, false);
-  const groundAlbedo = await load(atlas.ground.images.albedo, true);
-  const groundNormal = await load(atlas.ground.images.normal, false);
-  const waterNormal = await load(atlas.water.normal, false, true);
+  const [groundAlbedo, groundNormal, waterNormal] = await Promise.all([
+    load(atlas.ground.images.albedo, true),
+    load(atlas.ground.images.normal, false),
+    load(atlas.water.normal, false, true),
+  ]);
+  let closed = false;
+  const requested = new Set<string>();
+  // At V0.20 all owned chunks suppress the legacy facade, roof and road
+  // meshes. Only pay for those large atlases when a fallback layer is used.
+  function bind(mat: THREE.MeshStandardMaterial, slot: "map" | "normalMap" | "roughnessMap" | "emissiveMap",
+    path: string | undefined) {
+    void load(path, slot === "map" || slot === "emissiveMap").then(tex => {
+      if (!tex) return;
+      if (closed) { tex.dispose(); return; }
+      mat[slot] = tex;
+      mat.needsUpdate = true;
+    }).catch(e => console.warn("[legacy atlas]", e));
+  }
+  function useLegacy(layer: "buildings" | "roads") {
+    if (requested.has(layer)) return;
+    requested.add(layer);
+    if (layer === "roads") {
+      bind(roads, "map", atlas.roads.images.albedo);
+      bind(roads, "normalMap", atlas.roads.images.normal);
+      return;
+    }
+    bind(buildings, "map", atlas.facades.images.albedo);
+    bind(buildings, "normalMap", atlas.facades.images.normal);
+    bind(buildings, "roughnessMap", atlas.facades.images.rough);
+    bind(buildings, "emissiveMap", atlas.facades.images.emissive);
+    bind(roofs, "map", atlas.roofs.images.albedo);
+    bind(roofs, "normalMap", atlas.roofs.images.normal);
+  }
 
   const buildings = new THREE.MeshStandardMaterial({
     name: "buildings",
-    map: facadeAlbedo ?? undefined,
-    normalMap: facadeNormal ?? undefined,
-    roughnessMap: facadeRough ?? undefined,
-    emissiveMap: facadeEmissive ?? undefined,
     emissive: new THREE.Color(0xffffff),
     emissiveIntensity: 0.45,
     vertexColors: true,
     roughness: 1.0,
     metalness: 0.0,
   });
-  if (buildings.normalMap) buildings.normalScale.set(1.45, 1.45);
+  buildings.normalScale.set(1.45, 1.45);
 
   const roofs = new THREE.MeshStandardMaterial({
     name: "roofs",
-    map: roofAlbedo ?? undefined,
-    normalMap: roofNormal ?? undefined,
     vertexColors: true,
     roughness: 0.95,
     metalness: 0.0,
   });
-  if (roofs.normalMap) roofs.normalScale.set(1.1, 1.1);
+  roofs.normalScale.set(1.1, 1.1);
 
   const roads = new THREE.MeshStandardMaterial({
     name: "roads",
-    map: roadAlbedo ?? undefined,
-    normalMap: roadNormal ?? undefined,
     vertexColors: true,
     roughness: 0.86,
     metalness: 0.0,
@@ -194,7 +209,7 @@ export async function createMaterialLibrary(
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2,
   });
-  if (roads.normalMap) roads.normalScale.set(1.2, 1.2);
+  roads.normalScale.set(1.2, 1.2);
   attachTerrainMicroDetail(roads, true);
 
   const ground = new THREE.MeshStandardMaterial({
@@ -259,6 +274,7 @@ export async function createMaterialLibrary(
     chhatri,
     waterNormal,
     textures,
+    useLegacy,
     setWindowGlow: (intensity: number) => {
       buildings.emissiveIntensity = intensity;
     },
@@ -266,6 +282,7 @@ export async function createMaterialLibrary(
       bulb.emissiveIntensity = BULB_BASE + intensity;
     },
     dispose: () => {
+      closed = true;
       buildings.dispose();
       roofs.dispose();
       roads.dispose();

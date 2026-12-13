@@ -42,7 +42,13 @@ export async function getDelivery(): Promise<Delivery> {
 export async function requestAsset(name: string, generation: number): Promise<Uint8Array> {
   const response = await fetch("/jw/" + name + ".jw?g=" + generation, { signal: AbortSignal.timeout(20000) });
   if (response.status !== 200) throw Error("Unavailable delivery pack " + name);
-  return new Uint8Array(await response.arrayBuffer());
+  // App Route responses may drop Content-Encoding in production. Transport
+  // .jw.gz as a gzip file explicitly and stream its inflated JWPK payload.
+  if (!response.body) throw Error("Empty delivery pack " + name);
+  const body = response.headers.get("content-type")?.startsWith("application/gzip")
+    ? response.body.pipeThrough(new DecompressionStream("gzip"))
+    : response.body;
+  return new Uint8Array(await new Response(body).arrayBuffer());
 }
 
 async function initKernel() {
