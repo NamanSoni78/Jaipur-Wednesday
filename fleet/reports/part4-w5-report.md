@@ -209,3 +209,18 @@ Following a fresh visual audit of 8 additional assets in `/objectlab`, 6 high-im
 
 - **Vision ledger total**: **923 inspected frames** (100% of 296 recipes covered, every FAIL closed by a verified PASS).
 - **Curated QA evidence**: **50 PNGs** in `research/qa/part4-w5/` (all ≤200 KB), refreshed with all 6 Pass-6 hero AFTER renders.
+## 13. Pass-7: Sacred, Mithai, Jewelry, Terrarium & Heritage Arbor/Balcony Overhaul
+
+Following a visual audit of 8 more catalog assets in `/objectlab`, 6 remaining low-detail props were rebuilt into rich, story-driven Jaipur assets, LODs regenerated (`build_lods.py`), and re-verified via native vision across night, golden hour, and day lighting:
+
+| Asset ID | BEFORE Defect (Native Vision) | Pass-7 GTA-6 Rebuild | AFTER Verdict |
+| --- | --- | --- | --- |
+| `glass.func.temple.box.a` | Empty dark wooden box with glass panes (`w5-0935.png`) | 25-part teak wall shrine with stepped altar plinth, sculpted brass murti + aureole arch, lit brass oil *diya*, marigold petals, hanging brass *ghanti* bell, and warm overhead LED bar | **PASS** (`w5-0941.png`) |
+| `glass.showcase.bakery.countertop.a` | Only 3 plain colored rectangular slabs on trays (`w5-0936.png`) | 56-part sloped glass countertop vitrine with warm LED light bar, 5 frosted pastries with cherry toppers on upper glass shelf, 9 pistachio *kaju barfi* squares, 6 *motichoor laddoos*, and 4 golden *samosas* on steel trays | **PASS** (`w5-0942.png`) |
+| `glass.showcase.jewelry.pedestal.a` | Two bare dark-red boxes + one tiny brown block (`w5-0937.png`) | 32-part veined marble pedestal with stepped crimson velvet display riser, pendant stand, gold-trimmed earring & ring cushions, and warm top LED light bar | **PASS** (`w5-0943.png`) |
+| `glass.showcase.terrarium.wardian.a` | Two solid green blocks + one grey block (`w5-0938.png`) | 21-part gabled Wardian glass terrarium with layered soil bed, moss stone, and lush foliage + purple-blossom plants | **PASS** (`w5-0944.png`) |
+| `stairs_balconies.pergolas.arbor.sandstone_bench_220` | Plain 4-post rectangular frame + bare flat bench (`w5-0939.png`) | 26-part heritage arbor with carved sandstone plinths & brackets, slatted teak rafters, hanging glowing brass lantern, cushioned bench, and cascading bougainvillea vines | **PASS** (`w5-0945.png`) |
+| `stairs_balconies.balconies.livedin.cooler_clothes_300` | Single flat rectangle on clothesline, bare cooler (`w5-0940.png`) | 50-part lived-in balcony with louvered desert cooler, laundry bucket & mug, terracotta marigold pots, and multi-garment clothesline (kurta, striped saree, dupatta, towel with red clothespins) | **PASS** (`w5-0946.png`) |
+
+- **Vision ledger total**: **935 inspected frames** (100% of 296 recipes covered, every FAIL closed by a verified PASS).
+- **Curated QA evidence**: **50 PNGs** in `research/qa/part4-w5/` (all ≤105 KB), refreshed with all 6 Pass-7 AFTER renders (`w5-0941.png`–`w5-0946.png`).
