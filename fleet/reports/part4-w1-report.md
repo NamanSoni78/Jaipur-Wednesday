@@ -338,3 +338,27 @@ Following the V6 showcase review, a targeted V7 material and texture pass elimin
 3. **Vision Verification & Gates**:
    - Captured and personally inspected **18/18 V7 ObjectLab showcase renders** (`research/qa/part4-w1/v7_*.png`, all `<= 200 KB`), logging **18 new PASS entries** in `fleet/part4/w1/vision-ledger.jsonl` (**1018 total inspected frames**).
    - All 4 verification gates pass: `objects:qa` (`348 recipes — PASS (0 errors), 0 warning(s)`), `tex:qa` (`36 files, 0 errors`), `tsc --noEmit` (0 errors), `npm run build` (clean).
+
+---
+
+## 15. V8 True GTA-6 PBR Luminance & Hero Hardware Overhaul (2026-12-13)
+
+### Root-Cause Audit (Why Metals, Brass, Shutters & Teak Still Looked Dark/Orange in V7)
+A full luminance audit of all 36 `walls_gates` textures revealed Three.js sRGB double-multiplication (`finalColor = material.color × texture.color` in linear space):
+- Low-luminance base textures (`metal_sheet_painted_a.png` at 43.7%, `shutter_slats_a.png` at 46.6%, `wood_carved_haveli_a.png` at 29.4%, `wood_gate_aged_a.png` at 33.7%) multiplied by dark swatches crushed linear reflectance below 5%, flattening forged steel and teak details into black.
+- Gold-on-gold multiplication (`metal_brass_aged_a.png` × `#eec864`) crushed the blue channel, shifting antique Jaipur brass into dark reddish-copper.
+- Rolling shutter hood boxes previously referenced `samples/paint_worn_a`, producing dark blotches above bright corrugated slats.
+
+### V8 Fixes Shipped
+1. **8 High-Key `128×128` PBR Textures Regenerated** (`public/assets/objects/tex/walls_gates/`):
+   - `metal_sheet_painted_a.png`: lifted to ~78–84% hammered/brushed forged iron with subtle rust flecks so variant tinting preserves full metallic form.
+   - `metal_brass_aged_a.png`: high-key champagne antique Jaipur brass with lathe-brushed sheen — eliminates copper/orange shift.
+   - `shutter_slats_a.png`: bright corrugated galvanized bazaar slats with sunlit crests, crisp shadow troughs, roller-rub streaks, and bottom Jaipur dust/rust.
+   - `wood_carved_haveli_a.png` & `wood_gate_aged_a.png`: lifted ~54–62% sun-warmed Rajasthan Burma teak planks with straight vertical fibers and plank seams.
+   - `plaster_pink_fresh_a.png`, `concrete_seepage_base_a.png`, `sandstone_buff_a.png`: upgraded hand-troweled *geru* plaster, rising monsoon damp + salt efflorescence tide-line, and hand-dressed Aravalli sandstone strata.
+2. **145 / 348 Recipes PBR-Recalibrated & Hero Gates Detailed** (`public/assets/objects/catalog/walls_gates/`):
+   - Recalibrated brass (`#f4d878`, `metalness: 0.42`, `roughness: 0.24`), galvanized shutters (`#e2e8ee`, `metalness: 0.38`, `roughness: 0.32`, hood boxes switched to `walls_gates/metal_sheet_painted_a`), forged gunmetal steel (`#8894a2`, `metalness: 0.36`, `roughness: 0.36`), and oiled Burma teak (`roughness: 0.50`).
+   - Added sculpted forged barrel hinges, central brass Surya sunburst medallion, brass kick-panel rosettes, and crown lotus finials to `walls_gates.gate.steel_double_jaali.hero_haveli_420` & `hero_palace_480`.
+3. **18 / 18 V8 ObjectLab Renders Visually Verified**:
+   - All 18 renders (`research/qa/part4-w1/v8_*.png`, all ≤ 200 KB) personally inspected via native vision across Day, Golden Hour, and Night — **18/18 PASS**.
+   - Vision ledger total: **1036** entries (`fleet/part4/w1/vision-ledger.jsonl`).
