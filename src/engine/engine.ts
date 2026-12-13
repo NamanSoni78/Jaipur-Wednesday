@@ -27,6 +27,7 @@ import {
 } from "./types";
 import { loadWorldFiles, resolveUrl, worldToLatLon } from "./manifest";
 import { createFrameMeter } from "./performance";
+import { ResolutionGovernor } from "./resolution";
 import { getDelivery } from "@/wasm/runtime";
 import { PackedCity } from "../game/objects/packedCity";
 import { part2Settings } from "../game/objects/part2Loader";
@@ -608,7 +609,8 @@ export async function createEngine(
       ? urlTierRaw
       : settings.qualityTier;
   const activeTierCfg = initialTier ? QUALITY_TIERS[initialTier] : undefined;
-  if (activeTierCfg) {
+  // Reapplying a persisted tier would silently discard the user's sliders.
+  if (activeTierCfg && initialTier === urlTierRaw) {
     settings.qualityTier = activeTierCfg.id;
     settings.renderDistance = activeTierCfg.renderDistance;
     settings.pixelRatio = activeTierCfg.pixelRatio;
@@ -639,6 +641,7 @@ export async function createEngine(
   let labPitchDeg: number | undefined;
   if (typeof window !== "undefined" && window.location.search) {
     const wq = new URLSearchParams(window.location.search);
+    if (wq.has("drs") || labPixelRatio !== undefined) settings.dynamicResolution = wq.get("drs") === "1";
     const wMode = wq.get("weather");
     if (wMode === "clear" || wMode === "monsoon" || wMode === "kite_festival") {
       sky.setAtmosphereMode(wMode);
@@ -659,6 +662,13 @@ export async function createEngine(
 
   /* ---------------- W34 tiered shadow calibration ---------------- */
   sky.setShadowMapSize(settings.shadowMapSize);
+  const shadowExtent = (half: number) => {
+    const shadowCamera = sky.sun.shadow.camera;
+    shadowCamera.left = shadowCamera.bottom = -half;
+    shadowCamera.right = shadowCamera.top = half;
+    shadowCamera.updateProjectionMatrix();
+  };
+  if (activeTierCfg) shadowExtent(activeTierCfg.shadowBoxHalfM);
 
   /* ---------------- W34 stratified night-city light rig ---------------- */
   const nightLights: NightLightRig = createNightLightRig(
@@ -714,7 +724,8 @@ export async function createEngine(
     h: Math.max(2, canvas.clientHeight || window.innerHeight),
   });
   const { w: sw, h: sh } = size();
-  const pixelRatio = labPixelRatio ?? settings.pixelRatio;
+  const resolution = new ResolutionGovernor();
+  let pixelRatio = labPixelRatio ?? settings.pixelRatio;
   renderer.setPixelRatio(pixelRatio);
   renderer.setSize(sw, sh, false);
   camera.aspect = sw / sh;
@@ -724,6 +735,7 @@ export async function createEngine(
   // so force the requested state explicitly (shadows: sun starts casting)
   // Apply persisted/lab postfx and shadow settings cleanly on boot (W13 lab
   // params + W14 shadow-map-size pass-through)
+  postfx.setTier(activeTierCfg?.id ?? 'high');
   postfx.setAO(settings.ao);
   postfx.setBloom(settings.bloom);
   if (settings.smaa !== undefined) postfx.setSMAA(settings.smaa);
@@ -845,6 +857,7 @@ export async function createEngine(
   let lastStatsT = 0;
   let lastEnvT = 0;
   let readyFired = false;
+  let loadingDeadline = Infinity;
   let lastTimeEmitted = -1;
   let currentLook: LookAnchor = sampleLook(timeOfDay);
   const tmpDir = new THREE.Vector3();
@@ -1044,6 +1057,7 @@ export async function createEngine(
     );
     const stats: HudStats = {
       fps: Math.round(fps),
+      renderScale: resolution.scale,
       drawCalls: info.render.calls,
       triangles: info.render.triangles,
       chunksR1: st.r1,
@@ -1140,7 +1154,7 @@ export async function createEngine(
     fps = fps * 0.92 + (1000 / rawFrameMs) * 0.08;
 
     // camera control: bench > teleport > intro > freecam
-    if (bench.active) {
+    if (bench.active && readyFired) {
       bench.elapsedS += rawFrameMs / 1000;
       bench.frameMsHistory.push(rawFrameMs);
       const theta = (bench.elapsedS / BENCH_DURATION_S) * Math.PI * 2;
@@ -1173,6 +1187,19 @@ export async function createEngine(
     camera.getWorldDirection(tmpDir);
     streamer.update(camera.position, tmpDir, elapsed);
     streamer.processUploads(rawFrameMs);
+    // The DOM loading art covers the entire canvas. Spend the initial
+    // frames assembling the near field instead of drawing an empty city.
+    // Always use wall time for the safety valve, even at very low FPS.
+    if (!readyFired && now >= loadingDeadline) streamer.forceInitialComplete();
+    if (!readyFired) {
+      lastStatsT = now;
+      return;
+    }
+    if (settings.dynamicResolution &&
+        (settings.qualityTier === "high" || settings.qualityTier === "ultra") &&
+        !document.hidden && resolution.sample(rawFrameMs)) {
+      postfx.setPixelRatio(pixelRatio * resolution.scale);
+    }
     packed?.visibility?.update(camera, settings.lodBias ?? 0);
     if (heroesGLB.update(camera, settings.renderDistance, settings.layers.buildings)) shadowR1Pending = true;
 
@@ -1277,11 +1304,6 @@ export async function createEngine(
       emitStats();
     }
 
-    // watchdog: never trap the player on the title screen if a chunk stalls
-    if (!readyFired && elapsed > 30) {
-      readyFired = true;
-      streamer.forceInitialComplete();
-    }
   };
 
   /* ---------------- public surface ---------------- */
@@ -1305,6 +1327,7 @@ export async function createEngine(
       started = true;
       lastT = performance.now();
       lastStatsT = lastT;
+      loadingDeadline = lastT + 30000;
       raf = requestAnimationFrame(frame);
     },
     enter() {
@@ -1345,12 +1368,14 @@ export async function createEngine(
         if (scene.fog instanceof THREE.FogExp2) scene.fog.density = next.fogDensity;
         water.setFog(sky.state.fogColor, next.fogDensity);
       }
-      if (next.pixelRatio !== prev.pixelRatio) {
-        renderer.setPixelRatio(next.pixelRatio);
-        const { w, h } = size();
-        renderer.setSize(w, h, false);
-        postfx.setPixelRatio(next.pixelRatio);
-        postfx.setSize(w, h);
+      if (next.pixelRatio !== prev.pixelRatio || next.qualityTier !== prev.qualityTier ||
+          next.dynamicResolution !== prev.dynamicResolution) {
+        resolution.reset();
+        if (next.pixelRatio !== prev.pixelRatio || next.qualityTier !== prev.qualityTier) {
+          pixelRatio = next.pixelRatio;
+          renderer.setPixelRatio(pixelRatio);
+        }
+        postfx.setPixelRatio(pixelRatio);
       }
       if (next.shadows !== prev.shadows) {
         sky.setShadowsEnabled(next.shadows);
@@ -1381,12 +1406,9 @@ export async function createEngine(
         geoCacheMax: cfg.geoCacheMax,
         anisotropy: cfg.anisotropy,
       });
-      const sb = cfg.shadowBoxHalfM;
-      sky.sun.shadow.camera.left = -sb;
-      sky.sun.shadow.camera.right = sb;
-      sky.sun.shadow.camera.top = sb;
-      sky.sun.shadow.camera.bottom = -sb;
-      sky.sun.shadow.camera.updateProjectionMatrix();
+      shadowExtent(cfg.shadowBoxHalfM);
+      shadowDirty = true;
+      postfx.setTier(tier);
       postfx.setSMAA(cfg.smaa);
       postfx.setGradeEnabled(cfg.grade);
       engine.applySettings({

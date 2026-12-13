@@ -66,6 +66,27 @@ for (const s of SHOTS) {
   });
   page.on("pageerror", (e) => pageErrors.push(String(e).slice(0, 500)));
   page.on("crash", () => pageErrors.push("Renderer crashed"));
+  const heartbeat =
+    process.env.VERBOSE &&
+    setInterval(async () => {
+      try {
+        const info = await page.evaluate(() => {
+          const p = window.__PART2_DEBUG,
+            st = window.__ENGINE_STATS;
+          return [
+            p?.backend,
+            p?.chunksLoaded,
+            p?.activeBatchedMeshes,
+            p?.pendingBuilds,
+            p?.uploadQueueDepth,
+            st?.triangles,
+          ];
+        });
+        console.log("  streaming", s.name, Math.round((Date.now() - started) / 1000), ...info);
+      } catch {
+        /* page closed during diagnostic */
+      }
+    }, 30000);
   try {
     const params = new URLSearchParams(s.q);
     for (const [key, value] of new URLSearchParams(process.env.PARAMS || "")) params.set(key, value);
@@ -93,6 +114,9 @@ for (const s of SHOTS) {
       null,
       { timeout, polling: 300 },
     );
+    await page.addStyleTag({
+      content: ".jw-root > :not(canvas):not(.jw-title), nextjs-portal {visibility:hidden!important}",
+    });
     // Allow the post stack, asynchronous shadow and material passes to render.
     await page.evaluate(
       () =>
@@ -116,6 +140,7 @@ for (const s of SHOTS) {
         part2: p.activeBatchedMeshes,
         materials: p.texAtlasLoaded,
         backend: p.backend,
+        fallbacks: p.fallbacks,
         hitches: st.streamHitches,
         jsHeapMb: st.jsHeapMb,
       };
@@ -127,7 +152,7 @@ for (const s of SHOTS) {
       stats.tris > 0 &&
       stats.part2 > 0 &&
       stats.materials > 0 &&
-      (!process.env.EXPECT_BACKEND || stats.backend === process.env.EXPECT_BACKEND);
+      (!process.env.EXPECT_BACKEND || (stats.backend === process.env.EXPECT_BACKEND && !stats.fallbacks));
     if (!ok) failures++;
     console.log(
       "[" + (ok ? "OK" : "FAIL") + "]",
@@ -143,6 +168,7 @@ for (const s of SHOTS) {
     console.error("[ERROR]", s.name, String(e).slice(0, 500));
     console.log(await page.evaluate(() => [window.__ENGINE_STATS, window.__PART2_DEBUG]).catch(() => null));
   } finally {
+    if (heartbeat) clearInterval(heartbeat);
     if (consoleErrors.length) console.error(consoleErrors.slice(0, 3));
     if (pageErrors.length) console.error(pageErrors.slice(0, 3));
     await ctx.close();

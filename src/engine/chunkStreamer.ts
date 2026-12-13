@@ -193,6 +193,10 @@ export class ChunkStreamer {
   private readonly inFlight = new Map<number, ChunkRec>(); // key -> rec
   private readonly uploadQueue: WorkerDone[] = [];
   private pendingList: ChunkRec[] = [];
+  // Old chunks stay resident until their replacements are ready to draw.
+  private readonly predecessors = new Map<THREE.Group, THREE.Group>();
+  private idleHandle: ReturnType<typeof setTimeout> | undefined;
+  private slowFrame = false;
   private readonly proto = buildPropPrototypes();
 
   /** P2 (PART2-WORLD-SPEC §9): handmade-world runtime. No zones → no-ops. */
@@ -349,6 +353,29 @@ export class ChunkStreamer {
    * Stale/disposed queue entries are skipped without consuming upload budget.
    */
   processUploads(lastFrameMs = 16.6): number {
+    this.slowFrame = lastFrameMs > 40;
+    const uploaded = this.drain(lastFrameMs, UPLOAD_TIME_BUDGET_MS);
+    this.schedulePreparation();
+    return uploaded;
+  }
+
+  // BatchedMesh assembly is CPU work. While the GPU is busy with a long
+  // frame, keep preparing nearby chunks in short, cancellable tasks. The
+  // renderer remains the sole owner of actual WebGL uploads at draw time.
+  private schedulePreparation() {
+    if (this.disposed || this.idleHandle !== undefined || !this.slowFrame || this.speedMps >= 5) return;
+    if (!this.uploadQueue.length && !this.part2.debug.uploadQueueDepth) return;
+    this.idleHandle = setTimeout(this.prepareBetweenFrames, 12);
+  }
+
+  private readonly prepareBetweenFrames = () => {
+    this.idleHandle = undefined;
+    if (this.disposed || !this.slowFrame || this.speedMps >= 5) return;
+    this.drain(0, 3);
+    this.schedulePreparation();
+  };
+
+  private drain(lastFrameMs: number, budget: number) {
     const start = performance.now();
     const depth = this.uploadQueue.length;
     // A long frame coincident with streaming, independently of the cause.
@@ -362,28 +389,37 @@ export class ChunkStreamer {
         allowed = MAX_UPLOADS_PER_FRAME; // fast frame + backlog: drain within budget
       }
       while (uploaded < allowed && this.uploadQueue.length > 0) {
-        if (uploaded > 0 && performance.now() - start > UPLOAD_TIME_BUDGET_MS) break;
+        if (uploaded > 0 && performance.now() - start > budget) break;
         const data = this.uploadQueue.shift();
         if (!data) break;
         const rec = this.chunks.get(this.key(data.i, data.j));
         if (!rec || rec.status === "disposed") continue;
         const group = this.buildGroup(data);
-        if (rec.group) this.disposeGroup(rec.group);
+        if (rec.group) {
+          if (group && group.userData.handmade) {
+            group.visible = false;
+            this.predecessors.set(group, rec.group);
+          } else {
+            this.disposeGroup(rec.group);
+          }
+        }
         rec.group = group;
         rec.builtRing = data.ring;
         if (group) this.scene.add(group);
         rec.status = "ready";
+        if (!group?.userData.handmade) this.noteInitialProgress(rec.key);
         if (data.ring === 1) this.ring1Dirty = true;
         uploaded++;
       }
     }
     // W31: drain Part-2 BatchedMesh uploads inside the SAME 5 ms wall-clock budget
     const spent = performance.now() - start;
-    const p2Budget = Math.max(0, UPLOAD_TIME_BUDGET_MS - spent);
+    const p2Budget = Math.max(0, budget - spent);
     if (p2Budget > 0.3) {
       const p2Attached = this.part2.processUploads(p2Budget, this.prevCamPos.x, this.prevCamPos.z);
       if (p2Attached > 0) this.ring1Dirty = true;
     }
+    this.dispatch();
     return uploaded;
   }
 
@@ -525,7 +561,7 @@ export class ChunkStreamer {
 
   /** safety valve: engine may force the initial set complete (watchdog) */
   forceInitialComplete(): void {
-    if (this.initialPending && this.initialPending.size > 0) {
+    if (!this.initialFired) {
       this.initialPending = null;
       this.fireInitialComplete();
     }
@@ -534,6 +570,7 @@ export class ChunkStreamer {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    if (this.idleHandle !== undefined) clearTimeout(this.idleHandle);
     for (const rec of this.chunks.values()) {
       if (rec.group) this.disposeGroup(rec.group);
       rec.status = "disposed";
@@ -751,8 +788,11 @@ export class ChunkStreamer {
   private dispatch(): void {
     // P2: hold dispatch only until the part2 zone index settles (≤ 4 s
     // timeout inside Part2Loader.init) — after that, streaming always runs
-    if (!this.part2Settled) return;
-    while (this.inFlight.size < this.maxInFlight && this.pendingList.length > 0) {
+    if (this.disposed || !this.part2Settled) return;
+    // Backpressure across both workers, including any ongoing page decodes.
+    // An ultra spawn should never enqueue the entire disk at once.
+    const available = 16 - this.uploadQueue.length - this.part2.debug.pendingBuilds - this.part2.debug.uploadQueueDepth;
+    while (this.inFlight.size < Math.min(this.maxInFlight, available) && this.pendingList.length > 0) {
       const rec = this.pendingList.shift();
       if (!rec) return;
       if (rec.status !== "queued") continue; // stale entry
@@ -791,7 +831,8 @@ export class ChunkStreamer {
     if (this.uploadQueue.length > this.maxUploadQueueDepth) {
       this.maxUploadQueueDepth = this.uploadQueue.length;
     }
-    this.noteInitialProgress(key);
+    this.dispatch();
+    this.schedulePreparation();
   }
 
   private noteInitialProgress(key: number): void {
@@ -1040,13 +1081,25 @@ export class ChunkStreamer {
           );
     if (chhatri) group.add(chhatri);
 
-    // P2: handmade placements — one InstancedMesh per (recipe × variant ×
-    // material part), attached as DIRECT children so disposeGroup() frees
-    // their instance buffers while the shared cached geometries survive.
-    // Resolves as a microtask when prefetched, after the fetch otherwise
-    // (progressive zone load); a chunk streamed out mid-fetch attaches nothing.
+    // Signal readiness only after the last handmade bucket has landed,
+    // including during a ring upgrade. Do not punch a hole at the border.
     if (sup || this.part2.hasContentFor(d.i, d.j)) {
-      void this.part2.attachChunkGroup(group, d.i, d.j, d.ring);
+      group.userData.handmade = true;
+      const key = this.key(d.i, d.j);
+      const done = () => {
+        if (this.disposed || !group.parent) return;
+        const previous = this.predecessors.get(group);
+        if (previous) {
+          this.predecessors.delete(group);
+          this.disposeGroup(previous);
+          group.visible = true;
+        }
+        this.noteInitialProgress(key);
+      };
+      void this.part2.attachChunkGroup(group, d.i, d.j, d.ring, done).then(queued => {
+        if (!queued) done();
+        else this.schedulePreparation();
+      });
     } else if (group.children.length === 0) return null;
     return group;
   }
@@ -1061,6 +1114,11 @@ export class ChunkStreamer {
   /** geometry disposal — shared prototype geometries are never disposed here
    *  (only InstancedMesh instance buffers via mesh.dispose()) */
   private disposeGroup(group: THREE.Group): void {
+    const previous = this.predecessors.get(group);
+    if (previous) {
+      this.predecessors.delete(group);
+      this.disposeGroup(previous);
+    }
     this.scene.remove(group);
     this.part2.onGroupDisposed(group);
     for (const child of group.children) {

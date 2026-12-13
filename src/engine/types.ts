@@ -236,7 +236,7 @@ export const QUALITY_TIERS: Record<QualityTier, QualityTierConfig> = {
     r1MaxM: 580,
     r2MaxM: 1250,
     lodBias: 0,
-    pixelRatio: 1.5,
+    pixelRatio: 1,
     shadows: true,
     shadowMapSize: 2048,
     ao: true,
@@ -256,7 +256,7 @@ export const QUALITY_TIERS: Record<QualityTier, QualityTierConfig> = {
     r1MaxM: 680,
     r2MaxM: 1450,
     lodBias: 0,
-    pixelRatio: 2.0,
+    pixelRatio: 1.5,
     shadows: true,
     shadowMapSize: 4096,
     ao: true,
@@ -284,8 +284,9 @@ export interface EngineSettings {
   renderDistance: number;
   /** FogExp2 density 0.00006-0.0004 */
   fogDensity: number;
-  /** 1 | 1.5 | 2 */
+  /** Canvas pixel ratio. Internal post-FX resolution may adapt independently. */
   pixelRatio: number;
+  dynamicResolution?: boolean;
   shadows: boolean;
   /** 1024 | 2048 | 4096 */
   shadowMapSize: 1024 | 2048 | 4096;
@@ -298,9 +299,11 @@ export interface EngineSettings {
 
 export const DEFAULT_SETTINGS: EngineSettings = {
   timeOfDay: 17.5,
-  renderDistance: 2000,
+  qualityTier: "high",
+  renderDistance: QUALITY_TIERS.high.renderDistance,
   fogDensity: 0.00016,
-  pixelRatio: 1.5,
+  pixelRatio: QUALITY_TIERS.high.pixelRatio,
+  dynamicResolution: false,
   shadows: true,
   shadowMapSize: 2048,
   ao: true,
@@ -415,6 +418,7 @@ export interface HudStats {
   /** W16 (PERF-A): unmasked WebGL adapter string (WEBGL_debug_renderer_info),
    *  so dual-GPU users can verify which adapter the browser actually picked */
   gpu?: string;
+  renderScale?: number;
 }
 
 export interface BenchSample {

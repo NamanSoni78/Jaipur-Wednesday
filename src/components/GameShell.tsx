@@ -23,7 +23,7 @@ import type {
   Landmark,
   LayerToggles,
 } from "@/engine/types";
-import { SETTINGS_KEY } from "@/engine/types";
+import { SETTINGS_KEY, QUALITY_TIERS, type QualityTier } from "@/engine/types";
 
 type Phase = "loading" | "title" | "entered";
 
@@ -86,56 +86,10 @@ function fmtClock(hours: number): string {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
-type QualityPresetId = "potato" | "balanced" | "cinema";
-
-const QUALITY_PRESETS: Record<
-  QualityPresetId,
-  {
-    label: string;
-    patch: Pick<
-      EngineSettings,
-      "renderDistance" | "pixelRatio" | "ao" | "bloom" | "shadows" | "shadowMapSize"
-    >;
-  }
-> = {
-  potato: {
-    label: "POTATO",
-    patch: {
-      renderDistance: 600,
-      pixelRatio: 1,
-      ao: false,
-      bloom: true,
-      shadows: false,
-      shadowMapSize: 1024,
-    },
-  },
-  balanced: {
-    label: "BALANCED",
-    patch: {
-      renderDistance: 1000,
-      pixelRatio: 1,
-      ao: true,
-      bloom: true,
-      shadows: true,
-      shadowMapSize: 2048,
-    },
-  },
-  cinema: {
-    label: "CINEMA",
-    patch: {
-      renderDistance: 2000,
-      pixelRatio: 1.5,
-      ao: true,
-      bloom: true,
-      shadows: true,
-      shadowMapSize: 2048,
-    },
-  },
-};
-
-function matchesPreset(s: EngineSettings, id: QualityPresetId): boolean {
-  const p = QUALITY_PRESETS[id].patch;
+function matchesPreset(s: EngineSettings, id: QualityTier): boolean {
+  const p = QUALITY_TIERS[id];
   return (
+    s.qualityTier === id &&
     s.renderDistance === p.renderDistance &&
     s.pixelRatio === p.pixelRatio &&
     s.ao === p.ao &&
@@ -445,13 +399,14 @@ export default function GameShell() {
     [],
   );
 
-  const applyPreset = useCallback((id: QualityPresetId) => {
-    const cur = settingsRef.current;
-    if (!cur) return;
-    const next: EngineSettings = { ...cur, ...QUALITY_PRESETS[id].patch };
+  const applyPreset = useCallback((id: QualityTier) => {
+    const engine = engineRef.current;
+    if (!engine) return;
+    engine.applyQualityTier(id);
+    setGradeOn(engine.getColorGradeEnabled());
+    const next = engine.getSettings();
     settingsRef.current = next;
     setSettingsState(next);
-    engineRef.current?.applySettings(next);
     try {
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
     } catch {
@@ -519,7 +474,7 @@ export default function GameShell() {
           font:"12px/1.7 ui-monospace, monospace",fontVariantNumeric:"tabular-nums",
         }}>
           <strong style={{color:"#6fe5d1"}}>F3 · {stats.perf.backend} · {stats.fps} FPS</strong>
-          <div>Frame p50 {stats.perf.p50} · p99 {stats.perf.p99} ms</div>
+          <div>Render {Math.round((stats.renderScale ?? 1) * 100)}% · Frame p50 {stats.perf.p50} · p99 {stats.perf.p99} ms</div>
           <div>{fmtNum(stats.drawCalls)} calls · {fmtNum(stats.triangles)} tris</div>
           <div>Geometry {stats.perf.geometry} · Texture {stats.perf.texture} MiB</div>
           <div>Atlas {stats.perf.atlas} · Renderbuffers {stats.perf.targets} MiB</div>
@@ -780,14 +735,14 @@ export default function GameShell() {
             <div className="jw-drawer-body">
               <div className="jw-set-title">QUALITY PRESET</div>
               <div className="jw-btnrow">
-                {(["potato", "balanced", "cinema"] as QualityPresetId[]).map((id) => (
+                {(Object.keys(QUALITY_TIERS) as QualityTier[]).map((id) => (
                   <button
                     key={id}
                     type="button"
                     className={`jw-mini${matchesPreset(settings, id) ? " jw-mini-on" : ""}`}
                     onClick={() => applyPreset(id)}
                   >
-                    {QUALITY_PRESETS[id].label}
+                    {QUALITY_TIERS[id].label}
                   </button>
                 ))}
               </div>
@@ -857,7 +812,7 @@ export default function GameShell() {
 
               <div className="jw-set-title">PIXEL RATIO</div>
               <div className="jw-btnrow">
-                {[1, 1.5, 2].map((pr) => (
+                {[0.75, 1, 1.5, 2].map((pr) => (
                   <button
                     key={pr}
                     type="button"
@@ -868,6 +823,17 @@ export default function GameShell() {
                   </button>
                 ))}
               </div>
+
+              {(settings.qualityTier === "high" || settings.qualityTier === "ultra") && (
+                <label className="jw-toggle">
+                  <input
+                    type="checkbox"
+                    checked={!!settings.dynamicResolution}
+                    onChange={(e) => applySetting("dynamicResolution", e.target.checked)}
+                  />
+                  <span>DYNAMIC RESOLUTION · {Math.round((stats?.renderScale ?? 1) * 100)}%</span>
+                </label>
+              )}
 
               <div className="jw-set-title">SHADOWS</div>
               <div className="jw-btnrow">

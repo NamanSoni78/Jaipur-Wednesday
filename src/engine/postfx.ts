@@ -18,6 +18,7 @@ import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { LOOK_PRESETS } from "./sky";
+import type { QualityTier } from "./types";
 
 export interface BloomParams {
   strength: number;
@@ -51,6 +52,7 @@ export interface PostFXSystem {
   render(): void;
   setSize(width: number, height: number): void;
   setPixelRatio(ratio: number): void;
+  setTier(tier: QualityTier): void;
   setAO(on: boolean): void;
   setAOIntensity(intensity: number): void;
   setBloom(on: boolean): void;
@@ -259,6 +261,7 @@ export function createPostFX(
       type: THREE.HalfFloatType,
       samples: 0,
       depthBuffer: true,
+      depthTexture: new THREE.DepthTexture(width, height, THREE.UnsignedIntType),
     },
   );
   const composer = new EffectComposer(renderer, target);
@@ -267,35 +270,42 @@ export function createPostFX(
 
   composer.addPass(new RenderPass(scene, camera));
 
+  // Reconstruct normals from the opaque depth already written by RenderPass.
+  // This avoids a second city submission (including skinning and batching).
+  // Designate the actual read buffer every frame since optional passes change
+  // the parity of composer swaps. Never sample the current write attachment.
+  let aoScale = 0.5;
+  let bloomScale = 0.65;
   let gtao: GTAOPass | null = null;
   try {
-    gtao = new GTAOPass(scene, camera, width, height);
-    gtao.updateGtaoMaterial({
+    const ao = new GTAOPass(scene, camera, width, height, {
+      depthTexture: composer.readBuffer.depthTexture!,
+    });
+    ao.updateGtaoMaterial({
       radius: LOOK_PRESETS.gtao.radius,
       distanceExponent: LOOK_PRESETS.gtao.distanceExponent,
       thickness: LOOK_PRESETS.gtao.thickness,
+      samples: 8,
     });
-        gtao.blendIntensity = 0.72;
-    // W34: Hide additive volumetric light cones/halos during GTAOPass depth/normal pass
-    // so transparent billboards never cast dark AO quad boxes onto streets or lamps.
-    const origGtaoRender = gtao.render.bind(gtao);
-    let cachedAtmoFx: THREE.Object3D | null = null;
-    gtao.render = (r, writeBuf, readBuf, deltaTime, maskActive) => {
-      if (!cachedAtmoFx) {
-        cachedAtmoFx = scene.getObjectByName("w34NightAtmosphereFX") ?? null;
+    ao.updatePdMaterial({ samples: 6, radius: 4, rings: 2 });
+    ao.blendIntensity = 0.72;
+    const resize = ao.setSize.bind(ao);
+    ao.setSize = (w, h) => resize(Math.max(2, Math.ceil(w * aoScale)), Math.max(2, Math.ceil(h * aoScale)));
+    const render = ao.render.bind(ao);
+    ao.render = (r, write, read, dt, mask) => {
+      const depth = read.depthTexture!;
+      if (depth !== ao.depthTexture) {
+        ao.depthTexture = depth;
+        ao.gtaoMaterial.uniforms.tDepth.value = depth;
+        ao.pdMaterial.uniforms.tDepth.value = depth;
+        ao.depthRenderMaterial.uniforms.tDepth.value = depth;
       }
-      const prevVis = cachedAtmoFx ? cachedAtmoFx.visible : false;
-      if (cachedAtmoFx) cachedAtmoFx.visible = false;
-      try {
-        origGtaoRender(r, writeBuf, readBuf, deltaTime, maskActive);
-      } finally {
-        if (cachedAtmoFx) cachedAtmoFx.visible = prevVis;
-      }
+      render(r, write, read, dt, mask);
     };
-    composer.addPass(gtao);
+    composer.addPass(ao);
+    gtao = ao;
   } catch (err) {
     console.warn("[postfx] GTAOPass unavailable, AO skipped:", (err as Error).message);
-    gtao = null;
   }
 
   const bloom = new UnrealBloomPass(
@@ -313,6 +323,8 @@ export function createPostFX(
     fragmentShader: SoftKneeHighPassShader.fragmentShader,
   });
   oldHighPass.dispose();
+  const resizeBloom = bloom.setSize.bind(bloom);
+  bloom.setSize = (w, h) => resizeBloom(Math.max(32, Math.ceil(w * bloomScale)), Math.max(32, Math.ceil(h * bloomScale)));
   composer.addPass(bloom);
 
   // SMAAPass operates in linear-srgb before OutputPass (Three.js contract)
@@ -352,6 +364,15 @@ export function createPostFX(
     },
     setPixelRatio(ratio: number) {
       composer.setPixelRatio(ratio);
+    },
+    setTier(tier) {
+      const ultra = tier === "ultra";
+      aoScale = ultra ? 2 / 3 : 0.5;
+      bloomScale = ultra ? 0.85 : tier === "high" ? 0.65 : 0.5;
+      gtao?.updateGtaoMaterial({ samples: ultra ? 12 : 8 });
+      const { width: w, height: h } = composer.readBuffer;
+      gtao?.setSize(w, h);
+      bloom.setSize(w, h);
     },
     setAO(on: boolean) {
       if (gtao) gtao.enabled = on;
@@ -397,9 +418,14 @@ export function createPostFX(
       gradePass.enabled = on;
     },
     dispose() {
+      gtao?.dispose();
+      gtao?.gtaoMaterial.dispose();
+      gtao?.blendMaterial.dispose();
+      bloom.dispose();
+      smaaPass.dispose();
+      output.dispose();
       gradePass.dispose();
       composer.dispose();
-      target.dispose();
     },
   };
 }
