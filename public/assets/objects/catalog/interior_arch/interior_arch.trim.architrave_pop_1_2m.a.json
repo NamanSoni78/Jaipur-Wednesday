@@ -7,7 +7,7 @@
     "trim",
     "architrave",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.24,
@@ -16,16 +16,32 @@
   ],
   "materials": [
     {
+      "name": "pop_mould",
+      "color": "#f2ede3",
+      "roughness": 0.72,
+      "metalness": 0.02,
       "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        2.3
+      ]
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "pop_highlight",
+      "color": "#e2dacb",
+      "roughness": 0.76,
+      "metalness": 0.02
+    },
+    {
+      "name": "plinth_stone",
+      "color": "#2b2f35",
+      "roughness": 0.34,
+      "metalness": 0.08,
+      "tex": "interior_arch/granite_black_a",
+      "uvScale": [
+        0.3,
+        0.3
+      ]
     }
   ],
   "variants": [
@@ -33,6 +49,7 @@
       "name": "classic_white",
       "partColors": [
         "#f2eee6",
+        null,
         null
       ]
     },
@@ -40,6 +57,7 @@
       "name": "warm_ivory",
       "partColors": [
         "#e8dfc9",
+        null,
         null
       ]
     },
@@ -47,6 +65,7 @@
       "name": "jaipur_blush",
       "partColors": [
         "#ebd2d7",
+        null,
         null
       ]
     },
@@ -54,6 +73,7 @@
       "name": "aged_offwhite",
       "partColors": [
         "#dcd6c8",
+        null,
         null
       ]
     }
@@ -62,44 +82,126 @@
     {
       "op": "box",
       "size": [
-        0.1,
-        2.16,
-        0.04
+        0.117,
+        0.18,
+        0.09
       ],
       "pos": [
-        -0.55,
-        1.08,
+        -0.5675,
+        0.09,
         0.0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.05,
-        2.12,
-        0.055
+        0.117,
+        0.18,
+        0.09
       ],
       "pos": [
-        -0.575,
-        1.06,
-        0.008
+        0.5675,
+        0.09,
+        0.0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
+        0.105,
+        2.04,
+        0.0648
+      ],
+      "pos": [
+        -0.5675,
         1.2,
-        0.1,
-        0.045
+        -0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.105,
+        2.04,
+        0.0648
+      ],
+      "pos": [
+        0.5675,
+        1.2,
+        -0.009
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        2.02,
+        0.0864
+      ],
+      "pos": [
+        -0.602,
+        1.19,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        2.02,
+        0.0864
+      ],
+      "pos": [
+        0.602,
+        1.19,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.02,
+        0.0792
+      ],
+      "pos": [
+        -0.527,
+        1.19,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        2.02,
+        0.0792
+      ],
+      "pos": [
+        0.527,
+        1.19,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.105,
+        0.0702
       ],
       "pos": [
         0.0,
-        2.21,
-        0.0
+        2.23,
+        -0.0054
       ],
       "mat": 0
     },
@@ -107,15 +209,97 @@
       "op": "box",
       "size": [
         1.24,
-        0.045,
-        0.065
+        0.042,
+        0.09
       ],
       "pos": [
         0.0,
-        2.28,
-        0.01
+        2.299,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.024,
+        0.0828
+      ],
+      "pos": [
+        0.0,
+        2.173,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        0.115,
+        0.0864
+      ],
+      "pos": [
+        -0.5675,
+        2.23,
+        0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.115,
+        0.115,
+        0.0864
+      ],
+      "pos": [
+        0.5675,
+        2.23,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.034,
+        0.09
+      ],
+      "pos": [
+        -0.5675,
+        2.23,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.034,
+        0.034,
+        0.09
+      ],
+      "pos": [
+        0.5675,
+        2.23,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
@@ -224,5 +408,5 @@
       "mat": 0
     }
   ],
-  "notes": "Stepped POP Door Architrave 1.2m — stepped interior door surround trim. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v11 detail rebuild: 1.2m ornate POP doorway architrave with granite plinth blocks, stepped moulded jambs, corner rosettes, and projecting entablature cap."
 }

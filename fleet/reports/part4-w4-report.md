@@ -265,3 +265,16 @@ Rebuilt the remaining **14 low-part architectural recipes** across `builtin` (6)
   - **Stair (4)**: `stair.flight_6step_steel_open.a`, `stair.landing_uturn_kota_2_4m.a`, `stair.landing_uturn_marble_2_4m.a`, `stair.landing_uturn_terrazzo_2_4m.a`.
 - **Vision QA**: Captured and personally inspected **56 frames** (`w4-1051.png`–`w4-1106.png`, DAY + NIGHT for emissive ceilings and DAY + GOLDEN for all others; 7 composite contact sheets inspected). **28/28 PASS**; **1,106 total inspected frames** logged in `fleet/part4/w4/vision-ledger.jsonl`; **60 curated PNGs** (all ≤200 KB) maintained in `research/qa/part4-w4/`.
 - **Gates**: `objects:qa` PASS (294 recipes, 0 errors, 0 warnings); `tex:qa` PASS; `tsc --noEmit` PASS; `npm run build` PASS.
+
+---
+
+## v11 Quality Push (27 Remaining Low-Part High-Visibility Builtin / Partition / Stair / Trim Rebuilds)
+
+- **Scope**: Rebuilt 27 remaining low-part (3–11 part) high-visibility recipes to full `class:detail` multi-material 3D architectural geometry while preserving every ID and exact bbox:
+  - **Builtins (4)**: `mezzanine_corner_1_5m.a` (carved Burma teak fascia, brass nosings, wrought-iron balusters, turned brass finials), `mezzanine_edge_3m.a`, `kitchen_base_cabinet_1_2m.a` (beveled black granite counter, twin drawers with chrome pulls, glazed lower shutters, kick plinth), `office_file_wall_1_8m.a` (packed multicolored Indian office ring binders with spine labels, teak bookcase, carved lower cabinet).
+  - **Jaali Partitions (7)**: `jaali_diamond_1m/2m`, `jaali_floral_1m/2m`, `jaali_mughal_1m/2m`, `jaali_half_2m` — true pierced alpha jaali screens casting real patterned shadows, recessed teak/sandstone wainscot dados, brass stud rivets, and cornice caps.
+  - **Glass Partitions (8)**: `glass_full_1m/2m`, `glass_frosted_1m/2m`, `glass_half_1m/2m`, `glass_corner_1m`, `glass_sliding_2m` — anodized aluminum frames, translucent tempered/frosted glass, eye-level privacy bands, transoms, overhead stainless roller track and tubular handles.
+  - **Stair Landings (4)**: `landing_lturn_kota_1_2m`, `landing_lturn_marble_1_2m`, `landing_lturn_mosaic_1_2m`, `landing_top_apron_1_2m` — brass divider inlays, black granite bullnose edging, and RCC soffits.
+  - **Trim Architraves (4)**: `architrave_teak_1_2m`, `architrave_pop_1_2m`, `architrave_marble_1_2m`, `architrave_double_teak_1_8m` — stepped moldings, carved header friezes, brass accent beads, and dark granite plinth blocks.
+- **Vision QA**: Captured and personally inspected all **54 frames** (`w4-1107.png`–`w4-1160.png`, day + golden across 7 contact sheets) — **27/27 PASS**.
+- **Totals**: **1,160 inspected frames** logged in `fleet/part4/w4/vision-ledger.jsonl`, **60 curated PNGs** (≤200 KB each) in `research/qa/part4-w4/`, **294/294** recipes PASS (`0 errors`, `0 warnings`).

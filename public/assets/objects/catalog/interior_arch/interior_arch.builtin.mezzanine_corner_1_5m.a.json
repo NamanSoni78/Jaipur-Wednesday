@@ -9,7 +9,7 @@
     "mezzanine",
     "corner",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.5,
@@ -18,33 +18,54 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/kota_green_a",
-      "color": "#ffffff",
-      "roughness": 0.3,
-      "metalness": 0.0
-    },
-    {
-      "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
-    },
-    {
+      "name": "teak_fascia",
+      "color": "#6a3c20",
+      "roughness": 0.42,
+      "metalness": 0.05,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.0
+      "uvScale": [
+        1.5,
+        0.5
+      ]
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#4c525a",
-      "roughness": 0.68,
-      "metalness": 0.48
+      "name": "deck_plank",
+      "color": "#7b4b2a",
+      "roughness": 0.48,
+      "metalness": 0.04,
+      "tex": "interior_arch/wood_plank_a",
+      "uvScale": [
+        1.5,
+        1.5
+      ]
     },
     {
-      "color": "#cfd4da",
-      "roughness": 0.24,
-      "metalness": 0.9
+      "name": "wrought_iron",
+      "color": "#1e2228",
+      "roughness": 0.36,
+      "metalness": 0.86
+    },
+    {
+      "name": "brass_finial",
+      "color": "#e5ba56",
+      "roughness": 0.26,
+      "metalness": 0.72,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "rcc_soffit",
+      "color": "#d4cec2",
+      "roughness": 0.82,
+      "metalness": 0.02,
+      "tex": "interior_arch/ips_concrete_a",
+      "uvScale": [
+        1.5,
+        1.5
+      ]
     }
   ],
   "variants": [
@@ -53,7 +74,7 @@
       "partColors": [
         null,
         null,
-        "#c9966b",
+        null,
         null,
         null
       ]
@@ -63,7 +84,7 @@
       "partColors": [
         null,
         null,
-        "#7a4e32",
+        null,
         null,
         null
       ]
@@ -73,7 +94,7 @@
       "partColors": [
         null,
         null,
-        "#dfb585",
+        null,
         null,
         null
       ]
@@ -83,7 +104,7 @@
       "partColors": [
         null,
         null,
-        "#528a8c",
+        null,
         null,
         null
       ]
@@ -93,7 +114,7 @@
       "partColors": [
         null,
         null,
-        "#e8e0cf",
+        null,
         null,
         null
       ]
@@ -103,13 +124,27 @@
     {
       "op": "box",
       "size": [
-        1.5,
+        1.48,
         0.14,
-        1.5
+        1.48
       ],
       "pos": [
         0.0,
         0.07,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.5,
+        0.04,
+        1.5
+      ],
+      "pos": [
+        0.0,
+        0.16,
         0.0
       ],
       "mat": 1
@@ -117,13 +152,170 @@
     {
       "op": "box",
       "size": [
-        1.5,
+        1.46,
+        0.2,
+        0.03
+      ],
+      "pos": [
+        -0.02,
+        0.1,
+        0.735
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.03,
-        1.5
+        0.2,
+        1.46
+      ],
+      "pos": [
+        0.735,
+        0.1,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.46,
+        0.016,
+        0.024
+      ],
+      "pos": [
+        -0.02,
+        0.188,
+        0.738
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.016,
+        1.46
+      ],
+      "pos": [
+        0.738,
+        0.188,
+        -0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.9,
+        0.075
+      ],
+      "pos": [
+        0.71,
+        0.63,
+        0.71
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.036,
+        0.07
+      ],
+      "pos": [
+        0.71,
+        1.115,
+        0.71
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.9,
+        0.075
+      ],
+      "pos": [
+        -0.71,
+        0.63,
+        0.71
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.036,
+        0.07
+      ],
+      "pos": [
+        -0.71,
+        1.115,
+        0.71
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.9,
+        0.075
+      ],
+      "pos": [
+        0.71,
+        0.63,
+        -0.71
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.036,
+        0.07
+      ],
+      "pos": [
+        0.71,
+        1.115,
+        -0.71
+      ],
+      "seg": 10,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.35,
+        0.05,
+        0.068
       ],
       "pos": [
         0.0,
-        0.155,
+        1.06,
+        0.71
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.068,
+        0.05,
+        1.35
+      ],
+      "pos": [
+        0.71,
+        1.06,
         0.0
       ],
       "mat": 0
@@ -131,13 +323,13 @@
     {
       "op": "box",
       "size": [
-        1.5,
-        0.05,
-        0.06
+        1.35,
+        0.024,
+        0.032
       ],
       "pos": [
         0.0,
-        1.12,
+        0.26,
         0.71
       ],
       "mat": 2
@@ -145,13 +337,13 @@
     {
       "op": "box",
       "size": [
-        0.06,
-        0.05,
-        1.5
+        0.032,
+        0.024,
+        1.35
       ],
       "pos": [
         0.71,
-        1.12,
+        0.26,
         0.0
       ],
       "mat": 2
@@ -159,72 +351,338 @@
     {
       "op": "box",
       "size": [
-        0.06,
-        0.96,
-        0.06
+        1.35,
+        0.02,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.02,
+        1.35
       ],
       "pos": [
         0.71,
-        0.64,
-        0.71
+        0.94,
+        0.0
       ],
-      "mat": 3
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.04,
-        0.96,
-        0.04
+        0.018,
+        0.76,
+        0.018
       ],
       "pos": [
-        -0.71,
-        0.64,
+        -0.6,
+        0.65,
         0.71
       ],
-      "mat": 3
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.04,
-        0.96,
-        0.04
+        0.018,
+        0.76,
+        0.018
       ],
       "pos": [
         0.71,
-        0.64,
-        -0.71
+        0.65,
+        -0.6
       ],
-      "mat": 3
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        1.42,
-        0.025,
-        0.025
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        -0.48,
+        0.65,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.71,
+        0.65,
+        -0.48
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        -0.36,
+        0.65,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.71,
+        0.65,
+        -0.36
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        -0.24,
+        0.65,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.71,
+        0.65,
+        -0.24
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        -0.12,
+        0.65,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.71,
+        0.65,
+        -0.12
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
       ],
       "pos": [
         0.0,
         0.65,
         0.71
       ],
-      "mat": 3
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.025,
-        0.025,
-        1.42
+        0.018,
+        0.76,
+        0.018
       ],
       "pos": [
         0.71,
         0.65,
         0.0
       ],
-      "mat": 3
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.12,
+        0.65,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.71,
+        0.65,
+        0.12
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.24,
+        0.65,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.71,
+        0.65,
+        0.24
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.36,
+        0.65,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.71,
+        0.65,
+        0.36
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.48,
+        0.65,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.71,
+        0.65,
+        0.48
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.6,
+        0.65,
+        0.71
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.76,
+        0.018
+      ],
+      "pos": [
+        0.71,
+        0.65,
+        0.6
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -273,5 +731,5 @@
       "mat": 1
     }
   ],
-  "notes": "1.5m x 1.5m corner mezzanine deck module with L-wrap safety railing. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v11 detail rebuild: 1.5m corner mezzanine deck with Burma teak fascia, wrought-iron L-balustrade, brass nosing, and turned brass newel finials."
 }

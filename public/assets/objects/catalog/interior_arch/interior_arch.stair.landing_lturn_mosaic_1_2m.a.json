@@ -9,7 +9,7 @@
     "structural",
     "corner",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.22,
@@ -18,21 +18,43 @@
   ],
   "materials": [
     {
+      "name": "terrazzo_mosaic",
+      "color": "#ddd8ce",
+      "roughness": 0.32,
+      "metalness": 0.04,
       "tex": "interior_arch/terrazzo_bw_a",
-      "color": "#ffffff",
-      "roughness": 0.3,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        1.2
+      ]
     },
     {
-      "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "name": "rcc_soffit",
+      "color": "#d8d2c6",
+      "roughness": 0.82,
+      "metalness": 0.02,
+      "tex": "interior_arch/ips_concrete_a",
+      "uvScale": [
+        1.22,
+        1.22
+      ]
     },
     {
-      "color": "#cfa43a",
+      "name": "brass_nosing",
+      "color": "#e5ba56",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.68
+    },
+    {
+      "name": "skirting_trim",
+      "color": "#343940",
+      "roughness": 0.42,
+      "metalness": 0.1,
+      "tex": "interior_arch/granite_black_a",
+      "uvScale": [
+        1.22,
+        0.2
+      ]
     }
   ],
   "variants": [
@@ -40,6 +62,7 @@
       "name": "natural",
       "partColors": [
         "#ffffff",
+        null,
         null,
         null
       ]
@@ -49,6 +72,7 @@
       "partColors": [
         "#e6dcc8",
         null,
+        null,
         null
       ]
     },
@@ -56,6 +80,7 @@
       "name": "dusty_worn",
       "partColors": [
         "#cfc9be",
+        null,
         null,
         null
       ]
@@ -66,12 +91,12 @@
       "op": "box",
       "size": [
         1.2,
-        0.14,
+        0.135,
         1.2
       ],
       "pos": [
         0.0,
-        0.07,
+        0.0675,
         0.0
       ],
       "mat": 1
@@ -79,13 +104,13 @@
     {
       "op": "box",
       "size": [
-        1.2,
-        0.03,
+        0.598,
+        0.036,
         1.2
       ],
       "pos": [
-        0.0,
-        0.155,
+        -0.305,
+        0.153,
         0.0
       ],
       "mat": 0
@@ -93,30 +118,100 @@
     {
       "op": "box",
       "size": [
-        1.18,
-        0.008,
-        0.016
+        0.598,
+        0.036,
+        1.2
+      ],
+      "pos": [
+        0.305,
+        0.153,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.038,
+        1.202
       ],
       "pos": [
         0.0,
-        0.172,
-        0.58
+        0.154,
+        0.0
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.016,
-        0.008,
-        1.18
+        1.22,
+        0.026,
+        0.026
       ],
       "pos": [
-        0.58,
-        0.172,
+        0.0,
+        0.165,
+        0.597
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        0.026,
+        1.2
+      ],
+      "pos": [
+        0.597,
+        0.165,
         0.0
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
+        0.048,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.156,
+        -0.599
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.048,
+        1.2
+      ],
+      "pos": [
+        -0.599,
+        0.156,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.18,
+        0.012,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.006,
+        0.58
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -165,5 +260,5 @@
       "mat": 1
     }
   ],
-  "notes": "1.2m x 1.2m 90-degree L-turn stairwell mid-landing slab in mosaic. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v11 detail rebuild: 1.2m terrazzo mosaic L-turn stair landing with brass expansion divider, bullnose nosing strips, granite skirting, and RCC soffit."
 }

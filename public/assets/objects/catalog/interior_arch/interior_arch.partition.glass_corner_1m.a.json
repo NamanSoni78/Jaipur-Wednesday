@@ -8,7 +8,7 @@
     "glass",
     "corner",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.0,
@@ -17,18 +17,48 @@
   ],
   "materials": [
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#b8bec4",
-      "roughness": 0.35,
-      "metalness": 0.82
+      "name": "anodized_alu",
+      "color": "#2f353d",
+      "roughness": 0.3,
+      "metalness": 0.84
     },
     {
-      "color": "#c8dce6",
+      "name": "clear_glass",
+      "color": "#b8d6df",
       "roughness": 0.08,
-      "metalness": 0.05,
-      "transparent": true,
-      "opacity": 0.32,
-      "side": "double"
+      "metalness": 0.12,
+      "opacity": 0.38,
+      "transparent": true
+    },
+    {
+      "name": "frosted_glass",
+      "color": "#d6e4e8",
+      "roughness": 0.42,
+      "metalness": 0.06,
+      "tex": "interior_arch/glass_frosted_a",
+      "uvScale": [
+        1.0,
+        2.0
+      ],
+      "opacity": 0.78,
+      "transparent": true
+    },
+    {
+      "name": "ss_hardware",
+      "color": "#d8e0e8",
+      "roughness": 0.2,
+      "metalness": 0.9
+    },
+    {
+      "name": "office_dado",
+      "color": "#d4c4a8",
+      "roughness": 0.48,
+      "metalness": 0.04,
+      "tex": "interior_arch/wardrobe_laminate_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     }
   ],
   "variants": [
@@ -36,6 +66,9 @@
       "name": "silver_anodized",
       "partColors": [
         "#c4c9ce",
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -43,6 +76,9 @@
       "name": "matte_black",
       "partColors": [
         "#34373b",
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -50,6 +86,9 @@
       "name": "bronze_anodized",
       "partColors": [
         "#6e553e",
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -57,6 +96,9 @@
       "name": "champagne",
       "partColors": [
         "#cbb998",
+        null,
+        null,
+        null,
         null
       ]
     }
@@ -65,56 +107,28 @@
     {
       "op": "box",
       "size": [
-        1.0,
-        0.07,
-        0.09
+        0.075,
+        3.0,
+        0.075
       ],
       "pos": [
-        0.0,
-        0.035,
-        -0.455
+        -0.4625,
+        1.5,
+        -0.4625
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        1.0,
-        0.07,
-        0.09
+        0.065,
+        3.0,
+        0.08
       ],
       "pos": [
-        0.0,
-        2.965,
-        -0.455
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.09,
-        0.07,
-        0.91
-      ],
-      "pos": [
-        -0.455,
-        0.035,
-        0.045
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.09,
-        0.07,
-        0.91
-      ],
-      "pos": [
-        -0.455,
-        2.965,
-        0.045
+        0.4675,
+        1.5,
+        -0.46
       ],
       "mat": 0
     },
@@ -122,74 +136,211 @@
       "op": "box",
       "size": [
         0.08,
-        2.86,
-        0.08
+        3.0,
+        0.065
       ],
       "pos": [
-        -0.455,
+        -0.46,
         1.5,
-        -0.455
+        0.4675
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.06,
-        2.86,
-        0.08
+        0.92,
+        0.1,
+        0.085
       ],
       "pos": [
-        0.47,
-        1.5,
-        -0.455
+        0.03,
+        0.05,
+        -0.46
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
+        0.085,
+        0.1,
+        0.92
+      ],
+      "pos": [
+        -0.46,
+        0.05,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.92,
         0.08,
-        2.86,
-        0.06
+        0.085
       ],
       "pos": [
-        -0.455,
-        1.5,
-        0.47
+        0.03,
+        2.96,
+        -0.46
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.86,
-        2.84
+        0.085,
+        0.08,
+        0.92
       ],
       "pos": [
-        0.02,
-        1.5,
-        -0.455
+        -0.46,
+        2.96,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.05,
+        0.07
+      ],
+      "pos": [
+        0.03,
+        2.25,
+        -0.46
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.05,
+        0.9
+      ],
+      "pos": [
+        -0.46,
+        2.25,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        2.12,
+        0.016
+      ],
+      "pos": [
+        0.03,
+        1.16,
+        -0.46
       ],
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.86,
-        2.84
+        0.016,
+        2.12,
+        0.88
       ],
       "pos": [
-        -0.455,
-        1.5,
-        0.02
+        -0.46,
+        1.16,
+        0.03
       ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ]
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.65,
+        0.016
+      ],
+      "pos": [
+        0.03,
+        2.6,
+        -0.46
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.65,
+        0.88
+      ],
+      "pos": [
+        -0.46,
+        2.6,
+        0.03
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.87,
+        0.42,
+        0.022
+      ],
+      "pos": [
+        0.03,
+        1.35,
+        -0.46
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.42,
+        0.87
+      ],
+      "pos": [
+        -0.46,
+        1.35,
+        0.03
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        -0.46,
+        0.14,
+        -0.46
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.06,
+        0.09
+      ],
+      "pos": [
+        -0.46,
+        2.25,
+        -0.46
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -395,5 +546,5 @@
       "mat": 0
     }
   ],
-  "notes": "90-degree 1m x 1m corner module for aluminum-framed glass office partitions."
+  "notes": "v11 detail rebuild: 1m corner anodized-aluminum glass partition with transom rail, frosted privacy band, and SS patch hardware."
 }
