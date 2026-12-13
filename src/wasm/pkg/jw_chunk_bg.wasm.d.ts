@@ -15,9 +15,11 @@ export const terrain_average: (a: number, b: number, c: number, d: number, e: nu
 export const terrain_from_pack: (a: number, b: number, c: number, d: number) => void;
 export const terrain_grade: (a: number, b: number, c: number, d: number) => void;
 export const terrain_height: (a: number, b: number, c: number) => number;
+export const terrain_lattice: (a: number, b: number, c: number) => void;
 export const terrain_new: (a: number, b: number, c: number, d: number, e: number) => void;
 export const terrain_normal: (a: number, b: number, c: number, d: number, e: number) => void;
 export const terrain_ray: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+export const terrain_road_mask: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
 export const terrain_surface: (a: number, b: number, c: number, d: number, e: number) => number;
 export const visibility_add: (a: number, b: number, c: number, d: number, e: number) => void;
 export const visibility_changes: (a: number, b: number) => void;

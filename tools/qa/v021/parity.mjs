@@ -152,6 +152,26 @@ if (!catalogOnly) {
     assert.equal(terrain.height(x, z), h.heightAt(x, z));
     for (const n of [51, 26]) assert.equal(terrain.surface(x, z, 400, n), h.groundMeshHeightAt(x, z, 400, n));
   }
+  const lattice = h.lattice(1000);
+  assert.equal(Buffer.compare(Buffer.from(terrain.lattice(1000).buffer), Buffer.from(lattice.buffer)), 0);
+  const spans = [], queries = [];
+  for (let i = 0; i < 512; i++) {
+    const x = next() / 19 - 1000, z = next() / 19 + 3400, a = next() / 20;
+    const w = 3 + i % 8, d = [5, 10][i % 2];
+    spans.push(x, z, Math.cos(a), Math.sin(a), w, d);
+    queries.push(x, h.heightAt(x, z) + (i % 6) / 20, z, a * (180 / Math.PI), w, 0.04, d);
+  }
+  const boxes = Float64Array.from(spans);
+  for (const edge of [128, 256, 512, 768]) {
+    const mask = h.roadMask(-1200, 3200, edge, boxes);
+    const compiled = terrain.road_mask(-1200, 3200, edge, boxes);
+    assert.equal(Buffer.compare(compiled, mask), 0);
+  }
+  const samples = Float64Array.from(queries);
+  const expected = h.grades(samples), actual = terrain.grade(samples);
+  assert.equal(actual.length, expected.length);
+  for (let i = 0; i < actual.length; i++) assert.ok(Math.abs(actual[i] - expected[i]) < 1e-9);
+  console.log("Grade PASS", lattice.length, "mesh vertices, four mask sizes and 512 rotated footprints");
   terrain.free();
   console.log("Height PASS", points.length, "queries × bilinear, 51 and 26");
 }

@@ -22,8 +22,10 @@ export class Terrain {
   height(x: number, z: number): number;
   normal(x: number, z: number, r: number): Float64Array;
   average(x: number, z: number, width: number, n: number): number;
+  lattice(intervals: number): Float32Array;
   surface(x: number, z: number, chunk: number, n: number): number;
   static from_pack(bytes: Uint8Array, generation: number): Terrain;
+  road_mask(x0: number, z0: number, edge: number, boxes: Float64Array): Uint8Array;
 }
 export class Visibility {
   free(): void;
@@ -52,9 +54,11 @@ export interface InitOutput {
   readonly terrain_from_pack: (a: number, b: number, c: number, d: number) => void;
   readonly terrain_grade: (a: number, b: number, c: number, d: number) => void;
   readonly terrain_height: (a: number, b: number, c: number) => number;
+  readonly terrain_lattice: (a: number, b: number, c: number) => void;
   readonly terrain_new: (a: number, b: number, c: number, d: number, e: number) => void;
   readonly terrain_normal: (a: number, b: number, c: number, d: number, e: number) => void;
   readonly terrain_ray: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+  readonly terrain_road_mask: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
   readonly terrain_surface: (a: number, b: number, c: number, d: number, e: number) => number;
   readonly visibility_add: (a: number, b: number, c: number, d: number, e: number) => void;
   readonly visibility_changes: (a: number, b: number) => void;

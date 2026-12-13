@@ -72,6 +72,51 @@ export class Heightfield {
     this.terrain = undefined;
   }
 
+  /** Exact worker vertices in row-major order, including the 2 cm lift. */
+  lattice(intervals = 1000): Float32Array {
+    if (!Number.isInteger(intervals) || intervals < 1 || intervals > 2048) throw Error("Invalid grid");
+    if (this.terrain) return this.terrain.lattice(intervals);
+    const h = new Float32Array((intervals + 1) ** 2);
+    const step = this.sizeM / intervals, half = this.sizeM * 0.5;
+    for (let j = 0; j <= intervals; j++) {
+      for (let i = 0; i <= intervals; i++) {
+        h[j * (intervals + 1) + i] = this.heightAt(i * step - half, j * step - half) + 0.02;
+      }
+    }
+    return h;
+  }
+
+  /** Signed road distance in a 400 m tile. Input = [x,z,cos,sin,width,depth]. */
+  roadMask(x0: number, z0: number, edge: number, boxes: Float64Array): Uint8Array {
+    if (!Number.isInteger(edge) || edge < 1 || edge > 2048 || boxes.length % 6 || !Number.isFinite(x0+z0))
+      throw Error("Invalid road distance tile");
+    if (this.terrain) return this.terrain.road_mask(x0, z0, edge, boxes);
+    const pixels = new Uint8Array(edge * edge);
+    const step = 400 / edge;
+    const bound = (q: number) => Math.max(0, Math.min(edge, Math.floor(q / step)));
+    for (let i = 0; i < boxes.length; i += 6) {
+      const x = boxes[i], z = boxes[i + 1], c = boxes[i + 2], s = boxes[i + 3];
+      const a = boxes[i + 4] * 0.5, b = boxes[i + 5] * 0.5 + 0.46;
+      if (!(a > 0 && b > 0.46 && Number.isFinite(x+z+c+s+a+b))) throw Error("Invalid road footprint");
+      const rx = (a + 4) * Math.abs(c) + (b + 4) * Math.abs(s);
+      const rz = (a + 4) * Math.abs(s) + (b + 4) * Math.abs(c);
+      const lo = bound(x - x0 - rx), hi = bound(x - x0 + rx + step);
+      const end = bound(z - z0 + rz + step);
+      for (let row = bound(z - z0 - rz); row < end; row++) {
+        const dz = z0 + (row + 0.5) * step - z;
+        for (let col = lo; col < hi; col++) {
+          const dx = x0 + (col + 0.5) * step - x;
+          const u = Math.abs(dx * c - dz * s) - a;
+          const v = Math.abs(dx * s + dz * c) - b;
+          const outside = u > 0 && v > 0 ? Math.sqrt(u * u + v * v) : Math.max(u, v);
+          const k = row * edge + col;
+          pixels[k] = Math.max(pixels[k], Math.min(255, 128.5 - 32 * outside));
+        }
+      }
+    }
+    return pixels;
+  }
+
   /** Inputs per footprint are x,y,z, yaw in degrees, width, slab top and depth.
    * Outputs are DEM, mesh, pivot minus DEM, centre/min/max top clearance. */
   grades(footprints: Float64Array): Float64Array {

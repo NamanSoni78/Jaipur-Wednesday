@@ -85,6 +85,18 @@ impl Terrain {
             .map(Terrain)
             .map_err(error)
     }
+    pub fn lattice(&self, intervals: usize) -> Result<Vec<f32>, JsValue> {
+        self.0.lattice(intervals).map_err(error)
+    }
+    pub fn road_mask(
+        &self,
+        x0: f64,
+        z0: f64,
+        edge: usize,
+        boxes: &[f64],
+    ) -> Result<Vec<u8>, JsValue> {
+        jw_height::road_mask(x0, z0, edge, boxes).map_err(error)
+    }
     pub fn height(&self, x: f64, z: f64) -> f64 {
         self.0.height(x, z)
     }

@@ -2,6 +2,9 @@
 //! grade checks use the same triangle split and 2 cm lift as buildGround.
 #![forbid(unsafe_code)]
 
+mod terrain;
+pub use terrain::road_mask;
+
 use jw_fmt::{invalid, words, Reader};
 use std::io::Result;
 
