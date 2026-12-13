@@ -17,16 +17,27 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/teak_weathered_a",
-      "color": "#ffffff",
-      "roughness": 0.78,
-      "metalness": 0.0
+      "name": "teak_carved",
+      "color": "#a86f44",
+      "roughness": 0.44,
+      "metalness": 0.04,
+      "tex": "interior_arch/wood_beam_old_a",
+      "uvScale": [
+        1.4,
+        0.8
+      ]
     },
     {
-      "color": "#cfa43a",
-      "roughness": 0.34,
-      "metalness": 0.84,
-      "tex": "interior_arch/brass_aged_a"
+      "name": "teak_dark",
+      "color": "#6f4526",
+      "roughness": 0.5,
+      "metalness": 0.05
+    },
+    {
+      "name": "brass_stud",
+      "color": "#e5ba56",
+      "roughness": 0.28,
+      "metalness": 0.62
     }
   ],
   "variants": [
@@ -34,6 +45,7 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
         null
       ]
     },
@@ -41,6 +53,7 @@
       "name": "dark_sheesham",
       "partColors": [
         "#7a4e32",
+        null,
         null
       ]
     },
@@ -48,6 +61,7 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
         null
       ]
     },
@@ -55,6 +69,7 @@
       "name": "painted_teal",
       "partColors": [
         "#528a8c",
+        null,
         null
       ]
     },
@@ -62,6 +77,7 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
         null
       ]
     }
@@ -70,13 +86,13 @@
     {
       "op": "box",
       "size": [
-        0.22,
-        0.4,
-        0.19
+        0.98,
+        0.055,
+        0.22
       ],
       "pos": [
         0.0,
-        0.21,
+        0.4125,
         0.0
       ],
       "mat": 0
@@ -84,157 +100,234 @@
     {
       "op": "box",
       "size": [
-        0.96,
-        0.045,
-        0.21
-      ],
-      "pos": [
-        0.0,
-        0.415,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.26,
+        0.92,
         0.032,
-        0.21
+        0.18
       ],
       "pos": [
         0.0,
-        0.016,
+        0.368,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.34,
+        0.18
+      ],
+      "pos": [
+        -0.34,
+        0.17,
         0.0
       ],
       "mat": 0
     },
     {
-      "op": "extrude",
-      "shape": [
-        [
-          0.1,
-          0.04
-        ],
-        [
-          0.18,
-          0.05
-        ],
-        [
-          0.23,
-          0.11
-        ],
-        [
-          0.27,
-          0.19
-        ],
-        [
-          0.34,
-          0.24
-        ],
-        [
-          0.42,
-          0.27
-        ],
-        [
-          0.47,
-          0.32
-        ],
-        [
-          0.47,
-          0.39
-        ],
-        [
-          0.1,
-          0.39
-        ]
+      "op": "box",
+      "size": [
+        0.18,
+        0.075,
+        0.2
       ],
-      "depth": 0.13,
-      "bevel": true,
       "pos": [
-        0.0,
-        0.0,
-        -0.065
+        -0.34,
+        0.315,
+        0.0
       ],
-      "mat": 0,
-      "mirror": "x"
+      "mat": 0
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.026,
-        0.014,
-        0.055
+        0.16,
+        0.075,
+        0.16
       ],
       "pos": [
-        0.39,
+        -0.34,
         0.235,
         0.0
       ],
-      "seg": 8,
-      "mat": 0,
-      "mirror": "x"
+      "mat": 0
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
-        0.022,
-        0.04
+        0.14,
+        0.075,
+        0.12
       ],
       "pos": [
-        0.39,
-        0.19,
+        -0.34,
+        0.155,
         0.0
       ],
-      "rot": [
-        180.0,
-        0.0,
-        0.0
-      ],
-      "seg": 8,
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.036,
-        0.036,
-        0.175
-      ],
-      "pos": [
-        0.29,
-        0.32,
-        0.0
-      ],
-      "rot": [
-        90.0,
-        0.0,
-        0.0
-      ],
-      "seg": 10,
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.024,
-        0.024,
-        0.21
-      ],
-      "pos": [
-        0.0,
-        0.22,
-        0.0
-      ],
-      "rot": [
-        90.0,
-        0.0,
-        0.0
-      ],
-      "seg": 10,
       "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.205
+      ],
+      "pos": [
+        -0.34,
+        0.27,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.212
+      ],
+      "pos": [
+        -0.34,
+        0.27,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.022
+      ],
+      "pos": [
+        -0.34,
+        0.09,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.34,
+        0.18
+      ],
+      "pos": [
+        0.34,
+        0.17,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.075,
+        0.2
+      ],
+      "pos": [
+        0.34,
+        0.315,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.075,
+        0.16
+      ],
+      "pos": [
+        0.34,
+        0.235,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.075,
+        0.12
+      ],
+      "pos": [
+        0.34,
+        0.155,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        0.205
+      ],
+      "pos": [
+        0.34,
+        0.27,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 0,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.212
+      ],
+      "pos": [
+        0.34,
+        0.27,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.022
+      ],
+      "pos": [
+        0.34,
+        0.09,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
     }
   ],
   "lod1": [
@@ -411,5 +504,5 @@
       "mirror": "x"
     }
   ],
-  "notes": "Traditional Rajasthani carved teak todaa S-scroll brackets flanking a column head beneath a ceiling beam. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v10 detail rebuild: pair of traditional Rajasthani carved teak todaa brackets with stepped scroll tiers and brass pins."
 }

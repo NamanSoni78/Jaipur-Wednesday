@@ -6,7 +6,7 @@
     "interior",
     "ceiling",
     "hook",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.18,
@@ -15,76 +15,139 @@
   ],
   "materials": [
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#e0e2e4",
-      "roughness": 0.4,
-      "metalness": 0.48
+      "name": "abs_canopy",
+      "color": "#f4f2ec",
+      "roughness": 0.36,
+      "metalness": 0.04
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#4c525a",
-      "roughness": 0.68,
-      "metalness": 0.48
+      "name": "brushed_steel",
+      "color": "#c6ccd2",
+      "roughness": 0.28,
+      "metalness": 0.85
+    },
+    {
+      "name": "dark_rubber",
+      "color": "#26292e",
+      "roughness": 0.8,
+      "metalness": 0.04
+    },
+    {
+      "name": "brass_clamp",
+      "color": "#e2b852",
+      "roughness": 0.32,
+      "metalness": 0.55
     }
   ],
   "parts": [
     {
       "op": "cyl",
       "size": [
-        0.085,
-        0.085,
-        0.03
+        0.09,
+        0.086,
+        0.018
       ],
       "pos": [
         0.0,
-        0.105,
+        0.111,
         0.0
       ],
-      "mat": 0,
-      "seg": 10
+      "seg": 16,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.06,
-        0.06,
-        0.015
+        0.072,
+        0.056,
+        0.038
       ],
       "pos": [
         0.0,
-        0.085,
+        0.084,
         0.0
       ],
-      "mat": 1,
-      "seg": 8
+      "seg": 14,
+      "mat": 0
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          0.0,
-          0.09,
-          0.0
-        ],
-        [
-          0.0,
-          0.035,
-          0.0
-        ],
-        [
-          0.024,
-          0.018,
-          0.0
-        ],
-        [
-          0.038,
-          0.04,
-          0.0
-        ]
+      "op": "cyl",
+      "size": [
+        0.064,
+        0.064,
+        0.008
       ],
-      "r": 0.007,
+      "pos": [
+        0.0,
+        0.098,
+        0.0
+      ],
+      "seg": 14,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.028,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.058,
+        0.0
+      ],
+      "seg": 12,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.044
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.016,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.005,
+        0.005,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "seg": 6,
       "mat": 1,
-      "seg": 5
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
@@ -143,34 +206,42 @@
       0.0
     ]
   },
-  "notes": "Standard Indian RCC slab recessed circular fan-hook canopy box (17cm dia) with steel J-hook.",
+  "notes": "v10 detail rebuild: modern ceiling fan canopy box with brushed steel accent ring, rubber damper boot, brass clevis, and cotter pin.",
   "variants": [
     {
       "name": "red_oxide",
       "partColors": [
         "#8f4421",
-        "#4c525a"
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "charcoal_steel",
       "partColors": [
         "#464c54",
-        "#4c525a"
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "industrial_grey",
       "partColors": [
         "#6e757d",
-        "#4c525a"
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "blue_primer",
       "partColors": [
         "#3d5a73",
-        "#4c525a"
+        null,
+        null,
+        null
       ]
     }
   ]

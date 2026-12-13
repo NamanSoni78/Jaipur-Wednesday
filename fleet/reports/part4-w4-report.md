@@ -251,3 +251,17 @@ Rebuilt the remaining **14 low-part architectural recipes** across `builtin` (6)
 - `python3 tools/objects/build_index.py`: exit 0 (294 `interior_arch` recipes indexed, zero drift)
 - `npx tsc --noEmit`: exit 0
 - `npm run build`: `✓ Compiled successfully in 589ms` / `✓ Generating static pages using 1 worker (5/5) in 285ms`
+
+
+---
+
+## v10 Quality Push — 28 Low-Part Feature Recipes Rebuilt & Vision-Passed
+
+- **Scope**: Audited all 294 `interior_arch` recipes by part count and upgraded the remaining **28 low-part (3–8 parts) high-visibility recipes** to `class:detail` with multi-material architectural trim, brass/stone reveals, carved wood/plaster profiles, and exact preserved `bbox`es:
+  - **Ceiling (12)**: `chandelier_canopy_brass.a`, `fan_box_modern.a`, `rose_floral_large.a`, `rose_pop_fan_hook.a`, `rose_teak_brass.a`, `boss_square_pop.a`, `jhula_swing_hooks.a`, `gypsum_spots_2m.a`, `pop_floating_island_2m.a`, `grid_led_panel_2m.a`, `skylight_beamed_2m.a`, `pop_cove_strip_1m.a`.
+  - **Junction (6)**: `pop_capital_collar.a`, `collar_t_beam.a`, `corbel_sandstone.a`, `cross_capital_boss.a`, `haunch_l_cover.a`, `wooden_todaa_pair.a`.
+  - **Column & Partition (2)**: `column.stub_plinth_1_1m.a`, `partition.acoustic_fabric_2m.a`.
+  - **Wall (4)**: `wall.half_marble_1m.a`, `wall.half_marble_2m.a`, `wall.half_corner_1m.a`, `wall.plaster_endcap.a`.
+  - **Stair (4)**: `stair.flight_6step_steel_open.a`, `stair.landing_uturn_kota_2_4m.a`, `stair.landing_uturn_marble_2_4m.a`, `stair.landing_uturn_terrazzo_2_4m.a`.
+- **Vision QA**: Captured and personally inspected **56 frames** (`w4-1051.png`–`w4-1106.png`, DAY + NIGHT for emissive ceilings and DAY + GOLDEN for all others; 7 composite contact sheets inspected). **28/28 PASS**; **1,106 total inspected frames** logged in `fleet/part4/w4/vision-ledger.jsonl`; **60 curated PNGs** (all ≤200 KB) maintained in `research/qa/part4-w4/`.
+- **Gates**: `objects:qa` PASS (294 recipes, 0 errors, 0 warnings); `tex:qa` PASS; `tsc --noEmit` PASS; `npm run build` PASS.

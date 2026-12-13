@@ -7,7 +7,7 @@
     "column",
     "structural",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.36,
@@ -16,22 +16,43 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/plaster_interior_a",
+      "name": "plaster_shaft",
       "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "roughness": 0.78,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.0,
+        1.4
+      ]
     },
     {
-      "tex": "interior_arch/marble_makrana_a",
-      "color": "#ffffff",
-      "roughness": 0.24,
-      "metalness": 0.0
+      "name": "kota_skirting",
+      "color": "#4f6458",
+      "roughness": 0.42,
+      "metalness": 0.05,
+      "tex": "interior_arch/kota_green_a",
+      "uvScale": [
+        1.0,
+        0.6
+      ]
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "sandstone_cap",
+      "color": "#d68c74",
+      "roughness": 0.68,
+      "metalness": 0.02,
+      "tex": "interior_arch/sandstone_carved_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "brass_inlay",
+      "color": "#e5ba56",
+      "roughness": 0.3,
+      "metalness": 0.58
     }
   ],
   "variants": [
@@ -39,6 +60,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
         null,
         null
       ]
@@ -48,6 +70,7 @@
       "partColors": [
         "#e5a3b0",
         null,
+        null,
         null
       ]
     },
@@ -55,6 +78,7 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
         null,
         null
       ]
@@ -64,6 +88,7 @@
       "partColors": [
         "#dfba72",
         null,
+        null,
         null
       ]
     },
@@ -71,6 +96,7 @@
       "name": "sage_mint",
       "partColors": [
         "#bfd0be",
+        null,
         null,
         null
       ]
@@ -80,6 +106,7 @@
       "partColors": [
         "#8ea6bf",
         null,
+        null,
         null
       ]
     }
@@ -88,13 +115,13 @@
     {
       "op": "box",
       "size": [
-        0.32,
-        0.1,
-        0.32
+        0.36,
+        0.12,
+        0.36
       ],
       "pos": [
         0.0,
-        0.05,
+        0.06,
         0.0
       ],
       "mat": 1
@@ -102,13 +129,27 @@
     {
       "op": "box",
       "size": [
-        0.26,
-        0.9,
-        0.26
+        0.33,
+        0.03,
+        0.33
       ],
       "pos": [
         0.0,
-        0.55,
+        0.135,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        0.78,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        0.54,
         0.0
       ],
       "mat": 0
@@ -116,13 +157,55 @@
     {
       "op": "box",
       "size": [
+        0.31,
+        0.016,
+        0.31
+      ],
+      "pos": [
+        0.0,
+        0.94,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
         0.34,
-        0.1,
+        0.05,
         0.34
       ],
       "pos": [
         0.0,
-        1.05,
+        0.975,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.06,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        1.03,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.28,
+        0.04,
+        0.28
+      ],
+      "pos": [
+        0.0,
+        1.08,
         0.0
       ],
       "mat": 2
@@ -202,5 +285,5 @@
       "mat": 0
     }
   ],
-  "notes": "1.1m stub column/pedestal for half-wall transitions and verandah parapets. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v10 detail rebuild: 1.1m architectural stub plinth column with Kota-stone skirting, brass necking band, and sandstone coping cap."
 }

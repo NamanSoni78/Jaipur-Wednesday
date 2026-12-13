@@ -8,7 +8,7 @@
     "wood",
     "lighting",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -17,23 +17,40 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
+      "name": "teak_beam",
+      "color": "#9f683f",
       "roughness": 0.44,
-      "metalness": 0.0
+      "metalness": 0.04,
+      "tex": "interior_arch/wood_beam_old_a",
+      "uvScale": [
+        1.8,
+        0.6
+      ]
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "plaster_well",
+      "color": "#f0ebe0",
+      "roughness": 0.76,
+      "metalness": 0.02,
+      "tex": "interior_arch/plaster_interior_a",
+      "uvScale": [
+        1.5,
+        1.5
+      ]
     },
     {
-      "color": "#eef6ff",
-      "roughness": 0.3,
-      "metalness": 0.0,
-      "emissive": "#eef6ff",
-      "emissiveIntensity": 1.8
+      "name": "sky_glass",
+      "color": "#a8d2e8",
+      "roughness": 0.08,
+      "metalness": 0.15,
+      "emissive": "#7ab8d8",
+      "emissiveIntensity": 0.55
+    },
+    {
+      "name": "iron_mullion",
+      "color": "#2c3036",
+      "roughness": 0.36,
+      "metalness": 0.84
     }
   ],
   "variants": [
@@ -41,6 +58,7 @@
       "name": "burma_teak",
       "partColors": [
         "#c9966b",
+        null,
         null,
         null
       ]
@@ -50,6 +68,7 @@
       "partColors": [
         "#7a4e32",
         null,
+        null,
         null
       ]
     },
@@ -57,6 +76,7 @@
       "name": "honey_oak",
       "partColors": [
         "#dfb585",
+        null,
         null,
         null
       ]
@@ -66,6 +86,7 @@
       "partColors": [
         "#528a8c",
         null,
+        null,
         null
       ]
     },
@@ -73,6 +94,7 @@
       "name": "painted_ivory",
       "partColors": [
         "#e8e0cf",
+        null,
         null,
         null
       ]
@@ -82,43 +104,13 @@
     {
       "op": "box",
       "size": [
-        2.0,
-        0.16,
-        0.36
+        1.84,
+        0.018,
+        1.84
       ],
       "pos": [
         0.0,
-        0.08,
-        0.82
-      ],
-      "mat": 1,
-      "mirror": "z"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.16,
-        1.28
-      ],
-      "pos": [
-        0.82,
-        0.08,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        1.32,
-        0.04,
-        1.32
-      ],
-      "pos": [
-        0.0,
-        0.16,
+        0.168,
         0.0
       ],
       "mat": 2
@@ -126,13 +118,97 @@
     {
       "op": "box",
       "size": [
-        1.32,
-        0.08,
-        0.05
+        2.0,
+        0.16,
+        0.14
       ],
       "pos": [
         0.0,
-        0.11,
+        0.1,
+        -0.93
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.16,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.93
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.16,
+        1.72
+      ],
+      "pos": [
+        -0.93,
+        0.1,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.14,
+        0.16,
+        1.72
+      ],
+      "pos": [
+        0.93,
+        0.1,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.048,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        -0.91
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.048,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        0.91
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.048,
+        1.64
+      ],
+      "pos": [
+        -0.91,
+        0.024,
         0.0
       ],
       "mat": 0
@@ -140,16 +216,100 @@
     {
       "op": "box",
       "size": [
-        0.05,
-        0.08,
-        1.32
+        0.18,
+        0.048,
+        1.64
       ],
       "pos": [
-        0.0,
-        0.11,
+        0.91,
+        0.024,
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.72,
+        0.075,
+        0.075
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.075,
+        1.72
+      ],
+      "pos": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.026,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.148,
+        -0.44
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.76,
+        0.026,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.148,
+        0.44
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.026,
+        1.76
+      ],
+      "pos": [
+        -0.44,
+        0.148,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.026,
+        1.76
+      ],
+      "pos": [
+        0.44,
+        0.148,
+        0.0
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -244,5 +404,5 @@
       "mat": 2
     }
   ],
-  "notes": "2m x 2m recessed courtyard-house skylight well with teak mullion crossbars and diffused daylight pane. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v10 detail rebuild: 2m coffered teak beamed skylight well with sky-lit glazing, iron mullion grid, and plaster reveal."
 }

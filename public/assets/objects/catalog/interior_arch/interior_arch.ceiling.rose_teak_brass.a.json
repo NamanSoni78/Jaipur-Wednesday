@@ -9,7 +9,7 @@
     "hook",
     "wood",
     "heritage",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.66,
@@ -18,21 +18,37 @@
   ],
   "materials": [
     {
+      "name": "teak_carved",
+      "color": "#b47b4e",
+      "roughness": 0.42,
+      "metalness": 0.04,
       "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        1.2
+      ]
     },
     {
-      "color": "#cfa43a",
+      "name": "teak_dark",
+      "color": "#7b4e2d",
+      "roughness": 0.48,
+      "metalness": 0.05,
+      "tex": "interior_arch/wood_beam_old_a",
+      "uvScale": [
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "name": "brass_inlay",
+      "color": "#ecc258",
       "roughness": 0.28,
-      "metalness": 0.9
-    },
-    {
-      "tex": "samples/rust_metal_a",
-      "color": "#3a3d40",
-      "roughness": 0.68,
-      "metalness": 0.65
+      "metalness": 0.62,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     }
   ],
   "variants": [
@@ -81,75 +97,242 @@
     {
       "op": "cyl",
       "size": [
-        0.3,
+        0.33,
         0.32,
-        0.03
+        0.024
       ],
       "pos": [
         0.0,
-        0.125,
+        0.128,
         0.0
       ],
-      "mat": 0,
-      "seg": 12
+      "seg": 16,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.27,
+        0.26,
+        0.022
+      ],
+      "pos": [
+        0.0,
+        0.108,
+        0.0
+      ],
+      "seg": 16,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
         0.2,
-        0.22,
-        0.025
+        0.2,
+        0.012
       ],
       "pos": [
         0.0,
-        0.098,
+        0.095,
         0.0
       ],
-      "mat": 1,
-      "seg": 12
+      "seg": 14,
+      "mat": 2
     },
     {
       "op": "cyl",
       "size": [
         0.11,
-        0.12,
-        0.02
+        0.08,
+        0.028
       ],
       "pos": [
         0.0,
-        0.076,
+        0.078,
         0.0
       ],
-      "mat": 0,
-      "seg": 10
+      "seg": 12,
+      "mat": 0
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          0.0,
-          0.08,
-          0.0
-        ],
-        [
-          0.0,
-          0.03,
-          0.0
-        ],
-        [
-          0.022,
-          0.015,
-          0.0
-        ],
-        [
-          0.035,
-          0.035,
-          0.0
-        ]
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.018,
+        0.042
       ],
-      "r": 0.007,
+      "pos": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.104,
+        0.23
+      ],
       "mat": 2,
-      "seg": 5
+      "rot": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        0.1626,
+        0.104,
+        0.1626
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        45.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        0.23,
+        0.104,
+        0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        90.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        0.1626,
+        0.104,
+        -0.1626
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        135.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.104,
+        -0.23
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        180.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        -0.1626,
+        0.104,
+        -0.1626
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        225.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        -0.23,
+        0.104,
+        -0.0
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        270.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.014,
+        0.12
+      ],
+      "pos": [
+        -0.1626,
+        0.104,
+        0.1626
+      ],
+      "mat": 2,
+      "rot": [
+        0,
+        315.0,
+        0
+      ]
     }
   ],
   "lod1": [
@@ -239,5 +422,5 @@
       0.0
     ]
   },
-  "notes": "64cm Burma teak and brass circular ceiling medallion with center fan hook. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v10 detail rebuild: carved Burma teak & brass-inlaid ceiling rose with 8 radial brass straps and turned acorn drop finial."
 }

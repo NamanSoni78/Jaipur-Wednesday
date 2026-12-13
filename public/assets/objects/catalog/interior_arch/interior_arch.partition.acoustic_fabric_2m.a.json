@@ -7,7 +7,7 @@
     "partition",
     "commercial",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.0,
@@ -16,22 +16,38 @@
   ],
   "materials": [
     {
+      "name": "fabric_acoustic",
+      "color": "#3d586e",
+      "roughness": 0.88,
+      "metalness": 0.01,
       "tex": "interior_arch/fabric_velvet_a",
-      "color": "#ffffff",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "uvScale": [
+        2.0,
+        2.8
+      ]
     },
     {
-      "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.0
-    },
-    {
-      "tex": "samples/steel_brush_a",
-      "color": "#b8bec4",
-      "roughness": 0.35,
+      "name": "alu_frame",
+      "color": "#2f333a",
+      "roughness": 0.36,
       "metalness": 0.82
+    },
+    {
+      "name": "teak_slats",
+      "color": "#b47b4e",
+      "roughness": 0.44,
+      "metalness": 0.04,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.4,
+        2.4
+      ]
+    },
+    {
+      "name": "brass_foot",
+      "color": "#e2b852",
+      "roughness": 0.3,
+      "metalness": 0.58
     }
   ],
   "variants": [
@@ -39,6 +55,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
         null,
         null
       ]
@@ -48,6 +65,7 @@
       "partColors": [
         "#e5a3b0",
         null,
+        null,
         null
       ]
     },
@@ -55,6 +73,7 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
         null,
         null
       ]
@@ -64,6 +83,7 @@
       "partColors": [
         "#dfba72",
         null,
+        null,
         null
       ]
     },
@@ -72,6 +92,7 @@
       "partColors": [
         "#bfd0be",
         null,
+        null,
         null
       ]
     },
@@ -79,6 +100,7 @@
       "name": "indigo_wash",
       "partColors": [
         "#8ea6bf",
+        null,
         null,
         null
       ]
@@ -89,12 +111,68 @@
       "op": "box",
       "size": [
         2.0,
-        2.84,
-        0.08
+        0.06,
+        0.12
       ],
       "pos": [
         0.0,
-        1.5,
+        2.97,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.08,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.88,
+        0.12
+      ],
+      "pos": [
+        -0.97,
+        1.52,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        2.88,
+        0.12
+      ],
+      "pos": [
+        0.97,
+        1.52,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        2.88,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        1.52,
         0.0
       ],
       "mat": 1
@@ -103,33 +181,40 @@
       "op": "box",
       "size": [
         0.88,
-        2.6,
-        0.1
+        2.82,
+        0.07
       ],
       "pos": [
-        -0.48,
-        1.5,
+        -0.485,
+        1.52,
         0.0
       ],
-      "mat": 0,
-      "mirror": "x",
-      "uv": {
-        "scale": [
-          2,
-          4
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        2.0,
-        0.08,
-        0.11
+        0.88,
+        2.82,
+        0.07
+      ],
+      "pos": [
+        0.485,
+        1.52,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.05,
+        0.09
       ],
       "pos": [
         0.0,
-        0.04,
+        2.15,
         0.0
       ],
       "mat": 2
@@ -137,13 +222,127 @@
     {
       "op": "box",
       "size": [
-        2.0,
-        0.08,
-        0.11
+        1.88,
+        0.05,
+        0.09
       ],
       "pos": [
         0.0,
-        2.96,
+        1.05,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        -0.88,
+        0.01,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        0.02
+      ],
+      "pos": [
+        0.88,
+        0.01,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.68,
+        0.09
+      ],
+      "pos": [
+        -0.75,
+        2.54,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.68,
+        0.09
+      ],
+      "pos": [
+        -0.48,
+        2.54,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.68,
+        0.09
+      ],
+      "pos": [
+        -0.22,
+        2.54,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.68,
+        0.09
+      ],
+      "pos": [
+        0.22,
+        2.54,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.68,
+        0.09
+      ],
+      "pos": [
+        0.48,
+        2.54,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.028,
+        0.68,
+        0.09
+      ],
+      "pos": [
+        0.75,
+        2.54,
         0.0
       ],
       "mat": 2
@@ -223,5 +422,5 @@
       }
     }
   ],
-  "notes": "2m upholstered fabric acoustic partition with teak stiles and aluminum base/head channels. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v10 detail rebuild: 2m x 3m acoustic fabric & fluted teak office partition in dark anodized aluminum frame."
 }

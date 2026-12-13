@@ -8,7 +8,7 @@
     "rose",
     "hook",
     "heritage",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.7,
@@ -17,54 +17,69 @@
   ],
   "materials": [
     {
+      "name": "pop_white",
+      "color": "#f3efe6",
+      "roughness": 0.72,
+      "metalness": 0.02,
       "tex": "interior_arch/ceiling_rose_a",
-      "color": "#ffffff",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "pop_shadow",
+      "color": "#ded7c8",
       "roughness": 0.8,
-      "metalness": 0.0
+      "metalness": 0.02
     },
     {
-      "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "name": "brass_ring",
+      "color": "#e5ba56",
+      "roughness": 0.3,
+      "metalness": 0.55
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#3a3d40",
-      "roughness": 0.68,
-      "metalness": 0.65
+      "name": "forged_iron",
+      "color": "#2f3338",
+      "roughness": 0.42,
+      "metalness": 0.82
     }
   ],
   "variants": [
     {
       "name": "classic_white",
       "partColors": [
-        null,
         "#f2eee6",
+        null,
+        null,
         null
       ]
     },
     {
       "name": "warm_ivory",
       "partColors": [
-        null,
         "#e8dfc9",
+        null,
+        null,
         null
       ]
     },
     {
       "name": "jaipur_blush",
       "partColors": [
-        null,
         "#ebd2d7",
+        null,
+        null,
         null
       ]
     },
     {
       "name": "aged_offwhite",
       "partColors": [
-        null,
         "#dcd6c8",
+        null,
+        null,
         null
       ]
     }
@@ -73,75 +88,249 @@
     {
       "op": "cyl",
       "size": [
-        0.32,
+        0.35,
         0.34,
-        0.025
+        0.022
       ],
       "pos": [
         0.0,
-        0.165,
+        0.169,
         0.0
       ],
-      "mat": 0,
-      "seg": 14
+      "seg": 18,
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.22,
-        0.25,
-        0.025
+        0.28,
+        0.29,
+        0.018
       ],
       "pos": [
         0.0,
-        0.145,
+        0.152,
         0.0
       ],
-      "mat": 1,
-      "seg": 12
+      "seg": 16,
+      "mat": 1
     },
     {
       "op": "cyl",
       "size": [
-        0.08,
-        0.09,
+        0.21,
+        0.19,
         0.02
       ],
       "pos": [
         0.0,
-        0.125,
+        0.136,
         0.0
       ],
-      "mat": 1,
-      "seg": 10
+      "seg": 16,
+      "mat": 0
     },
     {
-      "op": "tube",
-      "path": [
-        [
-          0.0,
-          0.13,
-          0.0
-        ],
-        [
-          0.0,
-          0.05,
-          0.0
-        ],
-        [
-          0.028,
-          0.02,
-          0.0
-        ],
-        [
-          0.045,
-          0.045,
-          0.0
-        ]
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.08,
+        0.026
       ],
-      "r": 0.008,
-      "mat": 2,
-      "seg": 5
+      "pos": [
+        0.0,
+        0.116,
+        0.0
+      ],
+      "seg": 14,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.072,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.014
+      ],
+      "pos": [
+        0.0,
+        0.028,
+        0.0
+      ],
+      "seg": 10,
+      "mat": 3,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.014,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.144,
+        0.24
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        0.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.014,
+        0.11
+      ],
+      "pos": [
+        0.1697,
+        0.144,
+        0.1697
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        45.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.014,
+        0.11
+      ],
+      "pos": [
+        0.24,
+        0.144,
+        0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        90.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.014,
+        0.11
+      ],
+      "pos": [
+        0.1697,
+        0.144,
+        -0.1697
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        135.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.014,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.144,
+        -0.24
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        180.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.014,
+        0.11
+      ],
+      "pos": [
+        -0.1697,
+        0.144,
+        -0.1697
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        225.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.014,
+        0.11
+      ],
+      "pos": [
+        -0.24,
+        0.144,
+        -0.0
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        270.0,
+        0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        0.014,
+        0.11
+      ],
+      "pos": [
+        -0.1697,
+        0.144,
+        0.1697
+      ],
+      "mat": 0,
+      "rot": [
+        0,
+        315.0,
+        0
+      ]
     }
   ],
   "lod1": [
@@ -215,5 +404,5 @@
       0.0
     ]
   },
-  "notes": "Classic 68cm Jaipur POP lotus ceiling medallion with heavy steel J-hook for ceiling fan mounting. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v10 detail rebuild: POP fan-hook medallion with stepped cove rings, 8 radial petals, brass escutcheon, and forged MS hook."
 }
