@@ -256,3 +256,19 @@ Following a Pass-9 audit of remaining showcase, mirror, railing, chajja, and ter
 
 - **Vision ledger total**: **959 inspected frames** (100% of 296 recipes covered, every FAIL closed by a verified PASS).
 - **Curated QA evidence**: **50 PNGs** in `research/qa/part4-w5/` (all ≤200 KB), refreshed with all 6 Pass-9 AFTER renders (`w5-0965.png`–`w5-0970.png`).
+
+## 16. Pass-10 GTA-6 Hero Geometry Upgrade (6 High-Impact Showcase, Utility & Heritage Targets)
+
+Following Pass 9, six additional high-visibility assets across `glass` (3) and `stairs_balconies` (3) were audited via `/objectlab` BEFORE captures (`w5-0971.png`–`w5-0976.png`), rebuilt to `class:detail` (≤1,200 tris LOD0) with full multi-material micro-props, regenerated LOD1/LOD2 + `index.json`, and verified via native vision on AFTER renders (`w5-0977.png`–`w5-0982.png`):
+
+| Recipe ID | Category | LOD0 Parts / Tris | BEFORE Defect (`w5-0971`–`0976`) | AFTER Upgrade (`w5-0977`–`0982`) | Verdict |
+|---|---|---:|---|---|---|
+| `glass.showcase.shop.counter.a` | `glass` | 83 / 1,168 | Empty glass box on plain wood base | 3-panel recessed oak base, granite counter lip, 3-tier aluminum/glass case packed with textile/sweet boxes & jars, ledger, pen cup & brass bell | PASS |
+| `glass.mirror.dressing.vanity.a` | `glass` | 56 / 1,166 | Bare cabinet with empty shelf & blank tabletop | Sheesham 3-drawer vanity with brass knobs, bevelled mirror + twin warm sconces, stocked 3-tier cosmetic shelves, jewelry box & compact | PASS |
+| `glass.func.chai.glasses.a` | `glass` | 41 / 1,020 | Empty dull glasses in dark block tray | Wire cutting-chai carrier with wood grip, 6 tumblers filled with masala chai + foam meniscus, and side saucer with biscuits | PASS |
+| `stairs_balconies.balconies.livedin.utility_laundry_240` | `stairs_balconies` | 48 / 976 | Sparse mesh cage with 2 buckets & flat cloth | Kota slab, full mesh cage, front-load washing machine, detergent/softener, brass tap & plumbing, buckets + mug, folding drying rack with towels & mop | PASS |
+| `stairs_balconies.balconies.planter.masonry_ledge_300` | `stairs_balconies` | 93 / 1,188 | Flat cutout bush card glued to plain box | Heritage jali parapet with sandstone corbels, elevated masonry trough, 3D bougainvillea & marigold mounds cresting over coping, terracotta & blue-pottery pots, watering can | PASS |
+| `stairs_balconies.stairs.stone.haveli_entry_090` | `stairs_balconies` | 50 / 1,180 | 6 naked stacked red boxes | Karauli sandstone bullnose treads, stepped cheek walls, twin lotus-finial piers, bronze marigold urli bowls & framed coir doormat | PASS |
+
+- **Vision Ledger**: 12 rows appended (`w5-0971.png`–`w5-0982.png`), bringing total audited frames to **971**.
+- **Curated QA Gallery**: `research/qa/part4-w5/` maintained at 50 quantized PNGs (all ≤200 KB) by rotating the 6 oldest frames out for `w5-0977.png`–`w5-0982.png`.
