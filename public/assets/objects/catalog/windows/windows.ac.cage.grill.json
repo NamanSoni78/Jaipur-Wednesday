@@ -33,15 +33,40 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#728997",
       "roughness": 0.58,
-      "metalness": 0.62
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_square_grid_cutout",
       "color": "#728997",
-      "roughness": 0.58,
-      "metalness": 0.62,
+      "roughness": 0.56,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#949ea6",
+      "roughness": 0.44,
+      "metalness": 0.4
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#c48258",
+      "roughness": 0.38,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/ac_casing_aged_a",
+      "color": "#dfd4bc",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#a8aeb2",
+      "roughness": 0.72,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -51,7 +76,11 @@
         "#e2ddd0",
         "#eae5d8",
         "#6a808e",
-        "#6a808e"
+        "#6a808e",
+        "#949ea6",
+        "#c48258",
+        "#dfd4bc",
+        "#a8aeb2"
       ]
     },
     {
@@ -60,7 +89,11 @@
         "#dcd6c6",
         "#e6e0d2",
         "#767e87",
-        "#767e87"
+        "#767e87",
+        "#949ea6",
+        "#c48258",
+        "#dfd4bc",
+        "#a8aeb2"
       ]
     },
     {
@@ -69,7 +102,11 @@
         "#e0d8c4",
         "#e8e0cc",
         "#55896e",
-        "#55896e"
+        "#55896e",
+        "#949ea6",
+        "#c48258",
+        "#dfd4bc",
+        "#a8aeb2"
       ]
     },
     {
@@ -78,7 +115,11 @@
         "#d4c8b2",
         "#ded2bc",
         "#a8735b",
-        "#a8735b"
+        "#a8735b",
+        "#949ea6",
+        "#c48258",
+        "#dfd4bc",
+        "#a8aeb2"
       ]
     }
   ],
@@ -308,6 +349,148 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.2808,
+        0.0162,
+        0.0
+      ],
+      "size": [
+        0.0351,
+        0.0324,
+        0.6336
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.2808,
+        0.1188,
+        -0.324
+      ],
+      "size": [
+        0.0351,
+        0.1944,
+        0.0432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.2808,
+        0.0162,
+        0.0
+      ],
+      "size": [
+        0.0351,
+        0.0324,
+        0.6336
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.2808,
+        0.1188,
+        -0.324
+      ],
+      "size": [
+        0.0351,
+        0.1944,
+        0.0432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3705,
+        0.1512,
+        0.0
+      ],
+      "size": [
+        0.0195,
+        0.0216,
+        0.432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3705,
+        0.2592,
+        0.0
+      ],
+      "size": [
+        0.0195,
+        0.0216,
+        0.432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3705,
+        0.3672,
+        0.0
+      ],
+      "size": [
+        0.0195,
+        0.0216,
+        0.432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.351,
+        0.297,
+        -0.1008
+      ],
+      "size": [
+        0.0507,
+        0.1512,
+        0.216
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        0.3432,
+        0.1188,
+        -0.2304
+      ],
+      "size": [
+        0.0125,
+        0.0125,
+        0.1944
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 7,
+      "pos": [
+        -0.2964,
+        0.081,
+        -0.252
+      ],
+      "size": [
+        0.0101,
+        0.0101,
+        0.1404
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
@@ -324,129 +507,23 @@
         -0.02
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.03,
-        0.48,
-        0.03
-      ],
-      "pos": [
-        -0.37,
-        0.28,
-        0.34
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.76,
-        0.03,
-        0.03
-      ],
-      "pos": [
-        0.0,
-        0.51,
-        0.34
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.76,
-        0.03,
-        0.03
-      ],
-      "pos": [
-        0.0,
-        0.05,
-        0.34
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.72,
-        0.44
-      ],
-      "pos": [
-        0.0,
-        0.28,
-        0.345
-      ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          3,
-          2
-        ]
-      }
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.66,
-        0.44
-      ],
-      "pos": [
-        -0.375,
-        0.28,
-        0.0
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ],
-      "mirror": "x",
-      "uv": {
-        "scale": [
-          3,
-          2
-        ]
-      }
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.66,
-        0.42,
-        0.58
+        0.64,
+        0.4,
+        0.56
       ],
       "pos": [
         0.0,
         0.26,
-        -0.01
+        -0.02
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.74,
-        0.46
-      ],
-      "pos": [
-        0.0,
-        0.28,
-        0.345
-      ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          3,
-          2
-        ]
-      }
     }
   ],
-  "notes": "Ground-floor Jaipur window AC enclosed in a welded mild-steel square-grid security grill cage to prevent theft."
+  "notes": "Ground-floor Jaipur window AC enclosed in a welded mild-steel square-grid security grill cage to prevent theft. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

@@ -33,13 +33,37 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#5b919c",
       "roughness": 0.6,
-      "metalness": 0.55
+      "metalness": 0.44
     },
     {
       "tex": "samples/rust_metal_a",
       "color": "#af7c64",
       "roughness": 0.58,
-      "metalness": 0.55
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#949ea6",
+      "roughness": 0.44,
+      "metalness": 0.4
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#c48258",
+      "roughness": 0.38,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/ac_casing_aged_a",
+      "color": "#dfd4bc",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#a8aeb2",
+      "roughness": 0.72,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -49,7 +73,11 @@
         "#e2ddd0",
         "#eae5d8",
         "#528691",
-        "#a5735c"
+        "#a5735c",
+        "#949ea6",
+        "#c48258",
+        "#dfd4bc",
+        "#a8aeb2"
       ]
     },
     {
@@ -58,7 +86,11 @@
         "#ded6c6",
         "#e6dec8",
         "#ca676a",
-        "#a5735c"
+        "#a5735c",
+        "#949ea6",
+        "#c48258",
+        "#dfd4bc",
+        "#a8aeb2"
       ]
     },
     {
@@ -67,7 +99,11 @@
         "#e4ded2",
         "#ece6da",
         "#cc7482",
-        "#a5735c"
+        "#a5735c",
+        "#949ea6",
+        "#c48258",
+        "#dfd4bc",
+        "#a8aeb2"
       ]
     },
     {
@@ -76,7 +112,11 @@
         "#dcd4c0",
         "#e4dcc8",
         "#c49438",
-        "#a5735c"
+        "#a5735c",
+        "#949ea6",
+        "#c48258",
+        "#dfd4bc",
+        "#a8aeb2"
       ]
     }
   ],
@@ -170,6 +210,148 @@
       ],
       "mat": 3,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.2808,
+        0.0174,
+        0.0
+      ],
+      "size": [
+        0.0351,
+        0.0348,
+        0.6336
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.2808,
+        0.1276,
+        -0.324
+      ],
+      "size": [
+        0.0351,
+        0.2088,
+        0.0432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.2808,
+        0.0174,
+        0.0
+      ],
+      "size": [
+        0.0351,
+        0.0348,
+        0.6336
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.2808,
+        0.1276,
+        -0.324
+      ],
+      "size": [
+        0.0351,
+        0.2088,
+        0.0432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3705,
+        0.1624,
+        0.0
+      ],
+      "size": [
+        0.0195,
+        0.0232,
+        0.432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3705,
+        0.2784,
+        0.0
+      ],
+      "size": [
+        0.0195,
+        0.0232,
+        0.432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3705,
+        0.3944,
+        0.0
+      ],
+      "size": [
+        0.0195,
+        0.0232,
+        0.432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.351,
+        0.319,
+        -0.1008
+      ],
+      "size": [
+        0.0507,
+        0.1624,
+        0.216
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        0.3432,
+        0.1276,
+        -0.2304
+      ],
+      "size": [
+        0.0125,
+        0.0125,
+        0.2088
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 7,
+      "pos": [
+        -0.2964,
+        0.087,
+        -0.252
+      ],
+      "size": [
+        0.0101,
+        0.0101,
+        0.1508
+      ],
+      "seg": 6
     }
   ],
   "lod1": [
@@ -191,7 +373,7 @@
       "op": "box",
       "size": [
         0.78,
-        0.03,
+        0.025,
         0.7
       ],
       "pos": [
@@ -205,56 +387,23 @@
         0.0,
         0.0
       ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.78,
-        0.06,
-        0.024
-      ],
-      "pos": [
-        0.0,
-        0.41,
-        0.33
-      ],
-      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.66,
-        0.41,
-        0.58
+        0.64,
+        0.4,
+        0.56
       ],
       "pos": [
         0.0,
         0.22,
-        -0.01
+        -0.02
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.78,
-        0.04,
-        0.7
-      ],
-      "pos": [
-        0.0,
-        0.5,
-        0.0
-      ],
-      "mat": 2,
-      "rot": [
-        12.0,
-        0.0,
-        0.0
-      ]
     }
   ],
-  "notes": "Window AC fitted under a painted sheet-metal awning hood with a front rain valance lip."
+  "notes": "Window AC fitted under a painted sheet-metal awning hood with a front rain valance lip. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

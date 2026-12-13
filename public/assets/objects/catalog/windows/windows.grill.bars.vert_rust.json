@@ -23,21 +23,28 @@
       "tex": "samples/rust_metal_a",
       "color": "#c1785a",
       "roughness": 0.84,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "samples/rust_metal_a",
       "color": "#c0785c",
       "roughness": 0.84,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_vertical_bars_cutout",
       "color": "#c0785d",
-      "roughness": 0.85,
-      "metalness": 0.48,
+      "roughness": 0.56,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -46,7 +53,8 @@
       "partColors": [
         "#b66f52",
         "#b66f54",
-        "#b66f55"
+        "#b66f55",
+        "#687078"
       ]
     },
     {
@@ -54,7 +62,8 @@
       "partColors": [
         "#8f786c",
         "#8f796e",
-        "#8f796d"
+        "#8f796d",
+        "#687078"
       ]
     },
     {
@@ -62,7 +71,8 @@
       "partColors": [
         "#668184",
         "#ac7157",
-        "#967668"
+        "#967668",
+        "#687078"
       ]
     },
     {
@@ -70,7 +80,8 @@
       "partColors": [
         "#d16757",
         "#d06757",
-        "#ce6858"
+        "#ce6858",
+        "#687078"
       ]
     }
   ],
@@ -250,6 +261,62 @@
       ],
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5152,
+        0.1848,
+        -0.016
+      ],
+      "size": [
+        0.056,
+        0.0462,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5152,
+        1.1352,
+        -0.016
+      ],
+      "size": [
+        0.056,
+        0.0462,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5152,
+        0.1848,
+        -0.016
+      ],
+      "size": [
+        0.056,
+        0.0462,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5152,
+        1.1352,
+        -0.016
+      ],
+      "size": [
+        0.056,
+        0.0462,
+        0.06
+      ]
     }
   ],
   "lod1": [
@@ -299,26 +366,12 @@
     {
       "op": "box",
       "size": [
-        0.016,
+        0.015,
         1.26,
         0.015
       ],
       "pos": [
-        0.0,
-        0.66,
-        0.03
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.016,
-        1.26,
-        0.015
-      ],
-      "pos": [
-        -0.18,
+        -0.14,
         0.66,
         0.03
       ],
@@ -328,12 +381,27 @@
     {
       "op": "box",
       "size": [
-        0.016,
+        0.015,
         1.26,
         0.015
       ],
       "pos": [
-        -0.36,
+        -0.28,
+        0.66,
+        0.03
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.015,
+        1.26,
+        0.015
+      ],
+      "pos": [
+        -0.42,
         0.66,
         0.03
       ],
@@ -359,12 +427,12 @@
     {
       "op": "box",
       "size": [
-        0.032,
+        0.03,
         1.32,
         0.032
       ],
       "pos": [
-        -0.524,
+        -0.525,
         0.66,
         0.03
       ],
@@ -374,13 +442,13 @@
     {
       "op": "box",
       "size": [
-        1.016,
-        0.032,
+        1.02,
+        0.03,
         0.032
       ],
       "pos": [
         0.0,
-        1.304,
+        1.305,
         0.03
       ],
       "mat": 0
@@ -388,36 +456,31 @@
     {
       "op": "box",
       "size": [
-        1.016,
-        0.032,
+        1.02,
+        0.03,
         0.032
       ],
       "pos": [
         0.0,
-        0.016,
+        0.015,
         0.03
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.02,
-        1.26
+        0.024,
+        0.026
       ],
       "pos": [
         0.0,
         0.66,
         0.03
       ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          3,
-          2
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "Heavily weathered rusted wrought-iron vertical bar grill typical of older Johari Bazaar and walled-city residences."
+  "notes": "Heavily weathered rusted wrought-iron vertical bar grill typical of older Johari Bazaar and walled-city residences. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

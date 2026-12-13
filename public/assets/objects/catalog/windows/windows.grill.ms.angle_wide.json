@@ -22,27 +22,34 @@
       "tex": "windows/iron_rusted_grime_a",
       "color": "#7b8791",
       "roughness": 0.52,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#838d95",
       "roughness": 0.42,
-      "metalness": 0.52
+      "metalness": 0.44
     },
     {
       "tex": "windows/iron_rusted_grime_a",
       "color": "#7e868e",
       "roughness": 0.52,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_square_grid_cutout",
       "color": "#7b8791",
       "roughness": 0.55,
-      "metalness": 0.48,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -52,7 +59,8 @@
         "#727e88",
         "#747d85",
         "#757d85",
-        "#727e88"
+        "#727e88",
+        "#687078"
       ]
     },
     {
@@ -61,7 +69,8 @@
         "#cc685b",
         "#b96d60",
         "#a77267",
-        "#c66a5d"
+        "#c66a5d",
+        "#687078"
       ]
     },
     {
@@ -70,7 +79,8 @@
         "#757e87",
         "#777d84",
         "#747f89",
-        "#757e87"
+        "#757e87",
+        "#687078"
       ]
     },
     {
@@ -79,7 +89,8 @@
         "#528a6b",
         "#55896c",
         "#538a6d",
-        "#528a6b"
+        "#528a6b",
+        "#687078"
       ]
     }
   ],
@@ -303,6 +314,48 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.874,
+        0.196,
+        -0.0224
+      ],
+      "size": [
+        0.095,
+        0.049,
+        0.084
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.874,
+        1.204,
+        -0.0224
+      ],
+      "size": [
+        0.095,
+        0.049,
+        0.084
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.874,
+        0.196,
+        -0.0224
+      ],
+      "size": [
+        0.095,
+        0.049,
+        0.084
+      ]
     }
   ],
   "lod1": [
@@ -366,12 +419,27 @@
     {
       "op": "box",
       "size": [
-        0.02,
+        0.018,
         1.316,
         0.022
       ],
       "pos": [
-        -0.46,
+        -0.56,
+        0.7,
+        0.038
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.316,
+        0.022
+      ],
+      "pos": [
+        -0.78,
         0.7,
         0.038
       ],
@@ -387,7 +455,21 @@
       ],
       "pos": [
         0.0,
-        0.7,
+        0.476,
+        0.038
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.776,
+        0.028,
+        0.03
+      ],
+      "pos": [
+        0.0,
+        0.924,
         0.038
       ],
       "mat": 0
@@ -397,12 +479,12 @@
     {
       "op": "box",
       "size": [
-        0.044,
+        0.042,
         1.4,
         0.048
       ],
       "pos": [
-        -0.908,
+        -0.909,
         0.7,
         0.038
       ],
@@ -412,13 +494,13 @@
     {
       "op": "box",
       "size": [
-        1.772,
-        0.044,
+        1.776,
+        0.042,
         0.048
       ],
       "pos": [
         0.0,
-        1.378,
+        1.379,
         0.038
       ],
       "mat": 0
@@ -426,36 +508,31 @@
     {
       "op": "box",
       "size": [
-        1.772,
-        0.044,
+        1.776,
+        0.042,
         0.048
       ],
       "pos": [
         0.0,
-        0.022,
+        0.021,
         0.038
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.776,
-        1.316
+        0.028,
+        0.03
       ],
       "pos": [
         0.0,
-        0.7,
+        0.924,
         0.038
       ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          5,
-          3
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "Wide 1.9m workshop/godown MS angle-iron security grill with 7 welded vertical flats, twin horizontal cross-bars, and 6 anchor lugs."
+  "notes": "Wide 1.9m workshop/godown MS angle-iron security grill with 7 welded vertical flats, twin horizontal cross-bars, and 6 anchor lugs. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

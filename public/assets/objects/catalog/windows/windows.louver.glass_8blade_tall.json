@@ -21,27 +21,39 @@
       "tex": "windows/aluminum_anodized_a",
       "color": "#c2c8cc",
       "roughness": 0.36,
-      "metalness": 0.78
+      "metalness": 0.44
     },
     {
       "tex": "windows/glass_frosted_reeded_a",
-      "color": "#dce8ea",
-      "roughness": 0.1,
-      "metalness": 0.0,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.66,
+      "opacity": 0.74,
       "side": "double"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#9aa2a8",
-      "roughness": 0.35,
-      "metalness": 0.8
+      "roughness": 0.36,
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -51,7 +63,9 @@
         "#c2c8cc",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -60,7 +74,9 @@
         "#8e785c",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -69,7 +85,9 @@
         "#e4e2dc",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -78,7 +96,9 @@
         "#777d84",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -319,6 +339,48 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0173,
+        0.0166
+      ],
+      "size": [
+        0.6468,
+        0.0346,
+        0.1195
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.033,
+        0.4416,
+        0.0432
+      ],
+      "size": [
+        0.016,
+        0.072,
+        0.0232
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.033,
+        0.4416,
+        0.0432
+      ],
+      "size": [
+        0.016,
+        0.072,
+        0.0232
+      ]
     }
   ],
   "lod1": [
@@ -379,15 +441,31 @@
       "mat": 2
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.546,
-        0.2382
+        0.016,
+        0.856,
+        0.028
+      ],
+      "pos": [
+        -0.275,
+        0.475,
+        0.012
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.1212,
+        0.006
       ],
       "pos": [
         0.0,
-        0.1502,
-        0.015
+        0.0961,
+        0.012
       ],
       "mat": 1,
       "rot": [
@@ -397,15 +475,16 @@
       ]
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.546,
-        0.2382
+        0.54,
+        0.1212,
+        0.006
       ],
       "pos": [
         0.0,
-        0.3667,
-        0.015
+        0.2044,
+        0.012
       ],
       "mat": 1,
       "rot": [
@@ -415,15 +494,16 @@
       ]
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.546,
-        0.2382
+        0.54,
+        0.1212,
+        0.006
       ],
       "pos": [
         0.0,
-        0.5833,
-        0.015
+        0.3126,
+        0.012
       ],
       "mat": 1,
       "rot": [
@@ -433,21 +513,112 @@
       ]
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.546,
-        0.2382
+        0.54,
+        0.1212,
+        0.006
       ],
       "pos": [
         0.0,
-        0.7998,
-        0.015
+        0.4209,
+        0.012
       ],
       "mat": 1,
       "rot": [
         32.0,
         0.0,
         0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.1212,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.5291,
+        0.012
+      ],
+      "mat": 1,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.1212,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.6374,
+        0.012
+      ],
+      "mat": 1,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.1212,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.7456,
+        0.012
+      ],
+      "mat": 1,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.1212,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.8539,
+        0.012
+      ],
+      "mat": 1,
+      "rot": [
+        32.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0173,
+        0.0166
+      ],
+      "size": [
+        0.6468,
+        0.0346,
+        0.1195
       ]
     }
   ],
@@ -455,30 +626,60 @@
     {
       "op": "box",
       "size": [
-        0.65,
+        0.042,
         0.95,
         0.115
       ],
       "pos": [
-        0.0,
+        -0.304,
         0.475,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.566,
+        0.042,
+        0.115
+      ],
+      "pos": [
+        0.0,
+        0.929,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.566,
-        0.866
+        0.042,
+        0.115
       ],
       "pos": [
         0.0,
-        0.475,
-        0.0595
+        0.021,
+        0.0
       ],
-      "mat": 1
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0173,
+        0.0166
+      ],
+      "size": [
+        0.6468,
+        0.0346,
+        0.1195
+      ]
     }
   ],
-  "notes": "Tall 8-blade frosted glass louver window for utility rooms and stair landings."
+  "notes": "Tall 8-blade frosted glass louver window for utility rooms and stair landings. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

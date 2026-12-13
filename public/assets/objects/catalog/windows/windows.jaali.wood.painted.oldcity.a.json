@@ -25,14 +25,15 @@
     },
     {
       "tex": "windows/jaali_wood_jali_cutout",
-      "color": "#668cab",
+      "color": "#8ba9c2",
       "roughness": 0.8,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#15110e",
+      "color": "#66594f",
       "roughness": 1.0,
       "metalness": 0.0
     },
@@ -46,7 +47,13 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#8a8480",
       "roughness": 0.55,
-      "metalness": 0.62
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -57,7 +64,8 @@
         "#587b98",
         null,
         "#577d9e",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -67,7 +75,8 @@
         "#4e8c8a",
         null,
         "#498381",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +86,8 @@
         "#bf6363",
         null,
         "#c86262",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -87,7 +97,8 @@
         "#d4a458",
         null,
         "#9e7232",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -97,7 +108,8 @@
         "#dc9498",
         null,
         "#ac676b",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     }
   ],
@@ -363,6 +375,76 @@
         0.055
       ],
       "mat": 4
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0266,
+        0.0144
+      ],
+      "size": [
+        1.1564,
+        0.0532,
+        0.144
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.5074,
+        0.112,
+        0.0396
+      ],
+      "size": [
+        0.0708,
+        0.077,
+        0.0396
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.5074,
+        1.288,
+        0.0396
+      ],
+      "size": [
+        0.0708,
+        0.077,
+        0.0396
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.5074,
+        0.112,
+        0.0396
+      ],
+      "size": [
+        0.0708,
+        0.077,
+        0.0396
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.5074,
+        1.288,
+        0.0396
+      ],
+      "size": [
+        0.0708,
+        0.077,
+        0.0396
+      ]
     }
   ],
   "lod1": [
@@ -400,60 +482,98 @@
       "size": [
         1.18,
         0.085,
-        0.14
+        0.15
       ],
       "pos": [
         0.0,
         0.0425,
-        0.0
+        0.01
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.97,
-        1.19
-      ],
-      "pos": [
-        0.0,
-        0.7,
-        -0.05
-      ],
-      "mat": 2
-    },
-    {
       "op": "box",
       "size": [
-        0.04,
+        0.055,
         1.17,
-        0.04
+        0.038
       ],
       "pos": [
-        0.0,
+        -0.0325,
         0.7,
-        0.025
+        0.02
       ],
       "mat": 3
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.93,
-        1.13
+        0.055,
+        1.17,
+        0.038
+      ],
+      "pos": [
+        -0.4525,
+        0.7,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.17,
+        0.038
+      ],
+      "pos": [
+        0.0325,
+        0.7,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.17,
+        0.038
+      ],
+      "pos": [
+        0.4525,
+        0.7,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.17,
+        0.045
       ],
       "pos": [
         0.0,
         0.7,
-        0.02
+        0.03
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          2.0
-        ]
-      }
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0266,
+        0.0144
+      ],
+      "size": [
+        1.1564,
+        0.0532,
+        0.144
+      ]
     }
   ],
   "lod2": [
@@ -477,7 +597,7 @@
       "size": [
         1.18,
         0.085,
-        0.12
+        0.14
       ],
       "pos": [
         0.0,
@@ -491,47 +611,29 @@
       "size": [
         1.18,
         0.085,
-        0.12
+        0.15
       ],
       "pos": [
         0.0,
         0.0425,
-        0.0
+        0.01
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.97,
-        1.19
-      ],
+      "op": "box",
+      "mat": 5,
       "pos": [
         0.0,
-        0.7,
-        0.02
+        0.0266,
+        0.0144
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          2.0
-        ]
-      }
-    },
-    {
-      "op": "plane",
       "size": [
-        0.97,
-        1.19
-      ],
-      "pos": [
-        0.0,
-        0.7,
-        -0.05
-      ],
-      "mat": 2
+        1.1564,
+        0.0532,
+        0.144
+      ]
     }
   ],
-  "notes": "Peeling painted old-city Jaipur wooden jaali shutter window (indigo, teal, maroon, ochre variants)."
+  "notes": "Peeling painted old-city Jaipur wooden jaali shutter window (indigo, teal, maroon, ochre variants). GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

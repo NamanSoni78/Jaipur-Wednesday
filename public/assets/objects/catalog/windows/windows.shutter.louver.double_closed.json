@@ -42,8 +42,20 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#b8964c",
-      "roughness": 0.35,
-      "metalness": 0.85
+      "roughness": 0.36,
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#646c74",
+      "roughness": 0.44,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#cfa658",
+      "roughness": 0.34,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -53,7 +65,9 @@
         "#4d8565",
         "#4b8564",
         "#4f8566",
-        "#b8964c"
+        "#b8964c",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -62,7 +76,9 @@
         "#a36e4c",
         "#a36d4b",
         "#a36e4c",
-        "#b8964c"
+        "#b8964c",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -71,7 +87,9 @@
         "#40848b",
         "#3e848a",
         "#44848b",
-        "#a88844"
+        "#a88844",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -80,7 +98,9 @@
         "#ded8ca",
         "#ebe5d8",
         "#c7c0b0",
-        "#827c72"
+        "#827c72",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -89,7 +109,9 @@
         "#547cad",
         "#537bad",
         "#557cae",
-        "#b8964c"
+        "#b8964c",
+        "#646c74",
+        "#cfa658"
       ]
     }
   ],
@@ -400,6 +422,90 @@
         0.049
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.5166,
+        0.341,
+        0.028
+      ],
+      "size": [
+        0.1512,
+        0.0434,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.5166,
+        1.209,
+        0.028
+      ],
+      "size": [
+        0.1512,
+        0.0434,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.5166,
+        0.341,
+        0.028
+      ],
+      "size": [
+        0.1512,
+        0.0434,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.5166,
+        1.209,
+        0.028
+      ],
+      "size": [
+        0.1512,
+        0.0434,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.744,
+        0.0336
+      ],
+      "size": [
+        0.0504,
+        0.155,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.4957,
+        0.014
+      ],
+      "size": [
+        1.2222,
+        0.0543,
+        0.0728
+      ]
     }
   ],
   "lod1": [
@@ -449,65 +555,37 @@
     {
       "op": "box",
       "size": [
-        0.554,
+        0.055,
         1.412,
         0.036
       ],
       "pos": [
-        -0.279,
+        -0.5285,
         0.775,
         0.023
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2,
-          5
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.554,
-        1.412,
-        0.036
-      ],
-      "pos": [
-        0.279,
-        0.775,
-        0.023
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2,
-          5
-        ]
-      }
-    }
-  ],
-  "lod2": [
-    {
-      "op": "box",
-      "size": [
-        1.25,
-        1.55,
-        0.0686
-      ],
-      "pos": [
-        0.0,
-        0.775,
-        -0.022
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.554,
+        0.055,
         1.412,
         0.036
+      ],
+      "pos": [
+        -0.0295,
+        0.775,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.444,
+        1.302,
+        0.0252
       ],
       "pos": [
         -0.279,
@@ -525,9 +603,122 @@
     {
       "op": "box",
       "size": [
-        0.554,
+        0.055,
         1.412,
         0.036
+      ],
+      "pos": [
+        0.5285,
+        0.775,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.412,
+        0.036
+      ],
+      "pos": [
+        0.0295,
+        0.775,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.444,
+        1.302,
+        0.0252
+      ],
+      "pos": [
+        0.279,
+        0.775,
+        0.023
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.4957,
+        0.014
+      ],
+      "size": [
+        1.2222,
+        0.0543,
+        0.0728
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        1.55,
+        0.098
+      ],
+      "pos": [
+        -0.5925,
+        0.775,
+        -0.012
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.065,
+        0.098
+      ],
+      "pos": [
+        0.0,
+        0.0325,
+        -0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.444,
+        1.302,
+        0.0252
+      ],
+      "pos": [
+        -0.279,
+        0.775,
+        0.023
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.444,
+        1.302,
+        0.0252
       ],
       "pos": [
         0.279,
@@ -543,5 +734,5 @@
       }
     }
   ],
-  "notes": "Colonial-era Jaipur bungalow double louvered wooden shutter with mortised stiles, angled louver slats, and brass cabin hooks."
+  "notes": "Colonial-era Jaipur bungalow double louvered wooden shutter with mortised stiles, angled louver slats, and brass cabin hooks. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

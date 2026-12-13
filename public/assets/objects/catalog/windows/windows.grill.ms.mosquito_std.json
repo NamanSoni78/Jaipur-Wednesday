@@ -23,21 +23,28 @@
       "tex": "windows/aluminum_anodized_a",
       "color": "#b5bcc2",
       "roughness": 0.36,
-      "metalness": 0.84
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_mosquito_mesh_cutout",
       "color": "#7f868d",
-      "roughness": 0.6,
-      "metalness": 0.48,
+      "roughness": 0.56,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#848c93",
       "roughness": 0.42,
-      "metalness": 0.52
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -46,7 +53,8 @@
       "partColors": [
         "#b5bcc2",
         "#767d84",
-        "#757c83"
+        "#757c83",
+        "#687078"
       ]
     },
     {
@@ -54,7 +62,8 @@
       "partColors": [
         "#8f7860",
         "#837c72",
-        "#8d7966"
+        "#8d7966",
+        "#687078"
       ]
     },
     {
@@ -62,7 +71,8 @@
       "partColors": [
         "#e0dcd2",
         "#777c81",
-        "#8e9296"
+        "#8e9296",
+        "#687078"
       ]
     },
     {
@@ -70,7 +80,8 @@
       "partColors": [
         "#777e84",
         "#767d84",
-        "#777d82"
+        "#777d82",
+        "#687078"
       ]
     }
   ],
@@ -192,6 +203,62 @@
         0.018
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.506,
+        0.182,
+        -0.0096
+      ],
+      "size": [
+        0.055,
+        0.0455,
+        0.036
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.506,
+        1.118,
+        -0.0096
+      ],
+      "size": [
+        0.055,
+        0.0455,
+        0.036
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.506,
+        0.182,
+        -0.0096
+      ],
+      "size": [
+        0.055,
+        0.0455,
+        0.036
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.506,
+        1.118,
+        -0.0096
+      ],
+      "size": [
+        0.055,
+        0.0455,
+        0.036
+      ]
     }
   ],
   "lod1": [
@@ -276,12 +343,12 @@
     {
       "op": "box",
       "size": [
-        0.036,
+        0.034,
         1.3,
-        0.034
+        0.036
       ],
       "pos": [
-        -0.532,
+        -0.533,
         0.65,
         0.0
       ],
@@ -291,13 +358,13 @@
     {
       "op": "box",
       "size": [
-        1.028,
-        0.036,
-        0.034
+        1.032,
+        0.034,
+        0.036
       ],
       "pos": [
         0.0,
-        1.282,
+        1.283,
         0.0
       ],
       "mat": 0
@@ -305,13 +372,13 @@
     {
       "op": "box",
       "size": [
-        1.028,
-        0.036,
-        0.034
+        1.032,
+        0.034,
+        0.036
       ],
       "pos": [
         0.0,
-        0.018,
+        0.017,
         0.0
       ],
       "mat": 0
@@ -336,5 +403,5 @@
       }
     }
   ],
-  "notes": "Standard Jaipur residential hinged aluminum mosquito-mesh jali window screen with center cross-rail, butt hinges, and pull handle."
+  "notes": "Standard Jaipur residential hinged aluminum mosquito-mesh jali window screen with center cross-rail, butt hinges, and pull handle. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

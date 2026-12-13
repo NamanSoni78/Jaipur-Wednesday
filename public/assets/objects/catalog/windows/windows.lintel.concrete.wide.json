@@ -32,7 +32,13 @@
       "tex": "samples/rust_metal_a",
       "color": "#b07c60",
       "roughness": 0.58,
-      "metalness": 0.45
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_pink_jaipur_a",
+      "color": "#dc9278",
+      "roughness": 0.76,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -41,7 +47,8 @@
       "partColors": [
         "#a8a298",
         "#d2c8b6",
-        null
+        null,
+        "#dc9278"
       ]
     },
     {
@@ -49,7 +56,8 @@
       "partColors": [
         "#cfc5b2",
         "#e2dac8",
-        null
+        null,
+        "#dc9278"
       ]
     },
     {
@@ -57,7 +65,8 @@
       "partColors": [
         "#cc868f",
         "#dea0a8",
-        null
+        null,
+        "#dc9278"
       ]
     },
     {
@@ -65,7 +74,8 @@
       "partColors": [
         "#c8a664",
         "#dac086",
-        null
+        null,
+        "#dc9278"
       ]
     }
   ],
@@ -161,6 +171,118 @@
         0.102
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1914,
+        0.0104
+      ],
+      "size": [
+        1.96,
+        0.0484,
+        0.234
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.11,
+        0.104
+      ],
+      "size": [
+        0.26,
+        0.1628,
+        0.0416
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.86,
+        0.0704,
+        0.0208
+      ],
+      "size": [
+        0.2,
+        0.132,
+        0.1976
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.86,
+        0.0704,
+        0.0208
+      ],
+      "size": [
+        0.2,
+        0.132,
+        0.1976
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.64,
+        0.1452,
+        0.0988
+      ],
+      "size": [
+        0.09,
+        0.0484,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.32,
+        0.1452,
+        0.0988
+      ],
+      "size": [
+        0.09,
+        0.0484,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.32,
+        0.1452,
+        0.0988
+      ],
+      "size": [
+        0.09,
+        0.0484,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.64,
+        0.1452,
+        0.0988
+      ],
+      "size": [
+        0.09,
+        0.0484,
+        0.0364
+      ]
     }
   ],
   "lod1": [
@@ -201,6 +323,20 @@
     {
       "op": "box",
       "size": [
+        1.9,
+        0.022,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.011,
+        -0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
         0.16,
         0.175,
         0.235
@@ -212,6 +348,20 @@
       ],
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1914,
+        0.0104
+      ],
+      "size": [
+        1.96,
+        0.0484,
+        0.234
+      ]
     }
   ],
   "lod2": [
@@ -219,16 +369,36 @@
       "op": "box",
       "size": [
         2.0,
-        0.2,
-        0.24
+        0.17,
+        0.22
       ],
       "pos": [
         0.0,
-        0.11,
-        0.0
+        0.105,
+        -0.01
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1914,
+        0.0104
+      ],
+      "size": [
+        1.96,
+        0.0484,
+        0.234
+      ]
     }
   ],
-  "notes": "Heavy 2.0m cast concrete lintel spanning double windows, with top plaster drip cap and weathered formwork marks."
+  "notes": "Heavy 2.0m cast concrete lintel spanning double windows, with top plaster drip cap and weathered formwork marks. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

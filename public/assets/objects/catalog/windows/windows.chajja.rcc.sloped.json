@@ -33,6 +33,12 @@
       "color": "#d68490",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#dca97e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -41,7 +47,8 @@
       "partColors": [
         "#aaa49a",
         "#dcd3c2",
-        "#d68490"
+        "#d68490",
+        "#dca97e"
       ]
     },
     {
@@ -49,7 +56,8 @@
       "partColors": [
         "#b89496",
         "#d98894",
-        "#ece2d4"
+        "#ece2d4",
+        "#dca97e"
       ]
     },
     {
@@ -57,7 +65,8 @@
       "partColors": [
         "#96928c",
         "#bcb8b0",
-        "#a6a29a"
+        "#a6a29a",
+        "#dca97e"
       ]
     },
     {
@@ -65,7 +74,8 @@
       "partColors": [
         "#b8a282",
         "#d8be8e",
-        "#c99654"
+        "#c99654",
+        "#dca97e"
       ]
     }
   ],
@@ -146,6 +156,104 @@
         0.0
       ],
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.592,
+        0.1836,
+        0.0
+      ],
+      "size": [
+        0.0592,
+        0.0476,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.296,
+        0.1836,
+        0.0
+      ],
+      "size": [
+        0.0592,
+        0.0476,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1836,
+        0.0
+      ],
+      "size": [
+        0.0592,
+        0.0476,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.296,
+        0.1836,
+        0.0
+      ],
+      "size": [
+        0.0592,
+        0.0476,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.592,
+        0.1836,
+        0.0
+      ],
+      "size": [
+        0.0592,
+        0.0476,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1632,
+        0.2728
+      ],
+      "size": [
+        1.4504,
+        0.0476,
+        0.0496
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.2516,
+        -0.2728
+      ],
+      "size": [
+        1.4504,
+        0.0952,
+        0.0496
+      ]
     }
   ],
   "lod1": [
@@ -186,15 +294,29 @@
       "op": "box",
       "size": [
         1.44,
-        0.16,
+        0.18,
         0.08
       ],
       "pos": [
         0.0,
-        0.23,
+        0.24,
         -0.26
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.2516,
+        -0.2728
+      ],
+      "size": [
+        1.4504,
+        0.0952,
+        0.0496
+      ]
     }
   ],
   "lod2": [
@@ -202,12 +324,12 @@
       "op": "box",
       "size": [
         1.48,
-        0.08,
+        0.065,
         0.58
       ],
       "pos": [
         0.0,
-        0.2,
+        0.21,
         0.01
       ],
       "mat": 1,
@@ -220,17 +342,17 @@
     {
       "op": "box",
       "size": [
-        1.48,
-        0.09,
-        0.05
+        1.44,
+        0.18,
+        0.08
       ],
       "pos": [
         0.0,
-        0.135,
-        0.28
+        0.24,
+        -0.26
       ],
-      "mat": 2
+      "mat": 0
     }
   ],
-  "notes": "Sloped cast RCC concrete rain-shedding window chajja with vertical front drip fascia and triangular underside ribs."
+  "notes": "Sloped cast RCC concrete rain-shedding window chajja with vertical front drip fascia and triangular underside ribs. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

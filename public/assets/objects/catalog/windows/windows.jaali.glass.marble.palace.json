@@ -27,15 +27,21 @@
     {
       "tex": "windows/jaali_colored_glass_inlay_a",
       "color": "#ffffff",
-      "roughness": 0.28,
+      "roughness": 0.25,
       "metalness": 0.0,
-      "emissive": "#ffd080",
-      "emissiveIntensity": 2.35
+      "emissive": "#b8681e",
+      "emissiveIntensity": 0.45
     },
     {
       "tex": "windows/marble_makrana_a",
       "color": "#ebe4d6",
       "roughness": 0.34,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -45,7 +51,8 @@
       "partColors": [
         "#cca57c",
         "#ffffff",
-        "#b18a62"
+        "#b18a62",
+        "#d8a87e"
       ]
     },
     {
@@ -53,7 +60,8 @@
       "partColors": [
         "#d47f78",
         "#fff5f2",
-        "#d57e78"
+        "#d57e78",
+        "#d8a87e"
       ]
     },
     {
@@ -61,7 +69,8 @@
       "partColors": [
         "#d88062",
         "#fff2e8",
-        "#dc8064"
+        "#dc8064",
+        "#d8a87e"
       ]
     },
     {
@@ -69,7 +78,8 @@
       "partColors": [
         "#c99652",
         "#fff8ea",
-        "#ba8a4d"
+        "#ba8a4d",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +87,8 @@
       "partColors": [
         "#e4dccb",
         "#ffffff",
-        "#c6bca8"
+        "#c6bca8",
+        "#d8a87e"
       ]
     }
   ],
@@ -259,6 +270,76 @@
       "seg": 8,
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0327,
+        0.0208
+      ],
+      "size": [
+        1.3328,
+        0.0654,
+        0.208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5848,
+        0.1376,
+        0.0572
+      ],
+      "size": [
+        0.0816,
+        0.0946,
+        0.0572
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5848,
+        1.5824,
+        0.0572
+      ],
+      "size": [
+        0.0816,
+        0.0946,
+        0.0572
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5848,
+        0.1376,
+        0.0572
+      ],
+      "size": [
+        0.0816,
+        0.0946,
+        0.0572
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5848,
+        1.5824,
+        0.0572
+      ],
+      "size": [
+        0.0816,
+        0.0946,
+        0.0572
+      ]
     }
   ],
   "lod1": [
@@ -280,56 +361,80 @@
     {
       "op": "box",
       "size": [
-        1.36,
-        0.11,
-        0.234
+        1.28,
+        0.085,
+        0.1716
       ],
       "pos": [
         0.0,
-        1.665,
+        1.6025,
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
+        0.06,
+        0.2392
+      ],
+      "pos": [
+        0.0,
+        1.69,
+        0.0052
+      ],
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
         1.36,
         0.075,
-        0.2392
+        0.2444
       ],
       "pos": [
         0.0,
         0.1,
-        0.0
+        0.0052
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
+      "size": [
+        0.045,
+        1.4225,
+        0.055
+      ],
+      "pos": [
+        -0.503,
+        0.8487,
+        -0.025
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
       "size": [
         1.05,
-        1.4225
+        0.045,
+        0.055
       ],
       "pos": [
         0.0,
-        0.8487,
-        -0.015
+        0.1595,
+        -0.025
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          3.0
-        ]
-      }
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
         0.09,
         1.4225,
-        0.1459
+        0.151
       ],
       "pos": [
         0.0,
@@ -337,6 +442,35 @@
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.03,
+        1.3025
+      ],
+      "pos": [
+        0.0,
+        0.8487,
+        0.0721
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0327,
+        0.0208
+      ],
+      "size": [
+        1.3328,
+        0.0654,
+        0.208
+      ]
     }
   ],
   "lod2": [
@@ -344,12 +478,12 @@
       "op": "box",
       "size": [
         0.115,
-        1.62,
+        1.51,
         0.1716
       ],
       "pos": [
         -0.5825,
-        0.91,
+        0.855,
         0.0
       ],
       "mat": 0,
@@ -358,13 +492,13 @@
     {
       "op": "box",
       "size": [
-        1.36,
-        0.11,
+        1.28,
+        0.085,
         0.1716
       ],
       "pos": [
         0.0,
-        1.665,
+        1.6025,
         0.0
       ],
       "mat": 0
@@ -373,35 +507,58 @@
       "op": "box",
       "size": [
         1.36,
+        0.06,
+        0.2392
+      ],
+      "pos": [
+        0.0,
+        1.69,
+        0.0052
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.36,
         0.075,
-        0.1716
+        0.2444
       ],
       "pos": [
         0.0,
         0.1,
+        0.0052
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        1.4225,
+        0.151
+      ],
+      "pos": [
+        0.0,
+        0.8487,
         0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.05,
-        1.4225
-      ],
+      "op": "box",
+      "mat": 3,
       "pos": [
         0.0,
-        0.8487,
-        -0.015
+        0.0327,
+        0.0208
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          3.0
-        ]
-      }
+      "size": [
+        1.3328,
+        0.0654,
+        0.208
+      ]
     }
   ],
-  "notes": "City Palace style Makrana marble and sandstone twin-bay colored-glass jaali with corner finials and warm night glow."
+  "notes": "City Palace style Makrana marble and sandstone twin-bay colored-glass jaali with corner finials and warm night glow. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

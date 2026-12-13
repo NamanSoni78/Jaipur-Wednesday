@@ -34,6 +34,12 @@
       "color": "#d68490",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#dca97e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -42,7 +48,8 @@
       "partColors": [
         "#aaa49a",
         "#dcd3c2",
-        "#d68490"
+        "#d68490",
+        "#dca97e"
       ]
     },
     {
@@ -50,7 +57,8 @@
       "partColors": [
         "#b89496",
         "#d98894",
-        "#ece2d4"
+        "#ece2d4",
+        "#dca97e"
       ]
     },
     {
@@ -58,7 +66,8 @@
       "partColors": [
         "#96928c",
         "#bcb8b0",
-        "#a6a29a"
+        "#a6a29a",
+        "#dca97e"
       ]
     },
     {
@@ -66,7 +75,8 @@
       "partColors": [
         "#b8a282",
         "#d8be8e",
-        "#c99654"
+        "#c99654",
+        "#dca97e"
       ]
     }
   ],
@@ -142,6 +152,104 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.568,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0568,
+        0.0504,
+        0.4536
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.284,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0568,
+        0.0504,
+        0.4536
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0568,
+        0.0504,
+        0.4536
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.284,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0568,
+        0.0504,
+        0.4536
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.568,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0568,
+        0.0504,
+        0.4536
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1728,
+        0.2376
+      ],
+      "size": [
+        1.3916,
+        0.0504,
+        0.0432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.2664,
+        -0.2376
+      ],
+      "size": [
+        1.3916,
+        0.1008,
+        0.0432
+      ]
     }
   ],
   "lod1": [
@@ -176,17 +284,17 @@
     },
     {
       "op": "box",
-      "size": [
-        1.42,
-        0.04,
-        0.04
-      ],
+      "mat": 0,
       "pos": [
         0.0,
-        0.32,
-        0.25
+        0.2664,
+        -0.2376
       ],
-      "mat": 2
+      "size": [
+        1.3916,
+        0.1008,
+        0.0432
+      ]
     }
   ],
   "lod2": [
@@ -220,5 +328,5 @@
       "mirror": "x"
     }
   ],
-  "notes": "Modern Jaipur residential plaster box-frame sunshade with wrap-around side fins and contrasting painted front edge."
+  "notes": "Modern Jaipur residential plaster box-frame sunshade with wrap-around side fins and contrasting painted front edge. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

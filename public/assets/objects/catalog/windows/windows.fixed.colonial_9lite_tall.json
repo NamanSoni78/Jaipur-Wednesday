@@ -31,18 +31,30 @@
       "metalness": 0.0
     },
     {
-      "color": "#c2dce2",
-      "roughness": 0.09,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -52,7 +64,9 @@
         "#9e6f4c",
         "#9d6f4b",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -61,7 +75,9 @@
         "#a06f52",
         "#9e6f51",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -70,7 +86,9 @@
         "#e2dcd0",
         "#ede8dc",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -79,7 +97,9 @@
         "#578262",
         "#558260",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -208,6 +228,48 @@
         -0.059
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0335,
+        0.015
+      ],
+      "size": [
+        1.1858,
+        0.067,
+        0.108
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.0605,
+        0.8556,
+        0.039
+      ],
+      "size": [
+        0.0218,
+        0.1395,
+        0.021
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0605,
+        0.8556,
+        0.039
+      ],
+      "size": [
+        0.0218,
+        0.1395,
+        0.021
+      ]
     }
   ],
   "lod1": [
@@ -283,6 +345,34 @@
       "mat": 1
     },
     {
+      "op": "box",
+      "size": [
+        1.08,
+        0.026,
+        0.0715
+      ],
+      "pos": [
+        0.0,
+        0.6367,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.026,
+        0.0715
+      ],
+      "pos": [
+        0.0,
+        1.2133,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
       "op": "plane",
       "size": [
         1.08,
@@ -307,36 +397,80 @@
         -0.059
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0335,
+        0.015
+      ],
+      "size": [
+        1.1858,
+        0.067,
+        0.108
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.2,
+        0.06,
         1.85,
         0.13
       ],
       "pos": [
-        0.0,
+        -0.57,
         0.925,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.06,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.82,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.08,
-        1.73
+        0.06,
+        0.13
       ],
       "pos": [
         0.0,
-        0.925,
-        0.067
+        0.03,
+        0.0
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0335,
+        0.015
+      ],
+      "size": [
+        1.1858,
+        0.067,
+        0.108
+      ]
     }
   ],
-  "notes": "Tall 9-lite teak fixed stairwell window common in Civil Lines & C-Scheme heritage bungalows."
+  "notes": "Tall 9-lite teak fixed stairwell window common in Civil Lines & C-Scheme heritage bungalows. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

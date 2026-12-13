@@ -21,25 +21,25 @@
       "tex": "windows/aluminum_anodized_a",
       "color": "#c6ccd0",
       "roughness": 0.36,
-      "metalness": 0.78
+      "metalness": 0.44
     },
     {
       "tex": "windows/aluminum_anodized_a",
       "color": "#b0b7bc",
       "roughness": 0.38,
-      "metalness": 0.76
+      "metalness": 0.44
     },
     {
-      "color": "#b9d4da",
-      "roughness": 0.1,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
     },
@@ -47,23 +47,37 @@
       "tex": "samples/steel_brush_a",
       "color": "#7e868e",
       "roughness": 0.36,
-      "metalness": 0.62
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_mosquito_mesh_cutout",
       "color": "#81888f",
-      "roughness": 0.72,
+      "roughness": 0.56,
       "metalness": 0.35,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/grill_horizontal_bars_cutout",
       "color": "#7d868f",
       "roughness": 0.55,
-      "metalness": 0.62,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -76,7 +90,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -88,7 +104,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -100,7 +118,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -112,7 +132,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -124,7 +146,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -543,6 +567,48 @@
           2.03
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 7,
+      "pos": [
+        0.0,
+        0.0245,
+        0.0231
+      ],
+      "size": [
+        1.4798,
+        0.049,
+        0.1663
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 8,
+      "pos": [
+        -0.0755,
+        0.6256,
+        0.0601
+      ],
+      "size": [
+        0.0272,
+        0.102,
+        0.0323
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 8,
+      "pos": [
+        0.0755,
+        0.6256,
+        0.0601
+      ],
+      "size": [
+        0.0272,
+        0.102,
+        0.0323
+      ]
     }
   ],
   "lod1": [
@@ -603,52 +669,6 @@
       "mat": 3
     },
     {
-      "op": "box",
-      "size": [
-        0.0364,
-        1.246,
-        0.0384
-      ],
-      "pos": [
-        0.0,
-        0.675,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.41,
-        1.246
-      ],
-      "pos": [
-        0.0,
-        0.675,
-        0.008
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.693,
-        1.22
-      ],
-      "pos": [
-        -0.3455,
-        0.675,
-        0.032
-      ],
-      "mat": 5,
-      "uv": {
-        "scale": [
-          2.16,
-          3.74
-        ]
-      }
-    },
-    {
       "op": "plane",
       "size": [
         1.42,
@@ -666,69 +686,80 @@
           2.03
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 7,
+      "pos": [
+        0.0,
+        0.0245,
+        0.0231
+      ],
+      "size": [
+        1.4798,
+        0.049,
+        0.1663
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.5,
+        0.045,
         1.35,
         0.135
       ],
       "pos": [
-        0.0,
+        -0.7275,
         0.675,
-        -0.01
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.41,
+        0.045,
+        0.135
+      ],
+      "pos": [
+        0.0,
+        1.3275,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.039,
-        1.26,
-        0.02
-      ],
-      "pos": [
-        0.0,
-        0.675,
-        0.0655
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
         1.41,
-        1.26
+        0.045,
+        0.135
       ],
       "pos": [
         0.0,
-        0.675,
-        0.0715
+        0.0225,
+        0.0
       ],
-      "mat": 2
+      "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.42,
-        1.27
-      ],
+      "op": "box",
+      "mat": 7,
       "pos": [
         0.0,
-        0.675,
-        0.0955
+        0.0245,
+        0.0231
       ],
-      "mat": 6,
-      "uv": {
-        "scale": [
-          2.25,
-          2.03
-        ]
-      }
+      "size": [
+        1.4798,
+        0.049,
+        0.1663
+      ]
     }
   ],
-  "notes": "Jaipur ground-floor apartment 3-track slider combining mosquito mesh and exterior horizontal iron security bars."
+  "notes": "Jaipur ground-floor apartment 3-track slider combining mosquito mesh and exterior horizontal iron security bars. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

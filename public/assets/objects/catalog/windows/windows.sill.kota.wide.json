@@ -19,8 +19,8 @@
   "materials": [
     {
       "tex": "windows/slate_kota_a",
-      "color": "#6e7a72",
-      "roughness": 0.38,
+      "color": "#889c8e",
+      "roughness": 0.52,
       "metalness": 0.0
     },
     {
@@ -34,6 +34,12 @@
       "color": "#d6ccba",
       "roughness": 0.88,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a67e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -42,7 +48,8 @@
       "partColors": [
         "#6e7a72",
         "#9c9488",
-        "#d6ccba"
+        "#d6ccba",
+        "#d4a67e"
       ]
     },
     {
@@ -50,7 +57,8 @@
       "partColors": [
         "#6b7880",
         "#908b84",
-        "#cec6b8"
+        "#cec6b8",
+        "#d4a67e"
       ]
     },
     {
@@ -58,7 +66,8 @@
       "partColors": [
         "#817464",
         "#9e9284",
-        "#d9cebc"
+        "#d9cebc",
+        "#d4a67e"
       ]
     },
     {
@@ -66,7 +75,8 @@
       "partColors": [
         "#6d7871",
         "#9a8e84",
-        "#d98b96"
+        "#d98b96",
+        "#d4a67e"
       ]
     }
   ],
@@ -147,6 +157,132 @@
         0.105
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.666,
+        0.0252,
+        -0.0224
+      ],
+      "size": [
+        0.148,
+        0.0468,
+        0.2016
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.666,
+        0.0126,
+        -0.0616
+      ],
+      "size": [
+        0.1203,
+        0.0234,
+        0.126
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.0252,
+        -0.0224
+      ],
+      "size": [
+        0.148,
+        0.0468,
+        0.2016
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0126,
+        -0.0616
+      ],
+      "size": [
+        0.1203,
+        0.0234,
+        0.126
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.666,
+        0.0252,
+        -0.0224
+      ],
+      "size": [
+        0.148,
+        0.0468,
+        0.2016
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.666,
+        0.0126,
+        -0.0616
+      ],
+      "size": [
+        0.1203,
+        0.0234,
+        0.126
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0558,
+        0.1204
+      ],
+      "size": [
+        1.813,
+        0.018,
+        0.028
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.8418,
+        0.0702,
+        0.0
+      ],
+      "size": [
+        0.1295,
+        0.0342,
+        0.2632
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.8418,
+        0.0702,
+        0.0
+      ],
+      "size": [
+        0.1295,
+        0.0342,
+        0.2632
+      ]
     }
   ],
   "lod1": [
@@ -183,51 +319,43 @@
           1
         ]
       }
-    },
-    {
-      "op": "box",
-      "size": [
-        1.8,
-        0.016,
-        0.035
-      ],
-      "pos": [
-        0.0,
-        0.08,
-        -0.11
-      ],
-      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.85,
-        0.052,
-        0.26
-      ],
-      "pos": [
-        0.0,
-        0.05,
-        0.005
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
         1.78,
-        0.025,
+        0.03,
         0.2
       ],
       "pos": [
         0.0,
-        0.0125,
+        0.015,
         -0.02
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.042,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.051,
+        0.005
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     }
   ],
-  "notes": "Wide 1.85m three-slab Kota stone sill with mortar joints and drip throat for wide veranda and hallway windows."
+  "notes": "Wide 1.85m three-slab Kota stone sill with mortar joints and drip throat for wide veranda and hallway windows. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

@@ -37,10 +37,23 @@
     {
       "tex": "windows/planter_foliage_cutout",
       "color": "#ffffff",
-      "roughness": 0.82,
+      "roughness": 0.65,
       "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
+      "alphaTest": 0.45,
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/terracotta_pot_a",
+      "color": "#583d28",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_pink_jaipur_a",
+      "color": "#dc8a72",
+      "roughness": 0.76,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -50,7 +63,9 @@
         "#db5c47",
         "#4080b1",
         null,
-        "#e4f0d8"
+        "#e4f0d8",
+        "#583d28",
+        "#dc8a72"
       ]
     },
     {
@@ -59,7 +74,9 @@
         "#c16444",
         "#41885d",
         null,
-        "#dceacc"
+        "#dceacc",
+        "#583d28",
+        "#dc8a72"
       ]
     },
     {
@@ -68,7 +85,9 @@
         "#d4a632",
         "#c85e7e",
         null,
-        "#e6f2dc"
+        "#e6f2dc",
+        "#583d28",
+        "#dc8a72"
       ]
     },
     {
@@ -77,7 +96,9 @@
         "#a26b5b",
         "#628296",
         null,
-        "#d8e6c8"
+        "#d8e6c8",
+        "#583d28",
+        "#dc8a72"
       ]
     }
   ],
@@ -279,13 +300,203 @@
         140.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.2116,
+        0.0
+      ],
+      "size": [
+        0.9604,
+        0.0414,
+        0.2688
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.1904,
+        0.0
+      ],
+      "size": [
+        0.8428,
+        0.0368,
+        0.2184
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        -0.3234,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "size": [
+        0.322,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        -0.3234,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        0.322,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        -0.3234,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        72.0,
+        0.0
+      ],
+      "size": [
+        0.322,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "size": [
+        0.322,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        0.322,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        72.0,
+        0.0
+      ],
+      "size": [
+        0.322,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.3234,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "size": [
+        0.322,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.3234,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        0.322,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.3234,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        72.0,
+        0.0
+      ],
+      "size": [
+        0.322,
+        0.2576
+      ]
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.128,
+        0.125,
         0.095,
         0.2
       ],
@@ -294,13 +505,28 @@
         0.1,
         0.0
       ],
-      "seg": 7,
+      "seg": 5,
       "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.128,
+        0.132,
+        0.132,
+        0.022
+      ],
+      "pos": [
+        -0.25,
+        0.195,
+        0.0
+      ],
+      "seg": 5,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.125,
         0.095,
         0.2
       ],
@@ -309,79 +535,50 @@
         0.1,
         0.0
       ],
-      "seg": 7,
+      "seg": 5,
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "cyl",
       "size": [
-        0.28,
-        0.25
-      ],
-      "pos": [
-        -0.25,
-        0.32,
-        0.0
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.28,
-        0.25
-      ],
-      "pos": [
-        -0.25,
-        0.32,
-        0.0
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.28,
-        0.25
+        0.132,
+        0.132,
+        0.022
       ],
       "pos": [
         0.25,
-        0.32,
+        0.195,
         0.0
       ],
-      "mat": 3,
-      "rot": [
+      "seg": 5,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
         0.0,
-        0.0,
+        0.2116,
         0.0
+      ],
+      "size": [
+        0.9604,
+        0.0414,
+        0.2688
       ]
     },
     {
-      "op": "plane",
-      "size": [
-        0.28,
-        0.25
-      ],
+      "op": "box",
+      "mat": 4,
       "pos": [
-        0.25,
-        0.32,
+        0.0,
+        0.1904,
         0.0
       ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
+      "size": [
+        0.8428,
+        0.0368,
+        0.2184
       ]
     }
   ],
@@ -398,7 +595,7 @@
         0.1,
         0.0
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 0
     },
     {
@@ -413,22 +610,37 @@
         0.1,
         0.0
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1
     },
     {
-      "op": "plane",
-      "size": [
-        0.84,
-        0.25
-      ],
+      "op": "box",
+      "mat": 5,
       "pos": [
         0.0,
-        0.32,
+        0.2116,
         0.0
       ],
-      "mat": 3
+      "size": [
+        0.9604,
+        0.0414,
+        0.2688
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.1904,
+        0.0
+      ],
+      "size": [
+        0.8428,
+        0.0368,
+        0.2184
+      ]
     }
   ],
-  "notes": "Pair of sun-faded colorful Indian household plastic tub planters repurposed for window-sill gardening."
+  "notes": "Pair of sun-faded colorful Indian household plastic tub planters repurposed for window-sill gardening. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

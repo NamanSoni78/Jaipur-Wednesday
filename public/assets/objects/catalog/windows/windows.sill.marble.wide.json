@@ -33,6 +33,12 @@
       "color": "#b5aa9c",
       "roughness": 0.92,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a67e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -41,7 +47,8 @@
       "partColors": [
         "#f2eee6",
         "#d8d0c4",
-        "#b5aa9c"
+        "#b5aa9c",
+        "#d4a67e"
       ]
     },
     {
@@ -49,7 +56,8 @@
       "partColors": [
         "#e8dec8",
         "#cfc4ae",
-        "#a89c88"
+        "#a89c88",
+        "#d4a67e"
       ]
     },
     {
@@ -57,7 +65,8 @@
       "partColors": [
         "#ebd8d6",
         "#d2bcb8",
-        "#b09692"
+        "#b09692",
+        "#d4a67e"
       ]
     },
     {
@@ -65,7 +74,8 @@
       "partColors": [
         "#ded5c0",
         "#c2b8a2",
-        "#968c78"
+        "#968c78",
+        "#d4a67e"
       ]
     }
   ],
@@ -180,6 +190,132 @@
         0.002
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.684,
+        0.028,
+        -0.0224
+      ],
+      "size": [
+        0.152,
+        0.052,
+        0.2016
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.684,
+        0.014,
+        -0.0616
+      ],
+      "size": [
+        0.1235,
+        0.026,
+        0.126
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.028,
+        -0.0224
+      ],
+      "size": [
+        0.152,
+        0.052,
+        0.2016
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.014,
+        -0.0616
+      ],
+      "size": [
+        0.1235,
+        0.026,
+        0.126
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.684,
+        0.028,
+        -0.0224
+      ],
+      "size": [
+        0.152,
+        0.052,
+        0.2016
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.684,
+        0.014,
+        -0.0616
+      ],
+      "size": [
+        0.1235,
+        0.026,
+        0.126
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.062,
+        0.1204
+      ],
+      "size": [
+        1.862,
+        0.018,
+        0.028
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.8645,
+        0.078,
+        0.0
+      ],
+      "size": [
+        0.133,
+        0.038,
+        0.2632
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.8645,
+        0.078,
+        0.0
+      ],
+      "size": [
+        0.133,
+        0.038,
+        0.2632
+      ]
     }
   ],
   "lod1": [
@@ -202,12 +338,12 @@
       "size": [
         1.9,
         0.046,
-        0.26
+        0.23
       ],
       "pos": [
         0.0,
         0.053,
-        0.01
+        0.0
       ],
       "mat": 0,
       "uv": {
@@ -218,49 +354,61 @@
       }
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.84,
-        0.02,
-        0.04
+        0.023,
+        0.023,
+        1.9
       ],
       "pos": [
         0.0,
-        0.086,
-        -0.11
+        0.053,
+        0.115
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.9,
-        0.065,
-        0.26
-      ],
-      "pos": [
-        0.0,
-        0.052,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
         1.82,
-        0.025,
+        0.03,
         0.2
       ],
       "pos": [
         0.0,
-        0.0125,
+        0.015,
         -0.02
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.9,
+        0.046,
+        0.23
+      ],
+      "pos": [
+        0.0,
+        0.053,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     }
   ],
-  "notes": "Wide 1.9m Makrana marble sill with bullnose nose and center joint seam for double-bay living room windows in Jaipur."
+  "notes": "Wide 1.9m Makrana marble sill with bullnose nose and center joint seam for double-bay living room windows in Jaipur. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

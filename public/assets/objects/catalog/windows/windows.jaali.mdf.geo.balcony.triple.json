@@ -22,21 +22,28 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#81858c",
       "roughness": 0.45,
-      "metalness": 0.62
+      "metalness": 0.44
     },
     {
       "tex": "windows/jaali_mdf_geo_cutout",
       "color": "#ede8dc",
-      "roughness": 0.62,
+      "roughness": 0.65,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#81858c",
+      "color": "#919499",
       "roughness": 0.36,
-      "metalness": 0.62
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -45,7 +52,8 @@
       "partColors": [
         "#797d83",
         "#ede8dc",
-        "#797d83"
+        "#797d83",
+        "#d8a87e"
       ]
     },
     {
@@ -53,7 +61,8 @@
       "partColors": [
         "#917963",
         "#e8dec8",
-        "#907861"
+        "#907861",
+        "#d8a87e"
       ]
     },
     {
@@ -61,7 +70,8 @@
       "partColors": [
         "#787d82",
         "#b88c5e",
-        "#787d82"
+        "#787d82",
+        "#d8a87e"
       ]
     },
     {
@@ -69,7 +79,8 @@
       "partColors": [
         "#9a8e7c",
         "#f0ece2",
-        "#847a69"
+        "#847a69",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +88,8 @@
       "partColors": [
         "#8a7a73",
         "#d27d6a",
-        "#8b7971"
+        "#8b7971",
+        "#d8a87e"
       ]
     }
   ],
@@ -235,6 +247,76 @@
         0.0,
         90.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0236,
+        0.008
+      ],
+      "size": [
+        2.5284,
+        0.0471,
+        0.08
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -1.1094,
+        0.0992,
+        0.022
+      ],
+      "size": [
+        0.1548,
+        0.0682,
+        0.022
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -1.1094,
+        1.1408,
+        0.022
+      ],
+      "size": [
+        0.1548,
+        0.0682,
+        0.022
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        1.1094,
+        0.0992,
+        0.022
+      ],
+      "size": [
+        0.1548,
+        0.0682,
+        0.022
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        1.1094,
+        1.1408,
+        0.022
+      ],
+      "size": [
+        0.1548,
+        0.0682,
+        0.022
+      ]
     }
   ],
   "lod1": [
@@ -272,20 +354,48 @@
       "size": [
         2.58,
         0.055,
-        0.092
+        0.096
       ],
       "pos": [
         0.0,
         1.2125,
         0.0
       ],
-      "mat": 0
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.496,
+        0.018,
+        0.0473
+      ],
+      "pos": [
+        0.0,
+        0.051,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.496,
+        0.018,
+        0.0473
+      ],
+      "pos": [
+        0.0,
+        1.176,
+        0.0
+      ],
+      "mat": 2
     },
     {
       "op": "plane",
       "size": [
         2.496,
-        1.143
+        1.133
       ],
       "pos": [
         0.0,
@@ -305,7 +415,7 @@
       "size": [
         0.038,
         1.143,
-        0.086
+        0.0894
       ],
       "pos": [
         -0.416,
@@ -314,6 +424,40 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        2.56
+      ],
+      "pos": [
+        0.0,
+        1.145,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0236,
+        0.008
+      ],
+      "size": [
+        2.5284,
+        0.0471,
+        0.08
+      ]
     }
   ],
   "lod2": [
@@ -321,12 +465,12 @@
       "op": "box",
       "size": [
         0.042,
-        1.24,
+        1.185,
         0.086
       ],
       "pos": [
         -1.269,
-        0.62,
+        0.5925,
         0.0
       ],
       "mat": 0,
@@ -351,34 +495,44 @@
       "size": [
         2.58,
         0.055,
-        0.086
+        0.096
       ],
       "pos": [
         0.0,
         1.2125,
         0.0
       ],
-      "mat": 0
+      "mat": 2
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        2.496,
-        1.143
+        0.038,
+        1.143,
+        0.0894
       ],
       "pos": [
-        0.0,
+        -0.416,
         0.6135,
         0.0
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          6.0,
-          2.0
-        ]
-      }
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0236,
+        0.008
+      ],
+      "size": [
+        2.5284,
+        0.0471,
+        0.08
+      ]
     }
   ],
-  "notes": "Wide 3-panel CNC Moroccan geometric apartment balcony screen with top handrail and steel mullions."
+  "notes": "Wide 3-panel CNC Moroccan geometric apartment balcony screen with top handrail and steel mullions. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

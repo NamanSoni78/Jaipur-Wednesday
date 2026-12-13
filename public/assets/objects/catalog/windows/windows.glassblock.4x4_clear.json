@@ -24,15 +24,15 @@
     },
     {
       "tex": "windows/glass_block_grid_a",
-      "color": "#d8ecee",
-      "roughness": 0.16,
+      "color": "#dcf2f0",
+      "roughness": 0.14,
       "metalness": 0.05,
       "transparent": true,
       "opacity": 0.78
     },
     {
-      "color": "#d8ecee",
-      "roughness": 0.08,
+      "color": "#dcf2f0",
+      "roughness": 0.14,
       "metalness": 0.05,
       "transparent": true,
       "opacity": 0.26,
@@ -40,8 +40,20 @@
       "tex": "windows/glass_block_grid_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#cec6b8",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a880",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -52,7 +64,9 @@
         "#b4b0a6",
         "#d8ecee",
         "#eef8fa",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     },
     {
@@ -61,7 +75,9 @@
         "#aba8a0",
         "#9ad6dc",
         "#bcecee",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     },
     {
@@ -70,7 +86,9 @@
         "#b8ae9c",
         "#e4b464",
         "#f2cf88",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     },
     {
@@ -79,7 +97,9 @@
         "#ddd5c5",
         "#d8e2e4",
         "#eef2f4",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     }
   ],
@@ -192,6 +212,118 @@
         -0.064
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0198,
+        0.0082
+      ],
+      "size": [
+        0.8918,
+        0.0396,
+        0.1918
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.8602,
+        0.0041
+      ],
+      "size": [
+        0.8918,
+        0.0396,
+        0.1836
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.22,
+        0.0612
+      ],
+      "size": [
+        0.8008,
+        0.0158,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.44,
+        0.0612
+      ],
+      "size": [
+        0.8008,
+        0.0158,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.66,
+        0.0612
+      ],
+      "size": [
+        0.8008,
+        0.0158,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.2184,
+        0.44,
+        0.0612
+      ],
+      "size": [
+        0.0218,
+        0.7744,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.44,
+        0.0612
+      ],
+      "size": [
+        0.0218,
+        0.7744,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.2184,
+        0.44,
+        0.0612
+      ],
+      "size": [
+        0.0218,
+        0.7744,
+        0.0286
+      ]
     }
   ],
   "lod1": [
@@ -241,9 +373,23 @@
     {
       "op": "box",
       "size": [
+        0.9,
+        0.036,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.76,
         0.76,
-        0.08
+        0.085
       ],
       "pos": [
         0.0,
@@ -259,44 +405,61 @@
       }
     },
     {
-      "op": "plane",
-      "size": [
-        0.76,
-        0.76
-      ],
+      "op": "box",
+      "mat": 5,
       "pos": [
         0.0,
-        0.435,
-        -0.064
+        0.0198,
+        0.0082
       ],
-      "mat": 3
+      "size": [
+        0.8918,
+        0.0396,
+        0.1918
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.8602,
+        0.0041
+      ],
+      "size": [
+        0.8918,
+        0.0396,
+        0.1836
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.87,
+        0.055,
         0.87,
         0.14
       ],
       "pos": [
-        0.0,
+        -0.4075,
         0.435,
-        -0.005
+        0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.76,
-        0.76
+        0.76,
+        0.085
       ],
       "pos": [
         0.0,
         0.435,
-        0.072
+        -0.012
       ],
       "mat": 1,
       "uv": {
@@ -307,5 +470,5 @@
       }
     }
   ],
-  "notes": "4x4 clear glass-block panel recessed in a weathered concrete mortar frame with sill lip."
+  "notes": "4x4 clear glass-block panel recessed in a weathered concrete mortar frame with sill lip. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

@@ -27,12 +27,18 @@
       "tex": "samples/rust_metal_a",
       "color": "#a57e68",
       "roughness": 0.58,
-      "metalness": 0.55
+      "metalness": 0.44
     },
     {
       "tex": "windows/sandstone_jaipur_a",
       "color": "#c9a67d",
       "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_pink_jaipur_a",
+      "color": "#dc9278",
+      "roughness": 0.76,
       "metalness": 0.0
     }
   ],
@@ -42,7 +48,8 @@
       "partColors": [
         "#987152",
         "#9c7660",
-        "#c9a67d"
+        "#c9a67d",
+        "#dc9278"
       ]
     },
     {
@@ -50,7 +57,8 @@
       "partColors": [
         "#9b7055",
         "#9b7664",
-        "#bc9870"
+        "#bc9870",
+        "#dc9278"
       ]
     },
     {
@@ -58,7 +66,8 @@
       "partColors": [
         "#5a7b9d",
         "#957864",
-        "#d2b086"
+        "#d2b086",
+        "#dc9278"
       ]
     },
     {
@@ -66,7 +75,8 @@
       "partColors": [
         "#577f7c",
         "#997764",
-        "#cca87e"
+        "#cca87e",
+        "#dc9278"
       ]
     }
   ],
@@ -169,6 +179,118 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.174,
+        0.0104
+      ],
+      "size": [
+        1.4504,
+        0.044,
+        0.234
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1,
+        0.104
+      ],
+      "size": [
+        0.1924,
+        0.148,
+        0.0416
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.6364,
+        0.064,
+        0.0208
+      ],
+      "size": [
+        0.148,
+        0.12,
+        0.1976
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.6364,
+        0.064,
+        0.0208
+      ],
+      "size": [
+        0.148,
+        0.12,
+        0.1976
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.4736,
+        0.132,
+        0.0988
+      ],
+      "size": [
+        0.0666,
+        0.044,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.2368,
+        0.132,
+        0.0988
+      ],
+      "size": [
+        0.0666,
+        0.044,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.2368,
+        0.132,
+        0.0988
+      ],
+      "size": [
+        0.0666,
+        0.044,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.4736,
+        0.132,
+        0.0988
+      ],
+      "size": [
+        0.0666,
+        0.044,
+        0.0364
+      ]
     }
   ],
   "lod1": [
@@ -188,33 +310,17 @@
     },
     {
       "op": "box",
-      "size": [
-        0.18,
-        0.05,
-        0.24
-      ],
+      "mat": 3,
       "pos": [
-        -0.63,
-        0.025,
-        0.0
+        0.0,
+        0.174,
+        0.0104
       ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
       "size": [
-        0.05,
-        0.16,
-        0.235
-      ],
-      "pos": [
-        -0.42,
-        0.125,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
+        1.4504,
+        0.044,
+        0.234
+      ]
     }
   ],
   "lod2": [
@@ -222,31 +328,30 @@
       "op": "box",
       "size": [
         1.46,
-        0.16,
+        0.15,
         0.22
       ],
       "pos": [
         0.0,
-        0.12,
+        0.125,
         0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.18,
-        0.05,
-        0.24
-      ],
+      "mat": 3,
       "pos": [
-        -0.63,
-        0.025,
-        0.0
+        0.0,
+        0.174,
+        0.0104
       ],
-      "mat": 2,
-      "mirror": "x"
+      "size": [
+        1.4504,
+        0.044,
+        0.234
+      ]
     }
   ],
-  "notes": "Old-city Jaipur haveli structural teak timber beam lintel strapped with wrought-iron bands and resting on sandstone bearing pads."
+  "notes": "Old-city Jaipur haveli structural teak timber beam lintel strapped with wrought-iron bands and resting on sandstone bearing pads. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

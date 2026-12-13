@@ -42,8 +42,20 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#b8964c",
-      "roughness": 0.35,
-      "metalness": 0.85
+      "roughness": 0.36,
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#646c74",
+      "roughness": 0.44,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#cfa658",
+      "roughness": 0.34,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -53,7 +65,9 @@
         "#4d8565",
         "#4b8564",
         "#4f8566",
-        "#b8964c"
+        "#b8964c",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -62,7 +76,9 @@
         "#a36e4c",
         "#a36d4b",
         "#a36e4c",
-        "#b8964c"
+        "#b8964c",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -71,7 +87,9 @@
         "#40848b",
         "#3e848a",
         "#44848b",
-        "#a88844"
+        "#a88844",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -80,7 +98,9 @@
         "#ded8ca",
         "#ebe5d8",
         "#c7c0b0",
-        "#827c72"
+        "#827c72",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -89,7 +109,9 @@
         "#547cad",
         "#537bad",
         "#557cae",
-        "#b8964c"
+        "#b8964c",
+        "#646c74",
+        "#cfa658"
       ]
     }
   ],
@@ -539,9 +561,9 @@
     {
       "op": "box",
       "size": [
-        0.568,
-        1.462,
-        0.036
+        0.458,
+        1.352,
+        0.0252
       ],
       "pos": [
         -0.572,
@@ -559,9 +581,37 @@
     {
       "op": "box",
       "size": [
-        0.568,
+        0.055,
         1.462,
         0.036
+      ],
+      "pos": [
+        0.8285,
+        0.8,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.462,
+        0.036
+      ],
+      "pos": [
+        0.3155,
+        0.8,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.458,
+        1.352,
+        0.0252
       ],
       "pos": [
         0.572,
@@ -579,9 +629,37 @@
     {
       "op": "box",
       "size": [
-        0.568,
+        0.055,
         1.462,
         0.036
+      ],
+      "pos": [
+        -0.2565,
+        0.8,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.462,
+        0.036
+      ],
+      "pos": [
+        0.2565,
+        0.8,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.458,
+        1.352,
+        0.0252
       ],
       "pos": [
         0.0,
@@ -601,14 +679,14 @@
     {
       "op": "box",
       "size": [
-        1.85,
-        1.6,
-        0.0686
+        1.72,
+        0.065,
+        0.098
       ],
       "pos": [
         0.0,
-        0.8,
-        -0.022
+        1.5675,
+        -0.012
       ],
       "mat": 0
     },
@@ -616,8 +694,62 @@
       "op": "box",
       "size": [
         1.72,
-        1.462,
-        0.036
+        0.065,
+        0.098
+      ],
+      "pos": [
+        0.0,
+        0.0325,
+        -0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.458,
+        1.352,
+        0.0252
+      ],
+      "pos": [
+        -0.572,
+        0.8,
+        0.023
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.458,
+        1.352,
+        0.0252
+      ],
+      "pos": [
+        0.572,
+        0.8,
+        0.023
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.458,
+        1.352,
+        0.0252
       ],
       "pos": [
         0.0,
@@ -627,11 +759,11 @@
       "mat": 1,
       "uv": {
         "scale": [
-          6,
+          2,
           5
         ]
       }
     }
   ],
-  "notes": "Wide 3-leaf colonial veranda louvered shutter assembly with brass hooks and weathered teak frame."
+  "notes": "Wide 3-leaf colonial veranda louvered shutter assembly with brass hooks and weathered teak frame. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

@@ -35,19 +35,20 @@
       "roughness": 0.55,
       "metalness": 0.35,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#bcd6dc",
-      "roughness": 0.1,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
     },
@@ -59,11 +60,24 @@
     },
     {
       "tex": "windows/planter_foliage_cutout",
-      "color": "#5a8a40",
-      "roughness": 0.82,
+      "color": "#ffffff",
+      "roughness": 0.65,
       "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
+      "alphaTest": 0.45,
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -76,7 +90,9 @@
         null,
         null,
         "#e17e57",
-        "#58883e"
+        "#58883e",
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -88,7 +104,9 @@
         null,
         null,
         "#e67d54",
-        "#669448"
+        "#669448",
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -100,7 +118,9 @@
         null,
         null,
         "#de7e56",
-        "#54853e"
+        "#54853e",
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -112,7 +132,9 @@
         null,
         null,
         "#e07e57",
-        "#608e44"
+        "#608e44",
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -487,6 +509,48 @@
         -60.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 7,
+      "pos": [
+        0.0,
+        0.0218,
+        0.0484
+      ],
+      "size": [
+        0.9408,
+        0.0436,
+        0.3485
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 8,
+      "pos": [
+        -0.048,
+        0.5566,
+        0.1258
+      ],
+      "size": [
+        0.0173,
+        0.0907,
+        0.0678
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 8,
+      "pos": [
+        0.048,
+        0.5566,
+        0.1258
+      ],
+      "size": [
+        0.0173,
+        0.0907,
+        0.0678
+      ]
     }
   ],
   "lod1": [
@@ -534,36 +598,24 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.83,
-        1.08
+        0.032,
+        1.08,
+        0.04
       ],
       "pos": [
         0.0,
         0.6,
-        -0.085
+        -0.09
       ],
-      "mat": 3
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.83,
-        1.08
-      ],
-      "pos": [
-        0.0,
-        0.6,
-        -0.159
-      ],
-      "mat": 4
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         0.91,
-        0.02,
+        0.018,
         0.26
       ],
       "pos": [
@@ -574,124 +626,81 @@
       "mat": 1
     },
     {
-      "op": "plane",
-      "size": [
-        0.89,
-        1.12
-      ],
-      "pos": [
-        0.0,
-        0.6,
-        0.225
-      ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          1.52,
-          1.92
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.062,
+          0.04
+        ],
+        [
+          0.082,
+          0.15
+        ],
+        [
+          0.09,
+          0.17
+        ],
+        [
+          0.08,
+          0.18
         ]
-      }
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.085,
-        0.058,
-        0.175
       ],
       "pos": [
         -0.247,
-        0.139,
+        0.051,
         0.105
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 5
     },
     {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.28
-      ],
-      "pos": [
-        -0.247,
-        0.3174,
-        0.105
-      ],
-      "mat": 6,
-      "rot": [
-        0.0,
-        25.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.28
-      ],
-      "pos": [
-        -0.247,
-        0.3174,
-        0.105
-      ],
-      "mat": 6,
-      "rot": [
-        0.0,
-        -45.0,
-        0.0
-      ]
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.085,
-        0.058,
-        0.175
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.062,
+          0.04
+        ],
+        [
+          0.082,
+          0.15
+        ],
+        [
+          0.09,
+          0.17
+        ],
+        [
+          0.08,
+          0.18
+        ]
       ],
       "pos": [
         0.247,
-        0.139,
+        0.051,
         0.105
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 5
     },
     {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.32
-      ],
+      "op": "box",
+      "mat": 7,
       "pos": [
-        0.247,
-        0.3326,
-        0.105
-      ],
-      "mat": 6,
-      "rot": [
         0.0,
-        25.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
+        0.0218,
+        0.0484
+      ],
       "size": [
-        0.26,
-        0.32
-      ],
-      "pos": [
-        0.247,
-        0.3326,
-        0.105
-      ],
-      "mat": 6,
-      "rot": [
-        0.0,
-        -45.0,
-        0.0
+        0.9408,
+        0.0436,
+        0.3485
       ]
     }
   ],
@@ -699,35 +708,51 @@
     {
       "op": "box",
       "size": [
-        0.95,
+        0.06,
         1.2,
         0.13
       ],
       "pos": [
-        0.0,
+        -0.445,
         0.6,
+        -0.1
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.83,
+        0.06,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.17,
         -0.1
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.83,
-        1.08
+        0.06,
+        0.13
       ],
       "pos": [
         0.0,
-        0.6,
-        -0.031
+        0.03,
+        -0.1
       ],
-      "mat": 3
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         0.91,
-        0.022,
+        0.018,
         0.26
       ],
       "pos": [
@@ -738,80 +763,19 @@
       "mat": 1
     },
     {
-      "op": "plane",
-      "size": [
-        0.89,
-        1.12
-      ],
+      "op": "box",
+      "mat": 7,
       "pos": [
         0.0,
-        0.6,
-        0.225
+        0.0218,
+        0.0484
       ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          1.52,
-          1.92
-        ]
-      }
-    },
-    {
-      "op": "cyl",
       "size": [
-        0.082,
-        0.058,
-        0.17
-      ],
-      "pos": [
-        -0.247,
-        0.136,
-        0.105
-      ],
-      "seg": 5,
-      "mat": 5
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.28
-      ],
-      "pos": [
-        -0.247,
-        0.3174,
-        0.105
-      ],
-      "mat": 6
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.082,
-        0.058,
-        0.17
-      ],
-      "pos": [
-        0.247,
-        0.136,
-        0.105
-      ],
-      "seg": 5,
-      "mat": 5
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.32
-      ],
-      "pos": [
-        0.247,
-        0.3326,
-        0.105
-      ],
-      "mat": 6
+        0.9408,
+        0.0436,
+        0.3485
+      ]
     }
   ],
-  "notes": "Compact Jaipur kitchen window with horizontal-bar safety cage holding two small clay herb/tulsi pots."
+  "notes": "Compact Jaipur kitchen window with horizontal-bar safety cage holding two small clay herb/tulsi pots. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

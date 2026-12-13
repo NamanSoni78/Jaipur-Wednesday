@@ -33,7 +33,7 @@
     {
       "tex": "windows/stained_glass_multi_a",
       "color": "#ffffff",
-      "roughness": 0.1,
+      "roughness": 0.18,
       "metalness": 0.05,
       "transparent": true,
       "opacity": 0.82,
@@ -52,15 +52,15 @@
       "metalness": 0.0
     },
     {
-      "color": "#161210",
+      "color": "#655952",
       "roughness": 0.98,
       "metalness": 0.0
     },
     {
       "tex": "windows/metal_painted_worn_a",
       "color": "#cea44e",
-      "roughness": 0.34,
-      "metalness": 0.82
+      "roughness": 0.36,
+      "metalness": 0.44
     },
     {
       "tex": "windows/terracotta_pot_a",
@@ -70,11 +70,12 @@
     },
     {
       "tex": "windows/planter_foliage_cutout",
-      "color": "#eec664",
-      "roughness": 0.85,
+      "color": "#ffffff",
+      "roughness": 0.65,
       "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
+      "alphaTest": 0.45,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
@@ -2238,5 +2239,5 @@
       "mat": 0
     }
   ],
-  "notes": "HERO justification: ornate 2.48m triple-bay stained-glass home jharokha combining turned Makrana marble balusters, 4 scrolled corbels, multi-color stained glass bays, twin terracotta marigold pots, bangaldar roof crown, and 3 brass finials."
+  "notes": "HERO justification: ornate 2.48m triple-bay stained-glass home jharokha combining turned Makrana marble balusters, 4 scrolled corbels, multi-color stained glass bays, twin terracotta marigold pots, bangaldar roof crown, and 3 brass finials. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

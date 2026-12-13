@@ -33,6 +33,12 @@
       "color": "#d68490",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#dca97e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -41,7 +47,8 @@
       "partColors": [
         "#aaa49a",
         "#dcd3c2",
-        "#d68490"
+        "#d68490",
+        "#dca97e"
       ]
     },
     {
@@ -49,7 +56,8 @@
       "partColors": [
         "#b89496",
         "#d98894",
-        "#ece2d4"
+        "#ece2d4",
+        "#dca97e"
       ]
     },
     {
@@ -57,7 +65,8 @@
       "partColors": [
         "#96928c",
         "#bcb8b0",
-        "#a6a29a"
+        "#a6a29a",
+        "#dca97e"
       ]
     },
     {
@@ -65,7 +74,8 @@
       "partColors": [
         "#b8a282",
         "#d8be8e",
-        "#c99654"
+        "#c99654",
+        "#dca97e"
       ]
     }
   ],
@@ -181,6 +191,104 @@
         -90.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.84,
+        0.1728,
+        0.0
+      ],
+      "size": [
+        0.084,
+        0.0448,
+        0.5376
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.42,
+        0.1728,
+        0.0
+      ],
+      "size": [
+        0.084,
+        0.0448,
+        0.5376
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1728,
+        0.0
+      ],
+      "size": [
+        0.084,
+        0.0448,
+        0.5376
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.42,
+        0.1728,
+        0.0
+      ],
+      "size": [
+        0.084,
+        0.0448,
+        0.5376
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.84,
+        0.1728,
+        0.0
+      ],
+      "size": [
+        0.084,
+        0.0448,
+        0.5376
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1536,
+        0.2816
+      ],
+      "size": [
+        2.058,
+        0.0448,
+        0.0512
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.2368,
+        -0.2816
+      ],
+      "size": [
+        2.058,
+        0.0896,
+        0.0512
+      ]
     }
   ],
   "lod1": [
@@ -227,7 +335,62 @@
       "op": "box",
       "size": [
         2.04,
-        0.15,
+        0.16,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        -0.27
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.2368,
+        -0.2816
+      ],
+      "size": [
+        2.058,
+        0.0896,
+        0.0512
+      ]
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        2.1,
+        0.07,
+        0.6
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.01
+      ],
+      "mat": 1,
+      "rot": [
+        10.0,
+        0.0,
+        0.0
+      ],
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.04,
+        0.16,
         0.08
       ],
       "pos": [
@@ -238,40 +401,5 @@
       "mat": 0
     }
   ],
-  "lod2": [
-    {
-      "op": "box",
-      "size": [
-        2.1,
-        0.085,
-        0.6
-      ],
-      "pos": [
-        0.0,
-        0.195,
-        0.01
-      ],
-      "mat": 1,
-      "rot": [
-        10.0,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        2.1,
-        0.1,
-        0.05
-      ],
-      "pos": [
-        0.0,
-        0.145,
-        0.29
-      ],
-      "mat": 2
-    }
-  ],
-  "notes": "Wide 2.1m RCC concrete sunshade spanning paired apartment windows, stiffened by three underside concrete ribs."
+  "notes": "Wide 2.1m RCC concrete sunshade spanning paired apartment windows, stiffened by three underside concrete ribs. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

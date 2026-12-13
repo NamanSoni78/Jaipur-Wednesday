@@ -22,33 +22,45 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#6b8d93",
       "roughness": 0.54,
-      "metalness": 0.58
+      "metalness": 0.44
     },
     {
       "tex": "windows/metal_painted_worn_a",
       "color": "#6a8c93",
       "roughness": 0.5,
-      "metalness": 0.56
+      "metalness": 0.44
     },
     {
-      "color": "#c4dce0",
-      "roughness": 0.1,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#b89a52",
+      "roughness": 0.36,
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
       "roughness": 0.32,
-      "metalness": 0.85
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -59,7 +71,9 @@
         "#608187",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -69,7 +83,9 @@
         "#5a8764",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -79,7 +95,9 @@
         "#e8e2d5",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -89,7 +107,9 @@
         "#c26a63",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -99,7 +119,9 @@
         "#667e9b",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -480,6 +502,48 @@
       ],
       "mat": 4,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0236,
+        0.0174
+      ],
+      "size": [
+        1.813,
+        0.0472,
+        0.1253
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.0925,
+        0.6026,
+        0.0452
+      ],
+      "size": [
+        0.0333,
+        0.0983,
+        0.0244
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.0925,
+        0.6026,
+        0.0452
+      ],
+      "size": [
+        0.0333,
+        0.0983,
+        0.0244
+      ]
     }
   ],
   "lod1": [
@@ -515,14 +579,28 @@
     {
       "op": "box",
       "size": [
-        1.84,
+        1.71,
         0.045,
-        0.12
+        0.1
       ],
       "pos": [
         0.0,
         0.0225,
-        0.008
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.84,
+        0.032,
+        0.135
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.012
       ],
       "mat": 0
     },
@@ -568,74 +646,148 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.5527,
-        1.2
+        0.03,
+        1.142,
+        0.026
       ],
       "pos": [
-        0.0,
+        -0.838,
         0.65,
         0.032
       ],
-      "mat": 2
+      "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.71,
-        1.21
+        0.03,
+        1.142,
+        0.026
       ],
       "pos": [
-        0.0,
+        -0.3193,
         0.65,
         0.032
       ],
-      "mat": 2
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.142,
+        0.026
+      ],
+      "pos": [
+        0.838,
+        0.65,
+        0.032
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.142,
+        0.026
+      ],
+      "pos": [
+        0.3193,
+        0.65,
+        0.032
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0236,
+        0.0174
+      ],
+      "size": [
+        1.813,
+        0.0472,
+        0.1253
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.8,
+        0.045,
         1.3,
         0.1
       ],
       "pos": [
-        0.0,
+        -0.8775,
         0.65,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.71,
+        0.045,
+        0.1
+      ],
+      "pos": [
+        0.0,
+        1.2775,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.0312,
-        1.21,
-        0.02
+        1.71,
+        0.045,
+        0.1
       ],
       "pos": [
         0.0,
-        0.65,
-        0.05
+        0.0225,
+        0.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.71,
-        1.21
+        1.84,
+        0.032,
+        0.135
       ],
       "pos": [
         0.0,
-        0.65,
-        0.054
+        0.016,
+        0.012
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0236,
+        0.0174
+      ],
+      "size": [
+        1.813,
+        0.0472,
+        0.1253
+      ]
     }
   ],
-  "notes": "Triple-bay 1.8m steel casement with fixed center bay and two side-hung casements."
+  "notes": "Triple-bay 1.8m steel casement with fixed center bay and two side-hung casements. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

@@ -33,6 +33,12 @@
       "color": "#b5aa9c",
       "roughness": 0.92,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a67e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -41,7 +47,8 @@
       "partColors": [
         "#f2eee6",
         "#d8d0c4",
-        "#b5aa9c"
+        "#b5aa9c",
+        "#d4a67e"
       ]
     },
     {
@@ -49,7 +56,8 @@
       "partColors": [
         "#e8dec8",
         "#cfc4ae",
-        "#a89c88"
+        "#a89c88",
+        "#d4a67e"
       ]
     },
     {
@@ -57,7 +65,8 @@
       "partColors": [
         "#ebd8d6",
         "#d2bcb8",
-        "#b09692"
+        "#b09692",
+        "#d4a67e"
       ]
     },
     {
@@ -65,7 +74,8 @@
       "partColors": [
         "#ded5c0",
         "#c2b8a2",
-        "#968c78"
+        "#968c78",
+        "#d4a67e"
       ]
     }
   ],
@@ -160,6 +170,132 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.468,
+        0.0252,
+        -0.0208
+      ],
+      "size": [
+        0.104,
+        0.0468,
+        0.1872
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.468,
+        0.0126,
+        -0.0572
+      ],
+      "size": [
+        0.0845,
+        0.0234,
+        0.117
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.0252,
+        -0.0208
+      ],
+      "size": [
+        0.104,
+        0.0468,
+        0.1872
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0126,
+        -0.0572
+      ],
+      "size": [
+        0.0845,
+        0.0234,
+        0.117
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.468,
+        0.0252,
+        -0.0208
+      ],
+      "size": [
+        0.104,
+        0.0468,
+        0.1872
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.468,
+        0.0126,
+        -0.0572
+      ],
+      "size": [
+        0.0845,
+        0.0234,
+        0.117
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0558,
+        0.1118
+      ],
+      "size": [
+        1.274,
+        0.018,
+        0.026
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.5915,
+        0.0702,
+        0.0
+      ],
+      "size": [
+        0.091,
+        0.0342,
+        0.2444
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.5915,
+        0.0702,
+        0.0
+      ],
+      "size": [
+        0.091,
+        0.0342,
+        0.2444
+      ]
     }
   ],
   "lod1": [
@@ -182,59 +318,65 @@
       "size": [
         1.3,
         0.044,
-        0.24
+        0.21
       ],
       "pos": [
         0.0,
         0.05,
-        0.01
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.24,
-        0.018,
-        0.035
+        0.022,
+        0.022,
+        1.3
       ],
       "pos": [
         0.0,
-        0.081,
-        -0.1
+        0.05,
+        0.105
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.3,
-        0.06,
-        0.24
-      ],
-      "pos": [
-        0.0,
-        0.048,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
         1.24,
-        0.024,
+        0.028,
         0.18
       ],
       "pos": [
         0.0,
-        0.012,
+        0.014,
         -0.02
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.044,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "mat": 0
     }
   ],
-  "notes": "Standard 1.3m Makrana marble sill with rounded bullnose edge, drip throat, and side ears for standard Jaipur residential windows."
+  "notes": "Standard 1.3m Makrana marble sill with rounded bullnose edge, drip throat, and side ears for standard Jaipur residential windows. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

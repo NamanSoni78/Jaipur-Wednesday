@@ -22,27 +22,34 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#509ba2",
       "roughness": 0.52,
-      "metalness": 0.52
+      "metalness": 0.44
     },
     {
       "tex": "windows/iron_rusted_grime_a",
       "color": "#4f939a",
       "roughness": 0.52,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "windows/iron_rusted_grime_a",
       "color": "#81868b",
       "roughness": 0.52,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_vertical_bars_cutout",
       "color": "#4f939a",
       "roughness": 0.55,
-      "metalness": 0.48,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -52,7 +59,8 @@
         "#448a91",
         "#478a91",
         "#787d82",
-        "#478a91"
+        "#478a91",
+        "#687078"
       ]
     },
     {
@@ -61,7 +69,8 @@
         "#767e87",
         "#757e88",
         "#787d82",
-        "#757e88"
+        "#757e88",
+        "#687078"
       ]
     },
     {
@@ -70,7 +79,8 @@
         "#dcd5c5",
         "#ccc4b4",
         "#787c81",
-        "#ccc4b4"
+        "#ccc4b4",
+        "#687078"
       ]
     },
     {
@@ -79,7 +89,8 @@
         "#528a6b",
         "#528b6b",
         "#787d82",
-        "#528b6b"
+        "#528b6b",
+        "#687078"
       ]
     }
   ],
@@ -229,6 +240,62 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3496,
+        0.0672,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3496,
+        0.4128,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3496,
+        0.0672,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3496,
+        0.4128,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
     }
   ],
   "lod1": [
@@ -278,43 +345,73 @@
     {
       "op": "box",
       "size": [
-        0.014,
+        0.012,
         0.432,
         0.012
+      ],
+      "pos": [
+        -0.11,
+        0.24,
+        0.024
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.432,
+        0.012
+      ],
+      "pos": [
+        -0.22,
+        0.24,
+        0.024
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.432,
+        0.012
+      ],
+      "pos": [
+        -0.31,
+        0.24,
+        0.024
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.682,
+        0.016,
+        0.02
       ],
       "pos": [
         0.0,
         0.24,
         0.024
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.014,
-        0.432,
-        0.012
-      ],
-      "pos": [
-        -0.2,
-        0.24,
-        0.024
-      ],
-      "mat": 1,
-      "mirror": "x"
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.026,
+        0.024,
         0.48,
         0.026
       ],
       "pos": [
-        -0.352,
+        -0.353,
         0.24,
         0.024
       ],
@@ -324,13 +421,13 @@
     {
       "op": "box",
       "size": [
-        0.678,
-        0.026,
+        0.682,
+        0.024,
         0.026
       ],
       "pos": [
         0.0,
-        0.467,
+        0.468,
         0.024
       ],
       "mat": 0
@@ -338,36 +435,31 @@
     {
       "op": "box",
       "size": [
-        0.678,
-        0.026,
+        0.682,
+        0.024,
         0.026
       ],
       "pos": [
         0.0,
-        0.013,
+        0.012,
         0.024
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.682,
-        0.432
+        0.016,
+        0.02
       ],
       "pos": [
         0.0,
         0.24,
         0.024
       ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "Compact high-wall clerestory/bathroom ventilator bar grill with 7 vertical square bars, center tie-bar, and masonry holdfast lugs."
+  "notes": "Compact high-wall clerestory/bathroom ventilator bar grill with 7 vertical square bars, center tie-bar, and masonry holdfast lugs. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

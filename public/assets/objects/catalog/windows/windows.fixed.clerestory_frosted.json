@@ -21,27 +21,39 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#758893",
       "roughness": 0.54,
-      "metalness": 0.6
+      "metalness": 0.44
     },
     {
       "tex": "windows/metal_painted_worn_a",
       "color": "#758a93",
       "roughness": 0.5,
-      "metalness": 0.58
+      "metalness": 0.44
     },
     {
       "tex": "windows/glass_frosted_reeded_a",
-      "color": "#dce6e8",
-      "roughness": 0.1,
-      "metalness": 0.0,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.68,
+      "opacity": 0.74,
       "side": "double"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -51,7 +63,9 @@
         "#6c7f89",
         "#6b7f88",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -60,7 +74,9 @@
         "#4f878d",
         "#4f868c",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -69,7 +85,9 @@
         "#c76963",
         "#c36964",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -78,7 +96,9 @@
         "#dcd6c8",
         "#e8e2d5",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -165,6 +185,48 @@
         -0.049
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.014,
+        0.013
+      ],
+      "size": [
+        1.7738,
+        0.028,
+        0.0936
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.0905,
+        0.2346,
+        0.0338
+      ],
+      "size": [
+        0.0326,
+        0.07,
+        0.0182
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0905,
+        0.2346,
+        0.0338
+      ],
+      "size": [
+        0.0326,
+        0.07,
+        0.0182
+      ]
     }
   ],
   "lod1": [
@@ -213,73 +275,77 @@
     },
     {
       "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.014,
+        0.013
+      ],
       "size": [
+        1.7738,
         0.028,
-        0.404,
-        0.0605
-      ],
-      "pos": [
-        0.0,
-        0.25,
-        0.008
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.704,
-        0.404
-      ],
-      "pos": [
-        0.0,
-        0.25,
-        0.012
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.704,
-        0.404
-      ],
-      "pos": [
-        0.0,
-        0.25,
-        -0.049
-      ],
-      "mat": 3
+        0.0936
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.8,
+        0.048,
         0.5,
         0.11
       ],
       "pos": [
-        0.0,
+        -0.876,
         0.25,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.704,
+        0.048,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.476,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.704,
-        0.404
+        0.048,
+        0.11
       ],
       "pos": [
         0.0,
-        0.25,
-        0.057
+        0.024,
+        0.0
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.014,
+        0.013
+      ],
+      "size": [
+        1.7738,
+        0.028,
+        0.0936
+      ]
     }
   ],
-  "notes": "Frosted reeded-glass steel clerestory window for privacy along narrow Jaipur side setbacks."
+  "notes": "Frosted reeded-glass steel clerestory window for privacy along narrow Jaipur side setbacks. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

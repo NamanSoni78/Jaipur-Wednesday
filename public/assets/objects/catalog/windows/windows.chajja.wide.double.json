@@ -34,6 +34,12 @@
       "color": "#e4dac6",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#dca97e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -42,7 +48,8 @@
       "partColors": [
         "#d8b48a",
         "#c88460",
-        "#e4dac6"
+        "#e4dac6",
+        "#dca97e"
       ]
     },
     {
@@ -50,7 +57,8 @@
       "partColors": [
         "#c78461",
         "#ce8361",
-        "#d8c6b2"
+        "#d8c6b2",
+        "#dca97e"
       ]
     },
     {
@@ -58,7 +66,8 @@
       "partColors": [
         "#db8d98",
         "#cd7e8a",
-        "#ece2d6"
+        "#ece2d6",
+        "#dca97e"
       ]
     },
     {
@@ -66,7 +75,8 @@
       "partColors": [
         "#cca060",
         "#b78b4d",
-        "#e2d4b8"
+        "#e2d4b8",
+        "#dca97e"
       ]
     }
   ],
@@ -349,6 +359,104 @@
         0.0
       ],
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.896,
+        0.2484,
+        0.0
+      ],
+      "size": [
+        0.0896,
+        0.0644,
+        0.5712
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.448,
+        0.2484,
+        0.0
+      ],
+      "size": [
+        0.0896,
+        0.0644,
+        0.5712
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.2484,
+        0.0
+      ],
+      "size": [
+        0.0896,
+        0.0644,
+        0.5712
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.448,
+        0.2484,
+        0.0
+      ],
+      "size": [
+        0.0896,
+        0.0644,
+        0.5712
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.896,
+        0.2484,
+        0.0
+      ],
+      "size": [
+        0.0896,
+        0.0644,
+        0.5712
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.2208,
+        0.2992
+      ],
+      "size": [
+        2.1952,
+        0.0644,
+        0.0544
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.3404,
+        -0.2992
+      ],
+      "size": [
+        2.1952,
+        0.1288,
+        0.0544
+      ]
     }
   ],
   "lod1": [
@@ -404,6 +512,34 @@
         -0.27
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.2208,
+        0.2992
+      ],
+      "size": [
+        2.1952,
+        0.0644,
+        0.0544
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.3404,
+        -0.2992
+      ],
+      "size": [
+        2.1952,
+        0.1288,
+        0.0544
+      ]
     }
   ],
   "lod2": [
@@ -447,5 +583,5 @@
       "mat": 0
     }
   ],
-  "notes": "Wide 2.24m heritage sandstone chajja spanning paired haveli windows on four carved serpentine stone brackets."
+  "notes": "Wide 2.24m heritage sandstone chajja spanning paired haveli windows on four carved serpentine stone brackets. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

@@ -23,21 +23,28 @@
       "tex": "samples/rust_metal_a",
       "color": "#bd795c",
       "roughness": 0.84,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_expanded_mesh_cutout",
       "color": "#be785b",
-      "roughness": 0.86,
-      "metalness": 0.45,
+      "roughness": 0.56,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "samples/rust_metal_a",
       "color": "#b47a64",
       "roughness": 0.84,
-      "metalness": 0.48
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -46,7 +53,8 @@
       "partColors": [
         "#b66f52",
         "#b56f55",
-        "#9b7666"
+        "#9b7666",
+        "#687078"
       ]
     },
     {
@@ -54,7 +62,8 @@
       "partColors": [
         "#8f786c",
         "#8f796e",
-        "#8a7a72"
+        "#8a7a72",
+        "#687078"
       ]
     },
     {
@@ -62,7 +71,8 @@
       "partColors": [
         "#628284",
         "#658285",
-        "#ae7155"
+        "#ae7155",
+        "#687078"
       ]
     },
     {
@@ -70,7 +80,8 @@
       "partColors": [
         "#cf6758",
         "#ce6857",
-        "#a87261"
+        "#a87261",
+        "#687078"
       ]
     }
   ],
@@ -210,6 +221,62 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.6256,
+        0.1764,
+        -0.016
+      ],
+      "size": [
+        0.068,
+        0.0441,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.6256,
+        1.0836,
+        -0.016
+      ],
+      "size": [
+        0.068,
+        0.0441,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.6256,
+        0.1764,
+        -0.016
+      ],
+      "size": [
+        0.068,
+        0.0441,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.6256,
+        1.0836,
+        -0.016
+      ],
+      "size": [
+        0.068,
+        0.0441,
+        0.06
+      ]
     }
   ],
   "lod1": [
@@ -274,18 +341,88 @@
           4
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.026,
+        1.188,
+        0.028
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.028
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.6256,
+        0.1764,
+        -0.016
+      ],
+      "size": [
+        0.068,
+        0.0441,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.6256,
+        1.0836,
+        -0.016
+      ],
+      "size": [
+        0.068,
+        0.0441,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.6256,
+        0.1764,
+        -0.016
+      ],
+      "size": [
+        0.068,
+        0.0441,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.6256,
+        1.0836,
+        -0.016
+      ],
+      "size": [
+        0.068,
+        0.0441,
+        0.06
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.038,
+        0.036,
         1.26,
         0.038
       ],
       "pos": [
-        -0.641,
+        -0.642,
         0.63,
         0.028
       ],
@@ -295,13 +432,13 @@
     {
       "op": "box",
       "size": [
-        1.244,
-        0.038,
+        1.248,
+        0.036,
         0.038
       ],
       "pos": [
         0.0,
-        1.241,
+        1.242,
         0.028
       ],
       "mat": 0
@@ -309,13 +446,13 @@
     {
       "op": "box",
       "size": [
-        1.244,
-        0.038,
+        1.248,
+        0.036,
         0.038
       ],
       "pos": [
         0.0,
-        0.019,
+        0.018,
         0.028
       ],
       "mat": 0
@@ -340,5 +477,5 @@
       }
     }
   ],
-  "notes": "Weathered rusted expanded metal godown/warehouse security grill with center vertical stiffener and forged wall lugs."
+  "notes": "Weathered rusted expanded metal godown/warehouse security grill with center vertical stiffener and forged wall lugs. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

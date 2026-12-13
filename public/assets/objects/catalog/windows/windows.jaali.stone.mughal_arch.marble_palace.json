@@ -26,13 +26,14 @@
     {
       "tex": "windows/jaali_mughal_arch_cutout",
       "color": "#efeae0",
-      "roughness": 0.35,
+      "roughness": 0.65,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#161210",
+      "color": "#655952",
       "roughness": 1.0,
       "metalness": 0.0
     },
@@ -40,6 +41,12 @@
       "tex": "windows/marble_makrana_a",
       "color": "#f4f0e8",
       "roughness": 0.32,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -50,7 +57,8 @@
         "#d0806c",
         "#efeae0",
         null,
-        "#f4f0e8"
+        "#f4f0e8",
+        "#d8a87e"
       ]
     },
     {
@@ -59,7 +67,8 @@
         "#da7f63",
         "#ece6da",
         null,
-        "#f2ede4"
+        "#f2ede4",
+        "#d8a87e"
       ]
     },
     {
@@ -68,7 +77,8 @@
         "#cfa97d",
         "#f0ebe1",
         null,
-        "#e6dfd2"
+        "#e6dfd2",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +87,8 @@
         "#c89a58",
         "#ede3cc",
         null,
-        "#e8dec8"
+        "#e8dec8",
+        "#d8a87e"
       ]
     }
   ],
@@ -557,6 +568,76 @@
       ],
       "seg": 8,
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0357,
+        0.0224
+      ],
+      "size": [
+        1.4308,
+        0.0714,
+        0.224
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.6278,
+        0.1504,
+        0.0616
+      ],
+      "size": [
+        0.0876,
+        0.1034,
+        0.0616
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.6278,
+        1.7296,
+        0.0616
+      ],
+      "size": [
+        0.0876,
+        0.1034,
+        0.0616
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.6278,
+        0.1504,
+        0.0616
+      ],
+      "size": [
+        0.0876,
+        0.1034,
+        0.0616
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.6278,
+        1.7296,
+        0.0616
+      ],
+      "size": [
+        0.0876,
+        0.1034,
+        0.0616
+      ]
     }
   ],
   "lod1": [
@@ -661,6 +742,20 @@
       "seg": 4,
       "mat": 3,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0357,
+        0.0224
+      ],
+      "size": [
+        1.4308,
+        0.0714,
+        0.224
+      ]
     }
   ],
   "lod2": [
@@ -720,7 +815,21 @@
         0.0056
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0357,
+        0.0224
+      ],
+      "size": [
+        1.4308,
+        0.0714,
+        0.224
+      ]
     }
   ],
-  "notes": "Palace-grade Makrana marble jaali with Mughal arch motif, cusped marble spandrel, and turned finials."
+  "notes": "Palace-grade Makrana marble jaali with Mughal arch motif, cusped marble spandrel, and turned finials. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

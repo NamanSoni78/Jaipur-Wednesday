@@ -42,7 +42,19 @@
       "tex": "samples/rust_metal_a",
       "color": "#91837a",
       "roughness": 0.58,
-      "metalness": 0.55
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#646c74",
+      "roughness": 0.44,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#cfa658",
+      "roughness": 0.34,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -52,7 +64,9 @@
         "#a16e4c",
         "#a06e4b",
         "#a06f4e",
-        "#7a7d81"
+        "#7a7d81",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -61,7 +75,9 @@
         "#537cac",
         "#527caa",
         "#557caa",
-        "#787e83"
+        "#787e83",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -70,7 +86,9 @@
         "#41848a",
         "#3f8489",
         "#45848a",
-        "#787e83"
+        "#787e83",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -79,7 +97,9 @@
         "#b8863c",
         "#cc994b",
         "#9b7132",
-        "#847b73"
+        "#847b73",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -88,7 +108,9 @@
         "#c47482",
         "#d68694",
         "#ad6573",
-        "#827b7e"
+        "#827b7e",
+        "#646c74",
+        "#cfa658"
       ]
     }
   ],
@@ -413,6 +435,76 @@
         48.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.4756,
+        0.297,
+        0.098
+      ],
+      "size": [
+        0.1392,
+        0.0378,
+        0.049
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.4756,
+        1.053,
+        0.098
+      ],
+      "size": [
+        0.1392,
+        0.0378,
+        0.049
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.4756,
+        0.297,
+        0.098
+      ],
+      "size": [
+        0.1392,
+        0.0378,
+        0.049
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.4756,
+        1.053,
+        0.098
+      ],
+      "size": [
+        0.1392,
+        0.0378,
+        0.049
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.3028,
+        0.049
+      ],
+      "size": [
+        1.1252,
+        0.0473,
+        0.2548
+      ]
     }
   ],
   "lod1": [
@@ -487,44 +579,6 @@
     {
       "op": "box",
       "size": [
-        0.474,
-        0.075,
-        0.022
-      ],
-      "pos": [
-        -0.3582,
-        0.209,
-        0.0467
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        -48.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.474,
-        0.075,
-        0.022
-      ],
-      "pos": [
-        -0.3582,
-        1.141,
-        0.0467
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        -48.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
         0.504,
         1.212,
         0.034
@@ -549,40 +603,16 @@
     },
     {
       "op": "box",
-      "size": [
-        0.474,
-        0.075,
-        0.022
-      ],
+      "mat": 4,
       "pos": [
-        0.3582,
-        0.209,
-        0.0467
-      ],
-      "mat": 2,
-      "rot": [
         0.0,
-        48.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
+        1.3028,
+        0.049
+      ],
       "size": [
-        0.474,
-        0.075,
-        0.022
-      ],
-      "pos": [
-        0.3582,
-        1.141,
-        0.0467
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        48.0,
-        0.0
+        1.1252,
+        0.0473,
+        0.2548
       ]
     }
   ],
@@ -679,7 +709,21 @@
           2
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.3028,
+        0.049
+      ],
+      "size": [
+        1.1252,
+        0.0473,
+        0.2548
+      ]
     }
   ],
-  "notes": "Peeling-paint old-city double batten shutter swung half-open at 48 degrees with full weathered ledges and rusted iron hinges."
+  "notes": "Peeling-paint old-city double batten shutter swung half-open at 48 degrees with full weathered ledges and rusted iron hinges. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

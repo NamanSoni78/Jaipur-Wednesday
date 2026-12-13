@@ -26,19 +26,31 @@
       "tex": "windows/rolling_shutter_worn_a",
       "color": "#938378",
       "roughness": 0.72,
-      "metalness": 0.55
+      "metalness": 0.44
     },
     {
       "tex": "samples/rust_metal_a",
       "color": "#a77e67",
       "roughness": 0.82,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "samples/rust_metal_a",
       "color": "#a87e68",
       "roughness": 0.84,
-      "metalness": 0.48
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#646c74",
+      "roughness": 0.44,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#cfa658",
+      "roughness": 0.34,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -47,7 +59,9 @@
       "partColors": [
         "#88786e",
         "#9d755f",
-        "#9e7560"
+        "#9e7560",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -55,7 +69,9 @@
       "partColors": [
         "#638094",
         "#a0745d",
-        "#957867"
+        "#957867",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -63,7 +79,9 @@
       "partColors": [
         "#b76e59",
         "#b86e5a",
-        "#a97261"
+        "#a97261",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -71,7 +89,9 @@
       "partColors": [
         "#9c7b4a",
         "#a07556",
-        "#987762"
+        "#987762",
+        "#646c74",
+        "#cfa658"
       ]
     }
   ],
@@ -226,6 +246,90 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.902,
+        0.539,
+        0.068
+      ],
+      "size": [
+        0.264,
+        0.0686,
+        0.034
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.902,
+        1.911,
+        0.068
+      ],
+      "size": [
+        0.264,
+        0.0686,
+        0.034
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.902,
+        0.539,
+        0.068
+      ],
+      "size": [
+        0.264,
+        0.0686,
+        0.034
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.902,
+        1.911,
+        0.068
+      ],
+      "size": [
+        0.264,
+        0.0686,
+        0.034
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.176,
+        0.0816
+      ],
+      "size": [
+        0.088,
+        0.245,
+        0.0408
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        2.3643,
+        0.034
+      ],
+      "size": [
+        2.134,
+        0.0858,
+        0.1768
+      ]
     }
   ],
   "lod1": [
@@ -246,21 +350,6 @@
     {
       "op": "box",
       "size": [
-        0.08,
-        2.11,
-        0.075
-      ],
-      "pos": [
-        -1.06,
-        1.055,
-        -0.105
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
         2.06,
         2.115,
         0.026
@@ -280,17 +369,17 @@
     },
     {
       "op": "box",
-      "size": [
-        2.08,
-        0.042,
-        0.056
-      ],
+      "mat": 3,
       "pos": [
         0.0,
-        0.019,
-        -0.091
+        2.3643,
+        0.034
       ],
-      "mat": 2
+      "size": [
+        2.134,
+        0.0858,
+        0.1768
+      ]
     }
   ],
   "lod2": [
@@ -311,21 +400,6 @@
     {
       "op": "box",
       "size": [
-        0.08,
-        2.11,
-        0.075
-      ],
-      "pos": [
-        -1.06,
-        1.055,
-        -0.105
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
         2.06,
         2.115,
         0.026
@@ -344,5 +418,5 @@
       }
     }
   ],
-  "notes": "Aged, weathered, and rust-streaked old-city Jaipur bazaar rolling shutter with oxidized guide channels and padlock hasp."
+  "notes": "Aged, weathered, and rust-streaked old-city Jaipur bazaar rolling shutter with oxidized guide channels and padlock hasp. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

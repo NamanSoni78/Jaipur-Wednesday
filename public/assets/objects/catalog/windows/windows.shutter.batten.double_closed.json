@@ -40,7 +40,19 @@
       "tex": "samples/rust_metal_a",
       "color": "#91837a",
       "roughness": 0.58,
-      "metalness": 0.55
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#646c74",
+      "roughness": 0.44,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#cfa658",
+      "roughness": 0.34,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -50,7 +62,9 @@
         "#a16e4c",
         "#a06e4b",
         "#a06f4e",
-        "#7a7d81"
+        "#7a7d81",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -59,7 +73,9 @@
         "#537cac",
         "#527caa",
         "#557caa",
-        "#787e83"
+        "#787e83",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -68,7 +84,9 @@
         "#41848a",
         "#3f8489",
         "#45848a",
-        "#787e83"
+        "#787e83",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -77,7 +95,9 @@
         "#b8863c",
         "#cc994b",
         "#9b7132",
-        "#847b73"
+        "#847b73",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -86,7 +106,9 @@
         "#c47482",
         "#d68694",
         "#ad6573",
-        "#827b7e"
+        "#827b7e",
+        "#646c74",
+        "#cfa658"
       ]
     }
   ],
@@ -351,6 +373,90 @@
         0.0485
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.4961,
+        0.308,
+        0.028
+      ],
+      "size": [
+        0.1452,
+        0.0392,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.4961,
+        1.092,
+        0.028
+      ],
+      "size": [
+        0.1452,
+        0.0392,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.4961,
+        0.308,
+        0.028
+      ],
+      "size": [
+        0.1452,
+        0.0392,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.4961,
+        1.092,
+        0.028
+      ],
+      "size": [
+        0.1452,
+        0.0392,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.672,
+        0.0336
+      ],
+      "size": [
+        0.0484,
+        0.14,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.351,
+        0.014
+      ],
+      "size": [
+        1.1737,
+        0.049,
+        0.0728
+      ]
     }
   ],
   "lod1": [
@@ -436,6 +542,20 @@
           2
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.351,
+        0.014
+      ],
+      "size": [
+        1.1737,
+        0.049,
+        0.0728
+      ]
     }
   ],
   "lod2": [
@@ -509,5 +629,5 @@
       }
     }
   ],
-  "notes": "Traditional Jaipur double-leaf wooden batten window shutter with weathered teak chaukhat frame, horizontal ledges, Z-braces, iron strap hinges, and central aldrop latch."
+  "notes": "Traditional Jaipur double-leaf wooden batten window shutter with weathered teak chaukhat frame, horizontal ledges, Z-braces, iron strap hinges, and central aldrop latch. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

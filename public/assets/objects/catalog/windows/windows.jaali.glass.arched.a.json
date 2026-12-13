@@ -27,15 +27,21 @@
     {
       "tex": "windows/jaali_colored_glass_inlay_a",
       "color": "#ffffff",
-      "roughness": 0.28,
+      "roughness": 0.25,
       "metalness": 0.0,
-      "emissive": "#ffd080",
-      "emissiveIntensity": 2.35
+      "emissive": "#b8681e",
+      "emissiveIntensity": 0.45
     },
     {
       "tex": "windows/sandstone_jaipur_a",
       "color": "#a8825b",
       "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -45,7 +51,8 @@
       "partColors": [
         "#cca57c",
         "#ffffff",
-        "#b18a62"
+        "#b18a62",
+        "#d8a87e"
       ]
     },
     {
@@ -53,7 +60,8 @@
       "partColors": [
         "#d47f78",
         "#fff5f2",
-        "#d57e78"
+        "#d57e78",
+        "#d8a87e"
       ]
     },
     {
@@ -61,7 +69,8 @@
       "partColors": [
         "#d88062",
         "#fff2e8",
-        "#dc8064"
+        "#dc8064",
+        "#d8a87e"
       ]
     },
     {
@@ -69,7 +78,8 @@
       "partColors": [
         "#c99652",
         "#fff8ea",
-        "#ba8a4d"
+        "#ba8a4d",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +87,8 @@
       "partColors": [
         "#e4dccb",
         "#ffffff",
-        "#c6bca8"
+        "#c6bca8",
+        "#d8a87e"
       ]
     }
   ],
@@ -516,6 +527,76 @@
       "seg": 8,
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0335,
+        0.0208
+      ],
+      "size": [
+        1.3524,
+        0.0669,
+        0.208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5934,
+        0.1408,
+        0.0572
+      ],
+      "size": [
+        0.0828,
+        0.0968,
+        0.0572
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5934,
+        1.6192,
+        0.0572
+      ],
+      "size": [
+        0.0828,
+        0.0968,
+        0.0572
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5934,
+        0.1408,
+        0.0572
+      ],
+      "size": [
+        0.0828,
+        0.0968,
+        0.0572
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5934,
+        1.6192,
+        0.0572
+      ],
+      "size": [
+        0.0828,
+        0.0968,
+        0.0572
+      ]
     }
   ],
   "lod1": [
@@ -620,6 +701,20 @@
       "seg": 4,
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0335,
+        0.0208
+      ],
+      "size": [
+        1.3524,
+        0.0669,
+        0.208
+      ]
     }
   ],
   "lod2": [
@@ -679,7 +774,21 @@
         0.0052
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0335,
+        0.0208
+      ],
+      "size": [
+        1.3524,
+        0.0669,
+        0.208
+      ]
     }
   ],
-  "notes": "Hawa Mahal inspired cusped-arch sandstone jaali with glowing colored-glass inlay and engaged colonnettes."
+  "notes": "Hawa Mahal inspired cusped-arch sandstone jaali with glowing colored-glass inlay and engaged colonnettes. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

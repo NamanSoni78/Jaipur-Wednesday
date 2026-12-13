@@ -81,6 +81,10 @@ function getIdsForFamily(family) {
 
 async function setupFastPage(browser, filteredIndexBody) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await page.addInitScript(() => {
+    const origRAF = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (cb) => setTimeout(() => origRAF(cb), 90);
+  });
   page.on("pageerror", (err) => console.error("  [pageerror]", String(err).slice(0, 160)));
   await page.route("**/assets/objects/index.json", async (route) => {
     await route.fulfill({
@@ -150,7 +154,7 @@ async function main() {
         await page.waitForFunction(() => Boolean(window.__OBJECTLAB__?.ready), { timeout: 45000 });
         await page.waitForTimeout(900);
         const stats = await page.evaluate(() => window.__OBJECTLAB__?.stats ?? null);
-        await page.screenshot({ path: outPath, animations: "disabled", timeout: 60000 });
+        await page.screenshot({ path: outPath, timeout: 60000 });
         results.push({ id, shot: "batch", filename: path.basename(outPath), stats, ok: true });
         console.log(`  [${i + 1}/${ids.length}] ${path.basename(outPath)} (inst=${stats?.instances} tris=${stats?.tris})`);
       } catch (e) {
@@ -224,7 +228,7 @@ async function main() {
             await page.waitForTimeout(args.waitMs);
 
             const stats = await page.evaluate(() => window.__OBJECTLAB__?.stats ?? null);
-            await page.screenshot({ path: outPath, animations: "disabled", timeout: 60000 });
+            await page.screenshot({ path: outPath, timeout: 60000 });
             results.push({ id, shot, filename: path.basename(outPath), stats, ok: true });
           }
         } catch (e) {

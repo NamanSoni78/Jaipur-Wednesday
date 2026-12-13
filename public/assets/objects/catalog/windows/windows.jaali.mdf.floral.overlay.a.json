@@ -20,23 +20,30 @@
   "materials": [
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#81858c",
+      "color": "#919499",
       "roughness": 0.45,
-      "metalness": 0.62
+      "metalness": 0.44
     },
     {
       "tex": "windows/jaali_mdf_floral_cutout",
       "color": "#ede8dc",
-      "roughness": 0.62,
+      "roughness": 0.65,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#81858c",
+      "color": "#919499",
       "roughness": 0.36,
-      "metalness": 0.62
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -45,7 +52,8 @@
       "partColors": [
         "#797d83",
         "#ede8dc",
-        "#797d83"
+        "#797d83",
+        "#d8a87e"
       ]
     },
     {
@@ -53,7 +61,8 @@
       "partColors": [
         "#917963",
         "#e8dec8",
-        "#907861"
+        "#907861",
+        "#d8a87e"
       ]
     },
     {
@@ -61,7 +70,8 @@
       "partColors": [
         "#787d82",
         "#b88c5e",
-        "#787d82"
+        "#787d82",
+        "#d8a87e"
       ]
     },
     {
@@ -69,7 +79,8 @@
       "partColors": [
         "#9a8e7c",
         "#f0ece2",
-        "#847a69"
+        "#847a69",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +88,8 @@
       "partColors": [
         "#8a7a73",
         "#d27d6a",
-        "#8b7971"
+        "#8b7971",
+        "#d8a87e"
       ]
     }
   ],
@@ -213,6 +225,76 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0273,
+        0.0096
+      ],
+      "size": [
+        1.2936,
+        0.0547,
+        0.096
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5676,
+        0.1152,
+        0.0264
+      ],
+      "size": [
+        0.0792,
+        0.0792,
+        0.0264
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5676,
+        1.3248,
+        0.0264
+      ],
+      "size": [
+        0.0792,
+        0.0792,
+        0.0264
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5676,
+        0.1152,
+        0.0264
+      ],
+      "size": [
+        0.0792,
+        0.0792,
+        0.0264
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5676,
+        1.3248,
+        0.0264
+      ],
+      "size": [
+        0.0792,
+        0.0792,
+        0.0264
+      ]
     }
   ],
   "lod1": [
@@ -260,10 +342,38 @@
       "mat": 0
     },
     {
+      "op": "box",
+      "size": [
+        1.236,
+        0.018,
+        0.0343
+      ],
+      "pos": [
+        0.0,
+        0.051,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.236,
+        0.018,
+        0.0343
+      ],
+      "pos": [
+        0.0,
+        1.389,
+        0.024
+      ],
+      "mat": 2
+    },
+    {
       "op": "plane",
       "size": [
         1.236,
-        1.356
+        1.346
       ],
       "pos": [
         0.0,
@@ -277,6 +387,20 @@
           2.0
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0273,
+        0.0096
+      ],
+      "size": [
+        1.2936,
+        0.0547,
+        0.096
+      ]
     }
   ],
   "lod2": [
@@ -284,12 +408,12 @@
       "op": "box",
       "size": [
         0.042,
-        1.44,
+        1.398,
         0.0624
       ],
       "pos": [
         -0.639,
-        0.72,
+        0.699,
         0.024
       ],
       "mat": 0,
@@ -324,24 +448,19 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.236,
-        1.356
-      ],
+      "op": "box",
+      "mat": 3,
       "pos": [
         0.0,
-        0.72,
-        0.024
+        0.0273,
+        0.0096
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          2.0
-        ]
-      }
+      "size": [
+        1.2936,
+        0.0547,
+        0.096
+      ]
     }
   ],
-  "notes": "Modern decorative CNC floral MDF window overlay mounted on anodized aluminum wall standoffs."
+  "notes": "Modern decorative CNC floral MDF window overlay mounted on anodized aluminum wall standoffs. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

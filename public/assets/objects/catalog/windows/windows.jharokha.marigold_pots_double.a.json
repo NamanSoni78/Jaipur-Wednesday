@@ -36,15 +36,17 @@
       "roughness": 0.85,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/jaali_trefoil_cutout",
       "color": "#e6cad0",
-      "roughness": 0.86,
+      "roughness": 0.85,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/slate_kota_a",
@@ -53,7 +55,7 @@
       "metalness": 0.0
     },
     {
-      "color": "#161210",
+      "color": "#655952",
       "roughness": 0.98,
       "metalness": 0.0
     },
@@ -65,11 +67,12 @@
     },
     {
       "tex": "windows/planter_foliage_cutout",
-      "color": "#eec664",
-      "roughness": 0.85,
+      "color": "#ffffff",
+      "roughness": 0.65,
       "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
+      "alphaTest": 0.45,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
@@ -1246,5 +1249,5 @@
       "mat": 0
     }
   ],
-  "notes": "Double-bay pink-plaster residential jharokha decorated with paired terracotta marigold pots on the projecting parapet ledge."
+  "notes": "Double-bay pink-plaster residential jharokha decorated with paired terracotta marigold pots on the projecting parapet ledge. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

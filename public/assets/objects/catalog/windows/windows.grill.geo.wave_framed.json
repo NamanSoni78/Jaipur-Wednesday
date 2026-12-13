@@ -22,21 +22,28 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#509ba2",
       "roughness": 0.52,
-      "metalness": 0.52
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_wave_bars_cutout",
       "color": "#4f939a",
       "roughness": 0.55,
-      "metalness": 0.48,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/iron_rusted_grime_a",
       "color": "#81868b",
       "roughness": 0.52,
-      "metalness": 0.48
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -45,7 +52,8 @@
       "partColors": [
         "#448a91",
         "#478a91",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -53,7 +61,8 @@
       "partColors": [
         "#767e87",
         "#757e88",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -61,7 +70,8 @@
       "partColors": [
         "#528a6b",
         "#528b6b",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -69,7 +79,8 @@
       "partColors": [
         "#5981ba",
         "#5981bb",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -77,7 +88,8 @@
       "partColors": [
         "#c76e7e",
         "#ba6978",
-        "#847a7c"
+        "#847a7c",
+        "#687078"
       ]
     }
   ],
@@ -260,6 +272,62 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.552,
+        0.182,
+        -0.0224
+      ],
+      "size": [
+        0.06,
+        0.0455,
+        0.084
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.552,
+        1.118,
+        -0.0224
+      ],
+      "size": [
+        0.06,
+        0.0455,
+        0.084
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.552,
+        0.182,
+        -0.0224
+      ],
+      "size": [
+        0.06,
+        0.0455,
+        0.084
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.552,
+        1.118,
+        -0.0224
+      ],
+      "size": [
+        0.06,
+        0.0455,
+        0.084
+      ]
     }
   ],
   "lod1": [
@@ -307,6 +375,49 @@
       "mat": 0
     },
     {
+      "op": "box",
+      "size": [
+        0.014,
+        1.246,
+        0.018
+      ],
+      "pos": [
+        -0.546,
+        0.623,
+        0.03
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.078,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        1.239,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.078,
+        0.014,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.007,
+        0.03
+      ],
+      "mat": 0
+    },
+    {
       "op": "plane",
       "size": [
         1.096,
@@ -338,6 +449,34 @@
         0.044
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.552,
+        0.182,
+        -0.0224
+      ],
+      "size": [
+        0.06,
+        0.0455,
+        0.084
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.552,
+        1.118,
+        -0.0224
+      ],
+      "size": [
+        0.06,
+        0.0455,
+        0.084
+      ]
     }
   ],
   "lod2": [
@@ -404,5 +543,5 @@
       }
     }
   ],
-  "notes": "Classic Jaipur bungalow wave-bar decorative security grill in a 3D welded steel frame with mounting brackets."
+  "notes": "Classic Jaipur bungalow wave-bar decorative security grill in a 3D welded steel frame with mounting brackets. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

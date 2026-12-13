@@ -25,15 +25,15 @@
     },
     {
       "tex": "windows/glass_block_grid_a",
-      "color": "#cce4e8",
-      "roughness": 0.16,
+      "color": "#dcf2f0",
+      "roughness": 0.14,
       "metalness": 0.05,
       "transparent": true,
       "opacity": 0.78
     },
     {
-      "color": "#cce4e8",
-      "roughness": 0.08,
+      "color": "#dcf2f0",
+      "roughness": 0.14,
       "metalness": 0.05,
       "transparent": true,
       "opacity": 0.26,
@@ -41,8 +41,20 @@
       "tex": "windows/glass_block_grid_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#cec6b8",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a880",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -53,7 +65,9 @@
         "#b4b0a6",
         "#cce4e8",
         "#eef8fa",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     },
     {
@@ -62,7 +76,9 @@
         "#aba8a0",
         "#9ad6dc",
         "#bcecee",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     },
     {
@@ -71,7 +87,9 @@
         "#b8ae9c",
         "#e4b464",
         "#f2cf88",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     },
     {
@@ -80,7 +98,9 @@
         "#ddd5c5",
         "#d8e2e4",
         "#eef2f4",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     }
   ],
@@ -193,6 +213,118 @@
         -0.064
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0284,
+        0.0082
+      ],
+      "size": [
+        0.5194,
+        0.0567,
+        0.1918
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        1.2316,
+        0.0041
+      ],
+      "size": [
+        0.5194,
+        0.0567,
+        0.1836
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.315,
+        0.0612
+      ],
+      "size": [
+        0.4664,
+        0.0227,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.63,
+        0.0612
+      ],
+      "size": [
+        0.4664,
+        0.0227,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.945,
+        0.0612
+      ],
+      "size": [
+        0.4664,
+        0.0227,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.1272,
+        0.63,
+        0.0612
+      ],
+      "size": [
+        0.015,
+        1.1088,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.63,
+        0.0612
+      ],
+      "size": [
+        0.015,
+        1.1088,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.1272,
+        0.63,
+        0.0612
+      ],
+      "size": [
+        0.015,
+        1.1088,
+        0.0286
+      ]
     }
   ],
   "lod1": [
@@ -214,28 +346,14 @@
     {
       "op": "box",
       "size": [
-        0.38,
-        0.055,
-        0.14
+        0.52,
+        0.036,
+        0.17
       ],
       "pos": [
         0.0,
-        1.2225,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.38,
-        0.055,
-        0.14
-      ],
-      "pos": [
-        0.0,
-        0.0275,
-        0.0
+        0.018,
+        0.012
       ],
       "mat": 0
     },
@@ -244,7 +362,7 @@
       "size": [
         0.38,
         1.14,
-        0.08
+        0.085
       ],
       "pos": [
         0.0,
@@ -260,44 +378,61 @@
       }
     },
     {
-      "op": "plane",
-      "size": [
-        0.38,
-        1.14
-      ],
+      "op": "box",
+      "mat": 5,
       "pos": [
         0.0,
-        0.625,
-        -0.064
+        0.0284,
+        0.0082
       ],
-      "mat": 3
+      "size": [
+        0.5194,
+        0.0567,
+        0.1918
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        1.2316,
+        0.0041
+      ],
+      "size": [
+        0.5194,
+        0.0567,
+        0.1836
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.49,
+        0.055,
         1.25,
         0.14
       ],
       "pos": [
-        0.0,
+        -0.2175,
         0.625,
-        -0.005
+        0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.38,
-        1.14
+        1.14,
+        0.085
       ],
       "pos": [
         0.0,
         0.625,
-        0.072
+        -0.012
       ],
       "mat": 1,
       "uv": {
@@ -308,5 +443,5 @@
       }
     }
   ],
-  "notes": "Vertical 2x6 stairwell glass-block daylight slot common in Jaipur mid-rise apartments."
+  "notes": "Vertical 2x6 stairwell glass-block daylight slot common in Jaipur mid-rise apartments. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

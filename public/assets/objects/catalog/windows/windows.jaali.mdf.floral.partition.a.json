@@ -27,15 +27,22 @@
     {
       "tex": "windows/jaali_mdf_floral_cutout",
       "color": "#ede8dc",
-      "roughness": 0.62,
+      "roughness": 0.65,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "samples/teak_panel_a",
       "color": "#a1826d",
       "roughness": 0.7,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -45,7 +52,8 @@
       "partColors": [
         "#9c6f4f",
         "#efeae0",
-        "#8f7360"
+        "#8f7360",
+        "#d8a87e"
       ]
     },
     {
@@ -53,7 +61,8 @@
       "partColors": [
         "#987155",
         "#e6dcc8",
-        "#977158"
+        "#977158",
+        "#d8a87e"
       ]
     },
     {
@@ -61,7 +70,8 @@
       "partColors": [
         "#a67c52",
         "#f2eee6",
-        "#917253"
+        "#917253",
+        "#d8a87e"
       ]
     },
     {
@@ -69,7 +79,8 @@
       "partColors": [
         "#7a7774",
         "#d4b072",
-        "#7c766e"
+        "#7c766e",
+        "#d8a87e"
       ]
     }
   ],
@@ -163,6 +174,76 @@
           4.0
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0425,
+        0.0064
+      ],
+      "size": [
+        1.1368,
+        0.0851,
+        0.064
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.4988,
+        0.1792,
+        0.0176
+      ],
+      "size": [
+        0.0696,
+        0.1232,
+        0.02
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.4988,
+        2.0608,
+        0.0176
+      ],
+      "size": [
+        0.0696,
+        0.1232,
+        0.02
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.4988,
+        0.1792,
+        0.0176
+      ],
+      "size": [
+        0.0696,
+        0.1232,
+        0.02
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.4988,
+        2.0608,
+        0.0176
+      ],
+      "size": [
+        0.0696,
+        0.1232,
+        0.02
+      ]
     }
   ],
   "lod1": [
@@ -210,10 +291,38 @@
       "mat": 0
     },
     {
+      "op": "box",
+      "size": [
+        1.05,
+        0.018,
+        0.0378
+      ],
+      "pos": [
+        0.0,
+        0.064,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.018,
+        0.0378
+      ],
+      "pos": [
+        0.0,
+        2.176,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
       "op": "plane",
       "size": [
         1.05,
-        2.13
+        2.12
       ],
       "pos": [
         0.0,
@@ -227,6 +336,20 @@
           4.0
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0425,
+        0.0064
+      ],
+      "size": [
+        1.1368,
+        0.0851,
+        0.064
+      ]
     }
   ],
   "lod2": [
@@ -234,12 +357,12 @@
       "op": "box",
       "size": [
         0.055,
-        2.24,
+        2.185,
         0.0688
       ],
       "pos": [
         -0.5525,
-        1.12,
+        1.0925,
         0.0
       ],
       "mat": 0,
@@ -274,24 +397,19 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.05,
-        2.13
-      ],
+      "op": "box",
+      "mat": 3,
       "pos": [
         0.0,
-        1.12,
-        0.0
+        0.0425,
+        0.0064
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          4.0
-        ]
-      }
+      "size": [
+        1.1368,
+        0.0851,
+        0.064
+      ]
     }
   ],
-  "notes": "Full-height stair-landing CNC floral MDF partition in slim teak frame."
+  "notes": "Full-height stair-landing CNC floral MDF partition in slim teak frame. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

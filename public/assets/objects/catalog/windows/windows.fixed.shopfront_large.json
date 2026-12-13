@@ -20,27 +20,39 @@
       "tex": "windows/aluminum_anodized_a",
       "color": "#b8c0c6",
       "roughness": 0.36,
-      "metalness": 0.78
+      "metalness": 0.44
     },
     {
       "tex": "windows/aluminum_anodized_a",
       "color": "#a2aab0",
       "roughness": 0.38,
-      "metalness": 0.76
+      "metalness": 0.44
     },
     {
-      "color": "#c2dce2",
-      "roughness": 0.09,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -50,7 +62,9 @@
         "#b8c0c6",
         "#a2aab0",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -59,7 +73,9 @@
         "#777e84",
         "#777e86",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -68,7 +84,9 @@
         "#927a5a",
         "#90785a",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -77,7 +95,9 @@
         "#e6e4de",
         "#d8d5ce",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -178,6 +198,48 @@
         -0.049
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0326,
+        0.013
+      ],
+      "size": [
+        2.1658,
+        0.0652,
+        0.0936
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.1105,
+        0.8326,
+        0.0338
+      ],
+      "size": [
+        0.0398,
+        0.1358,
+        0.0182
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.1105,
+        0.8326,
+        0.0338
+      ],
+      "size": [
+        0.0398,
+        0.1358,
+        0.0182
+      ]
     }
   ],
   "lod1": [
@@ -240,73 +302,49 @@
     },
     {
       "op": "box",
-      "size": [
-        0.028,
-        1.424,
-        0.0605
-      ],
+      "mat": 4,
       "pos": [
         0.0,
-        1.04,
-        0.008
+        0.0326,
+        0.013
       ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
       "size": [
-        2.104,
-        1.424
-      ],
-      "pos": [
-        0.0,
-        1.04,
-        0.012
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        2.104,
-        1.424
-      ],
-      "pos": [
-        0.0,
-        1.04,
-        -0.049
-      ],
-      "mat": 3
+        2.1658,
+        0.0652,
+        0.0936
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        2.2,
+        0.048,
         1.8,
         0.11
       ],
       "pos": [
-        0.0,
+        -1.076,
         0.9,
-        -0.005
+        0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         2.104,
-        1.424
+        0.28,
+        0.0935
       ],
       "pos": [
         0.0,
-        1.04,
-        0.057
+        0.188,
+        0.0
       ],
-      "mat": 2
+      "mat": 1
     }
   ],
-  "notes": "Large 2.2x1.8m bazaar shopfront fixed glass display window with lower aluminum kickplate and center mullion."
+  "notes": "Large 2.2x1.8m bazaar shopfront fixed glass display window with lower aluminum kickplate and center mullion. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

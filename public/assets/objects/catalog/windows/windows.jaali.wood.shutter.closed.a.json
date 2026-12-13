@@ -25,14 +25,15 @@
     },
     {
       "tex": "windows/jaali_wood_jali_cutout",
-      "color": "#ab7f5d",
+      "color": "#be9c82",
       "roughness": 0.8,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#15110e",
+      "color": "#66594f",
       "roughness": 1.0,
       "metalness": 0.0
     },
@@ -46,7 +47,13 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#8a8480",
       "roughness": 0.55,
-      "metalness": 0.62
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -57,7 +64,8 @@
         "#996f4f",
         null,
         "#9c7052",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -67,7 +75,8 @@
         "#9b6f55",
         null,
         "#9d7055",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +86,8 @@
         "#b88c5e",
         null,
         "#9b7047",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -87,7 +97,8 @@
         "#91725d",
         null,
         "#93725d",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     }
   ],
@@ -353,6 +364,76 @@
         0.055
       ],
       "mat": 4
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0278,
+        0.0144
+      ],
+      "size": [
+        1.2152,
+        0.0555,
+        0.144
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.5332,
+        0.1168,
+        0.0396
+      ],
+      "size": [
+        0.0744,
+        0.0803,
+        0.0396
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.5332,
+        1.3432,
+        0.0396
+      ],
+      "size": [
+        0.0744,
+        0.0803,
+        0.0396
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.5332,
+        0.1168,
+        0.0396
+      ],
+      "size": [
+        0.0744,
+        0.0803,
+        0.0396
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.5332,
+        1.3432,
+        0.0396
+      ],
+      "size": [
+        0.0744,
+        0.0803,
+        0.0396
+      ]
     }
   ],
   "lod1": [
@@ -390,12 +471,12 @@
       "size": [
         1.24,
         0.085,
-        0.14
+        0.15
       ],
       "pos": [
         0.0,
         0.0425,
-        0.0
+        0.01
       ],
       "mat": 0
     },
@@ -415,35 +496,86 @@
     {
       "op": "box",
       "size": [
-        0.04,
+        0.055,
         1.23,
-        0.04
+        0.038
       ],
       "pos": [
-        0.0,
+        -0.0325,
         0.73,
-        0.025
+        0.02
       ],
       "mat": 3
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.99,
-        1.19
+        0.055,
+        1.23,
+        0.038
+      ],
+      "pos": [
+        -0.4825,
+        0.73,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.23,
+        0.038
+      ],
+      "pos": [
+        0.0325,
+        0.73,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.23,
+        0.038
+      ],
+      "pos": [
+        0.4825,
+        0.73,
+        0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.23,
+        0.045
       ],
       "pos": [
         0.0,
         0.73,
-        0.02
+        0.03
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          2.0
-        ]
-      }
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0278,
+        0.0144
+      ],
+      "size": [
+        1.2152,
+        0.0555,
+        0.144
+      ]
     }
   ],
   "lod2": [
@@ -467,7 +599,7 @@
       "size": [
         1.24,
         0.085,
-        0.12
+        0.14
       ],
       "pos": [
         0.0,
@@ -481,47 +613,29 @@
       "size": [
         1.24,
         0.085,
-        0.12
+        0.15
       ],
       "pos": [
         0.0,
         0.0425,
-        0.0
+        0.01
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.03,
-        1.25
-      ],
+      "op": "box",
+      "mat": 5,
       "pos": [
         0.0,
-        0.73,
-        0.02
+        0.0278,
+        0.0144
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          2.0
-        ]
-      }
-    },
-    {
-      "op": "plane",
       "size": [
-        1.03,
-        1.25
-      ],
-      "pos": [
-        0.0,
-        0.73,
-        -0.05
-      ],
-      "mat": 2
+        1.2152,
+        0.0555,
+        0.144
+      ]
     }
   ],
-  "notes": "Pair of closed openable teak wooden jaali shutters in heavy chowkhat frame with central astragal and iron latch."
+  "notes": "Pair of closed openable teak wooden jaali shutters in heavy chowkhat frame with central astragal and iron latch. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

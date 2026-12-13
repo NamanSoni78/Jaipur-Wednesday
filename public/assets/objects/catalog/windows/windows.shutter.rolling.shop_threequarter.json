@@ -23,21 +23,33 @@
   "materials": [
     {
       "tex": "windows/rolling_shutter_slats_a",
-      "color": "#76828a",
+      "color": "#798186",
       "roughness": 0.54,
-      "metalness": 0.68
+      "metalness": 0.44
     },
     {
       "tex": "windows/metal_painted_worn_a",
       "color": "#7c8891",
       "roughness": 0.56,
-      "metalness": 0.68
+      "metalness": 0.44
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#7d868f",
       "roughness": 0.48,
-      "metalness": 0.62
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#646c74",
+      "roughness": 0.44,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#cfa658",
+      "roughness": 0.34,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -46,7 +58,9 @@
       "partColors": [
         "#76828a",
         "#717d86",
-        "#757e86"
+        "#757e86",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -54,7 +68,9 @@
       "partColors": [
         "#5283b1",
         "#5383b1",
-        "#698097"
+        "#698097",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -62,7 +78,9 @@
       "partColors": [
         "#c77a88",
         "#b16b78",
-        "#9d737b"
+        "#9d737b",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -70,7 +88,9 @@
       "partColors": [
         "#508a6d",
         "#528a6e",
-        "#618674"
+        "#618674",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -78,7 +98,9 @@
       "partColors": [
         "#c99438",
         "#ab7d2d",
-        "#917a58"
+        "#917a58",
+        "#646c74",
+        "#cfa658"
       ]
     }
   ],
@@ -233,6 +255,90 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.902,
+        0.539,
+        0.068
+      ],
+      "size": [
+        0.264,
+        0.0686,
+        0.034
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.902,
+        1.911,
+        0.068
+      ],
+      "size": [
+        0.264,
+        0.0686,
+        0.034
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.902,
+        0.539,
+        0.068
+      ],
+      "size": [
+        0.264,
+        0.0686,
+        0.034
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.902,
+        1.911,
+        0.068
+      ],
+      "size": [
+        0.264,
+        0.0686,
+        0.034
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.176,
+        0.0816
+      ],
+      "size": [
+        0.088,
+        0.245,
+        0.0408
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        2.3643,
+        0.034
+      ],
+      "size": [
+        2.134,
+        0.0858,
+        0.1768
+      ]
     }
   ],
   "lod1": [
@@ -253,21 +359,6 @@
     {
       "op": "box",
       "size": [
-        0.08,
-        2.11,
-        0.075
-      ],
-      "pos": [
-        -1.06,
-        1.055,
-        -0.105
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
         2.06,
         0.5464,
         0.026
@@ -287,17 +378,17 @@
     },
     {
       "op": "box",
-      "size": [
-        2.08,
-        0.042,
-        0.056
-      ],
+      "mat": 3,
       "pos": [
         0.0,
-        1.5876,
-        -0.091
+        2.3643,
+        0.034
       ],
-      "mat": 2
+      "size": [
+        2.134,
+        0.0858,
+        0.1768
+      ]
     }
   ],
   "lod2": [
@@ -314,42 +405,7 @@
         0.0
       ],
       "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.08,
-        2.11,
-        0.075
-      ],
-      "pos": [
-        -1.06,
-        1.055,
-        -0.105
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        2.06,
-        0.5464,
-        0.026
-      ],
-      "pos": [
-        0.0,
-        1.8768,
-        -0.105
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2.5,
-          1.9
-        ]
-      }
     }
   ],
-  "notes": "Standard 2.2m shop rolling shutter raised 3/4 open for active business hours, with corrugated valance below the hood box."
+  "notes": "Standard 2.2m shop rolling shutter raised 3/4 open for active business hours, with corrugated valance below the hood box. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

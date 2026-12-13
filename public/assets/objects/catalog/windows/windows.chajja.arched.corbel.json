@@ -34,6 +34,12 @@
       "color": "#cfa97e",
       "roughness": 0.85,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#dca97e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -42,7 +48,8 @@
       "partColors": [
         "#d98290",
         "#f0e8da",
-        "#cfa97e"
+        "#cfa97e",
+        "#dca97e"
       ]
     },
     {
@@ -50,7 +57,8 @@
       "partColors": [
         "#dc7c73",
         "#ede2d2",
-        "#bf946a"
+        "#bf946a",
+        "#dca97e"
       ]
     },
     {
@@ -58,7 +66,8 @@
       "partColors": [
         "#cfa05c",
         "#f2e8d4",
-        "#b88a48"
+        "#b88a48",
+        "#dca97e"
       ]
     },
     {
@@ -66,7 +75,8 @@
       "partColors": [
         "#e6ded0",
         "#f6f2e8",
-        "#c8bea8"
+        "#c8bea8",
+        "#dca97e"
       ]
     }
   ],
@@ -298,6 +308,104 @@
         0.275
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.6,
+        0.2592,
+        0.0
+      ],
+      "size": [
+        0.06,
+        0.0672,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.3,
+        0.2592,
+        0.0
+      ],
+      "size": [
+        0.06,
+        0.0672,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.2592,
+        0.0
+      ],
+      "size": [
+        0.06,
+        0.0672,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.3,
+        0.2592,
+        0.0
+      ],
+      "size": [
+        0.06,
+        0.0672,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.6,
+        0.2592,
+        0.0
+      ],
+      "size": [
+        0.06,
+        0.0672,
+        0.5208
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.2304,
+        0.2728
+      ],
+      "size": [
+        1.47,
+        0.0672,
+        0.0496
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.3552,
+        -0.2728
+      ],
+      "size": [
+        1.47,
+        0.1344,
+        0.0496
+      ]
     }
   ],
   "lod1": [
@@ -356,6 +464,34 @@
         -0.24
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.2304,
+        0.2728
+      ],
+      "size": [
+        1.47,
+        0.0672,
+        0.0496
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.3552,
+        -0.2728
+      ],
+      "size": [
+        1.47,
+        0.1344,
+        0.0496
+      ]
     }
   ],
   "lod2": [
@@ -402,5 +538,5 @@
       "mat": 2
     }
   ],
-  "notes": "Deep flat-topped Jaipur heritage chajja supported on sweeping concave arched side corbels with white chuna crown moulding."
+  "notes": "Deep flat-topped Jaipur heritage chajja supported on sweeping concave arched side corbels with white chuna crown moulding. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

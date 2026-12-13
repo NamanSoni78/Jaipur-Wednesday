@@ -30,18 +30,30 @@
       "metalness": 0.0
     },
     {
-      "color": "#c2dce2",
-      "roughness": 0.09,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -51,7 +63,9 @@
         "#9e6f4c",
         "#9d6f4b",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -60,7 +74,9 @@
         "#a06f52",
         "#9e6f51",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -69,7 +85,9 @@
         "#e2dcd0",
         "#ede8dc",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -78,7 +96,9 @@
         "#578262",
         "#558260",
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -207,6 +227,48 @@
         -0.059
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0344,
+        0.015
+      ],
+      "size": [
+        2.3618,
+        0.0688,
+        0.108
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.1205,
+        0.8786,
+        0.039
+      ],
+      "size": [
+        0.0434,
+        0.1432,
+        0.021
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.1205,
+        0.8786,
+        0.039
+      ],
+      "size": [
+        0.0434,
+        0.1432,
+        0.021
+      ]
     }
   ],
   "lod1": [
@@ -269,101 +331,77 @@
     },
     {
       "op": "box",
-      "size": [
-        0.028,
-        1.5,
-        0.0715
-      ],
-      "pos": [
-        -0.38,
-        1.09,
-        0.008
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.028,
-        1.5,
-        0.0715
-      ],
-      "pos": [
-        0.38,
-        1.09,
-        0.008
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        2.28,
-        0.026,
-        0.0715
-      ],
+      "mat": 4,
       "pos": [
         0.0,
-        1.09,
-        0.008
+        0.0344,
+        0.015
       ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
       "size": [
-        2.28,
-        1.5
-      ],
-      "pos": [
-        0.0,
-        1.09,
-        0.012
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        2.28,
-        1.5
-      ],
-      "pos": [
-        0.0,
-        1.09,
-        -0.059
-      ],
-      "mat": 3
+        2.3618,
+        0.0688,
+        0.108
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        2.4,
+        0.06,
         1.9,
         0.13
       ],
       "pos": [
-        0.0,
+        -1.17,
         0.95,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.28,
+        0.06,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.87,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         2.28,
-        1.5
+        0.06,
+        0.13
       ],
       "pos": [
         0.0,
-        1.09,
-        0.067
+        0.03,
+        0.0
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        2.28,
+        0.28,
+        0.1105
+      ],
+      "pos": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Traditional Johari/Bapu Bazaar 3-bay mullioned teak shopfront display window with wooden plinth."
+  "notes": "Traditional Johari/Bapu Bazaar 3-bay mullioned teak shopfront display window with wooden plinth. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

@@ -25,21 +25,34 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#8c949a",
       "roughness": 0.5,
-      "metalness": 0.72
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_collapsible_gate_cutout",
       "color": "#7e868d",
       "roughness": 0.52,
-      "metalness": 0.72,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#7e868e",
       "roughness": 0.45,
-      "metalness": 0.62
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#646c74",
+      "roughness": 0.44,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#cfa658",
+      "roughness": 0.34,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -48,7 +61,9 @@
       "partColors": [
         "#8c949a",
         "#767e85",
-        "#757d85"
+        "#757d85",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -56,7 +71,9 @@
       "partColors": [
         "#767e88",
         "#777e88",
-        "#767d84"
+        "#767d84",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -64,7 +81,9 @@
       "partColors": [
         "#448a91",
         "#468a90",
-        "#737e84"
+        "#737e84",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -72,7 +91,9 @@
       "partColors": [
         "#cc685b",
         "#cb695b",
-        "#99766d"
+        "#99766d",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -80,7 +101,9 @@
       "partColors": [
         "#528a6b",
         "#528b6b",
-        "#747f78"
+        "#747f78",
+        "#646c74",
+        "#cfa658"
       ]
     }
   ],
@@ -216,6 +239,90 @@
         0.024
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.369,
+        0.286,
+        0.02
+      ],
+      "size": [
+        0.108,
+        0.0364,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.369,
+        1.014,
+        0.02
+      ],
+      "size": [
+        0.108,
+        0.0364,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.369,
+        0.286,
+        0.02
+      ],
+      "size": [
+        0.108,
+        0.0364,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.369,
+        1.014,
+        0.02
+      ],
+      "size": [
+        0.108,
+        0.0364,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.624,
+        0.024
+      ],
+      "size": [
+        0.036,
+        0.13,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        1.2545,
+        0.01
+      ],
+      "size": [
+        0.873,
+        0.0455,
+        0.052
+      ]
     }
   ],
   "lod1": [
@@ -284,6 +391,48 @@
     {
       "op": "box",
       "size": [
+        0.018,
+        1.212,
+        0.026
+      ],
+      "pos": [
+        -0.204,
+        0.65,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.212,
+        0.026
+      ],
+      "pos": [
+        0.0,
+        0.65,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        1.212,
+        0.026
+      ],
+      "pos": [
+        0.204,
+        0.65,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.065,
         0.22,
         0.038
@@ -294,6 +443,20 @@
         0.01
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        1.2545,
+        0.01
+      ],
+      "size": [
+        0.873,
+        0.0455,
+        0.052
+      ]
     }
   ],
   "lod2": [
@@ -341,24 +504,19 @@
       "mirror": "x"
     },
     {
-      "op": "plane",
-      "size": [
-        0.816,
-        1.212
-      ],
+      "op": "box",
+      "mat": 3,
       "pos": [
         0.0,
-        0.65,
-        0.0
+        1.2545,
+        0.01
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2,
-          3
-        ]
-      }
+      "size": [
+        0.873,
+        0.0455,
+        0.052
+      ]
     }
   ],
-  "notes": "Compact 0.9m narrow corridor/stairwell collapsible scissor-lattice MS gate with channel tracks and lock plate."
+  "notes": "Compact 0.9m narrow corridor/stairwell collapsible scissor-lattice MS gate with channel tracks and lock plate. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

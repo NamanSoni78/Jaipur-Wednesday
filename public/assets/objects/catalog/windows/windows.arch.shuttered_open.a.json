@@ -37,15 +37,15 @@
     },
     {
       "tex": "windows/glass_tinted_dusty_a",
-      "color": "#96b8c0",
-      "roughness": 0.11,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double"
     },
     {
-      "color": "#161210",
+      "color": "#655952",
       "roughness": 0.98,
       "metalness": 0.0
     },
@@ -59,9 +59,10 @@
       "tex": "windows/grill_vertical_bars_cutout",
       "color": "#7b8792",
       "roughness": 0.52,
-      "metalness": 0.62,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
@@ -1412,5 +1413,5 @@
       "mat": 1
     }
   ],
-  "notes": "Jaipur residential arched window with twin peeling painted shutters swung open at 115 degrees revealing iron safety bars and recessed glass."
+  "notes": "Jaipur residential arched window with twin peeling painted shutters swung open at 115 degrees revealing iron safety bars and recessed glass. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

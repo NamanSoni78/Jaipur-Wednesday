@@ -26,7 +26,7 @@
       "tex": "samples/rust_metal_a",
       "color": "#a97e67",
       "roughness": 0.58,
-      "metalness": 0.55
+      "metalness": 0.44
     },
     {
       "color": "#c59b7a",
@@ -37,10 +37,23 @@
     {
       "tex": "windows/planter_foliage_cutout",
       "color": "#ffffff",
-      "roughness": 0.82,
+      "roughness": 0.65,
       "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
+      "alphaTest": 0.45,
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/terracotta_pot_a",
+      "color": "#583d28",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_pink_jaipur_a",
+      "color": "#dc8a72",
+      "roughness": 0.76,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -50,7 +63,9 @@
         "#507e8c",
         "#9f755f",
         null,
-        "#e4f0d8"
+        "#e4f0d8",
+        "#583d28",
+        "#dc8a72"
       ]
     },
     {
@@ -59,7 +74,9 @@
         "#c89a44",
         "#9f755f",
         null,
-        "#ddeacc"
+        "#ddeacc",
+        "#583d28",
+        "#dc8a72"
       ]
     },
     {
@@ -68,7 +85,9 @@
         "#cf7a88",
         "#9f755f",
         null,
-        "#e8f4dc"
+        "#e8f4dc",
+        "#583d28",
+        "#dc8a72"
       ]
     },
     {
@@ -77,7 +96,9 @@
         "#5b7ba1",
         "#9e7560",
         null,
-        "#e0ecd4"
+        "#e0ecd4",
+        "#583d28",
+        "#dc8a72"
       ]
     }
   ],
@@ -315,154 +336,205 @@
         115.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.2116,
+        0.0
+      ],
+      "size": [
+        0.9212,
+        0.0414,
+        0.2688
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.1904,
+        0.0
+      ],
+      "size": [
+        0.8084,
+        0.0368,
+        0.2184
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        -0.3102,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "size": [
+        0.3196,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        -0.3102,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        0.3196,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        -0.3102,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        72.0,
+        0.0
+      ],
+      "size": [
+        0.3196,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "size": [
+        0.3196,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        0.3196,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        72.0,
+        0.0
+      ],
+      "size": [
+        0.3196,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.3102,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "size": [
+        0.3196,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.3102,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        0.3196,
+        0.2576
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.3102,
+        0.3198,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        72.0,
+        0.0
+      ],
+      "size": [
+        0.3196,
+        0.2576
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.9,
-        0.19,
-        0.25
-      ],
-      "pos": [
-        0.0,
-        0.105,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.035,
-        0.19,
-        0.255
-      ],
-      "pos": [
-        -0.43,
-        0.105,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.27,
-        0.25
-      ],
-      "pos": [
-        -0.26,
-        0.325,
-        0.0
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.27,
-        0.25
-      ],
-      "pos": [
-        -0.26,
-        0.325,
-        0.0
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.27,
-        0.25
-      ],
-      "pos": [
-        0.0,
-        0.325,
-        0.0
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.27,
-        0.25
-      ],
-      "pos": [
-        0.0,
-        0.325,
-        0.0
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.27,
-        0.25
-      ],
-      "pos": [
-        0.26,
-        0.325,
-        0.0
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.27,
-        0.25
-      ],
-      "pos": [
-        0.26,
-        0.325,
-        0.0
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ]
-    }
-  ],
-  "lod2": [
-    {
-      "op": "box",
-      "size": [
-        0.9,
-        0.2,
-        0.26
+        0.88,
+        0.18,
+        0.24
       ],
       "pos": [
         0.0,
@@ -472,18 +544,91 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.84,
-        0.25
+        0.92,
+        0.025,
+        0.27
       ],
       "pos": [
         0.0,
-        0.33,
+        0.2,
         0.0
       ],
-      "mat": 3
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.022,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.195,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.2116,
+        0.0
+      ],
+      "size": [
+        0.9212,
+        0.0414,
+        0.2688
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.1904,
+        0.0
+      ],
+      "size": [
+        0.8084,
+        0.0368,
+        0.2184
+      ]
     }
   ],
-  "notes": "Weathered peeling-paint wooden window planter reinforced with rusted iron corner bands and brimming with foliage."
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.18,
+        0.24
+      ],
+      "pos": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.2116,
+        0.0
+      ],
+      "size": [
+        0.9212,
+        0.0414,
+        0.2688
+      ]
+    }
+  ],
+  "notes": "Weathered peeling-paint wooden window planter reinforced with rusted iron corner bands and brimming with foliage. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

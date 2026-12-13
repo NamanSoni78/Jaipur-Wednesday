@@ -23,21 +23,33 @@
   "materials": [
     {
       "tex": "windows/rolling_shutter_slats_a",
-      "color": "#76828a",
+      "color": "#798186",
       "roughness": 0.54,
-      "metalness": 0.68
+      "metalness": 0.44
     },
     {
       "tex": "windows/metal_painted_worn_a",
       "color": "#7c8891",
       "roughness": 0.56,
-      "metalness": 0.68
+      "metalness": 0.44
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#7d868f",
       "roughness": 0.48,
-      "metalness": 0.62
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#646c74",
+      "roughness": 0.44,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#cfa658",
+      "roughness": 0.34,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -46,7 +58,9 @@
       "partColors": [
         "#76828a",
         "#717d86",
-        "#757e86"
+        "#757e86",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -54,7 +68,9 @@
       "partColors": [
         "#5283b1",
         "#5383b1",
-        "#698097"
+        "#698097",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -62,7 +78,9 @@
       "partColors": [
         "#c77a88",
         "#b16b78",
-        "#9d737b"
+        "#9d737b",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -70,7 +88,9 @@
       "partColors": [
         "#508a6d",
         "#528a6e",
-        "#618674"
+        "#618674",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -78,7 +98,9 @@
       "partColors": [
         "#c99438",
         "#ab7d2d",
-        "#917a58"
+        "#917a58",
+        "#646c74",
+        "#cfa658"
       ]
     }
   ],
@@ -248,6 +270,90 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -1.312,
+        0.605,
+        0.076
+      ],
+      "size": [
+        0.384,
+        0.077,
+        0.038
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -1.312,
+        2.145,
+        0.076
+      ],
+      "size": [
+        0.384,
+        0.077,
+        0.038
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        1.312,
+        0.605,
+        0.076
+      ],
+      "size": [
+        0.384,
+        0.077,
+        0.038
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        1.312,
+        2.145,
+        0.076
+      ],
+      "size": [
+        0.384,
+        0.077,
+        0.038
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.32,
+        0.0912
+      ],
+      "size": [
+        0.128,
+        0.275,
+        0.0456
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        2.6538,
+        0.038
+      ],
+      "size": [
+        3.104,
+        0.0963,
+        0.1976
+      ]
     }
   ],
   "lod1": [
@@ -268,21 +374,6 @@
     {
       "op": "box",
       "size": [
-        0.08,
-        2.37,
-        0.075
-      ],
-      "pos": [
-        -1.56,
-        1.185,
-        -0.125
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
         3.06,
         0.5614,
         0.026
@@ -302,17 +393,17 @@
     },
     {
       "op": "box",
-      "size": [
-        3.08,
-        0.042,
-        0.056
-      ],
+      "mat": 3,
       "pos": [
         0.0,
-        1.8326,
-        -0.111
+        2.6538,
+        0.038
       ],
-      "mat": 2
+      "size": [
+        3.104,
+        0.0963,
+        0.1976
+      ]
     }
   ],
   "lod2": [
@@ -329,42 +420,7 @@
         0.0
       ],
       "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.08,
-        2.37,
-        0.075
-      ],
-      "pos": [
-        -1.56,
-        1.185,
-        -0.125
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        3.06,
-        0.5614,
-        0.026
-      ],
-      "pos": [
-        0.0,
-        2.1293,
-        -0.125
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3.7,
-          2.0
-        ]
-      }
     }
   ],
-  "notes": "Wide 3.2m showroom rolling shutter raised 3/4 open, showing deep sheet-metal hood, side guide rails, and 3 bottom pull handles."
+  "notes": "Wide 3.2m showroom rolling shutter raised 3/4 open, showing deep sheet-metal hood, side guide rails, and 3 bottom pull handles. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

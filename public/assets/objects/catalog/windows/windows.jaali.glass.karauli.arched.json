@@ -27,10 +27,10 @@
     {
       "tex": "windows/jaali_colored_glass_inlay_a",
       "color": "#ffffff",
-      "roughness": 0.28,
+      "roughness": 0.25,
       "metalness": 0.0,
-      "emissive": "#ffd080",
-      "emissiveIntensity": 2.35
+      "emissive": "#b8681e",
+      "emissiveIntensity": 0.45
     },
     {
       "tex": "windows/sandstone_red_a",
@@ -39,12 +39,18 @@
       "metalness": 0.0
     },
     {
-      "tex": "windows/stained_glass_multi_a",
+      "tex": "windows/jaali_colored_glass_inlay_a",
       "color": "#ffffff",
-      "roughness": 0.22,
+      "roughness": 0.25,
       "metalness": 0.0,
-      "emissive": "#ffd080",
-      "emissiveIntensity": 2.35
+      "emissive": "#b8681e",
+      "emissiveIntensity": 0.45
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -54,7 +60,8 @@
         "#cca57c",
         "#ffffff",
         "#b18a62",
-        "#ffffff"
+        "#ffffff",
+        "#d8a87e"
       ]
     },
     {
@@ -63,7 +70,8 @@
         "#d47f78",
         "#fff5f2",
         "#d57e78",
-        "#ffffff"
+        "#ffffff",
+        "#d8a87e"
       ]
     },
     {
@@ -72,7 +80,8 @@
         "#d88062",
         "#fff2e8",
         "#dc8064",
-        "#ffffff"
+        "#ffffff",
+        "#d8a87e"
       ]
     },
     {
@@ -81,7 +90,8 @@
         "#c99652",
         "#fff8ea",
         "#ba8a4d",
-        "#ffffff"
+        "#ffffff",
+        "#d8a87e"
       ]
     },
     {
@@ -90,7 +100,8 @@
         "#e4dccb",
         "#ffffff",
         "#c6bca8",
-        "#ffffff"
+        "#ffffff",
+        "#d8a87e"
       ]
     }
   ],
@@ -562,6 +573,76 @@
       "seg": 8,
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0342,
+        0.0224
+      ],
+      "size": [
+        1.3916,
+        0.0684,
+        0.224
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.6106,
+        0.144,
+        0.0616
+      ],
+      "size": [
+        0.0852,
+        0.099,
+        0.0616
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.6106,
+        1.656,
+        0.0616
+      ],
+      "size": [
+        0.0852,
+        0.099,
+        0.0616
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.6106,
+        0.144,
+        0.0616
+      ],
+      "size": [
+        0.0852,
+        0.099,
+        0.0616
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.6106,
+        1.656,
+        0.0616
+      ],
+      "size": [
+        0.0852,
+        0.099,
+        0.0616
+      ]
     }
   ],
   "lod1": [
@@ -664,6 +745,20 @@
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0342,
+        0.0224
+      ],
+      "size": [
+        1.3916,
+        0.0684,
+        0.224
+      ]
     }
   ],
   "lod2": [
@@ -723,7 +818,21 @@
         0.0056
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0342,
+        0.0224
+      ],
+      "size": [
+        1.3916,
+        0.0684,
+        0.224
+      ]
     }
   ],
-  "notes": "Karauli red sandstone cusped-arch jaali combining colored-glass inlay and stained_glass_multi_a transom with night glow."
+  "notes": "Karauli red sandstone cusped-arch jaali combining colored-glass inlay and stained_glass_multi_a transom with night glow. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

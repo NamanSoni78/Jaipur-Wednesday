@@ -32,24 +32,36 @@
       "metalness": 0.0
     },
     {
-      "color": "#cadce0",
-      "roughness": 0.1,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#c8a44e",
-      "roughness": 0.28,
-      "metalness": 0.9
+      "roughness": 0.36,
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -60,7 +72,9 @@
         "#9d6f4a",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -70,7 +84,9 @@
         "#a06f50",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -80,7 +96,9 @@
         "#b27f4c",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -90,7 +108,9 @@
         "#a68c72",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -589,6 +609,20 @@
       ],
       "mat": 4,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0362,
+        0.0878
+      ],
+      "size": [
+        1.176,
+        0.0724,
+        0.6322
+      ]
     }
   ],
   "lod1": [
@@ -624,14 +658,28 @@
     {
       "op": "box",
       "size": [
-        1.19,
+        1.02,
         0.065,
-        0.15
+        0.13
       ],
       "pos": [
         0.0,
         0.0325,
-        0.008
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.032,
+        0.165
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.012
       ],
       "mat": 0
     },
@@ -650,32 +698,6 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.0,
-        0.2458
-      ],
-      "pos": [
-        0.0,
-        1.8121,
-        0.015
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.02,
-        1.87
-      ],
-      "pos": [
-        0.0,
-        1.0,
-        -0.059
-      ],
-      "mat": 3
-    },
-    {
       "op": "box",
       "size": [
         0.036,
@@ -691,114 +713,16 @@
     },
     {
       "op": "box",
-      "size": [
-        0.046,
-        1.522,
-        0.036
-      ],
+      "mat": 5,
       "pos": [
-        -0.4932,
-        0.83,
-        0.0596
-      ],
-      "mat": 1,
-      "rot": [
         0.0,
-        -50.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
+        0.0362,
+        0.0878
+      ],
       "size": [
-        0.046,
-        1.522,
-        0.036
-      ],
-      "pos": [
-        -0.2091,
-        0.83,
-        0.3982
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        -50.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.402,
-        1.436
-      ],
-      "pos": [
-        -0.3512,
-        0.83,
-        0.2289
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        -50.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.046,
-        1.522,
-        0.036
-      ],
-      "pos": [
-        0.4915,
-        0.83,
-        0.058
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        44.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.046,
-        1.522,
-        0.036
-      ],
-      "pos": [
-        0.1735,
-        0.83,
-        0.365
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        44.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.402,
-        1.436
-      ],
-      "pos": [
-        0.3325,
-        0.83,
-        0.2115
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        44.0,
-        0.0
+        1.176,
+        0.0724,
+        0.6322
       ]
     }
   ],
@@ -806,82 +730,32 @@
     {
       "op": "box",
       "size": [
-        1.15,
+        0.065,
         2.0,
         0.13
       ],
       "pos": [
-        0.0,
+        -0.5425,
         1.0,
-        -0.005
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.0432,
-        1.53,
-        0.02
-      ],
-      "pos": [
-        0.0,
-        0.83,
-        0.065
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.492,
-        1.51,
-        0.036
-      ],
-      "pos": [
-        -0.3479,
-        0.83,
-        0.2304
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        -50.0,
         0.0
-      ]
+      ],
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "box",
-      "size": [
-        0.492,
-        1.51,
-        0.036
-      ],
+      "mat": 5,
       "pos": [
-        0.329,
-        0.83,
-        0.2129
-      ],
-      "mat": 1,
-      "rot": [
         0.0,
-        44.0,
-        0.0
+        0.0362,
+        0.0878
+      ],
+      "size": [
+        1.176,
+        0.0724,
+        0.6322
       ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.02,
-        1.87
-      ],
-      "pos": [
-        0.0,
-        1.0,
-        0.067
-      ],
-      "mat": 3
     }
   ],
-  "notes": "Tall teak veranda casement with transom and outward-open leaves (50/44 deg)."
+  "notes": "Tall teak veranda casement with transom and outward-open leaves (50/44 deg). GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

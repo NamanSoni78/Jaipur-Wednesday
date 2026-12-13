@@ -24,24 +24,36 @@
     },
     {
       "tex": "windows/glass_block_grid_a",
-      "color": "#dce4e6",
-      "roughness": 0.1,
+      "color": "#dcf2f0",
+      "roughness": 0.14,
       "metalness": 0.05,
       "transparent": true,
       "opacity": 0.86
     },
     {
       "tex": "windows/glass_frosted_reeded_a",
-      "color": "#dce4e6",
-      "roughness": 0.1,
-      "metalness": 0.0,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.34,
+      "opacity": 0.74,
       "side": "double"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#cec6b8",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a880",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -52,7 +64,9 @@
         "#b4b0a6",
         "#dce4e6",
         "#eef8fa",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     },
     {
@@ -61,7 +75,9 @@
         "#aba8a0",
         "#9ad6dc",
         "#bcecee",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     },
     {
@@ -70,7 +86,9 @@
         "#b8ae9c",
         "#e4b464",
         "#f2cf88",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     },
     {
@@ -79,7 +97,9 @@
         "#ddd5c5",
         "#d8e2e4",
         "#eef2f4",
-        null
+        null,
+        "#cec6b8",
+        "#d4a880"
       ]
     }
   ],
@@ -192,6 +212,118 @@
         -0.064
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0175,
+        0.0082
+      ],
+      "size": [
+        0.7056,
+        0.035,
+        0.1918
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.6725,
+        0.0041
+      ],
+      "size": [
+        0.7056,
+        0.035,
+        0.1836
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.1725,
+        0.0612
+      ],
+      "size": [
+        0.6336,
+        0.015,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.345,
+        0.0612
+      ],
+      "size": [
+        0.6336,
+        0.015,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.5175,
+        0.0612
+      ],
+      "size": [
+        0.6336,
+        0.015,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.1728,
+        0.345,
+        0.0612
+      ],
+      "size": [
+        0.0173,
+        0.6072,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.345,
+        0.0612
+      ],
+      "size": [
+        0.0173,
+        0.6072,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.1728,
+        0.345,
+        0.0612
+      ],
+      "size": [
+        0.0173,
+        0.6072,
+        0.0286
+      ]
     }
   ],
   "lod1": [
@@ -241,9 +373,23 @@
     {
       "op": "box",
       "size": [
+        0.71,
+        0.036,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.57,
         0.57,
-        0.08
+        0.085
       ],
       "pos": [
         0.0,
@@ -259,44 +405,61 @@
       }
     },
     {
-      "op": "plane",
-      "size": [
-        0.57,
-        0.57
-      ],
+      "op": "box",
+      "mat": 5,
       "pos": [
         0.0,
-        0.34,
-        -0.064
+        0.0175,
+        0.0082
       ],
-      "mat": 3
+      "size": [
+        0.7056,
+        0.035,
+        0.1918
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.6725,
+        0.0041
+      ],
+      "size": [
+        0.7056,
+        0.035,
+        0.1836
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.68,
+        0.055,
         0.68,
         0.14
       ],
       "pos": [
-        0.0,
+        -0.3125,
         0.34,
-        -0.005
+        0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.57,
-        0.57
+        0.57,
+        0.085
       ],
       "pos": [
         0.0,
         0.34,
-        0.072
+        -0.012
       ],
       "mat": 1,
       "uv": {
@@ -307,5 +470,5 @@
       }
     }
   ],
-  "notes": "3x3 frosted privacy glass-block panel for ground-floor bathrooms and corridors."
+  "notes": "3x3 frosted privacy glass-block panel for ground-floor bathrooms and corridors. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

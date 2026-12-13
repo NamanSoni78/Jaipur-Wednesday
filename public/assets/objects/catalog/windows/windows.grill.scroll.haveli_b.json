@@ -23,21 +23,28 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#509ba2",
       "roughness": 0.52,
-      "metalness": 0.52
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_scrollwork_b_cutout",
       "color": "#4f939a",
       "roughness": 0.55,
-      "metalness": 0.48,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/iron_rusted_grime_a",
       "color": "#81868b",
       "roughness": 0.52,
-      "metalness": 0.48
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -46,7 +53,8 @@
       "partColors": [
         "#448a91",
         "#478a91",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -54,7 +62,8 @@
       "partColors": [
         "#767e87",
         "#757e88",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -62,7 +71,8 @@
       "partColors": [
         "#528a6b",
         "#528b6b",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -70,7 +80,8 @@
       "partColors": [
         "#5981ba",
         "#5981bb",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -78,7 +89,8 @@
       "partColors": [
         "#c76e7e",
         "#ba6978",
-        "#847a7c"
+        "#847a7c",
+        "#687078"
       ]
     }
   ],
@@ -218,6 +230,62 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5336,
+        0.196,
+        -0.0192
+      ],
+      "size": [
+        0.058,
+        0.049,
+        0.072
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5336,
+        1.204,
+        -0.0192
+      ],
+      "size": [
+        0.058,
+        0.049,
+        0.072
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5336,
+        0.196,
+        -0.0192
+      ],
+      "size": [
+        0.058,
+        0.049,
+        0.072
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5336,
+        1.204,
+        -0.0192
+      ],
+      "size": [
+        0.058,
+        0.049,
+        0.072
+      ]
     }
   ],
   "lod1": [
@@ -282,18 +350,88 @@
           3
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.056,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.7,
+        0.036
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5336,
+        0.196,
+        -0.0192
+      ],
+      "size": [
+        0.058,
+        0.049,
+        0.072
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5336,
+        1.204,
+        -0.0192
+      ],
+      "size": [
+        0.058,
+        0.049,
+        0.072
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5336,
+        0.196,
+        -0.0192
+      ],
+      "size": [
+        0.058,
+        0.049,
+        0.072
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5336,
+        1.204,
+        -0.0192
+      ],
+      "size": [
+        0.058,
+        0.049,
+        0.072
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.034,
+        0.032,
         1.4,
         0.034
       ],
       "pos": [
-        -0.543,
+        -0.544,
         0.7,
         0.036
       ],
@@ -303,13 +441,13 @@
     {
       "op": "box",
       "size": [
-        1.052,
-        0.034,
+        1.056,
+        0.032,
         0.034
       ],
       "pos": [
         0.0,
-        1.383,
+        1.384,
         0.036
       ],
       "mat": 0
@@ -317,13 +455,13 @@
     {
       "op": "box",
       "size": [
-        1.052,
-        0.034,
+        1.056,
+        0.032,
         0.034
       ],
       "pos": [
         0.0,
-        0.017,
+        0.016,
         0.036
       ],
       "mat": 0
@@ -348,5 +486,5 @@
       }
     }
   ],
-  "notes": "Heritage Jaipur wrought-iron floral scrollwork grill (pattern B) with central tie-rail and forged wall holdfasts."
+  "notes": "Heritage Jaipur wrought-iron floral scrollwork grill (pattern B) with central tie-rail and forged wall holdfasts. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

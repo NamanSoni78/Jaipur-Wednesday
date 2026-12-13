@@ -33,6 +33,12 @@
       "color": "#b5aa9c",
       "roughness": 0.92,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a67e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -41,7 +47,8 @@
       "partColors": [
         "#f2eee6",
         "#d8d0c4",
-        "#b5aa9c"
+        "#b5aa9c",
+        "#d4a67e"
       ]
     },
     {
@@ -49,7 +56,8 @@
       "partColors": [
         "#e8dec8",
         "#cfc4ae",
-        "#a89c88"
+        "#a89c88",
+        "#d4a67e"
       ]
     },
     {
@@ -57,7 +65,8 @@
       "partColors": [
         "#ebd8d6",
         "#d2bcb8",
-        "#b09692"
+        "#b09692",
+        "#d4a67e"
       ]
     },
     {
@@ -65,7 +74,8 @@
       "partColors": [
         "#ded5c0",
         "#c2b8a2",
-        "#968c78"
+        "#968c78",
+        "#d4a67e"
       ]
     }
   ],
@@ -160,6 +170,104 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.324,
+        0.0224,
+        -0.0192
+      ],
+      "size": [
+        0.072,
+        0.0416,
+        0.1728
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.324,
+        0.0112,
+        -0.0528
+      ],
+      "size": [
+        0.0585,
+        0.0208,
+        0.108
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.324,
+        0.0224,
+        -0.0192
+      ],
+      "size": [
+        0.072,
+        0.0416,
+        0.1728
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.324,
+        0.0112,
+        -0.0528
+      ],
+      "size": [
+        0.0585,
+        0.0208,
+        0.108
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0496,
+        0.1032
+      ],
+      "size": [
+        0.882,
+        0.018,
+        0.024
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.4095,
+        0.0624,
+        0.0
+      ],
+      "size": [
+        0.063,
+        0.0304,
+        0.2256
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.4095,
+        0.0624,
+        0.0
+      ],
+      "size": [
+        0.063,
+        0.0304,
+        0.2256
+      ]
     }
   ],
   "lod1": [
@@ -182,59 +290,65 @@
       "size": [
         0.9,
         0.04,
-        0.22
+        0.2
       ],
       "pos": [
         0.0,
         0.045,
-        0.01
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.86,
-        0.015,
-        0.03
+        0.02,
+        0.02,
+        0.9
       ],
       "pos": [
         0.0,
-        0.0725,
-        -0.095
+        0.045,
+        0.1
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.9,
-        0.055,
-        0.22
-      ],
-      "pos": [
-        0.0,
-        0.04,
-        0.0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
         0.86,
-        0.02,
+        0.025,
         0.16
       ],
       "pos": [
         0.0,
-        0.01,
+        0.0125,
         -0.02
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.04,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.0
+      ],
+      "mat": 0
     }
   ],
-  "notes": "Narrow 0.9m Makrana marble sill with bullnose front lip, underside drip groove, and mortar bed. Common on Jaipur bathroom and stair windows."
+  "notes": "Narrow 0.9m Makrana marble sill with bullnose front lip, underside drip groove, and mortar bed. Common on Jaipur bathroom and stair windows. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

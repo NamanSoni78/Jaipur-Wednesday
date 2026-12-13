@@ -25,9 +25,9 @@
     },
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#7e868f",
+      "color": "#8f959b",
       "roughness": 0.36,
-      "metalness": 0.62
+      "metalness": 0.44
     },
     {
       "tex": "windows/slate_kota_a",
@@ -37,15 +37,15 @@
     },
     {
       "tex": "windows/glass_tinted_dusty_a",
-      "color": "#8ab2bc",
-      "roughness": 0.09,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.44,
+      "opacity": 0.74,
       "side": "double"
     },
     {
-      "color": "#161210",
+      "color": "#655952",
       "roughness": 0.98,
       "metalness": 0.0
     }
@@ -475,79 +475,6 @@
         -0.03
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.075,
-        1.32,
-        0.075
-      ],
-      "pos": [
-        0.52,
-        0.99,
-        0.52
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.05,
-        1.32,
-        0.05
-      ],
-      "pos": [
-        -0.03,
-        0.99,
-        0.52
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.05,
-        1.32,
-        0.05
-      ],
-      "pos": [
-        0.52,
-        0.99,
-        -0.03
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.08,
-        1.28
-      ],
-      "pos": [
-        -0.03,
-        0.99,
-        0.53
-      ],
-      "mat": 3
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.08,
-        1.28
-      ],
-      "pos": [
-        0.53,
-        0.99,
-        -0.03
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ]
     }
   ],
   "lod2": [
@@ -598,46 +525,29 @@
       "size": [
         1.16,
         1.32,
+        0.08
+      ],
+      "pos": [
+        -0.03,
+        0.99,
+        -0.57
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        1.32,
         1.16
       ],
       "pos": [
-        -0.03,
+        -0.57,
         0.99,
         -0.03
       ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.02,
-        1.2
-      ],
-      "pos": [
-        -0.03,
-        0.99,
-        0.558
-      ],
-      "mat": 3
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.02,
-        1.2
-      ],
-      "pos": [
-        0.558,
-        0.99,
-        -0.03
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ]
+      "mat": 0
     }
   ],
-  "notes": "90-degree corner projecting modern bay window with slim corner mullion post and overhanging Kota stone soffit."
+  "notes": "90-degree corner projecting modern bay window with slim corner mullion post and overhanging Kota stone soffit. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

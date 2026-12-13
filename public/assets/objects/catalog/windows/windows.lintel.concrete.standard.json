@@ -32,7 +32,13 @@
       "tex": "samples/rust_metal_a",
       "color": "#b07c60",
       "roughness": 0.58,
-      "metalness": 0.45
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_pink_jaipur_a",
+      "color": "#dc9278",
+      "roughness": 0.76,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -41,7 +47,8 @@
       "partColors": [
         "#a8a298",
         "#d2c8b6",
-        null
+        null,
+        "#dc9278"
       ]
     },
     {
@@ -49,7 +56,8 @@
       "partColors": [
         "#cfc5b2",
         "#e2dac8",
-        null
+        null,
+        "#dc9278"
       ]
     },
     {
@@ -57,7 +65,8 @@
       "partColors": [
         "#cc868f",
         "#dea0a8",
-        null
+        null,
+        "#dc9278"
       ]
     },
     {
@@ -65,7 +74,8 @@
       "partColors": [
         "#c8a664",
         "#dac086",
-        null
+        null,
+        "#dc9278"
       ]
     }
   ],
@@ -141,6 +151,118 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1566,
+        0.0096
+      ],
+      "size": [
+        1.372,
+        0.0396,
+        0.216
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.09,
+        0.096
+      ],
+      "size": [
+        0.182,
+        0.1332,
+        0.0384
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.602,
+        0.0576,
+        0.0192
+      ],
+      "size": [
+        0.14,
+        0.108,
+        0.1824
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.602,
+        0.0576,
+        0.0192
+      ],
+      "size": [
+        0.14,
+        0.108,
+        0.1824
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.448,
+        0.1188,
+        0.0912
+      ],
+      "size": [
+        0.063,
+        0.0396,
+        0.0336
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.224,
+        0.1188,
+        0.0912
+      ],
+      "size": [
+        0.063,
+        0.0396,
+        0.0336
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.224,
+        0.1188,
+        0.0912
+      ],
+      "size": [
+        0.063,
+        0.0396,
+        0.0336
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.448,
+        0.1188,
+        0.0912
+      ],
+      "size": [
+        0.063,
+        0.0396,
+        0.0336
+      ]
     }
   ],
   "lod1": [
@@ -162,13 +284,27 @@
       "op": "box",
       "size": [
         1.36,
-        0.024,
+        0.022,
         0.23
       ],
       "pos": [
         0.0,
         0.168,
         0.005
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.32,
+        0.02,
+        0.18
+      ],
+      "pos": [
+        0.0,
+        0.01,
+        -0.01
       ],
       "mat": 1
     },
@@ -186,6 +322,20 @@
       ],
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1566,
+        0.0096
+      ],
+      "size": [
+        1.372,
+        0.0396,
+        0.216
+      ]
     }
   ],
   "lod2": [
@@ -193,16 +343,30 @@
       "op": "box",
       "size": [
         1.4,
-        0.17,
-        0.22
+        0.14,
+        0.2
       ],
       "pos": [
         0.0,
         0.09,
-        0.0
+        -0.01
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1566,
+        0.0096
+      ],
+      "size": [
+        1.372,
+        0.0396,
+        0.216
+      ]
     }
   ],
-  "notes": "Exposed cast RCC concrete lintel beam with plaster drip lip, end bearing pads, and rusted formwork tie-rod patches."
+  "notes": "Exposed cast RCC concrete lintel beam with plaster drip lip, end bearing pads, and rusted formwork tie-rod patches. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

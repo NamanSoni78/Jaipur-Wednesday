@@ -32,16 +32,28 @@
     {
       "tex": "windows/stained_glass_multi_a",
       "color": "#ffffff",
-      "roughness": 0.12,
+      "roughness": 0.18,
       "metalness": 0.0,
       "transparent": true,
       "opacity": 0.8,
       "side": "double"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -51,7 +63,9 @@
         "#d6ad88",
         "#a06f4c",
         "#ffffff",
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -60,7 +74,9 @@
         "#c98366",
         "#a36e4d",
         "#fff2e8",
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -69,7 +85,9 @@
         "#d88898",
         "#9e6f52",
         "#ffeff4",
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -78,7 +96,9 @@
         "#e4ded2",
         "#9d6f51",
         "#ffffff",
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -573,6 +593,48 @@
       ],
       "bevel": false,
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.029,
+        0.033
+      ],
+      "size": [
+        1.1662,
+        0.058,
+        0.2376
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.0595,
+        0.7406,
+        0.0858
+      ],
+      "size": [
+        0.0214,
+        0.1207,
+        0.0462
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0595,
+        0.7406,
+        0.0858
+      ],
+      "size": [
+        0.0214,
+        0.1207,
+        0.0462
+      ]
     }
   ],
   "lod1": [
@@ -987,6 +1049,20 @@
       ],
       "bevel": false,
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.029,
+        0.033
+      ],
+      "size": [
+        1.1662,
+        0.058,
+        0.2376
+      ]
     }
   ],
   "lod2": [
@@ -1148,7 +1224,21 @@
       ],
       "bevel": false,
       "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.029,
+        0.033
+      ],
+      "size": [
+        1.1662,
+        0.058,
+        0.2376
+      ]
     }
   ],
-  "notes": "Red-sandstone arched-top haveli fixed window inlaid with vibrant multi-color stained glass."
+  "notes": "Red-sandstone arched-top haveli fixed window inlaid with vibrant multi-color stained glass. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

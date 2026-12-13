@@ -32,24 +32,36 @@
       "metalness": 0.0
     },
     {
-      "color": "#cadce0",
-      "roughness": 0.1,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#c8a44e",
-      "roughness": 0.28,
-      "metalness": 0.9
+      "roughness": 0.36,
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -60,7 +72,9 @@
         "#9d6f4a",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -70,7 +84,9 @@
         "#a06f50",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -80,7 +96,9 @@
         "#b27f4c",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -90,7 +108,9 @@
         "#a68c72",
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -499,6 +519,48 @@
       ],
       "mat": 4,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0362,
+        0.0204
+      ],
+      "size": [
+        1.176,
+        0.0724,
+        0.1469
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.06,
+        0.9246,
+        0.053
+      ],
+      "size": [
+        0.0216,
+        0.1507,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.06,
+        0.9246,
+        0.053
+      ],
+      "size": [
+        0.0216,
+        0.1507,
+        0.0286
+      ]
     }
   ],
   "lod1": [
@@ -534,14 +596,28 @@
     {
       "op": "box",
       "size": [
-        1.19,
+        1.02,
         0.065,
-        0.15
+        0.13
       ],
       "pos": [
         0.0,
         0.0325,
-        0.008
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.032,
+        0.165
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.012
       ],
       "mat": 0
     },
@@ -558,19 +634,6 @@
         0.0
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.0,
-        0.2458
-      ],
-      "pos": [
-        0.0,
-        1.8121,
-        0.015
-      ],
-      "mat": 2
     },
     {
       "op": "plane",
@@ -600,61 +663,176 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.02,
-        1.53
+        0.046,
+        1.43,
+        0.036
       ],
       "pos": [
-        0.0,
+        -0.485,
         0.83,
         0.042
       ],
-      "mat": 2
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.046,
+        1.43,
+        0.036
+      ],
+      "pos": [
+        -0.043,
+        0.83,
+        0.042
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.046,
+        1.43,
+        0.036
+      ],
+      "pos": [
+        0.485,
+        0.83,
+        0.042
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.046,
+        1.43,
+        0.036
+      ],
+      "pos": [
+        0.043,
+        0.83,
+        0.042
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0362,
+        0.0204
+      ],
+      "size": [
+        1.176,
+        0.0724,
+        0.1469
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.15,
+        0.065,
         2.0,
         0.13
       ],
       "pos": [
-        0.0,
+        -0.5425,
         1.0,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.065,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.9675,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.0432,
+        1.02,
+        0.065,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.0325,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.032,
+        0.165
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.02,
+        0.0585,
+        0.1196
+      ],
+      "pos": [
+        0.0,
+        1.66,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
         1.53,
-        0.02
+        0.0936
       ],
       "pos": [
         0.0,
         0.83,
-        0.065
+        -0.008
       ],
-      "mat": 1
+      "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.02,
-        1.87
-      ],
+      "op": "box",
+      "mat": 5,
       "pos": [
         0.0,
-        1.0,
-        0.069
+        0.0362,
+        0.0204
       ],
-      "mat": 2
+      "size": [
+        1.176,
+        0.0724,
+        0.1469
+      ]
     }
   ],
-  "notes": "Tall 2.0m colonial-Jaipur teak veranda casement with upper glass transom."
+  "notes": "Tall 2.0m colonial-Jaipur teak veranda casement with upper glass transom. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

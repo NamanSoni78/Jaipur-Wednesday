@@ -25,14 +25,15 @@
     },
     {
       "tex": "windows/jaali_wood_jali_cutout",
-      "color": "#ab7f5d",
+      "color": "#be9c82",
       "roughness": 0.8,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#15110e",
+      "color": "#66594f",
       "roughness": 1.0,
       "metalness": 0.0
     },
@@ -46,7 +47,13 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#8a8480",
       "roughness": 0.55,
-      "metalness": 0.62
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -57,7 +64,8 @@
         "#996f4f",
         null,
         "#9c7052",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -67,7 +75,8 @@
         "#9b6f55",
         null,
         "#9d7055",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +86,8 @@
         "#b88c5e",
         null,
         "#9b7047",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     },
     {
@@ -87,7 +97,8 @@
         "#91725d",
         null,
         "#93725d",
-        "#827c78"
+        "#827c78",
+        "#d8a87e"
       ]
     }
   ],
@@ -445,6 +456,76 @@
       ],
       "seg": 6,
       "mat": 4
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0281,
+        0.0432
+      ],
+      "size": [
+        1.2936,
+        0.0562,
+        0.432
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.5676,
+        0.1184,
+        0.1188
+      ],
+      "size": [
+        0.0792,
+        0.0814,
+        0.1188
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        -0.5676,
+        1.3616,
+        0.1188
+      ],
+      "size": [
+        0.0792,
+        0.0814,
+        0.1188
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.5676,
+        0.1184,
+        0.1188
+      ],
+      "size": [
+        0.0792,
+        0.0814,
+        0.1188
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.5676,
+        1.3616,
+        0.1188
+      ],
+      "size": [
+        0.0792,
+        0.0814,
+        0.1188
+      ]
     }
   ],
   "lod1": [
@@ -482,150 +563,27 @@
       "size": [
         1.32,
         0.085,
-        0.14
+        0.15
       ],
       "pos": [
         0.0,
         0.0425,
-        -0.2
+        -0.19
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.11,
-        1.27
-      ],
-      "pos": [
-        0.0,
-        0.74,
-        -0.25
-      ],
-      "mat": 2
-    },
-    {
       "op": "box",
-      "size": [
-        0.545,
-        0.06,
-        0.036
-      ],
+      "mat": 5,
       "pos": [
-        -0.3727,
-        1.335,
-        0.0525
-      ],
-      "mat": 3,
-      "rot": [
         0.0,
-        -48.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
+        0.0281,
+        0.0432
+      ],
       "size": [
-        0.545,
-        0.06,
-        0.036
-      ],
-      "pos": [
-        -0.3727,
-        0.145,
-        0.0525
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        -48.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.505,
-        1.17
-      ],
-      "pos": [
-        -0.3727,
-        0.74,
-        0.0525
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          1.0,
-          2.0
-        ]
-      },
-      "rot": [
-        0.0,
-        -48.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.545,
-        0.06,
-        0.036
-      ],
-      "pos": [
-        0.3345,
-        1.335,
-        0.0102
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        36.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.545,
-        0.06,
-        0.036
-      ],
-      "pos": [
-        0.3345,
-        0.145,
-        0.0102
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        36.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.505,
-        1.17
-      ],
-      "pos": [
-        0.3345,
-        0.74,
-        0.0102
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          1.0,
-          2.0
-        ]
-      },
-      "rot": [
-        0.0,
-        36.0,
-        0.0
+        1.2936,
+        0.0562,
+        0.432
       ]
     }
   ],
@@ -650,7 +608,7 @@
       "size": [
         1.32,
         0.085,
-        0.12
+        0.14
       ],
       "pos": [
         0.0,
@@ -664,47 +622,29 @@
       "size": [
         1.32,
         0.085,
-        0.12
+        0.15
       ],
       "pos": [
         0.0,
         0.0425,
-        -0.2
+        -0.19
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.11,
-        1.27
-      ],
+      "op": "box",
+      "mat": 5,
       "pos": [
         0.0,
-        0.74,
-        -0.18
+        0.0281,
+        0.0432
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          2.0
-        ]
-      }
-    },
-    {
-      "op": "plane",
       "size": [
-        1.11,
-        1.27
-      ],
-      "pos": [
-        0.0,
-        0.74,
-        -0.25
-      ],
-      "mat": 2
+        1.2936,
+        0.0562,
+        0.432
+      ]
     }
   ],
-  "notes": "Openable teak wooden jaali window shutters swung outward at asymmetric angles with iron pintle hinges."
+  "notes": "Openable teak wooden jaali window shutters swung outward at asymmetric angles with iron pintle hinges. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

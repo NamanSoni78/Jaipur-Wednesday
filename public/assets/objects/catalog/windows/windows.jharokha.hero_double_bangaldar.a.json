@@ -36,7 +36,8 @@
       "roughness": 0.85,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/marble_makrana_a",
@@ -51,7 +52,7 @@
       "metalness": 0.0
     },
     {
-      "color": "#161210",
+      "color": "#655952",
       "roughness": 0.98,
       "metalness": 0.0
     },
@@ -64,8 +65,8 @@
     {
       "tex": "windows/metal_painted_worn_a",
       "color": "#caa04a",
-      "roughness": 0.35,
-      "metalness": 0.8
+      "roughness": 0.36,
+      "metalness": 0.44
     },
     {
       "tex": "windows/terracotta_pot_a",
@@ -75,11 +76,12 @@
     },
     {
       "tex": "windows/planter_foliage_cutout",
-      "color": "#eec664",
-      "roughness": 0.85,
+      "color": "#ffffff",
+      "roughness": 0.65,
       "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
+      "alphaTest": 0.45,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
@@ -1847,5 +1849,5 @@
       "mat": 0
     }
   ],
-  "notes": "HERO justification: centerpiece 2.16m double-bay residential jharokha with curved bangaldar roof profile, Makrana marble colonnettes and turned balustrade, scrolled corbels, 8-point star jaali with mixed open/closed painted shutters, terracotta marigold pot, and brass kalash finials."
+  "notes": "HERO justification: centerpiece 2.16m double-bay residential jharokha with curved bangaldar roof profile, Makrana marble colonnettes and turned balustrade, scrolled corbels, 8-point star jaali with mixed open/closed painted shutters, terracotta marigold pot, and brass kalash finials. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

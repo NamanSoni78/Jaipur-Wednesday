@@ -29,10 +29,11 @@
       "roughness": 0.85,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#161210",
+      "color": "#655952",
       "roughness": 1.0,
       "metalness": 0.0
     },
@@ -40,6 +41,12 @@
       "tex": "windows/plaster_worn_cream_a",
       "color": "#f0e8da",
       "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -50,7 +57,8 @@
         "#d47e78",
         "#d8c3a5",
         null,
-        "#f0e8da"
+        "#f0e8da",
+        "#d8a87e"
       ]
     },
     {
@@ -59,7 +67,8 @@
         "#db7d6c",
         "#d4b898",
         null,
-        "#ece2d0"
+        "#ece2d0",
+        "#d8a87e"
       ]
     },
     {
@@ -68,7 +77,8 @@
         "#ce9358",
         "#dec59c",
         null,
-        "#f2eadc"
+        "#f2eadc",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +87,8 @@
         "#c98b8c",
         "#d6c2ae",
         null,
-        "#e8dfd2"
+        "#e8dfd2",
+        "#d8a87e"
       ]
     },
     {
@@ -86,7 +97,8 @@
         "#e2d7c2",
         "#d0be9e",
         null,
-        "#f4efe4"
+        "#f4efe4",
+        "#d8a87e"
       ]
     }
   ],
@@ -251,6 +263,76 @@
         -0.005
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.027,
+        0.0176
+      ],
+      "size": [
+        1.1956,
+        0.054,
+        0.176
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.5246,
+        0.1136,
+        0.0484
+      ],
+      "size": [
+        0.0732,
+        0.0781,
+        0.0484
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.5246,
+        1.3064,
+        0.0484
+      ],
+      "size": [
+        0.0732,
+        0.0781,
+        0.0484
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.5246,
+        0.1136,
+        0.0484
+      ],
+      "size": [
+        0.0732,
+        0.0781,
+        0.0484
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.5246,
+        1.3064,
+        0.0484
+      ],
+      "size": [
+        0.0732,
+        0.0781,
+        0.0484
+      ]
     }
   ],
   "lod1": [
@@ -312,36 +394,75 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.88,
-        1.0675
+        0.92,
+        0.05,
+        0.06
       ],
       "pos": [
         0.0,
-        0.7012,
-        -0.015
+        1.23,
+        -0.04
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          3.0
-        ]
-      }
+      "mat": 3
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.88,
-        1.0675
+        0.92,
+        0.05,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.1725,
+        -0.04
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.0275,
+        0.06
+      ],
+      "pos": [
+        -0.435,
+        0.7012,
+        -0.04
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.0275,
+        0.05
       ],
       "pos": [
         0.0,
         0.7012,
-        -0.068
+        -0.005
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.027,
+        0.0176
+      ],
+      "size": [
+        1.1956,
+        0.054,
+        0.176
+      ]
     }
   ],
   "lod2": [
@@ -349,12 +470,12 @@
       "op": "box",
       "size": [
         0.11,
-        1.31,
+        1.255,
         0.1496
       ],
       "pos": [
         -0.515,
-        0.765,
+        0.7375,
         0.0
       ],
       "mat": 0,
@@ -363,13 +484,13 @@
     {
       "op": "box",
       "size": [
-        1.22,
-        0.165,
+        1.14,
+        0.11,
         0.1496
       ],
       "pos": [
         0.0,
-        1.3375,
+        1.31,
         0.0
       ],
       "mat": 0
@@ -378,48 +499,30 @@
       "op": "box",
       "size": [
         1.22,
+        0.055,
+        0.1936
+      ],
+      "pos": [
+        0.0,
+        1.3925,
+        0.0088
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.22,
         0.075,
-        0.198
+        0.2068
       ],
       "pos": [
         0.0,
         0.11,
-        0.0
+        0.0044
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.92,
-        1.1075
-      ],
-      "pos": [
-        0.0,
-        0.7012,
-        -0.015
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          3.0
-        ]
-      }
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.92,
-        1.1075
-      ],
-      "pos": [
-        0.0,
-        0.7012,
-        -0.068
-      ],
-      "mat": 2
     }
   ],
-  "notes": "Walled-city pink plaster jaali window with trefoil cutout and central mullion."
+  "notes": "Walled-city pink plaster jaali window with trefoil cutout and central mullion. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

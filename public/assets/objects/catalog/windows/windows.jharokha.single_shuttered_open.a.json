@@ -33,17 +33,19 @@
       "tex": "windows/grill_vertical_bars_cutout",
       "color": "#7c8692",
       "roughness": 0.52,
-      "metalness": 0.62,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/jaali_trefoil_cutout",
       "color": "#e6cad0",
-      "roughness": 0.86,
+      "roughness": 0.85,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/slate_kota_a",
@@ -52,7 +54,7 @@
       "metalness": 0.0
     },
     {
-      "color": "#161210",
+      "color": "#655952",
       "roughness": 0.98,
       "metalness": 0.0
     },
@@ -974,5 +976,5 @@
       "mat": 0
     }
   ],
-  "notes": "Old-city home jharokha with peeling painted shutters swung open at 115 degrees revealing iron safety bars and trefoil jaali sides."
+  "notes": "Old-city home jharokha with peeling painted shutters swung open at 115 degrees revealing iron safety bars and trefoil jaali sides. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

@@ -29,10 +29,11 @@
       "roughness": 0.85,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#161210",
+      "color": "#655952",
       "roughness": 1.0,
       "metalness": 0.0
     },
@@ -40,6 +41,12 @@
       "tex": "windows/sandstone_jaipur_a",
       "color": "#a8825b",
       "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d8a87e",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -50,7 +57,8 @@
         "#cfa87e",
         "#dcc09a",
         null,
-        "#b08a63"
+        "#b08a63",
+        "#d8a87e"
       ]
     },
     {
@@ -59,7 +67,8 @@
         "#d48063",
         "#c57f64",
         null,
-        "#d68164"
+        "#d68164",
+        "#d8a87e"
       ]
     },
     {
@@ -68,7 +77,8 @@
         "#d68780",
         "#e3a39b",
         null,
-        "#d17f79"
+        "#d17f79",
+        "#d8a87e"
       ]
     },
     {
@@ -77,7 +87,8 @@
         "#c99654",
         "#dab074",
         null,
-        "#b98a4e"
+        "#b98a4e",
+        "#d8a87e"
       ]
     },
     {
@@ -86,7 +97,8 @@
         "#e3dac8",
         "#ece5d6",
         null,
-        "#c4b9a4"
+        "#c4b9a4",
+        "#d8a87e"
       ]
     }
   ],
@@ -558,6 +570,76 @@
       "seg": 8,
       "mat": 3,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0338,
+        0.0224
+      ],
+      "size": [
+        1.3524,
+        0.0676,
+        0.224
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.5934,
+        0.1424,
+        0.0616
+      ],
+      "size": [
+        0.0828,
+        0.0979,
+        0.0616
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.5934,
+        1.6376,
+        0.0616
+      ],
+      "size": [
+        0.0828,
+        0.0979,
+        0.0616
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.5934,
+        0.1424,
+        0.0616
+      ],
+      "size": [
+        0.0828,
+        0.0979,
+        0.0616
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.5934,
+        1.6376,
+        0.0616
+      ],
+      "size": [
+        0.0828,
+        0.0979,
+        0.0616
+      ]
     }
   ],
   "lod1": [
@@ -667,6 +749,20 @@
       "seg": 4,
       "mat": 3,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0338,
+        0.0224
+      ],
+      "size": [
+        1.3524,
+        0.0676,
+        0.224
+      ]
     }
   ],
   "lod2": [
@@ -731,7 +827,21 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0338,
+        0.0224
+      ],
+      "size": [
+        1.3524,
+        0.0676,
+        0.224
+      ]
     }
   ],
-  "notes": "Ornate cusped-arch haveli jaali with 8-point star cutout, engaged colonnettes, and angled chhajja drip eave."
+  "notes": "Ornate cusped-arch haveli jaali with 8-point star cutout, engaged colonnettes, and angled chhajja drip eave. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

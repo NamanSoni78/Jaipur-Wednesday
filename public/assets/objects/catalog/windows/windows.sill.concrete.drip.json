@@ -27,6 +27,12 @@
       "color": "#cfc6b4",
       "roughness": 0.9,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a67e",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -34,28 +40,32 @@
       "name": "raw_concrete",
       "partColors": [
         "#aba59a",
-        "#cfc6b4"
+        "#cfc6b4",
+        "#d4a67e"
       ]
     },
     {
       "name": "chuna_white",
       "partColors": [
         "#dcd6c8",
-        "#ebe5d8"
+        "#ebe5d8",
+        "#d4a67e"
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
         "#cf8d96",
-        "#df9ea8"
+        "#df9ea8",
+        "#d4a67e"
       ]
     },
     {
       "name": "dusty_ochre",
       "partColors": [
         "#c2a67a",
-        "#d4bc94"
+        "#d4bc94",
+        "#d4a67e"
       ]
     }
   ],
@@ -134,6 +144,132 @@
         0.09
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.4608,
+        0.028,
+        -0.02
+      ],
+      "size": [
+        0.1024,
+        0.052,
+        0.18
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        -0.4608,
+        0.014,
+        -0.055
+      ],
+      "size": [
+        0.0832,
+        0.026,
+        0.1125
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.028,
+        -0.02
+      ],
+      "size": [
+        0.1024,
+        0.052,
+        0.18
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.0,
+        0.014,
+        -0.055
+      ],
+      "size": [
+        0.0832,
+        0.026,
+        0.1125
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.4608,
+        0.028,
+        -0.02
+      ],
+      "size": [
+        0.1024,
+        0.052,
+        0.18
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.4608,
+        0.014,
+        -0.055
+      ],
+      "size": [
+        0.0832,
+        0.026,
+        0.1125
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.0,
+        0.062,
+        0.1075
+      ],
+      "size": [
+        1.2544,
+        0.018,
+        0.025
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.5824,
+        0.078,
+        0.0
+      ],
+      "size": [
+        0.0896,
+        0.038,
+        0.235
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.5824,
+        0.078,
+        0.0
+      ],
+      "size": [
+        0.0896,
+        0.038,
+        0.235
+      ]
     }
   ],
   "lod1": [
@@ -155,32 +291,84 @@
       "op": "box",
       "size": [
         1.28,
-        0.058,
+        0.044,
         0.23
       ],
       "pos": [
         0.0,
-        0.057,
+        0.05,
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.02,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.078,
+        0.02
+      ],
+      "mat": 0,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
+        1.22,
+        0.028,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        -0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
         1.28,
-        0.08,
+        0.044,
         0.23
       ],
       "pos": [
         0.0,
-        0.045,
+        0.05,
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.28,
+        0.02,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        0.078,
+        0.02
+      ],
+      "mat": 0,
+      "rot": [
+        5.0,
+        0.0,
+        0.0
+      ]
     }
   ],
-  "notes": "Cast RCC weathered concrete window sill with sloped wash top and underside drip throat, standard on mid-century Jaipur apartments."
+  "notes": "Cast RCC weathered concrete window sill with sloped wash top and underside drip throat, standard on mid-century Jaipur apartments. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

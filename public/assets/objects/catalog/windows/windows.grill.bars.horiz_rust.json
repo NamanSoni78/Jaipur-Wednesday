@@ -22,21 +22,28 @@
       "tex": "samples/rust_metal_a",
       "color": "#c1785a",
       "roughness": 0.84,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "samples/rust_metal_a",
       "color": "#c0785c",
       "roughness": 0.84,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_horizontal_bars_cutout",
       "color": "#c0785d",
-      "roughness": 0.85,
-      "metalness": 0.48,
+      "roughness": 0.56,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -45,7 +52,8 @@
       "partColors": [
         "#b66f52",
         "#b56f55",
-        "#9b7666"
+        "#9b7666",
+        "#687078"
       ]
     },
     {
@@ -53,7 +61,8 @@
       "partColors": [
         "#8f786c",
         "#8f796e",
-        "#8a7a72"
+        "#8a7a72",
+        "#687078"
       ]
     },
     {
@@ -61,7 +70,8 @@
       "partColors": [
         "#628284",
         "#658285",
-        "#ae7155"
+        "#ae7155",
+        "#687078"
       ]
     },
     {
@@ -69,7 +79,8 @@
       "partColors": [
         "#cf6758",
         "#ce6857",
-        "#a87261"
+        "#a87261",
+        "#687078"
       ]
     }
   ],
@@ -261,6 +272,62 @@
       ],
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.552,
+        0.1568,
+        -0.0144
+      ],
+      "size": [
+        0.06,
+        0.0392,
+        0.054
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.552,
+        0.9632,
+        -0.0144
+      ],
+      "size": [
+        0.06,
+        0.0392,
+        0.054
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.552,
+        0.1568,
+        -0.0144
+      ],
+      "size": [
+        0.06,
+        0.0392,
+        0.054
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.552,
+        0.9632,
+        -0.0144
+      ],
+      "size": [
+        0.06,
+        0.0392,
+        0.054
+      ]
     }
   ],
   "lod1": [
@@ -311,12 +378,12 @@
       "op": "box",
       "size": [
         1.1,
-        0.016,
+        0.015,
         0.015
       ],
       "pos": [
         0.0,
-        0.28,
+        0.18,
         0.028
       ],
       "mat": 1
@@ -325,7 +392,21 @@
       "op": "box",
       "size": [
         1.1,
-        0.016,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.028
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.015,
         0.015
       ],
       "pos": [
@@ -339,12 +420,26 @@
       "op": "box",
       "size": [
         1.1,
-        0.016,
+        0.015,
         0.015
       ],
       "pos": [
         0.0,
-        0.84,
+        0.76,
+        0.028
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.015,
+        0.015
+      ],
+      "pos": [
+        0.0,
+        0.94,
         0.028
       ],
       "mat": 1
@@ -369,12 +464,12 @@
     {
       "op": "box",
       "size": [
-        0.032,
+        0.03,
         1.12,
         0.03
       ],
       "pos": [
-        -0.564,
+        -0.565,
         0.56,
         0.028
       ],
@@ -384,13 +479,13 @@
     {
       "op": "box",
       "size": [
-        1.096,
-        0.032,
+        1.1,
+        0.03,
         0.03
       ],
       "pos": [
         0.0,
-        1.104,
+        1.105,
         0.028
       ],
       "mat": 0
@@ -398,36 +493,17 @@
     {
       "op": "box",
       "size": [
-        1.096,
-        0.032,
+        1.1,
+        0.03,
         0.03
       ],
       "pos": [
         0.0,
-        0.016,
+        0.015,
         0.028
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.1,
-        1.06
-      ],
-      "pos": [
-        0.0,
-        0.56,
-        0.028
-      ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          2,
-          3
-        ]
-      }
     }
   ],
-  "notes": "Aged rusted horizontal square-bar iron grill with dual vertical flat-bar stiffeners and forged masonry holdfast lugs."
+  "notes": "Aged rusted horizontal square-bar iron grill with dual vertical flat-bar stiffeners and forged masonry holdfast lugs. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

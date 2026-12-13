@@ -20,25 +20,25 @@
       "tex": "windows/aluminum_anodized_a",
       "color": "#c6ccd0",
       "roughness": 0.36,
-      "metalness": 0.78
+      "metalness": 0.44
     },
     {
       "tex": "windows/aluminum_anodized_a",
       "color": "#b0b7bc",
       "roughness": 0.38,
-      "metalness": 0.76
+      "metalness": 0.44
     },
     {
-      "color": "#b9d4da",
-      "roughness": 0.1,
-      "metalness": 0.05,
+      "color": "#cde4ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
       "transparent": true,
-      "opacity": 0.42,
+      "opacity": 0.74,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
+      "color": "#615b54",
       "roughness": 0.98,
       "metalness": 0.0
     },
@@ -46,13 +46,25 @@
       "tex": "samples/steel_brush_a",
       "color": "#7e868e",
       "roughness": 0.36,
-      "metalness": 0.62
+      "metalness": 0.44
     },
     {
       "tex": "windows/slate_kota_a",
       "color": "#7a8580",
       "roughness": 0.38,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#d4a882",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d2b062",
+      "roughness": 0.32,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -64,7 +76,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -75,7 +89,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -86,7 +102,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -97,7 +115,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     },
     {
@@ -108,7 +128,9 @@
         null,
         null,
         null,
-        null
+        null,
+        "#d4a882",
+        "#d2b062"
       ]
     }
   ],
@@ -376,6 +398,48 @@
         0.038
       ],
       "mat": 4
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.0,
+        0.0245,
+        0.024
+      ],
+      "size": [
+        1.4406,
+        0.049,
+        0.1728
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 7,
+      "pos": [
+        -0.0735,
+        0.6256,
+        0.0624
+      ],
+      "size": [
+        0.0265,
+        0.102,
+        0.0336
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 7,
+      "pos": [
+        0.0735,
+        0.6256,
+        0.0624
+      ],
+      "size": [
+        0.0265,
+        0.102,
+        0.0336
+      ]
     }
   ],
   "lod1": [
@@ -451,30 +515,17 @@
     },
     {
       "op": "box",
-      "size": [
-        0.0364,
-        1.206,
-        0.0384
-      ],
+      "mat": 6,
       "pos": [
         0.0,
-        0.695,
-        0.0
+        0.0245,
+        0.024
       ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
       "size": [
-        1.31,
-        1.206
-      ],
-      "pos": [
-        0.0,
-        0.695,
-        0.008
-      ],
-      "mat": 2
+        1.4406,
+        0.049,
+        0.1728
+      ]
     }
   ],
   "lod2": [
@@ -495,44 +546,45 @@
     {
       "op": "box",
       "size": [
-        1.4,
         1.31,
+        0.045,
         0.11
       ],
       "pos": [
         0.0,
-        0.695,
-        -0.01
+        1.3275,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.039,
-        1.22,
-        0.02
+        1.31,
+        0.045,
+        0.11
       ],
       "pos": [
         0.0,
-        0.695,
-        0.053
+        0.0625,
+        0.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.31,
-        1.22
-      ],
+      "op": "box",
+      "mat": 6,
       "pos": [
         0.0,
-        0.695,
-        0.059
+        0.0245,
+        0.024
       ],
-      "mat": 2
+      "size": [
+        1.4406,
+        0.049,
+        0.1728
+      ]
     }
   ],
-  "notes": "2-track aluminum slider seated on a protruding polished Kota stone window sill."
+  "notes": "2-track aluminum slider seated on a protruding polished Kota stone window sill. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

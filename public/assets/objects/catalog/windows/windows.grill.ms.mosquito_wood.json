@@ -28,16 +28,23 @@
     {
       "tex": "windows/grill_mosquito_mesh_cutout",
       "color": "#7f868d",
-      "roughness": 0.65,
-      "metalness": 0.48,
+      "roughness": 0.56,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#b8964c",
-      "roughness": 0.35,
-      "metalness": 0.85
+      "roughness": 0.36,
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -46,7 +53,8 @@
       "partColors": [
         "#a16e4b",
         "#767d84",
-        "#b8964c"
+        "#b8964c",
+        "#687078"
       ]
     },
     {
@@ -54,7 +62,8 @@
       "partColors": [
         "#a16f50",
         "#757d85",
-        "#b8964c"
+        "#b8964c",
+        "#687078"
       ]
     },
     {
@@ -62,7 +71,8 @@
       "partColors": [
         "#41848a",
         "#747e83",
-        "#a88844"
+        "#a88844",
+        "#687078"
       ]
     },
     {
@@ -70,7 +80,8 @@
       "partColors": [
         "#4e8566",
         "#757f77",
-        "#b8964c"
+        "#b8964c",
+        "#687078"
       ]
     }
   ],
@@ -192,6 +203,62 @@
         0.022
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5336,
+        0.1904,
+        -0.0112
+      ],
+      "size": [
+        0.058,
+        0.0476,
+        0.042
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5336,
+        1.1696,
+        -0.0112
+      ],
+      "size": [
+        0.058,
+        0.0476,
+        0.042
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5336,
+        0.1904,
+        -0.0112
+      ],
+      "size": [
+        0.058,
+        0.0476,
+        0.042
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5336,
+        1.1696,
+        -0.0112
+      ],
+      "size": [
+        0.058,
+        0.0476,
+        0.042
+      ]
     }
   ],
   "lod1": [
@@ -276,12 +343,12 @@
     {
       "op": "box",
       "size": [
-        0.05,
+        0.048,
         1.36,
-        0.044
+        0.046
       ],
       "pos": [
-        -0.555,
+        -0.556,
         0.68,
         0.0
       ],
@@ -291,13 +358,13 @@
     {
       "op": "box",
       "size": [
-        1.06,
-        0.05,
-        0.044
+        1.064,
+        0.048,
+        0.046
       ],
       "pos": [
         0.0,
-        1.335,
+        1.336,
         0.0
       ],
       "mat": 0
@@ -305,36 +372,31 @@
     {
       "op": "box",
       "size": [
-        1.06,
-        0.05,
-        0.044
+        1.064,
+        0.048,
+        0.046
       ],
       "pos": [
         0.0,
-        0.025,
+        0.024,
         0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.064,
-        1.264
+        0.034,
+        0.038
       ],
       "pos": [
         0.0,
-        0.68,
+        0.612,
         0.0
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          6,
-          7
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "Traditional weathered teak-framed wire-jali mosquito screen with brass pull handle and butt hinges."
+  "notes": "Traditional weathered teak-framed wire-jali mosquito screen with brass pull handle and butt hinges. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

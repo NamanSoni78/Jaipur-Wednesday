@@ -26,7 +26,7 @@
       "tex": "samples/rust_metal_a",
       "color": "#a47f69",
       "roughness": 0.58,
-      "metalness": 0.55
+      "metalness": 0.44
     },
     {
       "color": "#c59b7a",
@@ -37,10 +37,23 @@
     {
       "tex": "windows/planter_foliage_cutout",
       "color": "#ffffff",
-      "roughness": 0.82,
+      "roughness": 0.65,
       "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
+      "alphaTest": 0.45,
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/terracotta_pot_a",
+      "color": "#583d28",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_pink_jaipur_a",
+      "color": "#dc8a72",
+      "roughness": 0.76,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -50,7 +63,9 @@
         "#957151",
         "#9a7661",
         null,
-        "#e0ecd4"
+        "#e0ecd4",
+        "#583d28",
+        "#dc8a72"
       ]
     },
     {
@@ -59,7 +74,9 @@
         "#997152",
         "#9a7762",
         null,
-        "#d8e6c8"
+        "#d8e6c8",
+        "#583d28",
+        "#dc8a72"
       ]
     },
     {
@@ -68,7 +85,9 @@
         "#9c8062",
         "#967764",
         null,
-        "#e6f2dc"
+        "#e6f2dc",
+        "#583d28",
+        "#dc8a72"
       ]
     }
   ],
@@ -250,52 +269,267 @@
         90.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.1564,
+        0.0
+      ],
+      "size": [
+        0.8624,
+        0.0306,
+        0.2496
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.1408,
+        0.0
+      ],
+      "size": [
+        0.7568,
+        0.03,
+        0.2028
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        -0.2904,
+        0.2364,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "size": [
+        0.299,
+        0.1904
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        -0.2904,
+        0.2364,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        0.299,
+        0.1904
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        -0.2904,
+        0.2364,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        72.0,
+        0.0
+      ],
+      "size": [
+        0.299,
+        0.1904
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.2364,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "size": [
+        0.299,
+        0.1904
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.2364,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        0.299,
+        0.1904
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.2364,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        72.0,
+        0.0
+      ],
+      "size": [
+        0.299,
+        0.1904
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.2904,
+        0.2364,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        20.0,
+        0.0
+      ],
+      "size": [
+        0.299,
+        0.1904
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.2904,
+        0.2364,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        -20.0,
+        0.0
+      ],
+      "size": [
+        0.299,
+        0.1904
+      ]
+    },
+    {
+      "op": "plane",
+      "mat": 3,
+      "pos": [
+        0.2904,
+        0.2364,
+        0.0
+      ],
+      "rot": [
+        0.0,
+        72.0,
+        0.0
+      ],
+      "size": [
+        0.299,
+        0.1904
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.86,
-        0.17,
-        0.24
+        0.84,
+        0.15,
+        0.22
       ],
       "pos": [
         0.0,
-        0.09,
+        0.085,
         0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.78,
-        0.16
+        0.88,
+        0.022,
+        0.25
       ],
       "pos": [
         0.0,
-        0.25,
+        0.17,
         0.0
       ],
-      "mat": 3
+      "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.22,
-        0.16
+        0.8,
+        0.02,
+        0.18
       ],
       "pos": [
         0.0,
-        0.25,
+        0.168,
         0.0
       ],
-      "mat": 3,
-      "rot": [
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
         0.0,
-        90.0,
+        0.1564,
         0.0
+      ],
+      "size": [
+        0.8624,
+        0.0306,
+        0.2496
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.1408,
+        0.0
+      ],
+      "size": [
+        0.7568,
+        0.03,
+        0.2028
       ]
     }
   ],
@@ -303,30 +537,17 @@
     {
       "op": "box",
       "size": [
-        0.86,
-        0.17,
-        0.24
+        0.84,
+        0.15,
+        0.22
       ],
       "pos": [
         0.0,
-        0.09,
+        0.085,
         0.0
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.78,
-        0.16
-      ],
-      "pos": [
-        0.0,
-        0.25,
-        0.0
-      ],
-      "mat": 3
     }
   ],
-  "notes": "Compact weathered teak window planter with horizontal iron bands and low window herbs."
+  "notes": "Compact weathered teak window planter with horizontal iron bands and low window herbs. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

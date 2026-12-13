@@ -40,7 +40,19 @@
       "tex": "samples/rust_metal_a",
       "color": "#91837a",
       "roughness": 0.58,
-      "metalness": 0.55
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#646c74",
+      "roughness": 0.44,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#cfa658",
+      "roughness": 0.34,
+      "metalness": 0.44
     }
   ],
   "variants": [
@@ -50,7 +62,9 @@
         "#a16e4c",
         "#a06e4b",
         "#a06f4e",
-        "#7a7d81"
+        "#7a7d81",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -59,7 +73,9 @@
         "#537cac",
         "#527caa",
         "#557caa",
-        "#787e83"
+        "#787e83",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -68,7 +84,9 @@
         "#41848a",
         "#3f8489",
         "#45848a",
-        "#787e83"
+        "#787e83",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -77,7 +95,9 @@
         "#b8863c",
         "#cc994b",
         "#9b7132",
-        "#847b73"
+        "#847b73",
+        "#646c74",
+        "#cfa658"
       ]
     },
     {
@@ -86,7 +106,9 @@
         "#c47482",
         "#d68694",
         "#ad6573",
-        "#827b7e"
+        "#827b7e",
+        "#646c74",
+        "#cfa658"
       ]
     }
   ],
@@ -256,21 +278,72 @@
     },
     {
       "op": "box",
-      "size": [
-        0.08,
-        0.026,
-        0.014
-      ],
+      "mat": 4,
       "pos": [
-        0.0324,
-        0.6028,
-        0.2602
+        -0.3239,
+        0.275,
+        0.12
       ],
-      "mat": 3,
-      "rot": [
+      "size": [
+        0.0948,
+        0.035,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3239,
+        0.975,
+        0.12
+      ],
+      "size": [
+        0.0948,
+        0.035,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3239,
+        0.275,
+        0.12
+      ],
+      "size": [
+        0.0948,
+        0.035,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3239,
+        0.975,
+        0.12
+      ],
+      "size": [
+        0.0948,
+        0.035,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
         0.0,
-        -50.0,
-        0.0
+        1.2063,
+        0.06
+      ],
+      "size": [
+        0.7663,
+        0.0438,
+        0.312
       ]
     }
   ],
@@ -342,6 +415,20 @@
           2
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.2063,
+        0.06
+      ],
+      "size": [
+        0.7663,
+        0.0438,
+        0.312
+      ]
     }
   ],
   "lod2": [
@@ -384,7 +471,21 @@
           2
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.2063,
+        0.06
+      ],
+      "size": [
+        0.7663,
+        0.0438,
+        0.312
+      ]
     }
   ],
-  "notes": "Single-leaf wooden batten shutter propped half-open at 50 degrees with attached Z-brace and iron strap hinges."
+  "notes": "Single-leaf wooden batten shutter propped half-open at 50 degrees with attached Z-brace and iron strap hinges. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

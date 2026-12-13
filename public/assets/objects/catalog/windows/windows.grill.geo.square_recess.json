@@ -23,15 +23,22 @@
       "tex": "windows/iron_rusted_grime_a",
       "color": "#7e868f",
       "roughness": 0.52,
-      "metalness": 0.48
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_square_grid_cutout",
       "color": "#7d8690",
       "roughness": 0.55,
-      "metalness": 0.48,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -39,35 +46,40 @@
       "name": "jaipur_teal",
       "partColors": [
         "#448a91",
-        "#478a91"
+        "#478a91",
+        "#687078"
       ]
     },
     {
       "name": "enamel_black",
       "partColors": [
         "#757e87",
-        "#747f8a"
+        "#747f8a",
+        "#687078"
       ]
     },
     {
       "name": "heritage_green",
       "partColors": [
         "#528a6b",
-        "#538a6d"
+        "#538a6d",
+        "#687078"
       ]
     },
     {
       "name": "marigold_ochre",
       "partColors": [
         "#b87d32",
-        "#aa7530"
+        "#aa7530",
+        "#687078"
       ]
     },
     {
       "name": "chuna_cream",
       "partColors": [
         "#dcd5c5",
-        "#bfb8a8"
+        "#bfb8a8",
+        "#687078"
       ]
     }
   ],
@@ -163,6 +175,62 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        -0.4876,
+        0.168,
+        -0.0048
+      ],
+      "size": [
+        0.053,
+        0.042,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        -0.4876,
+        1.032,
+        -0.0048
+      ],
+      "size": [
+        0.053,
+        0.042,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.4876,
+        0.168,
+        -0.0048
+      ],
+      "size": [
+        0.053,
+        0.042,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.4876,
+        1.032,
+        -0.0048
+      ],
+      "size": [
+        0.053,
+        0.042,
+        0.018
+      ]
     }
   ],
   "lod1": [
@@ -233,12 +301,12 @@
     {
       "op": "box",
       "size": [
-        0.02,
+        0.018,
         1.2,
-        0.018
+        0.02
       ],
       "pos": [
-        -0.52,
+        -0.521,
         0.6,
         0.0
       ],
@@ -248,13 +316,13 @@
     {
       "op": "box",
       "size": [
-        1.02,
-        0.02,
-        0.018
+        1.024,
+        0.018,
+        0.02
       ],
       "pos": [
         0.0,
-        1.19,
+        1.191,
         0.0
       ],
       "mat": 0
@@ -262,13 +330,13 @@
     {
       "op": "box",
       "size": [
-        1.02,
-        0.02,
-        0.018
+        1.024,
+        0.018,
+        0.02
       ],
       "pos": [
         0.0,
-        0.01,
+        0.009,
         0.0
       ],
       "mat": 0
@@ -293,5 +361,5 @@
       }
     }
   ],
-  "notes": "Slim recess-mount square-grid cutout grill panel for flush placement inside window openings."
+  "notes": "Slim recess-mount square-grid cutout grill panel for flush placement inside window openings. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

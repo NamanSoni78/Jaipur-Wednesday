@@ -22,21 +22,28 @@
       "tex": "windows/metal_painted_worn_a",
       "color": "#dcd5c5",
       "roughness": 0.52,
-      "metalness": 0.65
+      "metalness": 0.44
     },
     {
       "tex": "windows/grill_mosquito_mesh_cutout",
       "color": "#7f868d",
-      "roughness": 0.62,
-      "metalness": 0.48,
+      "roughness": 0.56,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#858d94",
       "roughness": 0.42,
-      "metalness": 0.52
+      "metalness": 0.44
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#687078",
+      "roughness": 0.46,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -45,7 +52,8 @@
       "partColors": [
         "#dcd5c5",
         "#767d84",
-        "#767d83"
+        "#767d83",
+        "#687078"
       ]
     },
     {
@@ -53,7 +61,8 @@
       "partColors": [
         "#448a91",
         "#717f84",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -61,7 +70,8 @@
       "partColors": [
         "#528a6b",
         "#728078",
-        "#787d82"
+        "#787d82",
+        "#687078"
       ]
     },
     {
@@ -69,7 +79,8 @@
       "partColors": [
         "#a2745e",
         "#817c76",
-        "#817b76"
+        "#817b76",
+        "#687078"
       ]
     }
   ],
@@ -179,6 +190,62 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.6716,
+        0.1904,
+        -0.0112
+      ],
+      "size": [
+        0.073,
+        0.0476,
+        0.042
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.6716,
+        1.1696,
+        -0.0112
+      ],
+      "size": [
+        0.073,
+        0.0476,
+        0.042
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.6716,
+        0.1904,
+        -0.0112
+      ],
+      "size": [
+        0.073,
+        0.0476,
+        0.042
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.6716,
+        1.1696,
+        -0.0112
+      ],
+      "size": [
+        0.073,
+        0.0476,
+        0.042
+      ]
     }
   ],
   "lod1": [
@@ -240,20 +307,35 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.388,
-        1.288
+        0.024,
+        0.032
       ],
       "pos": [
         0.0,
         0.68,
         0.0
       ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.666,
+        1.288
+      ],
+      "pos": [
+        -0.361,
+        0.68,
+        0.0
+      ],
       "mat": 1,
+      "mirror": "x",
       "uv": {
         "scale": [
-          8,
+          4,
           7
         ]
       }
@@ -263,12 +345,12 @@
     {
       "op": "box",
       "size": [
-        0.038,
+        0.036,
         1.36,
-        0.042
+        0.044
       ],
       "pos": [
-        -0.711,
+        -0.712,
         0.68,
         0.0
       ],
@@ -278,13 +360,13 @@
     {
       "op": "box",
       "size": [
-        1.384,
-        0.038,
-        0.042
+        1.388,
+        0.036,
+        0.044
       ],
       "pos": [
         0.0,
-        1.341,
+        1.342,
         0.0
       ],
       "mat": 0
@@ -292,36 +374,31 @@
     {
       "op": "box",
       "size": [
-        1.384,
-        0.038,
-        0.042
+        1.388,
+        0.036,
+        0.044
       ],
       "pos": [
         0.0,
-        0.019,
+        0.018,
         0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.388,
-        1.288
+        0.056,
+        1.288,
+        0.038
       ],
       "pos": [
         0.0,
         0.68,
         0.0
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          8,
-          7
-        ]
-      }
+      "mat": 0
     }
   ],
-  "notes": "Twin-leaf hinged mosquito wire-mesh jali screen with center meeting stiles, mid-rails, and twin pull handles."
+  "notes": "Twin-leaf hinged mosquito wire-mesh jali screen with center meeting stiles, mid-rails, and twin pull handles. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }
