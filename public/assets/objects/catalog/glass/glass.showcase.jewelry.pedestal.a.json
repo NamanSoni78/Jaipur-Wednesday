@@ -33,15 +33,15 @@
     },
     {
       "tex": "glass/counter_velvet_a",
-      "color": "#7a1c2e",
+      "color": "#ff8fa4",
       "roughness": 0.94,
       "metalness": 0.0
     },
     {
       "tex": "glass/frame_brass_ornate_a",
-      "color": "#c9a227",
+      "color": "#edc035",
       "roughness": 0.28,
-      "metalness": 0.54
+      "metalness": 0.42
     },
     {
       "color": "#fff2cc",
@@ -49,6 +49,18 @@
       "metalness": 0.0,
       "emissive": "#ffcf78",
       "emissiveIntensity": 2.6
+    },
+    {
+      "color": "#9c2238",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f5cc58",
+      "roughness": 0.22,
+      "metalness": 0.44,
+      "emissive": "#5a3e08",
+      "emissiveIntensity": 0.18
     }
   ],
   "variants": [
@@ -57,8 +69,10 @@
       "partColors": [
         null,
         "#ebe6dc",
-        "#7a1c2e",
-        "#c9a227",
+        "#ff8fa4",
+        "#edc035",
+        null,
+        null,
         null
       ]
     },
@@ -66,9 +80,11 @@
       "name": "navy_dark",
       "partColors": [
         null,
-        "#2e3034",
-        "#1c305a",
-        "#d4b040",
+        "#7d828d",
+        "#94b7ff",
+        "#e6bf45",
+        null,
+        null,
         null
       ]
     },
@@ -77,8 +93,10 @@
       "partColors": [
         null,
         "#f0ece4",
-        "#185a3e",
-        "#c9a227",
+        "#48f2aa",
+        "#edc035",
+        null,
+        null,
         null
       ]
     }
@@ -260,6 +278,68 @@
         -0.255
       ],
       "mat": 0
+    },
+    {
+      "id": "p3_jew_riser",
+      "pos": [
+        0,
+        0.94,
+        0
+      ],
+      "size": [
+        0.26,
+        0.14,
+        0.24
+      ],
+      "mat": 5,
+      "op": "box"
+    },
+    {
+      "id": "p3_jew_bust",
+      "pos": [
+        0,
+        1.09,
+        0
+      ],
+      "mat": 5,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.065,
+        0.065,
+        0.16
+      ]
+    },
+    {
+      "id": "p3_jew_gold1",
+      "pos": [
+        0,
+        1.11,
+        0.02
+      ],
+      "mat": 6,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.072,
+        0.072,
+        0.032
+      ]
+    },
+    {
+      "id": "p3_jew_gold2",
+      "pos": [
+        0,
+        1.02,
+        0.06
+      ],
+      "size": [
+        0.1,
+        0.03,
+        0.04
+      ],
+      "mat": 6,
+      "op": "box"
     }
   ],
   "lod1": [

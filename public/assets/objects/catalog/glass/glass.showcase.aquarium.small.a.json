@@ -36,15 +36,15 @@
     },
     {
       "tex": "glass/aquarium_gravel_a",
-      "color": "#d8ccb6",
+      "color": "#ffffff",
       "roughness": 0.88,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#7e8795",
+      "color": "#d8e7ff",
       "roughness": 0.36,
-      "metalness": 0.54
+      "metalness": 0.42
     },
     {
       "color": "#d8f4ff",
@@ -52,6 +52,34 @@
       "metalness": 0.0,
       "emissive": "#88e0ff",
       "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#42c8e8",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.34,
+      "emissive": "#165872",
+      "emissiveIntensity": 0.45
+    },
+    {
+      "color": "#38b858",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff7422",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "emissive": "#ff5200",
+      "emissiveIntensity": 0.25
+    },
+    {
+      "color": "#ffd632",
+      "roughness": 0.35,
+      "metalness": 0.05,
+      "emissive": "#e8a800",
+      "emissiveIntensity": 0.22
     }
   ],
   "variants": [
@@ -61,8 +89,12 @@
         null,
         "#88d8e6",
         "#d8ccb6",
-        "#7e8795",
-        "#d8f4ff"
+        "#d8e7ff",
+        "#d8f4ff",
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -71,8 +103,12 @@
         null,
         "#94e0d8",
         "#e2d6c0",
-        "#eae6dc",
-        "#fff2d4"
+        "#f3efe4",
+        "#fff2d4",
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -80,9 +116,13 @@
       "partColors": [
         null,
         "#68c8d8",
-        "#c2b6a2",
-        "#899bae",
-        "#a8ecff"
+        "#d4c7b1",
+        "#c9e3ff",
+        "#a8ecff",
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
@@ -226,6 +266,114 @@
         -0.165
       ],
       "mat": 0
+    },
+    {
+      "id": "p3_aqua_water",
+      "pos": [
+        0,
+        0.22319999999999998,
+        0
+      ],
+      "size": [
+        0.559,
+        0.2924,
+        0.27999999999999997
+      ],
+      "mat": 5,
+      "op": "box"
+    },
+    {
+      "id": "p3_aqua_plant1",
+      "pos": [
+        -0.16770000000000002,
+        0.1688,
+        -0.05039999999999999
+      ],
+      "mat": 6,
+      "op": "cyl",
+      "seg": 6,
+      "size": [
+        0.028,
+        0.028,
+        0.19719999999999996
+      ]
+    },
+    {
+      "id": "p3_aqua_plant2",
+      "pos": [
+        0.15652000000000002,
+        0.1552,
+        -0.0392
+      ],
+      "mat": 6,
+      "op": "cyl",
+      "seg": 6,
+      "size": [
+        0.032,
+        0.032,
+        0.16999999999999998
+      ]
+    },
+    {
+      "id": "p3_aqua_plant3",
+      "pos": [
+        -0.07826000000000001,
+        0.13479999999999998,
+        0.0336
+      ],
+      "mat": 6,
+      "op": "cyl",
+      "seg": 6,
+      "size": [
+        0.022,
+        0.022,
+        0.12919999999999998
+      ]
+    },
+    {
+      "id": "p3_aqua_fish1",
+      "pos": [
+        -0.04472,
+        0.2572,
+        0.02
+      ],
+      "size": [
+        0.075,
+        0.036,
+        0.024
+      ],
+      "mat": 7,
+      "op": "box"
+    },
+    {
+      "id": "p3_aqua_fish2",
+      "pos": [
+        0.07826000000000001,
+        0.20959999999999998,
+        -0.02
+      ],
+      "size": [
+        0.068,
+        0.032,
+        0.022
+      ],
+      "mat": 8,
+      "op": "box"
+    },
+    {
+      "id": "p3_aqua_fish3",
+      "pos": [
+        0.0,
+        0.29799999999999993,
+        0.04
+      ],
+      "size": [
+        0.06,
+        0.028,
+        0.02
+      ],
+      "mat": 7,
+      "op": "box"
     }
   ],
   "lod1": [

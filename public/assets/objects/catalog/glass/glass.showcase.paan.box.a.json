@@ -27,14 +27,34 @@
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c4ccd2",
+      "color": "#e5eff6",
       "roughness": 0.22,
-      "metalness": 0.54
+      "metalness": 0.42
     },
     {
       "tex": "glass/bakery_wood_a",
-      "color": "#b88248",
+      "color": "#ffbf7b",
       "roughness": 0.56,
+      "metalness": 0.0
+    },
+    {
+      "color": "#42a848",
+      "roughness": 0.55,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8be52",
+      "roughness": 0.28,
+      "metalness": 0.42
+    },
+    {
+      "color": "#e85842",
+      "roughness": 0.4,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f2c848",
+      "roughness": 0.4,
       "metalness": 0.0
     }
   ],
@@ -43,24 +63,36 @@
       "name": "steel_wood",
       "partColors": [
         null,
-        "#c4ccd2",
-        "#b88248"
+        "#e5eff6",
+        "#ffbf7b",
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "jaipur_pink_trim",
       "partColors": [
         null,
-        "#d47c8e",
-        "#e4dcd0"
+        "#ffc3cf",
+        "#e4dcd0",
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
       "name": "teal_shop",
       "partColors": [
         null,
-        "#4e9097",
-        "#c4945c"
+        "#c1f9ff",
+        "#fac384",
+        null,
+        null,
+        null,
+        null
       ]
     }
   ],
@@ -194,6 +226,101 @@
         0
       ],
       "mat": 0
+    },
+    {
+      "id": "p3_paan_leaves",
+      "pos": [
+        -0.16,
+        0.12,
+        0.02
+      ],
+      "size": [
+        0.22,
+        0.08,
+        0.2
+      ],
+      "mat": 3,
+      "op": "box"
+    },
+    {
+      "id": "p3_paan_bowl1",
+      "pos": [
+        0.06,
+        0.11,
+        0.03
+      ],
+      "mat": 4,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.055,
+        0.055,
+        0.06
+      ]
+    },
+    {
+      "id": "p3_paan_bowl2",
+      "pos": [
+        0.2,
+        0.11,
+        0.03
+      ],
+      "mat": 4,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.055,
+        0.055,
+        0.06
+      ]
+    },
+    {
+      "id": "p3_paan_jar1",
+      "pos": [
+        -0.14,
+        0.38,
+        -0.02
+      ],
+      "mat": 5,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.045,
+        0.045,
+        0.12
+      ]
+    },
+    {
+      "id": "p3_paan_jar2",
+      "pos": [
+        0.0,
+        0.38,
+        -0.02
+      ],
+      "mat": 6,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.045,
+        0.045,
+        0.12
+      ]
+    },
+    {
+      "id": "p3_paan_jar3",
+      "pos": [
+        0.14,
+        0.38,
+        -0.02
+      ],
+      "mat": 3,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.045,
+        0.045,
+        0.12
+      ]
     }
   ],
   "lod1": [

@@ -131,3 +131,18 @@ Following owner visual feedback, a full Pass-2 polish sweep was executed across 
 - **21 Jharokha / Jaali Screens Upgraded:** Replaced oversized `samples/jaali_lattice_cutout` starbursts with fine carved Rajput octagonal sandstone jaali (`stairs_balconies/grill_jali_oct_a_cutout`).
 - **Lived-In Retail Showcases:** Populated `glass.showcase.bakery.curved.a` with 6 saffron/pistachio/rose Jaipur mithai trays on both lit decks and `glass.showcase.jewelry.counter.a` with crimson velvet risers and 22k gold accents.
 - **Ledger & Evidence Updated:** 6 new Pass-2 verification frames logged (`w5-0888.png`–`w5-0893.png`; **882 total frames**), and 4 curated showcase frames refreshed in `research/qa/part4-w5/`.
+
+---
+
+## 9. Pass-3: 128×128 High-Key Sunlit PBR Calibration & Geometry Enrichment
+
+Following a second visual quality review, a root-cause photometric audit was performed on all 60 textures and 296 recipes under ObjectLab's golden-hour lighting (no PMREM IBL environment map):
+
+- **Root Cause Fixed (Linear-Space Albedo Double-Multiplication):** In Three.js `MeshStandardMaterial` without an IBL envMap, diffuse brightness scales as `linear(material.color) × linear(texture_rgb) × (1 − metalness)`. Previously, dark sRGB textures (`frame_sheesham_a` lum=70, `almirah_steel_a` lum=111, `samples/plaster_pink_a`) multiplied by mid-dark `partColors` and high `metalness` crushed wood, steel, and Jaipur pink plaster to near-black.
+- **20 Hero & Architectural Textures Upgraded to `128×128` (4× supersampled 512→128 Lanczos, high-key sunlit albedo):**
+  - *Justification for `128×128` (`W-128` soft warnings, 0 errors):* Each upgraded texture carries fine architectural linework, carved stonework, leaded glass came, brushed steel seams, or botanical leaf/blossom detail that aliased into mud at `64×64` on 1.5–4.0 m facades and hero showcases. All 20 PNGs remain compact (`5–42 KB`, well below the 200 KB cap).
+  - `stairs_balconies` (12): `sandstone_red_a`, `sandstone_buff_a`, `brick_jali_band_a`, `concrete_worn_a`, `iron_forged_a`, `kota_stone_a`, `granite_black_a`, `marble_green_a`, `wood_teak_worn_a`, `terracotta_pot_a`, `creeper_vine_cutout`, `grill_jali_oct_a_cutout`.
+  - `glass` (8): `frame_sheesham_a`, `frame_brass_ornate_a`, `almirah_steel_a`, `stained_jaali_a`, `stained_jaali_b`, `mirror_silver_a`, `aquarium_gravel_a`, `solar_cell_a`.
+- **All 296 Recipes Photometrically Calibrated:** Swapped `42` `samples/plaster_pink_a` materials to bright `stairs_balconies/plaster_chuna_a`; capped `355` metalness values (`≤0.28` painted/forged metals, `≤0.42` bare mirrors/brass/chrome); lifted `615` base material colors and `1,977` variant `partColors` via exact linear `tex × color × (1 − metalness)` target luminance; boosted `6` stained-glass panes (`opacity ≥0.76`, warm backlit `emissiveIntensity: 0.32`).
+- **18 Sparse Recipes Geometrically Enriched:** Populated 7 additional glass showcases (`aquarium.small.a`, `aquarium.stand.a`, `bakery.countertop.a`, `jewelry.pedestal.a`, `jewelry.wall.a`, `paan.box.a`, `optician.case.a`) with 3D interior goods; added carved corbels and drip lips to 5 sparse chajjas; added inner moldings and Rajput crests to 2 sparse mirrors; added 3D magenta bougainvillea blossom clusters to 4 creeper pergolas.
+- **Vision & Ledger Verification:** Inspected 8 Pass-3 golden-hour renders (`w5-0894.png`–`w5-0901.png`; **890 total inspected frames**), re-verified `stairs_balconies.chajjas.arched.bangladar_140` after clearing an initial GPU texture-load race, and refreshed 3 curated showcase PNGs in `research/qa/part4-w5/`.

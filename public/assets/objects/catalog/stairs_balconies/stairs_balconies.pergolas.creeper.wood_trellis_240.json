@@ -18,7 +18,7 @@
   "materials": [
     {
       "tex": "stairs_balconies/wood_teak_worn_a",
-      "color": "#8e5e38",
+      "color": "#e7995b",
       "roughness": 0.78,
       "metalness": 0.0
     },
@@ -32,26 +32,40 @@
     },
     {
       "tex": "stairs_balconies/iron_forged_a",
-      "color": "#7c8591",
+      "color": "#b1becf",
       "roughness": 0.42,
-      "metalness": 0.44
+      "metalness": 0.28
+    },
+    {
+      "color": "#e84288",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff6ba6",
+      "roughness": 0.7,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "teak_bougainvillea",
       "partColors": [
-        "#8e5e38",
+        "#e7995b",
         "#ffffff",
-        "#93a0ad"
+        "#aab9c8",
+        null,
+        null
       ]
     },
     {
       "name": "dark_wood_green_vine",
       "partColors": [
-        "#623e24",
-        "#d0e8ca",
-        "#93a0ad"
+        "#f19d60",
+        "#e5ffde",
+        "#aab9c8",
+        null,
+        null
       ]
     }
   ],
@@ -207,6 +221,81 @@
           2
         ]
       }
+    },
+    {
+      "id": "p3_boug_0",
+      "pos": [
+        -0.8160000000000001,
+        2.2880000000000003,
+        0.52
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 3,
+      "op": "box"
+    },
+    {
+      "id": "p3_boug_1",
+      "pos": [
+        0.72,
+        2.2880000000000003,
+        0.48
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 4,
+      "op": "box"
+    },
+    {
+      "id": "p3_boug_2",
+      "pos": [
+        -0.528,
+        2.2880000000000003,
+        -0.48
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 3,
+      "op": "box"
+    },
+    {
+      "id": "p3_boug_3",
+      "pos": [
+        0.8160000000000001,
+        2.2880000000000003,
+        -0.4
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 4,
+      "op": "box"
+    },
+    {
+      "id": "p3_boug_4",
+      "pos": [
+        0.0,
+        2.2880000000000003,
+        0.36
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 3,
+      "op": "box"
     }
   ],
   "lod1": [

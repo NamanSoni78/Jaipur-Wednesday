@@ -27,21 +27,21 @@
     },
     {
       "tex": "glass/frame_sheesham_a",
-      "color": "#5c3620",
+      "color": "#f49863",
       "roughness": 0.5,
       "metalness": 0.0
     },
     {
       "tex": "glass/counter_velvet_a",
-      "color": "#822234",
+      "color": "#ff8fa4",
       "roughness": 0.94,
       "metalness": 0.0
     },
     {
       "tex": "glass/frame_brass_ornate_a",
-      "color": "#c9a227",
+      "color": "#edc035",
       "roughness": 0.28,
-      "metalness": 0.54
+      "metalness": 0.42
     },
     {
       "color": "#fff4d8",
@@ -49,6 +49,18 @@
       "metalness": 0.0,
       "emissive": "#ffcf88",
       "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#9c2238",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f5cc58",
+      "roughness": 0.22,
+      "metalness": 0.44,
+      "emissive": "#5a3e08",
+      "emissiveIntensity": 0.18
     }
   ],
   "variants": [
@@ -56,9 +68,11 @@
       "name": "sheesham_ruby",
       "partColors": [
         null,
-        "#5c3620",
-        "#822234",
-        "#c9a227",
+        "#f49863",
+        "#ff8fa4",
+        "#edc035",
+        null,
+        null,
         null
       ]
     },
@@ -67,8 +81,10 @@
       "partColors": [
         null,
         "#eae4d6",
-        "#1c5e40",
-        "#c9a227",
+        "#4eeda4",
+        "#edc035",
+        null,
+        null,
         null
       ]
     },
@@ -76,9 +92,11 @@
       "name": "charcoal_cream",
       "partColors": [
         null,
-        "#2c3035",
+        "#aab9cd",
         "#e4dcc8",
-        "#d4b040",
+        "#e6bf45",
+        null,
+        null,
         null
       ]
     }
@@ -229,6 +247,99 @@
         0.06
       ],
       "mat": 4
+    },
+    {
+      "id": "p3_jew_r0",
+      "pos": [
+        -0.26,
+        0.22,
+        0.0
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.14
+      ],
+      "mat": 5,
+      "op": "box"
+    },
+    {
+      "id": "p3_jew_g0",
+      "pos": [
+        -0.26,
+        0.3,
+        0.02
+      ],
+      "mat": 6,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.048,
+        0.048,
+        0.03
+      ]
+    },
+    {
+      "id": "p3_jew_r1",
+      "pos": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.14
+      ],
+      "mat": 5,
+      "op": "box"
+    },
+    {
+      "id": "p3_jew_g1",
+      "pos": [
+        0.0,
+        0.3,
+        0.02
+      ],
+      "mat": 6,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.048,
+        0.048,
+        0.03
+      ]
+    },
+    {
+      "id": "p3_jew_r2",
+      "pos": [
+        0.26,
+        0.22,
+        0.0
+      ],
+      "size": [
+        0.18,
+        0.12,
+        0.14
+      ],
+      "mat": 5,
+      "op": "box"
+    },
+    {
+      "id": "p3_jew_g2",
+      "pos": [
+        0.26,
+        0.3,
+        0.02
+      ],
+      "mat": 6,
+      "op": "cyl",
+      "seg": 8,
+      "size": [
+        0.048,
+        0.048,
+        0.03
+      ]
     }
   ],
   "lod1": [
