@@ -7,7 +7,7 @@
     "column",
     "structural",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.42,
@@ -16,22 +16,48 @@
   ],
   "materials": [
     {
+      "name": "plaster_shaft",
+      "color": "#efe7d6",
+      "roughness": 0.78,
+      "metalness": 0.01,
       "tex": "interior_arch/plaster_interior_a",
-      "color": "#ece6d8",
-      "roughness": 0.9,
-      "metalness": 0.0
+      "uvScale": [
+        0.5,
+        3.0
+      ]
     },
     {
-      "tex": "interior_arch/kota_green_a",
-      "color": "#ffffff",
-      "roughness": 0.3,
-      "metalness": 0.0
+      "name": "granite_plinth",
+      "color": "#1e2228",
+      "roughness": 0.25,
+      "metalness": 0.08,
+      "tex": "interior_arch/granite_black_a",
+      "uvScale": [
+        0.5,
+        0.4
+      ]
     },
     {
+      "name": "pop_capital",
+      "color": "#f6f2e8",
+      "roughness": 0.68,
+      "metalness": 0.02,
       "tex": "interior_arch/pop_plaster_a",
-      "color": "#f0ece3",
-      "roughness": 0.88,
-      "metalness": 0.0
+      "uvScale": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "name": "brass_collar",
+      "color": "#e5ba56",
+      "roughness": 0.25,
+      "metalness": 0.8,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
     }
   ],
   "variants": [
@@ -39,6 +65,7 @@
       "name": "chuna_white",
       "partColors": [
         "#ece6d8",
+        null,
         null,
         null
       ]
@@ -48,6 +75,7 @@
       "partColors": [
         "#e5a3b0",
         null,
+        null,
         null
       ]
     },
@@ -55,6 +83,7 @@
       "name": "warm_cream",
       "partColors": [
         "#e7d8b9",
+        null,
         null,
         null
       ]
@@ -64,6 +93,7 @@
       "partColors": [
         "#dfba72",
         null,
+        null,
         null
       ]
     },
@@ -71,6 +101,7 @@
       "name": "sage_mint",
       "partColors": [
         "#bfd0be",
+        null,
         null,
         null
       ]
@@ -80,6 +111,7 @@
       "partColors": [
         "#8ea6bf",
         null,
+        null,
         null
       ]
     }
@@ -88,13 +120,69 @@
     {
       "op": "box",
       "size": [
-        0.32,
-        2.76,
-        0.32
+        0.42,
+        0.18,
+        0.42
       ],
       "pos": [
         0.0,
-        1.52,
+        0.09,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.12,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.024,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.312,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.026,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.337,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        2.38,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.53,
         0.0
       ],
       "mat": 0
@@ -102,27 +190,13 @@
     {
       "op": "box",
       "size": [
-        0.38,
-        0.14,
-        0.38
+        0.16,
+        2.24,
+        0.324
       ],
       "pos": [
         0.0,
-        0.07,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
-        0.05,
-        0.36
-      ],
-      "pos": [
-        0.0,
-        0.165,
+        1.53,
         0.0
       ],
       "mat": 2
@@ -130,13 +204,13 @@
     {
       "op": "box",
       "size": [
-        0.4,
-        0.1,
-        0.4
+        0.324,
+        2.24,
+        0.16
       ],
       "pos": [
         0.0,
-        2.95,
+        1.53,
         0.0
       ],
       "mat": 2
@@ -144,13 +218,41 @@
     {
       "op": "box",
       "size": [
-        0.36,
-        0.06,
-        0.36
+        0.334,
+        0.024,
+        0.334
       ],
       "pos": [
         0.0,
-        2.87,
+        1.08,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.024,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        2.732,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.35,
+        0.075,
+        0.35
+      ],
+      "pos": [
+        0.0,
+        2.782,
         0.0
       ],
       "mat": 2
@@ -158,91 +260,147 @@
     {
       "op": "box",
       "size": [
-        0.3948,
-        0.055,
-        0.3948
+        0.39,
+        0.085,
+        0.39
       ],
       "pos": [
-        0,
-        0.03,
-        0
+        0.0,
+        2.862,
+        0.0
       ],
-      "mat": 1
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.3444,
-        0.04,
-        0.3444
+        0.42,
+        0.095,
+        0.42
       ],
       "pos": [
-        0,
-        0.078,
-        0
+        0.0,
+        2.9525,
+        0.0
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.3528,
-        0.04,
-        0.3528
-      ],
-      "pos": [
-        0,
-        2.915,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.4032,
-        0.055,
-        0.4032
-      ],
-      "pos": [
-        0,
-        2.968,
-        0
-      ],
-      "mat": 1
+      "mat": 2
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.32,
-        2.76,
-        0.32
+        0.42,
+        0.18,
+        0.42
       ],
       "pos": [
         0.0,
-        1.52,
+        0.09,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        2.38,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.53,
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        2.24,
+        0.324
+      ],
+      "pos": [
+        0.0,
+        1.53,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.324,
+        2.24,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.53,
+        0.0
+      ],
+      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.32,
-        2.76,
-        0.32
+        0.42,
+        0.18,
+        0.42
       ],
       "pos": [
         0.0,
-        1.52,
+        0.09,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.3,
+        2.38,
+        0.3
+      ],
+      "pos": [
+        0.0,
+        1.53,
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        2.24,
+        0.324
+      ],
+      "pos": [
+        0.0,
+        1.53,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.324,
+        2.24,
+        0.16
+      ],
+      "pos": [
+        0.0,
+        1.53,
+        0.0
+      ],
+      "mat": 2
     }
   ],
-  "notes": "Standard 32x32cm plastered RCC interior structural column (3.0m H) with Kota base plinth and stepped POP capital. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v12 detail rebuild: 3.0m plastered RCC structural column with 2-tier black granite plinth, recessed relief shaft ribs, brass astragal collars, and 3-tier POP capital."
 }

@@ -8,7 +8,7 @@
     "fabric",
     "heritage",
     "modular",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.0,
@@ -17,26 +17,48 @@
   ],
   "materials": [
     {
-      "tex": "interior_arch/teak_polished_a",
-      "color": "#ffffff",
-      "roughness": 0.44,
-      "metalness": 0.0
-    },
-    {
+      "name": "sanganeri_cloth",
+      "color": "#d9b990",
+      "roughness": 0.88,
+      "metalness": 0.0,
       "tex": "interior_arch/fabric_blockprint_a",
-      "color": "#ffffff",
-      "roughness": 0.92,
-      "metalness": 0.0
+      "uvScale": [
+        1.2,
+        2.0
+      ]
     },
     {
-      "color": "#cfa43a",
+      "name": "teak_frame",
+      "color": "#5e341b",
+      "roughness": 0.4,
+      "metalness": 0.05,
+      "tex": "interior_arch/teak_polished_a",
+      "uvScale": [
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "name": "brass_stud",
+      "color": "#e5ba56",
+      "roughness": 0.24,
+      "metalness": 0.82,
+      "tex": "interior_arch/brass_aged_a",
+      "uvScale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "granite_skirting",
+      "color": "#1c2026",
       "roughness": 0.28,
-      "metalness": 0.9
-    },
-    {
-      "color": "#221e1b",
-      "roughness": 0.95,
-      "metalness": 0.0
+      "metalness": 0.08,
+      "tex": "interior_arch/granite_black_a",
+      "uvScale": [
+        1.0,
+        0.2
+      ]
     }
   ],
   "variants": [
@@ -90,237 +112,381 @@
     {
       "op": "box",
       "size": [
-        0.99,
-        2.88,
-        0.028
+        1.0,
+        2.78,
+        0.032
       ],
       "pos": [
-        0,
-        1.45,
-        -0.0176
+        0.0,
+        1.51,
+        -0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.12,
+        0.072
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
       ],
       "mat": 3
     },
     {
       "op": "box",
       "size": [
-        0.996,
+        1.0,
         0.06,
-        0.076
+        0.078
       ],
       "pos": [
-        0,
-        2.868,
-        0
+        0.0,
+        0.92,
+        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.996,
-        0.06,
-        0.076
+        1.0,
+        0.085,
+        0.078
       ],
       "pos": [
-        0,
-        0.032,
-        0
+        0.0,
+        2.857,
+        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.0621,
-        2.76,
-        0.024
+        1.0,
+        0.016,
+        0.076
       ],
       "pos": [
-        -0.4025,
-        1.45,
-        0.026
+        0.0,
+        2.806,
+        0.0
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          0.25,
-          2.42
-        ]
-      }
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.0621,
-        2.76,
-        0.024
+        0.055,
+        2.7,
+        0.068
       ],
       "pos": [
-        -0.2875,
-        1.45,
-        0.026
+        -0.4725,
+        1.47,
+        0.0
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          0.25,
-          2.42
-        ]
-      }
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.0621,
-        2.76,
-        0.024
+        0.055,
+        2.7,
+        0.068
       ],
       "pos": [
-        -0.1725,
-        1.45,
-        0.026
+        0.4725,
+        1.47,
+        0.0
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          0.25,
-          2.42
-        ]
-      }
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.0621,
-        2.76,
-        0.024
+        0.84,
+        0.68,
+        0.036
       ],
       "pos": [
-        -0.0575,
-        1.45,
-        0.026
+        0.0,
+        0.51,
+        0.008
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          0.25,
-          2.42
-        ]
-      }
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.0621,
-        2.76,
+        0.74,
+        0.54,
         0.024
       ],
       "pos": [
-        0.0575,
-        1.45,
+        0.0,
+        0.51,
         0.026
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          0.25,
-          2.42
-        ]
-      }
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.0621,
-        2.76,
-        0.024
+        0.84,
+        1.72,
+        0.028
       ],
       "pos": [
-        0.1725,
-        1.45,
-        0.026
+        0.0,
+        1.86,
+        0.006
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          0.25,
-          2.42
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.0621,
-        2.76,
-        0.024
+        0.84,
+        0.024,
+        0.056
       ],
       "pos": [
-        0.2875,
-        1.45,
-        0.026
+        0.0,
+        2.72,
+        0.006
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          0.25,
-          2.42
-        ]
-      }
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.0621,
-        2.76,
+        0.84,
+        0.024,
+        0.056
+      ],
+      "pos": [
+        0.0,
+        1.0,
+        0.006
+      ],
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
         0.024
       ],
       "pos": [
-        0.4025,
-        1.45,
+        -0.385,
+        1.035,
         0.026
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          0.25,
-          2.42
-        ]
-      }
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.024
+      ],
+      "pos": [
+        -0.385,
+        2.685,
+        0.026
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.024
+      ],
+      "pos": [
+        0.385,
+        1.035,
+        0.026
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.024
+      ],
+      "pos": [
+        0.385,
+        2.685,
+        0.026
+      ],
+      "seg": 8,
+      "mat": 2,
+      "rot": [
+        90,
+        0,
+        0
+      ]
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.99,
-        2.88,
+        1.0,
+        2.78,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        1.51,
+        -0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.12,
+        0.072
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.7,
+        0.068
+      ],
+      "pos": [
+        -0.4725,
+        1.47,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        2.7,
+        0.068
+      ],
+      "pos": [
+        0.4725,
+        1.47,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        0.68,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.54,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.51,
+        0.026
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.72,
         0.028
       ],
       "pos": [
-        0,
-        1.45,
-        -0.0176
+        0.0,
+        1.86,
+        0.006
       ],
-      "mat": 3
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.99,
-        2.88,
+        1.0,
+        2.78,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        1.51,
+        -0.022
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.84,
+        1.72,
         0.028
       ],
       "pos": [
-        0,
-        1.45,
-        -0.0176
+        0.0,
+        1.86,
+        0.006
       ],
-      "mat": 3
+      "mat": 0
     }
   ],
-  "notes": "1m boutique Jaipur hotel/haveli wall paneling: lower teak dado + framed Sanganeri floral block-print cotton fabric upper panel. 128px textures used for crisp architectural relief, stone veining, and tile grout readability."
+  "notes": "v12 detail rebuild: 1m Jaipur haveli Sanganeri block-print fabric-inlaid wall panel with carved Burma teak frame, brass corner rosettes, wainscot base, and granite skirting."
 }

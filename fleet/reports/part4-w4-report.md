@@ -278,3 +278,16 @@ Rebuilt the remaining **14 low-part architectural recipes** across `builtin` (6)
   - **Trim Architraves (4)**: `architrave_teak_1_2m`, `architrave_pop_1_2m`, `architrave_marble_1_2m`, `architrave_double_teak_1_8m` — stepped moldings, carved header friezes, brass accent beads, and dark granite plinth blocks.
 - **Vision QA**: Captured and personally inspected all **54 frames** (`w4-1107.png`–`w4-1160.png`, day + golden across 7 contact sheets) — **27/27 PASS**.
 - **Totals**: **1,160 inspected frames** logged in `fleet/part4/w4/vision-ledger.jsonl`, **60 curated PNGs** (≤200 KB each) in `research/qa/part4-w4/`, **294/294** recipes PASS (`0 errors`, `0 warnings`).
+
+---
+
+## v12 Quality Push — 28 Remaining High-Visibility `class:default` Recipes Upgraded to `class:detail`
+
+- **Scope rebuilt (28 recipes, bboxes strictly preserved ±0 cm)**:
+  - **Partitions (5)**: `plywood_1m.a`, `plywood_2m.a`, `plywood_3m.a` (frosted glass transom, teak-grained plywood panels, brass trim rails, steel mullions, dark kickboard); `louver_teak_1m.a`, `louver_teak_2m.a` (true 3D vertical teak louver slats casting slatted shadows, perimeter steel frame, brass spacer rails).
+  - **Panels (7)**: `fluted_teak_1m.a`, `fluted_teak_2m.a`, `velvet_acoustic_1m.a` (3D vertical fluted slats / tufted acoustic velvet tiles with balanced warm top cove LED verified at NIGHT); `wainscot_wood_1m.a`, `wainscot_wood_2m.a` (recessed plaster upper panels with dentil cornice + dark teak lower wainscot dado); `wood_fabric_sanganeri_1m.a`, `wood_fabric_sanganeri_2m.a` (Sanganeri floral block-print fabric panels in carved dark teak frames).
+  - **Walls (7)**: `door_opening_3m.a`, `double_door_opening_3m.a` (dark teak chaukhat frame, projecting lintel, granite threshold, brass dado rail, wall switchboard, skirting & cornice); `window_opening_3m.a` (open aperture with 3D wrought-iron security grill bars & stone sill); `ventilator_2m.a` (high clerestory 3D louvered/grilled ventilator); `wood_paneled_1m.a`, `wood_paneled_2m.a`, `wood_paneled_3m.a` (full-height teak paneled walls with recessed moldings, plinth, and crown).
+  - **Columns (5)**: `square_plaster_3m.a`, `square_plaster_3_6m.a`, `chamfered_plaster_3m.a`, `octagonal_marble_3m.a`, `round_plaster_3m.a` (stepped granite/marble plinths, recessed/chamfered/turned shafts, brass necking & collar rings, molded capitals).
+  - **Ceilings (4)**: `kadi_patia_2m.a`, `kadi_patia_3m.a` (authentic Jaipur *kadi-patia* exposed timber joists + stone patia soffit); `teak_rafters_2m.a`, `teak_rafters_3m.a` (plaster ceiling slabs with exposed dark teak rafters and perimeter cornice framing).
+- **Vision QA**: 56 new frames captured & inspected across 7 contact sheets (`w4-1161.png`–`w4-1216.png`) — **28/28 PASS** (`day` + `night` for the 3 emissive cove panels; `day` + `golden` for the other 25).
+- **Cumulative totals**: **294/294** recipes covered, **1,216 inspected frames** in `fleet/part4/w4/vision-ledger.jsonl`, **60 curated PNGs** (≤125 KB each) in `research/qa/part4-w4/`.
