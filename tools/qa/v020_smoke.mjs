@@ -50,10 +50,14 @@ let failures = 0;
 for (const s of SHOTS) {
   const ctx = await browser.newContext({ viewport: { width, height } });
   const page = await ctx.newPage();
+  const started = Date.now();
+  console.log(new Date().toISOString(), "Loading", s.name);
   const consoleErrors = [],
     pageErrors = [];
   page.on("console", (m) => {
     const text = m.text();
+    if (process.env.VERBOSE && (m.type() === "error" || /^\[JW\]/.test(text)))
+      console.log(text.slice(0, 1024));
     if (
       m.type() === "error" ||
       /WebGLProgram: Shader Error|GL_INVALID_|shader failed to compile|CONTEXT_LOST_WEBGL/i.test(text)
@@ -129,11 +133,13 @@ for (const s of SHOTS) {
       "[" + (ok ? "OK" : "FAIL") + "]",
       s.name,
       JSON.stringify(stats),
+      "durationMs=" + (Date.now() - started),
       "pageErr=" + pageErrors.length,
       "consoleErr=" + consoleErrors.length,
     );
   } catch (e) {
     failures++;
+    await page.screenshot({ path: OUT + "/" + s.name + "-failed.png", timeout: 30000 }).catch(() => null);
     console.error("[ERROR]", s.name, String(e).slice(0, 500));
     console.log(await page.evaluate(() => [window.__ENGINE_STATS, window.__PART2_DEBUG]).catch(() => null));
   } finally {

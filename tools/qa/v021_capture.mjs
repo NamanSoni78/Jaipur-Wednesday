@@ -149,7 +149,15 @@ for (const [index, s] of shots.entries()) {
       await page.keyboard.press(env.KEY);
       await tick(page, 5);
     }
+    let travel;
     if (env.SPRINT) {
+      // FreeCam deliberately ignores movement without pointer lock. Fail
+      // loudly if the browser refuses it, or a "sprint" would time an idle pose.
+      await page.mouse.click(width / 2, height / 2);
+      await page.waitForFunction(() => document.pointerLockElement?.tagName === "CANVAS", null, {
+        timeout: 10000,
+      });
+      travel = await page.evaluate(() => ({ x: window.__ENGINE_STATS.x, z: window.__ENGINE_STATS.z }));
       await page.keyboard.down("ShiftLeft");
       await page.keyboard.down("KeyW");
     }
@@ -157,8 +165,15 @@ for (const [index, s] of shots.entries()) {
     if (env.SPRINT) {
       await page.keyboard.up("KeyW");
       await page.keyboard.up("ShiftLeft");
+      await tick(page, 2);
     }
     const sample = await page.evaluate(() => window.__QA_SAMPLE());
+    if (travel) {
+      const chunk = (n) => Math.floor((n + 4000) / 400);
+      travel.distance = Math.round(Math.hypot(sample.st.x - travel.x, sample.st.z - travel.z));
+      travel.crossed = chunk(travel.x) !== chunk(sample.st.x) || chunk(travel.z) !== chunk(sample.st.z);
+      if (!travel.crossed) errors.push("Sprint did not cross a chunk boundary");
+    }
     const pss = await pssKiB(session);
     const png = await page.screenshot({ timeout: 90000 });
     const { metrics, bytes, sha256 } = await photograph(png);
@@ -180,6 +195,7 @@ for (const [index, s] of shots.entries()) {
       sampleMs: Math.round(sample.now),
       perf,
       startup,
+      travel,
       pss,
       heap: sample.heap,
       alloc: sample.alloc,
@@ -198,7 +214,12 @@ for (const [index, s] of shots.entries()) {
     if (env.RAW) writeFileSync(path + ".raw.json", JSON.stringify({ dt, timeline, long: sample.long }));
     if (finishTrace) await finishTrace(path);
     writeFileSync(path + ".json", JSON.stringify(result));
-    const fail = errors.length || status !== "settled" || !perf || !sample.p?.activeBatchedMeshes;
+    if (env.EXPECT_BACKEND && sample.p?.backend !== env.EXPECT_BACKEND) {
+      console.error("Unexpected delivery backend", sample.p?.backend);
+      failures++;
+    }
+    const fail =
+      errors.length || sample.p?.fallbacks || status !== "settled" || !perf || !sample.p?.activeBatchedMeshes;
     if (fail) failures++;
     console.log(
       status,
