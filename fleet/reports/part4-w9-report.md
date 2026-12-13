@@ -10,16 +10,16 @@
 | Gate | Requirement | Verified Result | Status |
 | --- | --- | --- | --- |
 | **V1 Full Coverage** | 100% of 397 recipes have ≥2 inspected frames (DAY + GOLDEN/NIGHT) | **397 / 397** recipes inspected (≥2 frames each; 0 uninspected, 0 remaining FAIL) | **PASS** |
-| **V2 Fix Loop** | Every FAIL followed by fix/rebuild + re-capture + re-inspection until PASS | **219 / 219** baseline FAILs rebuilt & re-inspected; **6** micro-polish catches fixed & re-verified; **28** Pass-3 Hero Elevation rebuilds verified; **26** Pass-4 Master Sculpt rebuilds + **4** Pass-4 post-vision catches (`world_globe`, `sofa_pile_3`, `diwan_pile_5`, `trophy_shield`) fixed & re-verified; **39** Pass-5/5b/5c 1:1 GTA-6 bug-eradication & hero sculpt fixes verified (including 5 visual catches resolved in Pass-5b/5c) | **PASS** |
-| **V3 Volume** | ≥992 distinct frames personally inspected | **1,420 distinct frames** inspected and logged in `fleet/part4/w9/vision-ledger.jsonl` | **PASS** |
+| **V2 Fix Loop** | Every FAIL followed by fix/rebuild + re-capture + re-inspection until PASS | **219 / 219** baseline FAILs rebuilt & re-inspected; **6** micro-polish catches fixed & re-verified; **28** Pass-3 Hero Elevation rebuilds verified; **26** Pass-4 Master Sculpt rebuilds + **4** Pass-4 post-vision catches (`world_globe`, `sofa_pile_3`, `diwan_pile_5`, `trophy_shield`) fixed & re-verified; **39** Pass-5/5b/5c fixes + **59** Pass-6 GTA-6 full rebuilds + **4** Pass-6.1 post-vision catches (`curtain` backing, `glass_bottle_pothos`, `velvet_piped`, dark steel kitchenware) fixed & re-verified | **PASS** |
+| **V3 Volume** | ≥992 distinct frames personally inspected | **1,449 distinct frames** inspected and logged in `fleet/part4/w9/vision-ledger.jsonl` | **PASS** |
 | **V4 Family Sheets** | ≥10 batch-16 composite sheets inspected | **14 / 14** batch-16 family sheets (`w9-fam-01.png`–`w9-fam-14.png`, with `w9-fam-08` & `w9-fam-14` refreshed in Pass 4) captured & visually verified PASS | **PASS** |
 | **V5 Context** | ≥20 in-situ composed scene frames (DAY/GOLDEN/NIGHT) | **24 / 24** in-situ Jaipur room scenes (`w9-insitu-01.png`–`w9-insitu-24.png`, 8 rooms × 3 lighting moods; `w9-insitu-05` & `w9-insitu-06` refreshed in Pass 4) captured & visually verified PASS | **PASS** |
 | **V6 GTA-6 Gap Analysis** | Per-family "vs GTA 6 this lacks X → fixed by Y" | Complete across all **28 / 28** sub-families (Section 4 below) | **PASS** |
-| **V7 Ledger Integrity** | 1-to-1 match between screenshots and `vision-ledger.jsonl` | **1,420** verified entries (`w9-0001`–`w9-1362`, `w9-fam-01`–`14`, `w9-insitu-01`–`24`, plus 20 Pass-5/5b/5c verification entries); 0 fabricated entries | **PASS** |
+| **V7 Ledger Integrity** | 1-to-1 match between screenshots and `vision-ledger.jsonl` | **1,449** verified entries (`w9-0001`–`w9-1362`, `w9-fam-01`–`14`, `w9-insitu-01`–`24`, 20 Pass-5/5b/5c entries, plus 29 Pass-6/6.1 verification entries); 0 fabricated entries | **PASS** |
 | **Object QA** | `qa_objects.py --category decor` | **397 recipes — PASS (0 errors, 0 warnings)** | **PASS** |
 | **Texture QA** | `qa_textures.py --category decor` | **61 textures — PASS (0 errors, 0 warnings)** | **PASS** |
 | **Index Sync** | `build_index.py` (0 drift) | **397 / 397** `decor.*` entries synced in `public/assets/objects/index.json` (0 drift, 0 broken IDs) | **PASS** |
-| **Commit Budget** | 40–60 curated screenshots (`≤200 KB` each) + `capture_w9.mjs` | **50 curated PNGs** (max **186.7 KB**) + `research/qa/part4-w9/capture_w9.mjs` | **PASS** |
+| **Commit Budget** | 40–60 curated screenshots (`≤200 KB` each) + `capture_w9.mjs` | **50 curated PNGs** (max **190 KB**) + `research/qa/part4-w9/capture_w9.mjs` | **PASS** |
 
 > **Sandbox Build Note:** Zero files under `src/` were modified. The sandbox runs Node `v18.20.4`, whereas Next.js 16 requires Node `>=20.9.0` for `npm run build`; all rendering QA ran through the real Three.js `ObjectLab` interpreter (`src/game/objects/interpreter.ts`) bundled via esbuild + headless Chromium SwiftShader WebGL.
 
@@ -57,6 +57,8 @@
   - **Lamp Geometry & Stray-Bulb Audit:** Eliminated floating stray bulb artifacts on `arched_chrome` and `gooseneck_study`, opened hollow top rim on `minimalist_cylinder`, and refined brass/ceramic/terracotta lamp shade joins across 10 floor & table lamps.
   - **Ceiling Fans & AV Variant-Color Sync:** Fixed `variants[0].partColors` overrides on 8 ceiling fans (`crompton_std_1200`, `crompton_dusty_1200`, `haveli_longdrop`, `heritage_brass_1200`, `vintage_bell`, `copper_4blade`, `walnut_4blade`, `workshop_dusty`) so authentic brass, copper, walnut, and cream finishes render brightly instead of dark charcoal; synced `home_theater_21` and `soundbar_sub` to sleek matte gunmetal (eliminating cartoon blue speaker cones).
   - **Appliance, AV, Cooling, Devotional & Utility Rebuilds:** Rebuilt `karaoke_speaker` (glowing cyan/magenta LED woofer rings + top LCD), `boombox` (chrome woofers + warm FM dial), `microwave` (brushed steel + keypad + green LED clock), `heater_quartz` (twin glowing orange quartz tubes behind wire safety guard), `iron_dry` & `iron_steam` (tapered soleplates + ergonomic handles), `garland_frame` (symmetrical marigold/rose/leaf mala with zero stray dots), `golu_steps_3` & `golu_steps_5` (vibrant multi-colored figurines), `inverter_battery_trolley` & `inverter_dual_battery` (light-grey louvered trolleys + brushed steel inverter + green LED), `mcb_box` (6 individual red/blue MCB switches), `exhaust_industrial` & `exhaust_kitchen_metal` (open wire grilles with visible steel blades), `ac_portable_floor` (louvers + cyan display), and `ac_cassette_ceiling` (zero-z-fighting stepped neutral slatted intake grille, 4 directional louver slots, and green corner status LED).
+
+- **Pass 6 & Pass 6.1 — Full 1:1 GTA-6 Final Polish (59 Rebuilds + 4 Post-Vision Catches):** Rebuilt all 12 draped curtains (pleated cylinders + continuous solid fabric backing sheet so zero gaps or shadow slivers appear), desert/window/table coolers (brushed GI cabinet, louvers, khus honeycomb pad, rotary knobs, casters, water gauge), quad/dual WiFi routers, stepped bookends & book stacks, lathe-turned `kalash_coconut`, `tea_set_tray`, `brass_surahi`, `copper_amphora`, `glass_bud`, `glass_fluted`, `jade_desk`, and `glass_bottle_pothos`. Native vision on 24 verification frames caught 4 subtle blemishes (draped curtain pleat gaps, square pothos leaves & stem shoulder clipping, muddy brown `velvet_piped` multiply tint + 2-box step, and dark charcoal `samples/steel_brush_a` on `tiffin_dabba`/`electric_kettle`/`water_filter_steel`) — all 4 fixed in Pass 6.1, re-captured (7/7), and visually verified PASS.
 
 ## 3. Texture Upgrades (`public/assets/objects/tex/decor/*.png` — 61 Total, 0 Errors)
 
@@ -108,7 +110,7 @@ Created/upgraded **20 crisp 64×64 textures** (14 vector SVG→PNG for geometric
 
 ## 6. Curated Evidence (`research/qa/part4-w9/`)
 
-50 curated `≤200 KB` screenshots (max 186.7 KB) + `capture_w9.mjs` committed:
+50 curated `≤200 KB` screenshots (max 190 KB, with 14 family & in-situ frames refreshed in Pass 6/6.1) + `capture_w9.mjs` committed:
 - **24 Hero, Pass-3 & Pass-4 Sculpted Assets** (`w9-0797.png`–`w9-1361.png`, including Pass-4 heroes `brass_urli`, `jaipur_puppets`, `murti_shivling`, `radio_transistor`, `brass_jug_tray`, and post-vision-fixed `diwan_pile_5`)
 - **10 V4 Batch-16 Family Composite Sheets** (`w9-fam-01.png`–`w9-fam-14.png`, including Pass-4 refreshed `w9-fam-08` & `w9-fam-14`)
 - **16 V5 In-Situ Jaipur Room Scenes** (`w9-insitu-01.png`–`w9-insitu-24.png`, DAY/GOLDEN/NIGHT across all 8 rooms, including Pass-4 refreshed `w9-insitu-05` & `w9-insitu-06`)
