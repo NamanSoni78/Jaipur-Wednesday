@@ -1,0 +1,146 @@
+# Part 4 — Work Order 2 Report: Doors, Hardware & Indian Door Heritage (`doors`)
+
+- **Branch:** `part4/w2` (baseline `f18672c9`, V0.20.0)
+- **Scope:** `public/assets/objects/catalog/doors/*.json` (300 recipes), `public/assets/objects/tex/doors/*.png` (40 textures), `public/assets/objects/index.json` (via `build_index.py`)
+- **Vision Ledger:** `fleet/part4/w2/vision-ledger.jsonl` (**1,095** distinct inspected frames, 1-to-1 audited)
+- **Curated QA Evidence:** `research/qa/part4-w2/` (**50 PNGs**, max **187.6 KB**, + `capture_w2.mjs`)
+
+---
+
+## 1. Executive Summary & Inventory Audit
+
+All **300** `doors` recipes across all 6 sub-families (`panel`: 60, `hw`: 56, `flush`: 52, `special`: 48, `frame`: 44, `indian`: 40) were individually rendered in `/objectlab` and inspected via native vision across Pass 1, rebuilt/calibrated where failing, and re-captured & re-inspected until **100% PASS**.
+
+| Metric | Result | Notes |
+| --- | --- | --- |
+| Total `doors` recipes in catalog & index | **300 / 300** | Zero drift between `catalog/doors/*.json` and `index.json` |
+| World usage (`public/world/part2/`) | **227 unique IDs / 17,540 placements** | Zero IDs deleted or renamed; zero bbox drift (`±0 cm`) |
+| Pass 1 vision audit (600 frames) | **71 PASS / 229 FAIL** | `flush`: 9P/43F, `frame`: 19P/25F, `hw`: 4P/52F, `indian`: 9P/31F, `panel`: 23P/37F, `special`: 7P/41F |
+| Recipes rebuilt / calibrated | **280 recipes** | 21 geometric glass-cutout rebuilds, 3 emissive boosts, 280 PBR/albedo calibrations, 2 `class:detail` upgrades |
+| Textures upgraded & verified | **13 / 40 textures** | 4 crisp SVGs + 9 Pollinations AI PBR textures |
+| Pass 2 vision re-inspection (458 frames) | **229 / 229 PASS (0 unresolved FAILs)** | Every Pass-1 FAIL verified fixed in DAY + GOLDEN (or NIGHT for emissives) |
+| Deprecated / removed recipes | **0** | All 300 recipes brought to PASS bar in place |
+
+---
+
+## 2. Hard-Gate Verification (V1–V7 + Tool Gates)
+
+| Gate | Requirement | Actual | Status |
+| --- | --- | --- | --- |
+| **V1 Full coverage** | 100% of 300 recipes with ≥2 inspected frames (DAY + GOLDEN/NIGHT) | **300 / 300** (0 missing, 0 under 2 frames) | **PASS** |
+| **V2 Fix loop** | Every FAIL fixed, re-captured, and re-inspected until PASS | **229 FAILs → 229 fixed → 0 unresolved FAILs** | **PASS** |
+| **V3 Volume** | ≥750 distinct frames personally inspected | **1,095** distinct frames (600 P1 + 458 P2 + 15 V4 + 22 V5) | **PASS** |
+| **V4 Family sheets** | ≥10 batch-16 composite sheets inspected | **15** batch-16 sheets (`sheet_01`–`sheet_15`), all PASS | **PASS** |
+| **V5 Context** | ≥20 in-situ multi-asset frames (DAY/GOLDEN/NIGHT, LOD0/1/2, bbox) | **22** `/objectlab` ensemble frames (`insitu_ol_01`–`insitu_ol_22`), all PASS | **PASS** |
+| **V6 GTA-6 gap analysis** | Written per-family "vs GTA 6 this lacks X → fixed by Y" | Complete for all 6 families (§3 below) | **PASS** |
+| **V7 Ledger integrity** | `vision-ledger.jsonl` matches inspected frames 1-to-1 | **1,095 rows = 1,095 unique frames**, 0 duplicates | **PASS** |
+| **QA Objects** | `qa_objects.py --category doors` = 0 errors | `300 recipes — PASS (0 errors), 0 warning(s)` | **PASS** |
+| **QA Textures** | `qa_textures.py --category doors` = 0 errors | `40 file(s), 0 errors, 3 warning(s)` (3 justified `W-128` nameplates) | **PASS** |
+| **Index / Typecheck / Build** | `build_index.py`, `npx tsc --noEmit`, `npm run build` | All exited 0 cleanly | **PASS** |
+
+---
+
+## 3. V6 — Per-Family GTA-6 Gap Analysis
+
+### 1. `panel` (60 recipes — Pass 1: 23P / 37F → Pass 2: 60/60 PASS)
+- **vs GTA 6 this lacks:** Glazed panel doors (`french_double_8lite`, `stained_9lite_haveli`, `colonial_6lite`, `upper_glass`, etc.) had solid opaque wooden backing slabs placed directly behind the glass panes, blocking light transmission and turning French/haveli glass doors into flat brown boards. Carved/sheesham doors suffered from crushed dark wood albedos and pitch-black brass studs/knockers under no-envMap lighting, while `glass_stained_a.png` was blurry mush.
+- **fixed by:** Rebuilding **11** glazed panel doors (`10 panel.glass.*` + `panel.two.upper_glass`) with exact 2D perimeter rail/stile/mullion cutouts so glass panes are genuinely see-through; replacing `glass_stained_a.png` with a crisp SVG leaded jewel-tone pattern; upgrading `sheesham_wood_a.png` and `wood_carved_b.png`; and calibrating brass/iron hardware metalness (`0.28–0.44`) and warm wood albedos so carved reliefs and gilded studs read crisply at both DAY and GOLDEN hour.
+
+### 2. `flush` (52 recipes — Pass 1: 9P / 43F → Pass 2: 52/52 PASS)
+- **vs GTA 6 this lacks:** Vision-panel and balcony flush doors (`three_slot_glass`, `double_balcony`, `frosted_upper`, `fluted_glass_strip`, `vision_slit`, etc.) suffered from the same opaque-slab occlusion behind glass openings. PVC doors looked flat and plasticky (`pvc_door_a.png`), dark walnut/teak laminates crushed into featureless charcoal, handle-wear overlays (`paint_wear_handle_a.png`) looked like muddy gray smudges, and stainless pull bars/kickplates rendered black.
+- **fixed by:** Rebuilding **9** glazed flush doors with true slab cutouts around vision slots/lites; upgrading `ply_flush_a.png`, `pvc_door_a.png`, `paint_wear_handle_a.png`, and `paint_peeling_a.png`; calibrating satin uPVC finishes on `flush.pvc.*`, softening handle-wear overlay tint (`#d8cbb8`), lifting dark laminate/ply albedos, calibrating SS/brass hardware, and upgrading `doors.flush.painted.frosted_upper` and `doors.flush.pvc.double_balcony` to `class:detail` so clean cutout geometry fits budget with zero warnings.
+
+### 3. `special` (48 recipes — Pass 1: 7P / 41F → Pass 2: 48/48 PASS)
+- **vs GTA 6 this lacks:** Collapsible bazaar channels (`johari_heavy`, `shopfront_double`, `bazaar_single`) and wrought-iron security gates rendered as black silhouettes because `metalness >= 0.75` reflects `#000000` in `/objectlab`. Hospital bumper doors (`doors.special.fire.hospital_bumper`) had occluded vision windows, and all 3 fire-exit doors (`double_panic`, `single_panic`, `wired_vision`) had dim `emissiveIntensity: 0.9` EXIT signs that barely read at night.
+- **fixed by:** Rebuilding `doors.special.fire.hospital_bumper` with true glass cutouts; raising the 3 fire-exit EXIT signs from `emissiveIntensity: 0.9` → `2.0` (verified crisp green glow at NIGHT); replacing `steel_painted_a.png` and `iron_forged_a.png` with crisp, weathered metal maps; and recalibrating iron/steel/chrome metalness (`0.22–0.46`) and base albedos so diamond lattices, riveted slats, and panic bars hold specular form from 60 m down to closeup.
+
+### 4. `frame` (44 recipes — Pass 1: 19P / 25F → Pass 2: 44/44 PASS)
+- **vs GTA 6 this lacks:** Pressed-steel, galvanized, and aluminum chaukhats (`galvanized_holdfast`, `pressed_single`, `angle_iron`, `aluminum_office`) collapsed into black outlines; black granite thresholds (`black_granite`, `double_granite`) were featureless black slabs; and carved wood jambs lost chisel detail in shadow.
+- **fixed by:** Replacing `granite_black_a.png`, `steel_painted_a.png`, `iron_forged_a.png`, and `wood_carved_b.png` with speckled/weathered PBR maps; lifting dark stone/steel/sheesham albedos and lowering metalness into the `0.22–0.46` calibrated range so holdfast lugs, beveled Makrana/granite thresholds, and Dholpur stone brackets read cleanly across DAY and GOLDEN lighting.
+
+### 5. `hw` (56 recipes — Pass 1: 4P / 52F → Pass 2: 56/56 PASS)
+- **vs GTA 6 this lacks:** Hardware was the hardest-hit family in Pass 1 (**92.9% FAIL**) because almost every brass knocker (`elephant_brass`, `lion_brass`), aldrop, Navtal padlock, SS pull bar, and iron strap hinge used `metalness: 0.80–0.95`, turning ornate sculpted Indian metalwork into pitch-black silhouettes with zero readable form.
+- **fixed by:** Calibrating PBR metalness (`0.24–0.46`) and warm brass/champagne-gold/brushed-SS/forged-iron albedos across all 52 failing hardware recipes, upgrading `iron_forged_a.png` and `steel_painted_a.png`, and verifying the emissive bell LED (`doors.hw.bell.switch_led`, `emissiveIntensity: 2.8`) at NIGHT. Every elephant/lion relief, barrel bolt, chain link, and padlock shackle now reads with metallic highlight and clear silhouette.
+
+### 6. `indian` (40 recipes — Pass 1: 9P / 31F → Pass 2: 40/40 PASS)
+- **vs GTA 6 this lacks:** Cultural doorway accents—the soul of Jaipur's streetscape—had muddy alpha cutouts (`decal_ganesh_cutout.png`, `toran_beads_cutout.png`, `toran_mango_cutout.png`) with blurry edges, black brass kundi/temple-bell/shoe hardware, and unreadable dark-marble/brass nameplates.
+- **fixed by:** Replacing `decal_ganesh_cutout.png`, `toran_beads_cutout.png`, and `toran_mango_cutout.png` with razor-sharp SVG-rendered alpha cutouts; calibrating all brass/steel shoes, kundis, bells, and arched/jharokha brass nameplates so motifs pop against painted Jaipur doors; and verifying `doors.indian.nameplate.led_villa` (`emissiveIntensity: 2.6`) for warm golden backlight halo at NIGHT.
+
+---
+
+## 4. Texture Upgrades (13 Replaced + 3 `W-128` Justifications)
+
+| Texture (`public/assets/objects/tex/doors/`) | Method | Size | Fix Summary |
+| --- | --- | --- | --- |
+| `decal_ganesh_cutout.png` | Crisp SVG → RGBA | 64×64 (8.4 KB) | Sharp gold/vermilion Ganesh & Om medallion with clean alpha cutout |
+| `glass_stained_a.png` | Crisp SVG → RGB | 64×64 (5.0 KB) | Leaded Rajasthani ruby/cobalt/amber stained-glass diamond mosaic |
+| `toran_beads_cutout.png` | Crisp SVG → RGBA | 64×64 (3.4 KB) | Crisp scalloped mirror-work & beadwork toran fringe with clean alpha |
+| `toran_mango_cutout.png` | Crisp SVG → RGBA | 64×64 (3.2 KB) | Distinct dried mango-leaf festoon silhouette with clean alpha cutout |
+| `steel_painted_a.png` | Pollinations AI | 64×64 (5.1 KB) | Subtle weathered painted steel grain replacing flat muddy gray |
+| `iron_forged_a.png` | Pollinations AI | 64×64 (10.7 KB) | Hammered wrought-iron surface variation replacing uniform black |
+| `wood_carved_b.png` | Pollinations AI | 64×64 (10.5 KB) | Readable floral/geometric relief wood grain with shadow depth |
+| `sheesham_wood_a.png` | Pollinations AI | 64×64 (6.2 KB) | Rich warm Indian rosewood streaks replacing crushed dark brown |
+| `ply_flush_a.png` | Pollinations AI | 64×64 (6.2 KB) | Realistic commercial plywood veneer grain |
+| `paint_wear_handle_a.png` | Pollinations AI | 64×64 (7.6 KB) | Subtle edge/handle patina replacing muddy smudge artifacts |
+| `paint_peeling_a.png` | Pollinations AI | 64×64 (9.5 KB) | Sun-baked Jaipur flaking enamel over weathered timber |
+| `pvc_door_a.png` | Pollinations AI | 64×64 (4.4 KB) | Clean satin molded uPVC grain replacing flat plastic noise |
+| `granite_black_a.png` | Pollinations AI | 64×64 (10.8 KB) | Polished speckled Indian black granite replacing solid black |
+
+**`W-128` Warning Justification (3 nameplate textures):**
+`nameplate_acrylic_a.png` (7.3 KB), `nameplate_brass_a.png` (8.3 KB), and `nameplate_marble_a.png` (8.5 KB) are intentionally retained at `128×128` because they carry fine engraved house-number/family-name typography and ornamental borders that turn into illegible pixel mush at `64×64`. All three are well under 10 KB and flagged with zero errors.
+
+---
+
+## 5. Top 10 Before/After Visual Evidence Pairs (`research/qa/part4-w2/`)
+
+All **50** curated QA PNGs in `research/qa/part4-w2/` (20 before/after + 10 hero Pass-2 beauty shots + 10 V4 batch-16 sheets + 10 V5 in-situ shots) are ≤ **187.6 KB** (well under the 200 KB cap):
+
+1. `ba_01_{before,after}_panel_french_double_day.png` — `doors.panel.glass.french_double_8lite` (occluded brown slab → true 8-lite transparent glass cutouts)
+2. `ba_02_{before,after}_panel_stained_haveli_day.png` — `doors.panel.glass.stained_9lite_haveli` (occluded muddy panel → crisp SVG leaded stained-glass panes)
+3. `ba_03_{before,after}_flush_pvc_balcony_day.png` — `doors.flush.pvc.double_balcony` (solid plastic slab → open double balcony glass lites + satin uPVC)
+4. `ba_04_{before,after}_flush_3slot_glass_day.png` — `doors.flush.laminate.three_slot_glass` (occluded slots → 3 clear recessed horizontal vision lites)
+5. `ba_05_{before,after}_special_hospital_day.png` — `doors.special.fire.hospital_bumper` (blocked vision window → true glazed porthole + brushed SS bumper)
+6. `ba_06_{before,after}_special_fire_night.png` — `doors.special.fire.double_panic` (dim EXIT sign `0.9` → crisp readable green night glow `2.0`)
+7. `ba_07_{before,after}_collapsible_johari_day.png` — `doors.special.collapsible.johari_heavy` (black metal silhouette → readable riveted collapsible iron lattice)
+8. `ba_08_{before,after}_hw_elephant_knocker_day.png` — `doors.hw.knocker.elephant_brass` (pitch-black blob → warm sculpted aged-brass elephant knocker)
+9. `ba_09_{before,after}_indian_om_medallion_day.png` — `doors.indian.decal.ganesh_om_medallion` (muddy decal → crisp SVG gold/vermilion Ganesh Om medallion)
+10. `ba_10_{before,after}_frame_galvanized_day.png` — `doors.frame.steel.galvanized_holdfast` (black outline → clean galvanized pressed-steel frame with holdfast lugs)
+
+---
+
+## 6. Engine / Shared-Tool Finding (For Part-3 Engine & Orchestrator)
+
+- **Observed issue in `src/game/objects/objectlab/scene.ts` (NOT modified by W2 — outside scope):** `/objectlab` does not attach a PMREM `scene.environment` cubemap. In Three.js PBR (`MeshStandardMaterial`), any material with `metalness >= 0.65` derives most of its diffuse/specular radiance from the environment map; with `scene.environment === null`, it reflects `#000000` and renders pitch-black.
+- **Impact:** 380 metal material slots in baseline `doors` (especially `hw`, `special`, and `frame.steel`) appeared black in `/objectlab`.
+- **Recommendation:** Part-3 should bind a neutral studio/sky PMREM environment map in both the main renderer and `/objectlab`. Meanwhile, W2 calibrated metalness (`0.22–0.46`) and base albedos across `doors` so every metallic asset looks physically grounded today without blowing out once an envMap is added.
+
+---
+
+## 7. Verbatim Tool & Build Gate Outputs
+
+### `python3 tools/objects/qa_objects.py --category doors`
+```text
+------------------------------------------------------------------------------
+category           objects  errors  warnings
+doors                  300       0         0
+------------------------------------------------------------------------------
+300 recipes — PASS (0 errors), 0 warning(s)
+```
+
+### `python3 tools/textures/qa_textures.py --category doors`
+```text
+Summary: 40 file(s), 0 errors, 3 warning(s)
+```
+*(Warnings are strictly the 3 justified `W-128` nameplate textures noted in §4.)*
+
+### `npx tsc --noEmit`
+```text
+TSC_OK
+```
+
+### `npm run build`
+```text
+▲ Next.js 16.5.1 (Turbopack)
+✓ Compiled successfully in 16.4s
+✓ Generating static pages using 1 worker (5/5) in 653ms
+```

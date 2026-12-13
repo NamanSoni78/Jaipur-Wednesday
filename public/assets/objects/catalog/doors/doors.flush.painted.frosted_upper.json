@@ -9,7 +9,7 @@
     "glass",
     "residential",
     "interior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.92,
@@ -33,7 +33,7 @@
       "tex": "doors/brass_aged_a",
       "color": "#e6c770",
       "roughness": 0.34,
-      "metalness": 0.88
+      "metalness": 0.44
     },
     {
       "tex": "doors/glass_frosted_a",
@@ -41,7 +41,7 @@
       "roughness": 0.14,
       "metalness": 0.0,
       "transparent": true,
-      "opacity": 0.56,
+      "opacity": 0.68,
       "side": "double"
     }
   ],
@@ -140,12 +140,54 @@
       "op": "box",
       "size": [
         0.746,
-        1.991,
+        1.148,
         0.038
       ],
       "pos": [
         0.0,
-        1.0175,
+        0.596,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.098,
+        0.66,
+        0.038
+      ],
+      "pos": [
+        -0.324,
+        1.5,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.098,
+        0.66,
+        0.038
+      ],
+      "pos": [
+        0.324,
+        1.5,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.746,
+        0.183,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        1.9215,
         0.0
       ],
       "mat": 0
