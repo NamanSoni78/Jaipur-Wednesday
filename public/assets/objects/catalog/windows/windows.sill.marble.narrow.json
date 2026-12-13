@@ -8,7 +8,7 @@
     "marble",
     "residential",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.9,
@@ -39,6 +39,12 @@
       "color": "#f2b884",
       "roughness": 0.78,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -48,7 +54,8 @@
         "#f6f0e4",
         "#dcd2c2",
         "#ccbdaa",
-        "#eeb785"
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
@@ -57,7 +64,8 @@
         "#ede0c6",
         "#d4c6ac",
         "#cfbda1",
-        "#eeb785"
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
@@ -66,7 +74,8 @@
         "#f0d9d4",
         "#d7bdb6",
         "#dbb8af",
-        "#eeb785"
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
@@ -75,7 +84,8 @@
         "#e3d7be",
         "#cbbea3",
         "#cebe9e",
-        "#eeb785"
+        "#eeb785",
+        "#f0c694"
       ]
     }
   ],
@@ -268,6 +278,68 @@
         0.0304,
         0.2256
       ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0192,
+        0.0192,
+        0.88
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.0608,
+        0.0968
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.0208,
+        0.1632
+      ],
+      "pos": [
+        0.0,
+        0.0448,
+        -0.0096
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.0288,
+        0.204
+      ],
+      "pos": [
+        -0.415,
+        0.0624,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.0288,
+        0.204
+      ],
+      "pos": [
+        0.415,
+        0.0624,
+        0.0
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -318,6 +390,40 @@
         0.0,
         90.0
       ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0192,
+        0.0192,
+        0.88
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0608,
+        0.0968
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.0208,
+        0.1632
+      ],
+      "pos": [
+        0.0,
+        0.0448,
+        -0.0096
+      ],
+      "mat": 4
     }
   ],
   "lod2": [
@@ -348,6 +454,20 @@
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.0208,
+        0.1632
+      ],
+      "pos": [
+        0.0,
+        0.0448,
+        -0.0096
+      ],
+      "mat": 4
     }
   ],
   "notes": "Narrow 0.9m Makrana marble sill with bullnose front lip, underside drip groove, and mortar bed. Common on Jaipur bathroom and stair windows. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."

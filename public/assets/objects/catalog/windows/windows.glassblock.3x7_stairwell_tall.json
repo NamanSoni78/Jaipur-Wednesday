@@ -6,10 +6,10 @@
     "windows",
     "glassblock",
     "exterior",
-    "class:default",
     "residential",
     "stairwell",
-    "tall"
+    "tall",
+    "class:detail"
   ],
   "bbox": [
     0.72,
@@ -25,25 +25,26 @@
     },
     {
       "tex": "windows/glass_block_grid_a",
-      "color": "#eef8ff",
-      "roughness": 0.12,
-      "metalness": 0.05,
+      "color": "#e2f8ff",
+      "roughness": 0.08,
+      "metalness": 0.04,
       "transparent": true,
-      "opacity": 0.84
+      "opacity": 0.9
     },
     {
-      "color": "#eef8ff",
-      "roughness": 0.12,
-      "metalness": 0.05,
+      "color": "#e2f8ff",
+      "roughness": 0.08,
+      "metalness": 0.04,
       "transparent": true,
-      "opacity": 0.84,
+      "opacity": 0.9,
       "side": "double",
       "tex": "windows/glass_block_grid_a"
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#d8f6ff",
+      "roughness": 0.14,
+      "metalness": 0.04,
+      "tex": "windows/glass_block_grid_a"
     },
     {
       "tex": "windows/concrete_weathered_a",
@@ -56,6 +57,18 @@
       "color": "#efb885",
       "roughness": 0.78,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#f4f0e8",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#e8c498",
+      "roughness": 0.8,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -65,9 +78,11 @@
         "#c5beb0",
         "#c1e9ef",
         "#eef8fa",
-        null,
+        "#d8f6ff",
         "#d2c8b6",
-        "#ecb786"
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498"
       ]
     },
     {
@@ -76,9 +91,11 @@
         "#c4beb2",
         "#a9eff6",
         "#baedef",
-        null,
+        "#d8f6ff",
         "#d2c8b6",
-        "#ecb786"
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498"
       ]
     },
     {
@@ -87,9 +104,11 @@
         "#cbbea6",
         "#ffe17b",
         "#ffe090",
-        null,
+        "#d8f6ff",
         "#d2c8b6",
-        "#ecb786"
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498"
       ]
     },
     {
@@ -98,9 +117,11 @@
         "#e1d7c3",
         "#d8e3e5",
         "#eef2f4",
-        null,
+        "#d8f6ff",
         "#d2c8b6",
-        "#ecb786"
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498"
       ]
     }
   ],
@@ -325,6 +346,132 @@
         1.276,
         0.0286
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        1.33,
+        0.1469
+      ],
+      "pos": [
+        -0.1,
+        0.725,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        1.33,
+        0.1469
+      ],
+      "pos": [
+        0.1,
+        0.725,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.014,
+        0.1469
+      ],
+      "pos": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.014,
+        0.1469
+      ],
+      "pos": [
+        0.0,
+        0.44,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.014,
+        0.1469
+      ],
+      "pos": [
+        0.0,
+        0.63,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.014,
+        0.1469
+      ],
+      "pos": [
+        0.0,
+        0.82,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.014,
+        0.1469
+      ],
+      "pos": [
+        0.0,
+        1.01,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.6,
+        0.014,
+        0.1469
+      ],
+      "pos": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.71,
+        0.036,
+        0.194
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "lod1": [

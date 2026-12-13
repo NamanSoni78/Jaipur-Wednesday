@@ -7,10 +7,10 @@
     "casement",
     "exterior",
     "open",
-    "class:default",
     "residential",
     "modern",
-    "tall"
+    "tall",
+    "class:detail"
   ],
   "bbox": [
     0.8,
@@ -20,35 +20,36 @@
   "materials": [
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#ccd2d6",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#cad3d7",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c7d3de",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/sandstone_jaipur_a",
@@ -61,6 +62,18 @@
       "color": "#f8ca64",
       "roughness": 0.28,
       "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -70,10 +83,12 @@
         "#c2c8cc",
         "#c0c8cd",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -82,10 +97,12 @@
         "#eac390",
         "#e8c390",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -94,10 +111,12 @@
         "#e6e4de",
         "#d8d5ce",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -106,10 +125,12 @@
         "#bdc9d3",
         "#bbc9d6",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -376,6 +397,94 @@
         0.0652,
         0.6991
       ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        -0.355,
+        0.4344,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        -0.355,
+        1.3756,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        -0.042,
+        0.8688,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        0.355,
+        0.4344,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        0.355,
+        1.3756,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        0.042,
+        0.8688,
+        0.075
+      ],
+      "mat": 7
     }
   ],
   "lod1": [

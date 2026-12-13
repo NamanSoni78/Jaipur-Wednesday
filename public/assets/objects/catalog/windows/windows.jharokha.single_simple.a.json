@@ -7,7 +7,7 @@
     "jharokha",
     "exterior",
     "residential",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.5,
@@ -51,6 +51,18 @@
       "color": "#827369",
       "roughness": 0.94,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -62,7 +74,9 @@
         "#e1c4a1",
         "#f3b48e",
         "#b1bcb1",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -73,7 +87,9 @@
         "#efd1d2",
         "#ffa8b8",
         "#b2bcb1",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -84,7 +100,9 @@
         "#f1e4ce",
         "#d9c8ae",
         "#b1bcb1",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -95,7 +113,9 @@
         "#e6c080",
         "#f6b95f",
         "#b1bcb1",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -525,6 +545,42 @@
         -0.0816
       ],
       "mat": 0
+    },
+    {
+      "op": "lathe",
+      "seg": 10,
+      "profile": [
+        [
+          0.038,
+          0.0
+        ],
+        [
+          0.048,
+          0.03325
+        ],
+        [
+          0.024,
+          0.0665
+        ],
+        [
+          0.034,
+          0.09576
+        ],
+        [
+          0.008,
+          0.12236000000000001
+        ],
+        [
+          0.0,
+          0.133
+        ]
+      ],
+      "pos": [
+        0.0,
+        1.762,
+        0.0
+      ],
+      "mat": 6
     }
   ],
   "lod1": [

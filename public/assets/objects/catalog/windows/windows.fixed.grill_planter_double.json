@@ -9,7 +9,7 @@
     "planter",
     "residential",
     "exterior",
-    "class:vegetation"
+    "class:detail"
   ],
   "bbox": [
     1.31,
@@ -39,18 +39,19 @@
       "doubleSided": true
     },
     {
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "windows/terracotta_pot_a",
@@ -78,6 +79,18 @@
       "color": "#f8ca64",
       "roughness": 0.28,
       "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -88,11 +101,13 @@
         "#909aa5",
         "#909aa5",
         null,
-        null,
+        "#9ad0ee",
         "#ffae75",
         "#ffffff",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -102,11 +117,13 @@
         "#919aa3",
         "#919aa3",
         null,
-        null,
+        "#9ad0ee",
         "#ffae75",
         "#ffffff",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -116,11 +133,13 @@
         "#a0979b",
         "#a0979b",
         null,
-        null,
+        "#9ad0ee",
         "#ffaf75",
         "#ffffff",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -130,11 +149,13 @@
         "#d8d4ca",
         "#d8d4ca",
         null,
-        null,
+        "#9ad0ee",
         "#ffae75",
         "#ffffff",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -551,6 +572,48 @@
         0.1057,
         0.0678
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.345,
+        0.1065
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        -0.4454,
+        0.045,
+        0.0774
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        0.4454,
+        0.045,
+        0.0774
+      ],
+      "mat": 10
     }
   ],
   "lod1": [

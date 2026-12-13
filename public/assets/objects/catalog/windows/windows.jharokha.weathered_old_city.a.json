@@ -60,6 +60,18 @@
       "color": "#81b8b8",
       "roughness": 0.78,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -72,7 +84,9 @@
         "#cabdad",
         "#b1bcb1",
         null,
-        "#7ab2b5"
+        "#7ab2b5",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -84,7 +98,9 @@
         "#d9caba",
         "#b1bcb1",
         null,
-        "#7daec7"
+        "#7daec7",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -96,7 +112,9 @@
         "#e9bb71",
         "#b1bcb1",
         null,
-        "#ff8c7f"
+        "#ff8c7f",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -108,7 +126,9 @@
         "#e2b996",
         "#b1bcb1",
         null,
-        "#e69a63"
+        "#e69a63",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -716,6 +736,42 @@
       ],
       "mat": 1,
       "seg": 8
+    },
+    {
+      "op": "lathe",
+      "seg": 10,
+      "profile": [
+        [
+          0.038,
+          0.0
+        ],
+        [
+          0.048,
+          0.035
+        ],
+        [
+          0.024,
+          0.07
+        ],
+        [
+          0.034,
+          0.1008
+        ],
+        [
+          0.008,
+          0.12880000000000003
+        ],
+        [
+          0.0,
+          0.14
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.225,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "lod1": [

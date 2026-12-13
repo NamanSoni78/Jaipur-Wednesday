@@ -29,18 +29,19 @@
       "metalness": 0.0
     },
     {
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "windows/sandstone_jaipur_a",
@@ -53,6 +54,18 @@
       "color": "#f8ca64",
       "roughness": 0.28,
       "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -62,9 +75,11 @@
         "#e8b88c",
         "#e79a61",
         null,
-        null,
+        "#9ad0ee",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -73,9 +88,11 @@
         "#ffaf83",
         "#eb9862",
         null,
-        null,
+        "#9ad0ee",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -84,9 +101,11 @@
         "#ffa8ba",
         "#e49a6a",
         null,
-        null,
+        "#9ad0ee",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -95,9 +114,11 @@
         "#e8e0d0",
         "#e39a69",
         null,
-        null,
+        "#9ad0ee",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -634,6 +655,48 @@
         0.1245,
         0.0462
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.595,
+        0.0726
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        -0.4216,
+        0.045,
+        0.0528
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        0.4216,
+        0.045,
+        0.0528
+      ],
+      "mat": 7
     }
   ],
   "lod1": [

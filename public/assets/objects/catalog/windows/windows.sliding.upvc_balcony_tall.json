@@ -6,10 +6,10 @@
     "windows",
     "sliding",
     "exterior",
-    "class:default",
     "residential",
     "balcony",
-    "upvc"
+    "upvc",
+    "class:detail"
   ],
   "bbox": [
     1.51,
@@ -30,24 +30,25 @@
       "metalness": 0.05
     },
     {
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c7d3de",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/sandstone_jaipur_a",
@@ -60,6 +61,18 @@
       "color": "#f8ca64",
       "roughness": 0.28,
       "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#e2e9ef",
+      "roughness": 0.22,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.22,
+      "metalness": 0.26
     }
   ],
   "variants": [
@@ -69,10 +82,12 @@
         "#f6f2e8",
         "#ece6da",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54"
       ]
     },
     {
@@ -81,10 +96,12 @@
         "#eadec6",
         "#ddd0b6",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54"
       ]
     },
     {
@@ -93,10 +110,12 @@
         "#b9bfc7",
         "#b8bfcb",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54"
       ]
     },
     {
@@ -105,10 +124,12 @@
         "#f8b484",
         "#fbb383",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54"
       ]
     }
   ],
@@ -404,6 +425,148 @@
         0.1582,
         0.0224
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.022,
+        0.1408
+      ],
+      "pos": [
+        0.0,
+        0.026,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.022,
+        0.1408
+      ],
+      "pos": [
+        0.0,
+        2.084,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        2.03,
+        0.0896
+      ],
+      "pos": [
+        0.0,
+        1.055,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.068,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        1.0128,
+        0.048
+      ],
+      "mat": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.12
+      ],
+      "seg": 8,
+      "pos": [
+        -0.69,
+        0.9706,
+        0.0544
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        -0.69,
+        0.9206,
+        0.0424
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        -0.69,
+        1.0206,
+        0.0424
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.12
+      ],
+      "seg": 8,
+      "pos": [
+        0.69,
+        0.9706,
+        0.0544
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        0.69,
+        0.9206,
+        0.0424
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        0.69,
+        1.0206,
+        0.0424
+      ],
+      "mat": 7
     }
   ],
   "lod1": [
@@ -558,6 +721,48 @@
         0.076,
         0.1152
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.022,
+        0.1408
+      ],
+      "pos": [
+        0.0,
+        0.026,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.022,
+        0.1408
+      ],
+      "pos": [
+        0.0,
+        2.084,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        2.03,
+        0.0896
+      ],
+      "pos": [
+        0.0,
+        1.055,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "lod2": [
@@ -617,6 +822,48 @@
         0.076,
         0.1152
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.022,
+        0.1408
+      ],
+      "pos": [
+        0.0,
+        0.026,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.022,
+        0.1408
+      ],
+      "pos": [
+        0.0,
+        2.084,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        2.03,
+        0.0896
+      ],
+      "pos": [
+        0.0,
+        1.055,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "notes": "Full-height 1.5x2.1m UPVC balcony sliding window-door with heavy bottom track and vertical pull handles. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."

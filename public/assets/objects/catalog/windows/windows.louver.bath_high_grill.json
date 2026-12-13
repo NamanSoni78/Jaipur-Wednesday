@@ -7,10 +7,10 @@
     "louver",
     "ventilator",
     "exterior",
-    "class:default",
     "residential",
     "bathroom",
-    "security"
+    "security",
+    "class:detail"
   ],
   "bbox": [
     0.61,
@@ -26,23 +26,24 @@
     },
     {
       "tex": "windows/glass_frosted_reeded_a",
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double"
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c8d3db",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/grill_vertical_bars_cutout",
@@ -64,6 +65,21 @@
       "color": "#f8ca64",
       "roughness": 0.28,
       "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#dfe6ec",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/glass_frosted_reeded_a",
+      "color": "#e6f8ff",
+      "roughness": 0.08,
+      "metalness": 0.04,
+      "transparent": true,
+      "opacity": 0.86,
+      "side": "double"
     }
   ],
   "variants": [
@@ -72,11 +88,13 @@
       "partColors": [
         "#7ca0a8",
         null,
-        null,
+        "#9ad0ee",
         null,
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#dfe6ec",
+        "#e6f8ff"
       ]
     },
     {
@@ -84,11 +102,13 @@
       "partColors": [
         "#ddd6c7",
         null,
-        null,
+        "#9ad0ee",
         null,
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#dfe6ec",
+        "#e6f8ff"
       ]
     },
     {
@@ -96,11 +116,13 @@
       "partColors": [
         "#f58078",
         null,
-        null,
+        "#9ad0ee",
         null,
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#dfe6ec",
+        "#e6f8ff"
       ]
     },
     {
@@ -108,11 +130,13 @@
       "partColors": [
         "#919aa3",
         null,
-        null,
+        "#9ad0ee",
         null,
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#dfe6ec",
+        "#e6f8ff"
       ]
     }
   ],
@@ -357,6 +381,162 @@
         0.07,
         0.0189
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.123,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.189,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.255,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.321,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.387,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.41,
+        0.0783
+      ],
+      "pos": [
+        -0.257,
+        0.255,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.41,
+        0.0783
+      ],
+      "pos": [
+        0.257,
+        0.255,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        0.26,
+        0.2142,
+        0.0459
+      ],
+      "rot": [
+        35,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "seg": 6,
+      "pos": [
+        0.26,
+        0.1938,
+        0.0513
+      ],
+      "mat": 7
     }
   ],
   "lod1": [
@@ -543,6 +723,129 @@
         0.028,
         0.0972
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.123,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.189,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.255,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.321,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.387,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.41,
+        0.0783
+      ],
+      "pos": [
+        -0.257,
+        0.255,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.41,
+        0.0783
+      ],
+      "pos": [
+        0.257,
+        0.255,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "lod2": [
@@ -602,6 +905,34 @@
         0.028,
         0.0972
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.41,
+        0.0783
+      ],
+      "pos": [
+        -0.257,
+        0.255,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.41,
+        0.0783
+      ],
+      "pos": [
+        0.257,
+        0.255,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "notes": "High-mounted bathroom glass louver fitted with exterior vertical iron security bars. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."

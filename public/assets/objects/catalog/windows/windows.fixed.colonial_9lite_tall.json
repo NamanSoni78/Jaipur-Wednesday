@@ -6,11 +6,11 @@
     "windows",
     "fixed",
     "exterior",
-    "class:default",
     "heritage",
     "colonial",
     "stairwell",
-    "tall"
+    "tall",
+    "class:detail"
   ],
   "bbox": [
     1.21,
@@ -31,18 +31,19 @@
       "metalness": 0.0
     },
     {
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "windows/sandstone_jaipur_a",
@@ -55,6 +56,18 @@
       "color": "#f8ca64",
       "roughness": 0.28,
       "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -64,9 +77,11 @@
         "#e59b62",
         "#e49b60",
         null,
-        null,
+        "#9ad0ee",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -75,9 +90,11 @@
         "#e69969",
         "#e49a69",
         null,
-        null,
+        "#9ad0ee",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -86,9 +103,11 @@
         "#e8decd",
         "#f3ebd9",
         null,
-        null,
+        "#9ad0ee",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -97,9 +116,11 @@
         "#7ab984",
         "#78ba82",
         null,
-        null,
+        "#9ad0ee",
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -270,6 +291,48 @@
         0.1395,
         0.021
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.795,
+        0.033
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.09
+      ],
+      "pos": [
+        -0.4114,
+        0.045,
+        0.024
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.09
+      ],
+      "pos": [
+        0.4114,
+        0.045,
+        0.024
+      ],
+      "mat": 7
     }
   ],
   "lod1": [

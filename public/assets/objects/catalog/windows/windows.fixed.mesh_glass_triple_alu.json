@@ -18,22 +18,22 @@
   "materials": [
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#ccd2d6",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#cbd2d7",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
@@ -47,15 +47,16 @@
       "doubleSided": true
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c9d2de",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/sandstone_jaipur_a",
@@ -68,6 +69,18 @@
       "color": "#f8ca64",
       "roughness": 0.28,
       "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -78,10 +91,12 @@
         "#c1c8cd",
         null,
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -91,10 +106,12 @@
         "#eac391",
         null,
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -104,10 +121,12 @@
         "#d8d5ce",
         null,
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -117,10 +136,12 @@
         "#bbc9d6",
         null,
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -509,6 +530,48 @@
         0.102,
         0.0213
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.295,
+        0.0334
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.0912
+      ],
+      "pos": [
+        -0.6154,
+        0.045,
+        0.0243
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.0912
+      ],
+      "pos": [
+        0.6154,
+        0.045,
+        0.0243
+      ],
+      "mat": 9
     }
   ],
   "lod1": [

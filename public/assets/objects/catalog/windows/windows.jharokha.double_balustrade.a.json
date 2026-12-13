@@ -9,7 +9,7 @@
     "heritage",
     "exterior",
     "residential",
-    "class:detail"
+    "class:hero"
   ],
   "bbox": [
     2.43,
@@ -31,11 +31,11 @@
     },
     {
       "tex": "windows/glass_tinted_dusty_a",
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double"
     },
     {
@@ -54,6 +54,18 @@
       "color": "#827369",
       "roughness": 0.94,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -65,7 +77,9 @@
         null,
         "#ece2d4",
         "#ffae84",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -76,7 +90,9 @@
         null,
         "#f0e6d8",
         "#ffa8b9",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -87,7 +103,9 @@
         null,
         "#eae0ce",
         "#d3bc9e",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -98,7 +116,9 @@
         null,
         "#ebe0c6",
         "#fbb859",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -1292,6 +1312,42 @@
       ],
       "mat": 1,
       "seg": 8
+    },
+    {
+      "op": "lathe",
+      "seg": 10,
+      "profile": [
+        [
+          0.038,
+          0.0
+        ],
+        [
+          0.048,
+          0.035
+        ],
+        [
+          0.024,
+          0.07
+        ],
+        [
+          0.034,
+          0.1008
+        ],
+        [
+          0.008,
+          0.12880000000000003
+        ],
+        [
+          0.0,
+          0.14
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.295,
+        0.0
+      ],
+      "mat": 6
     }
   ],
   "lod1": [

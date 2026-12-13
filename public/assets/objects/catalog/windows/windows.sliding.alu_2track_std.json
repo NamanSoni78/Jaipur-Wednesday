@@ -6,9 +6,9 @@
     "windows",
     "sliding",
     "exterior",
-    "class:default",
     "residential",
-    "modern"
+    "modern",
+    "class:detail"
   ],
   "bbox": [
     1.21,
@@ -18,35 +18,36 @@
   "materials": [
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#ccd2d6",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#cad2d8",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c6d3e0",
-      "roughness": 0.3,
-      "metalness": 0.22
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/sandstone_jaipur_a",
@@ -59,6 +60,18 @@
       "color": "#f8ca64",
       "roughness": 0.28,
       "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#e2e9ef",
+      "roughness": 0.22,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.22,
+      "metalness": 0.26
     }
   ],
   "variants": [
@@ -68,10 +81,12 @@
         "#c6ccd0",
         "#c0c8ce",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54"
       ]
     },
     {
@@ -80,10 +95,12 @@
         "#e6c395",
         "#e6c492",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54"
       ]
     },
     {
@@ -92,10 +109,12 @@
         "#e6e5e0",
         "#d8d6d0",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54"
       ]
     },
     {
@@ -104,10 +123,12 @@
         "#bec8d4",
         "#bec8d4",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54"
       ]
     },
     {
@@ -116,10 +137,12 @@
         "#f1bf9f",
         "#f4be9e",
         null,
-        null,
+        "#9ad0ee",
         null,
         "#ecb789",
-        "#eec66a"
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54"
       ]
     }
   ],
@@ -387,6 +410,148 @@
         0.0436,
         0.1008
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.022,
+        0.1232
+      ],
+      "pos": [
+        0.0,
+        0.026,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.022,
+        0.1232
+      ],
+      "pos": [
+        0.0,
+        1.184,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.13,
+        0.0784
+      ],
+      "pos": [
+        0.0,
+        0.605,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.068,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.5808,
+        0.042
+      ],
+      "mat": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.12
+      ],
+      "seg": 8,
+      "pos": [
+        -0.54,
+        0.5566,
+        0.0476
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        -0.54,
+        0.5066,
+        0.0356
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        -0.54,
+        0.6066,
+        0.0356
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.12
+      ],
+      "seg": 8,
+      "pos": [
+        0.54,
+        0.5566,
+        0.0476
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        0.54,
+        0.5066,
+        0.0356
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        0.54,
+        0.6066,
+        0.0356
+      ],
+      "mat": 7
     }
   ],
   "lod1": [
@@ -541,6 +706,48 @@
         0.0436,
         0.1008
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.022,
+        0.1232
+      ],
+      "pos": [
+        0.0,
+        0.026,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.022,
+        0.1232
+      ],
+      "pos": [
+        0.0,
+        1.184,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.13,
+        0.0784
+      ],
+      "pos": [
+        0.0,
+        0.605,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "lod2": [
@@ -600,6 +807,48 @@
         0.0436,
         0.1008
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.022,
+        0.1232
+      ],
+      "pos": [
+        0.0,
+        0.026,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        1.19,
+        0.022,
+        0.1232
+      ],
+      "pos": [
+        0.0,
+        1.184,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.13,
+        0.0784
+      ],
+      "pos": [
+        0.0,
+        0.605,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "notes": "Standard Jaipur apartment 2-track anodized aluminum slider (1.2x1.2m), offset sashes in Z, bottom tracks, touch-lock latches, dusty glass. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."

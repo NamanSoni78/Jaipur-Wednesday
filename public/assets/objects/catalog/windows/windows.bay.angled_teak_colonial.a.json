@@ -37,16 +37,28 @@
     },
     {
       "tex": "windows/glass_tinted_dusty_a",
-      "color": "#f0f9ff",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.8,
+      "opacity": 0.84,
       "side": "double"
     },
     {
       "color": "#827369",
       "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -58,7 +70,9 @@
         "#ed995d",
         "#f0985b",
         null,
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -68,7 +82,9 @@
         "#ed995d",
         "#f4975b",
         null,
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -78,7 +94,9 @@
         "#ef985b",
         "#f0985c",
         null,
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -88,7 +106,9 @@
         "#e89962",
         "#ee985e",
         null,
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -865,6 +885,78 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.14,
+        0.2295
+      ],
+      "pos": [
+        -0.6596,
+        0.09,
+        0.0612
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.14,
+        0.2295
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        0.0612
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.14,
+        0.2295
+      ],
+      "pos": [
+        0.6596,
+        0.09,
+        0.0612
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.075
+      ],
+      "seg": 6,
+      "pos": [
+        -0.3492,
+        1.1492,
+        0.1836
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.075
+      ],
+      "seg": 6,
+      "pos": [
+        0.3492,
+        1.1492,
+        0.1836
+      ],
+      "mat": 5
     }
   ],
   "lod1": [

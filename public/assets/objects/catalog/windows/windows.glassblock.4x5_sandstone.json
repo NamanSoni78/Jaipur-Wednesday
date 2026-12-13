@@ -6,9 +6,9 @@
     "windows",
     "glassblock",
     "exterior",
-    "class:default",
     "heritage",
-    "residential"
+    "residential",
+    "class:detail"
   ],
   "bbox": [
     0.95,
@@ -24,25 +24,26 @@
     },
     {
       "tex": "windows/glass_block_grid_a",
-      "color": "#eef8ff",
-      "roughness": 0.12,
-      "metalness": 0.05,
+      "color": "#e2f8ff",
+      "roughness": 0.08,
+      "metalness": 0.04,
       "transparent": true,
-      "opacity": 0.84
+      "opacity": 0.9
     },
     {
-      "color": "#eef8ff",
-      "roughness": 0.12,
-      "metalness": 0.05,
+      "color": "#e2f8ff",
+      "roughness": 0.08,
+      "metalness": 0.04,
       "transparent": true,
-      "opacity": 0.84,
+      "opacity": 0.9,
       "side": "double",
       "tex": "windows/glass_block_grid_a"
     },
     {
-      "color": "#7c746b",
-      "roughness": 0.94,
-      "metalness": 0.0
+      "color": "#d8f6ff",
+      "roughness": 0.14,
+      "metalness": 0.04,
+      "tex": "windows/glass_block_grid_a"
     },
     {
       "tex": "windows/concrete_weathered_a",
@@ -55,6 +56,18 @@
       "color": "#efb885",
       "roughness": 0.78,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#f4f0e8",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#e8c498",
+      "roughness": 0.8,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -64,9 +77,11 @@
         "#e8b88c",
         "#d7ecee",
         "#eef8fa",
-        null,
+        "#d8f6ff",
         "#d2c8b6",
-        "#ecb786"
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498"
       ]
     },
     {
@@ -75,9 +90,11 @@
         "#ffaf81",
         "#ffe17f",
         "#ffe090",
-        null,
+        "#d8f6ff",
         "#d2c8b6",
-        "#ecb786"
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498"
       ]
     },
     {
@@ -86,9 +103,11 @@
         "#e6dece",
         "#aaeff4",
         "#baedef",
-        null,
+        "#d8f6ff",
         "#d2c8b6",
-        "#ecb786"
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498"
       ]
     },
     {
@@ -97,9 +116,11 @@
         "#ffa8b7",
         "#dce4e6",
         "#eef2f4",
-        null,
+        "#d8f6ff",
         "#d2c8b6",
-        "#ecb786"
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498"
       ]
     }
   ],
@@ -324,6 +345,118 @@
         0.9768,
         0.0342
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.99,
+        0.1757
+      ],
+      "pos": [
+        -0.2075,
+        0.555,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.99,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.555,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.99,
+        0.1757
+      ],
+      "pos": [
+        0.2075,
+        0.555,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.83,
+        0.014,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.258,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.83,
+        0.014,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.456,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.83,
+        0.014,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.654,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.83,
+        0.014,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.852,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.036,
+        0.234
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "lod1": [
@@ -431,6 +564,20 @@
         0.05,
         0.2196
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.036,
+        0.234
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "lod2": [

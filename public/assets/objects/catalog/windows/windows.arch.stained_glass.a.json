@@ -38,7 +38,7 @@
     {
       "tex": "windows/stained_glass_multi_a",
       "color": "#ffffff",
-      "roughness": 0.14,
+      "roughness": 0.12,
       "metalness": 0.04,
       "transparent": true,
       "opacity": 0.84,
@@ -47,6 +47,18 @@
     {
       "color": "#827369",
       "roughness": 0.94,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -58,7 +70,9 @@
         "#f1e8da",
         "#f1975d",
         "#ffffff",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -68,7 +82,9 @@
         "#f1e8da",
         "#f3975c",
         "#fff4e7",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -78,7 +94,9 @@
         "#eadece",
         "#f19761",
         "#ffe8d5",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
@@ -88,7 +106,9 @@
         "#d4c6b0",
         "#ef985b",
         "#e7f4ff",
-        null
+        null,
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -814,6 +834,102 @@
         -0.005
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.09,
+        0.207
+      ],
+      "pos": [
+        -0.575,
+        0.05,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.06,
+        0.207
+      ],
+      "pos": [
+        -0.575,
+        1.1842,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.024
+      ],
+      "seg": 8,
+      "pos": [
+        -0.442,
+        1.6044,
+        0.0874
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.09,
+        0.207
+      ],
+      "pos": [
+        0.575,
+        0.05,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.11,
+        0.06,
+        0.207
+      ],
+      "pos": [
+        0.575,
+        1.1842,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.042,
+        0.042,
+        0.024
+      ],
+      "seg": 8,
+      "pos": [
+        0.442,
+        1.6044,
+        0.0874
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
     }
   ],
   "lod1": [

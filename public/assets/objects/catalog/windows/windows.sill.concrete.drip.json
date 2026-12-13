@@ -8,7 +8,7 @@
     "concrete",
     "residential",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.28,
@@ -33,6 +33,12 @@
       "color": "#f2b884",
       "roughness": 0.78,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -41,7 +47,8 @@
       "partColors": [
         "#c7beae",
         "#d4c8b2",
-        "#eeb785"
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
@@ -49,7 +56,8 @@
       "partColors": [
         "#e0d8c6",
         "#efe7d6",
-        "#eeb785"
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
@@ -57,7 +65,8 @@
       "partColors": [
         "#ffabb3",
         "#faadb5",
-        "#eeb785"
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
@@ -65,7 +74,8 @@
       "partColors": [
         "#dfbc84",
         "#dabe91",
-        "#eeb785"
+        "#eeb785",
+        "#f0c694"
       ]
     }
   ],
@@ -270,6 +280,170 @@
         0.038,
         0.235
       ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.26
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.076,
+        0.097
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.026,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.056,
+        -0.01
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        -0.4608,
+        0.024,
+        -0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        -0.4608,
+        0.03,
+        0.045
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.024,
+        -0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.03,
+        0.045
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.045,
+        0.14
+      ],
+      "pos": [
+        0.4608,
+        0.024,
+        -0.02
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        0.4608,
+        0.03,
+        0.045
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.036,
+        0.2125
+      ],
+      "pos": [
+        -0.605,
+        0.078,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.036,
+        0.2125
+      ],
+      "pos": [
+        0.605,
+        0.078,
+        0.0
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -319,6 +493,40 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.024,
+        0.024,
+        1.26
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.076,
+        0.097
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.026,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.056,
+        -0.01
+      ],
+      "mat": 3
     }
   ],
   "lod2": [
@@ -368,6 +576,20 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        0.026,
+        0.17
+      ],
+      "pos": [
+        0.0,
+        0.056,
+        -0.01
+      ],
+      "mat": 3
     }
   ],
   "notes": "Cast RCC weathered concrete window sill with sloped wash top and underside drip throat, standard on mid-century Jaipur apartments. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."

@@ -145,3 +145,29 @@ Following a full-resolution (`1280×800`) native-vision audit of the Pass-2 hero
 4. **Updated Vision Ledger & Technical Gates**:
    - Appended 24 full-resolution Pass-3 verified frames (18 golden family heroes, 4 `batch=16` golden sheets, 2 night emissives) → **954 total ledger entries / 952 distinct frames** (`fleet/part4/w3/vision-ledger.jsonl`), with 25 new Pass-3 curated PNGs in `research/qa/part4-w3/` (all ≤ 195 KB).
    - Re-verified all 5 hard technical gates: `qa_objects.py` (`360 PASS, 0 errors, 0 warnings`), `qa_textures.py` (`57 files, 0 errors`), `build_index.py` (0 drift), `npx tsc --noEmit` (0 errors), `npm run build` (clean production build).
+
+---
+
+## 9) Pass-4 — True GTA-6 3D Architectural Sculpture, Sky-Reflective Glass & Micro-Detail Overhaul
+
+Following owner review after Pass-3, a full Pass-4 geometric sculpture and material-contrast overhaul was executed across all **360 recipes** (18 families) and **6 hero 128×128 textures**, verified at full `1280×800` resolution in `/objectlab` golden-hour lighting:
+
+### Key Pass-4 Upgrades
+- **6 Rebuilt 128×128 Hero Textures** (`qa_textures.py`: 57 files, 0 errors):
+  - `glass_tinted_dusty_a.png`: Sunlit cerulean sky-to-gold reflective gradient with diagonal sun-glint streaks (replacing flat muddy brown).
+  - `glass_block_grid_a.png`: Crystalline aqua wavy blocks with crisp white mortar grout.
+  - `glass_frosted_reeded_a.png`: Bright vertical reeded sea-glass slats.
+  - `planter_foliage_cutout.png`: Multi-tone emerald foliage canopy accented with marigold & bougainvillea.
+  - `ac_front_louver_a.png`: Warm sunlit ivory intake bezel with brushed metallic brand strip and clean matte control backing (legacy painted dial circles removed so only real 3D rotary knobs appear).
+  - `stained_glass_multi_a.png`: Jewel-toned Rajasthani ruby, sapphire, emerald, marigold, and turquoise stained-glass panes with crisp dark lead cames.
+- **3D Architectural Sculpture Across All 18 Families** (`qa_objects.py`: 360 PASS, 0 errors, 0 warnings):
+  - **Sky-Reflective Glass & Bright Hardware**: Replaced muddy `#7c746b` interior glass backings across `sliding`, `bay`, `fixed`, `louver`, `casement`, and `glassblock` with sunlit cerulean/aqua reflective glass (`#9ad0ee` / `#d8f6ff`), brightened anodized aluminum (`#dfe6ed`) and brass (`#f4cb54`).
+  - **`security.*` (6)**: Stripped fat white `cone` parts; rebuilt with 16–26 razor-sharp multi-angled 3D `extrude` broken bottle-glass shards (bottle-green, beer-amber, crystal-clear) embedded in rough mortar coping.
+  - **`planter.*` (10)**: Added rolled rim molding, stepped plinth, 3 recessed Jaipur front panels, drainage weep-holes, 6 lush crossed foliage tufts, and 14 delicate 3D marigold/bougainvillea blossom clusters (`r=0.011–0.017`, tuned after Pass-4 vision review).
+  - **`ac.*` (11)**: Added 7 real 3D tilted front louver slats, stepped front bezel, 2 rotary `cyl` control knobs + chrome badge, 4 side cooling vent ribs per side, galvanized L-brackets, and curved `tube` condensate drain pipe.
+  - **`chajja.*` (12), `lintel.*` (8), `sill.*` (10)**: Sculpted stepped Rajasthani corbel brackets with scroll cylinders, fascia dentils, carved trapezoidal keystones, rounded horizontal bullnose drip-edge cylinders, and end masonry lugs.
+  - **`shutter.*` (31), `sliding.*` (16), `glassblock.*` (10), `louver.*` (12), `exhaust.*` (8), `grill.*` (44)**: Added 3D wrought-iron strap hinges/knuckles/rivets & perimeter frames, bright multi-track aluminum rails + interlock stile + D-pull handles + crescent latch, exact `CxR` 3D white mortar grid mullions, 5–9 tilted 3D frosted-glass louver blades + side tracks + crank lever, 3D motor hub + 5 pitched fan blades + corner bolts + cross-guard, and 3D cylindrical iron rods + masonry anchor lugs + brass intersection rosettes.
+  - **`bay.*` (16), `casement.*` (24), `fixed.*` (18), `arch.*` (22), `jaali.*` (75), `jharokha.*` (27)**: Added under-sill corbels, 3D brass barrel hinges/handles, keystones, pilaster capitals/plinths & lotus spandrel medallions, corner sandstone rosettes, and turned `lathe` brass lotus kalash finials on jharokhas.
+- **Vision Loop & Curated Evidence**:
+  - Vision ledger updated to **964 entries / 962 distinct frames** (including 2 Pass-4 FAIL → fix → PASS micro-polish loops on `windows.ac.aged.yellowed` and `windows.planter.concrete.jaipur`).
+  - Curated Pass-4 ≤ 200 KB evidence added to `research/qa/part4-w3/`: `p4_audit_18families_v4.png` plus 7 transformed family hero frames (`p4_security_shards.png`, `p4_planter_jaipur.png`, `p4_ac_aged.png`, `p4_sliding_alu.png`, `p4_glassblock_2x6.png`, `p4_louver_bath.png`, `p4_exhaust_cage.png`).
