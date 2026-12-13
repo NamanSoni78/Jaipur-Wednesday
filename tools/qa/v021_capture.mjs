@@ -201,6 +201,7 @@ for (const [index, s] of shots.entries()) {
       travel,
       pss,
       sky: await page.evaluate(() => window.__jwSky?.getState?.()),
+      lamps: await page.evaluate(() => window.__NIGHT_LIGHTS_DEBUG),
       heap: sample.heap,
       alloc: sample.alloc,
       st: sample.st,
