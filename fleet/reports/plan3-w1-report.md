@@ -73,3 +73,52 @@ BC3 initially gave 28.75 dB. The native BC7 encoder uses a separate alpha index 
 | c12_15 | 8,471 | 1,338 | 189.475 | 22.865 | 8.29× | 11.72× | 10.741 / 0.538 |
 
 The production camera sweep shared the CPU during these timings. The assembled pages replace repeated interpreter work. The ratios do not predict a frame-rate multiplier.
+
+## Grade survey for Part 5
+
+Run `npm run grade -- --top 8` or `npm run grade -- --json`. [Full CLI output](../../research/qa/plan3/runs/grade.txt) and [Ajmer Road F4 capture](../../research/qa/plan3/diagnostic1/ajmer-high-day.webp) show the original placement elevations. F4 selects centre, worst footprint, pivot and off. Red means below tolerance and cyan means above. Ground includes the 2 cm lift and follows the actual mesh diagonal. A 5×5 sample over a rotated slab estimates the range between it and the rendered surface. The samples cannot recover missing DEM measurements.
+
+| Zone | Slabs | Centre below −1 cm | Entire slab below | Centre above 18 cm | Example |
+| --- | ---: | ---: | ---: | ---: | --- |
+| z27 | 7,432 | 1,345 | 79 | 85 | c6_14[273] −0.382 m |
+| z23 | 4,767 | 796 | 41 | 47 | c12_18[132] −0.588 m |
+| z14 | 5,331 | 785 | 46 | 42 | c9_10[93] −1.011 m |
+
+Of 112,272 slabs, 9,644 centres were buried and 9,274 floated. Only 604 were wholly buried. Of 101,824 eligible root placements, 4,554 were below −12 cm and 2,202 above 18 cm. Check for decks and intentional offsets before making changes. At Ajmer Road, four of 195 centres in the overlay were red and seven cyan. The selected green centre had a +6.4 cm clearance but the footprint ranged from −4.6 to +17.3 cm.
+
+## Rendering iteration log
+
+* The first assembled grid restored missing content yet retained an orange cast, repeated light panels and road gaps. The [ledger](../../tools/qa/ledger-v021/ledger.jsonl) records the individual defects. The second grid tests the terrain before the lighting change.
+* The [sky and ground smoke](../../research/qa/plan3/runs/smoke5) returned `SMOKE TEST: ALL PASS` for 12 populated scenes. It still reflected an artificial bright palace at night. The new probe renders the closest visible water plane and uses a sky fallback at other heights. Solar elevation now controls the water's night factor directly.
+* The first pane build omitted the new attribute on alternate LODs. The corrected upload path prepares all three levels. Shared street illumination uses a 1 MiB RGBA8 field, near direct lights, and one glint batch. Overlapping pool energy saturates. Wall spill is approximate and has no per-lamp occlusion.
+* Walled City c13_14 source b434 has nine pieces including a parapet and arches without a closed body. Johari Bazar has an overlapping median at the crossing. Nahargarh has disconnected upper details. Keep the Part 2 suppression contract. Part 5 should review those placements.
+* Hardware FPS, full-speed crossing stalls and whole-tab memory caps remain unverified on this software adapter. Browser measurements made during concurrent smoke runs cannot establish a comparable performance delta.
+
+## Proposed CI job
+
+Use a Linux runner with Node 24, stable Rust, a committed WASM module, and the checked-out world. This is a proposal for the orchestrator.
+
+```yaml
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: rustup component add rustfmt clippy
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: npm run rust:check
+      - run: npm run bake
+      - run: npm run bake -- --check
+      - run: node --experimental-strip-types --test tools/qa/v021/*.test.mjs
+      - run: npx tsc --noEmit
+      - run: npm run build
+      - run: |
+          npm run start -- -p 3155 &
+          curl --retry 30 --retry-connrefused --fail http://localhost:3155/jw/manifest
+          EXPECT_BACKEND=wasm-bc7 node tools/qa/v020_smoke.mjs
+```

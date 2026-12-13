@@ -2,6 +2,19 @@
 
 > Owner: `src/engine/**`, `src/components/**`, `src/app/**`, `public/workers/**` (agent C). Data contracts: `docs/SPEC-WORLD-DATA.md` + `docs/SPEC-TEXTURES.md` (read both, do not change them). Stack: Next.js 16 App Router + TypeScript + three@0.187 (already installed). NO React inside `src/engine/` (plain TS + an event bus). NO SSR of the engine.
 
+## Plan 3 delivery and rendering changes
+
+These sections describe the current candidate where earlier v1 budgets and implementation notes differ. JSON and PNG remain the authoring inputs. Neither ordinary Next.js builds nor ObjectLab require Cargo.
+
+* The optional native exporter lives in `rust/crates/jw-bake`. Run `npm run bake` after changing source files or use `npm run bake:watch` while editing. Output lives in ignored `rust/baked`. A deployment using this path must ship the active generation alongside the server. `npm run bake -- --check` compares against the TypeScript and JSON reference. `npm run wasm:build` updates the checked-in bindings after kernel changes.
+* `/jw/manifest` returns the current pack generation and available hero manifests. Missing packs, incompatible versions and a newer catalog index, zone index or heightmap disable packed delivery. A change to a single source file without reindexing needs a rebake or `?wasm=0`. `/jw/[asset]` allows only named runtime payloads. The lossless authoring archive stays offline.
+* The worker validates the generation, reads the catalog and chunk packs, and expands transforms and LOD mesh pages. Per-vertex style indices address four RGBA16F texels containing color, PBR, emission and window classification. Normals are quantized only at upload. All LODs share the same attribute layout. Two signed layer ranges address the BC7 sRGB texture arrays. `?png=1` selects PNG residency. `?wasm=0` selects source JSON and PNG.
+* Lighting follows solar elevation. The probe samples the sky without a second solar disc. Shadow texel snapping preserves light-space depth. The display shoulder only compresses excess above 0.82. Glass occupancy follows the placement pivot, local pane, use and hour. The lamp field covers 512 m with 1 m texels. Nearby direct-light budgets are 2, 2, 4 and 6 in ascending preset order. A single batched point pass provides fixture glints.
+* Lake and river tiles share the nearest visible planar probe within 650 m. The shader falls back to sky at other elevations or outside the projection. Probe widths are 192, 256, 512 and 768 pixels. The weather setting drives both roads and water unless `?monsoon=` overrides it.
+* A signed distance tile controls shoulders and material blends. Matching nearly collinear carriageway ends can extend their terrain coverage by half a joint up to 12 m long. This does not change placement transforms. The road shader samples the exact rendered triangular grid, excluding decks over 1.25 m from the DEM.
+* F4 cycles through original slab centres, footprint extremes, root placements and off. `?gradeDebug=1` through `3` select these views. `npm run grade -- --top 10` reports the same thresholds. Test grade before rendering corrections. Interpolation does not add survey detail to the 1024-square source DEM.
+* In development, F3 toggles timing and memory diagnostics. `?drs=1` allows the resolution governor. Use `tools/qa/v021_capture.mjs` for reproducible renders and `tools/qa/v020_smoke.mjs` for populated-scene shader checks. A software renderer cannot establish hardware frame rates.
+
 ## 1. Architecture
 
 ```
