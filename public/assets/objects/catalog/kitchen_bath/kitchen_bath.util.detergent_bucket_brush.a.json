@@ -20,31 +20,36 @@
       "tex": "kitchen_bath/plastic_bucket_a",
       "color": "#2d68a6",
       "roughness": 0.48,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/plastic_bucket_a",
       "color": "#e09a28",
       "roughness": 0.48,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "samples/teak_panel_a",
       "color": "#c89b6e",
       "roughness": 0.72,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/broom_grass_a",
       "color": "#e5c888",
       "roughness": 0.92,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     }
   ],
   "parts": [
@@ -199,5 +204,37 @@
       "seg": 4
     }
   ],
-  "notes": "5kg washing-powder plastic bucket with lid paired with a traditional wooden-back clothes scrubbing brush."
+  "notes": "5kg washing-powder plastic bucket with lid paired with a traditional wooden-back clothes scrubbing brush.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#2d68a6",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cobalt_hdpe",
+      "partColors": [
+        "#2e76d4",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_weathered",
+      "partColors": [
+        "#c8d0d8",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

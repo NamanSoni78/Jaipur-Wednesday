@@ -19,21 +19,24 @@
   "materials": [
     {
       "tex": "kitchen_bath/plastic_bucket_a",
-      "color": "#1d5da8",
-      "roughness": 0.45,
-      "metalness": 0.0
+      "color": "#2874d6",
+      "roughness": 0.36,
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/plastic_bucket_a",
-      "color": "#164985",
-      "roughness": 0.5,
-      "metalness": 0.0
+      "color": "#2874d6",
+      "roughness": 0.36,
+      "metalness": 0.0,
+      "side": "double"
     },
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#1c1e22",
-      "roughness": 0.42,
-      "metalness": 0.05
+      "tex": "kitchen_bath/plastic_bucket_a",
+      "color": "#2874d6",
+      "roughness": 0.36,
+      "metalness": 0.05,
+      "side": "double"
     }
   ],
   "parts": [
@@ -161,5 +164,31 @@
       "seg": 4
     }
   ],
-  "notes": "Iconic 200L Indian blue HDPE plastic water storage drum (58cm dia x 92cm H) with twin rolling ribs and black clamp-ring lid."
+  "notes": "Iconic 200L Indian blue HDPE plastic water storage drum (58cm dia x 92cm H) with twin rolling ribs and black clamp-ring lid.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#2874d6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cobalt_hdpe",
+      "partColors": [
+        "#2e76d4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_weathered",
+      "partColors": [
+        "#c8d0d8",
+        null,
+        null
+      ]
+    }
+  ]
 }
