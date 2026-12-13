@@ -165,3 +165,24 @@ Following owner visual review, a full V2 lighting, material, and hero-geometry o
    - `doors.hw.knocker.elephant_brass` (`detail`, 1168/348/180 tris): burnished antique gold brass, sculpted crown/trunk/ears, ivory tusks, obsidian eyes (`#261c18`) + vermilion forehead tilak, hammered ring.
    - `doors.hw.knocker.lion_brass` (`detail`, 906/448/156 tris): scalloped brass shield backplate, radial lion mane, sculpted brow/snout, dark eyes, heavy brass ring *(native vision caught CW extrude winding inverting front-cap normals → reversed CW→CCW across `parts`/`lod1`/`lod2` and re-verified PASS in DAY & GOLDEN)*.
 4. **Updated Evidence & Ledger**: Curated QA gallery updated to **55 PNGs** (all ≤200 KB); `fleet/part4/w2/vision-ledger.jsonl` updated to **1,107 verified entries** (including the V2 `lion_brass` FAIL → CCW-fix → PASS loop).
+
+## 11. V3 Architectural, Hardware & Indian Heritage Overhaul (31 Additional Rebuilds)
+
+Following a second visual quality review, **31 additional recipes** across five hero sub-families were rebuilt from scratch with exact bbox preservation (`±2 cm`) and verified in `/objectlab` via native vision:
+
+1. **Sculptural Stone & Wood Frames (8 recipes)**:
+   - `doors.frame.stone.cusped_arch`, `doors.frame.stone.double_portal`, `doors.frame.stone.haveli_bracket`, `doors.frame.stone.makrana_marble`, `doors.frame.architrave.walnut_mitered`, `doors.frame.wood.carved_corbel`, `doors.frame.wood.haveli_ganesh`, `doors.frame.wood.jaali_transom`.
+   - Upgraded from boxy frames to true 5-lobe Mughal cusped sandstone arches, stepped double-portal chaukhats with dentil cornices, moulded pilasters, carved lotus keystones, and corbelled woodwork.
+2. **Arched Haveli & Mughal Doors (5 recipes)**:
+   - `doors.panel.arched.pointed_haveli_double`, `doors.panel.arched.mughal_cusped_teak`, `doors.panel.arched.carved_wicket_double`, `doors.panel.arched.french_double_glass`, `doors.panel.arched.stained_glass_top`.
+   - Rebuilt with true pointed/cusped arched tops, raised teak mouldings, brass lotus bosses & rail studs, and deep sandstone arch surrounds.
+3. **Pierced 3D Jaali & Collapsible Bazaar Gates (8 recipes)**:
+   - Jaali (3): `doors.special.jaali.haveli_carved`, `doors.special.jaali.deodar_arched`, `doors.special.jaali.mughal_double` — pierced 3D geometric latticework framed in carved teak & sandstone.
+   - Collapsible (5): `doors.special.collapsible.bazaar_single`, `doors.special.collapsible.apartment_painted`, `doors.special.collapsible.balcony_narrow`, `doors.special.collapsible.old_city_rusted`, `doors.special.collapsible.accordion_partial` — true vertical channel pickets, 3D diamond scissor-lattice bands, top roller tracks, and lock plates.
+4. **Seamless Padlocks (7 recipes — 2-Iteration Vision Fix Loop)**:
+   - `doors.hw.padlock.navtal_closed`, `doors.hw.padlock.iron_square`, `doors.hw.padlock.laminated_steel`, `doors.hw.padlock.long_shackle_brass`, `doors.hw.padlock.navtal_open`, `doors.hw.padlock.combo_brass`, `doors.hw.padlock.shutter_disc`.
+   - Native vision caught a `TubeGeometry` Frenet-frame shoulder pinch on U-shackle arches, then caught a 90° radial-spoke rotation offset + sphere tri-budget overflow (3,344 > 1,200) on the first cylinder pass → resolved with a 10-segment tangent-aligned overlapping smooth `cyl` arch (`rot_z = theta - 180°`, zero spheres, 848 tris LOD0), machined collars, 3 brass reinforcement bands, 4 hex rivets, and sculpted keyhole cover. Verified PASS in DAY & GOLDEN.
+5. **Indian Door Heritage Props (3 recipes — Vision Fix Loop)**:
+   - `doors.indian.decal.nimbu_mirchi`, `doors.indian.nameplate.jharokha_brass`, `doors.indian.toran.bandhani`.
+   - Native vision caught `nimbu_mirchi`'s bottom charcoal (`koyla`) rendering as an unrotated cube because `rot` was written in radians instead of spec degrees → converted to degrees and rebuilt as a 2-piece tilted faceted organic charcoal lump. Verified PASS in DAY.
+6. **Updated Evidence & Ledger**: Curated QA gallery now at **60 PNGs** (at cap, every PNG ≤200 KB); `fleet/part4/w2/vision-ledger.jsonl` updated to **1,120 verified entries**; `qa_objects.py --category doors` **300 PASS, 0 errors, 0 warnings**.
