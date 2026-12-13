@@ -144,3 +144,24 @@ TSC_OK
 ✓ Compiled successfully in 16.4s
 ✓ Generating static pages using 1 worker (5/5) in 653ms
 ```
+
+---
+
+## 10) V2 GTA-6 Sunlit PBR & Sculptural Hero Overhaul (Post-Review Upgrade)
+
+Following owner visual review, a full V2 lighting, material, and hero-geometry overhaul was executed across the entire 300-asset `doors` catalog and visually re-verified in `/objectlab`:
+
+1. **Texture Luminance & Albedo Lift (21 textures)**: Lifted dark/muddy textures in `public/assets/objects/tex/doors/` (`brass_aged_a`, `teak_dark_a`, `sheesham_wood_a`, `wood_carved_a/b`, `iron_forged_a`, `granite_black_a`, `glass_stained_a`, `toran_*`, `grill_*`) to eliminate PBR double-darkening when `scene.environment === null`. `qa_textures.py --category doors` remains **40 files, 0 errors, 3 justified W-128 warnings**.
+2. **Global Sunlit PBR Calibration (All 300 recipes)**: Recalibrated brass (`metalness ≤ 0.22, roughness ≤ 0.26`), brushed steel, painted enamel, wood tints, and sky-reflective glass (`#d4eefc`) across all 300 door recipes so assets read bright, vivid, and physically grounded in both DAY and GOLDEN hour.
+3. **10 Flagship & Sibling Sculptural Rebuilds (Exact Bboxes Preserved)**:
+   - `doors.panel.carved.haveli_double_portal` (`hero`, 2344/276/96 tris): 3D brass lotus medallions, faceted rail studs, stepped sandstone corbels/dentils, iron strap hinges, rich sunlit teak.
+   - `doors.panel.carved.shekhawati_double` (`hero`, 1768/276/96 tris): Shekhawati green carved leaves, 6 3D brass lotus medallions, rail studs, stepped sandstone chaukhat & corbels, ring pulls.
+   - `doors.panel.carved.temple_brass_double` (`hero`, 1996/324/72 tris): crimson-teak stiles, 6 embossed brass temple panels with 3D lotus bosses, 6 hanging brass temple bells along upper transom.
+   - `doors.panel.glass.french_double_8lite` (`detail`, 692/252/168 tris): sunlit Burma teak grain, open sky-reflective 8-lite glass panes with beveled muntins, brass lever handles & hinges.
+   - `doors.special.collapsible.johari_heavy` (`detail`, 1104/156/48 tris): Jaipur teal-enamel steel pickets, triple diamond scissor-lattice bands with brass rivets, steel lock plate + brass Navtal padlock.
+   - `doors.special.collapsible.shopfront_double` (`detail`, 888/180/48 tris): heritage-green double collapsible shopfront gate with triple diamond scissor bands, top roller rail, central lock plate & brass Navtal padlock.
+   - `doors.indian.toran.beaded_mirror` (`detail`, 1156/100/100 tris): crimson scalloped valance, silver mirror-work medallions with gold bezels, marigold blossoms, crimson pompoms, hanging brass bells.
+   - `doors.indian.toran.marigold` (`detail`, 804/364/100 tris): crimson header cord, 11 alternating saffron/golden marigold blossoms, 3D green mango leaves, 3 hanging brass bell drops, side garlands.
+   - `doors.hw.knocker.elephant_brass` (`detail`, 1168/348/180 tris): burnished antique gold brass, sculpted crown/trunk/ears, ivory tusks, obsidian eyes (`#261c18`) + vermilion forehead tilak, hammered ring.
+   - `doors.hw.knocker.lion_brass` (`detail`, 906/448/156 tris): scalloped brass shield backplate, radial lion mane, sculpted brow/snout, dark eyes, heavy brass ring *(native vision caught CW extrude winding inverting front-cap normals → reversed CW→CCW across `parts`/`lod1`/`lod2` and re-verified PASS in DAY & GOLDEN)*.
+4. **Updated Evidence & Ledger**: Curated QA gallery updated to **55 PNGs** (all ≤200 KB); `fleet/part4/w2/vision-ledger.jsonl` updated to **1,107 verified entries** (including the V2 `lion_brass` FAIL → CCW-fix → PASS loop).
