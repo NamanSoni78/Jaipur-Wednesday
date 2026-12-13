@@ -297,8 +297,8 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         // Dual-lobe sun glitter path (warm broad sheen + diamond sparkle) by day/golden hour
         vec3 H = normalize(sunDirN + V);
         float ndh = max(dot(N, H), 0.0);
-        float sunBroad = pow(ndh, 32.0) * 0.26 * dayLight;
-        float sunCrisp = pow(ndh, 280.0) * 1.45 * dayLight;
+        float sunBroad = pow(ndh, 32.0) * 0.14 * dayLight;
+        float sunCrisp = pow(ndh, 280.0) * 0.75 * dayLight;
         float glitterNoise = 0.72 + 0.56 * vnoise(vWorldPos.xz * 2.4 + N.xz * 8.0);
         col += uSunColor * (sunBroad + sunCrisp * glitterNoise) * mix(0.62, 1.18, gust);
 

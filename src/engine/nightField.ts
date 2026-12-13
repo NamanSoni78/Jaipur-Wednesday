@@ -118,6 +118,6 @@ vec3 poolAt(vec3 world, vec3 n) {
   float fade = 1. - smoothstep(.38,.48,max(border.x,border.y));
   if(fade <= .0) return vec3(0.);
   vec4 pool = texture(uLightField, uv);
-  float high = 1.-smoothstep(-.5, 3.5, local.y-pool.a);
+  float high = 1.-smoothstep(-.5, 3.5, local.y-pool.a*255.);
   return pool.rgb * power * fade * high * (.18 + .98*max(n.y,0.));
 }`;
