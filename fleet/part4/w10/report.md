@@ -50,3 +50,13 @@ Because `/objectlab` lacks a bright PMREM HDRI environment map, Three.js `MeshSt
 13 textures supersampled at 128×128 and LANCZOS-downsampled to crisp 64×64 (0 QA errors, 0 warnings):
 - **Upgraded (7):** `steel_utensil_a.png`, `copper_hammered_a.png`, `lpg_stencil_band_a.png`, `ceramic_glazed_a.png`, `glass_jar_a.png`, `plastic_bucket_a.png`, `cast_iron_tawa_a.png`
 - **New (6):** `steel_hammered_a.png`, `brass_hammered_a.png`, `lpg_commercial_blue_a.png`, `jaipur_tile_blue_a.png`, `enamel_melamine_a.png`, `wood_teak_kitchen_a.png`
+
+## Wave 2 — Hero Diorama & LPG Cylinder Geometry Re-Sculpt
+
+Following owner review, 13 high-visibility hero dioramas and LPG cylinders were re-sculpted from scratch for true GTA-6 silhouette, material contrast, and lived-in Indian kitchen/bath storytelling, then visually verified in `/objectlab`:
+
+- **Kitchen Stove + Cylinder Corner Dioramas** (`set_stove_cyl_corner.a`, `set_stove_cyl_worn.a`, `set_glass_stove_cyl.a`, 876 tris): oiled-teak counter with lower storage shelf holding a stainless patila and brass masala dabba, granite top, Jaipur blue-pottery tile backsplash, sculpted 2-burner stove with 45° X-cross grates and a gleaming stainless chai pan, 14 kg signal-red cylinder with 120° radial collar struts, brass regulator, and flush connected orange Suraksha hose (`w10-gas-set-corner-golden.png`).
+- **Commercial Halwai Bhatti Diorama** (`set_bhatti_commercial.a`, 764 tris): heavy cast-iron halwai frame with horizontal gas inlet, warm-amber emissive flame crown, hammered golden brass halwai kadhai seated on the burner, 19 kg Indane blue cylinder with red/white stencil band, 120° collar struts, brass regulator, and flush orange hose (`w10-gas-bhatti-commercial.png`).
+- **Kitchen Sink + Bartan Rack Diorama** (`sink_with_drainer.a`, 876 tris): seamless oiled-teak cabinet with chrome handles on a black plinth, granite counter with recessed gleaming stainless basin and ribbed drainboard, horizontal swan-neck faucet, Jaipur blue-pottery backsplash, and wall-mounted stainless bartan stand holding 6 upright plates and 3 tumblers (`w10-furn-sink-drainer.png`).
+- **Corner Bathing Diorama** (`corner_bathing_set.a`, 404 tris): Jaipur blue-pottery tile wall panel with horizontal chrome tap and soap ledge with yellow soap bar, cobalt 20 L bucket with chrome pivot lugs, and oiled-teak patra stool holding a matching cobalt mug (`w10-bath-corner-set.png`).
+- **7 Upright LPG Cylinders** (`cylinder_14kg.fresh/capped/weathered/rusty`, `cylinder_19kg.weathered`, `cylinder_5kg.fresh/weathered`, 324 tris): smooth 12-segment lathe silhouettes, crisp `lpg_stencil_band_a` / `lpg_commercial_blue_a`, true 120° radial collar struts, shroud ring, and brass valve (`w10-gas-cyl14-fresh.png`).
