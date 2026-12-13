@@ -117,3 +117,17 @@ All 5 mandatory technical gates ran after the final recipe, LOD2, and index upda
 - `npm run tex:qa -- --category glass` → `Summary: 28 file(s), 0 errors, 0 warnings`
 - `npx tsc --noEmit` → `TSC PASS (0 errors)`
 - `npm run build` → `✓ Compiled successfully in 1872ms`, `✓ Generating static pages using 1 worker (5/5) in 844ms`
+
+---
+
+## 8. Pass-2 Deep Visual Polish Addendum (Post-Review Upgrade)
+
+Following owner visual feedback, a full Pass-2 polish sweep was executed across both categories and verified in `/objectlab`:
+
+- **14 Textures Rebuilt (`64×64`, 4× supersampled Lanczos, 0 `tex:qa` errors/warnings):**
+  - `stairs_balconies`: `iron_forged_a.png` (brighter brushed gunmetal + subtle rust patina), `kota_stone_a.png` (authentic blue-green Rajasthani limestone slabs), `tin_corrugated_a.png` (weathered GI ribs + monsoon rust seams), `brick_jali_band_a.png` (aged red Jaipur clay brick + lime mortar), `terrazzo_mosaic_a.png` (dense marble chips + brass divider grid), `marble_checker_a.png` (veined Makrana & black marble), `granite_black_a.png` (crystalline quartz-speckled granite).
+  - `glass`: `stained_jaali_a.png` & `stained_jaali_b.png` (authentic Jaipur Mughal jewel-tone leaded stained glass replacing flat clipart), `pane_sky_blue_a.png`, `pane_tinted_bronze_a.png`, `pane_tinted_grey_a.png`, `mirror_silver_a.png` (baked Jaipur sky-to-horizon architectural reflections + subtle sill dust), `pane_fluted_a.png` (optical reeded glass ridges).
+- **201 Recipes Upgraded Globally:** Capped `207` high-metalness materials (`>0.56` → `0.54`), lifted `134` crushed dark metallic base materials, and lifted `555` dark metallic variant `partColors` so `batch=16` variants (e.g. `balconies.cantilever.ss_glass_240`, `stairs.steel.industrial_240`) no longer crush to black.
+- **21 Jharokha / Jaali Screens Upgraded:** Replaced oversized `samples/jaali_lattice_cutout` starbursts with fine carved Rajput octagonal sandstone jaali (`stairs_balconies/grill_jali_oct_a_cutout`).
+- **Lived-In Retail Showcases:** Populated `glass.showcase.bakery.curved.a` with 6 saffron/pistachio/rose Jaipur mithai trays on both lit decks and `glass.showcase.jewelry.counter.a` with crimson velvet risers and 22k gold accents.
+- **Ledger & Evidence Updated:** 6 new Pass-2 verification frames logged (`w5-0888.png`–`w5-0893.png`; **882 total frames**), and 4 curated showcase frames refreshed in `research/qa/part4-w5/`.
