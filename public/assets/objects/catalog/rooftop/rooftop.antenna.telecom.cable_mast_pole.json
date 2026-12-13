@@ -7,8 +7,7 @@
     "exterior",
     "antenna",
     "telecom",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.454,
@@ -75,8 +74,9 @@
         1.32,
         0.0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "box",
@@ -104,9 +104,10 @@
         2.53,
         0.0
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 1,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     }
   ],
   "lod1": [
@@ -136,8 +137,9 @@
         1.32,
         0.0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -168,8 +170,9 @@
         0.0
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
     }
   ],
-  "notes": "Jaipur rooftop telecom/signal/safety mast (drop_pole). Reference: urban residential & commercial rooftops."
+  "notes": "Jaipur rooftop telecom/signal/safety mast (drop_pole). Reference: urban residential & commercial rooftops. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

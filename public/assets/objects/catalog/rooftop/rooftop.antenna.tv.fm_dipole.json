@@ -7,8 +7,7 @@
     "exterior",
     "antenna",
     "tv",
-    "vintage",
-    "class:default"
+    "vintage"
   ],
   "bbox": [
     1.404,
@@ -48,8 +47,9 @@
         1.1,
         0.0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "box",
@@ -77,13 +77,14 @@
         2.0,
         0.0
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 1,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -97,13 +98,14 @@
         1.65,
         0.0
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 1,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod1": [
@@ -119,8 +121,9 @@
         1.1,
         0.0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "box",
@@ -148,13 +151,14 @@
         2.0,
         0.0
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 1,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod2": [
@@ -171,7 +175,8 @@
         0.0
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "box",

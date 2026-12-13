@@ -9,7 +9,7 @@
     "water_heater",
     "etc",
     "utility",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.514,
@@ -93,13 +93,14 @@
         1.4185,
         -0.586
       ],
-      "seg": 10,
+      "seg": 16,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -113,13 +114,14 @@
         1.4185,
         -0.586
       ],
-      "seg": 10,
+      "seg": 16,
       "mat": 3,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -133,13 +135,14 @@
         1.4185,
         -0.586
       ],
-      "seg": 10,
+      "seg": 16,
       "mat": 3,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -153,8 +156,9 @@
         1.8585,
         -0.586
       ],
-      "seg": 4,
-      "mat": 3
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "box",
@@ -325,13 +329,14 @@
         1.4185,
         -0.586
       ],
-      "seg": 5,
+      "seg": 8,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -372,7 +377,8 @@
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -394,5 +400,5 @@
       ]
     }
   ],
-  "notes": "Indian Evacuated Tube Collector (ETC) solar water heater (2.45m wide insulated horizontal tank + vacuum glass tubes + GI stand). Reference: Supreme/Racold/V-Guard rooftop units in Jaipur."
+  "notes": "Indian Evacuated Tube Collector (ETC) solar water heater (2.45m wide insulated horizontal tank + vacuum glass tubes + GI stand). Reference: Supreme/Racold/V-Guard rooftop units in Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

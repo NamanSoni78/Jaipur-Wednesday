@@ -6,8 +6,7 @@
     "rooftop",
     "exterior",
     "appliance",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.679,
@@ -121,8 +120,9 @@
         0.095,
         0.0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -171,7 +171,7 @@
       "mat": 3
     }
   ],
-  "notes": "Indian rooftop utility appliance (earth_pit). Reference: Jaipur residential & commercial terraces.",
+  "notes": "Indian rooftop utility appliance (earth_pit). Reference: Jaipur residential & commercial terraces. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "cream_white",

@@ -7,7 +7,7 @@
     "exterior",
     "structure",
     "shelter",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     3.154,
@@ -122,9 +122,10 @@
         1.175,
         -1.26
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 4,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -138,9 +139,10 @@
         1.075,
         1.26
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 4,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -154,13 +156,14 @@
         2.3,
         -1.26
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 4,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -174,13 +177,14 @@
         2.1,
         1.26
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 4,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "plane",
@@ -214,9 +218,10 @@
         1.175,
         -1.26
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 4,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -230,9 +235,10 @@
         1.075,
         1.26
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 4,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -246,13 +252,14 @@
         2.3,
         -1.26
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 4,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -266,13 +273,14 @@
         2.1,
         1.26
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 4,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "plane",
@@ -308,7 +316,67 @@
       ],
       "seg": 4,
       "mat": 4,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.038,
+        2.15
+      ],
+      "pos": [
+        -1.38,
+        1.075,
+        1.26
+      ],
+      "seg": 4,
+      "mat": 4,
+      "mirror": "x",
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        2.3,
+        -1.26
+      ],
+      "seg": 4,
+      "mat": 4,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.025,
+        0.025,
+        3.0
+      ],
+      "pos": [
+        0.0,
+        2.1,
+        1.26
+      ],
+      "seg": 4,
+      "mat": 4,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ],
+      "smooth": true
     },
     {
       "op": "plane",
@@ -329,5 +397,5 @@
       ]
     }
   ],
-  "notes": "Indian rooftop terrace structure/shelter (tarp3). Reference: Jaipur summer sun-shade canopies & barsati roofs."
+  "notes": "Indian rooftop terrace structure/shelter (tarp3). Reference: Jaipur summer sun-shade canopies & barsati roofs. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

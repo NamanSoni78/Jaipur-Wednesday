@@ -6,8 +6,7 @@
     "rooftop",
     "exterior",
     "appliance",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.484,
@@ -107,13 +106,14 @@
         0.84,
         0.21
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 0,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod1": [
@@ -148,7 +148,7 @@
       "mat": 0
     }
   ],
-  "notes": "Indian rooftop utility appliance (wc40). Reference: Jaipur residential & commercial terraces.",
+  "notes": "Indian rooftop utility appliance (wc40). Reference: Jaipur residential & commercial terraces. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "cream_white",

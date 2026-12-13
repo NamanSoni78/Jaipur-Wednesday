@@ -7,8 +7,7 @@
     "exterior",
     "antenna",
     "telecom",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.654,
@@ -75,8 +74,9 @@
         1.07,
         0.0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "box",
@@ -104,8 +104,9 @@
         2.02,
         0.0
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 16,
+      "mat": 1,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -119,13 +120,14 @@
         2.02,
         0.0
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 2,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod1": [
@@ -155,8 +157,9 @@
         1.07,
         0.0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "box",
@@ -184,8 +187,9 @@
         2.02,
         0.0
       ],
-      "seg": 4,
-      "mat": 1
+      "seg": 8,
+      "mat": 1,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -216,7 +220,8 @@
         0.0
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -232,8 +237,9 @@
       ],
       "seg": 4,
       "mat": 1,
+      "smooth": true,
       "capped": false
     }
   ],
-  "notes": "Jaipur rooftop telecom/signal/safety mast (weather). Reference: urban residential & commercial rooftops."
+  "notes": "Jaipur rooftop telecom/signal/safety mast (weather). Reference: urban residential & commercial rooftops. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

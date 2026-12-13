@@ -8,7 +8,7 @@
     "life",
     "jaipur",
     "terrace",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.984,
@@ -134,14 +134,15 @@
         0.9835,
         -0.45
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 0,
       "rot": [
         18.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -155,14 +156,15 @@
         0.9835,
         0.45
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 0,
       "rot": [
         -18.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -176,13 +178,14 @@
         1.9435,
         0.0
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -196,9 +199,10 @@
         1.3035,
         0.0
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 1,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "box",
@@ -228,14 +232,15 @@
         0.9835,
         -0.45
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
       "rot": [
         18.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -249,14 +254,15 @@
         0.9835,
         0.45
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
       "rot": [
         -18.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -270,13 +276,14 @@
         1.9435,
         0.0
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -314,6 +321,7 @@
         0.0
       ],
       "mirror": "x",
+      "smooth": true,
       "capped": false
     },
     {
@@ -331,5 +339,5 @@
       "mat": 2
     }
   ],
-  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (jhula)."
+  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (jhula). Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

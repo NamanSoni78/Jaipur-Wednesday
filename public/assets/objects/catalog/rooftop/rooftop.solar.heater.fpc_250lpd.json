@@ -8,8 +8,7 @@
     "solar",
     "water_heater",
     "fpc",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     2.204,
@@ -84,13 +83,14 @@
         1.3485,
         -0.7514
       ],
-      "seg": 10,
+      "seg": 16,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -188,13 +188,14 @@
         1.3485,
         -0.7514
       ],
-      "seg": 5,
+      "seg": 8,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -235,7 +236,8 @@
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -257,5 +259,5 @@
       ]
     }
   ],
-  "notes": "Flat-Plate Collector (FPC) solar water heater (2.2m W) with insulated cylindrical header tank. Reference: Jaipur bungalows & hotels."
+  "notes": "Flat-Plate Collector (FPC) solar water heater (2.2m W) with insulated cylindrical header tank. Reference: Jaipur bungalows & hotels. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

@@ -7,7 +7,7 @@
     "exterior",
     "appliance",
     "utility",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.684,
@@ -70,8 +70,9 @@
         0.0,
         90.0
       ],
-      "seg": 12,
-      "mat": 1
+      "seg": 16,
+      "mat": 1,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -90,9 +91,10 @@
         0.0,
         0.0
       ],
-      "seg": 8,
+      "seg": 16,
       "mat": 4,
-      "mirror": "z"
+      "mirror": "z",
+      "smooth": true
     },
     {
       "op": "box",
@@ -139,8 +141,9 @@
         0.0,
         90.0
       ],
-      "seg": 8,
-      "mat": 3
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -154,8 +157,9 @@
         0.47,
         0.0
       ],
-      "seg": 8,
-      "mat": 4
+      "seg": 16,
+      "mat": 4,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -174,8 +178,9 @@
         0.0,
         0.0
       ],
-      "seg": 10,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "box",
@@ -210,8 +215,9 @@
         0.0,
         90.0
       ],
-      "seg": 6,
-      "mat": 1
+      "seg": 8,
+      "mat": 1,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -233,10 +239,11 @@
         90.0
       ],
       "seg": 4,
-      "mat": 1
+      "mat": 1,
+      "smooth": true
     }
   ],
-  "notes": "Indian rooftop utility appliance (comp). Reference: Jaipur residential & commercial terraces.",
+  "notes": "Indian rooftop utility appliance (comp). Reference: Jaipur residential & commercial terraces. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "workshop_red",

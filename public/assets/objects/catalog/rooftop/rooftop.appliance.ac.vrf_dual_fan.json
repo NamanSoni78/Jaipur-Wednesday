@@ -8,7 +8,7 @@
     "appliance",
     "ac",
     "hvac",
-    "class:detail"
+    "class:default"
   ],
   "bbox": [
     0.984,
@@ -51,6 +51,21 @@
       "color": "#26282a",
       "roughness": 0.52,
       "metalness": 0.0
+    },
+    {
+      "color": "#24272b",
+      "roughness": 0.5,
+      "metalness": 0.36
+    },
+    {
+      "color": "#a85c3a",
+      "roughness": 0.44,
+      "metalness": 0.45
+    },
+    {
+      "color": "#cfd4d9",
+      "roughness": 0.44,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -58,6 +73,9 @@
       "name": "off_white",
       "partColors": [
         "#dedbd0",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -73,6 +91,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -84,6 +105,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -91,6 +115,9 @@
       "name": "warm_beige",
       "partColors": [
         "#c9bea8",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -199,6 +226,185 @@
         0.215
       ],
       "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.2496,
+        0.2496,
+        0.018
+      ],
+      "seg": 20,
+      "smooth": true,
+      "pos": [
+        -0.1152,
+        0.69,
+        0.214
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0549,
+        0.0549,
+        0.024
+      ],
+      "seg": 16,
+      "smooth": true,
+      "pos": [
+        -0.1152,
+        0.69,
+        0.218
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.978,
+        0.018,
+        0.438
+      ],
+      "pos": [
+        0.0,
+        1.384,
+        0.0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1797,
+        0.0549,
+        0.008
+      ],
+      "pos": [
+        -0.0139,
+        0.7171,
+        0.221
+      ],
+      "rot": [
+        18,
+        0,
+        15
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1797,
+        0.0549,
+        0.008
+      ],
+      "pos": [
+        -0.1893,
+        0.7641,
+        0.221
+      ],
+      "rot": [
+        18,
+        0,
+        135
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1797,
+        0.0549,
+        0.008
+      ],
+      "pos": [
+        -0.1423,
+        0.5887,
+        0.221
+      ],
+      "rot": [
+        18,
+        0,
+        255
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.1152,
+        0.69,
+        0.231
+      ],
+      "size": [
+        0.4792,
+        0.007,
+        0.007
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.1152,
+        0.69,
+        0.231
+      ],
+      "size": [
+        0.007,
+        0.4792,
+        0.007
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.1152,
+        0.69,
+        0.231
+      ],
+      "rot": [
+        0,
+        0,
+        45
+      ],
+      "size": [
+        0.4792,
+        0.006,
+        0.006
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.1152,
+        0.69,
+        0.231
+      ],
+      "rot": [
+        0,
+        0,
+        -45
+      ],
+      "size": [
+        0.4792,
+        0.006,
+        0.006
+      ]
     }
   ],
   "lod1": [
@@ -233,5 +439,5 @@
       "mat": 0
     }
   ],
-  "notes": "Indian split/commercial AC outdoor condenser unit (vrf). Reference: Voltas/Daikin/LG rooftop installations across Jaipur."
+  "notes": "Indian split/commercial AC outdoor condenser unit (vrf). Reference: Voltas/Daikin/LG rooftop installations across Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

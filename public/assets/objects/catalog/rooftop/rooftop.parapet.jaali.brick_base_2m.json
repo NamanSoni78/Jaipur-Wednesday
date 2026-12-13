@@ -29,6 +29,10 @@
       "metalness": 0.0,
       "alphaTest": 0.5,
       "side": "double"
+    },
+    {
+      "color": "#eee6d8",
+      "roughness": 0.85
     }
   ],
   "variants": [
@@ -36,6 +40,7 @@
       "name": "raw_red",
       "partColors": [
         "#ffffff",
+        null,
         null
       ]
     },
@@ -43,6 +48,7 @@
       "name": "dusty_clay",
       "partColors": [
         "#dfd2c4",
+        null,
         null
       ]
     },
@@ -50,6 +56,7 @@
       "name": "dark_kiln",
       "partColors": [
         "#b89c8e",
+        null,
         null
       ]
     }
@@ -208,5 +215,5 @@
       "mirror": "x"
     }
   ],
-  "notes": "Perforated jaali terrace parapet with alpha-cutout lattice screen (2.0m). Reference: Jaipur old-city & residential bungalows."
+  "notes": "Perforated jaali terrace parapet with alpha-cutout lattice screen (2.0m). Reference: Jaipur old-city & residential bungalows. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

@@ -8,8 +8,7 @@
     "structure",
     "pigeon",
     "kabootar",
-    "jaipur",
-    "class:default"
+    "jaipur"
   ],
   "bbox": [
     0.664,
@@ -74,8 +73,9 @@
         0.05,
         -0.02
       ],
-      "seg": 10,
-      "mat": 3
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -89,8 +89,9 @@
         0.035,
         0.06
       ],
-      "seg": 8,
-      "mat": 3
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -104,8 +105,9 @@
         0.1,
         -0.02
       ],
-      "seg": 10,
-      "mat": 6
+      "seg": 16,
+      "mat": 6,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -119,8 +121,9 @@
         0.07,
         0.06
       ],
-      "seg": 8,
-      "mat": 6
+      "seg": 16,
+      "mat": 6,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -136,8 +139,9 @@
         0.05,
         -0.02
       ],
-      "seg": 5,
-      "mat": 3
+      "seg": 8,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -151,8 +155,9 @@
         0.035,
         0.06
       ],
-      "seg": 4,
-      "mat": 3
+      "seg": 8,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -166,8 +171,9 @@
         0.1,
         -0.02
       ],
-      "seg": 5,
-      "mat": 6
+      "seg": 8,
+      "mat": 6,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -184,7 +190,8 @@
         -0.02
       ],
       "seg": 4,
-      "mat": 3
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -200,10 +207,11 @@
       ],
       "seg": 4,
       "mat": 3,
+      "smooth": true,
       "capped": false
     }
   ],
-  "notes": "Jaipur old-city pigeon-keeping structure (bowl). Kabootar-baazi (pigeon fancying) is an iconic rooftop tradition across Walled City Jaipur.",
+  "notes": "Jaipur old-city pigeon-keeping structure (bowl). Kabootar-baazi (pigeon fancying) is an iconic rooftop tradition across Walled City Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "jaipur_pink",

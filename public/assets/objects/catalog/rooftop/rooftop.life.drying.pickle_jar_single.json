@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "drying",
-    "jaipur",
-    "class:default"
+    "jaipur"
   ],
   "bbox": [
     0.244,
@@ -97,7 +96,7 @@
         0.0,
         0.0
       ],
-      "seg": 6,
+      "seg": 20,
       "mat": 4
     },
     {
@@ -112,8 +111,9 @@
         0.36,
         0.0
       ],
-      "seg": 6,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -154,23 +154,8 @@
         0.0,
         0.0
       ],
-      "seg": 4,
+      "seg": 10,
       "mat": 4
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.084,
-        0.084,
-        0.045
-      ],
-      "pos": [
-        0.0,
-        0.36,
-        0.0
-      ],
-      "seg": 4,
-      "mat": 5
     }
   ],
   "lod2": [
@@ -211,11 +196,11 @@
         0.0,
         0.0
       ],
-      "seg": 4,
+      "seg": 5,
       "mat": 4
     }
   ],
-  "notes": "Authentic Indian rooftop domestic drying/sun-curing prop (jar1). Reference: Jaipur summer terrace papad/achaar/charpai culture.",
+  "notes": "Authentic Indian rooftop domestic drying/sun-curing prop (jar1). Reference: Jaipur summer terrace papad/achaar/charpai culture. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "terracotta",

@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "clothesline",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     4.724,
@@ -75,9 +74,10 @@
         1.0,
         0.0
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -91,14 +91,15 @@
         1.96,
         0.0
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 0,
       "rot": [
         90.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "tube",
@@ -198,99 +199,10 @@
         1.0,
         0.0
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.018,
-        0.018,
-        0.9
-      ],
-      "pos": [
-        -2.25,
-        1.96,
-        0.0
-      ],
-      "seg": 4,
-      "mat": 0,
-      "rot": [
-        90.0,
-        0.0,
-        0.0
-      ],
-      "mirror": "x"
-    },
-    {
-      "op": "tube",
-      "path": [
-        [
-          -2.25,
-          1.96,
-          -0.36
-        ],
-        [
-          0.0,
-          1.88,
-          -0.36
-        ],
-        [
-          2.25,
-          1.96,
-          -0.36
-        ]
-      ],
-      "r": 0.005,
-      "seg": 4,
-      "mat": 4
-    },
-    {
-      "op": "tube",
-      "path": [
-        [
-          -2.25,
-          1.96,
-          0.0
-        ],
-        [
-          0.0,
-          1.88,
-          0.0
-        ],
-        [
-          2.25,
-          1.96,
-          0.0
-        ]
-      ],
-      "r": 0.005,
-      "seg": 4,
-      "mat": 4
-    },
-    {
-      "op": "tube",
-      "path": [
-        [
-          -2.25,
-          1.96,
-          0.36
-        ],
-        [
-          0.0,
-          1.88,
-          0.36
-        ],
-        [
-          2.25,
-          1.96,
-          0.36
-        ]
-      ],
-      "r": 0.005,
-      "seg": 4,
-      "mat": 4
+      "mirror": "x",
+      "smooth": true
     }
   ],
   "lod2": [
@@ -323,7 +235,8 @@
       ],
       "seg": 4,
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     }
   ],
   "notes": "Indian rooftop clothesline hardware (span45, poles + taut wire only; hanging clothes live in W21). Reference: Jaipur terraces.",

@@ -7,8 +7,7 @@
     "exterior",
     "parapet",
     "coping",
-    "residential",
-    "class:default"
+    "residential"
   ],
   "bbox": [
     2.024,
@@ -34,6 +33,10 @@
       "metalness": 0.1,
       "transparent": true,
       "opacity": 0.65
+    },
+    {
+      "color": "#eee6d8",
+      "roughness": 0.85
     }
   ],
   "variants": [
@@ -41,6 +44,7 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e496a4",
+        null,
         null,
         null
       ]
@@ -50,6 +54,7 @@
       "partColors": [
         "#ebe5d8",
         null,
+        null,
         null
       ]
     },
@@ -57,6 +62,7 @@
       "name": "ochre_sand",
       "partColors": [
         "#d8a856",
+        null,
         null,
         null
       ]
@@ -66,6 +72,7 @@
       "partColors": [
         "#d67c8a",
         null,
+        null,
         null
       ]
     },
@@ -73,6 +80,7 @@
       "name": "faded_blue",
       "partColors": [
         "#6c89a6",
+        null,
         null,
         null
       ]
@@ -122,156 +130,256 @@
       "mat": 1
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
-        0.035,
-        0.11
+        0.0595,
+        0.0572,
+        0.0385
       ],
       "pos": [
         -0.85,
-        1.095,
+        1.0686,
         -0.02
       ],
-      "seg": 4,
-      "mat": 2,
-      "rot": [
-        -14.0,
-        0.0,
-        0.0
-      ]
+      "mat": 2
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
         0.035,
-        0.11
+        0.0528,
+        0.0315
+      ],
+      "pos": [
+        -0.85,
+        1.1236,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0595,
+        0.0572,
+        0.0385
       ],
       "pos": [
         -0.6071,
-        1.095,
+        1.0686,
         0.02
       ],
-      "seg": 4,
-      "mat": 2,
-      "rot": [
-        0.0,
-        35.0,
-        0.0
-      ]
+      "mat": 2
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
         0.035,
-        0.11
+        0.0528,
+        0.0315
+      ],
+      "pos": [
+        -0.6071,
+        1.1236,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0595,
+        0.0572,
+        0.0385
       ],
       "pos": [
         -0.3643,
-        1.095,
+        1.0686,
         -0.02
       ],
-      "seg": 4,
-      "mat": 2,
-      "rot": [
-        14.0,
-        70.0,
-        0.0
-      ]
+      "mat": 2
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
         0.035,
-        0.11
+        0.0528,
+        0.0315
+      ],
+      "pos": [
+        -0.3643,
+        1.1236,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0595,
+        0.0572,
+        0.0385
       ],
       "pos": [
         -0.1214,
-        1.095,
+        1.0686,
         0.02
       ],
-      "seg": 4,
-      "mat": 2,
-      "rot": [
-        -14.0,
-        105.0,
-        0.0
-      ]
+      "mat": 2
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
         0.035,
-        0.11
+        0.0528,
+        0.0315
+      ],
+      "pos": [
+        -0.1214,
+        1.1236,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0595,
+        0.0572,
+        0.0385
       ],
       "pos": [
         0.1214,
-        1.095,
+        1.0686,
         -0.02
       ],
-      "seg": 4,
-      "mat": 2,
-      "rot": [
-        0.0,
-        140.0,
-        0.0
-      ]
+      "mat": 2
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
         0.035,
-        0.11
+        0.0528,
+        0.0315
+      ],
+      "pos": [
+        0.1214,
+        1.1236,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0595,
+        0.0572,
+        0.0385
       ],
       "pos": [
         0.3643,
-        1.095,
+        1.0686,
         0.02
       ],
-      "seg": 4,
-      "mat": 2,
-      "rot": [
-        14.0,
-        175.0,
-        0.0
-      ]
+      "mat": 2
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
         0.035,
-        0.11
+        0.0528,
+        0.0315
+      ],
+      "pos": [
+        0.3643,
+        1.1236,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0595,
+        0.0572,
+        0.0385
       ],
       "pos": [
         0.6071,
-        1.095,
+        1.0686,
         -0.02
       ],
-      "seg": 4,
-      "mat": 2,
-      "rot": [
-        -14.0,
-        210.0,
-        0.0
-      ]
+      "mat": 2
     },
     {
-      "op": "cone",
+      "op": "box",
       "size": [
         0.035,
-        0.11
+        0.0528,
+        0.0315
+      ],
+      "pos": [
+        0.6071,
+        1.1236,
+        -0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0595,
+        0.0572,
+        0.0385
       ],
       "pos": [
         0.85,
-        1.095,
+        1.0686,
         0.02
       ],
-      "seg": 4,
-      "mat": 2,
-      "rot": [
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.0528,
+        0.0315
+      ],
+      "pos": [
+        0.85,
+        1.1236,
+        0.02
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        2.016,
+        0.075,
+        0.176
+      ],
+      "pos": [
         0.0,
-        245.0,
+        0.038,
         0.0
-      ]
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        2.014,
+        0.045,
+        0.174
+      ],
+      "pos": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -316,6 +424,20 @@
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        2.016,
+        0.075,
+        0.176
+      ],
+      "pos": [
+        0.0,
+        0.038,
+        0.0
+      ],
+      "mat": 3
     }
   ],
   "lod2": [
@@ -334,5 +456,5 @@
       "mat": 0
     }
   ],
-  "notes": "Jaipur rooftop parapet with glass coping detail (2.0m). Reference: residential security & heritage roofs across Jaipur."
+  "notes": "Jaipur rooftop parapet with glass coping detail (2.0m). Reference: residential security & heritage roofs across Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

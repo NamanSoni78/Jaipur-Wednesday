@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "jaipur",
-    "terrace",
-    "class:default"
+    "terrace"
   ],
   "bbox": [
     0.444,
@@ -72,8 +71,9 @@
         0.3,
         0.0
       ],
-      "seg": 10,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -87,8 +87,9 @@
         0.1,
         0.0
       ],
-      "seg": 10,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -104,8 +105,9 @@
         0.3,
         0.0
       ],
-      "seg": 5,
-      "mat": 5
+      "seg": 8,
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -119,8 +121,9 @@
         0.1,
         0.0
       ],
-      "seg": 5,
-      "mat": 5
+      "seg": 8,
+      "mat": 5,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -137,7 +140,8 @@
         0.0
       ],
       "seg": 4,
-      "mat": 5
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -152,10 +156,11 @@
         0.0
       ],
       "seg": 4,
-      "mat": 5
+      "mat": 5,
+      "smooth": true
     }
   ],
-  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (moodha).",
+  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (moodha). Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "terracotta",

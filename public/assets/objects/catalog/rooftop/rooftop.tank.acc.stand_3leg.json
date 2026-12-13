@@ -7,8 +7,7 @@
     "exterior",
     "tank",
     "utility",
-    "plumbing",
-    "class:default"
+    "plumbing"
   ],
   "bbox": [
     1.004,
@@ -36,8 +35,9 @@
         0.31,
         0.0
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -51,8 +51,9 @@
         0.31,
         0.3984
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -66,8 +67,9 @@
         0.31,
         -0.3984
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -81,8 +83,9 @@
         0.6,
         0.0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -98,8 +101,9 @@
         0.31,
         0.0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -113,8 +117,9 @@
         0.6,
         0.0
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -132,6 +137,7 @@
       ],
       "seg": 4,
       "mat": 0,
+      "smooth": true,
       "capped": false
     },
     {
@@ -147,7 +153,8 @@
         0.0
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
     }
   ],
   "notes": "Jaipur rooftop water-storage accessory (stand_3leg). Reference: domestic terrace plumbing and utility setups."

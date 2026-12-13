@@ -9,7 +9,7 @@
     "cooler",
     "desert_cooler",
     "jaipur",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.744,
@@ -46,6 +46,11 @@
       "color": "#2a2d30",
       "roughness": 0.52,
       "metalness": 0.0
+    },
+    {
+      "color": "#1e2024",
+      "roughness": 0.55,
+      "metalness": 0.35
     }
   ],
   "variants": [
@@ -56,7 +61,8 @@
         null,
         null,
         null,
-        null
+        null,
+        "#1e2024"
       ]
     },
     {
@@ -66,7 +72,8 @@
         null,
         null,
         null,
-        null
+        null,
+        "#1e2024"
       ]
     },
     {
@@ -76,7 +83,8 @@
         null,
         null,
         null,
-        null
+        null,
+        "#1e2024"
       ]
     },
     {
@@ -86,7 +94,8 @@
         null,
         null,
         null,
-        null
+        null,
+        "#1e2024"
       ]
     },
     {
@@ -96,7 +105,8 @@
         null,
         null,
         null,
-        null
+        null,
+        "#1e2024"
       ]
     }
   ],
@@ -160,6 +170,146 @@
       ],
       "mat": 3,
       "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        -0.312,
+        0.035,
+        -0.312
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.028
+      ],
+      "seg": 16,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        0.312,
+        0.035,
+        -0.312
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.028
+      ],
+      "seg": 16,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        -0.312,
+        0.035,
+        0.312
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.028
+      ],
+      "seg": 16,
+      "smooth": true
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        0.312,
+        0.035,
+        0.312
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.028
+      ],
+      "seg": 16,
+      "smooth": true
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.14,
+        -0.322
+      ],
+      "size": [
+        0.624,
+        0.024,
+        0.024
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.14,
+        0.322
+      ],
+      "size": [
+        0.624,
+        0.024,
+        0.024
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.322,
+        0.14,
+        0
+      ],
+      "size": [
+        0.024,
+        0.024,
+        0.624
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.322,
+        0.14,
+        0
+      ],
+      "size": [
+        0.024,
+        0.024,
+        0.624
+      ]
     }
   ],
   "lod1": [
@@ -222,9 +372,95 @@
       ],
       "mat": 3,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.14,
+        -0.322
+      ],
+      "size": [
+        0.624,
+        0.024,
+        0.024
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.14,
+        0.322
+      ],
+      "size": [
+        0.624,
+        0.024,
+        0.024
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.322,
+        0.14,
+        0
+      ],
+      "size": [
+        0.024,
+        0.024,
+        0.624
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.322,
+        0.14,
+        0
+      ],
+      "size": [
+        0.024,
+        0.024,
+        0.624
+      ]
     }
   ],
   "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.52,
+        0.04
+      ],
+      "pos": [
+        -0.3404,
+        0.26,
+        -0.3404
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.52,
+        0.04
+      ],
+      "pos": [
+        -0.3404,
+        0.26,
+        0.3404
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
     {
       "op": "box",
       "size": [
@@ -254,7 +490,63 @@
       ],
       "mat": 3,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.14,
+        -0.322
+      ],
+      "size": [
+        0.624,
+        0.024,
+        0.024
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0,
+        0.14,
+        0.322
+      ],
+      "size": [
+        0.624,
+        0.024,
+        0.024
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.322,
+        0.14,
+        0
+      ],
+      "size": [
+        0.024,
+        0.024,
+        0.624
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.322,
+        0.14,
+        0
+      ],
+      "size": [
+        0.024,
+        0.024,
+        0.624
+      ]
     }
   ],
-  "notes": "Jaipur desert air cooler (stand) with 3-sided khus/honeycomb pads & louvered blower. Iconic April-June Jaipur rooftop sight."
+  "notes": "Jaipur desert air cooler (stand) with 3-sided khus/honeycomb pads & louvered blower. Iconic April-June Jaipur rooftop sight. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

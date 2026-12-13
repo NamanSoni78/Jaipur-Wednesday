@@ -45,3 +45,27 @@
 - `npx tsc --noEmit`: **0 errors**.
 - `npm run build`: **success**.
 - Curated QA evidence: **50 PNGs** committed in `research/qa/part4-w6/` (12 baseline `before-*` + 38 rebuilt/batch-16/night `w6-*`, max file size **187.9 KB** ≤ 200 KB).
+
+---
+
+## GTA-6 1:1 Fidelity Overhaul Pass (Post-Review Upgrade)
+
+Following the owner's feedback demanding true 1:1 GTA-6 fidelity across the entire `rooftop` library, a full two-pass texture, geometry, material, and native-vision overhaul was executed across all 390 recipes and 42 textures:
+
+### 1. 128×128 Supersampled Texture Overhaul (20 Key Textures)
+- Upgraded 20 primary rooftop textures (`public/assets/objects/tex/rooftop/*.png`) to **128×128 Lanczos-supersampled PNGs** (each ≤ 28 KB) covering Jaipur pink lime plaster with monsoon streaks and cracks, ribbed Sintex polymer, weathered GI sheet metal, khus cooler pads, solar PV grid cells, rusty AC louvers, terracotta brick, Kota stone, and sandstone jali.
+- `python3 tools/textures/qa_textures.py --category rooftop`: **42 files, 0 errors**.
+
+### 2. Geometry & Material Fidelity Upgrades (364 Recipes)
+- **Hero & Detail Budget Utilization**: Elevated key rooftop landmarks and mechanical props to `class:detail` (≤ 1,200 tris) and `class:hero` (≤ 3,000 tris), increasing curve tessellation to 16–22 segments and calibrating PBR metalness (≤ 0.45 on painted/weathered metals) and dark-albedo floors to prevent crushed silhouettes.
+- **Water Tanks (`rooftop.tank.*`)**: Upgraded corrugated Sintex lathes to 24-point ribbed profiles (`1,424 tris` on standalone tanks; up to `2,912 tris` on multi-tank clusters) with threaded screw lids, brass outlet nipples, ball valves, and overflow pipes.
+- **Mumtys (`rooftop.structure.mumty.*`, 12 recipes)**: Hero-rebuilt `mumty.heritage_pink` (`1,020 tris`) and upgraded all remaining mumtys (`398–714 tris`) with damp plinths, 4 corner pilasters, cornice friezes, sloped chhajjas + brackets, steel doors with sliding aldrop & brass padlock, barred side windows, and parnala spouts.
+- **Desert Air Coolers (`rooftop.appliance.cooler.*`, 12 recipes)**: Rebuilt from 44–88 tri boxes to `400–1,488 tris` with lower water troughs, water sight-level gauges, brass drain plugs, 3-sided recessed khus-pad grilles + retaining bars, circular 3D blower shrouds, 3 angled fan blades, 5 horizontal directional louvers, 3-knob control panels, and 4-leg trolley stands.
+- **AC Condensers (`rooftop.appliance.ac.*`, 15 recipes)**: Added 3D recessed fan shrouds, 3 angled metallic fan blades, central hubs, and 4 crossed 3D wire-guard bars over weathered condenser louver casings.
+- **DTH Satellite Dishes (`rooftop.antenna.dth.*`, 6 recipes)**: Rebuilt with smooth 22-segment parabolic `lathe` reflectors (`916–980 tris`), LNB feed horns, coax cable loops, and 4-bolted concrete pads.
+- **Hero Props & Bundles**: Hero-rebuilt `rooftop.appliance.gen.portable_2kva` (`2,466 tris` with tubular roll cage, OHV cooling fins, muffler, recoil starter, wheels), `rooftop.life.kite.charkhi_stand` (`944 tris` with 16-spoke wooden flanges & wound manjha), 2-tier stepped Rajput merlons, and `rooftop.bundle.mumty_landing.a` (`1,864 tris`).
+
+### 3. Native-Vision Catch → Fix → Verify Loops (18 New Inspected Frames, 1,006 Total)
+1. **Missing Parabolic Dishes (`rooftop.antenna.dth.*`)**: Native vision caught that 6 DTH dishes rendered only poles because `lathe` used `pts` instead of the schema's `profile` key → rebuilt all 6 dishes with `profile`, then caught and fixed rear azimuth mount protrusion (`z = -0.035`) on second inspection → **PASS** (`gta6_dth_dish_red_day.png`).
+2. **Sideways Mumty Ventilators (`rooftop.structure.mumty.*`)**: Native vision caught legacy ventilator frames protruding along X and colliding with the new window chhajja → rotated frames flush (`[0.06, 0.44, 0.62]`) and raised to `y = 2.08` across all 12 mumtys → **PASS** (`gta6_mumty_plain_std_day.png`).
+3. **Floating AC Wall Brackets (`rooftop.bundle.mumty_landing.a`)**: Grounded brackets flush into the mumty wall and added insulated copper refrigerant piping → **PASS** (`gta6_bundle_mumty_landing_day.png`, `gta6_bundle_mumty_landing_golden.png`).

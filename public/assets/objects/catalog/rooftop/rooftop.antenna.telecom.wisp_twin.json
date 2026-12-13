@@ -7,8 +7,7 @@
     "exterior",
     "antenna",
     "telecom",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.564,
@@ -75,8 +74,9 @@
         1.07,
         -0.02
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -90,13 +90,14 @@
         1.85,
         0.08
       ],
-      "seg": 10,
+      "seg": 16,
       "mat": 1,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -110,13 +111,14 @@
         1.85,
         0.18
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 2,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -130,13 +132,14 @@
         1.35,
         -0.02
       ],
-      "seg": 10,
+      "seg": 16,
       "mat": 1,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod1": [
@@ -166,8 +169,9 @@
         1.07,
         -0.02
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -181,13 +185,14 @@
         1.85,
         0.08
       ],
-      "seg": 5,
+      "seg": 8,
       "mat": 1,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -201,13 +206,14 @@
         1.35,
         -0.02
       ],
-      "seg": 5,
+      "seg": 8,
       "mat": 1,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod2": [
@@ -239,6 +245,7 @@
       ],
       "seg": 4,
       "mat": 0,
+      "smooth": true,
       "capped": false
     },
     {
@@ -259,7 +266,8 @@
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -279,8 +287,9 @@
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
-  "notes": "Jaipur rooftop telecom/signal/safety mast (wisp2). Reference: urban residential & commercial rooftops."
+  "notes": "Jaipur rooftop telecom/signal/safety mast (wisp2). Reference: urban residential & commercial rooftops. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

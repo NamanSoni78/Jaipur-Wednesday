@@ -7,8 +7,7 @@
     "exterior",
     "tank",
     "utility",
-    "plumbing",
-    "class:default"
+    "plumbing"
   ],
   "bbox": [
     0.384,
@@ -32,7 +31,7 @@
       "tex": "rooftop/metal_galvanized_a",
       "color": "#d6dce0",
       "roughness": 0.45,
-      "metalness": 0.48
+      "metalness": 0.45
     }
   ],
   "variants": [
@@ -88,13 +87,14 @@
         0.14,
         0.0
       ],
-      "seg": 8,
+      "seg": 16,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -108,13 +108,14 @@
         0.14,
         0.0
       ],
-      "seg": 8,
+      "seg": 16,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -128,8 +129,9 @@
         0.26,
         0.0
       ],
-      "seg": 4,
-      "mat": 2
+      "seg": 16,
+      "mat": 2,
+      "smooth": true
     },
     {
       "op": "box",
@@ -162,8 +164,9 @@
         0.0,
         90.0
       ],
-      "seg": 10,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -182,8 +185,9 @@
         0.0,
         90.0
       ],
-      "seg": 6,
-      "mat": 1
+      "seg": 16,
+      "mat": 1,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -213,13 +217,14 @@
         0.14,
         0.0
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -233,13 +238,14 @@
         0.14,
         0.0
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -258,8 +264,9 @@
         0.0,
         90.0
       ],
-      "seg": 5,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -295,7 +302,8 @@
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -316,6 +324,7 @@
         0.0,
         90.0
       ],
+      "smooth": true,
       "capped": false
     },
     {
@@ -336,7 +345,8 @@
         90.0
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "smooth": true
     }
   ],
   "notes": "Jaipur rooftop water-storage accessory (pump_booster_open). Reference: domestic terrace plumbing and utility setups."

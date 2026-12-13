@@ -7,8 +7,7 @@
     "exterior",
     "solar",
     "electrical",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.464,
@@ -101,9 +100,10 @@
         0.08,
         0.0
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 2,
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     }
   ],
   "lod1": [
@@ -138,5 +138,5 @@
       "mat": 0
     }
   ],
-  "notes": "Rooftop solar electrical/lighting component (inv). Reference: Jaipur domestic solar rooftop installations."
+  "notes": "Rooftop solar electrical/lighting component (inv). Reference: Jaipur domestic solar rooftop installations. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

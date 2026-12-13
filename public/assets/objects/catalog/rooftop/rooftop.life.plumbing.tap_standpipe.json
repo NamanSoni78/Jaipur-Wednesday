@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "plumbing",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.184,
@@ -82,8 +81,9 @@
         0.38,
         0.0
       ],
-      "seg": 6,
-      "mat": 1
+      "seg": 16,
+      "mat": 1,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -97,13 +97,14 @@
         0.68,
         0.07
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 2,
       "rot": [
         90.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -147,8 +148,9 @@
         0.38,
         0.0
       ],
-      "seg": 4,
-      "mat": 1
+      "seg": 8,
+      "mat": 1,
+      "smooth": true
     }
   ],
   "lod2": [

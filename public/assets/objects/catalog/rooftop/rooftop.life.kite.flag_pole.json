@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "jaipur",
-    "terrace",
-    "class:default"
+    "terrace"
   ],
   "bbox": [
     0.495,
@@ -72,8 +71,9 @@
         1.4,
         0.0
       ],
-      "seg": 6,
-      "mat": 4
+      "seg": 16,
+      "mat": 4,
+      "smooth": true
     },
     {
       "op": "plane",
@@ -108,8 +108,9 @@
         1.4,
         0.0
       ],
-      "seg": 4,
-      "mat": 4
+      "seg": 8,
+      "mat": 4,
+      "smooth": true
     }
   ],
   "lod2": [
@@ -126,10 +127,11 @@
         0.0
       ],
       "seg": 4,
-      "mat": 4
+      "mat": 4,
+      "smooth": true
     }
   ],
-  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (kite_pole).",
+  "notes": "Jaipur rooftop lifestyle & Makar Sankranti kite-flying prop (kite_pole). Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "terracotta",

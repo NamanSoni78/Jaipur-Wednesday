@@ -7,8 +7,7 @@
     "exterior",
     "solar",
     "utility",
-    "energy",
-    "class:default"
+    "energy"
   ],
   "bbox": [
     0.904,
@@ -88,8 +87,9 @@
         0.775,
         0.0
       ],
-      "seg": 8,
-      "mat": 1
+      "seg": 16,
+      "mat": 1,
+      "smooth": true
     },
     {
       "op": "box",
@@ -156,8 +156,9 @@
         0.775,
         0.0
       ],
-      "seg": 4,
-      "mat": 1
+      "seg": 8,
+      "mat": 1,
+      "smooth": true
     },
     {
       "op": "box",
@@ -214,5 +215,5 @@
       ]
     }
   ],
-  "notes": "Jaipur rooftop solar PV module (0.85m x 1.25m at 24 deg south-facing tilt, matching Jaipur 26.9 deg latitude)."
+  "notes": "Jaipur rooftop solar PV module (0.85m x 1.25m at 24 deg south-facing tilt, matching Jaipur 26.9 deg latitude). Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

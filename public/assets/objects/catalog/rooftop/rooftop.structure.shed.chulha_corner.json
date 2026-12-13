@@ -6,8 +6,7 @@
     "rooftop",
     "exterior",
     "structure",
-    "shelter",
-    "class:default"
+    "shelter"
   ],
   "bbox": [
     1.354,
@@ -86,8 +85,9 @@
         0.43,
         0.04
       ],
-      "seg": 8,
-      "mat": 3
+      "seg": 16,
+      "mat": 3,
+      "smooth": true
     },
     {
       "op": "box",
@@ -175,7 +175,7 @@
       "mat": 1
     }
   ],
-  "notes": "Indian rooftop terrace structure/shelter (chulha). Reference: Jaipur summer sun-shade canopies & barsati roofs.",
+  "notes": "Indian rooftop terrace structure/shelter (chulha). Reference: Jaipur summer sun-shade canopies & barsati roofs. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "jaipur_pink",

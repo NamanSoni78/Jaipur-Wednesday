@@ -7,8 +7,7 @@
     "exterior",
     "life",
     "hardware",
-    "clutter",
-    "class:default"
+    "clutter"
   ],
   "bbox": [
     0.144,
@@ -80,13 +79,14 @@
         0.09,
         -0.1262
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 0,
       "rot": [
         72.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "tube",
@@ -134,13 +134,14 @@
         0.09,
         -0.1262
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
       "rot": [
         72.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod2": [
@@ -159,7 +160,7 @@
       "mat": 1
     }
   ],
-  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (anchor).",
+  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (anchor). Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "terracotta",

@@ -8,7 +8,7 @@
     "life",
     "hardware",
     "clutter",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.496,
@@ -66,14 +66,15 @@
         1.2624,
         -0.0019
       ],
-      "seg": 6,
+      "seg": 16,
       "mat": 5,
       "rot": [
         -15.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -87,13 +88,14 @@
         0.2824,
         -0.3419
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 5,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -107,13 +109,14 @@
         0.6224,
         -0.2519
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 5,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -127,13 +130,14 @@
         0.9624,
         -0.1619
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 5,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -147,13 +151,14 @@
         1.3024,
         -0.0719
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 5,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -167,13 +172,14 @@
         1.6424,
         0.0181
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 5,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -187,13 +193,14 @@
         1.9824,
         0.1081
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 5,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -207,13 +214,14 @@
         2.3224,
         0.1981
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 5,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod1": [
@@ -229,14 +237,15 @@
         1.2624,
         -0.0019
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 5,
       "rot": [
         -15.0,
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     }
   ],
   "lod2": [
@@ -259,10 +268,11 @@
         0.0,
         0.0
       ],
-      "mirror": "x"
+      "mirror": "x",
+      "smooth": true
     }
   ],
-  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (ladder).",
+  "notes": "Everyday Jaipur rooftop hardware & terrace clutter (ladder). Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "terracotta",

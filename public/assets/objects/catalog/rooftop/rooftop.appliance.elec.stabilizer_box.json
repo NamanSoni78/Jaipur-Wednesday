@@ -6,8 +6,7 @@
     "rooftop",
     "exterior",
     "appliance",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.484,
@@ -125,8 +124,9 @@
         0.25,
         0.0
       ],
-      "seg": 6,
-      "mat": 4
+      "seg": 16,
+      "mat": 4,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -208,7 +208,7 @@
       "mat": 1
     }
   ],
-  "notes": "Indian rooftop utility appliance (stab). Reference: Jaipur residential & commercial terraces.",
+  "notes": "Indian rooftop utility appliance (stab). Reference: Jaipur residential & commercial terraces. Uses 128px weathered PBR surface maps for close-range rooftop fidelity.",
   "variants": [
     {
       "name": "cream_white",

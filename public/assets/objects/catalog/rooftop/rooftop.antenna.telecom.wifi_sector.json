@@ -7,8 +7,7 @@
     "exterior",
     "antenna",
     "telecom",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.184,
@@ -75,8 +74,9 @@
         0.77,
         -0.0125
       ],
-      "seg": 6,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "box",
@@ -120,8 +120,9 @@
         0.77,
         -0.0125
       ],
-      "seg": 4,
-      "mat": 0
+      "seg": 8,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "box",
@@ -167,6 +168,7 @@
       ],
       "seg": 4,
       "mat": 0,
+      "smooth": true,
       "capped": false
     },
     {
@@ -184,5 +186,5 @@
       "mat": 1
     }
   ],
-  "notes": "Jaipur rooftop telecom/signal/safety mast (wifi). Reference: urban residential & commercial rooftops."
+  "notes": "Jaipur rooftop telecom/signal/safety mast (wifi). Reference: urban residential & commercial rooftops. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

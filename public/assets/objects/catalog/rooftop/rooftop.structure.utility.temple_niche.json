@@ -6,8 +6,7 @@
     "rooftop",
     "exterior",
     "structure",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.764,
@@ -214,8 +213,9 @@
         0.165,
         0.02
       ],
-      "seg": 8,
-      "mat": 6
+      "seg": 16,
+      "mat": 6,
+      "smooth": true
     },
     {
       "op": "box",
@@ -256,7 +256,7 @@
         1.12,
         0.0
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 0,
       "rot": [
         0.0,
@@ -276,8 +276,9 @@
         1.33,
         0.0
       ],
-      "seg": 8,
-      "mat": 6
+      "seg": 16,
+      "mat": 6,
+      "smooth": true
     }
   ],
   "lod1": [
@@ -391,7 +392,7 @@
         1.12,
         0.0
       ],
-      "seg": 4,
+      "seg": 8,
       "mat": 0,
       "rot": [
         0.0,
@@ -459,5 +460,5 @@
       "mat": 4
     }
   ],
-  "notes": "Jaipur rooftop utility/pet structure (shrine). Reference: residential terraces across Jaipur."
+  "notes": "Jaipur rooftop utility/pet structure (shrine). Reference: residential terraces across Jaipur. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

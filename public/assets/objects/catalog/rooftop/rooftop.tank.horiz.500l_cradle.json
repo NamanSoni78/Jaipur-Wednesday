@@ -7,8 +7,7 @@
     "exterior",
     "tank",
     "utility",
-    "horizontal",
-    "class:default"
+    "horizontal"
   ],
   "bbox": [
     1.534,
@@ -90,13 +89,14 @@
         0.76,
         0.0
       ],
-      "seg": 10,
+      "seg": 16,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -110,8 +110,9 @@
         1.21,
         0.0
       ],
-      "seg": 8,
-      "mat": 0
+      "seg": 16,
+      "mat": 0,
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -125,13 +126,14 @@
         0.508,
         0.0
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 2,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -190,13 +192,14 @@
         0.76,
         0.0
       ],
-      "seg": 5,
+      "seg": 8,
       "mat": 0,
       "rot": [
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
   "lod2": [
@@ -218,8 +221,9 @@
         0.0,
         0.0,
         90.0
-      ]
+      ],
+      "smooth": true
     }
   ],
-  "notes": "Horizontal cylindrical Sintex water storage tank (500l_cradle). Reference: Jaipur loft & commercial terrace installations."
+  "notes": "Horizontal cylindrical Sintex water storage tank (500l_cradle). Reference: Jaipur loft & commercial terrace installations. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

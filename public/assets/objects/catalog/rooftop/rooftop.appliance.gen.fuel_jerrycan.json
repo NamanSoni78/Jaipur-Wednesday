@@ -6,8 +6,7 @@
     "rooftop",
     "exterior",
     "appliance",
-    "utility",
-    "class:default"
+    "utility"
   ],
   "bbox": [
     0.622,
@@ -156,8 +155,9 @@
         0.37,
         -0.025
       ],
-      "seg": 6,
-      "mat": 4
+      "seg": 16,
+      "mat": 4,
+      "smooth": true
     },
     {
       "op": "box",
@@ -261,8 +261,9 @@
         0.37,
         -0.005
       ],
-      "seg": 6,
-      "mat": 4
+      "seg": 16,
+      "mat": 4,
+      "smooth": true
     },
     {
       "op": "box",
@@ -420,5 +421,5 @@
       "mat": 4
     }
   ],
-  "notes": "Indian rooftop utility appliance (jerry). Reference: Jaipur residential & commercial terraces."
+  "notes": "Indian rooftop utility appliance (jerry). Reference: Jaipur residential & commercial terraces. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }

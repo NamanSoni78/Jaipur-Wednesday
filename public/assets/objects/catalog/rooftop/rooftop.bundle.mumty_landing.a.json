@@ -37,8 +37,8 @@
     {
       "tex": "rooftop/sintex_ribbed_a",
       "color": "#26282a",
-      "roughness": 0.56,
-      "metalness": 0.0
+      "roughness": 0.46,
+      "metalness": 0.06
     },
     {
       "tex": "samples/paint_worn_a",
@@ -70,6 +70,26 @@
       "color": "#dedbd0",
       "roughness": 0.55,
       "metalness": 0.25
+    },
+    {
+      "color": "#b89348",
+      "roughness": 0.36,
+      "metalness": 0.55
+    },
+    {
+      "color": "#d6d8da",
+      "roughness": 0.48,
+      "metalness": 0.04
+    },
+    {
+      "color": "#c9382e",
+      "roughness": 0.42,
+      "metalness": 0.08
+    },
+    {
+      "color": "#a85c3a",
+      "roughness": 0.44,
+      "metalness": 0.45
     }
   ],
   "variants": [
@@ -77,6 +97,10 @@
       "name": "jaipur_pink",
       "partColors": [
         "#e496a4",
+        null,
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -98,6 +122,10 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -105,6 +133,10 @@
       "name": "ochre_sand",
       "partColors": [
         "#d8a856",
+        null,
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -126,6 +158,10 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -133,6 +169,10 @@
       "name": "faded_blue",
       "partColors": [
         "#6c89a6",
+        null,
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -215,36 +255,96 @@
           0.0
         ],
         [
-          0.5292,
+          0.5184,
           0.002
         ],
         [
           0.54,
-          0.0708
+          0.0354
         ],
         [
           0.54,
-          0.5192
+          0.1416
         ],
         [
-          0.5076,
-          0.59
+          0.5103,
+          0.1829
         ],
         [
           0.54,
-          0.6608
+          0.2242
         ],
         [
-          0.5238,
-          1.0384
+          0.54,
+          0.3186
+        ],
+        [
+          0.5103,
+          0.3599
+        ],
+        [
+          0.54,
+          0.4012
+        ],
+        [
+          0.54,
+          0.4956
+        ],
+        [
+          0.4941,
+          0.5428
+        ],
+        [
+          0.4941,
+          0.6372
+        ],
+        [
+          0.54,
+          0.6844
+        ],
+        [
+          0.54,
+          0.7788
+        ],
+        [
+          0.5103,
+          0.8201
+        ],
+        [
+          0.54,
+          0.8614
+        ],
+        [
+          0.54,
+          0.944
+        ],
+        [
+          0.4752,
+          1.0148
         ],
         [
           0.2916,
-          1.1092
+          1.0679
         ],
         [
-          0.2916,
-          1.1753
+          0.2376,
+          1.0797
+        ],
+        [
+          0.2376,
+          1.1269
+        ],
+        [
+          0.2646,
+          1.1352
+        ],
+        [
+          0.2646,
+          1.1658
+        ],
+        [
+          0.217,
+          1.178
         ],
         [
           0.0,
@@ -256,8 +356,99 @@
         2.59,
         -0.2
       ],
-      "seg": 10,
+      "seg": 20,
       "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.297,
+        0.022,
+        0.045
+      ],
+      "pos": [
+        -0.855,
+        3.758,
+        -0.2
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.028,
+        0.028,
+        0.06
+      ],
+      "seg": 16,
+      "smooth": true,
+      "pos": [
+        -0.3,
+        2.7198,
+        -0.2
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        0.07
+      ],
+      "seg": 16,
+      "smooth": true,
+      "pos": [
+        -0.25,
+        2.7198,
+        -0.2
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.014,
+        0.016
+      ],
+      "pos": [
+        -0.247,
+        2.7478,
+        -0.2
+      ],
+      "mat": 11
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.018,
+        0.018,
+        0.055
+      ],
+      "seg": 16,
+      "smooth": true,
+      "pos": [
+        -0.305,
+        3.5576,
+        -0.2
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 10
     },
     {
       "op": "lathe",
@@ -284,7 +475,7 @@
         3.77,
         -0.2
       ],
-      "seg": 6,
+      "seg": 20,
       "mat": 3
     },
     {
@@ -299,13 +490,14 @@
         3.3216,
         0.1888
       ],
-      "seg": 4,
+      "seg": 16,
       "mat": 5,
       "rot": [
         90.0,
         45.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "cyl",
@@ -319,8 +511,9 @@
         1.575,
         0.75
       ],
-      "seg": 5,
-      "mat": 5
+      "seg": 16,
+      "mat": 5,
+      "smooth": true
     },
     {
       "op": "lathe",
@@ -347,7 +540,7 @@
         3.15,
         0.77
       ],
-      "seg": 8,
+      "seg": 20,
       "mat": 4,
       "rot": [
         55.0,
@@ -386,13 +579,14 @@
         3.17,
         1.11
       ],
-      "seg": 5,
+      "seg": 16,
       "mat": 4,
       "rot": [
         65.0,
         0.0,
         0.0
-      ]
+      ],
+      "smooth": true
     },
     {
       "op": "box",
@@ -568,8 +762,8 @@
         0.04
       ],
       "pos": [
-        1.14,
-        1.24,
+        1.475,
+        0.02,
         -0.25
       ],
       "mat": 4
@@ -582,11 +776,39 @@
         0.04
       ],
       "pos": [
-        1.14,
-        1.24,
+        1.475,
+        0.02,
         0.25
       ],
       "mat": 4
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          1.115,
+          0.22,
+          0.61
+        ],
+        [
+          1.045,
+          0.28,
+          0.63
+        ],
+        [
+          1.045,
+          1.1,
+          0.63
+        ],
+        [
+          0.925,
+          1.1,
+          0.63
+        ]
+      ],
+      "r": 0.014,
+      "seg": 8,
+      "mat": 12
     }
   ],
   "lod1": [
@@ -633,5 +855,5 @@
       }
     }
   ],
-  "notes": "HERO justification: complete Jaipur rooftop stair-box (mumty) hub with 1000L Sintex tank on top, parapet DTH dish, and adjacent AC unit."
+  "notes": "HERO justification: complete Jaipur rooftop stair-box (mumty) hub with 1000L Sintex tank on top, parapet DTH dish, and adjacent AC unit. Uses 128px weathered PBR surface maps for close-range rooftop fidelity."
 }
