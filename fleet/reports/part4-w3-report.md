@@ -197,3 +197,24 @@ Following continued owner feedback, a targeted Pass-5 visual realism overhaul re
 - `npx tsc --noEmit` & `npm run build`: **PASS**
 - **Vision Ledger**: **972 entries / 970 distinct frames** (`fleet/part4/w3/vision-ledger.jsonl`)
 - **Curated Evidence**: 6 new Pass-5 ≤ 200 KB PNGs (`p5_audit_18families_golden.png`, `p5_audit_18families_night.png`, `p5_ac_aged.png`, `p5_planter_jaipur.png`, `p5_security_shards.png`, `p5_jharokha_sandstone.png`) added to `research/qa/part4-w3/`.
+
+---
+
+## 11) Pass-6 — Zero-Glitch Architectural Cleanup & Crisp Ashlar Stone / Formwork Concrete Textures
+
+Deep full-resolution `1280×800` inspection of the remaining 10 families caught 4 subtle architectural glitches and 3 low-frequency stone/concrete textures, all fixed cleanly across **102 recipes** and **3 core masonry textures**:
+
+### Key Pass-6 Fixes
+- **Removed Misplaced Center Handles on Non-Opening/Louver Windows (`fixed.*` 15, `louver.*` 10)**: Stripped erroneous symmetric vertical brass handle blocks from fixed panes and louvered windows (louvers retain their 3D side crank lever).
+- **Matched & Tucked Modern Bay Support Brackets (`bay.*` 13)**: Replaced mismatched terracotta-orange sandstone feet under dark aluminum/modern bay windows with frame-matched dark slate/aluminum cantilever brackets tucked flush under the bay sill.
+- **Eliminated Floating Lower Fascia Bar (`chajja.*` 12)**: Removed the disconnected lower horizontal bar hanging beneath corbel dentils so every chajja canopy, dentil row, and bracket connects solidly.
+- **Crisp Hand-Chiseled Ashlar Sandstone & Cast Concrete Textures (`sandstone_jaipur_a.png`, `sandstone_red_a.png`, `concrete_weathered_a.png`)**: Replaced blurry low-frequency noise with sharp chiseled ashlar stone blocks, mortar joints, chisel marks, and architectural formwork concrete grain.
+- **Metallic Specular Pop (`exhaust.*` 8, `grill.*` 44)**: Brightened metallic fan blades (`#d4dce4`, `metalness: 0.52`, `roughness: 0.28`) and boosted wrought-iron specular sheen (`metalness: 0.42`, `roughness: 0.38`).
+
+### Pass-6 Gate Verification
+- `qa_objects.py --category windows`: **360 recipes — PASS (0 errors), 0 warning(s)**
+- `qa_textures.py --category windows`: **59 file(s), 0 errors**
+- `build_index.py`: **0 drift**
+- `npx tsc --noEmit` & `npm run build`: **PASS**
+- **Vision Ledger**: **982 entries / 980 distinct frames** (`fleet/part4/w3/vision-ledger.jsonl`)
+- **Curated Evidence**: 6 new Pass-6 ≤ 200 KB PNGs (`p6_fixed_arched.png`, `p6_louver_bath.png`, `p6_bay_aluminum.png`, `p6_chajja_corbel.png`, `p6_exhaust_cage.png`, `p6_lintel_concrete.png`) added to `research/qa/part4-w3/` (93 PNGs total, 0 oversize).
