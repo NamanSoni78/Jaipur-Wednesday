@@ -1,6 +1,6 @@
 {
   "id": "roads.seg.1l_10m_gravel_shoulder",
-  "label": "Single-Lane Road 3.5m × 10m (Gravel Shoulders)",
+  "label": "Single-Lane Road 3.5m \u00d7 10m (Gravel Shoulders)",
   "category": "roads",
   "tags": [
     "roads",
@@ -13,21 +13,21 @@
     "outer-jaipur"
   ],
   "bbox": [
-    4.8,
-    0.05,
+    5.2,
+    0.12,
     10.0
   ],
   "materials": [
     {
       "tex": "roads/asphalt_jaipur_b",
-      "color": "#b8b3aa",
-      "roughness": 0.94,
+      "color": "#d6cfc3",
+      "roughness": 0.91,
       "metalness": 0.0
     },
     {
       "tex": "roads/gravel_edge_a",
-      "color": "#cbbca2",
-      "roughness": 0.96,
+      "color": "#d8c8ae",
+      "roughness": 0.93,
       "metalness": 0.0
     },
     {
@@ -39,6 +39,12 @@
       "color": "#dca424",
       "roughness": 0.76,
       "metalness": 0.0
+    },
+    {
+      "tex": "roads/kankar_dirt_a",
+      "color": "#d6c3a4",
+      "roughness": 0.95,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -48,7 +54,8 @@
         "#7c7b7d",
         null,
         null,
-        null
+        null,
+        "#d6c3a4"
       ]
     },
     {
@@ -57,7 +64,8 @@
         "#d6ccb8",
         null,
         null,
-        null
+        null,
+        "#d6c3a4"
       ]
     },
     {
@@ -66,7 +74,8 @@
         "#67676d",
         null,
         null,
-        null
+        null,
+        "#d6c3a4"
       ]
     },
     {
@@ -75,7 +84,8 @@
         "#c6beb0",
         null,
         null,
-        null
+        null,
+        "#d6c3a4"
       ]
     },
     {
@@ -84,7 +94,8 @@
         "#b2ada3",
         "#d98c96",
         null,
-        null
+        null,
+        "#d6c3a4"
       ]
     }
   ],
@@ -93,12 +104,12 @@
       "op": "box",
       "size": [
         3.5,
-        0.04,
+        0.12,
         10.0
       ],
       "pos": [
         0.0,
-        0.02,
+        0.06,
         0.0
       ],
       "mat": 0,
@@ -112,16 +123,37 @@
     {
       "op": "box",
       "size": [
-        0.65,
+        0.45,
+        0.085,
+        10.0
+      ],
+      "pos": [
+        -1.975,
+        0.0425,
+        0.0
+      ],
+      "mat": 4,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
         0.036,
         10.0
       ],
       "pos": [
-        -2.075,
+        -2.4,
         0.018,
         0.0
       ],
-      "mat": 1,
+      "mat": 4,
       "mirror": "x",
       "uv": {
         "scale": [
@@ -136,12 +168,12 @@
       "op": "box",
       "size": [
         3.5,
-        0.04,
+        0.12,
         10.0
       ],
       "pos": [
         0.0,
-        0.02,
+        0.06,
         0.0
       ],
       "mat": 0,
@@ -156,12 +188,12 @@
       "op": "box",
       "size": [
         0.65,
-        0.036,
+        0.12,
         10.0
       ],
       "pos": [
         -2.075,
-        0.018,
+        0.06,
         0.0
       ],
       "mat": 1,
@@ -179,12 +211,12 @@
       "op": "box",
       "size": [
         3.5,
-        0.04,
+        0.12,
         10.0
       ],
       "pos": [
         0.0,
-        0.02,
+        0.06,
         0.0
       ],
       "mat": 0,
@@ -199,12 +231,12 @@
       "op": "box",
       "size": [
         0.65,
-        0.036,
+        0.12,
         10.0
       ],
       "pos": [
         -2.075,
-        0.018,
+        0.06,
         0.0
       ],
       "mat": 1,
@@ -220,12 +252,12 @@
   "anchors": {
     "start": [
       0.0,
-      0.04,
+      0.12,
       -5.0
     ],
     "end": [
       0.0,
-      0.04,
+      0.12,
       5.0
     ]
   },

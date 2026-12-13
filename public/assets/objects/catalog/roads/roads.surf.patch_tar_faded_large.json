@@ -1,6 +1,6 @@
 {
   "id": "roads.surf.patch_tar_faded_large",
-  "label": "Faded Old Asphalt Repair Patch (3.2m × 2.2m)",
+  "label": "Faded Old Asphalt Repair Patch (3.2m \u00d7 2.2m)",
   "category": "roads",
   "tags": [
     "roads",
@@ -10,7 +10,11 @@
     "exterior",
     "class:default"
   ],
-  "bbox": [3.34, 0.02, 2.34],
+  "bbox": [
+    3.34,
+    0.02,
+    2.34
+  ],
   "materials": [
     {
       "tex": "roads/asphalt_patched_a",
@@ -20,8 +24,8 @@
     },
     {
       "tex": "roads/asphalt_cracked_a",
-      "color": "#6e685e",
-      "roughness": 0.94,
+      "color": "#a8a298",
+      "roughness": 0.92,
       "metalness": 0.0
     }
   ],
@@ -58,40 +62,84 @@
   "parts": [
     {
       "op": "box",
-      "size": [3.2, 0.012, 2.2],
-      "pos": [0, 0.006, 0],
+      "size": [
+        3.2,
+        0.012,
+        2.2
+      ],
+      "pos": [
+        0,
+        0.006,
+        0
+      ],
       "mat": 0,
       "uv": {
-        "scale": [2, 1]
+        "scale": [
+          2,
+          1
+        ]
       }
     },
     {
       "op": "plane",
-      "size": [3.34, 2.34],
-      "pos": [0, 0.004, 0],
-      "rot": [-90, 0, 0],
+      "size": [
+        3.34,
+        2.34
+      ],
+      "pos": [
+        0,
+        0.004,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
       "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [3.2, 0.012, 2.2],
-      "pos": [0, 0.006, 0],
+      "size": [
+        3.2,
+        0.012,
+        2.2
+      ],
+      "pos": [
+        0,
+        0.006,
+        0
+      ],
       "mat": 0,
       "uv": {
-        "scale": [2, 1]
+        "scale": [
+          2,
+          1
+        ]
       }
     }
   ],
   "lod2": [
     {
       "op": "plane",
-      "size": [3.2, 2.2],
-      "pos": [0, 0.008, 0],
-      "rot": [-90, 0, 0],
+      "size": [
+        3.2,
+        2.2
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
       "mat": 0
     }
   ],
-  "notes": "Slightly proud (12mm) rectangular bituminous road repair patch (3.2m × 2.2m) with cracked perimeter seam."
+  "notes": "Slightly proud (12mm) rectangular bituminous road repair patch (3.2m \u00d7 2.2m) with cracked perimeter seam."
 }
