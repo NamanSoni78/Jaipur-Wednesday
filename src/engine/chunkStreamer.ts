@@ -35,6 +35,7 @@ import type {
 import type { MaterialLibrary } from "./materials";
 import type { WaterSystem } from "./water";
 import type { PackedCity } from "../game/objects/packedCity";
+import type { TerrainSystem } from "./terrain";
 import type { Heightfield } from "./heightfield";
 import { resolveUrl } from "./manifest";
 import {
@@ -247,6 +248,7 @@ export class ChunkStreamer {
     layers: LayerToggles,
     renderDistanceM: number,
     cb: StreamerCallbacks,
+    private readonly terrain: TerrainSystem,
     part2Quality?: Partial<Part2QualityConfig>,
     packed?: PackedCity,
   ) {
@@ -256,6 +258,7 @@ export class ChunkStreamer {
     this.water = water;
     this.cb = cb;
     this.layers = { ...layers };
+    this.terrain.roads.value = Number(layers.roads);
     this.gridN = manifest.gridN;
     this.chunkSizeM = manifest.chunkSizeM;
     this.halfSizeM = manifest.sizeM / 2;
@@ -299,7 +302,7 @@ export class ChunkStreamer {
 
     // P2 (SPEC §9): init() fetches /world/part2/zones.json once — an absent
     // index resolves immediately (zero behavior change when no zones exist).
-    this.part2 = new Part2Loader((layer) => this.layerVisible(layer), part2Quality, packed);
+    this.part2 = new Part2Loader((layer) => this.layerVisible(layer), part2Quality, packed, terrain);
     void this.part2
       .init()
       .catch(() => undefined)
@@ -364,7 +367,7 @@ export class ChunkStreamer {
   // renderer remains the sole owner of actual WebGL uploads at draw time.
   private schedulePreparation() {
     if (this.disposed || this.idleHandle !== undefined || !this.slowFrame || this.speedMps >= 5) return;
-    if (!this.uploadQueue.length && !this.part2.debug.uploadQueueDepth) return;
+    if (!this.uploadQueue.length && !this.part2.debug.uploadQueueDepth && !this.terrain.pending) return;
     this.idleHandle = setTimeout(this.prepareBetweenFrames, 12);
   }
 
@@ -413,6 +416,7 @@ export class ChunkStreamer {
       }
     }
     // W31: drain Part-2 BatchedMesh uploads inside the SAME 5 ms wall-clock budget
+    if (this.terrain.pending && performance.now() - start < budget * .8) this.terrain.prepare();
     const spent = performance.now() - start;
     const p2Budget = Math.max(0, budget - spent);
     if (p2Budget > 0.3) {
@@ -457,6 +461,7 @@ export class ChunkStreamer {
     this.r1M = r1;
     this.r2M = r2;
     this.r3M = r3;
+    this.terrain.setDistance(r3);
     this.disposeM = this.r3M + DISPOSE_MARGIN_M;
   }
 
@@ -480,6 +485,7 @@ export class ChunkStreamer {
 
   setLayers(layers: LayerToggles): void {
     this.layers = { ...layers };
+    this.terrain.roads.value = Number(layers.roads);
     for (const rec of this.chunks.values()) {
       if (rec.group) this.applyLayerVisibility(rec.group);
     }
@@ -519,7 +525,7 @@ export class ChunkStreamer {
       r3,
       inFlight,
       queued,
-      uploadQueueDepth: this.uploadQueue.length,
+      uploadQueueDepth: this.uploadQueue.length + this.terrain.pending,
       maxUploadQueueDepth: this.maxUploadQueueDepth,
       streamHitches: this.streamHitches,
       workerBuildAvgMs,
@@ -923,7 +929,10 @@ export class ChunkStreamer {
     group.userData.chunk = true;
 
     const ground = this.makeMesh(d.ground, this.materials.ground, "ground", false, true);
-    if (ground) group.add(ground);
+    if (ground) {
+      this.terrain.register(group, ground, d.i, d.j, d.ring);
+      group.add(ground);
+    }
 
     // buildings + roofs share the "buildings" layer toggle
     const buildings = sup?.buildings
@@ -1120,6 +1129,7 @@ export class ChunkStreamer {
       this.disposeGroup(previous);
     }
     this.scene.remove(group);
+    this.terrain.unregister(group);
     this.part2.onGroupDisposed(group);
     for (const child of group.children) {
       const mesh = child as THREE.Mesh;

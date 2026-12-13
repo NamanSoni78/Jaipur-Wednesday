@@ -31,6 +31,7 @@ import { ResolutionGovernor } from "./resolution";
 import { getDelivery } from "@/wasm/runtime";
 import { PackedCity } from "../game/objects/packedCity";
 import { part2Settings } from "../game/objects/part2Loader";
+import { TerrainSystem } from "./terrain";
 import { Heightfield } from "./heightfield";
 import { createMaterialLibrary } from "./materials";
 import { createSkySystem, LOOK_PRESETS, type AtmosphereMode, type SkySystem } from "./sky";
@@ -682,6 +683,7 @@ export async function createEngine(
   const packed = part2Settings.enabled
     ? await PackedCity.open(renderer, delivery, settings.qualityTier === "potato")
     : undefined;
+  const terrain = new TerrainSystem(heightfield, scene, materials.ground, canvas.parentElement ?? document.body);
   const streamer = new ChunkStreamer(
     scene,
     heightfield,
@@ -699,6 +701,7 @@ export async function createEngine(
         bus.emit("ready", undefined);
       },
     },
+    terrain,
     activeTierCfg
       ? {
           lodBias: activeTierCfg.lodBias,
@@ -938,6 +941,7 @@ export async function createEngine(
     const st = sky.state;
     currentLook = sampleLook(lookHourForElevation(timeOfDay, st.sunElevationDeg));
     const nf = st.nightFactor;
+    terrain.rain.value = THREE.MathUtils.smoothstep(st.overcast, .36, .88);
 
     // W14/W33 calibrated light intensities:
     //  - Daytime sun attenuated softly during monsoon overcast
@@ -1265,6 +1269,7 @@ export async function createEngine(
     // post + render
     renderer.info.reset();
     postfx.render();
+    terrain.overlay.draw(camera);
 
     // W13: ?bench=1 1 Hz sampling & 60 s finalize
     if (bench.active) {
@@ -1447,6 +1452,7 @@ export async function createEngine(
       document.removeEventListener("keydown", onIntroKey);
       nightLights.dispose();
       streamer.dispose();
+      terrain.dispose();
       minimap.dispose();
       teleport.dispose();
       freeCam.dispose();

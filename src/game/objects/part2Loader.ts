@@ -21,6 +21,8 @@ import { objectLibrary } from "./library";
 import type { Lod } from "./interpreter";
 import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
+import type { TerrainSystem } from "@/engine/terrain";
+import { roadGrid } from "./roadGrid";
 import { sourceGeometry, SourceCatalog } from "./sourceCity";
 import { Part2TextureArray, type Part2Bucket } from "./part2Atlas";
 import {
@@ -663,6 +665,7 @@ export class Part2Loader {
     layerVisible: (layer: Part2LayerKey) => boolean,
     initialQuality?: Partial<Part2QualityConfig>,
     private readonly packed?: PackedCity,
+    private readonly terrain?: TerrainSystem,
   ) {
     this.layerVisible = layerVisible;
     if (initialQuality) {
@@ -673,6 +676,7 @@ export class Part2Loader {
       this.quality.texMaxLayers,
       this.quality.anisotropy ?? 4,
       packed,
+      terrain,
     );
     this.debug.backend = packed ? (packed.arrays ? "wasm-bc7" : "wasm-png") : "js-png";
     this.debug.lodBias = this.quality.lodBias;
@@ -813,6 +817,7 @@ export class Part2Loader {
       if (!entry || entry.baked.layers.length === 0) return false;
       if (this.disposed || !parent.parent) return false;
 
+      this.terrain?.populate(parent, entry.baked, entry.recipes);
       const lod = this.lodForRing(ring);
       let recipes = entry.recipes;
       let delivered = new Map<string, Buckets>();
@@ -1213,7 +1218,10 @@ export class Part2Loader {
 
     if (maxInstances === 0 || maxVerts === 0 || maxIndices === 0) return null;
 
-    const mat = this.atlas.materials[bucket];
+    const mat =
+      layerData.layer === "roads" && bucket === "opaque"
+        ? this.atlas.roadMaterial(job.ring === 1 ? 1 : 2)
+        : this.atlas.materials[bucket];
     const bm = new THREE.BatchedMesh(maxInstances, maxVerts, maxIndices, mat);
     const qTag = layerData.quadrant >= 0 ? `:q${layerData.quadrant}` : "";
     bm.name = `p2:${job.key}:${layerData.layer}${qTag}:${bucket}:r${job.ring}`;
@@ -1528,6 +1536,9 @@ export class Part2Loader {
     const base = this.atlas.styles.register(recipe);
     if (!packed && !("parts" in recipe)) throw Error("Missing geometry " + recipe.id);
     const buckets = packed ?? sourceGeometry(recipe as PlaceableRecipe, lod, base);
+    if (this.terrain && recipe.id.startsWith("roads.seg.") && buckets.opaque) {
+      roadGrid(buckets.opaque, lod);
+    }
     const key = recipe.id + "|" + lod;
     const texIds = this.packed?.arrays
       ? []

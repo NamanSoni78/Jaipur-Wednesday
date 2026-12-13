@@ -77,7 +77,10 @@ for (const [index, s] of shots.entries()) {
     const qs = "/?" + params;
     console.log(new Date().toISOString(), index + 1, "/", shots.length, s.name, qs);
     await page.goto(root + qs, { waitUntil: "domcontentloaded", timeout: 90000 });
-    await page.addStyleTag({ content: ".jw-root>:not(canvas),nextjs-portal{visibility:hidden!important}" });
+    await page.addStyleTag({
+      content:
+        ".jw-root>:not(canvas):not(.jw-grade):not(.jw-perf),nextjs-portal{visibility:hidden!important}",
+    });
     let seen = 0,
       unchanged = 0,
       key = "",

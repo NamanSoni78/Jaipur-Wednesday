@@ -1,6 +1,8 @@
 /** Shared BatchedMesh PBR and depth materials. Signed layer IDs select the
  * resident 64/128 BC7 arrays. A bounded PNG LRU remains usable without
  * delivery packs or BPTC support. Both paths use the same material table. */
+import type { TerrainSystem } from "@/engine/terrain";
+import { roadGradeGLSL, gradeVertex, roadColor } from "./roadGrid";
 import type { PackedCity } from "./packedCity";
 import { SurfaceTable } from "./surfaceTable";
 import * as THREE from "three";
@@ -68,6 +70,7 @@ export class Part2TextureArray {
   private canvas: HTMLCanvasElement | null = null;
   private ctx2d: CanvasRenderingContext2D | null = null;
 
+  private readonly streets = new Map<number, THREE.MeshStandardMaterial>();
   readonly materials: Record<Part2Bucket, THREE.MeshStandardMaterial>;
   /** Alpha-tested depth material so cutout jalis/foliage cast accurate shadows */
   readonly cutoutDepthMaterial: THREE.MeshDepthMaterial;
@@ -77,6 +80,7 @@ export class Part2TextureArray {
     maxLayers = 512,
     anisotropy = 4,
     private readonly packed?: PackedCity,
+    private readonly terrain?: TerrainSystem,
   ) {
     this.styles = new SurfaceTable(packed);
     const arrays = packed?.arrays;
@@ -128,7 +132,17 @@ export class Part2TextureArray {
     }
   }
 
-  private createUberMaterial(bucket: Part2Bucket): THREE.MeshStandardMaterial {
+  roadMaterial(stride: 1 | 2) {
+    if (!this.terrain) return this.materials.opaque;
+    let material = this.streets.get(stride);
+    if (!material) {
+      material = this.createUberMaterial("opaque", stride);
+      this.streets.set(stride, material);
+    }
+    return material;
+  }
+
+  private createUberMaterial(bucket: Part2Bucket, roadStride = 0): THREE.MeshStandardMaterial {
     const mat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       roughness: 1.0,
@@ -149,8 +163,13 @@ export class Part2TextureArray {
     const texArray = this.texture;
     const isTransparent = bucket === "transparent";
     const enableMicroNormal = bucket !== "transparent";
-    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v4`;
+    mat.customProgramCacheKey = () => `part2-uber-${bucket}-v5-${roadStride}`;
     mat.onBeforeCompile = (shader) => {
+      if (roadStride && this.terrain) {
+        shader.uniforms.uGroundGrid = { value: this.terrain.heights };
+        shader.uniforms.uGroundStride = { value: roadStride };
+        shader.uniforms.uRoadWet = this.terrain.rain;
+      }
       shader.uniforms.uTexArray = { value: texArray };
       shader.uniforms.uLarge = { value: this.packed?.arrays?.large ?? texArray };
       shader.uniforms.uStyle = { value: this.styles.texture };
@@ -160,10 +179,16 @@ export class Part2TextureArray {
           "#include <common>",
           `#include <common>
 ${styleVertex}
+${roadStride ? roadGradeGLSL : ""}
 varying vec4 vPbr;
 varying vec3 vEmissive;
 varying vec3 vSurfaceColor;
 varying vec2 vAtlasUv;`,
+        )
+        .replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>
+${roadStride ? gradeVertex : ""}`,
         )
         .replace(
           "#include <color_vertex>",
@@ -205,12 +230,16 @@ vAtlasUv = uv;`,
           "#include <common>",
           `#include <common>
 ${sampleArray}
+${roadStride ? "varying vec4 vRoad; uniform float uRoadWet;" : ""}
 varying vec3 vSurfaceColor;
 varying vec4 vPbr;
 varying vec3 vEmissive;
 varying vec2 vAtlasUv;`,
         )
-        .replace("#include <color_fragment>", "diffuseColor.rgb *= vSurfaceColor;")
+        .replace(
+          "#include <color_fragment>",
+          `diffuseColor.rgb *= vSurfaceColor;\n${roadStride ? roadColor : ""}`,
+        )
         .replace(
           "#include <map_fragment>",
           `#include <map_fragment>
@@ -225,7 +254,8 @@ ${opacityChunk}`,
         .replace(
           "#include <roughnessmap_fragment>",
           `#include <roughnessmap_fragment>
-roughnessFactor = clamp(vPbr.x, 0.04, 1.0);`,
+roughnessFactor = clamp(vPbr.x, 0.04, 1.0);
+${roadStride ? "if (vRoad.w > .5) roughnessFactor = mix(roughnessFactor,.24,uRoadWet);" : ""}`,
         )
         .replace(
           "#include <metalnessmap_fragment>",
@@ -456,6 +486,8 @@ varying vec2 vAtlasUv;`,
     this.pending.length = 0;
     if (!this.packed?.arrays) this.texture.dispose();
     this.styles.texture.dispose();
+    for (const road of this.streets.values()) road.dispose();
+    this.streets.clear();
     this.materials.opaque.dispose();
     this.materials.cutout.dispose();
     this.materials.transparent.dispose();

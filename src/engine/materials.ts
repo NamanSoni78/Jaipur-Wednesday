@@ -30,29 +30,15 @@ export interface MaterialLibrary {
 
 const BULB_BASE = 1.85;
 
-/**
- * W32 V2: Zero-extra-draw-call procedural world-space micro-detail for terrain
- * and roads. Breaks up flat muddy ground blankets into Aravalli ochre sand,
- * dry Rajasthan scrub patches, and steep-slope weathered quartzite-granite
- * strata; adds sun-worn asphalt aggregate + wheel-track wear to roads.
- */
-function attachTerrainMicroDetail(
-  mat: THREE.MeshStandardMaterial,
-  isRoad: boolean,
-): void {
-  mat.customProgramCacheKey = () => (isRoad ? "w32-road-micro-v2" : "w32-ground-micro-v2");
-  mat.onBeforeCompile = (shader) => {
-    shader.vertexShader =
-      `varying vec3 vW32Pos;\nvarying vec3 vW32Norm;\n` +
-      shader.vertexShader.replace(
-        "#include <worldpos_vertex>",
-        `#include <worldpos_vertex>
-         vW32Pos = (modelMatrix * vec4(transformed, 1.0)).xyz;
-         vW32Norm = normalize(mat3(modelMatrix) * objectNormal);`,
-      );
-
-    const fragPatch = isRoad
-      ? `#include <color_fragment>
+// The legacy procedural road layer is still supported when a zone opts out.
+function attachRoadDetail(mat: THREE.MeshStandardMaterial) {
+  mat.customProgramCacheKey = () => "jw-road-micro";
+  mat.onBeforeCompile = shader => {
+    shader.vertexShader = `varying vec3 vW32Pos;\n` + shader.vertexShader.replace(
+      "#include <worldpos_vertex>",
+      "#include <worldpos_vertex>\n vW32Pos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+    );
+    const fragPatch = `#include <color_fragment>
          {
            // Sun-worn Jaipur asphalt aggregate grain + dual wheel-track tonal wear
            vec2 p = vW32Pos.xz;
@@ -67,36 +53,9 @@ function attachTerrainMicroDetail(
              vec3 sunWorn = vec3(0.068, 0.064, 0.059) * (1.0 + grit * 1.4);
              diffuseColor.rgb = mix(diffuseColor.rgb, max(diffuseColor.rgb, sunWorn), 0.72);
            }
-         }`
-      : `#include <color_fragment>
-         {
-           // Aravalli multi-scale mineral grit, dry scrub mottling & steep-slope quartzite rock
-           vec2 p = vW32Pos.xz;
-           float macroS = sin(p.x * 0.022 + p.y * 0.019) * cos(p.x * 0.015 - p.y * 0.026);
-           float medS   = sin(p.x * 0.13 - p.y * 0.11 + macroS * 2.0) * cos(p.x * 0.17 + p.y * 0.09);
-           float fineG  = sin(p.x * 2.9 + p.y * 3.7) * cos(p.x * 4.1 - p.y * 2.3);
-           float microG = sin(p.x * 9.3 - p.y * 8.1) * cos(p.x * 10.7 + p.y * 9.9);
-
-           // Warm Aravalli ochre sand vs dry olive-sage Rajasthan scrub variation
-           vec3 ochreSand = vec3(0.46, 0.34, 0.21);
-           vec3 dryScrub  = vec3(0.18, 0.22, 0.12);
-           float scrubMask = smoothstep(0.15, 0.72, macroS * 0.65 + medS * 0.35);
-           diffuseColor.rgb = mix(diffuseColor.rgb, mix(ochreSand, dryScrub, scrubMask), 0.24);
-
-           // Steep-slope weathered Aravalli quartzite-granite strata (Nahargarh / Jaigarh hills)
-           float slope = 1.0 - clamp(abs(vW32Norm.y), 0.0, 1.0);
-           float rockMask = smoothstep(0.12, 0.42, slope);
-           float strata = 0.84 + 0.22 * sin(vW32Pos.y * 0.85 + macroS * 3.2) + 0.10 * fineG;
-           vec3 quartzite = vec3(0.32, 0.26, 0.21) * strata;
-           diffuseColor.rgb = mix(diffuseColor.rgb, quartzite, rockMask * 0.68);
-
-           // Tactile mineral micro-grit
-           diffuseColor.rgb *= (1.0 + medS * 0.065 + fineG * 0.055 + microG * 0.035);
          }`;
-
-    shader.fragmentShader =
-      `varying vec3 vW32Pos;\nvarying vec3 vW32Norm;\n` +
-      shader.fragmentShader.replace("#include <color_fragment>", fragPatch);
+    shader.fragmentShader = `varying vec3 vW32Pos;\n` +
+       shader.fragmentShader.replace("#include <color_fragment>", fragPatch);
   };
 }
 
@@ -210,7 +169,7 @@ export async function createMaterialLibrary(
     polygonOffsetUnits: -2,
   });
   roads.normalScale.set(1.2, 1.2);
-  attachTerrainMicroDetail(roads, true);
+  attachRoadDetail(roads);
 
   const ground = new THREE.MeshStandardMaterial({
     name: "ground",
@@ -221,7 +180,7 @@ export async function createMaterialLibrary(
     metalness: 0.0,
   });
   if (ground.normalMap) ground.normalScale.set(1.05, 1.05);
-  attachTerrainMicroDetail(ground, false);
+  // TerrainSystem creates a shared shader with per-chunk shoulder uniforms.
 
   const treeTrunk = new THREE.MeshStandardMaterial({
     name: "treeTrunk",

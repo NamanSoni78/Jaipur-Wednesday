@@ -60,6 +60,7 @@ export class SurfaceTable {
         data[idx + 9] = half(color.g);
         data[idx + 10] = half(color.b);
       }
+      data[idx + 11] = half(recipe.id.startsWith("roads.seg.") ? (i === 0 ? 1 : 2) : 0);
       this.dirty.add(idx >>> 12);
     }
     return base;
