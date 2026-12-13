@@ -50,7 +50,7 @@ for (const key of keys) {
     return bytes + jsInstances;
   }
   function wasm(geo) {
-    const batch = pack.decode(key, packed);
+    const batch = pack.resident(key, packed);
     let bytes = batch.byteLength;
     if (geo) for (const [page, ids] of pages) bytes += page.build(ids).byteLength;
     return bytes;

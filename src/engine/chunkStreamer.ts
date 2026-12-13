@@ -465,6 +465,12 @@ export class ChunkStreamer {
     this.disposeM = this.r3M + DISPOSE_MARGIN_M;
   }
 
+  // Start promotions 80 metres before a pruned group could become visible.
+  // Re-evaluate the bound if the user shrinks the preset or view distance.
+  private innerLimit(ring: ChunkRing) {
+    return ring === 1 ? 0 : Math.max(0, (ring === 2 ? this.r1M : this.r2M) - 80);
+  }
+
   setRenderDistance(d: number): void {
     this.setRingRadii(d);
     this.lastRecomputeT = -1e9; // force recompute next update
@@ -715,12 +721,14 @@ export class ChunkStreamer {
             rec.group = null;
             rec.prefetchUntilS = prefetched ? nowS + PREFETCH_HOLD_S : 0;
             pending.push(rec);
-          } else if (wantFinal < rec.builtRing) {
+          } else if (wantFinal < rec.builtRing || (
+            rec.builtRing && rec.group?.userData.innerLimit > this.innerLimit(rec.builtRing)
+          )) {
             // camera (or its predicted position) came closer: rebuild at
             // higher detail, keep old group visible until the new one lands
             // (no holes)
             rec.status = "wanted";
-            rec.wantedRing = wantFinal;
+            rec.wantedRing = Math.min(wantFinal, rec.builtRing) as ChunkRing;
             rec.prefetchUntilS = prefetched ? nowS + PREFETCH_HOLD_S : 0;
             pending.push(rec);
           }
@@ -1106,7 +1114,9 @@ export class ChunkStreamer {
         }
         this.noteInitialProgress(key);
       };
-      void this.part2.attachChunkGroup(group, d.i, d.j, d.ring, done).then(queued => {
+      const minimum = this.innerLimit(d.ring);
+      group.userData.innerLimit = minimum;
+      void this.part2.attachChunkGroup(group, d.i, d.j, d.ring, done, minimum).then(queued => {
         if (!queued) done();
         else this.schedulePreparation();
       });
@@ -1117,7 +1127,11 @@ export class ChunkStreamer {
   private applyLayerVisibility(group: THREE.Group): void {
     for (const child of group.children) {
       const layer = child.userData.layer as string | undefined;
-      if (layer) child.visible = this.layerVisible(layer);
+      if (layer) {
+        const on = this.layerVisible(layer);
+        if (child.userData.part2) child.userData.layerOn = on;
+        child.visible = on && child.userData.visibleCount !== 0;
+      }
     }
   }
 

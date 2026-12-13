@@ -94,6 +94,12 @@ for (const tier of presets)
     const loader = new Part2Loader(() => true, quality, city);
     await loader.init();
     const started = performance.now();
+    const inner = [
+      0,
+      0,
+      Math.min(quality.r1MaxM, Math.max(290, distance * 0.6)),
+      Math.min(quality.r2MaxM, Math.max(290, distance * 0.85)),
+    ];
     const entries = [];
     for (let i = 0; i < 20; i++)
       for (let j = 0; j < 20; j++) {
@@ -121,7 +127,18 @@ for (const tier of presets)
     }
     for (let k = 0; k < entries.length; k += 6) {
       const run = entries.slice(k, k + 6);
-      await Promise.all(run.map(({ root, i, j, ring }) => loader.attachChunkGroup(root, i, j, ring)));
+      await Promise.all(
+        run.map(({ root, i, j, ring }) =>
+          loader.attachChunkGroup(
+            root,
+            i,
+            j,
+            ring,
+            undefined,
+            process.env.FULL ? 0 : Math.max(0, inner[ring] - 80),
+          ),
+        ),
+      );
       while (loader.debug.uploadQueueDepth) drain();
     }
     city.visibility.update(camera, quality.lodBias);
@@ -146,6 +163,7 @@ for (const tier of presets)
             tris += range.indexCount / 3;
             active++;
           }
+          assert.equal(bm.visible, active > 0);
           if (active) draws++;
           instances += active;
         }
@@ -173,6 +191,7 @@ for (const tier of presets)
         initial,
         moved,
         placements: stats.placements,
+        residentInstances: city.visibility.count,
         batches: stats.activeBatchedMeshes,
         passes,
         assemblyMs: Math.round(assemblyMs),

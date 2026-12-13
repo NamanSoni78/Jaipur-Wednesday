@@ -89,6 +89,11 @@ export class BatchVisibility {
           const delta = show ? 1 : -1;
           this.visible += delta;
           batch.userData.visibleCount += delta;
+          // Three will otherwise upload storage and schedule shadows even
+          // for a batch whose indirect list contains no draws.
+          if (batch.userData.visibleCount === 0) batch.visible = false;
+          else if (show && batch.userData.visibleCount === 1)
+            batch.visible = batch.userData.layerOn !== false;
         }
       }
     }

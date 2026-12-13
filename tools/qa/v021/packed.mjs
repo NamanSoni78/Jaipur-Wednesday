@@ -2,7 +2,13 @@
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
-import { initSync, MeshPage, decode_chunk, decode_catalog } from "../../../src/wasm/pkg/jw_chunk.js";
+import {
+  initSync,
+  MeshPage,
+  Residency,
+  decode_chunk,
+  decode_catalog,
+} from "../../../src/wasm/pkg/jw_chunk.js";
 
 initSync({ module: readFileSync(new URL("../../../src/wasm/pkg/jw_chunk_bg.wasm", import.meta.url)) });
 
@@ -12,6 +18,7 @@ export function openPack(dir = "rust/baked") {
   const pack = (name) =>
     gunzipSync(readFileSync(join(dir, name + ".jw.gz")), { maxOutputLength: 129 * 1024 * 1024 });
   const catalog = JSON.parse(new TextDecoder().decode(decode_catalog(pack("catalog"), generation)));
+  const bounds = new Residency(Float32Array.from(catalog.flatMap((r) => r.bbox)));
   const chunks = new Map(manifest.chunks.map((s, i) => [s, i]));
   return {
     manifest,
@@ -20,6 +27,10 @@ export function openPack(dir = "rust/baked") {
     page: (lod, id) => new MeshPage(pack("m" + lod + "_" + id), generation, lod * 65536 + id),
     records: (lod, index) => Math.floor(index / pageSize) + 65536 * lod,
     decode: (key, bytes) => decode_chunk(bytes, generation, chunks.get(key)),
+    resident: (key, bytes) => {
+      const [i, j] = key.slice(1).split("_").map(Number);
+      return bounds.chunk(bytes, generation, chunks.get(key), i * 400 - 3800, j * 400 - 3800);
+    },
   };
 }
 

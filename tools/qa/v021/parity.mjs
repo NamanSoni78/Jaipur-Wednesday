@@ -61,6 +61,7 @@ for (const [i, r] of input.entries()) {
   assert.equal(r.id, meta.id);
   assert.equal(meta.styleBase, styleBase);
   assert.equal(meta.hasVariants, !!r.variants?.length);
+  assert.deepEqual(meta.bbox, r.bbox);
   assert.deepEqual(meta.materials, r.materials);
   assert.deepEqual(meta.anchors, r.anchors ?? null);
   assert.deepEqual(meta.tags, r.tags);
@@ -105,17 +106,61 @@ if (!catalogOnly) {
   const hash = createHash("sha256");
   const keys = [...oracle.sources.keys()].sort();
   assert.deepEqual(asset.manifest.chunks, keys);
-  let placements = 0;
+  let placements = 0,
+    ranges = 0;
   const table = oracle.table(input);
   for (const key of keys) {
     const p = oracle.placements(key);
     placements += p.length;
     const expected = oracle.batchBytes(await oracle.bakeChunk(key, p, table));
-    const actual = asset.decode(key, asset.pack(key));
+    const bytes = asset.pack(key);
+    const actual = asset.decode(key, bytes);
+    // Strip worker-only distance bounds and independently compute the
+    // maximum reach from the JS loader's exact sphere and range formulas.
+    const packed = asset.resident(key, bytes);
+    const u = new Uint32Array(packed.buffer, packed.byteOffset, packed.byteLength / 4);
+    const f = new Float32Array(packed.buffer, packed.byteOffset, packed.byteLength / 4);
+    const [cx, cz] = key
+      .slice(1)
+      .split("_")
+      .map((v) => Number(v) * 400 - 3800);
+    let at = 2,
+      start = 0;
+    const slices = [];
+    for (let l = 0; l < u[1]; l++) {
+      const groups = u[at + 2];
+      at += 7;
+      for (let g = 0; g < groups; g++) {
+        const [w, h, d] = input[u[at++]].bbox;
+        const count = u[at++];
+        slices.push(packed.subarray(4 * start, 4 * at));
+        const reach = f[at++];
+        start = at;
+        let far = 0;
+        for (let j = 0; j < count; j++, at += 16) {
+          const r =
+            0.5 *
+            Math.hypot(
+              w * Math.hypot(f[at], f[at + 2]),
+              h * f[at + 5],
+              d * Math.hypot(f[at + 8], f[at + 10]),
+            );
+          const offset = Math.hypot(f[at + 12] - cx, f[at + 14] - cz);
+          far = Math.max(far, offset + Math.max(95, r * 190) * 1.08 + r + 1);
+        }
+        assert(reach >= far && reach - far < 0.4, key + " nonconservative reach " + reach + " vs " + far);
+        at += 3 * count;
+        ranges++;
+      }
+    }
+    assert.equal(at, u.length);
+    slices.push(packed.subarray(4 * start));
+    compare(Buffer.concat(slices), expected, "worker with reach " + key);
     compare(actual, expected, "chunk " + key);
     hash.update(actual);
   }
   assert.equal(placements, asset.manifest.placements);
+  console.log("Worker bounds and canonical bytes PASS", ranges, "groups");
   console.log(
     "WASM transforms, tints, layers and bounds PASS",
     keys.length,
@@ -154,10 +199,14 @@ if (!catalogOnly) {
   }
   const lattice = h.lattice(1000);
   assert.equal(Buffer.compare(Buffer.from(terrain.lattice(1000).buffer), Buffer.from(lattice.buffer)), 0);
-  const spans = [], queries = [];
+  const spans = [],
+    queries = [];
   for (let i = 0; i < 512; i++) {
-    const x = next() / 19 - 1000, z = next() / 19 + 3400, a = next() / 20;
-    const w = 3 + i % 8, d = [5, 10][i % 2];
+    const x = next() / 19 - 1000,
+      z = next() / 19 + 3400,
+      a = next() / 20;
+    const w = 3 + (i % 8),
+      d = [5, 10][i % 2];
     spans.push(x, z, Math.cos(a), Math.sin(a), w, d);
     queries.push(x, h.heightAt(x, z) + (i % 6) / 20, z, a * (180 / Math.PI), w, 0.04, d);
   }
@@ -168,7 +217,8 @@ if (!catalogOnly) {
     assert.equal(Buffer.compare(compiled, mask), 0);
   }
   const samples = Float64Array.from(queries);
-  const expected = h.grades(samples), actual = terrain.grade(samples);
+  const expected = h.grades(samples),
+    actual = terrain.grade(samples);
   assert.equal(actual.length, expected.length);
   for (let i = 0; i < actual.length; i++) assert.ok(Math.abs(actual[i] - expected[i]) < 1e-9);
   console.log("Grade PASS", lattice.length, "mesh vertices, four mask sizes and 512 rotated footprints");

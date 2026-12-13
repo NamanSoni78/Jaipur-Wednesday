@@ -28,6 +28,8 @@ export interface WorkerRecipeMeta {
 }
 
 export interface BakedRecipeGroup {
+  /** Optional worker bound on view distance from the centre of the tile. */
+  reach?: number;
   recipeId: string;
   count: number;
   /** 16 floats per instance (column-major Three.js Matrix4) */

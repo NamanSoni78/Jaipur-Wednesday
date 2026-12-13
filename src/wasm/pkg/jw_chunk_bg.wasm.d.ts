@@ -2,6 +2,7 @@
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
 export const __wbg_meshpage_free: (a: number, b: number) => void;
+export const __wbg_residency_free: (a: number, b: number) => void;
 export const __wbg_terrain_free: (a: number, b: number) => void;
 export const __wbg_visibility_free: (a: number, b: number) => void;
 export const cloud_field: (a: number, b: number) => void;
@@ -12,6 +13,8 @@ export const evaluate_recipe: (a: number, b: number, c: number, d: number) => vo
 export const meshpage_build: (a: number, b: number, c: number, d: number) => void;
 export const meshpage_geometry: (a: number, b: number, c: number) => void;
 export const meshpage_new: (a: number, b: number, c: number, d: number, e: number) => void;
+export const residency_chunk: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
+export const residency_new: (a: number, b: number, c: number) => void;
 export const terrain_average: (a: number, b: number, c: number, d: number, e: number) => number;
 export const terrain_from_pack: (a: number, b: number, c: number, d: number) => void;
 export const terrain_grade: (a: number, b: number, c: number, d: number) => void;

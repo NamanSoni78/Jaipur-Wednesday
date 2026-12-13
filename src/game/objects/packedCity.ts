@@ -82,6 +82,11 @@ class Cursor {
     this.at += 4;
     return value;
   }
+  scalar(): number {
+    const value = this.view.getFloat32(this.at, true);
+    this.at += 4;
+    return value;
+  }
   floats(count: number): Float32Array {
     const values = new Float32Array(this.data.buffer, this.data.byteOffset + this.at, count);
     this.at += count * 4;
@@ -144,9 +149,10 @@ export function unpackChunk(key: string, reply: Reply, catalog: PackedRecipe[]):
       const index = c.word(),
         instances = c.word();
       const recipeId = catalog[index].id;
+      const reach = reply.hasReach ? c.scalar() : undefined;
       const matrices = c.floats(instances * 16),
         colors = c.floats(instances * 3);
-      groups.push({ recipeId, count: instances, matrices, colors });
+      groups.push({ recipeId, count: instances, matrices, colors, reach });
       totalInstances += instances;
     }
     result.push({
@@ -238,10 +244,13 @@ export class PackedCity {
       city.visibility = new BatchVisibility(new kernel.Visibility());
       city.catalog = JSON.parse(new TextDecoder().decode(kernel.decode_catalog(data, packs.generation)));
       if (city.catalog.length !== packs.recipes) throw Error("Catalog count mismatch");
+      const boxes = new Float32Array(city.catalog.length * 3);
       for (const [i, r] of city.catalog.entries()) {
+        boxes.set(r.bbox, i * 3);
         city.recipes.set(r.id, r);
         city.indices.set(r.id, i);
       }
+      await city.submit({ kind: "bounds", boxes });
       for (const [i, key] of packs.chunks.entries()) city.chunkIds.set(key, i);
       return city;
     } catch (e) {

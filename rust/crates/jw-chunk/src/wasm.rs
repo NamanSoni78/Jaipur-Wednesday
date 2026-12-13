@@ -20,6 +20,35 @@ pub fn decode_chunk(bytes: &[u8], generation: u32, item: u32) -> Result<Vec<u8>,
 }
 
 #[wasm_bindgen]
+pub struct Residency(Vec<f32>);
+
+#[wasm_bindgen]
+impl Residency {
+    #[wasm_bindgen(constructor)]
+    pub fn new(sizes: Vec<f32>) -> Result<Self, JsValue> {
+        if !sizes.len().is_multiple_of(3) || sizes.iter().any(|v| !v.is_finite() || *v < 0.) {
+            return Err(error("invalid recipe bounds"));
+        }
+        Ok(Self(sizes))
+    }
+
+    pub fn chunk(
+        &self,
+        bytes: &[u8],
+        generation: u32,
+        item: u32,
+        x: f32,
+        z: f32,
+    ) -> Result<Vec<u8>, JsValue> {
+        unpack(bytes, Kind::Chunk, generation, item)
+            .and_then(|data| {
+                super::expand_for_ring(data, Some((self.0.as_chunks::<3>().0, [x, z])))
+            })
+            .map_err(error)
+    }
+}
+
+#[wasm_bindgen]
 pub fn decode_catalog(bytes: &[u8], generation: u32) -> Result<Vec<u8>, JsValue> {
     unpack(bytes, Kind::Catalog, generation, 0)
         .map(Vec::from)

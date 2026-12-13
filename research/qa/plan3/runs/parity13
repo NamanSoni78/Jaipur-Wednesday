@@ -1,0 +1,17 @@
+
+> jaipur-wednesday@0.19.0 bake
+> cargo run --quiet --locked --release --manifest-path rust/Cargo.toml -p jw-bake -- --check
+
+Source bytes PASS 8129 files
+Operation vectors PASS 25
+Native, WASM and merged buffers PASS LOD0 6104 ae79cde11ab7faee7ffdec3b550d24d7bd3d5f1ae5613d41bd6eb8ca8a16f434
+Native, WASM and merged buffers PASS LOD1 6104 5a32ee847423bd9fde52cb88b15349d55ebd03d6f4ec7d54d50be04c89a098c3
+Native, WASM and merged buffers PASS LOD2 6104 e14476d36da5ccf416044bc50283a55b66a85e216e6ce18b2d91465795d76d34
+Worker bounds and canonical bytes PASS 112922 groups
+WASM transforms, tints, layers and bounds PASS 400 chunks 895781 placements f460b9c94f029ade5c4f911aec2ac6a3fe7027f834afffb7c027ccc8462a50d6
+Grade PASS 1002001 mesh vertices, four mask sizes and 512 rotated footprints
+Height PASS 4107 queries × bilinear, 51 and 26
+KTX2 BC7 1116 PNGs 7921440 GPU bytes 33.80 dB visible RGB PSNR 2.018442781033973 alpha RMSE 0 cutout disagreements / 5898240
+KTX2 BC7 terrain color 2097312 GPU bytes, per-layer PSNR dB 37.10 42.83 43.67 38.99 41.65 49.49
+KTX2 BC7 terrain normals 699104 GPU bytes, per-layer PSNR dB 36.79 30.95
+JWPK parity PASS

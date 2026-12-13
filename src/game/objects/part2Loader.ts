@@ -479,6 +479,21 @@ function coalesceLayers(chunk: BakedChunkResult): BakedChunkResult {
   return { ...chunk, layers };
 }
 
+// Reject only groups that cannot enter the view until this tile has
+// already crossed into a nearer ring. Keep the cache and the diagnostic,
+// light and terrain inputs complete for subsequent promotions.
+function residentGroups(chunk: BakedChunkResult, minimum: number) {
+  if (minimum <= 0) return chunk;
+  const layers: BakedLayerChunk[] = [];
+  for (const layer of chunk.layers) {
+    const groups = layer.groups.filter((g) => g.reach === undefined || !(g.reach < minimum));
+    if (!groups.length) continue;
+    const totalInstances = groups.reduce((sum, g) => sum + g.count, 0);
+    layers.push({ ...layer, groups, totalInstances });
+  }
+  return { ...chunk, layers };
+}
+
 // The reduced palace bays lose every opening and the corners lose their
 // supports. Keep the full, shared geometry for these few silhouette pieces.
 // Rail combines multiple materials into a single blurred slab in LOD1.
@@ -831,6 +846,7 @@ export class Part2Loader {
     j: number,
     ring: Part2Ring,
     done?: () => void,
+    minimum = 0,
   ): Promise<boolean> {
     if (!part2Settings.enabled || this.disposed) return false;
     this.debug.pendingBuilds++;
@@ -840,6 +856,7 @@ export class Part2Loader {
       if (this.disposed || !parent.parent) return false;
 
       this.terrain?.populate(parent, entry.baked, entry.recipes);
+      const baked = this.packed?.visibility ? residentGroups(entry.baked, minimum) : entry.baked;
       const lod = this.lodForRing(ring);
       let recipes = entry.recipes;
       let delivered = new Map<string, Buckets>();
@@ -847,7 +864,7 @@ export class Part2Loader {
       const prepared = new Map<string, CachedRecipeGeo>();
       if (this.packed && recipes === this.packed.recipes) {
         const missing = new Map<string, PackedRecipe>();
-        for (const layer of entry.baked.layers)
+        for (const layer of baked.layers)
           for (const g of layer.groups) {
             if (prepared.has(g.recipeId) || missing.has(g.recipeId)) continue;
             const hit = this.cachedGeo(g.recipeId, catalogLod(g.recipeId, lod));
@@ -911,7 +928,7 @@ export class Part2Loader {
         cz,
         ring,
         lod,
-        baked: entry.baked,
+        baked,
         prepLayerIdx: 0,
         prepGroupIdx: 0,
         buildLayerIdx: 0,
@@ -1393,6 +1410,7 @@ export class Part2Loader {
     bm.castShadow = job.ring === 1 && ab.bucket !== "transparent" && ab.layer !== "roads";
     bm.receiveShadow = true;
     bm.visible = this.layerVisible(ab.layer);
+    bm.userData.layerOn = bm.visible;
     return bm;
   }
 

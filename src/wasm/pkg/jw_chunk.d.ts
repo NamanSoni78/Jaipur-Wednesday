@@ -11,6 +11,11 @@ export class MeshPage {
   build(ids: Uint32Array): Uint8Array;
   geometry(id: number): Uint8Array;
 }
+export class Residency {
+  free(): void;
+  constructor(sizes: Float32Array);
+  chunk(bytes: Uint8Array, generation: number, item: number, x: number, z: number): Uint8Array;
+}
 export class Terrain {
   free(): void;
   constructor(raw: Uint8Array, res: number, side: number);
@@ -42,6 +47,7 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
   readonly memory: WebAssembly.Memory;
   readonly __wbg_meshpage_free: (a: number, b: number) => void;
+  readonly __wbg_residency_free: (a: number, b: number) => void;
   readonly __wbg_terrain_free: (a: number, b: number) => void;
   readonly __wbg_visibility_free: (a: number, b: number) => void;
   readonly cloud_field: (a: number, b: number) => void;
@@ -52,6 +58,8 @@ export interface InitOutput {
   readonly meshpage_build: (a: number, b: number, c: number, d: number) => void;
   readonly meshpage_geometry: (a: number, b: number, c: number) => void;
   readonly meshpage_new: (a: number, b: number, c: number, d: number, e: number) => void;
+  readonly residency_chunk: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
+  readonly residency_new: (a: number, b: number, c: number) => void;
   readonly terrain_average: (a: number, b: number, c: number, d: number, e: number) => number;
   readonly terrain_from_pack: (a: number, b: number, c: number, d: number) => void;
   readonly terrain_grade: (a: number, b: number, c: number, d: number) => void;

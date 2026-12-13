@@ -1,5 +1,5 @@
 import { loadKernel, requestAsset } from "./runtime";
-import type { MeshPage } from "./pkg/jw_chunk";
+import type { MeshPage, Residency } from "./pkg/jw_chunk";
 import type { Reply, RequestMessage } from "./messages";
 
 const worker = self as unknown as {
@@ -14,6 +14,7 @@ let generation = 0;
 let budget = 0;
 let pageBytes = 0;
 let pageSize = 0;
+let residency: Residency | undefined;
 
 function openPage(key: number, data: Uint8Array, module: Awaited<ReturnType<typeof loadKernel>>) {
   const hit = pages.get(key);
@@ -49,10 +50,19 @@ async function processJob({ id, job }: RequestMessage) {
       pageSize = job.pageSize;
       start = begin;
       data = new Uint8Array(0);
+    } else if (job.kind === "bounds") {
+      start = performance.now();
+      residency?.free();
+      residency = new kernel.Residency(job.boxes);
+      data = new Uint8Array(0);
     } else if (job.kind === "chunk") {
       const pack = await requestAsset(job.key, generation);
       start = performance.now();
-      data = kernel.decode_chunk(pack, generation, job.index);
+      const [i, j] = job.key.slice(1).split("_").map(Number);
+      if (residency && Number.isFinite(i + j)) {
+        data = residency.chunk(pack, generation, job.index, i * 400 - 3800, j * 400 - 3800);
+        reply.hasReach = true;
+      } else data = kernel.decode_chunk(pack, generation, job.index);
     } else {
       const key = job.lod * 65536 + job.page;
       if (!job.indices.every((id) => Math.floor(id / pageSize) === job.page)) {
