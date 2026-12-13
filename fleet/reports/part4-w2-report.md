@@ -231,3 +231,16 @@ A sixth native-vision audit across the remaining 300-recipe catalog flagged six 
 
 All 12 V6 AFTER frames (day + golden/night) passed native-vision inspection (100% PASS, **1,176** total audited ledger frames), 6 curated V6 hero PNGs (`v6_hero_01`..`v6_hero_06`) replaced older `ba_*` shots in `research/qa/part4-w2/` (60 PNGs total, all ≤200 KB), and all automated QA and TypeScript/Next.js build gates passed cleanly.
 
+
+## 15) V7 Sculptural Overhaul (Horseshoe & Teardrop Knockers, Turned Knobs & Lever Rose, Shutter Disc Padlock, Backlit LED Villa Nameplate, Bell Push Plates & Heritage Architraves)
+
+A seventh programmatic + native-vision audit across low-part-count hardware, nameplate, and frame recipes flagged six remaining sub-families (`doors.hw.knocker.horseshoe_iron`, `doors.hw.handle.knob_brass_round`, `doors.hw.padlock.shutter_disc`, `doors.hw.bell.push_brass_oval`, `doors.frame.architrave.heritage_painted`, and `doors.indian.nameplate.led_villa`) with faceted low-poly silhouettes, floating parts, or obscured night emissives. All **12 recipes** across these sub-families were rebuilt (`class:detail`, exact bboxes preserved):
+
+- **Horseshoe & Teardrop Knockers (3 recipes)**: `doors.hw.knocker.horseshoe_iron`, `doors.indian.hasp.horseshoe_lucky`, `doors.hw.knocker.teardrop_brass` — 12-segment forged iron U-arch with square nail studs, top hinge bracket, wood backplate, and bottom strike anvil (plus mauli thread wrap on `horseshoe_lucky` and turned brass teardrop pendant on `teardrop_brass`).
+- **Turned Knobs & Stainless Rose Lever (3 recipes)**: `doors.hw.handle.knob_brass_round`, `doors.hw.handle.knob_teak_turned`, `doors.hw.handle.lever_ss_rose` — 24-segment lathed profiles, stepped rosettes with 4 mounting screws, turned neck collars, and center caps.
+- **Shutter Disc Padlock (1 recipe)**: `doors.hw.padlock.shutter_disc` — 24-segment circular brass disc body with welded steel perimeter seam rib, upper shackle cutout housing, hardened steel shackle bolt, and recessed keyhole core.
+- **Backlit LED Villa Nameplate (1 recipe)**: `doors.indian.nameplate.led_villa` — brushed metallic outer bezel, protruding 4-bar warm LED perimeter halo frame, 4 corner stainless standoff bolts, legible `VERMA / B-18 / MALVIYA NAGAR` fascia, and subtle bottom-edge LED accent strip (vision-verified at night after fixing initial text occlusion).
+- **Bell Push Plates (2 recipes)**: `doors.hw.bell.push_brass_oval`, `doors.hw.bell.push_brass_square` — true stadium/pill brass escutcheon (fixing floating screws caught in V7 iteration 1) and stepped beveled square plate with seated dome screws, turned brass bezel collars, and recessed plungers.
+- **Heritage & Double-Wide Architrave Frames (2 recipes)**: `doors.frame.architrave.heritage_painted`, `doors.frame.architrave.double_wide` — stepped plinth base blocks, fluted jamb pilasters, upper corner rosette blocks, frieze lintels, and 2-tier projecting pediment cornices.
+
+All 12 final V7 AFTER frames passed native-vision inspection (1,198 total audited ledger frames, including 4 intermediate V7 iteration-1 FAILs caught and resolved), 6 curated V7 hero PNGs (`v7_hero_01`..`v7_hero_06`) were saved to `research/qa/part4-w2/` (60 PNGs total, max 198,150 bytes), and all QA and build gates passed.
