@@ -112,3 +112,21 @@
 
 - **Textures (`public/assets/objects/tex/vegetation/*.png`):** 51 crisp 128×128 PNG textures covering bark (neem, palm, whitewash, deadwood), foliage cutouts (neem, gulmohar, amaltas, bougainvillea, hibiscus, oleander, chandni, marigold, banana, bamboo, grass, weed, moss, aloe, agave), masonry/pottery (terracotta, Jaipur ceramic, red sandstone, cement, coir), and natural ground/stone (`rock_sandstone_a`, `rock_grey_a`, `rock_mossy_a`, soil, sand, straw).
 - **Curated Screenshots (`research/qa/part4-w7/`):** 56 curated PNGs (all ≤189 KB, strictly within the 40–60 file / ≤200 KB commit budget), including all 14 `b16_*.png` family composite sheets plus hero `day`, `golden`, `night`, and `lod2` renders across every major family, alongside the reproducible `capture_w7.mjs` harness.
+
+---
+
+## V4 True GTA-6 Overhaul (Post-Audit Visual Rebuild)
+
+A ruthless native-vision audit of V3 ObjectLab renders and raw textures caught six structural visual defects that were eliminated across all **394 recipes** and **51 supersampled 128×128 textures**:
+
+1. **Organic Domed Tree Canopies (Zero Flat-Cut Ceilings)**: Replaced hard vertex-clamping (`y = H - margin`) with proportional organic scaling so every `peepal`, `neem`, `gulmohar`, `amaltas`, `mango`, `jamun`, `pilkhan`, and `sheesham` crown holds a natural rounded dome.
+2. **Zero Foliage Z-Fighting or Black Shadow Holes**: Added `±4 mm` normal offset between front and back curved foliage bough surfaces with upward SpeedTree hemispherical normals across all trees, bushes, vines, flowerbeds, and `tulsi.jaipur_sandstone_hero`.
+3. **512→128 Supersampled Botanical & Material Textures**: Replaced flat/polka-dot textures with fBM kiln-fired Jaipur terracotta (salt efflorescence, zero stripes/dots), 48-pinnae solid-rachis palm fronds (zero white spine gap), ribbed wind-split banana leaves, sunlit fissured Indian bark, feathery bipinnate Gulmohar/Neem/Amaltas sprigs, and halo-free alpha-cutout blooms.
+4. **Vice-City Palm Crowns & Curved Peepal Prop-Roots**: Scaled 3-tier arching palm crowns directly to `frond_len` (600-tri `palm.triple`, 508-tri `palm.curved`) and replaced vertical stilt aerial roots on `peepal` with curved trunk-hugging prop-roots.
+5. **Grounded Flared Aravalli Boulders**: Rebuilt all 20 `rock.*` meshes with broad flared talus bases and upward skirt normals, completely eliminating pitch-black boulder undersides.
+6. **Hero Prop Rebuilds**: Rebuilt `treeguard.sandstone_jaali` and `treeguard.brick_jali` with true carved jaali lattice panels casting lattice shadows, `bougainvillea.arch_trellis` with charcoal-bronze wrought iron and 46 cascading magenta garlands, `flowerbed.*` with molded coping kerbs and 2-row overflowing blooms, `banana.*` with smooth 4-segment arching leaves, and tightened multi-lobe `bush.*` silhouettes.
+
+### Final V4 Verification
+- **Object QA (`qa_objects.py --category vegetation`)**: **394 / 394 PASS (0 errors, 0 warnings)**
+- **TypeScript (`npx tsc --noEmit`) & Production Build (`npx next build --webpack`)**: **0 errors**
+- **Vision Ledger (`fleet/part4/w7/vision-ledger.jsonl`)**: **1,046 inspected frames** (all 56 curated PNGs in `research/qa/part4-w7/` refreshed with V4 renders, max 197.6 KB, all ≤ 200 KB)
