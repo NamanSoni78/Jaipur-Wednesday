@@ -335,15 +335,18 @@ export async function createEngine(
 
   const sky: SkySystem = createSkySystem(scene, new THREE.Vector3());
   const water: WaterSystem = createWaterSystem(materials.waterNormal);
+  let monsoonOverride: number | undefined;
   // W35: Dravyavati River dry-season (0) vs monsoon (1) toggle via URL param or QA hook
   if (typeof window !== "undefined") {
     const mParam = new URLSearchParams(window.location.search).get("monsoon");
     if (mParam !== null) {
       const mv = Number(mParam);
-      if (Number.isFinite(mv)) water.setMonsoon(mv);
+      if (Number.isFinite(mv)) monsoonOverride = THREE.MathUtils.clamp(mv, 0, 1);
     }
     (window as unknown as Record<string, unknown>).__SET_MONSOON = (v: number) => {
-      water.setMonsoon(Number(v) || 0);
+      monsoonOverride = THREE.MathUtils.clamp(Number(v) || 0,0,1);
+      terrain.rain.value = monsoonOverride;
+      water.setMonsoon(monsoonOverride);
     };
   }
 
@@ -709,7 +712,8 @@ export async function createEngine(
     const st = sky.state;
     currentLook = sampleLook(lookHourForElevation(timeOfDay, st.sunElevationDeg));
     const nf = st.nightFactor;
-    terrain.rain.value = THREE.MathUtils.smoothstep(st.overcast, .36, .88);
+    terrain.rain.value = monsoonOverride ?? THREE.MathUtils.smoothstep(st.overcast, .36, .88);
+    water.setMonsoon(terrain.rain.value);
 
     // W14/W33 calibrated light intensities:
     //  - Daytime sun attenuated softly during monsoon overcast
@@ -737,7 +741,7 @@ export async function createEngine(
     // W32: elevation-scaled 8 km Aravalli haze (user fog slider ratio preserved)
     const fogUserRatio = LOOK_PRESETS.fogDensity > 0 ? settings.fogDensity / LOOK_PRESETS.fogDensity : 1;
     const effectiveFogDensity = st.fogDensity * fogUserRatio;
-    water.setSky(st.sunDir, sky.sun.color, sky.hemi.color);
+    water.setSky(st.sunDir, sky.sun.color, sky.hemi.color, nf);
     water.setFog(st.fogColor, effectiveFogDensity);
 
     // Solar exposure curve and display-referred grade
@@ -1036,6 +1040,11 @@ export async function createEngine(
 
     // post + render
     renderer.info.reset();
+    if (settings.layers.water) {
+      const tier = settings.qualityTier;
+      water.probe.render(renderer, scene, camera, water.material, elapsed,
+        tier === "potato" ? 192 : tier === "low" ? 256 : tier === "ultra" ? 768 : 512);
+    }
     postfx.render();
     terrain.overlay.draw(camera);
 

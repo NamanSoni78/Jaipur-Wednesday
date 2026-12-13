@@ -1,32 +1,14 @@
-/**
- * water.ts — Work Order 35 (Pass 2: Art-Director / GTA-6 Overhaul)
- * Alive Man Sagar Lake & Dravyavati River Optical Water Shader
- *
- * Optical & Art Direction Features:
- * - Preserves v0.15 sediment-olive optical base (#5e7562 shallow / #27342c deep / #8f8264 shore).
- * - Night-adaptive sky luminance (`uNightFactor` derived from skyColor HSL lightness, since sky.ts
- *   reuses sunDir for moon direction at night) so night water becomes a deep obsidian-indigo mirror.
- * - Multi-octave anisotropic wind ripples (WSW->ENE Jaipur breeze) + drifting cat's-paw wind streaks.
- * - Beer-Lambert depth absorption + backlit olive-jade subsurface scattering (SSS) at golden hour.
- * - Unmistakable analytical planar mirror reflection of Jal Mahal (1974.9, 26.44, -2305.1):
- *   red-buff Rajput sandstone facade, 5-bay dark arched loggias, cornice shadow, 4 corner chhatris +
- *   central Bengal-roof baradari — sunlit sandstone by day, burnished apricot at golden hour,
- *   floodlit 2200K amber with glowing arch windows at night — stretched naturally by wind ripples.
- * - Directional Aravalli / Nahargarh ridge reflection silhouette on north/west horizon.
- * - Shimmering night promenade light columns (Amer Road West Promenade, South Promenade, Jal Mahal).
- * - Soft shore interaction: dark wet-silt meniscus, animated shallow caustics, pulsing lapping foam,
- *   feathered edge alpha (0.08..0.96).
- * - Dravyavati River (vWaterKind < 0.5): dry-season pitched sandstone ghat margins + multi-scale cobble
- *   bars + glossy wet-silt rim + reflective central southward trickle (uMonsoon = 0), transitioning to
- *   swollen bank-to-bank turbid ochre-olive monsoon surge with directional whitewater streaks (uMonsoon = 1).
- */
-
+/** Shared water shading for lake and river meshes. Reflections come from
+ * the live city at the closest visible water level and fade to sky at the
+ * probe edges. No monument silhouettes or light locations are baked in. */
+import { PlanarWater } from "./planarWater";
 import * as THREE from "three";
 
 export interface WaterSystem {
   material: THREE.ShaderMaterial;
+  probe: PlanarWater;
   update: (timeSec: number) => void;
-  setSky: (sunDir: THREE.Vector3, sunColor: THREE.Color, skyColor: THREE.Color) => void;
+  setSky: (sunDir: THREE.Vector3, sunColor: THREE.Color, skyColor: THREE.Color, night: number) => void;
   setFog: (color: THREE.Color, density: number) => void;
   setMonsoon: (amount: number) => void;
   dispose: () => void;
@@ -60,7 +42,11 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
 
+  const probe = new PlanarWater();
   const uniforms = {
+    uProbe: {value:probe.target.texture},
+    uProjection: {value:probe.matrix},
+    uPlane: probe.level,
     uTime: { value: 0 },
     uNormalMap: { value: tex },
     uSunDir: { value: new THREE.Vector3(0.5, 0.7, 0.3).normalize() },
@@ -156,129 +142,17 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         return v;
       }
 
-      // Unmistakable planar mirror reflection of Jal Mahal (1974.9, 26.44, -2305.1)
-      // Uses planar mirror ray Rflat + controlled horizontal ripple warp so the 5-bay
-      // Rajput sandstone facade, arched loggias, cornice, and corner chhatris read crisply.
-      vec4 evalJalMahalReflection(vec3 P, vec3 V, vec3 N, float sunElev, float goldenFactor, float nightFactor) {
-        vec3 jmCenter = vec3(1974.9, 26.44, -2305.1);
-        float dist2D = length(P.xz - jmCenter.xz);
-        if (dist2D > 720.0) return vec4(0.0);
-
-        // True planar mirror ray from flat water plane, gently perturbed by wave normals
-        vec3 Rflat = vec3(-V.x, max(V.y, 0.002), -V.z);
-        vec3 Rwarp = normalize(vec3(
-          Rflat.x + N.x * 0.062,
-          max(Rflat.y * 0.88 + abs(N.x + N.z) * 0.013, 0.002),
-          Rflat.z + N.z * 0.062
-        ));
-
-        vec3 bMin = jmCenter + vec3(-22.0, -0.5, -27.5);
-        vec3 bMax = jmCenter + vec3( 22.0, 19.0,  27.5);
-        vec3 invR = 1.0 / (Rwarp + vec3(1e-5));
-        vec3 t0 = (bMin - P) * invR;
-        vec3 t1 = (bMax - P) * invR;
-        vec3 tsm = min(t0, t1);
-        vec3 tbg = max(t0, t1);
-        float tNear = max(max(tsm.x, tsm.y), tsm.z);
-        float tFar  = min(min(tbg.x, tbg.y), tbg.z);
-        if (tFar < max(tNear, 0.4)) return vec4(0.0);
-
-        vec3 hit = P + Rwarp * max(tNear, 0.4);
-        vec3 local = hit - jmCenter;
-        float hFrac = clamp(local.y / 19.0, 0.0, 1.0);
-
-        // Determine facade axis (E/W faces vs N/S faces) for crisp 5-bay Rajput arch rhythm
-        bool ewFace = abs(local.x) > 19.8;
-        float uCoord = ewFace ? (local.z / 27.5) : (local.x / 22.0);
-        float bayPhase = abs(sin(uCoord * 3.14159265 * 2.5)); // 5 distinct bays
-        float lowerArch = smoothstep(0.32, 0.72, bayPhase) * smoothstep(0.08, 0.20, hFrac) * smoothstep(0.54, 0.42, hFrac);
-        float upperArch = smoothstep(0.38, 0.76, bayPhase) * smoothstep(0.56, 0.66, hFrac) * smoothstep(0.79, 0.70, hFrac);
-        float isArchVoid = clamp(lowerArch + upperArch * 0.85, 0.0, 1.0);
-
-        // Deep overhanging chhajja cornice shadow band at hFrac ~ 0.53
-        float corniceShadow = exp(-pow((hFrac - 0.53) * 22.0, 2.0));
-
-        // Roofline silhouette: 4 octagonal corner chhatris + central Bengal-roof baradari
-        float roofline = smoothstep(0.75, 0.82, hFrac);
-        float cornerX = smoothstep(10.5, 14.5, abs(local.x));
-        float cornerZ = smoothstep(13.5, 18.0, abs(local.z));
-        float chhatriMask = cornerX * cornerZ;
-        float centerBaradari = (1.0 - smoothstep(4.5, 9.5, abs(local.x))) * (1.0 - smoothstep(6.0, 11.5, abs(local.z)));
-        float domeTaper = 1.0 - smoothstep(0.86, 0.99, hFrac);
-        float roofSilhouette = clamp((chhatriMask + centerBaradari * 0.92) * (0.35 + 0.65 * domeTaper), 0.0, 1.0);
-        float silhouetteMask = mix(1.0, roofSilhouette, roofline);
-
-        // Day & golden-hour Rajput red-buff sandstone palette (saturated terracotta-apricot)
-        vec3 baseSandstone = mix(vec3(0.78, 0.43, 0.27), vec3(0.94, 0.65, 0.42), hFrac);
-        vec3 goldenSandstone = mix(vec3(0.98, 0.46, 0.20), vec3(1.10, 0.70, 0.34), hFrac);
-        vec3 dayStone = mix(baseSandstone, goldenSandstone, goldenFactor * 0.88);
-        dayStone *= mix(1.0, 0.30, isArchVoid);
-        dayStone *= mix(1.0, 0.54, corniceShadow);
-        dayStone *= (0.56 + 0.52 * clamp(sunElev * 2.1, 0.0, 1.0));
-
-        // Night floodlit 2200K amber palace + warm lit arch interiors (LDR-safe below bloom threshold)
-        vec3 nightStone = mix(vec3(0.68, 0.36, 0.12), vec3(0.42, 0.21, 0.07), hFrac);
-        vec3 nightWindowGlow = vec3(0.92, 0.58, 0.20);
-        vec3 nightFlood = mix(nightStone * mix(1.0, 0.44, corniceShadow), nightWindowGlow, isArchVoid * 0.85);
-
-        vec3 reflCol = mix(dayStone, nightFlood, nightFactor);
-        // Ripple horizontal shimmer breakup
-        float rippleBreak = 0.80 + 0.20 * sin(P.x * 0.55 + P.z * 0.65 + N.x * 16.0 - uTime * 2.6);
-        reflCol *= rippleBreak;
-
-        float fadeDist = 1.0 - smoothstep(320.0, 700.0, dist2D);
-        return vec4(reflCol, silhouetteMask * fadeDist * 0.95);
-      }
-
-      // Shimmering promenade & Jal Mahal night light reflection columns
-      vec3 evalNightLightColumns(vec3 P, vec3 N, vec3 V, float nightFactor) {
-        if (nightFactor < 0.02) return vec3(0.0);
-        vec3 acc = vec3(0.0);
-        vec2 viewDir = normalize(-V.xz + vec2(1e-5));
-
-        // 1. Jal Mahal floodlit reflection ribbon (core gold + copper ripple tail)
-        vec2 jm = vec2(1974.9, -2305.1);
-        vec2 toJM = jm - P.xz;
-        float dJM = length(toJM);
-        if (dJM < 740.0) {
-          vec2 dirJM = toJM / max(dJM, 1.0);
-          float align = max(dot(viewDir, dirJM), 0.0);
-          float crossSlope = abs(N.x * dirJM.y - N.z * dirJM.x);
-          float core = pow(align, 26.0) * exp(-crossSlope * 3.8);
-          float halo = pow(align, 9.0) * exp(-crossSlope * 2.4) * 0.48;
-          float distAtten = 1.0 - smoothstep(340.0, 720.0, dJM);
-          float shimmer = 0.54 + 0.46 * sin(P.x * 0.85 + P.z * 0.95 - uTime * 3.4 + N.x * 18.0);
-          vec3 glowCol = mix(vec3(0.62, 0.30, 0.08), vec3(0.92, 0.56, 0.20), clamp(core * 2.0, 0.0, 1.0));
-          acc += glowCol * (core * 0.46 + halo * 0.22) * distAtten * shimmer;
-        }
-
-        // 2. Amer Road West Promenade sodium lamps (x ~ 1658, z in -2600..-2110)
-        if (P.x > 1600.0 && P.x < 2400.0 && P.z > -2760.0 && P.z < -2020.0) {
-          float lampZ = clamp(floor((P.z + 20.0) / 42.0) * 42.0, -2590.0, -2110.0);
-          vec2 lampPos = vec2(1658.0, lampZ);
-          vec2 toL = lampPos - P.xz;
-          float dL = length(toL);
-          vec2 dirL = toL / max(dL, 1.0);
-          float align = max(dot(viewDir, dirL), 0.0);
-          float colGlow = pow(align, 22.0) * (1.0 - smoothstep(140.0, 500.0, dL));
-          float shimmer = 0.50 + 0.50 * sin(P.z * 1.25 + N.z * 20.0 - uTime * 2.8);
-          acc += vec3(0.86, 0.50, 0.18) * colGlow * shimmer * 0.58;
-        }
-
-        // 3. South Promenade lamps (z ~ -2095, x in 1690..2180)
-        if (P.x > 1640.0 && P.x < 2320.0 && P.z > -2580.0 && P.z < -2040.0) {
-          float lampX = clamp(floor((P.x + 22.0) / 48.0) * 48.0, 1700.0, 2170.0);
-          vec2 lampPos = vec2(lampX, -2095.0);
-          vec2 toS = lampPos - P.xz;
-          float dS = length(toS);
-          vec2 dirS = toS / max(dS, 1.0);
-          float align = max(dot(viewDir, dirS), 0.0);
-          float colGlow = pow(align, 24.0) * (1.0 - smoothstep(140.0, 480.0, dS));
-          float shimmer = 0.50 + 0.50 * sin(P.x * 1.15 + N.x * 18.0 - uTime * 3.1);
-          acc += vec3(0.82, 0.46, 0.16) * colGlow * shimmer * 0.54;
-        }
-
-        return min(acc, vec3(0.88, 0.56, 0.24)) * nightFactor;
+      uniform sampler2D uProbe;
+      uniform mat4 uProjection;
+      uniform float uPlane;
+      vec3 mirrorSurface(vec3 sky,vec3 n) {
+        if(abs(vWorldPos.y-uPlane)>.38)return sky;
+        vec4 p=uProjection*vec4(vWorldPos.x,uPlane,vWorldPos.z,1.);
+        if(p.w<=.001)return sky;
+        vec2 uv=.5+.5*p.xy/p.w+n.xz*vec2(.026,.062);
+        float edge=max(abs(uv.x-.5),abs(uv.y-.5));
+        vec3 sampleRGB=texture2D(uProbe,uv).rgb;
+        return mix(sky,min(sampleRGB,vec3(2.)),1.-smoothstep(.445,.5,edge));
       }
 
       void main() {
@@ -287,7 +161,7 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         vec3 V = toCam / max(dist, 0.001);
         vec3 sunDirN = normalize(uSunDir);
         float sunElev = clamp(uSunDir.y, -0.35, 1.0);
-        // Use sky-luminance uNightFactor because sky.ts switches uSunDir to moon vector at night
+        // Use the astronomical night factor because sky.ts switches uSunDir to moon vector at night
         float nightFactor = clamp(uNightFactor, 0.0, 1.0);
         float dayLight = (1.0 - nightFactor) * smoothstep(-0.10, 0.24, sunElev);
         float goldenFactor = (1.0 - nightFactor) * smoothstep(-0.04, 0.12, sunElev) * (1.0 - smoothstep(0.18, 0.44, sunElev));
@@ -334,7 +208,7 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
 
           vec3 baseSurface = mix(dryBed, wetBed, wetRim);
           vec3 litStone = baseSurface * (0.24 + 0.76 * dayLight) * mix(vec3(1.0), uSunColor, 0.38) + uSunColor * wetSpec;
-          vec3 litWater = mix(riverCol * (0.18 + 0.82 * dayLight), skyRefl, fres) + uSunColor * spec;
+          vec3 litWater = mix(riverCol * (0.18 + 0.82 * dayLight), mirrorSurface(skyRefl,N), fres) + uSunColor * spec;
           vec3 col = mix(litStone, litWater, waterMask);
 
           // Monsoon whitewater streak foam & bank eddy froth
@@ -407,11 +281,7 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         bodyLit += sssTint * backLight * sssMask * dayLight * 0.46;
         bodyLit += vec3(0.05, 0.032, 0.012) * goldenFactor;
 
-        // Physically tuned Schlick Fresnel (grazing cap 0.54 keeps sediment-olive lush at golden hour;
-        // dampened at night so obsidian-indigo water contrasts vividly with 2200K lamp/palace glints)
         float NdotV = max(dot(N, V), 0.0);
-        float fresnel = clamp(0.05 + 0.49 * pow(1.0 - NdotV, 4.0), 0.05, 0.54);
-        fresnel *= mix(1.0, 0.52, nightFactor);
         vec3 R = reflect(-V, N);
         R.y = max(R.y, 0.002);
 
@@ -420,21 +290,8 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
         vec3 reflCol = mix(skyHorizon, skyZenith, smoothstep(0.02, 0.44, R.y));
         reflCol = mix(reflCol, vec3(0.025, 0.042, 0.082), nightFactor * 0.90);
 
-        // Directional Aravalli / Nahargarh hills reflection (strongest toward N/W/E behind lake)
-        float ridgeAngle = atan(R.z, R.x);
-        float nwWeight = smoothstep(-0.4, 0.65, -R.z * 0.75 - R.x * 0.35);
-        float ridgeH = (0.04 + 0.055 * nwWeight) + 0.038 * sin(ridgeAngle * 3.0 + 1.2) + 0.022 * sin(ridgeAngle * 7.0 - 0.6);
-        float ridgeMask = (1.0 - smoothstep(ridgeH - 0.014, ridgeH + 0.022, R.y)) * smoothstep(0.0, 0.008, R.y);
-        vec3 ridgeCol = mix(vec3(0.24, 0.23, 0.19), vec3(0.36, 0.25, 0.18), goldenFactor * 0.6);
-        ridgeCol = mix(ridgeCol, vec3(0.02, 0.03, 0.055), nightFactor);
-        reflCol = mix(reflCol, ridgeCol, ridgeMask * 0.58);
-
-        // Jal Mahal planar mirror reflection (uses planar mirror ray + controlled ripple warp)
-        vec4 jmRefl = evalJalMahalReflection(vWorldPos, V, N, sunElev, goldenFactor, nightFactor);
-        reflCol = mix(reflCol, jmRefl.rgb, jmRefl.a);
-
-        // Combine water body + reflections (boost reflection presence where Jal Mahal mirrors)
-        float reflWeight = mix(fresnel, max(fresnel, mix(0.76, 0.92, nightFactor)), jmRefl.a);
+        reflCol=mirrorSurface(reflCol,N);
+        float reflWeight = .055 + .765*pow(1.-clamp(NdotV,0.,1.),3.);
         vec3 col = mix(bodyLit, reflCol, reflWeight);
 
         // Dual-lobe sun glitter path (warm broad sheen + diamond sparkle) by day/golden hour
@@ -450,13 +307,13 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
           float moonSpec = pow(ndh, 140.0) * 0.42 * nightFactor;
           float moonBroad = pow(ndh, 28.0) * 0.08 * nightFactor;
           col += vec3(0.58, 0.70, 0.92) * (moonSpec + moonBroad);
-          col += evalNightLightColumns(vWorldPos, N, V, nightFactor);
+
         }
 
         // Soft pulsing shoreline foam ribs + wet-silt darkening right at the meniscus
         float foamNoise = fbm3(vWorldPos.xz * 0.85 + vec2(uTime * 0.22, -uTime * 0.16));
         float lapRibbon = smoothstep(0.35, 0.92, sin(vDepth * 18.0 - uTime * 2.6 + foamNoise * 5.0));
-        float shoreFoam = smoothstep(0.38, 0.03, vDepth) * clamp(foamNoise * 0.85 + lapRibbon * 0.55 - 0.35, 0.0, 1.0);
+        float shoreFoam = (1. - smoothstep(0.03, 0.38, vDepth)) * clamp(foamNoise * 0.85 + lapRibbon * 0.55 - 0.35, 0.0, 1.0);
         vec3 foamCol = mix(vec3(0.87, 0.83, 0.73), vec3(0.12, 0.15, 0.20), nightFactor);
         col = mix(col, foamCol, shoreFoam * 0.42);
 
@@ -474,15 +331,15 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
 
   return {
     material,
+    probe,
     update(timeSec: number) {
       uniforms.uTime.value = timeSec;
     },
-    setSky(sunDir: THREE.Vector3, sunColor: THREE.Color, skyColor: THREE.Color) {
+    setSky(sunDir: THREE.Vector3, sunColor: THREE.Color, skyColor: THREE.Color, night: number) {
       uniforms.uSunDir.value.copy(sunDir).normalize();
       uniforms.uSunColor.value.copy(sunColor);
       uniforms.uSkyColor.value.copy(skyColor);
-      const l = skyColor.getHSL({ h: 0, s: 0, l: 0 }).l;
-      uniforms.uNightFactor.value = THREE.MathUtils.clamp(1.0 - (l - 0.12) / 0.30, 0.0, 1.0);
+      uniforms.uNightFactor.value = night;
     },
     setFog(color: THREE.Color, density: number) {
       uniforms.uFogColor.value.copy(color);
@@ -492,6 +349,7 @@ export function createWaterSystem(normalTexture: THREE.Texture | null): WaterSys
       uniforms.uMonsoon.value = Math.max(0, Math.min(1, amount));
     },
     dispose() {
+      probe.target.dispose();
       material.dispose();
       if (!normalTexture) tex.dispose();
     },
