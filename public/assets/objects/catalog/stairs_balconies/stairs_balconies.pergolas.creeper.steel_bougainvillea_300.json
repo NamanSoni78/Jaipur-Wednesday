@@ -202,7 +202,7 @@
       "mat": 1,
       "uv": {
         "scale": [
-          2,
+          4.5,
           1
         ]
       }
@@ -233,79 +233,186 @@
       }
     },
     {
-      "id": "p3_boug_0",
-      "pos": [
-        -1.02,
-        2.3760000000000003,
-        0.624
-      ],
+      "op": "box",
       "size": [
-        0.34,
-        0.18,
-        0.28
+        0.22,
+        0.03,
+        0.22
       ],
-      "mat": 3,
-      "op": "box"
+      "pos": [
+        -1.38,
+        0.015,
+        -1.08
+      ],
+      "mat": 2,
+      "mirror": "x"
     },
     {
-      "id": "p3_boug_1",
-      "pos": [
-        0.8999999999999999,
-        2.3760000000000003,
-        0.576
-      ],
+      "op": "box",
       "size": [
-        0.34,
-        0.18,
-        0.28
+        0.22,
+        0.03,
+        0.22
       ],
-      "mat": 4,
-      "op": "box"
+      "pos": [
+        -1.38,
+        0.015,
+        1.08
+      ],
+      "mat": 2,
+      "mirror": "x"
     },
     {
-      "id": "p3_boug_2",
-      "pos": [
-        -0.66,
-        2.3760000000000003,
-        -0.576
-      ],
+      "op": "plane",
       "size": [
-        0.34,
-        0.18,
-        0.28
+        0.56,
+        1.35
       ],
-      "mat": 3,
-      "op": "box"
+      "pos": [
+        -1.18,
+        1.85,
+        0.96
+      ],
+      "rot": [
+        0,
+        35,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1.8
+        ]
+      }
     },
     {
-      "id": "p3_boug_3",
-      "pos": [
-        1.02,
-        2.3760000000000003,
-        -0.48
-      ],
+      "op": "plane",
       "size": [
-        0.34,
-        0.18,
-        0.28
+        0.56,
+        1.35
       ],
-      "mat": 4,
-      "op": "box"
+      "pos": [
+        1.18,
+        1.85,
+        0.96
+      ],
+      "rot": [
+        0,
+        -35,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1.8
+        ]
+      }
     },
     {
-      "id": "p3_boug_4",
-      "pos": [
-        0.0,
-        2.3760000000000003,
-        0.432
-      ],
+      "op": "sphere",
       "size": [
-        0.34,
-        0.18,
-        0.28
+        0.085
       ],
-      "mat": 3,
-      "op": "box"
+      "pos": [
+        -1.05,
+        2.46,
+        1.08
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.07
+      ],
+      "pos": [
+        -0.94,
+        2.38,
+        1.12
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.08
+      ],
+      "pos": [
+        -0.22,
+        2.48,
+        1.1
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.068
+      ],
+      "pos": [
+        -0.1,
+        2.4,
+        1.13
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.085
+      ],
+      "pos": [
+        0.76,
+        2.46,
+        1.08
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.07
+      ],
+      "pos": [
+        0.88,
+        2.38,
+        1.12
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.075
+      ],
+      "pos": [
+        -1.34,
+        2.02,
+        1.06
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.075
+      ],
+      "pos": [
+        1.34,
+        1.94,
+        1.06
+      ],
+      "seg": 5,
+      "mat": 3
     }
   ],
   "lod1": [
@@ -524,5 +631,6 @@
       0.0
     ]
   },
-  "notes": "Ref: Iconic Jaipur garden & caf\u00e9 steel-wire pergola covered in magenta bougainvillea vine drapes (crossover with W6 creepers)."
+  "notes": "Ref: Iconic Jaipur garden & caf\u00e9 steel-wire pergola covered in magenta bougainvillea vine drapes (crossover with W6 creepers).",
+  "class": "detail"
 }

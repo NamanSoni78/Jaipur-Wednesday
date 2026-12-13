@@ -169,3 +169,27 @@ Triggered by a follow-up GTA-6 visual quality audit across balconies, jharokhas,
    - `stairs_balconies.jharokhas.haveli.lit_lamps_220`: upgraded interior backing to warm candlelit Jaipur amber (`#ffd088`, emissive `#ff9a38`, intensity `0.92`), casting warm glow through the 1:1 jaali at night (`w5-0907.png`).
    - `stairs_balconies.stairs.stone.baori_crisscross_hero`: added sunlit buff sandstone coping trim on upper parapet & lower landing and lifted `red_karauli` contrast (`w5-0908.png`).
 4. **Vision Ledger & Curated QA**: Appended 10 Pass-4 rows (`w5-0902.png`–`w5-0911.png`, **900 total inspected frames**), including the 2 FAIL→FIX→PASS jaali bay-split re-captures, and refreshed curated hero frames `w5-0865.png` and `w5-0867.png`.
+
+---
+
+## 11. Pass-5: 100% 128×128 Texture Crisp-Up + Hero Showcase & Pergola Overhaul
+
+After Pass-4, a fresh visual audit of 8 additional assets across `stairs_balconies` and `glass` identified remaining `64×64` textures that still showed blur or tiling artifacts up close (`marble_checker_a`, `mirror_antique_a`, `bakery_wood_a`, `counter_marble_a`) plus 5 hero showcase/pergola assets whose interior props or silhouettes fell short of GTA-6 fidelity.
+
+### 11.1 Final 25 Textures Upgraded to 128×128 (60/60 = 100% 128×128 Coverage)
+All remaining 25 `64×64` PNG textures were regenerated at 4× supersampled `512×512 → 128×128` Lanczos and verified with `npm run tex:qa` (**0 errors** across all 60 textures):
+- **`stairs_balconies` (11 upgraded, 32/32 now 128×128)**: `marble_checker_a` (2×2 large-format Makrana ivory & charcoal tiles eliminating barcode squashing on stair risers), `marble_white_a`, `terrazzo_mosaic_a`, `concrete_cast_a`, `grill_jali_clover_a_cutout` (4×4 carved quatrefoil jaali), `grill_mesh_wire_cutout`, `grill_steel_tread_cutout`, `tin_corrugated_a`, `wood_painted_a`, `cloth_drying_a`, `rope_jute_a`.
+- **`glass` (14 upgraded, 28/28 now 128×128)**: `mirror_antique_a` (luminous antique silvered mirror with delicate perimeter foxing & beveled border, removing black polka-dot blotches), `mirror_demist_a`, `counter_marble_a` (soft feathery Makrana veined marble), `counter_velvet_a`, `bakery_wood_a` (polished honey-teak paneling), `glass_block_a`, `pane_fluted_a`, `pane_broken_cutout`, `pane_cracked_line_cutout`, `pane_cracked_spider_cutout`, `pane_dirty_cutout`, `pane_rain_cutout`, `pane_grill_shadow_cutout`, `terrarium_soil_a`.
+- **128×128 Justification (`W-128`)**: Every upgraded map is a hero architectural surface, fine cutout lattice/crack alpha map, or close-up retail showcase material where `64×64` produces visible texel blur at player eye distance; all 60 PNGs remain compact (0.6–42 KB).
+
+### 11.2 Hero Showcase & Pergola Geometry Overhaul + Vision Fix Loops
+- **`glass.showcase.bakery.curved.a`**: Replaced 6 flat monochrome blocks with authentic Jaipur LMB/Rawat 3-tier stainless-steel *mithai* trays holding a golden *motichoor ladoo* pyramid, silver-*vark* *kaju katli* diamonds, rose *kalakand* with pistachio garnish, pistachio *barfi*, and saffron *ghewar* discs under warm LED strips (`w5-0914.png` PASS).
+- **`glass.showcase.aquarium.stand.a`**: Boosted illuminated aqua water glow (`emissiveIntensity: 0.95`), added driftwood arch, layered slate rock formations, 8 varied-height kelp fronds, 6 articulated fish silhouettes (orange koi, golden angelfish, glowing cyan neon tetras), and brass cabinet door pulls. Native vision caught recessed handles (`w5-0915.png` FAIL) → inset cabinet doors 1.5 cm so brass pulls gleam cleanly within bbox (`w5-0916.png` PASS).
+- **`glass.showcase.jewelry.counter.a`**: Replaced bare velvet pads with 3 angled royal crimson velvet necklace busts draped in 24k gold *kundan* collars + emerald pendants, 2 velvet bangle rolls stacked with gold bangles, and 3 front ring/earring trays. Native vision caught overly linear marble veins (`w5-0917.png` FAIL) → softened `counter_marble_a.png` to silky Makrana veining (`w5-0918.png` PASS).
+- **`stairs_balconies.pergolas.wood.haveli_pavilion_320`**: Added a central hanging Jaipur brass courtyard lantern (octagonal warm-amber glowing core `emissiveIntensity: 2.4`, brass ribs, dome cap, finial) + stepped sandstone plinth collars and teak post capitals (`w5-0921.png` NIGHT PASS, `w5-0922.png` GOLDEN PASS).
+- **`stairs_balconies.pergolas.creeper.steel_bougainvillea_300`**: Fixed front vine valance UV aspect ratio (`[4.5, 1]`) and anchored posts with brushed-steel base plates. Native vision caught blocky rectangular pink bloom boxes (`w5-0919.png` FAIL) → replaced with angled `creeper_vine_cutout` corner drapes + small organic `seg:5` magenta/pink flower puffs strictly within bbox (`w5-0920.png` PASS).
+
+### 11.3 Updated Gate Totals (Post-Pass-5)
+- **Total vision-inspected frames**: **911** (`w5-0001.png`–`w5-0922.png`, 100% coverage of all 296 recipes + multi-pass rebuild verification).
+- **Textures**: **60/60** at `128×128`, **0 errors** in `npm run tex:qa`.
+- **Objects**: **296/296** (`176` `stairs_balconies` + `120` `glass`), **0 errors / 0 warnings** in `npm run objects:qa`.
