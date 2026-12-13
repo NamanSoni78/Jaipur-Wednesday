@@ -193,3 +193,19 @@ All remaining 25 `64×64` PNG textures were regenerated at 4× supersampled `512
 - **Total vision-inspected frames**: **911** (`w5-0001.png`–`w5-0922.png`, 100% coverage of all 296 recipes + multi-pass rebuild verification).
 - **Textures**: **60/60** at `128×128`, **0 errors** in `npm run tex:qa`.
 - **Objects**: **296/296** (`176` `stairs_balconies` + `120` `glass`), **0 errors / 0 warnings** in `npm run objects:qa`.
+
+## 12. Pass-6: Lived-In Jaipur Balconies & Sacred/Retail Glass Showcases Overhaul
+
+Following a fresh visual audit of 8 additional assets in `/objectlab`, 6 high-impact showcase and lived-in balcony assets were rebuilt from primitive placeholders to story-rich Jaipur hero props (and re-verified via native vision across night, day, and golden hour):
+
+| Asset ID | BEFORE Defect (Native Vision) | Pass-6 GTA-6 Rebuild | AFTER Verdict |
+| --- | --- | --- | --- |
+| `glass.func.temple.box.stand.a` | Completely empty, dark glass box at night | Stepped crimson velvet *sinhasan*, sculpted antique-gold murti + arched *prabhavali* halo, warm overhead mandir LED, lit brass oil *diya* (`emissiveIntensity: 2.6`), hanging brass *ghanti* bell, marigold corner buds, and depth-sorted glass panes | **PASS** (`w5-0929.png`) |
+| `glass.showcase.optician.case.a` | 4 tiny dark bricks on a grey shelf | 9 unmistakable 3D eyeglasses/sunglasses (twin rims, tinted/optical lenses, bridges, temple arms) across 3 stepped marble risers + angled stainless-steel counter try-on mirror | **PASS** (`w5-0930.png`) |
+| `glass.showcase.paan.box.a` | 3 plain cylinders + 1 green brick | Warm overhead LED, layered tilted betel-leaf stack, 3 brass *kattha/chuna/gulkand* condiment bowls with steel spoons, 4 folded triangular *meetha paan* cones with silver *vark* & cherry toppers, and 6 labeled colorful *mukhwas/supari* jars with brass caps | **PASS** (`w5-0931.png`) |
+| `stairs_balconies.balconies.livedin.chai_seating_320` | Bare round table & uncushioned chairs | Gleaming brass serving tray, brass chai teapot (lid, knob, spout, handle), 2 terracotta *kulhad* cups with masala chai fill, biscuit saucer, plus plush marigold seat cushions & crimson backrest throw pillows | **PASS** (`w5-0932.png`) |
+| `stairs_balconies.balconies.livedin.festival_diya_300` | Missing festive parapet garland & overhead lights | 3-swag orange/yellow marigold (*genda*) & mango-leaf *toran* garland draped across front jaali parapet + sagging 9-bulb warm Diwali fairy-light catenary strung between the two heritage lamp posts | **PASS** (`w5-0933.png`) |
+| `stairs_balconies.balconies.livedin.ac_bamboo_300` | Bare floating bamboo pole with no curtain | Half-unrolled 7-band slatted honey-bamboo *chick* sun-blind with crimson cloth binding borders, pull cords, weighted bottom dowel, dark AC fan shroud, guard bars, louver vents, and insulated copper pipe loop | **PASS** (`w5-0934.png`) |
+
+- **Vision ledger total**: **923 inspected frames** (100% of 296 recipes covered, every FAIL closed by a verified PASS).
+- **Curated QA evidence**: **50 PNGs** in `research/qa/part4-w5/` (all ≤200 KB), refreshed with all 6 Pass-6 hero AFTER renders.
