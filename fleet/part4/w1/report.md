@@ -277,3 +277,25 @@ V4.1 inspection across 21 representative hero frames yielded **8 PASS** and **13
 - `npm run tex:qa -- --category walls_gates`: **36 file(s), 0 errors** (36 expected `W-128` advisories, all justified in recipe `notes`)
 - `npx tsc --noEmit`: **EXIT 0**
 - `npm run build`: **EXIT 0**
+
+## 12. V5 Architectural & Texture Overhaul (True GTA-6 Quality Pass)
+
+Following the V4 baseline, a full V5 architectural, material-scale, and tri-budget overhaul was executed across **141 hero and workhorse recipes** plus **5 regenerated `128×128` PBR textures** in `public/assets/objects/tex/walls_gates/`:
+
+### 12.1 Key V5 Upgrades
+1. **Material & Texture Scale Realism**:
+   - Regenerated `brick_red_jaipur_a.png`, `brick_painted_worn_a.png`, `stone_rubble_aravalli_a.png`, `metal_brass_aged_a.png`, and `metal_sheet_painted_a.png` at crisp `128×128` resolution and tuned `uv.scale` across brick, stone rubble, and plaster walls so individual courses and joints read at true 1:1 human scale.
+2. **True Jaipur Architectural Silhouette & Relief**:
+   - Rebuilt `wall.pink_weathered`, `wall.pink_fresh`, `wall.sandstone_ashlar`, `wall.brick_red`, `wall.stone_rubble`, and `wall.precast_rcc` with strictly bay-bounded 7-point Jaipur *mehraab* arches (zero pilaster overlap), dark-backed recessed *aala* diya niches with chuna-white arch surrounds and sills, smooth *kangura* crenellations, carved sandstone keystones, wrought-iron S-anchor tie-plates on rubble walls, and clean H-post shadow joints on precast RCC.
+3. **Hero Gates, Pillars, Fences, Copings & Lamps**:
+   - Polished `gate.hero_haveli` (Jaipur floral *jaali* panels with backlit glow and brass ring handles), `gate.wood_haveli` (carved aged teak panels with brass studs and drop-ring knockers), `gate.wicket_pedestrian`, `gate.collapsible_grill`, `gate.rolling_shutter`, `fence.steel_circles`, `fence.steel_squares`, `pillar.masonry_square`, `pillar.with_house_number`, `coping.crenellated`, and `site.gate_lamp`.
+4. **Strict QA Tri-Budget & Bbox Compliance**:
+   - Eliminated unnecessary bevels and reduced lathe/ring tessellation (`hollow_ring` `n_pts=8, seg=3`, `pillar` lathe `seg=14`, `diya` `seg=6`, 2 corbels per bay, `n_kang=5`) to bring all **348** `walls_gates` recipes to **0 QA errors and 0 warnings**.
+
+### 12.2 V5 Native Vision Inspection & Gates
+- Inspected **18** new V5 `1280×800` `objectlab` renders (`lod=0`, `refcube=1`, day/golden/night) via `view_file`: **18/18 PASS**, bringing `fleet/part4/w1/vision-ledger.jsonl` to **982** total inspected frames.
+- Compressed and committed all 18 V5 evidence PNGs (`v5_*.png`, each `<= 195 KB`) into `research/qa/part4-w1/`.
+- `npm run objects:qa -- --category walls_gates`: **348 recipes — PASS (0 errors), 0 warning(s)**
+- `npm run tex:qa -- --category walls_gates`: **36 file(s), 0 errors, 36 warning(s)** (`W-128` size note only)
+- `npx tsc --noEmit`: **EXIT 0**
+- `npm run build`: **EXIT 0**
