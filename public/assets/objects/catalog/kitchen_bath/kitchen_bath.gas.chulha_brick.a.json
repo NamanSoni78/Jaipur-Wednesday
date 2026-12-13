@@ -31,15 +31,17 @@
     },
     {
       "tex": "kitchen_bath/wood_ash_a",
-      "color": "#c8c6c0",
+      "color": "#8a5038",
       "roughness": 0.98,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "emissive": "#ff5a10",
+      "emissiveIntensity": 1.8
     },
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#36383a",
-      "roughness": 0.72,
-      "metalness": 0.55
+      "color": "#525862",
+      "roughness": 0.52,
+      "metalness": 0.38
     },
     {
       "tex": "samples/teak_panel_b",
@@ -393,5 +395,37 @@
       "mat": 0
     }
   ],
-  "notes": "Improvised outdoor Rajasthani brick-and-mud chulha with two courses of red clay bricks, wood ash bed, iron rebar grate bars, and firewood."
+  "notes": "Improvised outdoor Rajasthani brick-and-mud chulha with two courses of red clay bricks, wood ash bed, iron rebar grate bars, and firewood.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#b8583c",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_lived_in",
+      "partColors": [
+        "#d6c8b6",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_aged",
+      "partColors": [
+        "#c4b8a8",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }
