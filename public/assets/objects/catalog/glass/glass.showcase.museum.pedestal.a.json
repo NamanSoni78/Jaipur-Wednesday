@@ -43,6 +43,24 @@
       "metalness": 0.0,
       "emissive": "#ffdfaa",
       "emissiveIntensity": 2.2
+    },
+    {
+      "tex": "glass/counter_velvet_a",
+      "color": "#b8283e",
+      "roughness": 0.92,
+      "metalness": 0.0
+    },
+    {
+      "tex": "glass/frame_brass_ornate_a",
+      "color": "#ffd87a",
+      "roughness": 0.28,
+      "metalness": 0.38
+    },
+    {
+      "tex": "stairs_balconies/marble_green_a",
+      "color": "#52c48c",
+      "roughness": 0.25,
+      "metalness": 0.05
     }
   ],
   "variants": [
@@ -52,7 +70,10 @@
         null,
         "#c8bfae",
         "#dae7ff",
-        null
+        null,
+        "#b8283e",
+        "#ffd87a",
+        "#52c48c"
       ]
     },
     {
@@ -61,7 +82,10 @@
         null,
         "#939eb0",
         "#e2eaff",
-        null
+        null,
+        "#b8283e",
+        "#ffd87a",
+        "#52c48c"
       ]
     },
     {
@@ -70,7 +94,10 @@
         null,
         "#e8e2d4",
         "#ffefbb",
-        null
+        null,
+        "#b8283e",
+        "#ffd87a",
+        "#52c48c"
       ]
     }
   ],
@@ -231,6 +258,65 @@
         -0.33
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.97,
+        0.0
+      ],
+      "size": [
+        0.36,
+        0.08,
+        0.36
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        1.14,
+        0.0
+      ],
+      "size": [
+        0.11,
+        0.08,
+        0.26
+      ],
+      "seg": 8,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "size": [
+        0.05,
+        0.09,
+        0.12
+      ],
+      "seg": 8,
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "pos": [
+        0.0,
+        1.42,
+        0.0
+      ],
+      "size": [
+        0.02,
+        0.04,
+        0.08
+      ],
+      "seg": 6,
+      "mat": 6
     }
   ],
   "lod1": [

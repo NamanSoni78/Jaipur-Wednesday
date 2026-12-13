@@ -146,3 +146,26 @@ Following a second visual quality review, a root-cause photometric audit was per
 - **All 296 Recipes Photometrically Calibrated:** Swapped `42` `samples/plaster_pink_a` materials to bright `stairs_balconies/plaster_chuna_a`; capped `355` metalness values (`≤0.28` painted/forged metals, `≤0.42` bare mirrors/brass/chrome); lifted `615` base material colors and `1,977` variant `partColors` via exact linear `tex × color × (1 − metalness)` target luminance; boosted `6` stained-glass panes (`opacity ≥0.76`, warm backlit `emissiveIntensity: 0.32`).
 - **18 Sparse Recipes Geometrically Enriched:** Populated 7 additional glass showcases (`aquarium.small.a`, `aquarium.stand.a`, `bakery.countertop.a`, `jewelry.pedestal.a`, `jewelry.wall.a`, `paan.box.a`, `optician.case.a`) with 3D interior goods; added carved corbels and drip lips to 5 sparse chajjas; added inner moldings and Rajput crests to 2 sparse mirrors; added 3D magenta bougainvillea blossom clusters to 4 creeper pergolas.
 - **Vision & Ledger Verification:** Inspected 8 Pass-3 golden-hour renders (`w5-0894.png`–`w5-0901.png`; **890 total inspected frames**), re-verified `stairs_balconies.chajjas.arched.bangladar_140` after clearing an initial GPU texture-load race, and refreshed 3 curated showcase PNGs in `research/qa/part4-w5/`.
+
+---
+
+## 10) Pass-4 — Showpiece, Jaali Geometry & Architectural Crispness Overhaul
+
+Triggered by a follow-up GTA-6 visual quality audit across balconies, jharokhas, baori stairs, glass doors, greenhouses, and display vitrines.
+
+### Key Visual Fixes Verified in `/objectlab`
+1. **16 Additional `128×128` Textures (4× Supersampled 512→128 Lanczos)** — bringing total justified `128×128` assets to 35 (21 `stairs_balconies`, 14 `glass`), all 0 `tex:qa` errors:
+   - `stairs_balconies` (10): `grill_jali_oct_a_cutout.png` (rebuilt as dense 4×4 carved Rajput octagonal lattice with corner diamonds), all 8 wrought-iron balcony/railing grill cutouts (`grill_scroll_a_cutout`, `grill_circles_a_cutout`, `grill_lotus_a_cutout`, `grill_arcs_a_cutout`, `grill_sunburst_a_cutout`, `grill_waves_a_cutout`, `grill_diamond_a_cutout`, `grill_chevron_a_cutout` — crisp metallic bevel + subtle patina so 3m–4m spans cast razor-sharp filigree shadows), and `plaster_chuna_a.png` (hand-troweled Jaipur lime plaster).
+   - `glass` (6): `pane_clear_a.png`, `pane_sky_blue_a.png`, `pane_frosted_a.png`, `pane_tinted_bronze_a.png`, `pane_tinted_grey_a.png` (clean optical sky reflection + edge bevel, removing muddy brown cast), and `pane_frosted_band_cutout.png` (etched Jaipur diamond architectural privacy band).
+   - *128×128 notes justification*: fine filigree cutout ironwork, 4×4 Rajput jaali perforations, etched privacy bands, and multi-meter architectural glass/plaster spans visibly alias at 64×64 under golden-hour shadows; 128×128 resolves every bar, bevel, and octagon cleanly while staying 5–42 KB per PNG.
+2. **True 1:1 Symmetric Jaali Bay Geometry (9 Wide Jharokhas)**:
+   - Native vision caught horizontal oval stretching on `hawa_triple_dome_hero` and `lit_lamps_220` (`w5-0904.png`, `w5-0905.png`) caused by single wide front jaali boxes (`1.18m–2.46m × 0.70m–0.82m`).
+   - Split wide front jaali panels into square per-bay panels across all 9 wide jharokhas (`bazaar.pink_plaster_160`, `bazaar.twin_arch_180`, `haveli.bangladar_dome_240`, `haveli.lit_lamps_220`, `haveli.painted_200`, `haveli.triple_arch_220`, `royal.domed_peacock_280`, `royal.elephant_bracket_260`, `royal.hawa_triple_dome_hero`), verified in re-captures `w5-0906.png` and `w5-0907.png`.
+3. **6 Hero Showpieces Enriched with Lived-In Interiors & Architectural Contrast**:
+   - `glass.special.greenhouse.house.a`: populated empty shell with sandstone stepping path, 2 teak potting benches, 8 terracotta pots with emerald foliage & marigold/bougainvillea blooms, and brighter sage curb (`w5-0910.png`).
+   - `glass.showcase.shop.tall.a`: populated all 3 glass shelves with folded Jaipur saffron/rani/teal textile bolts & brass handicrafts (`w5-0911.png`).
+   - `glass.showcase.museum.pedestal.a`: added crimson velvet riser + royal Rajasthani brass kalash & jade finial inside lit vitrine.
+   - `glass.showcase.terrarium.wardian.a`: populated soil bed with 3D moss, emerald fern, and river pebbles.
+   - `stairs_balconies.jharokhas.haveli.lit_lamps_220`: upgraded interior backing to warm candlelit Jaipur amber (`#ffd088`, emissive `#ff9a38`, intensity `0.92`), casting warm glow through the 1:1 jaali at night (`w5-0907.png`).
+   - `stairs_balconies.stairs.stone.baori_crisscross_hero`: added sunlit buff sandstone coping trim on upper parapet & lower landing and lifted `red_karauli` contrast (`w5-0908.png`).
+4. **Vision Ledger & Curated QA**: Appended 10 Pass-4 rows (`w5-0902.png`–`w5-0911.png`, **900 total inspected frames**), including the 2 FAIL→FIX→PASS jaali bay-split re-captures, and refreshed curated hero frames `w5-0865.png` and `w5-0867.png`.

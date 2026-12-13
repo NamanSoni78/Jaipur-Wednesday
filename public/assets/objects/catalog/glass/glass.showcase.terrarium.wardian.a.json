@@ -36,6 +36,22 @@
       "color": "#eeffd7",
       "roughness": 0.92,
       "metalness": 0.0
+    },
+    {
+      "color": "#48a84e",
+      "roughness": 0.85,
+      "metalness": 0.0
+    },
+    {
+      "color": "#70c858",
+      "roughness": 0.75,
+      "metalness": 0.0
+    },
+    {
+      "tex": "glass/aquarium_gravel_a",
+      "color": "#e0d2b4",
+      "roughness": 0.85,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -44,7 +60,10 @@
       "partColors": [
         null,
         "#e0edff",
-        "#eeffd7"
+        "#eeffd7",
+        "#48a84e",
+        "#70c858",
+        "#e0d2b4"
       ]
     },
     {
@@ -52,7 +71,10 @@
       "partColors": [
         null,
         "#ffefbb",
-        "#eeffd7"
+        "#eeffd7",
+        "#48a84e",
+        "#70c858",
+        "#e0d2b4"
       ]
     },
     {
@@ -60,7 +82,10 @@
       "partColors": [
         null,
         "#f3efe4",
-        "#e2ffcb"
+        "#e2ffcb",
+        "#48a84e",
+        "#70c858",
+        "#e0d2b4"
       ]
     }
   ],
@@ -186,6 +211,48 @@
       ],
       "mat": 0,
       "mirror": "z"
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.08,
+        0.16,
+        0.02
+      ],
+      "size": [
+        0.13,
+        0.12,
+        0.12
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.07,
+        0.2,
+        -0.02
+      ],
+      "size": [
+        0.11,
+        0.18,
+        0.11
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.12,
+        0.08
+      ],
+      "size": [
+        0.1,
+        0.05,
+        0.08
+      ],
+      "mat": 5
     }
   ],
   "lod1": [

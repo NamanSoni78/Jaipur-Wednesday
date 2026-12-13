@@ -44,9 +44,11 @@
       "metalness": 0.0
     },
     {
-      "color": "#857166",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#ffd088",
+      "roughness": 0.65,
+      "metalness": 0.0,
+      "emissive": "#ff9a38",
+      "emissiveIntensity": 0.92
     },
     {
       "tex": "samples/steel_brush_a",
@@ -70,7 +72,7 @@
         "#d8be92",
         "#efe4d0",
         "#ffae8b",
-        "#857166",
+        "#ffd088",
         "#ffedbd",
         "#fff2cc"
       ]
@@ -82,7 +84,7 @@
         "#d6b892",
         "#e8d8c0",
         "#ffaa86",
-        "#857166",
+        "#ffd088",
         "#ffedbd",
         "#fff2cc"
       ]
@@ -94,7 +96,7 @@
         "#c7a577",
         "#efe6d4",
         "#edc085",
-        "#857166",
+        "#ffd088",
         "#ffedbd",
         "#fff2cc"
       ]
@@ -106,7 +108,7 @@
         "#ef9973",
         "#f0e8da",
         "#ffab88",
-        "#857166",
+        "#ffd088",
         "#ffedbd",
         "#fff2cc"
       ]
@@ -285,12 +287,26 @@
       "op": "box",
       "mat": 2,
       "pos": [
-        0,
+        -0.415,
         1.3878,
         0.0948
       ],
       "size": [
-        1.66,
+        0.83,
+        0.7109,
+        0.024
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.415,
+        1.3878,
+        0.0948
+      ],
+      "size": [
+        0.83,
         0.7109,
         0.024
       ]
