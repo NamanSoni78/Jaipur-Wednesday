@@ -51,6 +51,7 @@ pub fn last_edit(paths: &[PathBuf]) -> Result<SystemTime> {
 pub fn generation(paths: &[PathBuf]) -> Result<u32> {
     let mut hash = Hasher::new();
     hash.update(&jw_fmt::VERSION.to_le_bytes());
+    hash.update(b"JWS1");
     for path in paths {
         hash.update(path.to_string_lossy().replace('\\', "/").as_bytes());
         hash.update(&crc32fast::hash(&fs::read(path)?).to_le_bytes());

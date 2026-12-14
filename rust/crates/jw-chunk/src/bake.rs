@@ -22,6 +22,7 @@ pub enum Variant {
 pub struct Placement {
     #[serde(rename = "ref")]
     pub id: String,
+    pub src: Option<String>,
     pub pos: V3,
     #[serde(default, rename = "rotY")]
     pub rotation: f64,
@@ -37,6 +38,23 @@ impl Placement {
             None => [1.; 3],
         }
     }
+    /// Zero means no known parent. Authoring labels remain unchanged in
+    /// the lossless archive, including unknown and future provenance types.
+    fn parent(&self) -> u32 {
+        let Some(src) = self.src.as_deref() else {
+            return 0;
+        };
+        let (prefix, n) = match (src.strip_prefix("b"), src.strip_prefix("rd")) {
+            (Some(n), _) => (0, n),
+            (_, Some(n)) => (0x8000_0000, n),
+            _ => return 0,
+        };
+        n.parse::<u32>()
+            .ok()
+            .filter(|v| *v < 0x7fff_ffff && n.as_bytes()[0].is_ascii_digit())
+            .map_or(0, |v| prefix | (v + 1))
+    }
+
     fn transform(&self) -> [f32; 8] {
         let (s, c) = self.rotation.to_radians().sin_cos();
         let [x, y, z] = self.pos;
@@ -110,7 +128,7 @@ struct V3Bounds {
     center: V3,
     radius: f64,
 }
-fn partition(out: &mut Vec<u8>, list: &[Entry], q: u32) {
+fn partition(out: &mut Vec<u8>, parents: &mut Vec<u32>, list: &[Entry], q: u32) {
     let mut by_id = HashMap::new();
     let mut groups = Vec::<Vec<Entry>>::new();
     for &(p, meta) in list {
@@ -131,6 +149,7 @@ fn partition(out: &mut Vec<u8>, list: &[Entry], q: u32) {
         words(out, &[meta.index, group.len() as u32]);
         for (p, _) in &group {
             floats(out, &p.transform());
+            parents.push(p.parent());
         }
         for (p, _) in &group {
             floats(out, &meta.color(p));
@@ -158,11 +177,12 @@ pub fn build(placements: &[Placement], table: &HashMap<String, Meta>) -> Result<
     }
     let mut out = Vec::with_capacity(8 + placements.len() * 48);
     words(&mut out, &[placements.len() as u32, 0]);
+    let mut parents = Vec::with_capacity(placements.len());
     let mut written = 0u32;
     for index in order {
         let layer = &layers[index];
         if layer.len() <= 3000 {
-            partition(&mut out, layer, u32::MAX);
+            partition(&mut out, &mut parents, layer, u32::MAX);
             written += 1;
         } else {
             let [x, _, z] = sphere(layer).center;
@@ -173,12 +193,14 @@ pub fn build(placements: &[Placement], table: &HashMap<String, Meta>) -> Result<
             }
             for (q, list) in quads.iter().enumerate() {
                 if !list.is_empty() {
-                    partition(&mut out, list, q as u32);
+                    partition(&mut out, &mut parents, list, q as u32);
                     written += 1;
                 }
             }
         }
     }
     out[4..8].copy_from_slice(&written.to_le_bytes());
+    out.extend(b"JWS1");
+    words(&mut out, &parents);
     Ok(out)
 }

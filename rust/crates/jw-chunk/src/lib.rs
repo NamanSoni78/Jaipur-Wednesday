@@ -103,6 +103,17 @@ pub fn expand_for_ring(payload: &[u8], bounds: Option<(&[[f32; 3]], [f32; 2])>) 
     if remaining != 0 {
         return Err(invalid("missing instances"));
     }
+    // Optional JWS1 table uses the same group/instance order. Keep the
+    // canonical v1 decode byte-for-byte identical for existing consumers.
+    if !r.is_empty() {
+        if r.take(4)? != b"JWS1" {
+            return Err(invalid("unknown chunk section"));
+        }
+        let parents = r.take(total * 4)?;
+        if bounds.is_some() {
+            out.extend(parents);
+        }
+    }
     r.finish()?;
     Ok(out)
 }
@@ -137,6 +148,13 @@ mod tests {
         for i in 0..bytes.len() {
             assert!(expand(&bytes[..i]).is_err());
         }
+        let mut section = bytes.clone();
+        section.extend(b"JWS1");
+        assert!(expand(&section).is_err());
+        words(&mut section, &[0x8000000c]);
+        assert_eq!(expand(&section).unwrap(), full);
+        let tagged = expand_for_ring(&section, Some((&[[1., 1., 1.]; 6], [2., 3.]))).unwrap();
+        assert_eq!(&tagged[expanded.len()..], &0x8000000cu32.to_le_bytes());
         bytes.push(0);
         assert!(expand(&bytes).is_err());
     }

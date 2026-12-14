@@ -55,7 +55,7 @@ fn generate(catalog_only: bool, paths: &[PathBuf], staging: &Path) -> Result<()>
     };
     let pages = files::originals(staging, generation, paths)?;
     let manifest = json!({
-        "version":VERSION,"generation":generation,"pageSize":catalog::PAGE,"recipes":recipes,
+        "version":VERSION,"sourceIds":1,"generation":generation,"pageSize":catalog::PAGE,"recipes":recipes,
         "chunks":chunks,"placements":total,"textures":schedule,"terrain":terrain,"sourcePages":pages,
         "sourceCount":paths.len(),"catalogOnly":catalog_only
     });

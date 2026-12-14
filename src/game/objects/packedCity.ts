@@ -102,6 +102,9 @@ class Cursor {
     this.at += count * 4;
     return values;
   }
+  get remaining() {
+    return this.data.byteLength - this.at;
+  }
   finish() {
     if (this.at !== this.data.byteLength) throw Error("Mismatched delivery buffer");
   }
@@ -162,6 +165,9 @@ export function unpackChunk(key: string, reply: Reply, catalog: PackedRecipe[]):
       groups,
       sphere: [center[0], center[1], center[2], center[3]],
     });
+  }
+  if (c.remaining && c.remaining === totalPlacements * 4) {
+    for (const layer of result) for (const g of layer.groups) g.sources = c.indices(g.count);
   }
   c.finish();
   return { key, totalPlacements, bakeMs: reply.wasmMs, layers: result };

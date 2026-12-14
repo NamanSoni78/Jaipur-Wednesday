@@ -117,6 +117,9 @@ impl<'a> Reader<'a> {
         }
         Ok(value)
     }
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
     pub fn finish(self) -> Result<()> {
         if self.0.is_empty() {
             Ok(())

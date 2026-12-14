@@ -112,7 +112,8 @@ if (!catalogOnly) {
   for (const key of keys) {
     const p = oracle.placements(key);
     placements += p.length;
-    const expected = oracle.batchBytes(await oracle.bakeChunk(key, p, table));
+    const reference = await oracle.bakeChunk(key, p, table);
+    const expected = oracle.batchBytes(reference);
     const bytes = asset.pack(key);
     const actual = asset.decode(key, bytes);
     // Strip worker-only distance bounds and independently compute the
@@ -153,14 +154,21 @@ if (!catalogOnly) {
         ranges++;
       }
     }
+    assert.equal(at + p.length, u.length);
+    slices.push(packed.subarray(4 * start, 4 * at));
+    for (const layer of reference.layers) {
+      for (const g of layer.groups) {
+        compare(u.subarray(at, at + g.count), g.sources, "provenance " + key);
+        at += g.count;
+      }
+    }
     assert.equal(at, u.length);
-    slices.push(packed.subarray(4 * start));
     compare(Buffer.concat(slices), expected, "worker with reach " + key);
     compare(actual, expected, "chunk " + key);
     hash.update(actual);
   }
   assert.equal(placements, asset.manifest.placements);
-  console.log("Worker bounds and canonical bytes PASS", ranges, "groups");
+  console.log("Worker bounds, provenance and canonical bytes PASS", ranges, "groups");
   console.log(
     "WASM transforms, tints, layers and bounds PASS",
     keys.length,

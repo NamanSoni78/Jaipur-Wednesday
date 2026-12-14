@@ -129,3 +129,9 @@ Theme: dark glass (rgba(10,12,16,.72), 1px rgba(255,200,150,.25) borders, blur),
 4. Time slider: golden→night transition visibly changes sun/fog/exposure/windows/lights.
 5. Minimap click + Fast Travel teleport works; M big map works.
 6. No emojis in UI text; attribution visible.
+
+### Optional provenance and residency
+
+A v1 chunk may end with the four ASCII bytes JWS1 and one little-endian u32 per placement in partition, recipe and instance order. Zero is unassigned. Building bN uses N+1. Road rdN uses N+1 with the high bit set. Keep the original source strings in the lossless archive. The canonical decoder validates and skips this table. The streaming decoder returns it alongside conservative per-group distance bounds. Those bounds include the largest transformed sphere, its offset from tile centre and exit hysteresis. The streamer starts promotion 80 m before a skipped group could appear.
+
+The optional terrain schedule references a512 (six sRGB ground layers) and a513 (two linear normal layers). Each has ten mip levels. The PNG route remains available when BPTC or the generated schedule is missing.
