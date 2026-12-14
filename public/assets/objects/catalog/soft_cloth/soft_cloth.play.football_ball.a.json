@@ -18,40 +18,35 @@
   ],
   "materials": [
     {
-      "tex": "soft_cloth/tablecloth_check_a",
-      "color": "#e8e4da",
-      "roughness": 0.78,
-      "metalness": 0.0,
-      "side": "double"
-    },
-    {
-      "tex": "soft_cloth/cotton_washed_a",
-      "color": "#2a2c30",
-      "roughness": 0.8,
-      "metalness": 0.0,
-      "side": "double"
+      "tex": "soft_cloth/football_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.72,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "classic_bw",
       "partColors": [
-        "#e8e4da",
-        "#2a2c30"
+        "#ffffff"
       ]
     },
     {
-      "name": "orange_panel",
+      "name": "jaipur_dusty",
       "partColors": [
-        "#e8e4da",
-        "#df6e1e"
+        "#eadcc8"
       ]
     },
     {
-      "name": "scuffed_dusty",
+      "name": "gold_accent",
       "partColors": [
-        "#cfc4ae",
-        "#3e3c38"
+        "#f2d98a"
+      ]
+    },
+    {
+      "name": "saffron_club",
+      "partColors": [
+        "#f0b27a"
       ]
     }
   ],
@@ -59,7 +54,7 @@
     {
       "op": "sphere",
       "size": [
-        0.11
+        0.112
       ],
       "pos": [
         0,
@@ -68,28 +63,13 @@
       ],
       "seg": 12,
       "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.06,
-        0.06,
-        0.224
-      ],
-      "pos": [
-        0,
-        0.112,
-        0
-      ],
-      "seg": 5,
-      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "sphere",
       "size": [
-        0.11
+        0.112
       ],
       "pos": [
         0,
@@ -98,28 +78,13 @@
       ],
       "seg": 6,
       "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.06,
-        0.06,
-        0.224
-      ],
-      "pos": [
-        0,
-        0.112,
-        0
-      ],
-      "seg": 4,
-      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "sphere",
       "size": [
-        0.11
+        0.112
       ],
       "pos": [
         0,
@@ -128,22 +93,6 @@
       ],
       "seg": 4,
       "mat": 0
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.06,
-        0.06,
-        0.224
-      ],
-      "pos": [
-        0,
-        0.112,
-        0
-      ],
-      "seg": 3,
-      "mat": 1,
-      "capped": false
     }
   ],
   "notes": "Ref: Size-5 (22cm dia) scuffed street football."
