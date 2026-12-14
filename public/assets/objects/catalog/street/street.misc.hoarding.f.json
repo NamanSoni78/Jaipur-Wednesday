@@ -18,66 +18,87 @@
   "materials": [
     {
       "tex": "street/concrete_weathered_a",
-      "color": "#928e86",
-      "roughness": 0.9,
+      "color": "#bcb8ae",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
-      "tex": "street/metal_painted_chipped_a",
-      "color": "#3a424a",
-      "roughness": 0.45,
-      "metalness": 0.72
+      "tex": "samples/steel_brush_a",
+      "color": "#dce4ec",
+      "roughness": 0.28,
+      "metalness": 0.5
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#1e2226",
-      "roughness": 0.75,
-      "metalness": 0.3
+      "tex": "street/hdpe_molded_a",
+      "color": "#1c74c2",
+      "roughness": 0.4,
+      "metalness": 0.26
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#e8f0f8",
-      "roughness": 0.2,
-      "metalness": 0.1,
-      "emissive": "#d8ecff",
-      "emissiveIntensity": 1.6
+      "tex": "street/bus_ad_jaipur_a",
+      "color": "#ffffff",
+      "roughness": 0.24,
+      "metalness": 0.05,
+      "emissive": "#3a2e20",
+      "emissiveIntensity": 0.32
+    },
+    {
+      "color": "#fff8e8",
+      "roughness": 0.16,
+      "metalness": 0.0,
+      "emissive": "#ffe8b4",
+      "emissiveIntensity": 2.3
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#464e56",
+      "roughness": 0.48,
+      "metalness": 0.4
     }
   ],
   "variants": [
     {
-      "name": "charcoal_totem",
+      "name": "jmc_blue",
       "partColors": [
-        "#928e86",
-        "#3a424a",
-        "#1e2226",
-        "#e8f0f8"
+        null,
+        null,
+        "#1c74c2",
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "metro_blue",
+      "name": "jaipur_pink",
       "partColors": [
-        "#928e86",
-        "#2a4e76",
-        "#1a222a",
-        "#e8f0f8"
+        null,
+        null,
+        "#c85848",
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "jaipur_terracotta",
+      "name": "heritage_green",
       "partColors": [
-        "#9c9088",
-        "#8e423a",
-        "#221e1e",
-        "#fff0d8"
+        null,
+        null,
+        "#28764c",
+        null,
+        null,
+        null
       ]
     },
     {
-      "name": "silver_aluminum",
+      "name": "marigold_gold",
       "partColors": [
-        "#928e86",
-        "#9ca4ac",
-        "#1e2226",
-        "#e8f0f8"
+        null,
+        null,
+        "#e8b428",
+        null,
+        null,
+        null
       ]
     }
   ],
@@ -85,89 +106,145 @@
     {
       "op": "box",
       "size": [
-        0.96,
-        0.22,
-        0.42
+        0.94,
+        0.14,
+        0.4
       ],
       "pos": [
-        0.0,
-        0.11,
-        0.0
+        0,
+        0.07,
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.74,
-        2.08,
-        0.16
+        0.76,
+        0.28,
+        0.26
       ],
       "pos": [
-        0.0,
-        1.28,
-        0.0
+        0,
+        0.28,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        1.82,
+        0.2
+      ],
+      "pos": [
+        0,
+        1.33,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.84,
+        0.23
+      ],
+      "pos": [
+        0.435,
+        1.33,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        1.56,
+        0.02
+      ],
+      "pos": [
+        0,
+        1.33,
+        0.105
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        1.56,
+        0.02
+      ],
+      "pos": [
+        0,
+        1.33,
+        -0.105
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        1.56,
+        0.015
+      ],
+      "pos": [
+        0.385,
+        1.33,
+        0.112
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        1.56,
+        0.015
+      ],
+      "pos": [
+        0.385,
+        1.33,
+        -0.112
+      ],
+      "mat": 4,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.95,
+        0.16,
+        0.34
+      ],
+      "pos": [
+        0,
+        2.32,
+        0
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.08,
-        2.22,
-        0.26
+        0.9,
+        0.04,
+        0.3
       ],
       "pos": [
-        -0.4,
-        1.33,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.92,
-        0.1,
-        0.28
-      ],
-      "pos": [
-        0.0,
-        2.4,
-        0.0
+        0,
+        2.42,
+        0
       ],
       "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.88,
-        0.08,
-        0.26
-      ],
-      "pos": [
-        0.0,
-        0.26,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.016,
-        0.016,
-        1.92
-      ],
-      "seg": 6,
-      "pos": [
-        -0.18,
-        1.32,
-        0.09
-      ],
-      "mat": 3,
-      "mirror": "x"
     }
   ],
   "lod1": [
@@ -259,5 +336,25 @@
       "mat": 2
     }
   ],
-  "notes": "Reference: Jaipur Smart City / MI Road narrow vertical 0.88x2.4m empty backlit totem frame with dark interior cavity, aluminum surround rails, and exposed vertical tube lamps."
+  "notes": "Reference: Jaipur Smart City / MI Road narrow vertical 0.88x2.4m empty backlit totem frame with dark interior cavity, aluminum surround rails, and exposed vertical tube lamps.",
+  "class": "detail",
+  "lods": [
+    {
+      "parts": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "parts": [
+        0,
+        2,
+        8
+      ]
+    }
+  ]
 }
