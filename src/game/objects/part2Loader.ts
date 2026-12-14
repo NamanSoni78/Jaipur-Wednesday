@@ -499,8 +499,11 @@ function residentGroups(chunk: BakedChunkResult, minimum: number) {
 // supports. Keep the full, shared geometry for these few silhouette pieces.
 // Rail combines multiple materials into a single blurred slab in LOD1.
 const palaceBay = /^handmade_z08\.jalmahal\.(facade|corner|bangaldar)\./;
+// Reduced chhatri recipes omit the columns between the plinth and dome.
+const pavilion = /^heritage\.chhatri\.(dome|rooftop\.)/;
 function catalogLod(recipe: RenderRecipe, requested: Lod, ring: Part2Ring): Lod {
   const id = recipe.id;
+  if (ring === 1 && pavilion.test(id)) return 0;
   // Some reduced shells drop every pane. Supply the original only to
   // close instances and let the visibility kernel switch back at distance.
   if (ring === 1 && requested === 1 && recipe.tags?.includes("building") &&
@@ -899,7 +902,7 @@ export class Part2Loader {
               const complex: PackedRecipe[] = [];
               for (const [id, buckets] of delivered) {
                 const r = missing.get(id)!;
-                if (palaceBay.test(id) || (catalogLod(r, lod, ring) !== lod && !r.tags?.includes("building"))) continue;
+                if ((ring === 1 && pavilion.test(id)) || palaceBay.test(id) || (catalogLod(r, lod, ring) !== lod && !r.tags?.includes("building"))) continue;
                 if (r.category !== "roads" && BUCKETS.some((b) => (buckets[b]?.index?.count ?? 0) > 126)) {
                   complex.push(r);
                 }
