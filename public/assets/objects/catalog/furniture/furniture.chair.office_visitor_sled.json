@@ -19,19 +19,19 @@
   "materials": [
     {
       "tex": "samples/fabric_weave_a",
-      "color": "#2e4569",
+      "color": "#6e849a",
       "roughness": 0.92,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#cfd5db",
-      "roughness": 0.22,
-      "metalness": 0.92
+      "color": "#c2ccd4",
+      "roughness": 0.3,
+      "metalness": 0.45
     },
     {
       "tex": "furniture/plastic_molded_a",
-      "color": "#24272b",
+      "color": "#c2ccd4",
       "roughness": 0.45,
       "metalness": 0.0
     }
@@ -40,9 +40,9 @@
     {
       "name": "office_blue",
       "partColors": [
-        "#2e4569",
-        null,
-        null
+        "#6e849a",
+        "#c2ccd4",
+        "#c2ccd4"
       ]
     },
     {
@@ -200,32 +200,31 @@
   ],
   "lod1": [
     {
-      "op": "box",
-      "size": [
-        0.028,
-        0.028,
-        0.46
+      "op": "tube",
+      "path": [
+        [
+          -0.24,
+          0.014,
+          -0.23
+        ],
+        [
+          -0.24,
+          0.014,
+          0.23
+        ],
+        [
+          -0.24,
+          0.44,
+          0.23
+        ],
+        [
+          -0.24,
+          0.44,
+          -0.22
+        ]
       ],
-      "pos": [
-        -0.24,
-        0.014,
-        0.0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.028,
-        0.44,
-        0.028
-      ],
-      "pos": [
-        -0.24,
-        0.22,
-        0.23
-      ],
+      "r": 0.014,
+      "seg": 4,
       "mat": 1,
       "mirror": "x"
     },
@@ -247,7 +246,7 @@
       "op": "box",
       "size": [
         0.45,
-        0.35,
+        0.34,
         0.055
       ],
       "pos": [
@@ -267,22 +266,8 @@
     {
       "op": "box",
       "size": [
-        0.5,
-        0.48,
-        0.46
-      ],
-      "pos": [
-        0.0,
-        0.24,
-        0.0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
         0.46,
-        0.07,
+        0.068,
         0.45
       ],
       "pos": [
@@ -296,7 +281,7 @@
       "op": "box",
       "size": [
         0.45,
-        0.35,
+        0.34,
         0.055
       ],
       "pos": [
