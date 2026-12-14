@@ -30,7 +30,14 @@ for (const row of ledger) {
   )
     throw Error("Incomplete review " + row.frame);
   hashes.add(digest);
-  if (basename(d) === target && names.has(name)) entries.set(name, row);
+  if (basename(d) === target && names.has(name)) {
+    const sample = stats.get(d).get(name);
+    if (entries.has(name) || sample.qs !== "/" + names.get(name).qs)
+      throw Error("Duplicate or moved camera " + row.frame);
+    if (row.pass && (sample.status !== "settled" || sample.errorCount || !sample.p?.activeBatchedMeshes))
+      throw Error("Passing frame has incomplete scene " + row.frame);
+    entries.set(name, row);
+  }
 }
 const misses = [...names.keys()].filter((name) => !entries.has(name));
 const fails = [...entries].filter(([, row]) => !row.pass);
@@ -47,7 +54,10 @@ console.log({
   target,
   reviewed: entries.size,
   missing: misses.length,
+  passed: entries.size - fails.length,
   passRate,
+  nightReviewed: [...entries.keys()].filter((name) => names.get(name).period === "night").length,
+  waterReviewed: [...entries.keys()].filter((name) => ["water", "jal"].includes(names.get(name).area)).length,
   nightFails: nightFails.length,
   waterFails: waterFails.length,
 });

@@ -135,3 +135,11 @@ Theme: dark glass (rgba(10,12,16,.72), 1px rgba(255,200,150,.25) borders, blur),
 A v1 chunk may end with the four ASCII bytes JWS1 and one little-endian u32 per placement in partition, recipe and instance order. Zero is unassigned. Building bN uses N+1. Road rdN uses N+1 with the high bit set. Keep the original source strings in the lossless archive. The canonical decoder validates and skips this table. The streaming decoder returns it alongside conservative per-group distance bounds. Those bounds include the largest transformed sphere, its offset from tile centre and exit hysteresis. The streamer starts promotion 80 m before a skipped group could appear.
 
 The optional terrain schedule references a512 (six sRGB ground layers) and a513 (two linear normal layers). Each has ten mip levels. The PNG route remains available when BPTC or the generated schedule is missing.
+
+### Render-only joins and wall supports
+
+The renderer uses JWS1 provenance within a chunk. Adjacent short carriageway pieces with the same road source can meet at the midpoint of a gap up to 12 m. The visual transforms are copies. Crossing sidewalks, medians and unrelated roads retain their authored positions. The F4 survey and grade CLI measure the authored placements.
+
+For buildings, aligned stacks of panels with a shared source and a base near grade can receive recessed instanced masonry. The renderer also supports merlons in groups containing a fort wall. It keeps perpendicular wings separate and ignores unassigned sources. These additions follow the buildings layer and go away on chunk eviction. They supply visual closure only. Collision, navigation and authoring data stay unchanged.
+
+The fixed audit uses 54 survey views and ten details. Six Low views supplement the paired performance table. Run `node tools/qa/v021/audit.mjs final` to check image hashes, camera matches, review completeness and visual thresholds. Run `node tools/qa/v021/compare.mjs` to inspect paired measurements. Rows marked baseline incomplete cannot establish speedups.
