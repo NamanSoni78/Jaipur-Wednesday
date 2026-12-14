@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { all, low } from "./poses.mjs";
 const base = process.argv[2] ?? "research/qa/plan3/v020-prod";
-const next = process.argv[3] ?? "research/qa/plan3/final";
+const next = process.argv[3] ?? "research/qa/plan3/candidate19";
 function load(path) {
   return new Map(
     readFileSync(join(path, "stats.jsonl"), "utf8")

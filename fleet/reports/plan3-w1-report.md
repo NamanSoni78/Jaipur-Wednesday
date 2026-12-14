@@ -2,6 +2,8 @@
 
 Branch `plan3/w1` began at `f18672c`. Version and merge decisions belong to the orchestrator. The catalog, world chunks and ObjectLab are inputs. I did not change their contracts.
 
+**Draft update.** The [visual check](#review-checkpoint) passed 61 of 64 views. The [performance comparison](#performance-caveat) shows slower FPS in three of four back-to-back SwiftShader pairs. The hardware targets remain unverified.
+
 ## Initial work plan
 
 1. Establish fixed cameras, independent render and memory telemetry, an exact TypeScript byte reference and a gold-sample ObjectLab baseline.
@@ -125,17 +127,43 @@ jobs:
 
 ## Review checkpoint
 
-**Draft.** The [visual audit](../../research/qa/plan3/runs/audit17) exits 1. All 460 reviewed frames have distinct verified hashes. The 64 scored views include 54 survey cameras and ten details. Three of six supplementary Low views passed. Walled City, the bazaar and Nahargarh still have placement gaps or overlaps. The third sweep passed 10 of 64. The candidate passed 40 of 64 (62.5%). The 90% threshold requires 58. Night readability and water had zero rubric failures. A readable night can still fail on geometry.
+**Draft. Performance remains open.** The [candidate audit](../../research/qa/plan3/runs/audit19) passed 61/64 scored views (95.31%), up from 40/64 in [the preceding run](../../research/qa/plan3/runs/audit17). All 23 night views met readability and all 12 lake views met the water rubric. Six supplementary Low views passed. This is a manual assessment of fixed 640×360 views. Thin building shells, sparse scenery, floating background details and coarse road geometry still limit realism. These results do not establish visual parity with a commercial game.
 
-| Scored set | Pass | Remaining issue |
-| --- | ---: | --- |
-| Walled City | 6/9 | Detached ornaments on Potato |
-| Johari Bazar | 0/9 | Sidewalk overlaps the painted crossing |
-| Jal Mahal | 9/9 | No water failures at these views |
-| Nahargarh | 0/9 | Gap beneath a crown above the fort approach |
-| Ajmer | 9/9 | See separate road close-up |
-| Railway | 9/9 | Detail falls off at distance |
-| Details | 7/10 | Median and markings at Ajmer, unsupported market arches and broken Science Park roads |
+| Set | Previous | Current | Observations |
+| --- | ---: | ---: | --- |
+| Walled City | 6/9 | 9/9 | The outer rooftop pavilions keep their columns on Potato |
+| Johari Bazar | 0/9 | 9/9 | The crossing is clear of red paving. Potato merges some stripes. Specks remain above distant roofs |
+| Jal Mahal | 9/9 | 9/9 | The light trails remain distinct from the colonnade |
+| Nahargarh | 0/9 | 9/9 | The main crown is supported. Isolated background details and thin foreground panels remain |
+| Ajmer | 9/9 | 9/9 | The wide view is legible but the close-up fails |
+| Railway | 9/9 | 9/9 | The lit cab remains legible against the wagon |
+| Details | 7/10 | 7/10 | [Median on paint](../../research/qa/plan3/candidate19/ground-high-day.webp), [unsupported arches](../../research/qa/plan3/candidate19/market-high-night.webp), [broken campus roads](../../research/qa/plan3/candidate19/science-high-night.webp) |
+
+The main ledger contains 593 distinct SHA-256 digests. The [three repeated views](../../tools/qa/ledger-v021/repeats.jsonl) are stored separately. Ajmer High night, Railway High golden and the street pool matched the older sweep byte for byte. An [independent recapture](../../research/qa/plan3/runs/repeat19.jsonl) reproduced each match. The audit requires identical hashes, camera parameters and verdicts across runs and checks the new measurements. Repeats count once in the current camera grid and add zero to the distinct count. The old grid still exits 1. Intermediate duplicate images were stored once. [All intermediate measurements](../../research/qa/plan3/runs/candidate18.jsonl) are retained.
+
+### Roof and crossing fixes
+
+For the near ring, rooftop chhatris retain their detailed supports. Four standalone dome recipes omit columns at LOD1 and restore simplified posts at LOD2. The loader skips that broken intermediate level. It also indexes graded spans in 16 m cells and excludes parallel footpath modules centred inside a different carriageway at ground level. This leaves the diagnostic samples, source data and crossing directions unchanged. There is no cross-chunk overlap test.
+
+| Camera | Prior triangles | Full supports | Reduced supports | Draw calls in all three |
+| --- | ---: | ---: | ---: | ---: |
+| [Nahargarh High day](../../research/qa/plan3/candidate19/nahargarh-high-day.webp) | 260,451 | 285,293 | 272,853 | 79 |
+| [Bazaar High day](../../research/qa/plan3/candidate19/bazaar-high-day.webp) | 391,016 | 390,608 | 390,608 | 87 |
+| [Walled Potato day](../../research/qa/plan3/candidate19/walled-potato-day.webp) | 139,534 | 141,890 | 141,890 | 61 |
+
+### Performance caveat
+
+Across [70 prior](../../research/qa/plan3/final/stats.jsonl) and [70 current](../../research/qa/plan3/candidate19/stats.jsonl) isolated software renders, median FPS fell from 0.985 to 0.870. The median of the six-frame p99 samples increased from 1,133.3 to 1,324.9 ms. 58 views ran slower, 10 faster and two tied. Median calls held at 72. Median geometry allocations went from 18.119 to 18.116 MiB. Changes in triangle count ranged from −71,808 to +12,402. The geometry reduction at the fort only partly offsets the cost of restoring supports. The performance regression gate remains open.
+
+The [back-to-back test](../../research/qa/plan3/runs/pairs19) used 12 sampled frames per load on the same machine, with commit `9b7ab41` first and the candidate second. Values are FPS, p50 ms and p99 ms. One paired run per camera cannot separate timing variation from small changes in renderer cost.
+
+| Camera | Earlier | Candidate |
+| --- | ---: | ---: |
+| nahargarh-high-day | 0.71 / 1366.7 / 1883.3 | 0.83 / 1216.6 / 1299.9 |
+| bazaar-high-day | 0.69 / 1433.3 / 1566.6 | 0.64 / 1549.9 / 1733.2 |
+| walled-potato-day | 1.52 / 650.1 / 749.9 | 1.48 / 683.3 / 733.3 |
+| rail-high-day | 0.91 / 1100 / 1316.6 | 0.85 / 1166.6 / 1283.2 |
+
 
 ### Facade support and cost
 
@@ -179,10 +207,10 @@ MiB maxima across individual camera snapshots. The atlas is included in textures
 
 | Preset | Geometry | Textures | Atlas | Renderbuffers | Renderer PSS | GPU process PSS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| potato | 13.71 | 22.81 | 3.91 | 1.58 | 559.53 | 180.61 |
-| low | 14.82 | 31.99 | 9.55 | 1.64 | 505.65 | 224.60 |
-| high | 53.67 | 61.58 | 9.55 | 2.06 | 676.70 | 320.72 |
-| ultra | 35.53 | 160.16 | 9.55 | 2.77 | 696.84 | 395.39 |
+| potato | 13.73 | 22.81 | 3.91 | 1.58 | 509.43 | 181.33 |
+| low | 14.83 | 31.99 | 9.55 | 1.64 | 510.87 | 223.49 |
+| high | 53.67 | 61.58 | 9.55 | 2.06 | 696.20 | 326.11 |
+| ultra | 35.52 | 160.16 | 9.55 | 2.77 | 644.83 | 402.09 |
 
 ### Ten fixed views across iterations
 
@@ -190,109 +218,109 @@ These pairs use the earlier loaded third sweep. The V0.20 production baseline fa
 
 | View | Earlier | Candidate |
 | --- | --- | --- |
-| walled-high-day | [pass3](../../research/qa/plan3/pass3/walled-high-day.webp) | [final](../../research/qa/plan3/final/walled-high-day.webp) |
-| walled-high-night | [pass3](../../research/qa/plan3/pass3/walled-high-night.webp) | [final](../../research/qa/plan3/final/walled-high-night.webp) |
-| nahargarh-high-day | [pass3](../../research/qa/plan3/pass3/nahargarh-high-day.webp) | [final](../../research/qa/plan3/final/nahargarh-high-day.webp) |
-| jal-high-night | [pass3](../../research/qa/plan3/pass3/jal-high-night.webp) | [final](../../research/qa/plan3/final/jal-high-night.webp) |
-| water-high-dawn | [pass3](../../research/qa/plan3/pass3/water-high-dawn.webp) | [final](../../research/qa/plan3/final/water-high-dawn.webp) |
-| water-high-night | [pass3](../../research/qa/plan3/pass3/water-high-night.webp) | [final](../../research/qa/plan3/final/water-high-night.webp) |
-| glass-high-day | [pass3](../../research/qa/plan3/pass3/glass-high-day.webp) | [final](../../research/qa/plan3/final/glass-high-day.webp) |
-| window-high-night | [pass3](../../research/qa/plan3/pass3/window-high-night.webp) | [final](../../research/qa/plan3/final/window-high-night.webp) |
-| rail-high-night | [pass3](../../research/qa/plan3/pass3/rail-high-night.webp) | [final](../../research/qa/plan3/final/rail-high-night.webp) |
-| ajmer-high-golden | [pass3](../../research/qa/plan3/pass3/ajmer-high-golden.webp) | [final](../../research/qa/plan3/final/ajmer-high-golden.webp) |
+| walled-high-day | [pass3](../../research/qa/plan3/pass3/walled-high-day.webp) | [candidate19](../../research/qa/plan3/candidate19/walled-high-day.webp) |
+| walled-high-night | [pass3](../../research/qa/plan3/pass3/walled-high-night.webp) | [candidate19](../../research/qa/plan3/candidate19/walled-high-night.webp) |
+| nahargarh-high-day | [pass3](../../research/qa/plan3/pass3/nahargarh-high-day.webp) | [candidate19](../../research/qa/plan3/candidate19/nahargarh-high-day.webp) |
+| jal-high-night | [pass3](../../research/qa/plan3/pass3/jal-high-night.webp) | [candidate19](../../research/qa/plan3/candidate19/jal-high-night.webp) |
+| water-high-dawn | [pass3](../../research/qa/plan3/pass3/water-high-dawn.webp) | [candidate19](../../research/qa/plan3/candidate19/water-high-dawn.webp) |
+| water-high-night | [pass3](../../research/qa/plan3/pass3/water-high-night.webp) | [candidate19](../../research/qa/plan3/candidate19/water-high-night.webp) |
+| glass-high-day | [pass3](../../research/qa/plan3/pass3/glass-high-day.webp) | [candidate19](../../research/qa/plan3/candidate19/glass-high-day.webp) |
+| window-high-night | [pass3](../../research/qa/plan3/pass3/window-high-night.webp) | [candidate19](../../research/qa/plan3/candidate19/window-high-night.webp) |
+| rail-high-night | [pass3](../../research/qa/plan3/pass3/rail-high-night.webp) | [candidate19](../../research/qa/plan3/candidate19/rail-high-night.webp) |
+| ajmer-high-golden | [pass3](../../research/qa/plan3/pass3/ajmer-high-golden.webp) | [candidate19](../../research/qa/plan3/candidate19/ajmer-high-golden.webp) |
 
 ### Paired production cameras
 
-The isolated candidate uses 640×360 SwiftShader with an 800 m range and six sampled frames per view. The V0.20 production views never settled. The data cannot establish a frame rate improvement or rule out regressions. The short sample p99 is effectively a maximum. The [raw measurements](../../research/qa/plan3/final/stats.jsonl) include median frame time, allocations, loading and errors.
+The candidate uses 640×360 SwiftShader, 800 m range and six frames per view. None of the original V0.20 views settled. FPS differences in this table cannot establish a speedup. The short p99 samples are effectively maxima.
 
 | Camera | V0.20 FPS / p99 ms / heap / PSS | Candidate FPS / p99 ms / heap / PSS | Status |
 | --- | --- | --- | --- |
-| walled-potato-day | 1.12 / 950 / 112 / 490 | 1.84 / 583.3 / 87 / 453 | baseline incomplete |
-| walled-potato-golden | 0.67 / 1816.6 / 106 / 376 | 2.11 / 616.7 / 84 / 373 | baseline incomplete |
-| walled-potato-night | 0.97 / 1116.5 / 139 / 515 | 1.71 / 633.2 / 79 / 450 | baseline incomplete |
-| walled-high-day | 0.46 / 2316.5 / 129 / 383 | 0.94 / 1133.3 / 131 / 607 | baseline incomplete |
-| walled-high-golden | 0.31 / 6849.7 / 126 / 397 | 0.97 / 1100 / 140 / 658 | baseline incomplete |
-| walled-high-night | 0.41 / 2649.8 / 131 / 382 | 1.01 / 1033.3 / 127 / 665 | baseline incomplete |
-| walled-ultra-day | 0.41 / 3099.8 / 174 / 446 | 0.87 / 1200 / 144 / 665 | baseline incomplete |
-| walled-ultra-golden | 0.48 / 2566.5 / 160 / 430 | 0.86 / 1233.2 / 131 / 585 | baseline incomplete |
-| walled-ultra-night | 0.36 / 3616.5 / 168 / 433 | 0.86 / 1300 / 132 / 617 | baseline incomplete |
-| bazaar-potato-day | 1.08 / 1049.9 / 166 / 509 | 1.36 / 766.7 / 88 / 509 | baseline incomplete |
-| bazaar-potato-golden | 1.15 / 983.3 / 152 / 518 | 1.31 / 883.3 / 87 / 466 | baseline incomplete |
-| bazaar-potato-night | 0.8 / 1399.9 / 162 / 493 | 1.05 / 1100 / 101 / 560 | baseline incomplete |
-| bazaar-high-day | 0.6 / 1900 / 140 / 421 | 0.72 / 1566.7 / 173 / 670 | baseline incomplete |
-| bazaar-high-golden | 0.58 / 2033.2 / 130 / 417 | 0.82 / 1299.9 / 176 / 609 | baseline incomplete |
-| bazaar-high-night | 0.51 / 2150 / 97 / 380 | 0.76 / 1416.6 / 177 / 603 | baseline incomplete |
-| bazaar-ultra-day | 0.41 / 2583.3 / 177 / 442 | 0.72 / 1466.6 / 165 / 625 | baseline incomplete |
-| bazaar-ultra-golden | 0.44 / 2633.2 / 179 / 445 | 0.71 / 1483.3 / 180 / 697 | baseline incomplete |
-| bazaar-ultra-night | 0.41 / 2866.5 / 191 / 510 | 0.71 / 1533.3 / 177 / 653 | baseline incomplete |
-| jal-potato-day | 1.5 / 833.3 / 60 / 277 | 1.97 / 566.6 / 62 / 372 | baseline incomplete |
-| jal-potato-golden | 1.63 / 750 / 59 / 286 | 1.88 / 616.7 / 58 / 371 | baseline incomplete |
-| jal-potato-night | 1.4 / 883.3 / 61 / 283 | 1.64 / 716.7 / 58 / 379 | baseline incomplete |
-| jal-high-day | 0.64 / 1749.9 / 87 / 330 | 1.09 / 1083.3 / 85 / 474 | baseline incomplete |
-| jal-high-golden | 0.65 / 1716.6 / 87 / 301 | 1 / 1483.3 / 88 / 455 | baseline incomplete |
-| jal-high-night | 0.5 / 2133.3 / 92 / 308 | 1.25 / 833.3 / 88 / 476 | baseline incomplete |
-| jal-ultra-day | 0.59 / 1883.3 / 130 / 343 | 1.03 / 1749.9 / 88 / 462 | baseline incomplete |
-| jal-ultra-golden | 0.52 / 2383.3 / 133 / 347 | 0.9 / 2033.2 / 85 / 453 | baseline incomplete |
-| jal-ultra-night | 0.51 / 2449.9 / 125 / 342 | 1.03 / 1033.3 / 84 / 472 | baseline incomplete |
-| nahargarh-potato-day | 0.88 / 1249.9 / 98 / 375 | 1.6 / 750 / 70 / 429 | baseline incomplete |
-| nahargarh-potato-golden | 0.9 / 1233.3 / 115 / 460 | 1.71 / 783.4 / 85 / 482 | baseline incomplete |
-| nahargarh-potato-night | 0.78 / 1400 / 150 / 471 | 1.67 / 683.3 / 75 / 417 | baseline incomplete |
-| nahargarh-high-day | 0.51 / 2583.2 / 129 / 397 | 0.94 / 1100 / 140 / 593 | baseline incomplete |
-| nahargarh-high-golden | 0.43 / 2916.6 / 139 / 403 | 0.85 / 1433.2 / 138 / 568 | baseline incomplete |
-| nahargarh-high-night | 0.39 / 2999.8 / 145 / 411 | 0.91 / 1183.3 / 133 / 594 | baseline incomplete |
-| nahargarh-ultra-day | 0.4 / 3449.9 / 180 / 445 | 0.85 / 1333.3 / 144 / 614 | baseline incomplete |
-| nahargarh-ultra-golden | 0.35 / 3049.8 / 187 / 456 | 0.82 / 1416.6 / 143 / 570 | baseline incomplete |
-| nahargarh-ultra-night | 0.36 / 3316.5 / 178 / 433 | 0.77 / 1516.6 / 141 / 588 | baseline incomplete |
-| ajmer-potato-day | 1.49 / 766.5 / 67 / 343 | 1.58 / 816.7 / 69 / 414 | baseline incomplete |
-| ajmer-potato-golden | 1.28 / 933.3 / 69 / 310 | 1.56 / 733.3 / 63 / 399 | baseline incomplete |
-| ajmer-potato-night | 1.03 / 1116.5 / 68 / 306 | 1.28 / 966.7 / 79 / 422 | baseline incomplete |
-| ajmer-high-day | 0.41 / 2816.6 / 143 / 441 | 0.89 / 1183.3 / 121 / 557 | baseline incomplete |
-| ajmer-high-golden | 0.39 / 2799.9 / 137 / 376 | 0.91 / 1199.9 / 120 / 504 | baseline incomplete |
-| ajmer-high-night | 0.35 / 3199.8 / 130 / 363 | 0.79 / 1416.6 / 128 / 551 | baseline incomplete |
-| ajmer-ultra-day | 0.39 / 2899.9 / 176 / 413 | 0.72 / 1483.3 / 121 / 514 | baseline incomplete |
-| ajmer-ultra-golden | 0.38 / 3049.9 / 170 / 412 | 0.71 / 1483.2 / 120 / 519 | baseline incomplete |
-| ajmer-ultra-night | 0.3 / 4266.4 / 166 / 417 | 0.66 / 1600 / 127 / 530 | baseline incomplete |
-| rail-potato-day | 1.59 / 1183.3 / 47 / 259 | 1.29 / 933.3 / 54 / 383 | baseline incomplete |
-| rail-potato-golden | 1.66 / 700 / 46 / 330 | 1.47 / 749.9 / 60 / 376 | baseline incomplete |
-| rail-potato-night | 1.54 / 733.3 / 46 / 263 | 1.49 / 733.3 / 51 / 387 | baseline incomplete |
-| rail-high-day | 0.59 / 1833.3 / 75 / 290 | 0.92 / 1200 / 71 / 423 | baseline incomplete |
-| rail-high-golden | 0.58 / 1966.6 / 75 / 276 | 0.99 / 1133.2 / 73 / 435 | baseline incomplete |
-| rail-high-night | 0.57 / 1933.2 / 74 / 278 | 0.93 / 1166.6 / 70 / 438 | baseline incomplete |
-| rail-ultra-day | 0.62 / 1700 / 110 / 319 | 0.8 / 1566.5 / 77 / 443 | baseline incomplete |
-| rail-ultra-golden | 0.58 / 1933.2 / 109 / 323 | 0.85 / 1316.6 / 79 / 437 | baseline incomplete |
-| rail-ultra-night | 0.56 / 2000 / 110 / 316 | 0.82 / 1283.3 / 80 / 443 | baseline incomplete |
-| water-high-dawn | 0.51 / 2249.9 / 104 / 342 | 0.98 / 1133.3 / 102 / 506 | baseline incomplete |
-| water-high-golden | 0.52 / 2266.6 / 103 / 336 | 1.05 / 1016.5 / 94 / 500 | baseline incomplete |
-| water-high-night | 0.47 / 2466.5 / 106 / 342 | 1.13 / 1066.6 / 100 / 511 | baseline incomplete |
-| glass-high-day | 0.51 / 2083.2 / 91 / 346 | 0.99 / 1083.3 / 92 / 454 | baseline incomplete |
-| ground-high-day | 0.39 / 3099.9 / 134 / 367 | 0.87 / 1416.7 / 115 / 512 | baseline incomplete |
-| window-high-night | 0.29 / 3766.5 / 112 / 337 | 0.78 / 1366.7 / 129 / 537 | baseline incomplete |
-| pool-high-night | 0.34 / 3716.5 / 126 / 385 | 0.85 / 1399.9 / 121 / 548 | baseline incomplete |
-| market-high-night | 0.44 / 2749.9 / 140 / 440 | 0.67 / 1716.5 / 201 / 677 | baseline incomplete |
-| viaduct-high-golden | 0.76 / 1449.9 / 59 / 283 | 1.07 / 1316.6 / 65 / 422 | baseline incomplete |
-| science-high-night | 0.49 / 2316.7 / 135 / 392 | 1.03 / 1033.3 / 109 / 522 | baseline incomplete |
-| walled-low-day | 0.78 / 1416.7 / 117 / 392 | 1.25 / 933.3 / 85 / 506 | baseline incomplete |
-| bazaar-low-golden | 0.78 / 1449.9 / 149 / 500 | 0.95 / 1883.2 / 97 / 492 | baseline incomplete |
-| jal-low-night | 1.31 / 883.3 / 65 / 294 | 1.36 / 1100 / 71 / 385 | baseline incomplete |
-| nahargarh-low-day | 0.68 / 1749.9 / 141 / 517 | 1.28 / 883.3 / 86 / 468 | baseline incomplete |
-| ajmer-low-golden | 0.89 / 1249.9 / 81 / 304 | 1.36 / 800 / 90 / 438 | baseline incomplete |
-| rail-low-night | 1.33 / 833.3 / 52 / 277 | 1.38 / 849.9 / 63 / 365 | baseline incomplete |
+| walled-potato-day | 1.12 / 950 / 112 / 490 | 1.33 / 883.3 / 78 / 478 | baseline incomplete |
+| walled-potato-golden | 0.67 / 1816.6 / 106 / 376 | 1.55 / 700.1 / 74 / 460 | baseline incomplete |
+| walled-potato-night | 0.97 / 1116.5 / 139 / 515 | 1.59 / 683.3 / 82 / 461 | baseline incomplete |
+| walled-high-day | 0.46 / 2316.5 / 129 / 383 | 1.05 / 1249.9 / 144 / 583 | baseline incomplete |
+| walled-high-golden | 0.31 / 6849.7 / 126 / 397 | 1.02 / 1366.6 / 129 / 652 | baseline incomplete |
+| walled-high-night | 0.41 / 2649.8 / 131 / 382 | 0.87 / 1216.7 / 129 / 669 | baseline incomplete |
+| walled-ultra-day | 0.41 / 3099.8 / 174 / 446 | 0.67 / 1716.6 / 130 / 645 | baseline incomplete |
+| walled-ultra-golden | 0.48 / 2566.5 / 160 / 430 | 0.75 / 1633.2 / 130 / 615 | baseline incomplete |
+| walled-ultra-night | 0.36 / 3616.5 / 168 / 433 | 0.77 / 1400 / 131 / 559 | baseline incomplete |
+| bazaar-potato-day | 1.08 / 1049.9 / 166 / 509 | 0.98 / 1299.8 / 103 / 509 | baseline incomplete |
+| bazaar-potato-golden | 1.15 / 983.3 / 152 / 518 | 1.15 / 966.6 / 88 / 508 | baseline incomplete |
+| bazaar-potato-night | 0.8 / 1399.9 / 162 / 493 | 1.04 / 1100 / 86 / 484 | baseline incomplete |
+| bazaar-high-day | 0.6 / 1900 / 140 / 421 | 0.83 / 1533.2 / 174 / 696 | baseline incomplete |
+| bazaar-high-golden | 0.58 / 2033.2 / 130 / 417 | 0.62 / 1666.7 / 129 / 552 | baseline incomplete |
+| bazaar-high-night | 0.51 / 2150 / 97 / 380 | 0.7 / 1549.9 / 172 / 632 | baseline incomplete |
+| bazaar-ultra-day | 0.41 / 2583.3 / 177 / 442 | 0.63 / 1649.9 / 157 / 592 | baseline incomplete |
+| bazaar-ultra-golden | 0.44 / 2633.2 / 179 / 445 | 0.64 / 1750 / 154 / 636 | baseline incomplete |
+| bazaar-ultra-night | 0.41 / 2866.5 / 191 / 510 | 0.58 / 1999.9 / 155 / 522 | baseline incomplete |
+| jal-potato-day | 1.5 / 833.3 / 60 / 277 | 1.85 / 1066.6 / 64 / 369 | baseline incomplete |
+| jal-potato-golden | 1.63 / 750 / 59 / 286 | 1.59 / 733.3 / 58 / 367 | baseline incomplete |
+| jal-potato-night | 1.4 / 883.3 / 61 / 283 | 1.35 / 816.6 / 63 / 394 | baseline incomplete |
+| jal-high-day | 0.64 / 1749.9 / 87 / 330 | 1.01 / 1099.9 / 88 / 431 | baseline incomplete |
+| jal-high-golden | 0.65 / 1716.6 / 87 / 301 | 1.06 / 1233.3 / 84 / 446 | baseline incomplete |
+| jal-high-night | 0.5 / 2133.3 / 92 / 308 | 0.87 / 1949.9 / 89 / 486 | baseline incomplete |
+| jal-ultra-day | 0.59 / 1883.3 / 130 / 343 | 0.8 / 1366.7 / 82 / 448 | baseline incomplete |
+| jal-ultra-golden | 0.52 / 2383.3 / 133 / 347 | 0.74 / 2150 / 84 / 463 | baseline incomplete |
+| jal-ultra-night | 0.51 / 2449.9 / 125 / 342 | 0.75 / 1449.9 / 83 / 456 | baseline incomplete |
+| nahargarh-potato-day | 0.88 / 1249.9 / 98 / 375 | 1.41 / 833.3 / 86 / 466 | baseline incomplete |
+| nahargarh-potato-golden | 0.9 / 1233.3 / 115 / 460 | 1.4 / 1400 / 85 / 433 | baseline incomplete |
+| nahargarh-potato-night | 0.78 / 1400 / 150 / 471 | 1.36 / 949.9 / 71 / 435 | baseline incomplete |
+| nahargarh-high-day | 0.51 / 2583.2 / 129 / 397 | 0.8 / 1400 / 140 / 616 | baseline incomplete |
+| nahargarh-high-golden | 0.43 / 2916.6 / 139 / 403 | 0.8 / 1366.6 / 137 / 573 | baseline incomplete |
+| nahargarh-high-night | 0.39 / 2999.8 / 145 / 411 | 0.74 / 1433.3 / 140 / 574 | baseline incomplete |
+| nahargarh-ultra-day | 0.4 / 3449.9 / 180 / 445 | 0.75 / 1499.9 / 130 / 505 | baseline incomplete |
+| nahargarh-ultra-golden | 0.35 / 3049.8 / 187 / 456 | 0.7 / 1616.6 / 130 / 447 | baseline incomplete |
+| nahargarh-ultra-night | 0.36 / 3316.5 / 178 / 433 | 0.75 / 1466.6 / 142 / 533 | baseline incomplete |
+| ajmer-potato-day | 1.49 / 766.5 / 67 / 343 | 1.4 / 850 / 70 / 426 | baseline incomplete |
+| ajmer-potato-golden | 1.28 / 933.3 / 69 / 310 | 1.43 / 1533.3 / 66 / 400 | baseline incomplete |
+| ajmer-potato-night | 1.03 / 1116.5 / 68 / 306 | 1.45 / 783.3 / 74 / 412 | baseline incomplete |
+| ajmer-high-day | 0.41 / 2816.6 / 143 / 441 | 0.89 / 1166.7 / 123 / 510 | baseline incomplete |
+| ajmer-high-golden | 0.39 / 2799.9 / 137 / 376 | 0.86 / 1216.6 / 121 / 535 | baseline incomplete |
+| ajmer-high-night | 0.35 / 3199.8 / 130 / 363 | 0.83 / 1383.3 / 125 / 493 | baseline incomplete |
+| ajmer-ultra-day | 0.39 / 2899.9 / 176 / 413 | 0.72 / 1483.3 / 118 / 523 | baseline incomplete |
+| ajmer-ultra-golden | 0.38 / 3049.9 / 170 / 412 | 0.75 / 1383.3 / 123 / 523 | baseline incomplete |
+| ajmer-ultra-night | 0.3 / 4266.4 / 166 / 417 | 0.64 / 1649.9 / 120 / 507 | baseline incomplete |
+| rail-potato-day | 1.59 / 1183.3 / 47 / 259 | 1.37 / 833.3 / 52 / 368 | baseline incomplete |
+| rail-potato-golden | 1.66 / 700 / 46 / 330 | 1.3 / 833.3 / 52 / 379 | baseline incomplete |
+| rail-potato-night | 1.54 / 733.3 / 46 / 263 | 1.43 / 783.3 / 52 / 361 | baseline incomplete |
+| rail-high-day | 0.59 / 1833.3 / 75 / 290 | 0.83 / 1300 / 74 / 447 | baseline incomplete |
+| rail-high-golden | 0.58 / 1966.6 / 75 / 276 | 0.83 / 1366.6 / 84 / 437 | baseline incomplete |
+| rail-high-night | 0.57 / 1933.2 / 74 / 278 | 0.87 / 1283.3 / 74 / 450 | baseline incomplete |
+| rail-ultra-day | 0.62 / 1700 / 110 / 319 | 0.71 / 1533.3 / 76 / 430 | baseline incomplete |
+| rail-ultra-golden | 0.58 / 1933.2 / 109 / 323 | 0.65 / 1583.3 / 73 / 437 | baseline incomplete |
+| rail-ultra-night | 0.56 / 2000 / 110 / 316 | 0.68 / 1750 / 75 / 438 | baseline incomplete |
+| water-high-dawn | 0.51 / 2249.9 / 104 / 342 | 0.87 / 1250 / 98 / 493 | baseline incomplete |
+| water-high-golden | 0.52 / 2266.6 / 103 / 336 | 0.93 / 1250 / 103 / 487 | baseline incomplete |
+| water-high-night | 0.47 / 2466.5 / 106 / 342 | 0.91 / 1183.2 / 98 / 500 | baseline incomplete |
+| glass-high-day | 0.51 / 2083.2 / 91 / 346 | 0.8 / 1299.9 / 91 / 449 | baseline incomplete |
+| ground-high-day | 0.39 / 3099.9 / 134 / 367 | 0.86 / 1233.4 / 124 / 478 | baseline incomplete |
+| window-high-night | 0.29 / 3766.5 / 112 / 337 | 0.66 / 1666.6 / 123 / 516 | baseline incomplete |
+| pool-high-night | 0.34 / 3716.5 / 126 / 385 | 0.71 / 1483.2 / 122 / 514 | baseline incomplete |
+| market-high-night | 0.44 / 2749.9 / 140 / 440 | 0.55 / 2083.2 / 165 / 485 | baseline incomplete |
+| viaduct-high-golden | 0.76 / 1449.9 / 59 / 283 | 1.04 / 1316.6 / 66 / 416 | baseline incomplete |
+| science-high-night | 0.49 / 2316.7 / 135 / 392 | 0.82 / 1399.9 / 109 / 492 | baseline incomplete |
+| walled-low-day | 0.78 / 1416.7 / 117 / 392 | 1.2 / 916.6 / 88 / 477 | baseline incomplete |
+| bazaar-low-golden | 0.78 / 1449.9 / 149 / 500 | 0.97 / 1100 / 105 / 507 | baseline incomplete |
+| jal-low-night | 1.31 / 883.3 / 65 / 294 | 1.4 / 1333.2 / 66 / 398 | baseline incomplete |
+| nahargarh-low-day | 0.68 / 1749.9 / 141 / 517 | 1.13 / 983.3 / 91 / 511 | baseline incomplete |
+| ajmer-low-golden | 0.89 / 1249.9 / 81 / 304 | 1.17 / 966.6 / 94 / 454 | baseline incomplete |
+| rail-low-night | 1.33 / 833.3 / 52 / 277 | 1.12 / 966.6 / 62 / 415 | baseline incomplete |
 
 Heap and renderer PSS are in MiB and overlap. 0 settled pairs, 0 slower.
 
-
 ## Candidate verification
 
-TypeScript exited 0. The [production build](../../research/qa/plan3/runs/build17) succeeded. [Node tests](../../research/qa/plan3/runs/unit17) passed 14/14. [SwiftShader smoke](../../research/qa/plan3/runs/smoke17) passed 12/12. The Rust and bake figures below are from the previous core verification. Later changes were on the rendering and QA side.
+TypeScript exited 0. The [production build](../../research/qa/plan3/runs/build19) succeeded. [Node tests](../../research/qa/plan3/runs/unit19) passed 15/15. The [first](../../research/qa/plan3/runs/smoke18) and [reduced dome](../../research/qa/plan3/runs/smoke19) smoke runs passed all 12 scenes each. Smoke ran alongside other tests and only establishes loading and shader compatibility. The preceding ObjectLab comparison covered the material changes. These latest edits affect world placement rendering and LOD selection only.
 
 ```text
 {
-  distinct: 460,
-  target: 'final',
+  distinct: 593,
+  target: 'candidate19',
+  repeated: 3,
   reviewed: 64,
   missing: 0,
-  passed: 40,
-  passRate: 62.5,
+  passed: 61,
+  passRate: 95.3125,
   nightReviewed: 23,
   waterReviewed: 12,
   nightFails: 0,
@@ -300,7 +328,9 @@ TypeScript exited 0. The [production build](../../research/qa/plan3/runs/build17
 }
 ```
 
-## Core verification
+The [final Rust check](../../research/qa/plan3/runs/rust19) passed formatting, Clippy and 18 tests. [Parity](../../research/qa/plan3/runs/parity19) passed all three mesh levels and the full placement set. The [full bake](../../research/qa/plan3/runs/bake19) took 8.461 s with a compiled release binary. The [repository build](../../research/qa/plan3/runs/build19repo) succeeded again after regeneration.
+
+## Earlier core verification
 
 TypeScript exited 0 with no diagnostics. The production build generated all five static pages. Rust formatting, Clippy with warnings denied, 18 Rust tests and 12 Node tests passed. The [run logs](../../research/qa/plan3/runs/) include build14, rust14, unit14, parity14, bench14 and smoke14. The 512 px SwiftShader smoke test completed 12 scenes. Benchmark medians below use nine timed iterations with the residency calculation enabled while smoke was running.
 

@@ -1,0 +1,83 @@
+
+> jaipur-wednesday@0.19.0 rust:check
+> cargo fmt --manifest-path rust/Cargo.toml --all --check && cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets --locked -- -D warnings && cargo test --manifest-path rust/Cargo.toml --workspace --locked
+
+    Finished `dev` profile [unoptimized] target(s) in 0.13s
+    Finished `test` profile [unoptimized] target(s) in 0.07s
+     Running unittests src/main.rs (/workspace/work/target/debug/build/jw-bake/ef556eea99bf58a4/out/jw_bake-ef556eea99bf58a4)
+
+running 3 tests
+test texture::tests::bc7_mip_tail ... ok
+test texture::tests::normal_tiles_use_linear_transfer ... ok
+test bc7::tests::anchors_all_lengths ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/workspace/work/target/debug/build/jw-chunk/096086c89a912463/out/jw_chunk-096086c89a912463)
+
+running 6 tests
+test mesh::tests::offsets_and_index_validation ... ok
+test tests::expand_layout_and_short_input ... ok
+test visibility::tests::lod_switches_without_visibility_churn ... ok
+test visibility::tests::visibility_deltas_survive_camera_motion_and_recycling ... ok
+test weather::tests::weather_is_periodic_and_has_contrast ... ok
+test visibility::tests::blocks_preserve_ids_across_turns_teleports_and_bias_changes ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/lib.rs (/workspace/work/target/debug/build/jw-fmt/7da2a45fd7c474bc/out/jw_fmt-7da2a45fd7c474bc)
+
+running 2 tests
+test tests::never_accept_short_or_extra_data ... ok
+test tests::corruption_and_version_skew_fail_closed ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/workspace/work/target/debug/build/jw-geo/be191f71f7d7e3c4/out/jw_geo-be191f71f7d7e3c4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/parity.rs (/workspace/work/target/debug/build/jw-geo/67ecf0e629af082c/out/parity-67ecf0e629af082c)
+
+running 2 tests
+test reject_unknown_and_unbounded_ops ... ok
+test typescript_vectors ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/workspace/work/target/debug/build/jw-height/243f819321820759/out/jw_height-243f819321820759)
+
+running 5 tests
+test terrain::tests::roads_bridge_short_joints_without_shifting_kerbs ... ok
+test terrain::tests::rotated_boundary_and_order_independence ... ok
+test tests::corners_triangles_and_ray ... ok
+test tests::rejects_bad_dimensions ... ok
+test terrain::tests::mesh_vertices_match_ground_with_lift ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests jw_chunk
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests jw_fmt
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests jw_geo
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests jw_height
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
