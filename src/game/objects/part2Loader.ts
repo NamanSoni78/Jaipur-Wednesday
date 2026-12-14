@@ -500,10 +500,14 @@ function residentGroups(chunk: BakedChunkResult, minimum: number) {
 // Rail combines multiple materials into a single blurred slab in LOD1.
 const palaceBay = /^handmade_z08\.jalmahal\.(facade|corner|bangaldar)\./;
 // Reduced chhatri recipes omit the columns between the plinth and dome.
-const pavilion = /^heritage\.chhatri\.(dome|rooftop\.)/;
+const pavilion = /^heritage\.chhatri\.rooftop\./;
+// The four freestanding dome recipes restore simple square posts in LOD2.
+// Their LOD1 floating canopy is unusable even as a transition mesh.
+const columnDome = /^heritage\.chhatri\.dome[48]\.[ab]$/;
 function catalogLod(recipe: RenderRecipe, requested: Lod, ring: Part2Ring): Lod {
   const id = recipe.id;
   if (ring === 1 && pavilion.test(id)) return 0;
+  if (requested === 1 && columnDome.test(id)) return 2;
   // Some reduced shells drop every pane. Supply the original only to
   // close instances and let the visibility kernel switch back at distance.
   if (ring === 1 && requested === 1 && recipe.tags?.includes("building") &&
@@ -886,30 +890,33 @@ export class Part2Loader {
           }
         if (missing.size) {
           try {
-            const normal: PackedRecipe[] = [], full: PackedRecipe[] = [];
-            for (const r of missing.values()) {
-              (catalogLod(r, lod, ring) === lod ? normal : full).push(r);
+            // Keep the cache key and the fetched mesh at the same level,
+            // including substitutions in either direction.
+            const levels: PackedRecipe[][] = [[], [], []];
+            for (const r of missing.values()) levels[catalogLod(r, lod, ring)].push(r);
+            const city = this.packed;
+            const pages = await Promise.all(levels.map((list, level) =>
+              list.length ? city.meshes(list, level as Lod) : undefined,
+            ));
+            for (const page of pages) if (page) {
+              for (const [key, mesh] of page) delivered.set(key, mesh);
             }
-            const [regular, detailed] = await Promise.all([
-              this.packed.meshes(normal, lod),
-              full.length ? this.packed.meshes(full, 0) : undefined,
-            ]);
-            delivered = regular;
-            if (detailed) for (const [key, mesh] of detailed) delivered.set(key, mesh);
             if (lod < 2 && !this.disposed && parent.parent) {
               // Skip additional buffers for already tiny meshes. Store just
               // one instance transform and swap geometry IDs on LOD changes.
               const complex: PackedRecipe[] = [];
               for (const [id, buckets] of delivered) {
                 const r = missing.get(id)!;
-                if ((ring === 1 && pavilion.test(id)) || palaceBay.test(id) || (catalogLod(r, lod, ring) !== lod && !r.tags?.includes("building"))) continue;
+                const selected = catalogLod(r, lod, ring);
+                if (selected === 2 || (ring === 1 && pavilion.test(id)) || palaceBay.test(id) ||
+                    (selected !== lod && !r.tags?.includes("building"))) continue;
                 if (r.category !== "roads" && BUCKETS.some((b) => (buckets[b]?.index?.count ?? 0) > 126)) {
                   complex.push(r);
                 }
               }
               if (complex.length) {
                 [mid, far] = await Promise.all([
-                  this.packed.meshes(complex.filter(r => catalogLod(r, lod, ring) === 0), 1),
+                  this.packed.meshes(complex.filter(r => !columnDome.test(r.id) && catalogLod(r, lod, ring) === 0), 1),
                   this.packed.meshes(complex, 2),
                 ]);
               }
@@ -1076,7 +1083,10 @@ export class Part2Loader {
             if (recipe) {
               const geo = this.prepareGeo(recipe, catalogLod(recipe, job.lod, job.ring), job.delivered.get(recipe.id));
               if (job.mid?.has(recipe.id) || job.far?.has(recipe.id)) {
-                geo.lower = [job.mid?.get(recipe.id), job.far?.get(recipe.id)];
+                const distant = job.far?.get(recipe.id);
+                geo.lower = columnDome.test(recipe.id)
+                  ? [distant, undefined]
+                  : [job.mid?.get(recipe.id), distant];
                 // Every LOD shares the BatchedMesh vertex layout.
                 for (const level of geo.lower) if (level) {
                   for (const g of Object.values(level)) if (g && !g.hasAttribute("aPane")) {
