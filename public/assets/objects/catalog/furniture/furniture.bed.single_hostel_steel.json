@@ -19,44 +19,37 @@
   "materials": [
     {
       "tex": "furniture/almirah_steel_worn_a",
-      "color": "#5c6670",
-      "roughness": 0.5,
-      "metalness": 0.72
+      "color": "#8093a4",
+      "roughness": 0.4,
+      "metalness": 0.38
     },
     {
-      "tex": "furniture/plywood_laminate_a",
-      "color": "#b08e62",
+      "tex": "furniture/teak_polished_a",
+      "color": "#d4ad7a",
       "roughness": 0.68,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "hostel_grey",
+      "name": "Hostel Slate",
       "partColors": [
-        "#5c6670",
-        "#b08e62"
+        "#8093a4",
+        "#d4ad7a"
       ]
     },
     {
-      "name": "hostel_blue",
+      "name": "Institutional Grey",
       "partColors": [
-        "#3f5872",
-        "#a8875d"
+        "#929ca6",
+        "#cfa472"
       ]
     },
     {
-      "name": "chipped_olive",
+      "name": "Olive Enamel",
       "partColors": [
-        "#525c48",
-        "#b29064"
-      ]
-    },
-    {
-      "name": "rust_brown",
-      "partColors": [
-        "#5e4036",
-        "#a28056"
+        "#7e907a",
+        "#d2a876"
       ]
     }
   ],
@@ -250,120 +243,94 @@
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.04,
-        0.84,
-        0.04
+        0.019,
+        0.019,
+        0.84
       ],
       "pos": [
         -0.45,
         0.42,
         -0.96
       ],
+      "seg": 4,
       "mat": 0,
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.04,
-        0.56,
-        0.04
-      ],
-      "pos": [
-        -0.45,
-        0.28,
-        0.96
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.92,
-        0.04,
-        0.04
-      ],
-      "pos": [
-        0.0,
-        0.82,
-        -0.96
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.92,
-        0.04,
-        0.04
-      ],
-      "pos": [
-        0.0,
-        0.54,
-        0.96
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.92,
-        0.05,
+        0.032,
+        0.048,
         1.92
       ],
       "pos": [
-        0.0,
+        -0.45,
         0.36,
         0.0
       ],
-      "mat": 1
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.88,
+        0.02,
+        1.88
+      ],
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          3.0
+        ]
+      }
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.94,
-        0.84,
-        0.05
+        0.019,
+        0.019,
+        0.84
       ],
       "pos": [
-        0.0,
+        -0.45,
         0.42,
         -0.96
       ],
-      "mat": 0
+      "seg": 4,
+      "mat": 0,
+      "mirror": "x",
+      "capped": false
     },
     {
       "op": "box",
       "size": [
-        0.94,
-        0.56,
-        0.05
+        0.88,
+        0.02,
+        1.88
       ],
       "pos": [
         0.0,
-        0.28,
-        0.96
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.92,
-        0.06,
-        1.92
-      ],
-      "pos": [
-        0.0,
-        0.36,
+        0.37,
         0.0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          3.0
+        ]
+      }
     }
   ],
   "notes": "Standard Indian college hostel / PG steel-frame single bed (3x6.25 ft) with welded vertical headboard bars and plywood board deck."

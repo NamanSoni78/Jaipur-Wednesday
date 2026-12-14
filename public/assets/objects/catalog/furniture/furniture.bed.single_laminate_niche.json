@@ -18,55 +18,47 @@
   ],
   "materials": [
     {
-      "tex": "furniture/plywood_laminate_a",
-      "color": "#6e503a",
+      "tex": "furniture/teak_polished_a",
+      "color": "#c89668",
       "roughness": 0.44,
       "metalness": 0.0
     },
     {
       "tex": "furniture/plywood_laminate_a",
-      "color": "#ded2be",
+      "color": "#efe4d2",
       "roughness": 0.46,
       "metalness": 0.0
     },
     {
       "tex": "samples/fabric_weave_a",
-      "color": "#e4ded2",
+      "color": "#f4ede2",
       "roughness": 0.94,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "walnut_ivory",
+      "name": "Warm Walnut",
       "partColors": [
-        "#6e503a",
-        "#ded2be",
-        "#e4ded2"
+        "#c89668",
+        "#efe4d2",
+        "#f4ede2"
       ]
     },
     {
-      "name": "oak_white",
+      "name": "Honey Oak",
       "partColors": [
-        "#9c764e",
-        "#ebe6dc",
-        "#dfd8cc"
+        "#deb888",
+        "#f4ece0",
+        "#f0e8da"
       ]
     },
     {
-      "name": "wenge_beige",
+      "name": "Teak & Ivory",
       "partColors": [
-        "#463226",
-        "#d2c6b2",
-        "#e2dcd0"
-      ]
-    },
-    {
-      "name": "grey_slate",
-      "partColors": [
-        "#5e6268",
-        "#d4d6d8",
-        "#e4e6e8"
+        "#b88254",
+        "#ede2d0",
+        "#ebe4d6"
       ]
     }
   ],
@@ -215,27 +207,19 @@
         0.17,
         0.08
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.96,
-        0.18
-      ],
-      "pos": [
-        0.0,
-        0.48,
-        -0.96
-      ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         0.92,
-        0.15,
+        0.14,
         1.88
       ],
       "pos": [
@@ -243,7 +227,13 @@
         0.41,
         0.08
       ],
-      "mat": 2
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     }
   ],
   "lod2": [
@@ -259,27 +249,19 @@
         0.17,
         0.08
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.96,
-        0.18
-      ],
-      "pos": [
-        0.0,
-        0.48,
-        -0.96
-      ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         0.92,
-        0.15,
+        0.14,
         1.88
       ],
       "pos": [
@@ -287,7 +269,13 @@
         0.41,
         0.08
       ],
-      "mat": 2
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     }
   ],
   "notes": "Modern engineered-wood single bed with recessed open headboard phone/book niche and box-storage base."

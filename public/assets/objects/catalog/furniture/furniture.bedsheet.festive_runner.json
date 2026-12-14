@@ -18,45 +18,46 @@
   ],
   "materials": [
     {
-      "tex": "furniture/velvet_upholstery_a",
-      "color": "#8c222e",
-      "roughness": 0.85,
-      "metalness": 0.0
+      "color": "#c83244",
+      "metalness": 0.0,
+      "roughness": 0.72,
+      "tex": "furniture/upholstery_woven_a"
     },
     {
-      "tex": "furniture/brass_aged_a",
-      "color": "#d8b252",
-      "roughness": 0.4,
-      "metalness": 0.55
+      "color": "#ecc258",
+      "metalness": 0.45,
+      "roughness": 0.34
+    },
+    {
+      "color": "#e06c38",
+      "metalness": 0.0,
+      "roughness": 0.78,
+      "tex": "furniture/cushion_quilted_a"
     }
   ],
   "variants": [
     {
-      "name": "royal_maroon_gold",
+      "name": "Jaipur Crimson Zari",
       "partColors": [
-        "#8c222e",
-        "#d8b252"
+        "#c83244",
+        "#ecc258",
+        "#e06c38"
       ]
     },
     {
-      "name": "peacock_teal_gold",
+      "name": "Royal Marigold",
       "partColors": [
-        "#245e68",
-        "#d8b252"
+        "#d88828",
+        "#f0cc66",
+        "#b83244"
       ]
     },
     {
-      "name": "marigold_gold",
+      "name": "Peacock Teal Zari",
       "partColors": [
-        "#c87e28",
-        "#e2be60"
-      ]
-    },
-    {
-      "name": "emerald_gold",
-      "partColors": [
-        "#245a44",
-        "#d8b252"
+        "#2c828c",
+        "#ecc258",
+        "#c84452"
       ]
     }
   ],
@@ -64,102 +65,124 @@
     {
       "op": "box",
       "size": [
-        1.58,
-        0.02,
-        0.54
+        1.56,
+        0.025,
+        0.52
       ],
       "pos": [
-        0.0,
-        0.268,
-        0.0
+        0,
+        0.265,
+        0
       ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          3.0,
-          1.0
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.02,
-        0.26,
-        0.54
-      ],
-      "pos": [
-        -0.8,
-        0.13,
-        0.0
-      ],
-      "mat": 0,
-      "rot": [
-        0.0,
-        0.0,
-        -5.0
-      ],
-      "mirror": "x",
-      "uv": {
-        "scale": [
-          0.6,
-          1.0
-        ]
-      }
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         1.58,
-        0.024,
-        0.032
+        0.028,
+        0.055
       ],
       "pos": [
-        0.0,
-        0.268,
-        -0.255
+        0,
+        0.266,
+        0.21
       ],
-      "mat": 1,
-      "mirror": "z"
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.024,
-        0.26,
-        0.032
+        1.58,
+        0.028,
+        0.055
       ],
       "pos": [
-        -0.8,
-        0.13,
-        -0.255
+        0,
+        0.266,
+        -0.21
       ],
-      "mat": 1,
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.028,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.267,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.24,
+        0.52
+      ],
+      "pos": [
+        0.79,
+        0.145,
+        0
+      ],
       "rot": [
-        0.0,
-        0.0,
-        -5.0
+        0,
+        0,
+        0.12
       ],
+      "mat": 0,
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.024,
-        0.26,
-        0.032
+        0.034,
+        0.05,
+        0.53
       ],
       "pos": [
-        -0.8,
-        0.13,
-        0.255
+        0.805,
+        0.04,
+        0
       ],
       "mat": 1,
-      "rot": [
-        0.0,
-        0.0,
-        -5.0
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.028,
+        0.05
       ],
+      "pos": [
+        0.81,
+        0.025,
+        0.23
+      ],
+      "seg": 6,
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.028,
+        0.05
+      ],
+      "pos": [
+        0.81,
+        0.025,
+        -0.23
+      ],
+      "seg": 6,
+      "mat": 1,
       "mirror": "x"
     }
   ],
@@ -167,28 +190,75 @@
     {
       "op": "box",
       "size": [
-        1.58,
-        0.024,
-        0.54
+        1.56,
+        0.025,
+        0.52
       ],
       "pos": [
-        0.0,
-        0.268,
-        0.0
+        0,
+        0.265,
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.024,
-        0.26,
-        0.54
+        1.58,
+        0.028,
+        0.055
       ],
       "pos": [
-        -0.8,
-        0.13,
-        0.0
+        0,
+        0.266,
+        0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.58,
+        0.028,
+        0.055
+      ],
+      "pos": [
+        0,
+        0.266,
+        -0.21
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.028,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.267,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        0.24,
+        0.52
+      ],
+      "pos": [
+        0.79,
+        0.145,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        0.12
       ],
       "mat": 0,
       "mirror": "x"
@@ -198,16 +268,30 @@
     {
       "op": "box",
       "size": [
-        1.62,
-        0.27,
-        0.54
+        1.56,
+        0.025,
+        0.52
       ],
       "pos": [
-        0.0,
-        0.135,
-        0.0
+        0,
+        0.265,
+        0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.3,
+        0.028,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.267,
+        0
+      ],
+      "mat": 2
     }
   ],
   "notes": "Boutique heritage hotel / festive bedroom velvet bed runner scarf with gold embroidered borders draped across the foot of a double bed."

@@ -18,44 +18,37 @@
   "materials": [
     {
       "tex": "furniture/almirah_steel_worn_a",
-      "color": "#4e5862",
-      "roughness": 0.5,
-      "metalness": 0.74
+      "color": "#8093a4",
+      "roughness": 0.4,
+      "metalness": 0.38
     },
     {
-      "tex": "furniture/plywood_laminate_a",
-      "color": "#b08e62",
+      "tex": "furniture/teak_polished_a",
+      "color": "#d4ad7a",
       "roughness": 0.68,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "hostel_grey",
+      "name": "Hostel Slate",
       "partColors": [
-        "#4e5862",
-        "#b08e62"
+        "#8093a4",
+        "#d4ad7a"
       ]
     },
     {
-      "name": "hostel_navy",
+      "name": "Warm Grey",
       "partColors": [
-        "#32455c",
-        "#a8875d"
+        "#949ea8",
+        "#cfa472"
       ]
     },
     {
-      "name": "olive_dorm",
+      "name": "Sage Enamel",
       "partColors": [
-        "#4c5642",
-        "#b08e62"
-      ]
-    },
-    {
-      "name": "black_iron",
-      "partColors": [
-        "#2c2e32",
-        "#a88860"
+        "#7a9286",
+        "#d2a876"
       ]
     }
   ],
@@ -411,31 +404,32 @@
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.04,
-        1.76,
-        0.04
+        0.02,
+        0.02,
+        1.76
       ],
       "pos": [
         -0.46,
         0.88,
         -0.96
       ],
+      "seg": 4,
       "mat": 0,
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.04,
-        1.76,
-        0.04
+        0.035,
+        0.05,
+        1.92
       ],
       "pos": [
         -0.46,
-        0.88,
-        0.96
+        0.36,
+        0.0
       ],
       "mat": 0,
       "mirror": "x"
@@ -443,118 +437,116 @@
     {
       "op": "box",
       "size": [
-        0.92,
-        0.05,
-        1.92
+        0.88,
+        0.02,
+        1.88
       ],
       "pos": [
         0.0,
-        0.36,
+        0.37,
         0.0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          3.0
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        0.92,
+        0.035,
         0.05,
         1.92
       ],
       "pos": [
-        0.0,
+        -0.46,
         1.32,
         0.0
       ],
-      "mat": 1
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.92,
-        0.04,
-        1.92
+        0.88,
+        0.02,
+        1.88
       ],
       "pos": [
         0.0,
-        1.66,
+        1.33,
         0.0
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.04,
-        1.4,
-        0.4
-      ],
-      "pos": [
-        0.48,
-        0.7,
-        0.67
-      ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          3.0
+        ]
+      }
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.045,
-        1.76,
-        0.045
+        0.02,
+        0.02,
+        1.76
       ],
       "pos": [
         -0.46,
         0.88,
         -0.96
       ],
+      "seg": 4,
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "capped": false
     },
     {
       "op": "box",
       "size": [
-        0.045,
-        1.76,
-        0.045
-      ],
-      "pos": [
-        -0.46,
         0.88,
-        0.96
+        0.02,
+        1.88
       ],
-      "mat": 0,
-      "mirror": "x"
+      "pos": [
+        0.0,
+        0.37,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          3.0
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        0.92,
-        0.06,
-        1.92
+        0.88,
+        0.02,
+        1.88
       ],
       "pos": [
         0.0,
-        0.36,
+        1.33,
         0.0
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.92,
-        0.06,
-        1.92
-      ],
-      "pos": [
-        0.0,
-        1.32,
-        0.0
-      ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          3.0
+        ]
+      }
     }
   ],
   "notes": "Indian college hostel / PG tubular steel 2-tier bunk bed (1.02x1.78x2.00m) with welded side ladder, top guardrails, and twin plywood mattress boards."

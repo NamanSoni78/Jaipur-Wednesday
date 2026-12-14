@@ -19,13 +19,13 @@
   "materials": [
     {
       "tex": "furniture/almirah_steel_a",
-      "color": "#363b40",
-      "roughness": 0.45,
-      "metalness": 0.78
+      "color": "#7a8c9c",
+      "roughness": 0.4,
+      "metalness": 0.38
     },
     {
-      "tex": "furniture/plywood_laminate_a",
-      "color": "#a87e52",
+      "tex": "furniture/teak_polished_a",
+      "color": "#cf9e6c",
       "roughness": 0.46,
       "metalness": 0.0
     },
@@ -52,8 +52,8 @@
     {
       "name": "matte_black_oak",
       "partColors": [
-        "#363b40",
-        "#a87e52",
+        "#7a8c9c",
+        "#cf9e6c",
         "#dad4c6",
         null,
         null
@@ -62,8 +62,8 @@
     {
       "name": "white_steel_walnut",
       "partColors": [
-        "#d6d8da",
-        "#6c4b34",
+        "#7a8c9c",
+        "#cf9e6c",
         "#d0d8e0",
         null,
         null
@@ -72,8 +72,8 @@
     {
       "name": "slate_grey_teak",
       "partColors": [
-        "#545c64",
-        "#96683c",
+        "#7a8c9c",
+        "#cf9e6c",
         "#dfd6c4",
         null,
         null
@@ -501,54 +501,46 @@
   ],
   "lod1": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.045,
-        1.84,
-        0.045
+        0.022,
+        0.022,
+        1.84
       ],
       "pos": [
         -0.48,
         0.92,
         -0.97
       ],
+      "seg": 4,
       "mat": 0,
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.045,
-        1.84,
-        0.045
-      ],
-      "pos": [
-        -0.48,
-        0.92,
-        0.97
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.92,
-        0.18,
-        1.92
+        0.9,
+        0.13,
+        1.88
       ],
       "pos": [
         0.0,
-        1.48,
+        1.5,
         0.0
       ],
-      "mat": 2
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         0.62,
-        0.04,
+        0.035,
         1.88
       ],
       "pos": [
@@ -556,95 +548,80 @@
         0.74,
         0.0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1.5,
+          3.0
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        0.24,
-        0.03,
-        1.86
+        0.2,
+        0.22,
+        0.52
       ],
       "pos": [
         -0.36,
-        1.08,
-        0.0
+        1.2,
+        -0.45
       ],
-      "mat": 1
+      "mat": 3
     },
     {
       "op": "box",
       "size": [
-        0.04,
-        1.5,
-        0.38
+        0.2,
+        0.2,
+        0.44
       ],
       "pos": [
-        0.5,
-        0.75,
-        0.7
+        -0.36,
+        1.19,
+        0.22
       ],
-      "mat": 0
+      "mat": 4
     }
   ],
   "lod2": [
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.05,
-        1.84,
-        0.05
+        0.022,
+        0.022,
+        1.84
       ],
       "pos": [
         -0.48,
         0.92,
         -0.97
       ],
+      "seg": 4,
       "mat": 0,
-      "mirror": "x"
+      "mirror": "x",
+      "capped": false
     },
     {
       "op": "box",
       "size": [
-        0.05,
-        1.84,
-        0.05
-      ],
-      "pos": [
-        -0.48,
-        0.92,
-        0.97
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.94,
-        0.2,
-        1.92
-      ],
-      "pos": [
-        0.0,
-        1.48,
-        0.0
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.62,
-        0.05,
+        0.9,
+        0.13,
         1.88
       ],
       "pos": [
-        -0.17,
-        0.74,
+        0.0,
+        1.5,
         0.0
       ],
-      "mat": 1
+      "mat": 2,
+      "uv": {
+        "scale": [
+          1.5,
+          2.5
+        ]
+      }
     }
   ],
   "notes": "Compact student room / Jaipur coaching-hub loft bunk bed with elevated single sleeping deck, full-length laminate study desk underneath, and overhead textbook shelf."

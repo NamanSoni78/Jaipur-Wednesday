@@ -18,45 +18,38 @@
   ],
   "materials": [
     {
-      "tex": "furniture/cotton_blockprint_a",
-      "color": "#526e88",
+      "tex": "furniture/upholstery_woven_a",
+      "color": "#7b9ab8",
       "roughness": 0.93,
       "metalness": 0.0
     },
     {
       "tex": "samples/fabric_weave_a",
-      "color": "#3a4f66",
+      "color": "#e8dfd0",
       "roughness": 0.94,
       "metalness": 0.0
     }
   ],
   "variants": [
     {
-      "name": "indigo_trifold",
+      "name": "Jaipur Indigo",
       "partColors": [
-        "#526e88",
-        "#3a4f66"
+        "#7b9ab8",
+        "#e8dfd0"
       ]
     },
     {
-      "name": "maroon_trifold",
+      "name": "Terracotta Weave",
       "partColors": [
-        "#943c40",
-        "#6e2a2e"
+        "#c87a5e",
+        "#f0e6d6"
       ]
     },
     {
-      "name": "mustard_trifold",
+      "name": "Sage Cotton",
       "partColors": [
-        "#c28e3a",
-        "#966a28"
-      ]
-    },
-    {
-      "name": "olive_trifold",
-      "partColors": [
-        "#5e7252",
-        "#46563c"
+        "#84a68e",
+        "#ece4d6"
       ]
     }
   ],
@@ -163,7 +156,13 @@
         0.05,
         -0.63
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.5
+        ]
+      }
     },
     {
       "op": "box",
@@ -177,7 +176,13 @@
         0.05,
         0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.5
+        ]
+      }
     },
     {
       "op": "box",
@@ -191,7 +196,13 @@
         0.05,
         0.63
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.5
+        ]
+      }
     }
   ],
   "lod2": [
@@ -200,14 +211,60 @@
       "size": [
         0.9,
         0.1,
-        1.88
+        0.61
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        -0.63
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.61
       ],
       "pos": [
         0.0,
         0.05,
         0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
+        0.1,
+        0.61
+      ],
+      "pos": [
+        0.0,
+        0.05,
+        0.63
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          1.5
+        ]
+      }
     }
   ],
   "notes": "Unfolded 3-section Indian guest foam mattress laid flat on a bedroom or living-room floor (0.92x0.11x1.90m)."

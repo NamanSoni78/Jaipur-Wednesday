@@ -19,44 +19,37 @@
   "materials": [
     {
       "tex": "furniture/velvet_upholstery_a",
-      "color": "#7e1f2c",
-      "roughness": 0.84,
+      "color": "#b83654",
+      "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "furniture/brass_aged_a",
-      "color": "#d8b252",
+      "color": "#ecc45a",
       "roughness": 0.42,
-      "metalness": 0.55
+      "metalness": 0.45
     }
   ],
   "variants": [
     {
-      "name": "bridal_maroon_gota",
+      "name": "Jaipur Magenta",
       "partColors": [
-        "#7e1f2c",
-        "#d8b252"
+        "#b83654",
+        "#ecc45a"
       ]
     },
     {
-      "name": "royal_emerald_gota",
+      "name": "Royal Crimson",
       "partColors": [
-        "#1f5242",
-        "#d8b252"
+        "#c4383e",
+        "#eed068"
       ]
     },
     {
-      "name": "peacock_navy_gota",
+      "name": "Peacock Blue",
       "partColors": [
-        "#1e3b5c",
-        "#d8b252"
-      ]
-    },
-    {
-      "name": "rani_pink_gota",
-      "partColors": [
-        "#a22858",
-        "#deb85c"
+        "#387898",
+        "#ecc45a"
       ]
     }
   ],
@@ -175,29 +168,109 @@
       "op": "box",
       "size": [
         0.56,
-        0.075,
+        0.066,
         0.42
       ],
       "pos": [
         0.0,
-        0.0375,
+        0.033,
         0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         0.54,
-        0.075,
+        0.066,
         0.4
       ],
       "pos": [
         0.0,
-        0.1125,
+        0.104,
         0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.018,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        0.144,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.036,
+        0.036,
+        0.55
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        0.2
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.565,
+        0.014,
+        0.425
+      ],
+      "pos": [
+        0.0,
+        0.068,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.545,
+        0.01,
+        0.405
+      ],
+      "pos": [
+        0.0,
+        0.136,
+        0.0
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
@@ -205,15 +278,41 @@
       "op": "box",
       "size": [
         0.56,
-        0.15,
+        0.066,
         0.42
       ],
       "pos": [
         0.0,
-        0.075,
+        0.033,
         0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.54,
+        0.066,
+        0.4
+      ],
+      "pos": [
+        0.0,
+        0.104,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.5
+        ]
+      }
     }
   ],
   "notes": "Plush Rajasthani wedding / festive velvet razai folded neatly with shimmering gold gota-patti border trim."
