@@ -240,3 +240,7 @@ c11_9 17862 placements 262 recipes meshAndChunk median ms wall { js: 52.606, was
 c12_15 8471 placements 1338 recipes meshAndChunk median ms wall { js: 141.044, wasm: 11.427, speedup: 12.343 } CPU { js: 102.632, wasm: 9.88, speedup: 10.388 }
 SMOKE TEST: ALL PASS
 ```
+
+## Follow-up on low detail and road materials
+
+The 12-scene smoke suite passed with the new asphalt shading and nearby window detail. TypeScript, production build and 12 Node tests passed. Four additional [camera checks](../../research/qa/plan3/probe15) bring the ledger to 383. Rail passed. Ajmer now retains glazing at night on Potato. The bazaar repair patches no longer appear black. The three road views still fail on line endings, a truncated kerb or crossing overlap. Near shells can cost extra vertices on low tiers. Hardware impact remains unmeasured.

@@ -67,7 +67,7 @@ export class SurfaceTable {
         data[idx + 9] = half(color.g);
         data[idx + 10] = half(color.b);
       }
-      data[idx + 11] = half(recipe.id.startsWith("roads.seg.") ? (i === 0 ? 1 : 2) : 0);
+      data[idx + 11] = half(recipe.id.startsWith("roads.seg.") ? (i === 0 ? 1 : m.tex?.startsWith("roads/asphalt_") ? 3 : 2) : 0);
       const backing = recipe.category === "windows" && /^#(161210|181614)$/i.test(m.color ?? "");
       const glass = /glass_tinted|glass_pane|glass\/pane/.test(m.tex ?? "");
       // A few authoring palettes use glossy near-black polished stone as

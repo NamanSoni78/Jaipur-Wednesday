@@ -113,7 +113,7 @@ vRoad = vec4(0.);
 #endif`;
 
 export const roadColor = `
-if(vRoad.w>.5 && vRoad.w<1.5) {
+if((vRoad.w>.5 && vRoad.w<1.5) || vRoad.w>2.5) {
   // Temper the tile-to-tile colour jumps between fresh and worn asphalt.
   vec2 coord=vRoad.xy;
   float wheel=1.-smoothstep(.14,.53,abs(abs(vRoad.z)-.92));
@@ -122,5 +122,6 @@ if(vRoad.w>.5 && vRoad.w<1.5) {
   float detail=1.-smoothstep(9.,56.,length(vViewPosition));
   vec3 tar=vec3(.059,.065,.071)*(1.+.17*grit*detail-.14*wheel);
   diffuseColor.rgb=mix(tar,diffuseColor.rgb,.27) + .012*clamp(base-.04,-.04,.16);
+  if(vRoad.w>2.5) diffuseColor.rgb=tar*.79;
   diffuseColor.rgb*=1.-.27*uRoadWet;
 }`;

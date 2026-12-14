@@ -94,7 +94,10 @@ terrain=mix(terrain,urbanGround,urban);
 terrain=mix(terrain,mix(gritColor*vec3(.61,.69,.76),paved,urban*.85),shoulder);
 terrain*=.87 + .16*broad + .07*grit*nearField;
 terrain*=1.-.26*shoulder*smoothstep(-.65,-.06,roadMetres);
-vec3 tar=vec3(.063,.068,.074)*(.82+.43*gritColor.r+.075*medium);
+// Continue the street aggregate in world space through joints and bends.
+float aggregate=fract(52.982*fract(dot(floor(world*35.),vec2(.06711056,.00583715))))-.5;
+float wear=.88+.17*medium+.09*broad+.21*(grit-.5)*nearField;
+vec3 tar=vec3(.054,.059,.064)*(wear+.24*aggregate*(1.-smoothstep(9.,56.,viewM))+.32*(gritColor.r-.3));
 terrain=mix(terrain,tar,asphalt);
 float damp=clamp(uRain*(.48+medium*.72+asphalt*.3),0.,1.);
 diffuseColor.rgb*=terrain*(1.-.28*damp);

@@ -498,7 +498,12 @@ function residentGroups(chunk: BakedChunkResult, minimum: number) {
 // supports. Keep the full, shared geometry for these few silhouette pieces.
 // Rail combines multiple materials into a single blurred slab in LOD1.
 const palaceBay = /^handmade_z08\.jalmahal\.(facade|corner|bangaldar)\./;
-function catalogLod(id: string, requested: Lod): Lod {
+function catalogLod(recipe: RenderRecipe, requested: Lod, ring: Part2Ring): Lod {
+  const id = recipe.id;
+  // Some reduced shells drop every pane. Supply the original only to
+  // close instances and let the visibility kernel switch back at distance.
+  if (ring === 1 && requested === 1 && recipe.tags?.includes("building") &&
+      recipe.materials.some(m => m.emissive || /glass/.test(m.tex ?? ""))) return 0;
   if (requested === 1 && (palaceBay.test(id) || /^handmade_z18\.rail\.(diesel_loco|boxcar|track_ballast)/.test(id))) return 0;
   return requested;
 }
@@ -867,7 +872,7 @@ export class Part2Loader {
         for (const layer of baked.layers)
           for (const g of layer.groups) {
             if (prepared.has(g.recipeId) || missing.has(g.recipeId)) continue;
-            const hit = this.cachedGeo(g.recipeId, catalogLod(g.recipeId, lod));
+            const hit = this.cachedGeo(g.recipeId, catalogLod(this.packed.recipes.get(g.recipeId)!, lod, ring));
             if (hit) prepared.set(g.recipeId, hit);
             else missing.set(g.recipeId, this.packed.recipes.get(g.recipeId)!);
           }
@@ -875,7 +880,7 @@ export class Part2Loader {
           try {
             const normal: PackedRecipe[] = [], full: PackedRecipe[] = [];
             for (const r of missing.values()) {
-              (catalogLod(r.id, lod) === lod ? normal : full).push(r);
+              (catalogLod(r, lod, ring) === lod ? normal : full).push(r);
             }
             const [regular, detailed] = await Promise.all([
               this.packed.meshes(normal, lod),
@@ -889,14 +894,14 @@ export class Part2Loader {
               const complex: PackedRecipe[] = [];
               for (const [id, buckets] of delivered) {
                 const r = missing.get(id)!;
-                if (catalogLod(id, lod) !== lod || palaceBay.test(id)) continue;
+                if (palaceBay.test(id) || (catalogLod(r, lod, ring) !== lod && !r.tags?.includes("building"))) continue;
                 if (r.category !== "roads" && BUCKETS.some((b) => (buckets[b]?.index?.count ?? 0) > 126)) {
                   complex.push(r);
                 }
               }
               if (complex.length) {
                 [mid, far] = await Promise.all([
-                  lod === 0 ? this.packed.meshes(complex, 1) : undefined,
+                  this.packed.meshes(complex.filter(r => catalogLod(r, lod, ring) === 0), 1),
                   this.packed.meshes(complex, 2),
                 ]);
               }
@@ -1061,7 +1066,7 @@ export class Part2Loader {
           if (!job.prepared.has(grp.recipeId)) {
             const recipe = job.recipes.get(grp.recipeId);
             if (recipe) {
-              const geo = this.prepareGeo(recipe, catalogLod(recipe.id, job.lod), job.delivered.get(recipe.id));
+              const geo = this.prepareGeo(recipe, catalogLod(recipe, job.lod, job.ring), job.delivered.get(recipe.id));
               if (job.mid?.has(recipe.id) || job.far?.has(recipe.id)) {
                 geo.lower = [job.mid?.get(recipe.id), job.far?.get(recipe.id)];
                 // Every LOD shares the BatchedMesh vertex layout.
