@@ -6,9 +6,9 @@
     "windows",
     "glassblock",
     "exterior",
-    "class:default",
     "heritage",
-    "residential"
+    "residential",
+    "class:detail"
   ],
   "bbox": [
     0.95,
@@ -18,68 +18,123 @@
   "materials": [
     {
       "tex": "windows/sandstone_jaipur_a",
-      "color": "#d6ad88",
-      "roughness": 0.88,
+      "color": "#ebb98a",
+      "roughness": 0.84,
       "metalness": 0.0
     },
     {
       "tex": "windows/glass_block_grid_a",
-      "color": "#e2c896",
-      "roughness": 0.16,
-      "metalness": 0.05,
+      "color": "#e2f8ff",
+      "roughness": 0.08,
+      "metalness": 0.04,
       "transparent": true,
-      "opacity": 0.78
+      "opacity": 0.9
     },
     {
-      "color": "#e2c896",
+      "color": "#e2f8ff",
       "roughness": 0.08,
-      "metalness": 0.05,
+      "metalness": 0.04,
       "transparent": true,
-      "opacity": 0.26,
+      "opacity": 0.9,
       "side": "double",
       "tex": "windows/glass_block_grid_a"
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
+      "color": "#d8f6ff",
+      "roughness": 0.14,
+      "metalness": 0.04,
+      "tex": "windows/glass_block_grid_a"
+    },
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#d3c8b6",
+      "roughness": 0.82,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb885",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#f4f0e8",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#e8c498",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "pink_sandstone_clear",
       "partColors": [
-        "#d6ad88",
-        "#d8ecee",
+        "#e8b88c",
+        "#d7ecee",
         "#eef8fa",
-        null
+        "#d8f6ff",
+        "#d2c8b6",
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498",
+        "#f6d8ae"
       ]
     },
     {
       "name": "red_sandstone_amber",
       "partColors": [
-        "#b67658",
-        "#e6b86a",
-        "#f2cf88",
-        null
+        "#ffaf81",
+        "#ffe17f",
+        "#ffe090",
+        "#d8f6ff",
+        "#d2c8b6",
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498",
+        "#f6d8ae"
       ]
     },
     {
       "name": "chuna_aqua",
       "partColors": [
-        "#e2dcd0",
-        "#9cd8dc",
-        "#bcecee",
-        null
+        "#e6dece",
+        "#aaeff4",
+        "#baedef",
+        "#d8f6ff",
+        "#d2c8b6",
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_pink_frosted",
       "partColors": [
-        "#d88896",
+        "#ffa8b7",
         "#dce4e6",
         "#eef2f4",
-        null
+        "#d8f6ff",
+        "#d2c8b6",
+        "#ecb786",
+        "#f4f0e8",
+        "#e8c498",
+        "#f6d8ae"
       ]
     }
   ],
@@ -192,6 +247,248 @@
         -0.084
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.025,
+        0.0098
+      ],
+      "size": [
+        0.931,
+        0.05,
+        0.2294
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        1.085,
+        0.0049
+      ],
+      "size": [
+        0.931,
+        0.05,
+        0.2196
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.2775,
+        0.0732
+      ],
+      "size": [
+        0.836,
+        0.02,
+        0.0342
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.555,
+        0.0732
+      ],
+      "size": [
+        0.836,
+        0.02,
+        0.0342
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.8325,
+        0.0732
+      ],
+      "size": [
+        0.836,
+        0.02,
+        0.0342
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.228,
+        0.555,
+        0.0732
+      ],
+      "size": [
+        0.0228,
+        0.9768,
+        0.0342
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.555,
+        0.0732
+      ],
+      "size": [
+        0.0228,
+        0.9768,
+        0.0342
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.228,
+        0.555,
+        0.0732
+      ],
+      "size": [
+        0.0228,
+        0.9768,
+        0.0342
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.99,
+        0.1757
+      ],
+      "pos": [
+        -0.2075,
+        0.555,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.99,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.555,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.014,
+        0.99,
+        0.1757
+      ],
+      "pos": [
+        0.2075,
+        0.555,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.83,
+        0.014,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.258,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.83,
+        0.014,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.456,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.83,
+        0.014,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.654,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.83,
+        0.014,
+        0.1757
+      ],
+      "pos": [
+        0.0,
+        0.852,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.036,
+        0.234
+      ],
+      "pos": [
+        0.0,
+        0.022,
+        0.0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.555,
+        -0.039
+      ],
+      "size": [
+        0.684,
+        0.777
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [
@@ -241,9 +538,23 @@
     {
       "op": "box",
       "size": [
+        0.94,
+        0.036,
+        0.21
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.76,
         0.95,
-        0.08
+        0.085
       ],
       "pos": [
         0.0,
@@ -259,44 +570,75 @@
       }
     },
     {
-      "op": "plane",
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.025,
+        0.0098
+      ],
       "size": [
-        0.76,
-        0.95
+        0.931,
+        0.05,
+        0.2294
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        1.085,
+        0.0049
+      ],
+      "size": [
+        0.931,
+        0.05,
+        0.2196
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.94,
+        0.036,
+        0.234
       ],
       "pos": [
         0.0,
-        0.55,
-        -0.084
+        0.022,
+        0.0
       ],
-      "mat": 3
+      "mat": 7
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.91,
+        0.075,
         1.1,
         0.18
       ],
       "pos": [
-        0.0,
+        -0.4175,
         0.55,
-        -0.005
+        0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.76,
-        0.95
+        0.95,
+        0.085
       ],
       "pos": [
         0.0,
         0.55,
-        0.092
+        -0.012
       ],
       "mat": 1,
       "uv": {
@@ -307,5 +649,5 @@
       }
     }
   ],
-  "notes": "4x5 glass-block infill framed in dressed Jaipur sandstone surround with projecting sill."
+  "notes": "4x5 glass-block infill framed in dressed Jaipur sandstone surround with projecting sill. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

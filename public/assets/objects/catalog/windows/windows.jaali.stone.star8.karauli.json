@@ -20,27 +20,46 @@
   "materials": [
     {
       "tex": "windows/sandstone_red_a",
-      "color": "#aa5c43",
-      "roughness": 0.89,
+      "color": "#ffae82",
+      "roughness": 0.84,
       "metalness": 0.0
     },
     {
       "tex": "windows/jaali_star8_cutout",
-      "color": "#be745a",
-      "roughness": 0.86,
+      "color": "#ffbb9d",
+      "roughness": 0.84,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#14100e",
-      "roughness": 1.0,
+      "color": "#857269",
+      "roughness": 0.94,
       "metalness": 0.0
     },
     {
       "tex": "windows/sandstone_red_a",
-      "color": "#85432f",
-      "roughness": 0.92,
+      "color": "#ffae82",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f3b882",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -48,37 +67,49 @@
     {
       "name": "karauli_red",
       "partColors": [
-        "#aa5c43",
-        "#be745a",
+        "#ffae82",
+        "#ffae83",
         null,
-        "#85432f"
+        "#ffad83",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "weathered_crimson",
       "partColors": [
-        "#964a3a",
-        "#ae6250",
+        "#ffac8c",
+        "#ffac8a",
         null,
-        "#73362a"
+        "#ffab8d",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "amber_sandstone",
       "partColors": [
-        "#c68c56",
-        "#d6a472",
+        "#ffb468",
+        "#f3b779",
         null,
-        "#9f6c3e"
+        "#ffb36b",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "terracotta_pink",
       "partColors": [
-        "#cc7668",
-        "#dc9082",
+        "#ffac94",
+        "#ffac98",
         null,
-        "#a55a4e"
+        "#ffab95",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -313,6 +344,156 @@
         -0.1248
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0319,
+        0.0288
+      ],
+      "size": [
+        1.4112,
+        0.0638,
+        0.288
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.6192,
+        0.1344,
+        0.0792
+      ],
+      "size": [
+        0.0864,
+        0.0924,
+        0.0792
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.6192,
+        1.5456,
+        0.0792
+      ],
+      "size": [
+        0.0864,
+        0.0924,
+        0.0792
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.6192,
+        0.1344,
+        0.0792
+      ],
+      "size": [
+        0.0864,
+        0.0924,
+        0.0792
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.6192,
+        1.5456,
+        0.0792
+      ],
+      "size": [
+        0.0864,
+        0.0924,
+        0.0792
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -0.665,
+        0.06,
+        0.165
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -0.665,
+        1.62,
+        0.165
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        0.665,
+        0.06,
+        0.165
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        0.665,
+        1.62,
+        0.165
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
     }
   ],
   "lod1": [
@@ -334,14 +515,28 @@
     {
       "op": "box",
       "size": [
+        1.36,
+        0.1,
+        0.198
+      ],
+      "pos": [
+        0.0,
+        1.41,
+        -0.0548
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         1.44,
         0.045,
-        0.252
+        0.2592
       ],
       "pos": [
         0.0,
         1.58,
-        0.0252
+        0.0288
       ],
       "mat": 3,
       "rot": [
@@ -354,12 +549,12 @@
       "op": "box",
       "size": [
         1.4,
-        0.12,
+        0.06,
         0.18
       ],
       "pos": [
         0.0,
-        1.42,
+        1.65,
         -0.0648
       ],
       "mat": 0
@@ -369,7 +564,7 @@
       "size": [
         1.38,
         0.08,
-        0.252
+        0.261
       ],
       "pos": [
         0.0,
@@ -381,49 +576,59 @@
     {
       "op": "box",
       "size": [
-        0.06,
-        0.12,
-        0.1224
+        0.045,
+        1.2,
+        0.06
       ],
       "pos": [
-        -0.4708,
-        1.38,
-        0.0072
+        -0.513,
+        0.76,
+        -0.0948
       ],
       "mat": 3,
       "mirror": "x"
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.03,
-        1.16
+        1.07,
+        0.045,
+        0.06
       ],
       "pos": [
         0.0,
-        0.76,
-        -0.0748
+        1.338,
+        -0.0948
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          3.0
-        ]
-      }
+      "mat": 3
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.03,
-        1.16
+        1.07,
+        0.045,
+        0.06
       ],
       "pos": [
         0.0,
-        0.76,
-        -0.1248
+        0.182,
+        -0.0948
       ],
-      "mat": 2
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0319,
+        0.0288
+      ],
+      "size": [
+        1.4112,
+        0.0638,
+        0.288
+      ]
     }
   ],
   "lod2": [
@@ -445,14 +650,28 @@
     {
       "op": "box",
       "size": [
+        1.36,
+        0.1,
+        0.198
+      ],
+      "pos": [
+        0.0,
+        1.41,
+        -0.0548
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         1.44,
-        0.05,
-        0.2448
+        0.045,
+        0.2592
       ],
       "pos": [
         0.0,
         1.58,
-        0.0216
+        0.0288
       ],
       "mat": 3,
       "rot": [
@@ -464,49 +683,45 @@
     {
       "op": "box",
       "size": [
-        1.38,
-        0.08,
-        0.234
+        1.4,
+        0.06,
+        0.18
       ],
       "pos": [
         0.0,
-        0.12,
-        -0.0348
+        1.65,
+        -0.0648
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.07,
-        1.2
+        1.38,
+        0.08,
+        0.261
       ],
       "pos": [
         0.0,
-        0.76,
-        -0.0748
+        0.12,
+        -0.0248
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          3.0
-        ]
-      }
+      "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.07,
-        1.2
-      ],
+      "op": "box",
+      "mat": 4,
       "pos": [
         0.0,
-        0.76,
-        -0.1248
+        0.0319,
+        0.0288
       ],
-      "mat": 2
+      "size": [
+        1.4112,
+        0.0638,
+        0.288
+      ]
     }
   ],
-  "notes": "Weathered Karauli red sandstone jaali window with 8-point star lattice, projecting angled chhajja, and stepped brackets."
+  "notes": "Weathered Karauli red sandstone jaali window with 8-point star lattice, projecting angled chhajja, and stepped brackets. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

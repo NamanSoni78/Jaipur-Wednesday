@@ -8,7 +8,7 @@
     "mesh",
     "residential",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.26,
@@ -18,88 +18,144 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#7a5234",
+      "color": "#eba067",
       "roughness": 0.76,
       "metalness": 0.0
     },
     {
       "tex": "samples/teak_panel_a",
-      "color": "#8c603e",
+      "color": "#eba166",
       "roughness": 0.72,
       "metalness": 0.0
     },
     {
-      "color": "#c2dce0",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.4,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "windows/grill_mosquito_mesh_cutout",
-      "color": "#3a3e42",
-      "roughness": 0.7,
-      "metalness": 0.35,
+      "color": "#9ca4ad",
+      "roughness": 0.54,
+      "metalness": 0.18,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c4a04e",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "weathered_teak",
       "partColors": [
-        "#7a5234",
-        "#8c603e",
+        "#e59b62",
+        "#e49b5f",
         null,
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "dark_sheesham",
       "partColors": [
-        "#543624",
-        "#66422c",
+        "#e4996b",
+        "#e69968",
         null,
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "peeling_teal",
       "partColors": [
-        "#4c7a82",
-        "#5e8e96",
+        "#6fb4bc",
+        "#75b3ba",
         null,
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_ochre",
       "partColors": [
-        "#a67e46",
-        "#ba9056",
+        "#daa14f",
+        "#d6a157",
         null,
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -344,6 +400,80 @@
         0.042
       ],
       "mat": 5
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.0,
+        0.0245,
+        0.0172
+      ],
+      "size": [
+        1.2348,
+        0.049,
+        0.1238
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.295,
+        0.0378
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        -0.4284,
+        0.045,
+        0.0275
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        0.4284,
+        0.045,
+        0.0275
+      ],
+      "mat": 9
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.675,
+        -0.0275
+      ],
+      "size": [
+        0.9072,
+        0.952
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 10
     }
   ],
   "lod1": [
@@ -404,23 +534,32 @@
       "mat": 4
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.535,
-        1.2
+        0.042,
+        1.146,
+        0.026
       ],
       "pos": [
-        -0.2825,
+        -0.534,
         0.675,
-        0.028
+        0.024
       ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          1.98,
-          4.3
-        ]
-      }
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.146,
+        0.026
+      ],
+      "pos": [
+        -0.031,
+        0.675,
+        0.024
+      ],
+      "mat": 1
     },
     {
       "op": "box",
@@ -437,66 +576,120 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.535,
-        1.2
+        0.042,
+        1.146,
+        0.026
       ],
       "pos": [
-        0.2825,
+        0.031,
         0.675,
-        0.016
+        0.024
       ],
-      "mat": 2
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        1.146,
+        0.026
+      ],
+      "pos": [
+        0.534,
+        0.675,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.0,
+        0.0245,
+        0.0172
+      ],
+      "size": [
+        1.2348,
+        0.049,
+        0.1238
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.25,
+        0.06,
         1.35,
         0.15
       ],
       "pos": [
-        0.0,
+        -0.595,
         0.675,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.06,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        1.32,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.13,
-        1.23
+        0.06,
+        0.15
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.23,
+        0.123
       ],
       "pos": [
         0.0,
         0.675,
-        0.077
+        0.0
       ],
-      "mat": 2
+      "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.565,
-        1.23
-      ],
+      "op": "box",
+      "mat": 6,
       "pos": [
-        -0.2825,
-        0.675,
-        0.081
+        0.0,
+        0.0245,
+        0.0172
       ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          2,
-          3
-        ]
-      }
+      "size": [
+        1.2348,
+        0.049,
+        0.1238
+      ]
     }
   ],
-  "notes": "Classic Jaipur teak twin-sash window pairing exterior mosquito mesh with interior glass panes."
+  "notes": "Classic Jaipur teak twin-sash window pairing exterior mosquito mesh with interior glass panes. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

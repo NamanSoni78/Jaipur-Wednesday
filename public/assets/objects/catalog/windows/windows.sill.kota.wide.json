@@ -9,7 +9,7 @@
     "kota",
     "residential",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.85,
@@ -19,20 +19,32 @@
   "materials": [
     {
       "tex": "windows/slate_kota_a",
-      "color": "#6e7a72",
-      "roughness": 0.38,
-      "metalness": 0.0
+      "color": "#a8c0ac",
+      "roughness": 0.56,
+      "metalness": 0.06
     },
     {
       "tex": "windows/concrete_weathered_a",
-      "color": "#9c9488",
-      "roughness": 0.9,
+      "color": "#d5c8b4",
+      "roughness": 0.86,
       "metalness": 0.0
     },
     {
       "tex": "windows/plaster_worn_cream_a",
-      "color": "#d6ccba",
-      "roughness": 0.88,
+      "color": "#daceb8",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f2b884",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -40,33 +52,41 @@
     {
       "name": "kota_green",
       "partColors": [
-        "#6e7a72",
-        "#9c9488",
-        "#d6ccba"
+        "#acbeaf",
+        "#cabdaa",
+        "#dbceb8",
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
       "name": "kota_blue_grey",
       "partColors": [
-        "#5c6970",
-        "#908b84",
-        "#cec6b8"
+        "#a9bcc7",
+        "#c7beb1",
+        "#d2c8b6",
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
       "name": "kota_brown",
       "partColors": [
-        "#7b6e5e",
-        "#9e9284",
-        "#d9cebc"
+        "#cdb69a",
+        "#cfbda6",
+        "#ded0ba",
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
       "name": "kota_jaipur_pink_bed",
       "partColors": [
-        "#68736c",
-        "#9a8e84",
-        "#d98b96"
+        "#adbeb0",
+        "#cfbcab",
+        "#ffa9b4",
+        "#eeb785",
+        "#f0c694"
       ]
     }
   ],
@@ -147,6 +167,194 @@
         0.105
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.666,
+        0.0252,
+        -0.0224
+      ],
+      "size": [
+        0.148,
+        0.0468,
+        0.2016
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.666,
+        0.0126,
+        -0.0616
+      ],
+      "size": [
+        0.1203,
+        0.0234,
+        0.126
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.0252,
+        -0.0224
+      ],
+      "size": [
+        0.148,
+        0.0468,
+        0.2016
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0126,
+        -0.0616
+      ],
+      "size": [
+        0.1203,
+        0.0234,
+        0.126
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.666,
+        0.0252,
+        -0.0224
+      ],
+      "size": [
+        0.148,
+        0.0468,
+        0.2016
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.666,
+        0.0126,
+        -0.0616
+      ],
+      "size": [
+        0.1203,
+        0.0234,
+        0.126
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0558,
+        0.1204
+      ],
+      "size": [
+        1.813,
+        0.018,
+        0.028
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.8418,
+        0.0702,
+        0.0
+      ],
+      "size": [
+        0.1295,
+        0.0342,
+        0.2632
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.8418,
+        0.0702,
+        0.0
+      ],
+      "size": [
+        0.1295,
+        0.0342,
+        0.2632
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0216,
+        0.0216,
+        1.83
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.0684,
+        0.1144
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.77,
+        0.0234,
+        0.1904
+      ],
+      "pos": [
+        0.0,
+        0.0504,
+        -0.0112
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.0324,
+        0.238
+      ],
+      "pos": [
+        -0.89,
+        0.0702,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.0324,
+        0.238
+      ],
+      "pos": [
+        0.89,
+        0.0702,
+        0.0
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -185,49 +393,89 @@
       }
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        1.8,
-        0.016,
-        0.035
+        0.0216,
+        0.0216,
+        1.83
       ],
+      "seg": 4,
       "pos": [
         0.0,
-        0.08,
-        -0.11
+        0.0684,
+        0.1144
       ],
-      "mat": 0
-    }
-  ],
-  "lod2": [
-    {
-      "op": "box",
-      "size": [
-        1.85,
-        0.052,
-        0.26
-      ],
-      "pos": [
-        0.0,
-        0.05,
-        0.005
+      "rot": [
+        0,
+        0,
+        90
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
+        1.77,
+        0.0234,
+        0.1904
+      ],
+      "pos": [
+        0.0,
+        0.0504,
+        -0.0112
+      ],
+      "mat": 4
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
         1.78,
-        0.025,
+        0.03,
         0.2
       ],
       "pos": [
         0.0,
-        0.0125,
+        0.015,
         -0.02
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.85,
+        0.042,
+        0.26
+      ],
+      "pos": [
+        0.0,
+        0.051,
+        0.005
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.77,
+        0.0234,
+        0.1904
+      ],
+      "pos": [
+        0.0,
+        0.0504,
+        -0.0112
+      ],
+      "mat": 4
     }
   ],
-  "notes": "Wide 1.85m three-slab Kota stone sill with mortar joints and drip throat for wide veranda and hallway windows."
+  "notes": "Wide 1.85m three-slab Kota stone sill with mortar joints and drip throat for wide veranda and hallway windows. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

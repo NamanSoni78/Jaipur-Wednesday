@@ -20,88 +20,144 @@
   "materials": [
     {
       "tex": "windows/plaster_worn_cream_a",
-      "color": "#f0ede6",
-      "roughness": 0.4,
+      "color": "#f4efe4",
+      "roughness": 0.58,
       "metalness": 0.05
     },
     {
       "tex": "windows/plaster_worn_cream_a",
-      "color": "#e6e2da",
-      "roughness": 0.42,
+      "color": "#eae4d8",
+      "roughness": 0.58,
       "metalness": 0.05
     },
     {
-      "color": "#b9d4da",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.4,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#32363a",
-      "roughness": 0.35,
-      "metalness": 0.75
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/grill_mosquito_mesh_cutout",
-      "color": "#383c40",
-      "roughness": 0.72,
-      "metalness": 0.35,
+      "color": "#9ca4ad",
+      "roughness": 0.54,
+      "metalness": 0.18,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#e2e9ef",
+      "roughness": 0.22,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.22,
+      "metalness": 0.26
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "upvc_white",
       "partColors": [
-        "#f2f0ea",
-        "#e8e4dc",
+        "#f6f2e8",
+        "#ece6da",
+        null,
+        "#9ad0ee",
         null,
         null,
-        null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "warm_ivory",
       "partColors": [
-        "#e5dcc8",
-        "#d8ceb8",
+        "#eadec6",
+        "#ddd0b6",
+        null,
+        "#9ad0ee",
         null,
         null,
-        null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "graphite_grey",
       "partColors": [
-        "#4c5056",
-        "#3d4147",
+        "#b9bfc7",
+        "#b8bfcb",
+        null,
+        "#9ad0ee",
         null,
         null,
-        null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "walnut_foil",
       "partColors": [
-        "#6f4d36",
-        "#5e3f2b",
+        "#f8b484",
+        "#fbb383",
+        null,
+        "#9ad0ee",
         null,
         null,
-        null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#e2e9ef",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     }
   ],
@@ -486,6 +542,180 @@
           3.68
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.0,
+        0.0245,
+        0.017
+      ],
+      "size": [
+        1.5778,
+        0.049,
+        0.1224
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.59,
+        0.022,
+        0.1496
+      ],
+      "pos": [
+        0.0,
+        0.026,
+        0.0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.59,
+        0.022,
+        0.1496
+      ],
+      "pos": [
+        0.0,
+        1.334,
+        0.0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.28,
+        0.0952
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.068,
+        0.018
+      ],
+      "pos": [
+        0.0,
+        0.6528,
+        0.051
+      ],
+      "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.12
+      ],
+      "seg": 8,
+      "pos": [
+        -0.74,
+        0.6256,
+        0.0578
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        -0.74,
+        0.5756,
+        0.0458
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        -0.74,
+        0.6756,
+        0.0458
+      ],
+      "mat": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.12
+      ],
+      "seg": 8,
+      "pos": [
+        0.74,
+        0.6256,
+        0.0578
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        0.74,
+        0.5756,
+        0.0458
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.014,
+        0.024
+      ],
+      "pos": [
+        0.74,
+        0.6756,
+        0.0458
+      ],
+      "mat": 8
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.675,
+        -0.0272
+      ],
+      "size": [
+        1.1592,
+        0.952
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 10
     }
   ],
   "lod1": [
@@ -548,92 +778,234 @@
     {
       "op": "box",
       "size": [
-        0.0448,
-        1.226,
-        0.0384
+        0.032,
+        1.162,
+        0.024
       ],
       "pos": [
-        0.0,
+        -0.729,
+        0.675,
+        -0.032
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.162,
+        0.024
+      ],
+      "pos": [
+        -0.002,
+        0.675,
+        -0.032
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.162,
+        0.024
+      ],
+      "pos": [
+        0.002,
         0.675,
         0.0
       ],
       "mat": 1
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.49,
-        1.226
+        0.032,
+        1.162,
+        0.024
+      ],
+      "pos": [
+        0.729,
+        0.675,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.0,
+        0.0245,
+        0.017
+      ],
+      "size": [
+        1.5778,
+        0.049,
+        0.1224
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.59,
+        0.022,
+        0.1496
       ],
       "pos": [
         0.0,
-        0.675,
-        0.008
+        0.026,
+        0.0
       ],
-      "mat": 2
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.59,
+        0.022,
+        0.1496
+      ],
+      "pos": [
+        0.0,
+        1.334,
+        0.0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.28,
+        0.0952
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "mat": 8
     },
     {
       "op": "plane",
-      "size": [
-        0.727,
-        1.194
-      ],
       "pos": [
-        -0.3655,
+        0.0,
         0.675,
-        0.032
+        -0.0272
       ],
-      "mat": 5,
-      "uv": {
-        "scale": [
-          2.28,
-          3.68
-        ]
-      }
+      "size": [
+        1.1592,
+        0.952
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 10
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.6,
+        0.055,
         1.35,
         0.135
       ],
       "pos": [
-        0.0,
+        -0.7725,
         0.675,
-        -0.01
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.49,
+        0.055,
+        0.135
+      ],
+      "pos": [
+        0.0,
+        1.3225,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.048,
-        1.24,
-        0.02
+        1.49,
+        0.055,
+        0.135
       ],
       "pos": [
         0.0,
-        0.675,
-        0.0655
+        0.0275,
+        0.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.0,
+        0.0245,
+        0.017
+      ],
       "size": [
-        1.49,
-        1.24
+        1.5778,
+        0.049,
+        0.1224
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.59,
+        0.022,
+        0.1496
       ],
       "pos": [
         0.0,
-        0.675,
-        0.0715
+        0.026,
+        0.0
       ],
-      "mat": 2
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        1.59,
+        0.022,
+        0.1496
+      ],
+      "pos": [
+        0.0,
+        1.334,
+        0.0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.28,
+        0.0952
+      ],
+      "pos": [
+        0.0,
+        0.68,
+        0.0
+      ],
+      "mat": 8
     }
   ],
-  "notes": "3-track UPVC apartment slider with front mosquito mesh sash and chunky thermal-break stiles."
+  "notes": "3-track UPVC apartment slider with front mosquito mesh sash and chunky thermal-break stiles. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

@@ -9,7 +9,7 @@
     "makeshift",
     "street",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.46,
@@ -19,54 +19,84 @@
   "materials": [
     {
       "tex": "windows/rolling_shutter_worn_a",
-      "color": "#9aa0a4",
+      "color": "#a9acac",
       "roughness": 0.58,
-      "metalness": 0.65
+      "metalness": 0.0
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#784c36",
-      "roughness": 0.84,
-      "metalness": 0.55
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#d9916e",
+      "roughness": 0.58,
+      "metalness": 0.18
     },
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#4e6d7a",
-      "roughness": 0.62,
-      "metalness": 0.55
+      "color": "#7aa6b9",
+      "roughness": 0.58,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f5b780",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c896",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#f4ead8",
+      "roughness": 0.84,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "galv_worn",
       "partColors": [
-        "#9aa0a4",
-        "#784c36",
-        "#4e6d7a"
+        "#a3a7a7",
+        "#d48c69",
+        "#75a1b5",
+        "#f2b682",
+        "#f0c896",
+        "#f4ead8"
       ]
     },
     {
       "name": "blue_painted_tin",
       "partColors": [
-        "#4c728a",
-        "#7c4e38",
-        "#3e5868"
+        "#78afcf",
+        "#d58c69",
+        "#76a0ba",
+        "#f2b682",
+        "#f0c896",
+        "#f4ead8"
       ]
     },
     {
       "name": "green_shop_tin",
       "partColors": [
-        "#4e785c",
-        "#744a36",
-        "#3d5e48"
+        "#7ab889",
+        "#d28d6b",
+        "#73a884",
+        "#f2b682",
+        "#f0c896",
+        "#f4ead8"
       ]
     },
     {
       "name": "heavy_rust",
       "partColors": [
-        "#8c624c",
-        "#6c3f2a",
-        "#5c4a3e"
+        "#df9a74",
+        "#dd8a63",
+        "#b3947f",
+        "#f2b682",
+        "#f0c896",
+        "#f4ead8"
       ]
     }
   ],
@@ -95,20 +125,6 @@
           1
         ]
       }
-    },
-    {
-      "op": "box",
-      "size": [
-        1.44,
-        0.032,
-        0.032
-      ],
-      "pos": [
-        0.0,
-        0.145,
-        0.3
-      ],
-      "mat": 1
     },
     {
       "op": "box",
@@ -178,6 +194,402 @@
         0.0
       ],
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.584,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0584,
+        0.0504,
+        0.5544
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.292,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0584,
+        0.0504,
+        0.5544
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0584,
+        0.0504,
+        0.5544
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.292,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0584,
+        0.0504,
+        0.5544
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.584,
+        0.1944,
+        0.0
+      ],
+      "size": [
+        0.0584,
+        0.0504,
+        0.5544
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.0,
+        0.2664,
+        -0.2904
+      ],
+      "size": [
+        1.4308,
+        0.1008,
+        0.0528
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.04,
+        0.4752
+      ],
+      "pos": [
+        -0.584,
+        0.2016,
+        -0.0528
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.07,
+        0.33
+      ],
+      "pos": [
+        -0.584,
+        0.1368,
+        -0.1188
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.08,
+        0.1848
+      ],
+      "pos": [
+        -0.584,
+        0.0648,
+        -0.1848
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.085
+      ],
+      "seg": 8,
+      "pos": [
+        -0.584,
+        0.1728,
+        0.0924
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.04,
+        0.4752
+      ],
+      "pos": [
+        0.0,
+        0.2016,
+        -0.0528
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.07,
+        0.33
+      ],
+      "pos": [
+        0.0,
+        0.1368,
+        -0.1188
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.08,
+        0.1848
+      ],
+      "pos": [
+        0.0,
+        0.0648,
+        -0.1848
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.085
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.1728,
+        0.0924
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.04,
+        0.4752
+      ],
+      "pos": [
+        0.584,
+        0.2016,
+        -0.0528
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.07,
+        0.33
+      ],
+      "pos": [
+        0.584,
+        0.1368,
+        -0.1188
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        0.08,
+        0.1848
+      ],
+      "pos": [
+        0.584,
+        0.0648,
+        -0.1848
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.085
+      ],
+      "seg": 8,
+      "pos": [
+        0.584,
+        0.1728,
+        0.0924
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.032,
+        0.032
+      ],
+      "pos": [
+        -0.6424,
+        0.2376,
+        0.3
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.032,
+        0.032
+      ],
+      "pos": [
+        -0.4589,
+        0.2376,
+        0.3
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.032,
+        0.032
+      ],
+      "pos": [
+        -0.2753,
+        0.2376,
+        0.3
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.032,
+        0.032
+      ],
+      "pos": [
+        -0.0918,
+        0.2376,
+        0.3
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.032,
+        0.032
+      ],
+      "pos": [
+        0.0918,
+        0.2376,
+        0.3
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.032,
+        0.032
+      ],
+      "pos": [
+        0.2753,
+        0.2376,
+        0.3
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.032,
+        0.032
+      ],
+      "pos": [
+        0.4589,
+        0.2376,
+        0.3
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.042,
+        0.032,
+        0.032
+      ],
+      "pos": [
+        0.6424,
+        0.2376,
+        0.3
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.028,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.34,
+        0.302
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -185,7 +597,7 @@
       "op": "box",
       "size": [
         1.46,
-        0.028,
+        0.025,
         0.64
       ],
       "pos": [
@@ -210,7 +622,7 @@
       "op": "box",
       "size": [
         1.44,
-        0.035,
+        0.04,
         0.035
       ],
       "pos": [
@@ -222,23 +634,17 @@
     },
     {
       "op": "box",
-      "size": [
-        0.028,
-        0.028,
-        0.5
-      ],
+      "mat": 0,
       "pos": [
-        -0.6,
-        0.1,
-        -0.04
-      ],
-      "mat": 1,
-      "rot": [
-        -22.0,
         0.0,
-        0.0
+        0.2664,
+        -0.2904
       ],
-      "mirror": "x"
+      "size": [
+        1.4308,
+        0.1008,
+        0.0528
+      ]
     }
   ],
   "lod2": [
@@ -246,7 +652,7 @@
       "op": "box",
       "size": [
         1.46,
-        0.032,
+        0.025,
         0.64
       ],
       "pos": [
@@ -259,23 +665,28 @@
         18.0,
         0.0,
         0.0
-      ]
+      ],
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     },
     {
       "op": "box",
-      "size": [
-        0.03,
-        0.24,
-        0.03
-      ],
+      "mat": 0,
       "pos": [
-        -0.6,
-        0.15,
-        -0.29
+        0.0,
+        0.2664,
+        -0.2904
       ],
-      "mat": 1,
-      "mirror": "x"
+      "size": [
+        1.4308,
+        0.1008,
+        0.0528
+      ]
     }
   ],
-  "notes": "Makeshift corrugated galvanized tin window rain-shade welded onto rusted MS angle-iron triangular brackets."
+  "notes": "Makeshift corrugated galvanized tin window rain-shade welded onto rusted MS angle-iron triangular brackets. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

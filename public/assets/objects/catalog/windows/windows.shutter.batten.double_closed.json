@@ -10,7 +10,7 @@
     "shutter",
     "wood",
     "closed",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.21,
@@ -20,73 +20,132 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#7c5134",
+      "color": "#ee9f66",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "windows/wood_batten_slats_a",
-      "color": "#8e5f3e",
+      "color": "#fab380",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#6a452c",
+      "color": "#ed9f68",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#3d3530",
-      "roughness": 0.75,
-      "metalness": 0.55
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#ad9b90",
+      "roughness": 0.58,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#93a0ac",
+      "roughness": 0.44,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#ffc85d",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#5e6872",
+      "roughness": 0.38,
+      "metalness": 0.2
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.22,
+      "metalness": 0.26
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "aged_teak",
       "partColors": [
-        "#7c5134",
-        "#8e5f3e",
-        "#6a452c",
-        "#343638"
+        "#e99962",
+        "#e89a60",
+        "#e69a64",
+        "#96999f",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_indigo",
       "partColors": [
-        "#33547a",
-        "#3f658f",
-        "#2b4666",
-        "#2e3134"
+        "#71acf1",
+        "#70adef",
+        "#74aced",
+        "#929aa1",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "heritage_teal",
       "partColors": [
-        "#2f6b70",
-        "#3a7d82",
-        "#26575c",
-        "#303336"
+        "#58bbc0",
+        "#56bcc0",
+        "#5ebabf",
+        "#929aa1",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "mustard_ochre",
       "partColors": [
-        "#b8863c",
-        "#cc994b",
-        "#996f30",
-        "#3a3530"
+        "#e3a03d",
+        "#dea144",
+        "#e3a03c",
+        "#a3978d",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
-        "#c47482",
-        "#d68694",
-        "#a6606d",
-        "#3a3638"
+        "#fa8c9a",
+        "#f08f9b",
+        "#fc8b9c",
+        "#a0979b",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     }
   ],
@@ -351,6 +410,319 @@
         0.0485
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.4961,
+        0.308,
+        0.028
+      ],
+      "size": [
+        0.1452,
+        0.0392,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.4961,
+        1.092,
+        0.028
+      ],
+      "size": [
+        0.1452,
+        0.0392,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.4961,
+        0.308,
+        0.028
+      ],
+      "size": [
+        0.1452,
+        0.0392,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.4961,
+        1.092,
+        0.028
+      ],
+      "size": [
+        0.1452,
+        0.0392,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.672,
+        0.0336
+      ],
+      "size": [
+        0.0484,
+        0.14,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.351,
+        0.014
+      ],
+      "size": [
+        1.1737,
+        0.049,
+        0.0728
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        -0.56,
+        0.308,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        -0.475,
+        0.308,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        -0.425,
+        0.308,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        -0.56,
+        1.092,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        -0.475,
+        1.092,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        -0.425,
+        1.092,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        0.56,
+        0.308,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        0.475,
+        0.308,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        0.425,
+        0.308,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        0.56,
+        1.092,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        0.475,
+        1.092,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        0.425,
+        1.092,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.16
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.672,
+        0.058
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        -0.048,
+        0.672,
+        0.058
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        0.048,
+        0.672,
+        0.058
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.7,
+        -0.0224
+      ],
+      "size": [
+        0.8712,
+        0.98
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [
@@ -420,34 +792,6 @@
     {
       "op": "box",
       "size": [
-        0.499,
-        0.075,
-        0.022
-      ],
-      "pos": [
-        -0.2665,
-        0.209,
-        0.0455
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.499,
-        0.075,
-        0.022
-      ],
-      "pos": [
-        -0.2665,
-        1.191,
-        0.0455
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
         0.529,
         1.262,
         0.034
@@ -467,45 +811,60 @@
     },
     {
       "op": "box",
-      "size": [
-        0.499,
-        0.075,
-        0.022
-      ],
+      "mat": 4,
       "pos": [
-        0.2665,
-        0.209,
-        0.0455
+        0.0,
+        1.351,
+        0.014
       ],
-      "mat": 2
-    },
-    {
-      "op": "box",
       "size": [
-        0.499,
-        0.075,
-        0.022
-      ],
-      "pos": [
-        0.2665,
-        1.191,
-        0.0455
-      ],
-      "mat": 2
+        1.1737,
+        0.049,
+        0.0728
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.2,
+        0.065,
         1.4,
-        0.0665
+        0.095
+      ],
+      "pos": [
+        -0.5675,
+        0.7,
+        -0.016
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.07,
+        0.065,
+        0.095
       ],
       "pos": [
         0.0,
-        0.7,
-        -0.026
+        1.3675,
+        -0.016
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.07,
+        0.065,
+        0.095
+      ],
+      "pos": [
+        0.0,
+        0.0325,
+        -0.016
       ],
       "mat": 0
     },
@@ -550,5 +909,5 @@
       }
     }
   ],
-  "notes": "Traditional Jaipur double-leaf wooden batten window shutter with weathered teak chaukhat frame, horizontal ledges, Z-braces, iron strap hinges, and central aldrop latch."
+  "notes": "Traditional Jaipur double-leaf wooden batten window shutter with weathered teak chaukhat frame, horizontal ledges, Z-braces, iron strap hinges, and central aldrop latch. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

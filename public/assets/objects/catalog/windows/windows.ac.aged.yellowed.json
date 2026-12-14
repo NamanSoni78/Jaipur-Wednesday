@@ -9,7 +9,7 @@
     "aged",
     "residential",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.68,
@@ -19,54 +19,159 @@
   "materials": [
     {
       "tex": "samples/plastic_worn_a",
-      "color": "#d8c896",
-      "roughness": 0.62,
+      "color": "#eae6dc",
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
       "tex": "windows/ac_front_louver_a",
-      "color": "#dfd0a0",
-      "roughness": 0.58,
+      "color": "#f4f2ec",
+      "roughness": 0.42,
       "metalness": 0.05
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#845840",
-      "roughness": 0.85,
-      "metalness": 0.5
+      "tex": "windows/ac_casing_aged_a",
+      "color": "#eae6dc",
+      "roughness": 0.48,
+      "metalness": 0.14
     },
     {
-      "color": "#22201e",
-      "roughness": 0.8,
-      "metalness": 0.15
+      "color": "#eae6dc",
+      "roughness": 0.48,
+      "metalness": 0.12,
+      "tex": "windows/ac_casing_aged_a"
+    },
+    {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#95a0a8",
+      "roughness": 0.44,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#b87a56",
+      "roughness": 0.55,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/ac_casing_aged_a",
+      "color": "#eae6dc",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/concrete_weathered_a",
+      "color": "#c5cacc",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/ac_casing_aged_a",
+      "color": "#eae6dc",
+      "roughness": 0.48,
+      "metalness": 0.04
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#e6edf2",
+      "roughness": 0.22,
+      "metalness": 0.24
+    },
+    {
+      "color": "#24282e",
+      "roughness": 0.3,
+      "metalness": 0.16
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#bcc6cf",
+      "roughness": 0.36,
+      "metalness": 0.2
+    },
+    {
+      "color": "#dce4ea",
+      "roughness": 0.42,
+      "metalness": 0.05
+    },
+    {
+      "color": "#14181c",
+      "roughness": 0.92,
+      "metalness": 0.05
+    },
+    {
+      "tex": "windows/ac_condenser_fins_a",
+      "color": "#dce4ea",
+      "roughness": 0.4,
+      "metalness": 0.48
+    },
+    {
+      "color": "#262b30",
+      "roughness": 0.28,
+      "metalness": 0.22
     }
   ],
   "variants": [
     {
       "name": "sun_yellowed",
       "partColors": [
-        "#d8c896",
-        "#dfd0a0",
-        "#845840",
-        null
+        "#ebe6d8",
+        "#ebe6d8",
+        "#ebe6d8",
+        "#ebe6d8",
+        "#939ea7",
+        "#d88d5c",
+        "#ebe6d8",
+        "#bbc0c1",
+        "#ebe6d8",
+        "#e6edf2",
+        "#48525c",
+        "#bcc6cf",
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     },
     {
       "name": "vintage_beige",
       "partColors": [
-        "#c8ba98",
-        "#d2c4a4",
-        "#785440",
-        null
+        "#f0eee8",
+        "#f0eee8",
+        "#f0eee8",
+        "#f0eee8",
+        "#939ea7",
+        "#d88d5c",
+        "#f0eee8",
+        "#bbc0c1",
+        "#f0eee8",
+        "#e6edf2",
+        "#48525c",
+        "#bcc6cf",
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     },
     {
       "name": "faded_ivory",
       "partColors": [
-        "#e0d6b8",
-        "#e6dcc0",
-        "#8c5c42",
-        null
+        "#f0eee8",
+        "#f0eee8",
+        "#f0eee8",
+        "#f0eee8",
+        "#939ea7",
+        "#d88d5c",
+        "#f0eee8",
+        "#bbc0c1",
+        "#f0eee8",
+        "#e6edf2",
+        "#48525c",
+        "#bcc6cf",
+        "#dce4ea",
+        "#14181c",
+        "#dce4ea",
+        "#262b30"
       ]
     }
   ],
@@ -180,6 +285,543 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.2448,
+        0.0132,
+        0.0
+      ],
+      "size": [
+        0.0306,
+        0.0264,
+        0.5632
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.2448,
+        0.0968,
+        -0.288
+      ],
+      "size": [
+        0.0306,
+        0.1584,
+        0.0384
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.2448,
+        0.0132,
+        0.0
+      ],
+      "size": [
+        0.0306,
+        0.0264,
+        0.5632
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.2448,
+        0.0968,
+        -0.288
+      ],
+      "size": [
+        0.0306,
+        0.1584,
+        0.0384
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.323,
+        0.1232,
+        0.0
+      ],
+      "size": [
+        0.017,
+        0.0176,
+        0.384
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.323,
+        0.2112,
+        0.0
+      ],
+      "size": [
+        0.017,
+        0.0176,
+        0.384
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.323,
+        0.2992,
+        0.0
+      ],
+      "size": [
+        0.017,
+        0.0176,
+        0.384
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.306,
+        0.242,
+        -0.0896
+      ],
+      "size": [
+        0.0442,
+        0.1232,
+        0.192
+      ]
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        0.2992,
+        0.0968,
+        -0.2048
+      ],
+      "size": [
+        0.012,
+        0.012,
+        0.1584
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 7,
+      "pos": [
+        -0.2584,
+        0.066,
+        -0.224
+      ],
+      "size": [
+        0.01,
+        0.01,
+        0.1144
+      ],
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.384,
+        0.01,
+        0.018
+      ],
+      "pos": [
+        -0.0896,
+        0.084,
+        0.258
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.384,
+        0.01,
+        0.018
+      ],
+      "pos": [
+        -0.0896,
+        0.1293,
+        0.258
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.384,
+        0.01,
+        0.018
+      ],
+      "pos": [
+        -0.0896,
+        0.1747,
+        0.258
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.384,
+        0.01,
+        0.018
+      ],
+      "pos": [
+        -0.0896,
+        0.22,
+        0.258
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.384,
+        0.01,
+        0.018
+      ],
+      "pos": [
+        -0.0896,
+        0.2653,
+        0.258
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.384,
+        0.01,
+        0.018
+      ],
+      "pos": [
+        -0.0896,
+        0.3107,
+        0.258
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.384,
+        0.01,
+        0.018
+      ],
+      "pos": [
+        -0.0896,
+        0.356,
+        0.258
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1024,
+        0.022,
+        0.01
+      ],
+      "pos": [
+        0.2048,
+        0.316,
+        0.262
+      ],
+      "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.022,
+        0.022
+      ],
+      "seg": 8,
+      "pos": [
+        0.2048,
+        0.228,
+        0.266
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.008
+      ],
+      "seg": 8,
+      "pos": [
+        0.2048,
+        0.228,
+        0.278
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.022,
+        0.022
+      ],
+      "seg": 8,
+      "pos": [
+        0.2048,
+        0.14,
+        0.266
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.008
+      ],
+      "seg": 8,
+      "pos": [
+        0.2048,
+        0.14,
+        0.278
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.411,
+        0.258
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.018,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.029,
+        0.258
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.01,
+        0.2912
+      ],
+      "pos": [
+        -0.326,
+        0.124,
+        -0.03
+      ],
+      "mat": 11
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.01,
+        0.2912
+      ],
+      "pos": [
+        -0.326,
+        0.188,
+        -0.03
+      ],
+      "mat": 11
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.01,
+        0.2912
+      ],
+      "pos": [
+        -0.326,
+        0.252,
+        -0.03
+      ],
+      "mat": 11
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.01,
+        0.2912
+      ],
+      "pos": [
+        -0.326,
+        0.316,
+        -0.03
+      ],
+      "mat": 11
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.01,
+        0.2912
+      ],
+      "pos": [
+        0.326,
+        0.124,
+        -0.03
+      ],
+      "mat": 11
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.01,
+        0.2912
+      ],
+      "pos": [
+        0.326,
+        0.188,
+        -0.03
+      ],
+      "mat": 11
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.01,
+        0.2912
+      ],
+      "pos": [
+        0.326,
+        0.252,
+        -0.03
+      ],
+      "mat": 11
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.01,
+        0.2912
+      ],
+      "pos": [
+        0.326,
+        0.316,
+        -0.03
+      ],
+      "mat": 11
+    },
+    {
+      "op": "box",
+      "pos": [
+        -0.0544,
+        0.22,
+        0.294
+      ],
+      "size": [
+        0.3808,
+        0.2992,
+        0.008
+      ],
+      "mat": 13
+    },
+    {
+      "op": "box",
+      "pos": [
+        0.0,
+        0.22,
+        -0.308
+      ],
+      "size": [
+        0.5712,
+        0.3608,
+        0.006
+      ],
+      "mat": 14
     }
   ],
   "lod1": [
@@ -210,49 +852,23 @@
         0.28
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.46,
-        0.34
-      ],
-      "pos": [
-        -0.06,
-        0.225,
-        0.317
-      ],
-      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.66,
-        0.42,
-        0.62
+        0.64,
+        0.4,
+        0.56
       ],
       "pos": [
         0.0,
         0.22,
-        0.0
+        -0.03
       ],
       "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.56,
-        0.34
-      ],
-      "pos": [
-        0.0,
-        0.225,
-        0.312
-      ],
-      "mat": 1
     }
   ],
-  "notes": "Heavily sun-yellowed vintage Indian window AC with rotary dials and rust-streaked galvanized steel rear casing."
+  "notes": "Heavily sun-yellowed vintage Indian window AC with rotary dials and rust-streaked galvanized steel rear casing. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

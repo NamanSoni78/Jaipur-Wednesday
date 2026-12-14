@@ -20,22 +20,41 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#7b5438",
+      "color": "#e8a16b",
       "roughness": 0.72,
       "metalness": 0.0
     },
     {
       "tex": "windows/jaali_mdf_floral_cutout",
-      "color": "#ede8dc",
-      "roughness": 0.62,
+      "color": "#f3eada",
+      "roughness": 0.65,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "samples/teak_panel_a",
-      "color": "#4a382c",
+      "color": "#d3a482",
       "roughness": 0.7,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f3b882",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -43,33 +62,45 @@
     {
       "name": "teak_ivory",
       "partColors": [
-        "#7b5438",
-        "#efeae0",
-        "#4a382c"
+        "#e29b66",
+        "#f3ecde",
+        "#cc9f7e",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "walnut_cream",
       "partColors": [
-        "#543a28",
-        "#e6dcc8",
-        "#3a281c"
+        "#da9c6e",
+        "#ebdec6",
+        "#d89c73",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "oak_white",
       "partColors": [
-        "#a67c52",
-        "#f2eee6",
-        "#6c5238"
+        "#db9e60",
+        "#f6f0e4",
+        "#d19f6c",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "charcoal_gold",
       "partColors": [
-        "#383634",
-        "#d4b072",
-        "#55504a"
+        "#aca59c",
+        "#e6bc73",
+        "#b1a594",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -163,6 +194,156 @@
           4.0
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0425,
+        0.0064
+      ],
+      "size": [
+        1.1368,
+        0.0851,
+        0.064
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.4988,
+        0.1792,
+        0.0176
+      ],
+      "size": [
+        0.0696,
+        0.1232,
+        0.02
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.4988,
+        2.0608,
+        0.0176
+      ],
+      "size": [
+        0.0696,
+        0.1232,
+        0.02
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.4988,
+        0.1792,
+        0.0176
+      ],
+      "size": [
+        0.0696,
+        0.1232,
+        0.02
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.4988,
+        2.0608,
+        0.0176
+      ],
+      "size": [
+        0.0696,
+        0.1232,
+        0.02
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -0.525,
+        0.06,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -0.525,
+        2.18,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        0.525,
+        0.06,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        0.525,
+        2.18,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -210,10 +391,38 @@
       "mat": 0
     },
     {
+      "op": "box",
+      "size": [
+        1.05,
+        0.018,
+        0.0378
+      ],
+      "pos": [
+        0.0,
+        0.064,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.05,
+        0.018,
+        0.0378
+      ],
+      "pos": [
+        0.0,
+        2.176,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
       "op": "plane",
       "size": [
         1.05,
-        2.13
+        2.12
       ],
       "pos": [
         0.0,
@@ -227,6 +436,20 @@
           4.0
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0425,
+        0.0064
+      ],
+      "size": [
+        1.1368,
+        0.0851,
+        0.064
+      ]
     }
   ],
   "lod2": [
@@ -234,12 +457,12 @@
       "op": "box",
       "size": [
         0.055,
-        2.24,
+        2.185,
         0.0688
       ],
       "pos": [
         -0.5525,
-        1.12,
+        1.0925,
         0.0
       ],
       "mat": 0,
@@ -274,24 +497,19 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.05,
-        2.13
-      ],
+      "op": "box",
+      "mat": 3,
       "pos": [
         0.0,
-        1.12,
-        0.0
+        0.0425,
+        0.0064
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          4.0
-        ]
-      }
+      "size": [
+        1.1368,
+        0.0851,
+        0.064
+      ]
     }
   ],
-  "notes": "Full-height stair-landing CNC floral MDF partition in slim teak frame."
+  "notes": "Full-height stair-landing CNC floral MDF partition in slim teak frame. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

@@ -11,7 +11,7 @@
     "geometric",
     "recess",
     "metal",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.06,
@@ -20,54 +20,88 @@
   ],
   "materials": [
     {
-      "tex": "windows/metal_painted_worn_a",
-      "color": "#282c30",
-      "roughness": 0.52,
-      "metalness": 0.65
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#959fab",
+      "roughness": 0.38,
+      "metalness": 0.42
     },
     {
       "tex": "windows/grill_expanded_mesh_cutout",
-      "color": "#22262a",
-      "roughness": 0.55,
-      "metalness": 0.65,
+      "color": "#99a5b1",
+      "roughness": 0.38,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#94a0ac",
+      "roughness": 0.38,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#5e6a74",
+      "roughness": 0.36,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.22,
+      "metalness": 0.26
     }
   ],
   "variants": [
     {
       "name": "jaipur_teal",
       "partColors": [
-        "#2f6d73",
-        "#25585d"
+        "#51acb6",
+        "#54abb5",
+        "#8f9ba6",
+        "#5e6a74",
+        "#f4cb54"
       ]
     },
     {
       "name": "enamel_black",
       "partColors": [
-        "#262a2e",
-        "#1e2226"
+        "#8f9ba6",
+        "#8d9ba9",
+        "#8f9ba6",
+        "#5e6a74",
+        "#f4cb54"
       ]
     },
     {
       "name": "heritage_green",
       "partColors": [
-        "#2e5941",
-        "#244734"
+        "#63ad84",
+        "#64ac86",
+        "#8f9ba6",
+        "#5e6a74",
+        "#f4cb54"
       ]
     },
     {
       "name": "marigold_ochre",
       "partColors": [
-        "#b87d32",
-        "#966424"
+        "#da9135",
+        "#d79237",
+        "#8f9ba6",
+        "#5e6a74",
+        "#f4cb54"
       ]
     },
     {
       "name": "chuna_cream",
       "partColors": [
-        "#dcd5c5",
-        "#bfb8a8"
+        "#ddd5c4",
+        "#c0b8a7",
+        "#8f9ba6",
+        "#5e6a74",
+        "#f4cb54"
       ]
     }
   ],
@@ -163,6 +197,281 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        -0.4876,
+        0.1624,
+        -0.0048
+      ],
+      "size": [
+        0.053,
+        0.0406,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        -0.4876,
+        0.9976,
+        -0.0048
+      ],
+      "size": [
+        0.053,
+        0.0406,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.4876,
+        0.1624,
+        -0.0048
+      ],
+      "size": [
+        0.053,
+        0.0406,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 2,
+      "pos": [
+        0.4876,
+        0.9976,
+        -0.0048
+      ],
+      "size": [
+        0.053,
+        0.0406,
+        0.018
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.1
+      ],
+      "seg": 6,
+      "pos": [
+        -0.318,
+        0.58,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.1
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.1
+      ],
+      "seg": 6,
+      "pos": [
+        0.318,
+        0.58,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.0
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.3828,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0114
+      ],
+      "seg": 6,
+      "pos": [
+        -0.318,
+        0.3828,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0114
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.3828,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0114
+      ],
+      "seg": 6,
+      "pos": [
+        0.318,
+        0.3828,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.0
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.7772,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0114
+      ],
+      "seg": 6,
+      "pos": [
+        -0.318,
+        0.7772,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0114
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.7772,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0114
+      ],
+      "seg": 6,
+      "pos": [
+        0.318,
+        0.7772,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        -0.51,
+        0.1624,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        -0.51,
+        0.9976,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.51,
+        0.1624,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.022,
+        0.024
+      ],
+      "pos": [
+        0.51,
+        0.9976,
+        0.0
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -227,18 +536,103 @@
           4
         ]
       }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.1
+      ],
+      "seg": 4,
+      "pos": [
+        -0.318,
+        0.58,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.1
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.58,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.1
+      ],
+      "seg": 4,
+      "pos": [
+        0.318,
+        0.58,
+        0.0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.0
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.3828,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0066,
+        0.0066,
+        1.0
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.7772,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 3
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.02,
+        0.018,
         1.16,
-        0.018
+        0.02
       ],
       "pos": [
-        -0.52,
+        -0.521,
         0.58,
         0.0
       ],
@@ -248,13 +642,13 @@
     {
       "op": "box",
       "size": [
-        1.02,
-        0.02,
-        0.018
+        1.024,
+        0.018,
+        0.02
       ],
       "pos": [
         0.0,
-        1.15,
+        1.151,
         0.0
       ],
       "mat": 0
@@ -262,13 +656,13 @@
     {
       "op": "box",
       "size": [
-        1.02,
-        0.02,
-        0.018
+        1.024,
+        0.018,
+        0.02
       ],
       "pos": [
         0.0,
-        0.01,
+        0.009,
         0.0
       ],
       "mat": 0
@@ -293,5 +687,5 @@
       }
     }
   ],
-  "notes": "Flush recess-mount expanded metal security mesh panel for ground-floor utility and storage windows."
+  "notes": "Flush recess-mount expanded metal security mesh panel for ground-floor utility and storage windows. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

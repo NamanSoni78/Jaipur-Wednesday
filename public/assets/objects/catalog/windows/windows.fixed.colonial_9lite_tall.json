@@ -6,11 +6,11 @@
     "windows",
     "fixed",
     "exterior",
-    "class:default",
     "heritage",
     "colonial",
     "stairwell",
-    "tall"
+    "tall",
+    "class:detail"
   ],
   "bbox": [
     1.21,
@@ -20,66 +20,121 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#7a5234",
+      "color": "#eba067",
       "roughness": 0.75,
       "metalness": 0.0
     },
     {
       "tex": "samples/teak_panel_a",
-      "color": "#8e6240",
+      "color": "#eaa166",
       "roughness": 0.7,
       "metalness": 0.0
     },
     {
-      "color": "#c2dce2",
-      "roughness": 0.09,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.38,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "weathered_teak",
       "partColors": [
-        "#7a5234",
-        "#8e6240",
+        "#e59b62",
+        "#e49b60",
         null,
-        null
+        "#9ad0ee",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "dark_sheesham",
       "partColors": [
-        "#523422",
-        "#64422c",
+        "#e69969",
+        "#e49a69",
         null,
-        null
+        "#9ad0ee",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "colonial_white",
       "partColors": [
-        "#e2dcd0",
-        "#ede8dc",
+        "#e8decd",
+        "#f3ebd9",
         null,
-        null
+        "#9ad0ee",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "heritage_green",
       "partColors": [
-        "#3f6448",
-        "#4d7858",
+        "#7ab984",
+        "#78ba82",
         null,
-        null
+        "#9ad0ee",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -208,6 +263,80 @@
         -0.059
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0335,
+        0.015
+      ],
+      "size": [
+        1.1858,
+        0.067,
+        0.108
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.795,
+        0.033
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.09
+      ],
+      "pos": [
+        -0.4114,
+        0.045,
+        0.024
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.09
+      ],
+      "pos": [
+        0.4114,
+        0.045,
+        0.024
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.925,
+        -0.024
+      ],
+      "size": [
+        0.8712,
+        1.302
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [
@@ -283,6 +412,34 @@
       "mat": 1
     },
     {
+      "op": "box",
+      "size": [
+        1.08,
+        0.026,
+        0.0715
+      ],
+      "pos": [
+        0.0,
+        0.6367,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.026,
+        0.0715
+      ],
+      "pos": [
+        0.0,
+        1.2133,
+        0.008
+      ],
+      "mat": 1
+    },
+    {
       "op": "plane",
       "size": [
         1.08,
@@ -307,36 +464,80 @@
         -0.059
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0335,
+        0.015
+      ],
+      "size": [
+        1.1858,
+        0.067,
+        0.108
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.2,
+        0.06,
         1.85,
         0.13
       ],
       "pos": [
-        0.0,
+        -0.57,
         0.925,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.06,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.82,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.08,
-        1.73
+        0.06,
+        0.13
       ],
       "pos": [
         0.0,
-        0.925,
-        0.067
+        0.03,
+        0.0
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0335,
+        0.015
+      ],
+      "size": [
+        1.1858,
+        0.067,
+        0.108
+      ]
     }
   ],
-  "notes": "Tall 9-lite teak fixed stairwell window common in Civil Lines & C-Scheme heritage bungalows."
+  "notes": "Tall 9-lite teak fixed stairwell window common in Civil Lines & C-Scheme heritage bungalows. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

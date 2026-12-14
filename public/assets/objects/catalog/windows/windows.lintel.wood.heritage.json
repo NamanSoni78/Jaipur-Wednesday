@@ -9,7 +9,7 @@
     "heritage",
     "haveli",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.48,
@@ -19,20 +19,38 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#6e4e35",
+      "color": "#e1a36f",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#523a2c",
-      "roughness": 0.8,
-      "metalness": 0.55
+      "tex": "windows/concrete_weathered_a",
+      "color": "#dfd6c8",
+      "roughness": 0.84,
+      "metalness": 0.0
     },
     {
       "tex": "windows/sandstone_jaipur_a",
-      "color": "#c9a67d",
-      "roughness": 0.86,
+      "color": "#e8bb85",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_pink_jaipur_a",
+      "color": "#ffaf89",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/plaster_worn_cream_a",
+      "color": "#f2e8d8",
+      "roughness": 0.82,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#e8c498",
+      "roughness": 0.8,
       "metalness": 0.0
     }
   ],
@@ -40,33 +58,45 @@
     {
       "name": "weathered_teak",
       "partColors": [
-        "#6e4e35",
-        "#523a2c",
-        "#c9a67d"
+        "#da9d6a",
+        "#f3b48e",
+        "#e5ba86",
+        "#ffae8a",
+        "#f2e8d8",
+        "#e8c498"
       ]
     },
     {
       "name": "dark_sheesham",
       "partColors": [
-        "#4f3524",
-        "#443026",
-        "#bc9870"
+        "#de9b6e",
+        "#f1b494",
+        "#e9b983",
+        "#ffae8a",
+        "#f2e8d8",
+        "#e8c498"
       ]
     },
     {
       "name": "painted_indigo",
       "partColors": [
-        "#3a5570",
-        "#4a382c",
-        "#d2b086"
+        "#7dacdb",
+        "#e8b794",
+        "#e2ba89",
+        "#ffae8a",
+        "#f2e8d8",
+        "#e8c498"
       ]
     },
     {
       "name": "faded_teal",
       "partColors": [
-        "#466b68",
-        "#503a2e",
-        "#cca87e"
+        "#7ab4ab",
+        "#eeb594",
+        "#e5ba86",
+        "#ffae8a",
+        "#f2e8d8",
+        "#e8c498"
       ]
     }
   ],
@@ -169,6 +199,258 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.174,
+        0.0104
+      ],
+      "size": [
+        1.4504,
+        0.044,
+        0.234
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.1,
+        0.104
+      ],
+      "size": [
+        0.1924,
+        0.148,
+        0.0416
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.4736,
+        0.132,
+        0.0988
+      ],
+      "size": [
+        0.0666,
+        0.044,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.2368,
+        0.132,
+        0.0988
+      ],
+      "size": [
+        0.0666,
+        0.044,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.2368,
+        0.132,
+        0.0988
+      ],
+      "size": [
+        0.0666,
+        0.044,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.4736,
+        0.132,
+        0.0988
+      ],
+      "size": [
+        0.0666,
+        0.044,
+        0.0364
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.47,
+        0.044,
+        0.25
+      ],
+      "pos": [
+        0.0,
+        0.178,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.036,
+        0.2392
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        0.0052
+      ],
+      "mat": 4
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.058800000000000005,
+          0.0
+        ],
+        [
+          0.058800000000000005,
+          0.0
+        ],
+        [
+          0.07840000000000001,
+          0.17600000000000002
+        ],
+        [
+          -0.07840000000000001,
+          0.17600000000000002
+        ]
+      ],
+      "depth": 0.0676,
+      "pos": [
+        0.0,
+        0.012,
+        0.0598
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.044,
+        0.024
+      ],
+      "pos": [
+        -0.6216,
+        0.128,
+        0.11
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.044,
+        0.024
+      ],
+      "pos": [
+        -0.444,
+        0.128,
+        0.11
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.044,
+        0.024
+      ],
+      "pos": [
+        -0.2664,
+        0.128,
+        0.11
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.044,
+        0.024
+      ],
+      "pos": [
+        0.2664,
+        0.128,
+        0.11
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.044,
+        0.024
+      ],
+      "pos": [
+        0.444,
+        0.128,
+        0.11
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.044,
+        0.024
+      ],
+      "pos": [
+        0.6216,
+        0.128,
+        0.11
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.084,
+        0.2288
+      ],
+      "pos": [
+        -0.69,
+        0.042,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.084,
+        0.2288
+      ],
+      "pos": [
+        0.69,
+        0.042,
+        0.0
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -188,33 +470,45 @@
     },
     {
       "op": "box",
-      "size": [
-        0.18,
-        0.05,
-        0.24
-      ],
+      "mat": 3,
       "pos": [
-        -0.63,
-        0.025,
-        0.0
+        0.0,
+        0.174,
+        0.0104
       ],
-      "mat": 2,
-      "mirror": "x"
+      "size": [
+        1.4504,
+        0.044,
+        0.234
+      ]
     },
     {
       "op": "box",
       "size": [
-        0.05,
-        0.16,
-        0.235
+        1.47,
+        0.044,
+        0.25
       ],
       "pos": [
-        -0.42,
-        0.125,
+        0.0,
+        0.178,
         0.0
       ],
-      "mat": 1,
-      "mirror": "x"
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.036,
+        0.2392
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        0.0052
+      ],
+      "mat": 4
     }
   ],
   "lod2": [
@@ -222,31 +516,58 @@
       "op": "box",
       "size": [
         1.46,
-        0.16,
+        0.15,
         0.22
       ],
       "pos": [
         0.0,
-        0.12,
+        0.125,
         0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.174,
+        0.0104
+      ],
       "size": [
-        0.18,
-        0.05,
-        0.24
+        1.4504,
+        0.044,
+        0.234
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        1.47,
+        0.044,
+        0.25
       ],
       "pos": [
-        -0.63,
-        0.025,
+        0.0,
+        0.178,
         0.0
       ],
-      "mat": 2,
-      "mirror": "x"
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        1.44,
+        0.036,
+        0.2392
+      ],
+      "pos": [
+        0.0,
+        0.044,
+        0.0052
+      ],
+      "mat": 4
     }
   ],
-  "notes": "Old-city Jaipur haveli structural teak timber beam lintel strapped with wrought-iron bands and resting on sandstone bearing pads."
+  "notes": "Old-city Jaipur haveli structural teak timber beam lintel strapped with wrought-iron bands and resting on sandstone bearing pads. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

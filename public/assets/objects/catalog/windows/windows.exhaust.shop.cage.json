@@ -19,78 +19,130 @@
   ],
   "materials": [
     {
-      "tex": "windows/metal_painted_worn_a",
-      "color": "#485258",
-      "roughness": 0.56,
-      "metalness": 0.68
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#848c94",
+      "roughness": 0.38,
+      "metalness": 0.42
     },
     {
       "tex": "windows/exhaust_fan_blades_cutout",
-      "color": "#30363c",
-      "roughness": 0.52,
-      "metalness": 0.68,
+      "color": "#dce4ea",
+      "roughness": 0.34,
+      "metalness": 0.2,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/grill_square_grid_cutout",
-      "color": "#485258",
-      "roughness": 0.6,
-      "metalness": 0.65,
+      "color": "#95a6b1",
+      "roughness": 0.54,
+      "metalness": 0.18,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#6e4836",
-      "roughness": 0.84,
-      "metalness": 0.55
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#848c94",
+      "roughness": 0.38,
+      "metalness": 0.42
     },
     {
-      "color": "#16181a",
-      "roughness": 0.9,
-      "metalness": 0.1
+      "color": "#c0cad4",
+      "roughness": 0.86,
+      "metalness": 0.1,
+      "tex": "windows/ac_casing_aged_a"
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d4dce4",
+      "roughness": 0.28,
+      "metalness": 0.52
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#848c94",
+      "roughness": 0.38,
+      "metalness": 0.42
+    },
+    {
+      "color": "#586470",
+      "roughness": 0.34,
+      "metalness": 0.22
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d4dce4",
+      "roughness": 0.28,
+      "metalness": 0.52
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#d4dce4",
+      "roughness": 0.28,
+      "metalness": 0.52
     }
   ],
   "variants": [
     {
       "name": "industrial_slate",
       "partColors": [
-        "#485258",
-        "#30363c",
-        "#485258",
-        "#6e4836",
-        null
+        "#8b9ca6",
+        "#8c9ba9",
+        "#8b9ca6",
+        "#cf8d6f",
+        null,
+        "#bdc9d1",
+        "#8f9ba6",
+        "#586470",
+        "#e4ecf2",
+        "#c8d4de"
       ]
     },
     {
       "name": "greasy_black",
       "partColors": [
-        "#2c3034",
-        "#22262a",
-        "#2c3034",
-        "#644030",
-        null
+        "#909aa5",
+        "#8e9aa8",
+        "#909aa5",
+        "#d08d6f",
+        null,
+        "#bdc9d1",
+        "#8f9ba6",
+        "#586470",
+        "#e4ecf2",
+        "#c8d4de"
       ]
     },
     {
       "name": "dhaba_blue",
       "partColors": [
-        "#385c74",
-        "#2a4456",
-        "#385c74",
-        "#6e4836",
-        null
+        "#69a2c8",
+        "#6da2c5",
+        "#69a2c8",
+        "#cf8d6f",
+        null,
+        "#bdc9d1",
+        "#8f9ba6",
+        "#586470",
+        "#e4ecf2",
+        "#c8d4de"
       ]
     },
     {
       "name": "rusted_steel",
       "partColors": [
-        "#684a3c",
-        "#4c382e",
-        "#684a3c",
-        "#7c4c34",
-        null
+        "#c39078",
+        "#bc927c",
+        "#c39078",
+        "#da8b65",
+        null,
+        "#bdc9d1",
+        "#8f9ba6",
+        "#586470",
+        "#e4ecf2",
+        "#c8d4de"
       ]
     }
   ],
@@ -292,6 +344,364 @@
           3
         ]
       }
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        -0.2352,
+        0.0672,
+        0.112
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.0157,
+        0.0157,
+        0.0336
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        -0.2352,
+        0.4928,
+        0.112
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.0157,
+        0.0157,
+        0.0336
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        0.2352,
+        0.0672,
+        0.112
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.0157,
+        0.0157,
+        0.0336
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 5,
+      "pos": [
+        0.2352,
+        0.4928,
+        0.112
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.0157,
+        0.0157,
+        0.0336
+      ],
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "mat": 6,
+      "pos": [
+        0.0,
+        0.28,
+        0.0224
+      ],
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.0616,
+        0.0616,
+        0.1288
+      ],
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.28,
+        0.1232
+      ],
+      "size": [
+        0.4816,
+        0.014,
+        0.012
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.28,
+        0.1232
+      ],
+      "size": [
+        0.014,
+        0.4816,
+        0.012
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0609,
+        0.0609,
+        0.1232
+      ],
+      "seg": 10,
+      "pos": [
+        0.0,
+        0.28,
+        0.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1371,
+        0.0533,
+        0.008
+      ],
+      "pos": [
+        0.1066,
+        0.28,
+        0.0
+      ],
+      "rot": [
+        26,
+        0,
+        0
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1371,
+        0.0533,
+        0.008
+      ],
+      "pos": [
+        0.0329,
+        0.3814,
+        0.0
+      ],
+      "rot": [
+        26,
+        0,
+        72
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1371,
+        0.0533,
+        0.008
+      ],
+      "pos": [
+        -0.0863,
+        0.3427,
+        0.0
+      ],
+      "rot": [
+        26,
+        0,
+        144
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1371,
+        0.0533,
+        0.008
+      ],
+      "pos": [
+        -0.0863,
+        0.2173,
+        0.0
+      ],
+      "rot": [
+        26,
+        0,
+        216
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1371,
+        0.0533,
+        0.008
+      ],
+      "pos": [
+        0.0329,
+        0.1786,
+        0.0
+      ],
+      "rot": [
+        26,
+        0,
+        288
+      ],
+      "mat": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.018
+      ],
+      "seg": 6,
+      "pos": [
+        -0.2352,
+        0.0448,
+        0.112
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.018
+      ],
+      "seg": 6,
+      "pos": [
+        -0.2352,
+        0.5152,
+        0.112
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.018
+      ],
+      "seg": 6,
+      "pos": [
+        0.2352,
+        0.0448,
+        0.112
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.018
+      ],
+      "seg": 6,
+      "pos": [
+        0.2352,
+        0.5152,
+        0.112
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.4704
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.28,
+        0.1064
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.4704
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.28,
+        0.1064
+      ],
+      "mat": 9
     }
   ],
   "lod1": [
@@ -321,7 +731,7 @@
         0.28,
         -0.02
       ],
-      "seg": 8,
+      "seg": 7,
       "mat": 0,
       "rot": [
         90.0,
@@ -329,38 +739,6 @@
         0.0
       ],
       "capped": false
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.44,
-        0.44
-      ],
-      "pos": [
-        0.0,
-        0.28,
-        0.01
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.5,
-        0.5
-      ],
-      "pos": [
-        0.0,
-        0.28,
-        0.132
-      ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          3,
-          3
-        ]
-      }
     }
   ],
   "lod2": [
@@ -369,28 +747,36 @@
       "size": [
         0.56,
         0.56,
-        0.16
+        0.04
+      ],
+      "pos": [
+        0.0,
+        0.28,
+        -0.11
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.24,
+        0.24,
+        0.2
       ],
       "pos": [
         0.0,
         0.28,
         -0.02
       ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.48,
-        0.48
-      ],
-      "pos": [
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        90.0,
         0.0,
-        0.28,
-        0.07
+        0.0
       ],
-      "mat": 1
+      "capped": false
     }
   ],
-  "notes": "Heavy-duty 18-inch Jaipur dhaba/sweet-shop commercial exhaust fan with deep steel shroud and protective square-grid wire cage."
+  "notes": "Heavy-duty 18-inch Jaipur dhaba/sweet-shop commercial exhaust fan with deep steel shroud and protective square-grid wire cage. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

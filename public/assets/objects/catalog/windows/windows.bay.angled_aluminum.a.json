@@ -18,76 +18,110 @@
   "materials": [
     {
       "tex": "windows/concrete_weathered_a",
-      "color": "#c4beb4",
-      "roughness": 0.88,
+      "color": "#d1c8ba",
+      "roughness": 0.86,
       "metalness": 0.0
     },
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#4a423c",
-      "roughness": 0.34,
-      "metalness": 0.72
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/slate_kota_a",
-      "color": "#7c847e",
-      "roughness": 0.55,
-      "metalness": 0.0
+      "color": "#b2bcb1",
+      "roughness": 0.56,
+      "metalness": 0.06
     },
     {
       "tex": "windows/glass_tinted_dusty_a",
-      "color": "#84aab4",
+      "color": "#eef9ff",
       "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.44,
+      "opacity": 0.84,
       "side": "double"
     },
     {
-      "color": "#161210",
-      "roughness": 0.98,
+      "color": "#827369",
+      "roughness": 0.94,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "bronze_anodized",
       "partColors": [
-        "#c4beb4",
-        "#4a423c",
-        "#7c847e",
+        "#c8c0b2",
+        "#d7c4b5",
+        "#b2bcb1",
         null,
-        null
+        null,
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "champagne_alu",
       "partColors": [
-        "#dcd6ca",
-        "#9c8d72",
-        "#8e948c",
+        "#e0d8c8",
+        "#dbc59e",
+        "#b5bbaf",
         null,
-        null
+        null,
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "charcoal_alu",
       "partColors": [
-        "#b8b6b2",
-        "#2d3236",
-        "#646c68",
+        "#c3beb7",
+        "#bac9d6",
+        "#b1bcb4",
         null,
-        null
+        null,
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_terracotta",
       "partColors": [
-        "#cc7e70",
-        "#4a423c",
-        "#7c847e",
+        "#ffac95",
+        "#d7c4b5",
+        "#b2bcb1",
         null,
-        null
+        null,
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -666,6 +700,96 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.14,
+        0.2205
+      ],
+      "pos": [
+        -0.6664,
+        0.09,
+        -0.0162
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.14,
+        0.2205
+      ],
+      "pos": [
+        0.0,
+        0.09,
+        -0.0162
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.085,
+        0.14,
+        0.2205
+      ],
+      "pos": [
+        0.6664,
+        0.09,
+        -0.0162
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.075
+      ],
+      "seg": 6,
+      "pos": [
+        -0.3528,
+        1.0088,
+        0.1764
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.075
+      ],
+      "seg": 6,
+      "pos": [
+        0.3528,
+        1.0088,
+        0.1764
+      ],
+      "mat": 5
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.965,
+        -0.1176
+      ],
+      "size": [
+        1.2544,
+        1.358
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "lod1": [
@@ -682,19 +806,6 @@
         -0.205
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.68,
-        1.38
-      ],
-      "pos": [
-        0.0,
-        1.02,
-        -0.155
-      ],
-      "mat": 4
     },
     {
       "op": "extrude",
@@ -761,342 +872,6 @@
         0.0,
         0.0
       ]
-    },
-    {
-      "op": "box",
-      "size": [
-        1.04,
-        0.055,
-        0.07
-      ],
-      "pos": [
-        0.0,
-        1.6825,
-        0.155
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        1.04,
-        0.055,
-        0.07
-      ],
-      "pos": [
-        0.0,
-        0.3575,
-        0.155
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.055,
-        1.27,
-        0.07
-      ],
-      "pos": [
-        -0.4925,
-        1.02,
-        0.155
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.055,
-        1.27,
-        0.07
-      ],
-      "pos": [
-        0.4925,
-        1.02,
-        0.155
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.963,
-        1.303
-      ],
-      "pos": [
-        0.0,
-        1.02,
-        0.16
-      ],
-      "mat": 3
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.963,
-        1.303
-      ],
-      "pos": [
-        0.0,
-        1.02,
-        0.1235
-      ],
-      "mat": 4
-    },
-    {
-      "op": "box",
-      "size": [
-        0.4968,
-        0.055,
-        0.07
-      ],
-      "pos": [
-        -0.71,
-        1.6825,
-        -0.005
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        -40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.4968,
-        0.055,
-        0.07
-      ],
-      "pos": [
-        -0.71,
-        0.3575,
-        -0.005
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        -40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.055,
-        1.27,
-        0.07
-      ],
-      "pos": [
-        -0.879,
-        1.02,
-        -0.1473
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        -40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.055,
-        1.27,
-        0.07
-      ],
-      "pos": [
-        -0.541,
-        1.02,
-        0.1373
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        -40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.4198,
-        1.303
-      ],
-      "pos": [
-        -0.7132,
-        1.02,
-        -0.0012
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        -40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.4198,
-        1.303
-      ],
-      "pos": [
-        -0.6897,
-        1.02,
-        -0.0291
-      ],
-      "mat": 4,
-      "rot": [
-        0.0,
-        -40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.4968,
-        0.055,
-        0.07
-      ],
-      "pos": [
-        0.71,
-        1.6825,
-        -0.005
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.4968,
-        0.055,
-        0.07
-      ],
-      "pos": [
-        0.71,
-        0.3575,
-        -0.005
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.055,
-        1.27,
-        0.07
-      ],
-      "pos": [
-        0.541,
-        1.02,
-        0.1373
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.055,
-        1.27,
-        0.07
-      ],
-      "pos": [
-        0.879,
-        1.02,
-        -0.1473
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.4198,
-        1.303
-      ],
-      "pos": [
-        0.7132,
-        1.02,
-        -0.0012
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.4198,
-        1.303
-      ],
-      "pos": [
-        0.6897,
-        1.02,
-        -0.0291
-      ],
-      "mat": 4,
-      "rot": [
-        0.0,
-        40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.08,
-        1.4,
-        0.08
-      ],
-      "pos": [
-        -0.52,
-        1.02,
-        0.155
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.08,
-        1.4,
-        0.08
-      ],
-      "pos": [
-        -0.9,
-        1.02,
-        -0.165
-      ],
-      "mat": 2,
-      "mirror": "x"
     },
     {
       "op": "extrude",
@@ -1181,19 +956,6 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.68,
-        1.38
-      ],
-      "pos": [
-        0.0,
-        1.02,
-        -0.155
-      ],
-      "mat": 4
-    },
-    {
       "op": "extrude",
       "shape": [
         [
@@ -1225,207 +987,7 @@
         0.0,
         0.0
       ]
-    },
-    {
-      "op": "extrude",
-      "shape": [
-        [
-          -0.98,
-          0.04
-        ],
-        [
-          0.98,
-          0.04
-        ],
-        [
-          0.59,
-          -0.41
-        ],
-        [
-          -0.59,
-          -0.41
-        ]
-      ],
-      "depth": 0.07,
-      "pos": [
-        0.0,
-        0.26,
-        -0.165
-      ],
-      "mat": 2,
-      "rot": [
-        -90.0,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        1.04,
-        1.38,
-        0.049
-      ],
-      "pos": [
-        0.0,
-        1.02,
-        0.155
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.914,
-        1.254
-      ],
-      "pos": [
-        0.0,
-        1.02,
-        0.1844
-      ],
-      "mat": 3
-    },
-    {
-      "op": "box",
-      "size": [
-        0.4968,
-        1.38,
-        0.049
-      ],
-      "pos": [
-        -0.71,
-        1.02,
-        -0.005
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        -40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.3708,
-        1.254
-      ],
-      "pos": [
-        -0.7289,
-        1.02,
-        0.0175
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        -40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.4968,
-        1.38,
-        0.049
-      ],
-      "pos": [
-        0.71,
-        1.02,
-        -0.005
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.3708,
-        1.254
-      ],
-      "pos": [
-        0.7289,
-        1.02,
-        0.0175
-      ],
-      "mat": 3,
-      "rot": [
-        0.0,
-        40.1009,
-        0.0
-      ]
-    },
-    {
-      "op": "extrude",
-      "shape": [
-        [
-          -0.98,
-          0.04
-        ],
-        [
-          0.98,
-          0.04
-        ],
-        [
-          0.59,
-          -0.41
-        ],
-        [
-          -0.59,
-          -0.41
-        ]
-      ],
-      "depth": 0.08,
-      "pos": [
-        0.0,
-        1.71,
-        -0.165
-      ],
-      "mat": 2,
-      "rot": [
-        -90.0,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "op": "extrude",
-      "shape": [
-        [
-          -0.88,
-          0.02
-        ],
-        [
-          0.88,
-          0.02
-        ],
-        [
-          0.5,
-          -0.3
-        ],
-        [
-          -0.5,
-          -0.3
-        ]
-      ],
-      "depth": 0.14,
-      "pos": [
-        0.0,
-        1.79,
-        -0.165
-      ],
-      "mat": 0,
-      "rot": [
-        -90.0,
-        0.0,
-        0.0
-      ]
     }
   ],
-  "notes": "Contemporary Jaipur residence 3-sided bay window with dark anodized aluminum slim frames, 40 deg canted sides, and Kota stone sill."
+  "notes": "Contemporary Jaipur residence 3-sided bay window with dark anodized aluminum slim frames, 40 deg canted sides, and Kota stone sill. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

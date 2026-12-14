@@ -7,10 +7,10 @@
     "casement",
     "exterior",
     "closed",
-    "class:default",
     "heritage",
     "residential",
-    "wood"
+    "wood",
+    "class:detail"
   ],
   "bbox": [
     0.8,
@@ -20,76 +20,131 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#7a5234",
+      "color": "#eba067",
       "roughness": 0.76,
       "metalness": 0.0
     },
     {
       "tex": "samples/teak_panel_a",
-      "color": "#8c603e",
+      "color": "#eba166",
       "roughness": 0.7,
       "metalness": 0.0
     },
     {
-      "color": "#cadce0",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.4,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c8a44e",
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "weathered_teak",
       "partColors": [
-        "#7a5234",
-        "#8c603e",
+        "#e59b62",
+        "#e49b5f",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "dark_sheesham",
       "partColors": [
-        "#523422",
-        "#63402a",
+        "#e69969",
+        "#e69967",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "honey_teak",
       "partColors": [
-        "#9e6e40",
-        "#b27f4c",
+        "#e89c51",
+        "#e49d54",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "sun_bleached",
       "partColors": [
-        "#947b62",
-        "#a68c72",
+        "#c7a179",
+        "#c5a17d",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -302,6 +357,154 @@
         0.06
       ],
       "mat": 4
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0227,
+        0.0204
+      ],
+      "size": [
+        0.784,
+        0.0454,
+        0.1469
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        -0.04,
+        0.5796,
+        0.053
+      ],
+      "size": [
+        0.016,
+        0.0945,
+        0.0286
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.04,
+        0.5796,
+        0.053
+      ],
+      "size": [
+        0.016,
+        0.0945,
+        0.0286
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        -0.355,
+        0.3024,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        -0.355,
+        0.9576,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        -0.042,
+        0.6048,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        0.355,
+        0.3024,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        0.355,
+        0.9576,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        0.042,
+        0.6048,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.625,
+        -0.0326
+      ],
+      "size": [
+        0.576,
+        0.882
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 9
     }
   ],
   "lod1": [
@@ -337,35 +540,64 @@
     {
       "op": "box",
       "size": [
-        0.79,
+        0.62,
         0.065,
-        0.15
+        0.13
       ],
       "pos": [
         0.0,
         0.0325,
-        0.008
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.62,
-        1.12
+        0.79,
+        0.032,
+        0.165
       ],
       "pos": [
         0.0,
-        0.625,
-        -0.059
+        0.016,
+        0.012
       ],
-      "mat": 3
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.612,
+        0.046,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        1.158,
+        0.042
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.612,
+        0.046,
+        0.036
+      ],
+      "pos": [
+        0.0,
+        0.092,
+        0.042
+      ],
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
         0.046,
-        1.112,
+        1.02,
         0.036
       ],
       "pos": [
@@ -379,7 +611,7 @@
       "op": "box",
       "size": [
         0.046,
-        1.112,
+        1.02,
         0.036
       ],
       "pos": [
@@ -390,47 +622,92 @@
       "mat": 1
     },
     {
-      "op": "plane",
-      "size": [
-        0.526,
-        1.026
-      ],
+      "op": "box",
+      "mat": 5,
       "pos": [
         0.0,
-        0.625,
-        0.042
+        0.0227,
+        0.0204
       ],
-      "mat": 2
+      "size": [
+        0.784,
+        0.0454,
+        0.1469
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.75,
+        0.065,
         1.25,
         0.13
       ],
       "pos": [
-        0.0,
+        -0.3425,
         0.625,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.065,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.2175,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.62,
-        1.12
+        0.065,
+        0.13
       ],
       "pos": [
         0.0,
-        0.625,
-        0.069
+        0.0325,
+        0.0
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.79,
+        0.032,
+        0.165
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0227,
+        0.0204
+      ],
+      "size": [
+        0.784,
+        0.0454,
+        0.1469
+      ]
     }
   ],
-  "notes": "Compact single-leaf weathered teak casement for courtyard rooms and side alleys."
+  "notes": "Compact single-leaf weathered teak casement for courtyard rooms and side alleys. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

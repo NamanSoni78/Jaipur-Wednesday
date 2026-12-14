@@ -8,7 +8,7 @@
     "mesh",
     "residential",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.21,
@@ -18,88 +18,144 @@
   "materials": [
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#4d6a70",
+      "color": "#7ca7af",
       "roughness": 0.54,
-      "metalness": 0.58
+      "metalness": 0.18
     },
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#5b7c82",
+      "color": "#7ca7b0",
       "roughness": 0.5,
-      "metalness": 0.56
+      "metalness": 0.18
     },
     {
-      "color": "#c2dce0",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.4,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "windows/grill_mosquito_mesh_cutout",
-      "color": "#3a3e42",
-      "roughness": 0.7,
-      "metalness": 0.35,
+      "color": "#9ca4ad",
+      "roughness": 0.54,
+      "metalness": 0.18,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#3a3e42",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "steel_teal",
       "partColors": [
-        "#4d6a70",
-        "#5b7c82",
+        "#78a2a9",
+        "#76a2aa",
         null,
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "heritage_green",
       "partColors": [
-        "#3f6448",
-        "#4d7857",
+        "#71a97e",
+        "#6faa7c",
         null,
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "chuna_white",
       "partColors": [
-        "#dcd6c8",
-        "#e8e2d5",
+        "#ddd6c7",
+        "#e8e2d4",
         null,
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#783834",
-        "#8a443f",
+        "#f87f77",
+        "#f38177",
         null,
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -344,6 +400,80 @@
         0.042
       ],
       "mat": 5
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.0,
+        0.0236,
+        0.0152
+      ],
+      "size": [
+        1.1858,
+        0.0472,
+        0.1094
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.245,
+        0.0334
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.0912
+      ],
+      "pos": [
+        -0.4114,
+        0.045,
+        0.0243
+      ],
+      "mat": 9
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.0912
+      ],
+      "pos": [
+        0.4114,
+        0.045,
+        0.0243
+      ],
+      "mat": 9
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.65,
+        -0.0243
+      ],
+      "size": [
+        0.8712,
+        0.917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 10
     }
   ],
   "lod1": [
@@ -404,23 +534,32 @@
       "mat": 4
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.524,
-        1.178
+        0.03,
+        1.148,
+        0.026
       ],
       "pos": [
-        -0.277,
+        -0.529,
         0.65,
-        0.028
+        0.024
       ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          1.94,
-          4.23
-        ]
-      }
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.148,
+        0.026
+      ],
+      "pos": [
+        -0.025,
+        0.65,
+        0.024
+      ],
+      "mat": 1
     },
     {
       "op": "box",
@@ -437,66 +576,152 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.524,
-        1.178
+        0.03,
+        1.148,
+        0.026
       ],
       "pos": [
-        0.277,
+        0.025,
         0.65,
-        0.016
+        0.024
       ],
-      "mat": 2
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.148,
+        0.026
+      ],
+      "pos": [
+        0.529,
+        0.65,
+        0.024
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 6,
+      "pos": [
+        0.0,
+        0.0236,
+        0.0152
+      ],
+      "size": [
+        1.1858,
+        0.0472,
+        0.1094
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.245,
+        0.0334
+      ],
+      "mat": 9
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.65,
+        -0.0243
+      ],
+      "size": [
+        0.8712,
+        0.917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 10
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.2,
+        0.046,
         1.3,
         0.13
       ],
       "pos": [
-        0.0,
+        -0.577,
         0.65,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.108,
+        0.046,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.277,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.108,
-        1.208
+        0.046,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        0.023,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.208,
+        0.1066
       ],
       "pos": [
         0.0,
         0.65,
-        0.067
+        0.0
       ],
-      "mat": 2
+      "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        0.554,
-        1.208
-      ],
+      "op": "box",
+      "mat": 6,
       "pos": [
-        -0.277,
-        0.65,
-        0.071
+        0.0,
+        0.0236,
+        0.0152
       ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          2,
-          3
-        ]
-      }
+      "size": [
+        1.1858,
+        0.0472,
+        0.1094
+      ]
     }
   ],
-  "notes": "Painted rolled-steel twin window with mosquito-mesh flyscreen sash and glass backing."
+  "notes": "Painted rolled-steel twin window with mosquito-mesh flyscreen sash and glass backing. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

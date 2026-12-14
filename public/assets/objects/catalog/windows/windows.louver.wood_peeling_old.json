@@ -7,9 +7,9 @@
     "louver",
     "wood",
     "exterior",
-    "class:default",
     "old_city",
-    "weathered"
+    "weathered",
+    "class:detail"
   ],
   "bbox": [
     1.15,
@@ -19,63 +19,108 @@
   "materials": [
     {
       "tex": "windows/wood_painted_peeling_a",
-      "color": "#58868c",
-      "roughness": 0.82,
+      "color": "#7ab9bd",
+      "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "windows/louver_slats_wood_a",
-      "color": "#729aa0",
-      "roughness": 0.8,
+      "color": "#86b6b9",
+      "roughness": 0.78,
       "metalness": 0.0
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c4a04e",
-      "roughness": 0.3,
-      "metalness": 0.88
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#dfe6ec",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "peeling_teal",
       "partColors": [
-        "#58868c",
-        "#729aa0",
+        "#74b3b8",
+        "#81b0b3",
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#dfe6ec",
+        "#f6d8ae"
       ]
     },
     {
       "name": "peeling_pink",
       "partColors": [
-        "#c47684",
-        "#d68c9a",
+        "#f78d9b",
+        "#e9919d",
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#dfe6ec",
+        "#f6d8ae"
       ]
     },
     {
       "name": "peeling_ochre",
       "partColors": [
-        "#b88c44",
-        "#ca9e54",
+        "#dba244",
+        "#d6a24c",
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#dfe6ec",
+        "#f6d8ae"
       ]
     },
     {
       "name": "chuna_worn",
       "partColors": [
-        "#cfc6b6",
-        "#dfd7c8",
+        "#d5c9b3",
+        "#e5dac5",
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#dfe6ec",
+        "#f6d8ae"
       ]
     }
   ],
@@ -429,6 +474,256 @@
       "seg": 6,
       "mat": 3,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.03,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.1528,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.03,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.2783,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.03,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.4039,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.03,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.5294,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.03,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.655,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.03,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.7806,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.03,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.9061,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.03,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        1.0317,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.03,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        1.1572,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.21,
+        0.1212
+      ],
+      "pos": [
+        -0.527,
+        0.655,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.21,
+        0.1212
+      ],
+      "pos": [
+        0.527,
+        0.655,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        0.53,
+        0.5502,
+        0.0711
+      ],
+      "rot": [
+        35,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "seg": 6,
+      "pos": [
+        0.53,
+        0.4978,
+        0.0794
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.65,
+        -0.0334
+      ],
+      "size": [
+        0.828,
+        0.917
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 7
     }
   ],
   "lod1": [
@@ -464,14 +759,28 @@
     {
       "op": "box",
       "size": [
-        1.14,
+        0.98,
         0.06,
-        0.16
+        0.14
       ],
       "pos": [
         0.0,
         0.03,
-        0.01
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.035,
+        0.175
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.012
       ],
       "mat": 0
     },
@@ -505,20 +814,48 @@
     {
       "op": "box",
       "size": [
-        0.372,
+        0.048,
         1.084,
-        0.022
+        0.038
+      ],
+      "pos": [
+        -0.463,
+        0.65,
+        0.043
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        1.084,
+        0.038
+      ],
+      "pos": [
+        -0.043,
+        0.65,
+        0.043
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.518,
+        0.02
       ],
       "pos": [
         -0.253,
-        0.65,
+        0.9292,
         0.043
       ],
       "mat": 1,
       "uv": {
         "scale": [
           1,
-          4.13
+          2.07
         ]
       }
     },
@@ -526,57 +863,299 @@
       "op": "box",
       "size": [
         0.372,
-        1.084,
-        0.022
+        0.518,
+        0.02
       ],
       "pos": [
-        0.253,
-        0.65,
+        -0.253,
+        0.3708,
         0.043
       ],
       "mat": 1,
       "uv": {
         "scale": [
           1,
-          4.13
+          2.07
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        1.084,
+        0.038
+      ],
+      "pos": [
+        0.043,
+        0.65,
+        0.043
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.048,
+        1.084,
+        0.038
+      ],
+      "pos": [
+        0.463,
+        0.65,
+        0.043
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.518,
+        0.02
+      ],
+      "pos": [
+        0.253,
+        0.9292,
+        0.043
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2.07
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.518,
+        0.02
+      ],
+      "pos": [
+        0.253,
+        0.3708,
+        0.043
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2.07
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.21,
+        0.1212
+      ],
+      "pos": [
+        -0.527,
+        0.655,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.21,
+        0.1212
+      ],
+      "pos": [
+        0.527,
+        0.655,
+        0.0
+      ],
+      "mat": 6
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.1,
+        0.06,
         1.3,
         0.14
       ],
       "pos": [
-        0.0,
+        -0.52,
         0.65,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        0.06,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        1.27,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.98,
-        1.18
+        0.06,
+        0.14
+      ],
+      "pos": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.14,
+        0.035,
+        0.175
+      ],
+      "pos": [
+        0.0,
+        0.0175,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        1.18,
+        0.1008
       ],
       "pos": [
         0.0,
         0.65,
-        0.072
+        -0.006
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.518,
+        0.02
+      ],
+      "pos": [
+        -0.253,
+        0.9292,
+        0.043
       ],
       "mat": 1,
       "uv": {
         "scale": [
-          2,
-          4.13
+          1,
+          2.07
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.518,
+        0.02
+      ],
+      "pos": [
+        -0.253,
+        0.3708,
+        0.043
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2.07
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.518,
+        0.02
+      ],
+      "pos": [
+        0.253,
+        0.9292,
+        0.043
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2.07
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.372,
+        0.518,
+        0.02
+      ],
+      "pos": [
+        0.253,
+        0.3708,
+        0.043
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          2.07
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.21,
+        0.1212
+      ],
+      "pos": [
+        -0.527,
+        0.655,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        1.21,
+        0.1212
+      ],
+      "pos": [
+        0.527,
+        0.655,
+        0.0
+      ],
+      "mat": 6
     }
   ],
-  "notes": "Sun-weathered peeling-paint wooden louvered window from old-city residential lanes."
+  "notes": "Sun-weathered peeling-paint wooden louvered window from old-city residential lanes. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

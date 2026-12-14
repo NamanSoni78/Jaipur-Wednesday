@@ -6,10 +6,10 @@
     "windows",
     "fixed",
     "exterior",
-    "class:default",
     "residential",
     "clerestory",
-    "privacy"
+    "privacy",
+    "class:detail"
   ],
   "bbox": [
     1.81,
@@ -19,66 +19,121 @@
   "materials": [
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#485860",
+      "color": "#8aa2b0",
       "roughness": 0.54,
-      "metalness": 0.6
+      "metalness": 0.18
     },
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#566870",
+      "color": "#89a3ae",
       "roughness": 0.5,
-      "metalness": 0.58
+      "metalness": 0.18
     },
     {
       "tex": "windows/glass_frosted_reeded_a",
-      "color": "#dce6e8",
-      "roughness": 0.28,
-      "metalness": 0.0,
+      "color": "#eef9ff",
+      "roughness": 0.08,
+      "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.68,
+      "opacity": 0.84,
       "side": "double"
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "slate_steel",
       "partColors": [
-        "#485860",
-        "#566870",
+        "#849daa",
+        "#839eaa",
         null,
-        null
+        "#9ad0ee",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "bazaar_teal",
       "partColors": [
-        "#3f7278",
-        "#4d848a",
+        "#5fa8b0",
+        "#60a8b0",
         null,
-        null
+        "#9ad0ee",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_maroon",
       "partColors": [
-        "#763632",
-        "#88423e",
+        "#f97f77",
+        "#f68079",
         null,
-        null
+        "#9ad0ee",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "chuna_white",
       "partColors": [
-        "#dcd6c8",
-        "#e8e2d5",
+        "#ddd6c7",
+        "#e8e2d4",
         null,
-        null
+        "#9ad0ee",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -165,6 +220,80 @@
         -0.049
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.014,
+        0.013
+      ],
+      "size": [
+        1.7738,
+        0.028,
+        0.0936
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.0715
+      ],
+      "pos": [
+        0.0,
+        0.445,
+        0.0286
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.078
+      ],
+      "pos": [
+        -0.6154,
+        0.045,
+        0.0208
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.078
+      ],
+      "pos": [
+        0.6154,
+        0.045,
+        0.0208
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.25,
+        -0.0208
+      ],
+      "size": [
+        1.3032,
+        0.357
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [
@@ -213,73 +342,77 @@
     },
     {
       "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.014,
+        0.013
+      ],
       "size": [
+        1.7738,
         0.028,
-        0.404,
-        0.0605
-      ],
-      "pos": [
-        0.0,
-        0.25,
-        0.008
-      ],
-      "mat": 1
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.704,
-        0.404
-      ],
-      "pos": [
-        0.0,
-        0.25,
-        0.012
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.704,
-        0.404
-      ],
-      "pos": [
-        0.0,
-        0.25,
-        -0.049
-      ],
-      "mat": 3
+        0.0936
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.8,
+        0.048,
         0.5,
         0.11
       ],
       "pos": [
-        0.0,
+        -0.876,
         0.25,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.704,
+        0.048,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        0.476,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.704,
-        0.404
+        0.048,
+        0.11
       ],
       "pos": [
         0.0,
-        0.25,
-        0.057
+        0.024,
+        0.0
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.014,
+        0.013
+      ],
+      "size": [
+        1.7738,
+        0.028,
+        0.0936
+      ]
     }
   ],
-  "notes": "Frosted reeded-glass steel clerestory window for privacy along narrow Jaipur side setbacks."
+  "notes": "Frosted reeded-glass steel clerestory window for privacy along narrow Jaipur side setbacks. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

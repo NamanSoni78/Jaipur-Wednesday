@@ -10,7 +10,7 @@
     "shutter",
     "wood",
     "open",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.79,
@@ -20,73 +20,132 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#7c5134",
+      "color": "#ee9f66",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "windows/wood_batten_slats_a",
-      "color": "#8e5f3e",
+      "color": "#fab380",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#6a452c",
+      "color": "#ed9f68",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
-      "tex": "samples/rust_metal_a",
-      "color": "#3d3530",
-      "roughness": 0.75,
-      "metalness": 0.55
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#ad9b90",
+      "roughness": 0.58,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#93a0ac",
+      "roughness": 0.44,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#ffc85d",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#5e6872",
+      "roughness": 0.38,
+      "metalness": 0.2
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.22,
+      "metalness": 0.26
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "aged_teak",
       "partColors": [
-        "#7c5134",
-        "#8e5f3e",
-        "#6a452c",
-        "#343638"
+        "#e99962",
+        "#e89a60",
+        "#e69a64",
+        "#96999f",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_indigo",
       "partColors": [
-        "#33547a",
-        "#3f658f",
-        "#2b4666",
-        "#2e3134"
+        "#71acf1",
+        "#70adef",
+        "#74aced",
+        "#929aa1",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "heritage_teal",
       "partColors": [
-        "#2f6b70",
-        "#3a7d82",
-        "#26575c",
-        "#303336"
+        "#58bbc0",
+        "#56bcc0",
+        "#5ebabf",
+        "#929aa1",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "mustard_ochre",
       "partColors": [
-        "#b8863c",
-        "#cc994b",
-        "#996f30",
-        "#3a3530"
+        "#e3a03d",
+        "#dea144",
+        "#e3a03c",
+        "#a3978d",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
-        "#c47482",
-        "#d68694",
-        "#a6606d",
-        "#3a3638"
+        "#fa8c9a",
+        "#f08f9b",
+        "#fc8b9c",
+        "#a0979b",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     }
   ],
@@ -256,22 +315,245 @@
     },
     {
       "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3239,
+        0.275,
+        0.12
+      ],
       "size": [
-        0.08,
-        0.026,
-        0.014
+        0.0948,
+        0.035,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3239,
+        0.975,
+        0.12
+      ],
+      "size": [
+        0.0948,
+        0.035,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3239,
+        0.275,
+        0.12
+      ],
+      "size": [
+        0.0948,
+        0.035,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3239,
+        0.975,
+        0.12
+      ],
+      "size": [
+        0.0948,
+        0.035,
+        0.06
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4108,
+        0.065,
+        0.075
       ],
       "pos": [
-        0.0324,
-        0.6028,
-        0.2602
+        0.0,
+        1.214,
+        -0.255
       ],
-      "mat": 3,
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4508,
+        0.055,
+        0.085
+      ],
+      "pos": [
+        0.0,
+        0.028,
+        -0.25
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.062,
+        1.19,
+        0.075
+      ],
+      "pos": [
+        -0.1734,
+        0.625,
+        -0.255
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.085
+      ],
+      "seg": 8,
+      "pos": [
+        -0.1734,
+        0.275,
+        -0.213
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "seg": 6,
+      "pos": [
+        -0.1734,
+        0.323,
+        -0.213
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.085
+      ],
+      "seg": 8,
+      "pos": [
+        -0.1734,
+        0.975,
+        -0.213
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "seg": 6,
+      "pos": [
+        -0.1734,
+        1.023,
+        -0.213
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.062,
+        1.19,
+        0.075
+      ],
+      "pos": [
+        0.1734,
+        0.625,
+        -0.255
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.085
+      ],
+      "seg": 8,
+      "pos": [
+        0.1734,
+        0.275,
+        -0.213
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "seg": 6,
+      "pos": [
+        0.1734,
+        0.323,
+        -0.213
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.085
+      ],
+      "seg": 8,
+      "pos": [
+        0.1734,
+        0.975,
+        -0.213
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.014
+      ],
+      "seg": 6,
+      "pos": [
+        0.1734,
+        1.023,
+        -0.213
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.625,
+        -0.096
+      ],
+      "size": [
+        0.5688,
+        0.875
+      ],
       "rot": [
         0.0,
-        -50.0,
+        0.0,
         0.0
-      ]
+      ],
+      "mat": 8
     }
   ],
   "lod1": [
@@ -346,56 +628,75 @@
     {
       "op": "box",
       "size": [
-        0.61,
-        0.075,
-        0.022
+        0.4108,
+        0.065,
+        0.075
       ],
       "pos": [
-        -0.1358,
-        0.209,
-        0.0488
-      ],
-      "mat": 2,
-      "rot": [
         0.0,
-        -50.0,
-        0.0
-      ]
+        1.214,
+        -0.255
+      ],
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.61,
-        0.075,
-        0.022
+        0.4508,
+        0.055,
+        0.085
       ],
       "pos": [
-        -0.1358,
-        1.041,
-        0.0488
-      ],
-      "mat": 2,
-      "rot": [
         0.0,
-        -50.0,
-        0.0
-      ]
+        0.028,
+        -0.25
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.062,
+        1.19,
+        0.075
+      ],
+      "pos": [
+        -0.1734,
+        0.625,
+        -0.255
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.062,
+        1.19,
+        0.075
+      ],
+      "pos": [
+        0.1734,
+        0.625,
+        -0.255
+      ],
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.78,
+        0.065,
         1.25,
-        0.0665
+        0.095
       ],
       "pos": [
-        0.0,
+        -0.3575,
         0.625,
-        -0.2578
+        -0.2478
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "box",
@@ -423,5 +724,5 @@
       }
     }
   ],
-  "notes": "Single-leaf wooden batten shutter propped half-open at 50 degrees with attached Z-brace and iron strap hinges."
+  "notes": "Single-leaf wooden batten shutter propped half-open at 50 degrees with attached Z-brace and iron strap hinges. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

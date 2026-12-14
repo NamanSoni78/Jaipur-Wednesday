@@ -8,7 +8,7 @@
     "marble",
     "residential",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.9,
@@ -18,20 +18,32 @@
   "materials": [
     {
       "tex": "windows/marble_makrana_a",
-      "color": "#f2eee6",
-      "roughness": 0.32,
+      "color": "#f9f1e3",
+      "roughness": 0.64,
       "metalness": 0.0
     },
     {
       "tex": "windows/plaster_worn_cream_a",
-      "color": "#d8d0c4",
-      "roughness": 0.9,
+      "color": "#dcd2c2",
+      "roughness": 0.86,
       "metalness": 0.0
     },
     {
       "tex": "windows/concrete_weathered_a",
-      "color": "#b5aa9c",
-      "roughness": 0.92,
+      "color": "#d7c7b3",
+      "roughness": 0.86,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f2b884",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -39,33 +51,41 @@
     {
       "name": "makrana_white",
       "partColors": [
-        "#f2eee6",
-        "#d8d0c4",
-        "#b5aa9c"
+        "#f6f0e4",
+        "#dcd2c2",
+        "#ccbdaa",
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
       "name": "cream_veined",
       "partColors": [
-        "#e8dec8",
-        "#cfc4ae",
-        "#a89c88"
+        "#ede0c6",
+        "#d4c6ac",
+        "#cfbda1",
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
       "name": "pink_tinged",
       "partColors": [
-        "#ebd8d6",
-        "#d2bcb8",
-        "#b09692"
+        "#f0d9d4",
+        "#d7bdb6",
+        "#dbb8af",
+        "#eeb785",
+        "#f0c694"
       ]
     },
     {
       "name": "aged_ivory",
       "partColors": [
-        "#ded5c0",
-        "#c2b8a2",
-        "#968c78"
+        "#e3d7be",
+        "#cbbea3",
+        "#cebe9e",
+        "#eeb785",
+        "#f0c694"
       ]
     }
   ],
@@ -160,6 +180,166 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.324,
+        0.0224,
+        -0.0192
+      ],
+      "size": [
+        0.072,
+        0.0416,
+        0.1728
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.324,
+        0.0112,
+        -0.0528
+      ],
+      "size": [
+        0.0585,
+        0.0208,
+        0.108
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.324,
+        0.0224,
+        -0.0192
+      ],
+      "size": [
+        0.072,
+        0.0416,
+        0.1728
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.324,
+        0.0112,
+        -0.0528
+      ],
+      "size": [
+        0.0585,
+        0.0208,
+        0.108
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0496,
+        0.1032
+      ],
+      "size": [
+        0.882,
+        0.018,
+        0.024
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        -0.4095,
+        0.0624,
+        0.0
+      ],
+      "size": [
+        0.063,
+        0.0304,
+        0.2256
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 0,
+      "pos": [
+        0.4095,
+        0.0624,
+        0.0
+      ],
+      "size": [
+        0.063,
+        0.0304,
+        0.2256
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0192,
+        0.0192,
+        0.88
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.0608,
+        0.0968
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.82,
+        0.0208,
+        0.1632
+      ],
+      "pos": [
+        0.0,
+        0.0448,
+        -0.0096
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.0288,
+        0.204
+      ],
+      "pos": [
+        -0.415,
+        0.0624,
+        0.0
+      ],
+      "mat": 4
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.0288,
+        0.204
+      ],
+      "pos": [
+        0.415,
+        0.0624,
+        0.0
+      ],
+      "mat": 4
     }
   ],
   "lod1": [
@@ -182,41 +362,95 @@
       "size": [
         0.9,
         0.04,
-        0.22
+        0.2
       ],
       "pos": [
         0.0,
         0.045,
-        0.01
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.9
+      ],
+      "pos": [
+        0.0,
+        0.045,
+        0.1
+      ],
+      "seg": 4,
+      "mat": 0,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0192,
+        0.0192,
+        0.88
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.0608,
+        0.0968
+      ],
+      "rot": [
+        0,
+        0,
+        90
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.86,
-        0.015,
-        0.03
+        0.82,
+        0.0208,
+        0.1632
       ],
       "pos": [
         0.0,
-        0.0725,
-        -0.095
+        0.0448,
+        -0.0096
       ],
-      "mat": 0
+      "mat": 4
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.9,
-        0.055,
-        0.22
+        0.86,
+        0.025,
+        0.16
       ],
       "pos": [
         0.0,
+        0.0125,
+        -0.02
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.9,
         0.04,
+        0.2
+      ],
+      "pos": [
+        0.0,
+        0.045,
         0.0
       ],
       "mat": 0
@@ -224,17 +458,17 @@
     {
       "op": "box",
       "size": [
-        0.86,
-        0.02,
-        0.16
+        0.82,
+        0.0208,
+        0.1632
       ],
       "pos": [
         0.0,
-        0.01,
-        -0.02
+        0.0448,
+        -0.0096
       ],
-      "mat": 1
+      "mat": 4
     }
   ],
-  "notes": "Narrow 0.9m Makrana marble sill with bullnose front lip, underside drip groove, and mortar bed. Common on Jaipur bathroom and stair windows."
+  "notes": "Narrow 0.9m Makrana marble sill with bullnose front lip, underside drip groove, and mortar bed. Common on Jaipur bathroom and stair windows. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }

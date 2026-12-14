@@ -19,22 +19,41 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#7f583c",
+      "color": "#e6a16c",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "windows/jaali_wood_diagonal_cutout",
-      "color": "#946b4c",
+      "color": "#f2c29c",
       "roughness": 0.8,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#5e3f2a",
+      "color": "#e7a16f",
       "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f3b882",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -42,33 +61,45 @@
     {
       "name": "weathered_teak",
       "partColors": [
-        "#7f583c",
-        "#946b4c",
-        "#5e3f2a"
+        "#e19b68",
+        "#fdb37a",
+        "#e09b6a",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "aged_sheesham",
       "partColors": [
-        "#5c3d2a",
-        "#724e38",
-        "#422b1d"
+        "#e19a6c",
+        "#feb283",
+        "#e19a6e",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "honey_deodar",
       "partColors": [
-        "#a4774a",
-        "#b88c5e",
-        "#825b36"
+        "#e19d59",
+        "#f5b775",
+        "#e19d5b",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "charred_walnut",
       "partColors": [
-        "#4a3629",
-        "#604838",
-        "#36271d"
+        "#d29d7a",
+        "#ecb690",
+        "#d29d7a",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -163,6 +194,156 @@
       ],
       "mat": 0,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.035,
+        0.0112
+      ],
+      "size": [
+        2.2736,
+        0.0699,
+        0.112
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.9976,
+        0.1472,
+        0.0308
+      ],
+      "size": [
+        0.1392,
+        0.1012,
+        0.0308
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.9976,
+        1.6928,
+        0.0308
+      ],
+      "size": [
+        0.1392,
+        0.1012,
+        0.0308
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.9976,
+        0.1472,
+        0.0308
+      ],
+      "size": [
+        0.1392,
+        0.1012,
+        0.0308
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.9976,
+        1.6928,
+        0.0308
+      ],
+      "size": [
+        0.1392,
+        0.1012,
+        0.0308
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -1.105,
+        0.06,
+        0.055
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -1.105,
+        1.78,
+        0.055
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        1.105,
+        0.06,
+        0.055
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        1.105,
+        1.78,
+        0.055
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -171,7 +352,7 @@
       "size": [
         0.075,
         1.84,
-        0.1204
+        0.1232
       ],
       "pos": [
         -1.1225,
@@ -186,7 +367,7 @@
       "size": [
         2.32,
         0.075,
-        0.1316
+        0.14
       ],
       "pos": [
         0.0,
@@ -200,7 +381,7 @@
       "size": [
         2.17,
         0.28,
-        0.1008
+        0.1036
       ],
       "pos": [
         0.0,
@@ -210,23 +391,47 @@
       "mat": 2
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         2.17,
-        1.485
+        0.04,
+        0.1176
       ],
       "pos": [
         0.0,
+        0.3,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.485,
+        0.1008
+      ],
+      "pos": [
+        -0.3617,
         1.0225,
         0.0
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          5.0,
-          3.0
-        ]
-      }
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.035,
+        0.0112
+      ],
+      "size": [
+        2.2736,
+        0.0699,
+        0.112
+      ]
     }
   ],
   "lod2": [
@@ -235,7 +440,7 @@
       "size": [
         0.075,
         1.84,
-        0.1176
+        0.1232
       ],
       "pos": [
         -1.1225,
@@ -250,48 +455,43 @@
       "size": [
         2.32,
         0.075,
-        0.126
+        0.14
       ],
       "pos": [
         0.0,
         1.8025,
         0.0
       ],
-      "mat": 0
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        2.32,
+        2.17,
         0.28,
-        0.098
+        0.1036
       ],
       "pos": [
         0.0,
         0.14,
         0.0
       ],
-      "mat": 0
+      "mat": 2
     },
     {
-      "op": "plane",
-      "size": [
-        2.17,
-        1.485
-      ],
+      "op": "box",
+      "mat": 3,
       "pos": [
         0.0,
-        1.0225,
-        0.0
+        0.035,
+        0.0112
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          5.0,
-          3.0
-        ]
-      }
+      "size": [
+        2.2736,
+        0.0699,
+        0.112
+      ]
     }
   ],
-  "notes": "Wide 3-bay teak veranda diagonal lattice screen with solid lower kickboard."
+  "notes": "Wide 3-bay teak veranda diagonal lattice screen with solid lower kickboard. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

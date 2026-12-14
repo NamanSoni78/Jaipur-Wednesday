@@ -23,80 +23,125 @@
   "materials": [
     {
       "tex": "windows/rolling_shutter_slats_a",
-      "color": "#76828a",
-      "roughness": 0.54,
-      "metalness": 0.68
+      "color": "#a5adaf",
+      "roughness": 0.56,
+      "metalness": 0.0
     },
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#5f6a72",
+      "color": "#91a0ac",
       "roughness": 0.56,
-      "metalness": 0.68
+      "metalness": 0.18
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#3a4045",
-      "roughness": 0.48,
-      "metalness": 0.78
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#93a0ac",
+      "roughness": 0.44,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#ffc85d",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#5e6872",
+      "roughness": 0.38,
+      "metalness": 0.2
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.22,
+      "metalness": 0.26
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "bazaar_grey",
       "partColors": [
-        "#76828a",
-        "#5f6a72",
-        "#3a4045"
+        "#9aa8af",
+        "#8c9ba7",
+        "#bac9d6",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "shop_blue",
       "partColors": [
-        "#38628a",
-        "#2d5173",
-        "#2b3845"
+        "#6bafee",
+        "#63a2de",
+        "#a6ccf3",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
-        "#c77a88",
-        "#ab6673",
-        "#5c3f45"
+        "#f48e9c",
+        "#e08394",
+        "#fdb6c4",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "shop_green",
       "partColors": [
-        "#386b52",
-        "#2d5742",
-        "#283d33"
+        "#6bbc8e",
+        "#63ac88",
+        "#99d7b9",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "marigold_yellow",
       "partColors": [
-        "#c99438",
-        "#ab7d2d",
-        "#4d3e28"
+        "#e3a232",
+        "#cf9530",
+        "#eac38a",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     }
   ],
   "parts": [
-    {
-      "op": "box",
-      "size": [
-        3.2,
-        0.38,
-        0.36
-      ],
-      "pos": [
-        0.0,
-        2.56,
-        0.0
-      ],
-      "mat": 1
-    },
     {
       "op": "box",
       "size": [
@@ -248,22 +293,303 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -1.312,
+        0.605,
+        0.076
+      ],
+      "size": [
+        0.384,
+        0.077,
+        0.038
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -1.312,
+        2.145,
+        0.076
+      ],
+      "size": [
+        0.384,
+        0.077,
+        0.038
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        1.312,
+        0.605,
+        0.076
+      ],
+      "size": [
+        0.384,
+        0.077,
+        0.038
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        1.312,
+        2.145,
+        0.076
+      ],
+      "size": [
+        0.384,
+        0.077,
+        0.038
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.32,
+        0.0912
+      ],
+      "size": [
+        0.128,
+        0.275,
+        0.0456
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        -1.555,
+        0.605,
+        0.174
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        -1.47,
+        0.605,
+        0.174
+      ],
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        -1.42,
+        0.605,
+        0.18
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        -1.555,
+        2.145,
+        0.174
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        -1.47,
+        2.145,
+        0.174
+      ],
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        -1.42,
+        2.145,
+        0.18
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        1.555,
+        0.605,
+        0.174
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        1.47,
+        0.605,
+        0.174
+      ],
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        1.42,
+        0.605,
+        0.18
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        1.555,
+        2.145,
+        0.174
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        1.47,
+        2.145,
+        0.174
+      ],
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        1.42,
+        2.145,
+        0.18
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.16
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        1.32,
+        0.178
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        -0.048,
+        1.32,
+        0.178
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        0.048,
+        1.32,
+        0.178
+      ],
+      "mat": 6
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        3.2,
-        0.38,
-        0.36
+        3.21,
+        0.04,
+        0.02
       ],
       "pos": [
         0.0,
-        2.56,
-        0.0
+        2.39,
+        0.18
       ],
-      "mat": 1
+      "mat": 2
     },
     {
       "op": "box",
@@ -319,16 +645,16 @@
     {
       "op": "box",
       "size": [
-        3.2,
-        0.38,
-        0.36
+        3.21,
+        0.04,
+        0.02
       ],
       "pos": [
         0.0,
-        2.56,
-        0.0
+        2.39,
+        0.18
       ],
-      "mat": 1
+      "mat": 2
     },
     {
       "op": "box",
@@ -366,5 +692,5 @@
       }
     }
   ],
-  "notes": "Wide 3.2m showroom rolling shutter raised 3/4 open, showing deep sheet-metal hood, side guide rails, and 3 bottom pull handles."
+  "notes": "Wide 3.2m showroom rolling shutter raised 3/4 open, showing deep sheet-metal hood, side guide rails, and 3 bottom pull handles. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

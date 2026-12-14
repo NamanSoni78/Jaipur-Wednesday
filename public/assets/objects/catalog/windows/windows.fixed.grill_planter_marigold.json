@@ -9,7 +9,7 @@
     "planter",
     "residential",
     "exterior",
-    "class:vegetation"
+    "class:detail"
   ],
   "bbox": [
     1.26,
@@ -19,100 +19,157 @@
   "materials": [
     {
       "tex": "samples/plaster_pink_a",
-      "color": "#d98494",
-      "roughness": 0.88,
-      "metalness": 0.0
-    },
-    {
-      "tex": "windows/metal_painted_worn_a",
-      "color": "#303438",
-      "roughness": 0.56,
-      "metalness": 0.68
-    },
-    {
-      "tex": "windows/grill_diamond_mesh_cutout",
-      "color": "#303438",
-      "roughness": 0.56,
-      "metalness": 0.65,
-      "alphaTest": 0.5,
-      "side": "double"
-    },
-    {
-      "color": "#bcd6dc",
-      "roughness": 0.1,
-      "metalness": 0.05,
-      "transparent": true,
-      "opacity": 0.4,
-      "side": "double",
-      "tex": "windows/glass_tinted_dusty_a"
-    },
-    {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
-    },
-    {
-      "tex": "windows/terracotta_pot_a",
-      "color": "#c46844",
+      "color": "#ffb4c7",
       "roughness": 0.86,
       "metalness": 0.0
     },
     {
+      "tex": "windows/metal_painted_worn_a",
+      "color": "#90a1a9",
+      "roughness": 0.55,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/grill_diamond_mesh_cutout",
+      "color": "#95a6af",
+      "roughness": 0.54,
+      "metalness": 0.18,
+      "alphaTest": 0.5,
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "color": "#eef9ff",
+      "roughness": 0.08,
+      "metalness": 0.05,
+      "transparent": true,
+      "opacity": 0.84,
+      "side": "double",
+      "tex": "windows/glass_tinted_dusty_a"
+    },
+    {
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
+    },
+    {
+      "tex": "windows/terracotta_pot_a",
+      "color": "#ffaf72",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
       "tex": "windows/planter_foliage_cutout",
-      "color": "#5a8a40",
+      "color": "#ffffff",
+      "roughness": 0.6,
+      "metalness": 0.0,
+      "alphaTest": 0.42,
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
       "roughness": 0.82,
       "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "jaipur_pink_terracotta",
       "partColors": [
-        "#d98494",
-        "#32363a",
-        "#32363a",
+        "#ffa8ba",
+        "#919aa3",
+        "#919aa3",
         null,
-        null,
-        "#c46844",
-        "#5c8c42"
+        "#9ad0ee",
+        "#ffae75",
+        "#ffffff",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "ochre_black_grill",
       "partColors": [
-        "#cfa05c",
-        "#2c3034",
-        "#2c3034",
+        "#f4b964",
+        "#909aa5",
+        "#909aa5",
         null,
-        null,
-        "#b85c3a",
-        "#689848"
+        "#9ad0ee",
+        "#ffae75",
+        "#ffffff",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "chuna_white_green",
       "partColors": [
-        "#e4ded2",
-        "#3a5a44",
-        "#3a5a44",
+        "#e8e0d0",
+        "#72a883",
+        "#72a883",
         null,
-        null,
-        "#cc704c",
-        "#52823a"
+        "#9ad0ee",
+        "#ffae78",
+        "#ffffff",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "teal_frame_pots",
       "partColors": [
-        "#4c7a82",
-        "#34383c",
-        "#34383c",
+        "#87cdd5",
+        "#919aa3",
+        "#919aa3",
         null,
-        null,
-        "#ba623e",
-        "#629244"
+        "#9ad0ee",
+        "#ffae75",
+        "#ffffff",
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -487,6 +544,80 @@
         -60.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 7,
+      "pos": [
+        0.0,
+        0.0245,
+        0.0484
+      ],
+      "size": [
+        1.2348,
+        0.049,
+        0.3485
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.295,
+        0.1065
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        -0.4284,
+        0.045,
+        0.0774
+      ],
+      "mat": 10
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        0.4284,
+        0.045,
+        0.0774
+      ],
+      "mat": 10
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.675,
+        -0.0774
+      ],
+      "size": [
+        0.9072,
+        0.952
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 11
     }
   ],
   "lod1": [
@@ -534,36 +665,10 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.13,
-        1.23
-      ],
-      "pos": [
-        0.0,
-        0.675,
-        -0.085
-      ],
-      "mat": 3
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.13,
-        1.23
-      ],
-      "pos": [
-        0.0,
-        0.675,
-        -0.159
-      ],
-      "mat": 4
-    },
-    {
       "op": "box",
       "size": [
         1.21,
-        0.02,
+        0.018,
         0.26
       ],
       "pos": [
@@ -574,124 +679,81 @@
       "mat": 1
     },
     {
-      "op": "plane",
-      "size": [
-        1.19,
-        1.27
-      ],
-      "pos": [
-        0.0,
-        0.675,
-        0.225
-      ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          2.0,
-          2.16
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.062,
+          0.04
+        ],
+        [
+          0.082,
+          0.15
+        ],
+        [
+          0.09,
+          0.17
+        ],
+        [
+          0.08,
+          0.18
         ]
-      }
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.085,
-        0.058,
-        0.175
       ],
       "pos": [
         -0.325,
-        0.139,
+        0.051,
         0.105
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 5
     },
     {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.28
-      ],
-      "pos": [
-        -0.325,
-        0.3174,
-        0.105
-      ],
-      "mat": 6,
-      "rot": [
-        0.0,
-        25.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.28
-      ],
-      "pos": [
-        -0.325,
-        0.3174,
-        0.105
-      ],
-      "mat": 6,
-      "rot": [
-        0.0,
-        -45.0,
-        0.0
-      ]
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.085,
-        0.058,
-        0.175
+      "op": "lathe",
+      "profile": [
+        [
+          0.055,
+          0.0
+        ],
+        [
+          0.062,
+          0.04
+        ],
+        [
+          0.082,
+          0.15
+        ],
+        [
+          0.09,
+          0.17
+        ],
+        [
+          0.08,
+          0.18
+        ]
       ],
       "pos": [
         0.325,
-        0.139,
+        0.051,
         0.105
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 5
     },
     {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.32
-      ],
+      "op": "box",
+      "mat": 7,
       "pos": [
-        0.325,
-        0.3326,
-        0.105
-      ],
-      "mat": 6,
-      "rot": [
         0.0,
-        25.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
+        0.0245,
+        0.0484
+      ],
       "size": [
-        0.26,
-        0.32
-      ],
-      "pos": [
-        0.325,
-        0.3326,
-        0.105
-      ],
-      "mat": 6,
-      "rot": [
-        0.0,
-        -45.0,
-        0.0
+        1.2348,
+        0.049,
+        0.3485
       ]
     }
   ],
@@ -699,35 +761,51 @@
     {
       "op": "box",
       "size": [
-        1.25,
+        0.06,
         1.35,
         0.13
       ],
       "pos": [
-        0.0,
+        -0.595,
         0.675,
+        -0.1
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.13,
+        0.06,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.32,
         -0.1
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.13,
-        1.23
+        0.06,
+        0.13
       ],
       "pos": [
         0.0,
-        0.675,
-        -0.031
+        0.03,
+        -0.1
       ],
-      "mat": 3
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         1.21,
-        0.022,
+        0.018,
         0.26
       ],
       "pos": [
@@ -738,80 +816,19 @@
       "mat": 1
     },
     {
-      "op": "plane",
-      "size": [
-        1.19,
-        1.27
-      ],
+      "op": "box",
+      "mat": 7,
       "pos": [
         0.0,
-        0.675,
-        0.225
+        0.0245,
+        0.0484
       ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          2.0,
-          2.16
-        ]
-      }
-    },
-    {
-      "op": "cyl",
       "size": [
-        0.082,
-        0.058,
-        0.17
-      ],
-      "pos": [
-        -0.325,
-        0.136,
-        0.105
-      ],
-      "seg": 5,
-      "mat": 5
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.28
-      ],
-      "pos": [
-        -0.325,
-        0.3174,
-        0.105
-      ],
-      "mat": 6
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.082,
-        0.058,
-        0.17
-      ],
-      "pos": [
-        0.325,
-        0.136,
-        0.105
-      ],
-      "seg": 5,
-      "mat": 5
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.26,
-        0.32
-      ],
-      "pos": [
-        0.325,
-        0.3326,
-        0.105
-      ],
-      "mat": 6
+        1.2348,
+        0.049,
+        0.3485
+      ]
     }
   ],
-  "notes": "Pink City plaster-framed window with diamond-mesh protruding safety cage and twin clay pots."
+  "notes": "Pink City plaster-framed window with diamond-mesh protruding safety cage and twin clay pots. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

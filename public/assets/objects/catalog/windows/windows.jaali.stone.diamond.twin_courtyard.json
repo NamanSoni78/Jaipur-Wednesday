@@ -19,27 +19,46 @@
   "materials": [
     {
       "tex": "windows/sandstone_jaipur_a",
-      "color": "#cfa87e",
-      "roughness": 0.88,
+      "color": "#ebba83",
+      "roughness": 0.84,
       "metalness": 0.0
     },
     {
       "tex": "windows/jaali_diamond_lattice_cutout",
-      "color": "#dcc09a",
-      "roughness": 0.85,
+      "color": "#e7c699",
+      "roughness": 0.84,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "color": "#161210",
-      "roughness": 1.0,
+      "color": "#827369",
+      "roughness": 0.94,
       "metalness": 0.0
     },
     {
       "tex": "windows/sandstone_jaipur_a",
-      "color": "#a8825b",
-      "roughness": 0.9,
+      "color": "#f5b878",
+      "roughness": 0.84,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f3b882",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
       "metalness": 0.0
     }
   ],
@@ -47,46 +66,61 @@
     {
       "name": "jaipur_sandstone",
       "partColors": [
-        "#cfa87e",
-        "#dcc09a",
+        "#e8b985",
+        "#e2c297",
         null,
-        "#a9835d"
+        "#efb87e",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "karauli_red",
       "partColors": [
-        "#b3664b",
-        "#c57f64",
+        "#ffae82",
+        "#ffae85",
         null,
-        "#8e4d37"
+        "#ffae83",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "pink_chuna",
       "partColors": [
-        "#d68780",
-        "#e3a39b",
+        "#ffab9f",
+        "#faafa3",
         null,
-        "#b66963"
+        "#ffab9f",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "ochre_haveli",
       "partColors": [
-        "#c99654",
-        "#dab074",
+        "#fbb760",
+        "#ebba74",
         null,
-        "#a4773e"
+        "#fbb761",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "lime_whitewash",
       "partColors": [
-        "#e3dac8",
-        "#ece5d6",
+        "#e8dcc6",
+        "#f0e7d4",
         null,
-        "#c4b9a4"
+        "#ccbea4",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -224,6 +258,156 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.0281,
+        0.0192
+      ],
+      "size": [
+        1.8424,
+        0.0562,
+        0.192
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.8084,
+        0.1184,
+        0.0528
+      ],
+      "size": [
+        0.1128,
+        0.0814,
+        0.0528
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.8084,
+        1.3616,
+        0.0528
+      ],
+      "size": [
+        0.1128,
+        0.0814,
+        0.0528
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.8084,
+        0.1184,
+        0.0528
+      ],
+      "size": [
+        0.1128,
+        0.0814,
+        0.0528
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.8084,
+        1.3616,
+        0.0528
+      ],
+      "size": [
+        0.1128,
+        0.0814,
+        0.0528
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -0.885,
+        0.06,
+        0.105
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -0.885,
+        1.42,
+        0.105
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        0.885,
+        0.06,
+        0.105
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        0.885,
+        1.42,
+        0.105
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 6
     }
   ],
   "lod1": [
@@ -247,7 +431,7 @@
       "size": [
         0.1,
         1.1775,
-        0.1469
+        0.1501
       ],
       "pos": [
         0.0,
@@ -259,62 +443,58 @@
     {
       "op": "box",
       "size": [
-        1.88,
-        0.165,
-        0.216
+        1.8,
+        0.1,
+        0.1632
       ],
       "pos": [
         0.0,
-        1.3975,
+        1.365,
         0.0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
+        0.065,
+        0.2208
+      ],
+      "pos": [
+        0.0,
+        1.4475,
+        0.0048
+      ],
+      "mat": 3
     },
     {
       "op": "box",
       "size": [
         1.88,
         0.075,
-        0.2208
+        0.2256
       ],
       "pos": [
         0.0,
         0.1,
-        0.0
+        0.0048
       ],
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.58,
-        1.1575
-      ],
+      "op": "box",
+      "mat": 4,
       "pos": [
         0.0,
-        0.7262,
-        -0.015
+        0.0281,
+        0.0192
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          4.0,
-          3.0
-        ]
-      }
-    },
-    {
-      "op": "plane",
       "size": [
-        1.58,
-        1.1575
-      ],
-      "pos": [
-        0.0,
-        0.7262,
-        -0.07
-      ],
-      "mat": 2
+        1.8424,
+        0.0562,
+        0.192
+      ]
     }
   ],
   "lod2": [
@@ -322,12 +502,12 @@
       "op": "box",
       "size": [
         0.11,
-        1.38,
+        1.315,
         0.1632
       ],
       "pos": [
         -0.845,
-        0.79,
+        0.7575,
         0.0
       ],
       "mat": 0,
@@ -336,13 +516,13 @@
     {
       "op": "box",
       "size": [
-        1.88,
-        0.165,
+        1.8,
+        0.1,
         0.1632
       ],
       "pos": [
         0.0,
-        1.3975,
+        1.365,
         0.0
       ],
       "mat": 0
@@ -351,48 +531,30 @@
       "op": "box",
       "size": [
         1.88,
+        0.065,
+        0.2208
+      ],
+      "pos": [
+        0.0,
+        1.4475,
+        0.0048
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        1.88,
         0.075,
-        0.1632
+        0.2256
       ],
       "pos": [
         0.0,
         0.1,
-        0.0
+        0.0048
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.58,
-        1.1775
-      ],
-      "pos": [
-        0.0,
-        0.7262,
-        -0.015
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          4.0,
-          3.0
-        ]
-      }
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.58,
-        1.1775
-      ],
-      "pos": [
-        0.0,
-        0.7262,
-        -0.07
-      ],
-      "mat": 2
     }
   ],
-  "notes": "Twin-bay haveli courtyard sandstone jaali with diamond lattice and central stone pier."
+  "notes": "Twin-bay haveli courtyard sandstone jaali with diamond lattice and central stone pier. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

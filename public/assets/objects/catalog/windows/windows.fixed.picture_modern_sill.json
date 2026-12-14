@@ -6,9 +6,9 @@
     "windows",
     "fixed",
     "exterior",
-    "class:default",
     "residential",
-    "modern"
+    "modern",
+    "class:detail"
   ],
   "bbox": [
     1.67,
@@ -18,66 +18,116 @@
   "materials": [
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#b8c0c6",
-      "roughness": 0.36,
-      "metalness": 0.78
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#a2aab0",
-      "roughness": 0.38,
-      "metalness": 0.76
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
-      "color": "#5c7e8c",
-      "roughness": 0.09,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.46,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "windows/marble_makrana_a",
-      "color": "#ebe6dc",
-      "roughness": 0.32,
+      "color": "#f2e9d9",
+      "roughness": 0.64,
       "metalness": 0.0
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "anodized_silver",
       "partColors": [
-        "#b8c0c6",
-        "#a2aab0",
+        "#bfc8cf",
+        "#bfc8d0",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "charcoal_black",
       "partColors": [
-        "#363a3e",
-        "#2b2e32",
+        "#bdc9d3",
+        "#bdc8d6",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "bronze_gold",
       "partColors": [
-        "#927a5a",
-        "#7e684c",
+        "#ebc38d",
+        "#ebc28f",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
@@ -86,8 +136,13 @@
         "#e6e4de",
         "#d8d5ce",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -174,6 +229,80 @@
         -0.049
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0227,
+        0.023
+      ],
+      "size": [
+        1.6366,
+        0.0454,
+        0.1656
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.11,
+        0.08
+      ],
+      "pos": [
+        0.0,
+        1.195,
+        0.0506
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        -0.5678,
+        0.045,
+        0.0368
+      ],
+      "mat": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.075,
+        0.1
+      ],
+      "pos": [
+        0.5678,
+        0.045,
+        0.0368
+      ],
+      "mat": 8
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.625,
+        -0.0368
+      ],
+      "size": [
+        1.2024,
+        0.882
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 9
     }
   ],
   "lod1": [
@@ -259,6 +388,38 @@
         -0.049
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0227,
+        0.023
+      ],
+      "size": [
+        1.6366,
+        0.0454,
+        0.1656
+      ]
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.625,
+        -0.0368
+      ],
+      "size": [
+        1.2024,
+        0.882
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 9
     }
   ],
   "lod2": [
@@ -279,30 +440,60 @@
     {
       "op": "box",
       "size": [
-        1.6,
+        0.048,
         1.208,
         0.11
       ],
       "pos": [
-        0.0,
+        -0.776,
         0.646,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.504,
+        0.048,
+        0.11
+      ],
+      "pos": [
+        0.0,
+        1.226,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         1.504,
-        1.112
+        0.048,
+        0.11
       ],
       "pos": [
         0.0,
-        0.646,
-        0.057
+        0.066,
+        0.0
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0227,
+        0.023
+      ],
+      "size": [
+        1.6366,
+        0.0454,
+        0.1656
+      ]
     }
   ],
-  "notes": "Unobstructed modern tinted picture window resting on a polished Makrana marble sill."
+  "notes": "Unobstructed modern tinted picture window resting on a polished Makrana marble sill. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

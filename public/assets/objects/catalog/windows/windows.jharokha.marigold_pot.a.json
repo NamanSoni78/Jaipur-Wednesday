@@ -19,119 +19,156 @@
   "materials": [
     {
       "tex": "windows/sandstone_jaipur_a",
-      "color": "#d4a488",
-      "roughness": 0.88,
+      "color": "#f2b690",
+      "roughness": 0.84,
       "metalness": 0.0
     },
     {
       "tex": "windows/sandstone_red_a",
-      "color": "#b66e54",
-      "roughness": 0.86,
+      "color": "#ffaf86",
+      "roughness": 0.84,
       "metalness": 0.0
     },
     {
       "tex": "windows/jaali_floral_lotus_cutout",
-      "color": "#dfc4a6",
-      "roughness": 0.85,
+      "color": "#e6c6a2",
+      "roughness": 0.84,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/jaali_trefoil_cutout",
-      "color": "#d8bca0",
-      "roughness": 0.86,
+      "color": "#e7c5a2",
+      "roughness": 0.84,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
-      "tex": "windows/slate_kota_a",
-      "color": "#78807a",
-      "roughness": 0.62,
-      "metalness": 0.0
+      "tex": "windows/sandstone_red_a",
+      "color": "#dfa07c",
+      "roughness": 0.76,
+      "metalness": 0.08
     },
     {
-      "color": "#161210",
-      "roughness": 0.98,
+      "color": "#827369",
+      "roughness": 0.94,
       "metalness": 0.0
     },
     {
       "tex": "windows/wood_painted_peeling_a",
-      "color": "#3f747c",
+      "color": "#6dbdc4",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "windows/terracotta_pot_a",
-      "color": "#bc6648",
-      "roughness": 0.86,
+      "color": "#ffaf7e",
+      "roughness": 0.84,
       "metalness": 0.0
     },
     {
       "tex": "windows/planter_foliage_cutout",
-      "color": "#e6c86e",
-      "roughness": 0.85,
+      "color": "#ffffff",
+      "roughness": 0.6,
       "metalness": 0.0,
-      "alphaTest": 0.5,
-      "side": "double"
+      "alphaTest": 0.42,
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "sandstone_marigold",
       "partColors": [
-        "#d4a488",
-        "#b66e54",
-        "#dfc4a6",
-        "#d8bca0",
-        "#78807a",
+        "#efb591",
+        "#ffae84",
+        "#e5c6a3",
+        "#debe9d",
+        "#b1bcb1",
         null,
-        "#3f747c",
-        "#bc6648",
-        "#e6c86e"
+        "#65b7c1",
+        "#ffae7d",
+        "#ffffff",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "pink_marigold",
       "partColors": [
-        "#d88a98",
-        "#eae2d6",
-        "#ead0d4",
-        "#e4c6cc",
-        "#7a827c",
+        "#ffa9b7",
+        "#eee4d4",
+        "#efd1d2",
+        "#e9c7ca",
+        "#b2bcb1",
         null,
-        "#3e7076",
-        "#bc6648",
-        "#f0c458"
+        "#68b7bc",
+        "#ffae7d",
+        "#ffffff",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "cream_tulsi",
       "partColors": [
-        "#e4dac8",
-        "#c8b8a0",
-        "#ece2d0",
-        "#d8ccb8",
-        "#78807a",
+        "#e9dcc6",
+        "#d0bda0",
+        "#f1e4ce",
+        "#ddceb6",
+        "#b1bcb1",
         null,
-        "#784c2e",
-        "#b45e42",
-        "#b8d698"
+        "#ed995d",
+        "#ffad7e",
+        "#ffffff",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "ochre_marigold",
       "partColors": [
-        "#d4a65e",
-        "#b68846",
-        "#e0be84",
-        "#d6b276",
-        "#78807a",
+        "#f2ba62",
+        "#fbb859",
+        "#e6c080",
+        "#e5bb76",
+        "#b1bcb1",
         null,
-        "#7a3232",
-        "#bc6648",
-        "#f0c458"
+        "#ff8883",
+        "#ffae7d",
+        "#ffffff",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -168,11 +205,40 @@
       "shape": [
         [
           0.0,
+          0.28
+        ],
+        [
+          0.0,
           0.0
         ],
         [
           0.1316,
           0.0
+        ],
+        [
+          0.2585,
+          0.126
+        ]
+      ],
+      "depth": 0.085,
+      "pos": [
+        -0.4775,
+        0.0,
+        -0.4426
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.28
         ],
         [
           0.2585,
@@ -184,10 +250,6 @@
         ],
         [
           0.47,
-          0.28
-        ],
-        [
-          0.0,
           0.28
         ]
       ],
@@ -209,11 +271,40 @@
       "shape": [
         [
           0.0,
+          0.28
+        ],
+        [
+          0.0,
           0.0
         ],
         [
           0.1316,
           0.0
+        ],
+        [
+          0.2585,
+          0.126
+        ]
+      ],
+      "depth": 0.085,
+      "pos": [
+        0.5625,
+        0.0,
+        -0.4426
+      ],
+      "mat": 1,
+      "rot": [
+        0.0,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.28
         ],
         [
           0.2585,
@@ -225,10 +316,6 @@
         ],
         [
           0.47,
-          0.28
-        ],
-        [
-          0.0,
           0.28
         ]
       ],
@@ -545,6 +632,10 @@
       "op": "extrude",
       "shape": [
         [
+          0.515,
+          0.0
+        ],
+        [
           0.555,
           0.0
         ],
@@ -552,6 +643,26 @@
           0.555,
           0.1728
         ],
+        [
+          0.4166,
+          0.0663
+        ],
+        [
+          0.4629,
+          0.0329
+        ]
+      ],
+      "depth": 0.07,
+      "pos": [
+        0.0,
+        1.7216,
+        -0.0126
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
         [
           -0.555,
           0.1728
@@ -571,10 +682,54 @@
         [
           -0.4166,
           0.0663
+        ]
+      ],
+      "depth": 0.07,
+      "pos": [
+        0.0,
+        1.7216,
+        -0.0126
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.555,
+          0.1728
+        ],
+        [
+          -0.4166,
+          0.0663
         ],
         [
           -0.2861,
           0.0862
+        ],
+        [
+          -0.1591,
+          0.1073
+        ]
+      ],
+      "depth": 0.07,
+      "pos": [
+        0.0,
+        1.7216,
+        -0.0126
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.555,
+          0.1728
+        ],
+        [
+          -0.555,
+          0.1728
         ],
         [
           -0.1591,
@@ -587,6 +742,26 @@
         [
           0.1591,
           0.1073
+        ]
+      ],
+      "depth": 0.07,
+      "pos": [
+        0.0,
+        1.7216,
+        -0.0126
+      ],
+      "mat": 1
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.555,
+          0.1728
+        ],
+        [
+          0.1591,
+          0.1073
         ],
         [
           0.2861,
@@ -595,14 +770,6 @@
         [
           0.4166,
           0.0663
-        ],
-        [
-          0.4629,
-          0.0329
-        ],
-        [
-          0.515,
-          0.0
         ]
       ],
       "depth": 0.07,
@@ -783,6 +950,60 @@
         -65.0,
         0.0
       ]
+    },
+    {
+      "op": "lathe",
+      "seg": 10,
+      "profile": [
+        [
+          0.038,
+          0.0
+        ],
+        [
+          0.048,
+          0.035
+        ],
+        [
+          0.024,
+          0.07
+        ],
+        [
+          0.034,
+          0.1008
+        ],
+        [
+          0.008,
+          0.12880000000000003
+        ],
+        [
+          0.0,
+          0.14
+        ]
+      ],
+      "pos": [
+        0.0,
+        2.245,
+        0.0
+      ],
+      "mat": 9
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        1.1925,
+        0.0
+      ],
+      "size": [
+        0.7866,
+        0.8604
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 11
     }
   ],
   "lod1": [
@@ -799,47 +1020,6 @@
         -0.4826
       ],
       "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.1,
-        1.19
-      ],
-      "pos": [
-        0.0,
-        1.207,
-        -0.4276
-      ],
-      "mat": 5
-    },
-    {
-      "op": "box",
-      "size": [
-        0.085,
-        0.28,
-        0.45
-      ],
-      "pos": [
-        -0.52,
-        0.14,
-        -0.2176
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.085,
-        0.28,
-        0.45
-      ],
-      "pos": [
-        0.52,
-        0.14,
-        -0.2176
-      ],
-      "mat": 1
     },
     {
       "op": "box",
@@ -870,202 +1050,6 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.06,
-        0.3
-      ],
-      "pos": [
-        0.0,
-        0.55,
-        0.0614
-      ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          2,
-          1
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        1.28,
-        0.06,
-        0.11
-      ],
-      "pos": [
-        0.0,
-        0.75,
-        0.0474
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.07,
-        0.42,
-        0.5
-      ],
-      "pos": [
-        -0.565,
-        0.57,
-        -0.1926
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.084,
-        0.98,
-        0.084
-      ],
-      "pos": [
-        -0.555,
-        1.27,
-        0.0224
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.084,
-        0.98,
-        0.084
-      ],
-      "pos": [
-        0.555,
-        1.27,
-        0.0224
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.07,
-        0.98,
-        0.07
-      ],
-      "pos": [
-        -0.565,
-        1.27,
-        -0.4076
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.42,
-        0.94
-      ],
-      "pos": [
-        -0.565,
-        1.27,
-        -0.1926
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        -90.0,
-        0.0
-      ],
-      "uv": {
-        "scale": [
-          1,
-          2
-        ]
-      }
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.42,
-        0.94
-      ],
-      "pos": [
-        0.565,
-        1.27,
-        -0.1926
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ],
-      "uv": {
-        "scale": [
-          1,
-          2
-        ]
-      }
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.0344,
-        0.96
-      ],
-      "pos": [
-        0.0,
-        1.27,
-        0.0224
-      ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.5072,
-        0.94,
-        0.026
-      ],
-      "pos": [
-        -0.6144,
-        1.27,
-        0.2872
-      ],
-      "mat": 6,
-      "rot": [
-        0.0,
-        -115.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.5072,
-        0.94,
-        0.026
-      ],
-      "pos": [
-        0.6144,
-        1.27,
-        0.2872
-      ],
-      "mat": 6,
-      "rot": [
-        0.0,
-        115.0,
-        0.0
-      ]
-    },
-    {
       "op": "box",
       "size": [
         1.24,
@@ -1078,54 +1062,6 @@
         -0.1926
       ],
       "mat": 0
-    },
-    {
-      "op": "extrude",
-      "shape": [
-        [
-          0.555,
-          0.0
-        ],
-        [
-          0.555,
-          0.1728
-        ],
-        [
-          -0.555,
-          0.1728
-        ],
-        [
-          -0.555,
-          0.0
-        ],
-        [
-          -0.515,
-          0.0
-        ],
-        [
-          -0.3642,
-          0.3642
-        ],
-        [
-          0.0,
-          0.515
-        ],
-        [
-          0.3642,
-          0.3642
-        ],
-        [
-          0.515,
-          0.0
-        ]
-      ],
-      "depth": 0.07,
-      "pos": [
-        0.0,
-        1.7216,
-        -0.0126
-      ],
-      "mat": 1
     },
     {
       "op": "box",
@@ -1145,26 +1081,6 @@
         0.0,
         0.0
       ]
-    },
-    {
-      "op": "box",
-      "size": [
-        0.306,
-        0.05,
-        0.76
-      ],
-      "pos": [
-        -0.702,
-        1.98,
-        -0.1326
-      ],
-      "mat": 4,
-      "rot": [
-        0.0,
-        0.0,
-        26.0
-      ],
-      "mirror": "x"
     },
     {
       "op": "box",
@@ -1193,69 +1109,22 @@
         -0.1926
       ],
       "mat": 0
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.048,
-        0.18
-      ],
-      "pos": [
-        0.0,
-        2.27,
-        -0.1926
-      ],
-      "mat": 1,
-      "seg": 5
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.0686,
-        0.0452,
-        0.1326
-      ],
-      "pos": [
-        0.408,
-        0.8463,
-        0.0974
-      ],
-      "mat": 7,
-      "seg": 5
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.1872,
-        0.1872
-      ],
-      "pos": [
-        0.408,
-        0.975,
-        0.0974
-      ],
-      "mat": 8,
-      "rot": [
-        0.0,
-        20.0,
-        0.0
-      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.056,
-        0.28,
-        0.39
+        1.3,
+        1.8,
+        0.08
       ],
       "pos": [
         0.0,
-        0.14,
-        -0.2426
+        1.14,
+        -0.4826
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -1274,168 +1143,31 @@
     {
       "op": "box",
       "size": [
-        1.2,
-        0.42,
-        0.5
+        1.24,
+        0.1152,
+        0.54
       ],
       "pos": [
         0.0,
-        0.57,
+        1.9424,
         -0.1926
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.084,
-        0.98,
-        0.084
-      ],
-      "pos": [
-        -0.555,
-        1.27,
-        0.0224
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.084,
-        0.98,
-        0.084
-      ],
-      "pos": [
-        0.555,
-        1.27,
-        0.0224
-      ],
-      "mat": 1
     },
     {
       "op": "box",
       "size": [
         1.24,
-        0.24,
+        0.07,
         0.54
       ],
       "pos": [
         0.0,
-        1.88,
+        2.035,
         -0.1926
       ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.56,
-        0.05,
-        0.34
-      ],
-      "pos": [
-        0.0,
-        1.98,
-        0.1866
-      ],
-      "mat": 4,
-      "rot": [
-        26.0,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
-      "size": [
-        1.008,
-        0.18,
-        0.42
-      ],
-      "pos": [
-        0.0,
-        2.09,
-        -0.1926
-      ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.06,
-        0.94
-      ],
-      "pos": [
-        0.0,
-        1.27,
-        0.0224
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.42,
-        0.94
-      ],
-      "pos": [
-        -0.565,
-        1.27,
-        -0.1926
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        -90.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.42,
-        0.94
-      ],
-      "pos": [
-        0.565,
-        1.27,
-        -0.1926
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        90.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.1,
-        0.98
-      ],
-      "pos": [
-        0.0,
-        1.27,
-        -0.4276
-      ],
-      "mat": 5
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.05,
-        0.16
-      ],
-      "pos": [
-        0.0,
-        2.26,
-        -0.1926
-      ],
-      "mat": 1,
-      "seg": 5
+      "mat": 1
     }
   ],
-  "notes": "Lived-in Jaipur home jharokha with a lathe-turned terracotta marigold pot perched on the right parapet ledge and open painted shutters."
+  "notes": "Lived-in Jaipur home jharokha with a lathe-turned terracotta marigold pot perched on the right parapet ledge and open painted shutters. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

@@ -10,7 +10,7 @@
     "ventilator",
     "grill",
     "metal",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.76,
@@ -20,66 +20,97 @@
   "materials": [
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#2f6d73",
-      "roughness": 0.52,
-      "metalness": 0.65
+      "color": "#57b1ba",
+      "roughness": 0.38,
+      "metalness": 0.42
     },
     {
-      "tex": "windows/metal_painted_worn_a",
-      "color": "#285d63",
-      "roughness": 0.52,
-      "metalness": 0.65
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#5ab0b9",
+      "roughness": 0.38,
+      "metalness": 0.42
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#4a4e52",
-      "roughness": 0.42,
-      "metalness": 0.82
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#999fa5",
+      "roughness": 0.38,
+      "metalness": 0.42
     },
     {
       "tex": "windows/grill_vertical_bars_cutout",
-      "color": "#285d63",
-      "roughness": 0.55,
-      "metalness": 0.65,
+      "color": "#5fb5be",
+      "roughness": 0.38,
+      "metalness": 0.42,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#94a0ac",
+      "roughness": 0.38,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#5e6a74",
+      "roughness": 0.36,
+      "metalness": 0.42
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.22,
+      "metalness": 0.26
     }
   ],
   "variants": [
     {
       "name": "jaipur_teal",
       "partColors": [
-        "#2f6d73",
-        "#285d63",
-        "#4a4e52",
-        "#285d63"
+        "#51acb6",
+        "#54abb5",
+        "#939aa0",
+        "#54abb5",
+        "#8f9ba6",
+        "#5e6a74",
+        "#f4cb54"
       ]
     },
     {
       "name": "enamel_black",
       "partColors": [
-        "#282c30",
-        "#22262a",
-        "#4e5256",
-        "#22262a"
+        "#909aa6",
+        "#8f9aa7",
+        "#939aa0",
+        "#8f9aa7",
+        "#8f9ba6",
+        "#5e6a74",
+        "#f4cb54"
       ]
     },
     {
       "name": "chuna_cream",
       "partColors": [
-        "#dcd5c5",
-        "#ccc4b4",
-        "#5a5e62",
-        "#ccc4b4"
+        "#ddd5c4",
+        "#cdc4b3",
+        "#949aa0",
+        "#cdc4b3",
+        "#8f9ba6",
+        "#5e6a74",
+        "#f4cb54"
       ]
     },
     {
       "name": "heritage_green",
       "partColors": [
-        "#2e5941",
-        "#264c37",
-        "#4a4e52",
-        "#264c37"
+        "#63ad84",
+        "#63ad83",
+        "#939aa0",
+        "#63ad83",
+        "#8f9ba6",
+        "#5e6a74",
+        "#f4cb54"
       ]
     }
   ],
@@ -229,6 +260,281 @@
       ],
       "mat": 2,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3496,
+        0.0672,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3496,
+        0.4128,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3496,
+        0.0672,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3496,
+        0.4128,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.42
+      ],
+      "seg": 6,
+      "pos": [
+        -0.228,
+        0.24,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.42
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.42
+      ],
+      "seg": 6,
+      "pos": [
+        0.228,
+        0.24,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.7
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.1584,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.015
+      ],
+      "seg": 6,
+      "pos": [
+        -0.228,
+        0.1584,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.015
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.1584,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.015
+      ],
+      "seg": 6,
+      "pos": [
+        0.228,
+        0.1584,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.7
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.3216,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 5
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.015
+      ],
+      "seg": 6,
+      "pos": [
+        -0.228,
+        0.3216,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.015
+      ],
+      "seg": 6,
+      "pos": [
+        0.0,
+        0.3216,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.015
+      ],
+      "seg": 6,
+      "pos": [
+        0.228,
+        0.3216,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.022,
+        0.035
+      ],
+      "pos": [
+        -0.36,
+        0.0672,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.022,
+        0.035
+      ],
+      "pos": [
+        -0.36,
+        0.4128,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.022,
+        0.035
+      ],
+      "pos": [
+        0.36,
+        0.0672,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.022,
+        0.035
+      ],
+      "pos": [
+        0.36,
+        0.4128,
+        0.0
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -278,7 +584,7 @@
     {
       "op": "box",
       "size": [
-        0.014,
+        0.012,
         0.432,
         0.012
       ],
@@ -292,29 +598,214 @@
     {
       "op": "box",
       "size": [
-        0.014,
+        0.012,
         0.432,
         0.012
       ],
       "pos": [
-        -0.2,
+        -0.11,
         0.24,
         0.024
       ],
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.432,
+        0.012
+      ],
+      "pos": [
+        -0.22,
+        0.24,
+        0.024
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.012,
+        0.432,
+        0.012
+      ],
+      "pos": [
+        -0.31,
+        0.24,
+        0.024
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.682,
+        0.016,
+        0.02
+      ],
+      "pos": [
+        0.0,
+        0.24,
+        0.024
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3496,
+        0.0672,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.3496,
+        0.4128,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3496,
+        0.0672,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.3496,
+        0.4128,
+        -0.0128
+      ],
+      "size": [
+        0.038,
+        0.028,
+        0.048
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.42
+      ],
+      "seg": 4,
+      "pos": [
+        -0.228,
+        0.24,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.42
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.42
+      ],
+      "seg": 4,
+      "pos": [
+        0.228,
+        0.24,
+        0.0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.7
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.1584,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.7
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.3216,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 5
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.026,
+        0.024,
         0.48,
         0.026
       ],
       "pos": [
-        -0.352,
+        -0.353,
         0.24,
         0.024
       ],
@@ -324,13 +815,13 @@
     {
       "op": "box",
       "size": [
-        0.678,
-        0.026,
+        0.682,
+        0.024,
         0.026
       ],
       "pos": [
         0.0,
-        0.467,
+        0.468,
         0.024
       ],
       "mat": 0
@@ -338,36 +829,121 @@
     {
       "op": "box",
       "size": [
-        0.678,
-        0.026,
+        0.682,
+        0.024,
         0.026
       ],
       "pos": [
         0.0,
-        0.013,
+        0.012,
         0.024
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.682,
-        0.432
+        0.016,
+        0.02
       ],
       "pos": [
         0.0,
         0.24,
         0.024
       ],
-      "mat": 3,
-      "uv": {
-        "scale": [
-          3,
-          1
-        ]
-      }
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.42
+      ],
+      "seg": 4,
+      "pos": [
+        -0.228,
+        0.24,
+        0.0
+      ],
+      "mat": 5,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.42
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "mat": 5,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.42
+      ],
+      "seg": 4,
+      "pos": [
+        0.228,
+        0.24,
+        0.0
+      ],
+      "mat": 5,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.7
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.1584,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 5,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.7
+      ],
+      "seg": 4,
+      "pos": [
+        0.0,
+        0.3216,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "mat": 5,
+      "capped": false
     }
   ],
-  "notes": "Compact high-wall clerestory/bathroom ventilator bar grill with 7 vertical square bars, center tie-bar, and masonry holdfast lugs."
+  "notes": "Compact high-wall clerestory/bathroom ventilator bar grill with 7 vertical square bars, center tie-bar, and masonry holdfast lugs. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

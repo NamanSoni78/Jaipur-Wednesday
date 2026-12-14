@@ -20,64 +20,98 @@
   "materials": [
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#2d2f32",
+      "color": "#999ea7",
       "roughness": 0.45,
-      "metalness": 0.7
+      "metalness": 0.18
     },
     {
       "tex": "windows/jaali_mdf_geo_cutout",
-      "color": "#ede8dc",
-      "roughness": 0.62,
+      "color": "#f3eada",
+      "roughness": 0.65,
       "metalness": 0.0,
       "alphaTest": 0.5,
-      "side": "double"
+      "side": "double",
+      "doubleSided": true
     },
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#4a4d52",
-      "roughness": 0.35,
-      "metalness": 0.8
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f3b882",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "matte_black_white",
       "partColors": [
-        "#2d2f32",
-        "#ede8dc",
-        "#4a4d52"
+        "#9499a1",
+        "#f1eada",
+        "#c1c8d2",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "bronze_ivory",
       "partColors": [
-        "#5a4838",
-        "#e8dec8",
-        "#78624d"
+        "#b49578",
+        "#ede0c6",
+        "#eac19a",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "charcoal_teak",
       "partColors": [
-        "#36393c",
-        "#b88c5e",
-        "#52565a"
+        "#939aa0",
+        "#f5b775",
+        "#c0c8d0",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "anodized_champagne",
       "partColors": [
-        "#9a8e7c",
-        "#f0ece2",
-        "#7c7262"
+        "#a59883",
+        "#f4eee0",
+        "#d7c6a9",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     },
     {
       "name": "jaipur_terracotta",
       "partColors": [
-        "#423834",
-        "#d27d6a",
-        "#5c4e48"
+        "#aa958c",
+        "#ffac8e",
+        "#e0c1b4",
+        "#efb784",
+        "#f4cb54",
+        "#f0c694"
       ]
     }
   ],
@@ -171,6 +205,156 @@
           3.0
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0372,
+        0.0064
+      ],
+      "size": [
+        1.2544,
+        0.0745,
+        0.064
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5504,
+        0.1568,
+        0.0176
+      ],
+      "size": [
+        0.0768,
+        0.1078,
+        0.02
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        -0.5504,
+        1.8032,
+        0.0176
+      ],
+      "size": [
+        0.0768,
+        0.1078,
+        0.02
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5504,
+        0.1568,
+        0.0176
+      ],
+      "size": [
+        0.0768,
+        0.1078,
+        0.02
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.5504,
+        1.8032,
+        0.0176
+      ],
+      "size": [
+        0.0768,
+        0.1078,
+        0.02
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -0.585,
+        0.06,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        -0.585,
+        1.9,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        0.585,
+        0.06,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.026,
+        0.026,
+        0.016
+      ],
+      "seg": 6,
+      "pos": [
+        0.585,
+        1.9,
+        0.025
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -218,10 +402,38 @@
       "mat": 0
     },
     {
+      "op": "box",
+      "size": [
+        1.196,
+        0.018,
+        0.0378
+      ],
+      "pos": [
+        0.0,
+        0.051,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.196,
+        0.018,
+        0.0378
+      ],
+      "pos": [
+        0.0,
+        1.909,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
       "op": "plane",
       "size": [
         1.196,
-        1.876
+        1.866
       ],
       "pos": [
         0.0,
@@ -235,6 +447,20 @@
           3.0
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 3,
+      "pos": [
+        0.0,
+        0.0372,
+        0.0064
+      ],
+      "size": [
+        1.2544,
+        0.0745,
+        0.064
+      ]
     }
   ],
   "lod2": [
@@ -242,12 +468,12 @@
       "op": "box",
       "size": [
         0.042,
-        1.96,
+        1.918,
         0.0688
       ],
       "pos": [
         -0.619,
-        0.98,
+        0.959,
         0.0
       ],
       "mat": 0,
@@ -282,24 +508,19 @@
       "mat": 0
     },
     {
-      "op": "plane",
-      "size": [
-        1.196,
-        1.876
-      ],
+      "op": "box",
+      "mat": 3,
       "pos": [
         0.0,
-        0.98,
-        0.0
+        0.0372,
+        0.0064
       ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2.0,
-          3.0
-        ]
-      }
+      "size": [
+        1.2544,
+        0.0745,
+        0.064
+      ]
     }
   ],
-  "notes": "Modern Jaipur apartment balcony CNC Moroccan geometric jaali screen in slim steel frame."
+  "notes": "Modern Jaipur apartment balcony CNC Moroccan geometric jaali screen in slim steel frame. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

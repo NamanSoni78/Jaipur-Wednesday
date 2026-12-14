@@ -7,9 +7,9 @@
     "casement",
     "exterior",
     "open",
-    "class:default",
     "residential",
-    "steel"
+    "steel",
+    "class:detail"
   ],
   "bbox": [
     0.75,
@@ -19,86 +19,146 @@
   "materials": [
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#4d6b70",
+      "color": "#7ca7ae",
       "roughness": 0.54,
-      "metalness": 0.58
+      "metalness": 0.18
     },
     {
       "tex": "windows/metal_painted_worn_a",
-      "color": "#5b7c82",
+      "color": "#7ca7b0",
       "roughness": 0.5,
-      "metalness": 0.56
+      "metalness": 0.18
     },
     {
-      "color": "#c4dce0",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.4,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#b89a52",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "jaipur_teal",
       "partColors": [
-        "#4d6b70",
-        "#5b7c82",
+        "#76a2aa",
+        "#76a2aa",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "heritage_green",
       "partColors": [
-        "#3f6448",
-        "#4d7857",
+        "#71a97e",
+        "#6faa7c",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "chuna_white",
       "partColors": [
-        "#dcd6c8",
-        "#e8e2d5",
+        "#ddd6c7",
+        "#e8e2d4",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "maroon_oxide",
       "partColors": [
-        "#783834",
-        "#8a443f",
+        "#f87f77",
+        "#f38177",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "slate_blue",
       "partColors": [
-        "#4c627c",
-        "#5d7490",
+        "#7c9dc3",
+        "#7d9dc3",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -370,6 +430,126 @@
         0.045
       ],
       "mat": 4
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0218,
+        0.0976
+      ],
+      "size": [
+        0.735,
+        0.0436,
+        0.7027
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        -0.33,
+        0.2904,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        -0.33,
+        0.9196,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        -0.042,
+        0.5808,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        0.33,
+        0.2904,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        0.33,
+        0.9196,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        0.042,
+        0.5808,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.6,
+        -0.1562
+      ],
+      "size": [
+        0.54,
+        0.847
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 9
     }
   ],
   "lod1": [
@@ -405,84 +585,43 @@
     {
       "op": "box",
       "size": [
-        0.74,
+        0.61,
         0.045,
-        0.12
+        0.1
       ],
       "pos": [
         0.0,
         0.0225,
-        0.008
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.61,
-        1.11
+        0.74,
+        0.032,
+        0.135
       ],
       "pos": [
         0.0,
-        0.6,
-        -0.044
+        0.016,
+        0.012
       ],
-      "mat": 3
+      "mat": 0
     },
     {
       "op": "box",
-      "size": [
-        0.03,
-        1.102,
-        0.026
-      ],
+      "mat": 5,
       "pos": [
-        -0.2904,
-        0.6,
-        0.0426
-      ],
-      "mat": 1,
-      "rot": [
         0.0,
-        -45.0,
-        0.0
-      ]
-    },
-    {
-      "op": "box",
+        0.0218,
+        0.0976
+      ],
       "size": [
-        0.03,
-        1.102,
-        0.026
-      ],
-      "pos": [
-        0.1141,
-        0.6,
-        0.4471
-      ],
-      "mat": 1,
-      "rot": [
-        0.0,
-        -45.0,
-        0.0
-      ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.548,
-        1.048
-      ],
-      "pos": [
-        -0.0882,
-        0.6,
-        0.2448
-      ],
-      "mat": 2,
-      "rot": [
-        0.0,
-        -45.0,
-        0.0
+        0.735,
+        0.0436,
+        0.7027
       ]
     }
   ],
@@ -490,49 +629,32 @@
     {
       "op": "box",
       "size": [
-        0.7,
+        0.045,
         1.2,
         0.1
       ],
       "pos": [
-        0.0,
+        -0.3275,
         0.6,
-        -0.005
+        0.0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "box",
-      "size": [
-        0.602,
-        1.09,
-        0.026
-      ],
+      "mat": 5,
       "pos": [
-        -0.0882,
-        0.6,
-        0.2448
-      ],
-      "mat": 1,
-      "rot": [
         0.0,
-        -45.0,
-        0.0
+        0.0218,
+        0.0976
+      ],
+      "size": [
+        0.735,
+        0.0436,
+        0.7027
       ]
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.61,
-        1.11
-      ],
-      "pos": [
-        0.0,
-        0.6,
-        0.052
-      ],
-      "mat": 3
     }
   ],
-  "notes": "Single-leaf steel casement swung outward 45 deg on Y; bbox D accommodates open sash."
+  "notes": "Single-leaf steel casement swung outward 45 deg on Y; bbox D accommodates open sash. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

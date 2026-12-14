@@ -13,7 +13,7 @@
     "louver",
     "wood",
     "closed",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.26,
@@ -23,73 +23,132 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#2d5940",
+      "color": "#71c38e",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "windows/louver_slats_wood_a",
-      "color": "#36694c",
+      "color": "#70c48d",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "samples/teak_panel_b",
-      "color": "#244733",
+      "color": "#74c28f",
       "roughness": 0.78,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#b8964c",
-      "roughness": 0.35,
-      "metalness": 0.85
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#93a0ac",
+      "roughness": 0.44,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#ffc85d",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/iron_rusted_grime_a",
+      "color": "#5e6872",
+      "roughness": 0.38,
+      "metalness": 0.2
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.22,
+      "metalness": 0.26
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "colonial_green",
       "partColors": [
-        "#2d5940",
-        "#36694c",
-        "#244733",
-        "#b8964c"
+        "#6bbd89",
+        "#69be88",
+        "#6ebc89",
+        "#f4c560",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "aged_teak",
       "partColors": [
-        "#784c30",
-        "#8a593a",
-        "#633e26",
-        "#b8964c"
+        "#eb9961",
+        "#ed9860",
+        "#eb9961",
+        "#f4c560",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "jaipur_teal",
       "partColors": [
-        "#2d6a70",
-        "#387c82",
-        "#24555a",
-        "#a88844"
+        "#57bcc2",
+        "#54bdc2",
+        "#5cbac1",
+        "#f5c55e",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "chuna_white",
       "partColors": [
-        "#ded8ca",
-        "#ebe5d8",
-        "#c7c0b0",
-        "#4a463f"
+        "#e4dbc7",
+        "#f1e8d5",
+        "#cdc3ad",
+        "#d0c6b5",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     },
     {
       "name": "indigo_blue",
       "partColors": [
-        "#314f75",
-        "#3d608c",
-        "#274060",
-        "#b8964c"
+        "#72acf2",
+        "#72acf4",
+        "#74abf3",
+        "#f4c560",
+        "#8e9ba7",
+        "#f7c464",
+        "#5e6872",
+        "#f4cb54",
+        "#f6d8ae"
       ]
     }
   ],
@@ -400,6 +459,319 @@
         0.049
       ],
       "mat": 3
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.5166,
+        0.341,
+        0.028
+      ],
+      "size": [
+        0.1512,
+        0.0434,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        -0.5166,
+        1.209,
+        0.028
+      ],
+      "size": [
+        0.1512,
+        0.0434,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.5166,
+        0.341,
+        0.028
+      ],
+      "size": [
+        0.1512,
+        0.0434,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.5166,
+        1.209,
+        0.028
+      ],
+      "size": [
+        0.1512,
+        0.0434,
+        0.014
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.744,
+        0.0336
+      ],
+      "size": [
+        0.0504,
+        0.155,
+        0.018
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.4957,
+        0.014
+      ],
+      "size": [
+        1.2222,
+        0.0543,
+        0.0728
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        -0.585,
+        0.341,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        -0.5,
+        0.341,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        -0.45,
+        0.341,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        -0.585,
+        1.209,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        -0.5,
+        1.209,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        -0.45,
+        1.209,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        0.585,
+        0.341,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        0.5,
+        0.341,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        0.45,
+        0.341,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.011,
+        0.011,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        0.585,
+        1.209,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.16,
+        0.028,
+        0.01
+      ],
+      "pos": [
+        0.5,
+        1.209,
+        0.054
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.009
+      ],
+      "seg": 6,
+      "pos": [
+        0.45,
+        1.209,
+        0.06
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.009,
+        0.009,
+        0.16
+      ],
+      "seg": 8,
+      "pos": [
+        0.0,
+        0.744,
+        0.058
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        -0.048,
+        0.744,
+        0.058
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        0.048,
+        0.744,
+        0.058
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.775,
+        -0.0224
+      ],
+      "size": [
+        0.9072,
+        1.085
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [
@@ -449,65 +821,37 @@
     {
       "op": "box",
       "size": [
-        0.554,
+        0.055,
         1.412,
         0.036
       ],
       "pos": [
-        -0.279,
+        -0.5285,
         0.775,
         0.023
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2,
-          5
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.554,
-        1.412,
-        0.036
-      ],
-      "pos": [
-        0.279,
-        0.775,
-        0.023
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          2,
-          5
-        ]
-      }
-    }
-  ],
-  "lod2": [
-    {
-      "op": "box",
-      "size": [
-        1.25,
-        1.55,
-        0.0686
-      ],
-      "pos": [
-        0.0,
-        0.775,
-        -0.022
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.554,
+        0.055,
         1.412,
         0.036
+      ],
+      "pos": [
+        -0.0295,
+        0.775,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.444,
+        1.302,
+        0.0252
       ],
       "pos": [
         -0.279,
@@ -525,9 +869,37 @@
     {
       "op": "box",
       "size": [
-        0.554,
+        0.055,
         1.412,
         0.036
+      ],
+      "pos": [
+        0.5285,
+        0.775,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.412,
+        0.036
+      ],
+      "pos": [
+        0.0295,
+        0.775,
+        0.023
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.444,
+        1.302,
+        0.0252
       ],
       "pos": [
         0.279,
@@ -541,7 +913,120 @@
           5
         ]
       }
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.4957,
+        0.014
+      ],
+      "size": [
+        1.2222,
+        0.0543,
+        0.0728
+      ]
     }
   ],
-  "notes": "Colonial-era Jaipur bungalow double louvered wooden shutter with mortised stiles, angled louver slats, and brass cabin hooks."
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.065,
+        1.55,
+        0.098
+      ],
+      "pos": [
+        -0.5925,
+        0.775,
+        -0.012
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.065,
+        0.098
+      ],
+      "pos": [
+        0.0,
+        1.5175,
+        -0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.12,
+        0.065,
+        0.098
+      ],
+      "pos": [
+        0.0,
+        0.0325,
+        -0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.444,
+        1.302,
+        0.0252
+      ],
+      "pos": [
+        -0.279,
+        0.775,
+        0.023
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.444,
+        1.302,
+        0.0252
+      ],
+      "pos": [
+        0.279,
+        0.775,
+        0.023
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        1.4957,
+        0.014
+      ],
+      "size": [
+        1.2222,
+        0.0543,
+        0.0728
+      ]
+    }
+  ],
+  "notes": "Colonial-era Jaipur bungalow double louvered wooden shutter with mortised stiles, angled louver slats, and brass cabin hooks. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

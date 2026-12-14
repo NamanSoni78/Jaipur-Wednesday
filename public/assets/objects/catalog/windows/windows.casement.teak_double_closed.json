@@ -7,10 +7,10 @@
     "casement",
     "exterior",
     "closed",
-    "class:default",
     "heritage",
     "residential",
-    "wood"
+    "wood",
+    "class:detail"
   ],
   "bbox": [
     1.25,
@@ -20,76 +20,131 @@
   "materials": [
     {
       "tex": "windows/teak_weathered_a",
-      "color": "#7a5234",
+      "color": "#eba067",
       "roughness": 0.76,
       "metalness": 0.0
     },
     {
       "tex": "samples/teak_panel_a",
-      "color": "#8c603e",
+      "color": "#eba166",
       "roughness": 0.7,
       "metalness": 0.0
     },
     {
-      "color": "#cadce0",
-      "roughness": 0.1,
+      "color": "#eef9ff",
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.4,
+      "opacity": 0.84,
       "side": "double",
       "tex": "windows/glass_tinted_dusty_a"
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#c8a44e",
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
       "roughness": 0.28,
-      "metalness": 0.9
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f4cb54",
+      "roughness": 0.2,
+      "metalness": 0.28
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#f0c694",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
     {
       "name": "weathered_teak",
       "partColors": [
-        "#7a5234",
-        "#8c603e",
+        "#e59b62",
+        "#e49b5f",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "dark_sheesham",
       "partColors": [
-        "#523422",
-        "#63402a",
+        "#e69969",
+        "#e69967",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "honey_teak",
       "partColors": [
-        "#9e6e40",
-        "#b27f4c",
+        "#e89c51",
+        "#e49d54",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     },
     {
       "name": "sun_bleached",
       "partColors": [
-        "#947b62",
-        "#a68c72",
+        "#c7a179",
+        "#c5a17d",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#f4cb54",
+        "#f0c694",
+        "#f6d8ae"
       ]
     }
   ],
@@ -457,6 +512,126 @@
       ],
       "mat": 4,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0254,
+        0.0204
+      ],
+      "size": [
+        1.225,
+        0.0508,
+        0.1469
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        -0.58,
+        0.3384,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        -0.58,
+        1.0716,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        -0.042,
+        0.6768,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        0.58,
+        0.3384,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.01,
+        0.01,
+        0.072
+      ],
+      "seg": 6,
+      "pos": [
+        0.58,
+        1.0716,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.016,
+        0.075,
+        0.016
+      ],
+      "pos": [
+        0.042,
+        0.6768,
+        0.075
+      ],
+      "mat": 7
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.7,
+        -0.0326
+      ],
+      "size": [
+        0.9,
+        0.987
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 9
     }
   ],
   "lod1": [
@@ -492,14 +667,28 @@
     {
       "op": "box",
       "size": [
-        1.24,
+        1.07,
         0.065,
-        0.15
+        0.13
       ],
       "pos": [
         0.0,
         0.0325,
-        0.008
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.24,
+        0.032,
+        0.165
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.012
       ],
       "mat": 0
     },
@@ -531,61 +720,162 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.07,
-        1.27
+        0.046,
+        1.17,
+        0.036
       ],
       "pos": [
-        0.0,
+        -0.51,
         0.7,
         0.042
       ],
-      "mat": 2
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.046,
+        1.17,
+        0.036
+      ],
+      "pos": [
+        -0.043,
+        0.7,
+        0.042
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.046,
+        1.17,
+        0.036
+      ],
+      "pos": [
+        0.51,
+        0.7,
+        0.042
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.046,
+        1.17,
+        0.036
+      ],
+      "pos": [
+        0.043,
+        0.7,
+        0.042
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0254,
+        0.0204
+      ],
+      "size": [
+        1.225,
+        0.0508,
+        0.1469
+      ]
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.2,
+        0.065,
         1.4,
         0.13
       ],
       "pos": [
-        0.0,
+        -0.5675,
         0.7,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.07,
+        0.065,
+        0.13
+      ],
+      "pos": [
+        0.0,
+        1.3675,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.0432,
-        1.27,
-        0.02
+        1.07,
+        0.065,
+        0.13
       ],
       "pos": [
         0.0,
-        0.7,
-        0.065
+        0.0325,
+        0.0
       ],
-      "mat": 1
+      "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        1.07,
-        1.27
+        1.24,
+        0.032,
+        0.165
+      ],
+      "pos": [
+        0.0,
+        0.016,
+        0.012
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.036,
+        1.27,
+        0.0936
       ],
       "pos": [
         0.0,
         0.7,
-        0.069
+        -0.008
       ],
-      "mat": 2
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 5,
+      "pos": [
+        0.0,
+        0.0254,
+        0.0204
+      ],
+      "size": [
+        1.225,
+        0.0508,
+        0.1469
+      ]
     }
   ],
-  "notes": "Traditional weathered teak wood double casement with deep frame, horizontal glazing bars, and brass handles."
+  "notes": "Traditional weathered teak wood double casement with deep frame, horizontal glazing bars, and brass handles. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim. Uses 128px carved/filigree/botanical texture maps for crisp close-up silhouette & bevel relief."
 }

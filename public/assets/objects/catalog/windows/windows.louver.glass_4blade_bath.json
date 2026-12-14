@@ -7,9 +7,9 @@
     "louver",
     "ventilator",
     "exterior",
-    "class:default",
     "residential",
-    "bathroom"
+    "bathroom",
+    "class:detail"
   ],
   "bbox": [
     0.61,
@@ -19,29 +19,67 @@
   "materials": [
     {
       "tex": "windows/aluminum_anodized_a",
-      "color": "#c2c8cc",
-      "roughness": 0.36,
-      "metalness": 0.78
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
     },
     {
       "tex": "windows/glass_frosted_reeded_a",
-      "color": "#dce8ea",
-      "roughness": 0.26,
-      "metalness": 0.0,
+      "color": "#eef9ff",
+      "roughness": 0.08,
+      "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.66,
+      "opacity": 0.84,
       "side": "double"
     },
     {
-      "color": "#141210",
-      "roughness": 0.98,
-      "metalness": 0.0
+      "color": "#9ad0ee",
+      "roughness": 0.14,
+      "metalness": 0.08,
+      "tex": "windows/glass_tinted_dusty_a"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#9aa2a8",
-      "roughness": 0.35,
-      "metalness": 0.8
+      "color": "#dfe6ed",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/sandstone_jaipur_a",
+      "color": "#efb887",
+      "roughness": 0.76,
+      "metalness": 0.0
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#f8ca64",
+      "roughness": 0.28,
+      "metalness": 0.24
+    },
+    {
+      "tex": "windows/aluminum_anodized_a",
+      "color": "#dfe6ec",
+      "roughness": 0.24,
+      "metalness": 0.18
+    },
+    {
+      "tex": "windows/glass_frosted_reeded_a",
+      "color": "#e6f8ff",
+      "roughness": 0.08,
+      "metalness": 0.04,
+      "transparent": true,
+      "opacity": 0.86,
+      "side": "double"
+    },
+    {
+      "tex": "windows/interior_curtain_warm_a",
+      "color": "#f6d8ae",
+      "roughness": 0.82,
+      "metalness": 0.0,
+      "emissive": "#ffbe6b",
+      "emissiveIntensity": 0.55,
+      "side": "double",
+      "doubleSided": true
     }
   ],
   "variants": [
@@ -50,17 +88,27 @@
       "partColors": [
         "#c2c8cc",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#dfe6ec",
+        "#e6f8ff",
+        "#f6d8ae"
       ]
     },
     {
       "name": "bronze",
       "partColors": [
-        "#8c765a",
+        "#e8c393",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#dfe6ec",
+        "#e6f8ff",
+        "#f6d8ae"
       ]
     },
     {
@@ -68,17 +116,27 @@
       "partColors": [
         "#e4e2dc",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#dfe6ec",
+        "#e6f8ff",
+        "#f6d8ae"
       ]
     },
     {
       "name": "charcoal",
       "partColors": [
-        "#3a3e42",
+        "#bec8d4",
         null,
+        "#9ad0ee",
         null,
-        null
+        "#ecb789",
+        "#eec66a",
+        "#dfe6ec",
+        "#e6f8ff",
+        "#f6d8ae"
       ]
     }
   ],
@@ -243,6 +301,194 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.014,
+        0.0135
+      ],
+      "size": [
+        0.5978,
+        0.028,
+        0.0972
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.118,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.174,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.286,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.342,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.36,
+        0.0783
+      ],
+      "pos": [
+        -0.257,
+        0.23,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.36,
+        0.0783
+      ],
+      "pos": [
+        0.257,
+        0.23,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.008,
+        0.008,
+        0.075
+      ],
+      "seg": 8,
+      "pos": [
+        0.26,
+        0.1932,
+        0.0459
+      ],
+      "rot": [
+        35,
+        0,
+        0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.012
+      ],
+      "seg": 6,
+      "pos": [
+        0.26,
+        0.1748,
+        0.0513
+      ],
+      "mat": 6
+    },
+    {
+      "op": "plane",
+      "pos": [
+        0.0,
+        0.225,
+        -0.0216
+      ],
+      "size": [
+        0.4392,
+        0.322
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [
@@ -290,28 +536,16 @@
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.516,
-        0.366
+        0.49,
+        0.1025,
+        0.006
       ],
       "pos": [
         0.0,
-        0.225,
-        -0.0515
-      ],
-      "mat": 2
-    },
-    {
-      "op": "plane",
-      "size": [
-        0.496,
-        0.1342
-      ],
-      "pos": [
-        0.0,
-        0.103,
-        0.015
+        0.0877,
+        0.012
       ],
       "mat": 1,
       "rot": [
@@ -321,15 +555,16 @@
       ]
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.496,
-        0.1342
+        0.49,
+        0.1025,
+        0.006
       ],
       "pos": [
         0.0,
-        0.225,
-        0.015
+        0.1792,
+        0.012
       ],
       "mat": 1,
       "rot": [
@@ -339,15 +574,16 @@
       ]
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.496,
-        0.1342
+        0.49,
+        0.1025,
+        0.006
       ],
       "pos": [
         0.0,
-        0.347,
-        0.015
+        0.2707,
+        0.012
       ],
       "mat": 1,
       "rot": [
@@ -355,36 +591,222 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.1025,
+        0.006
+      ],
+      "pos": [
+        0.0,
+        0.3622,
+        0.012
+      ],
+      "mat": 1,
+      "rot": [
+        30.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.014,
+        0.0135
+      ],
+      "size": [
+        0.5978,
+        0.028,
+        0.0972
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.118,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.174,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.23,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.286,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.01,
+        0.068
+      ],
+      "pos": [
+        0.0,
+        0.342,
+        0.0
+      ],
+      "rot": [
+        28,
+        0,
+        0
+      ],
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.36,
+        0.0783
+      ],
+      "pos": [
+        -0.257,
+        0.23,
+        0.0
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.36,
+        0.0783
+      ],
+      "pos": [
+        0.257,
+        0.23,
+        0.0
+      ],
+      "mat": 6
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.6,
+        0.042,
         0.45,
         0.115
       ],
       "pos": [
-        0.0,
+        -0.279,
         0.225,
-        -0.005
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.516,
+        0.042,
+        0.115
+      ],
+      "pos": [
+        0.0,
+        0.429,
+        0.0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         0.516,
-        0.366
+        0.042,
+        0.115
       ],
       "pos": [
         0.0,
-        0.225,
-        0.0595
+        0.021,
+        0.0
       ],
-      "mat": 1
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "mat": 4,
+      "pos": [
+        0.0,
+        0.014,
+        0.0135
+      ],
+      "size": [
+        0.5978,
+        0.028,
+        0.0972
+      ]
     }
   ],
-  "notes": "Compact 4-blade frosted glass bathroom louver ventilator with aluminum clip channels and pull lever."
+  "notes": "Compact 4-blade frosted glass bathroom louver ventilator with aluminum clip channels and pull lever. GTA6-v2: lifted PBR albedos (anti-black-crush), added 3D architectural hardware/brackets/trim."
 }
