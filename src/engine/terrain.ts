@@ -1,6 +1,7 @@
 import type { NightField } from "./nightField";
 import * as THREE from "three";
 import { coverRoadJoints } from "./roadJoints";
+import { masonry } from "./masonry";
 import { GradeOverlay } from "./gradeOverlay";
 import type { Heightfield } from "./heightfield";
 import { terrainMaterial } from "./terrainMaterial";
@@ -54,6 +55,8 @@ function maskTexture() {
  * The silhouette uses a decimation of the real DEM outside the streaming
  * radius. Tiles only own their distance map and a view of shared materials. */
 export class TerrainSystem {
+  private readonly stoneBox = new THREE.BoxGeometry();
+  private readonly plaster = new THREE.MeshStandardMaterial({ roughness: 0.91 });
   readonly heights: THREE.DataTexture;
   readonly rain = { value: 0 };
   readonly roads = { value: 1 };
@@ -73,6 +76,43 @@ export class TerrainSystem {
     private readonly groundLayers?: THREE.CompressedArrayTexture,
   ) {
     this.overlay = new GradeOverlay(field, host);
+    this.plaster.onBeforeCompile = (shader) => {
+      shader.uniforms.uNight = { value: this.night.phase };
+      shader.vertexShader =
+        "varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize;\n" +
+        shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>
+        wallPos=(instanceMatrix*vec4(position,1.)).xyz;
+        wallSize=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
+        wallLocal=vec3(position.xy+.5,abs(normal.z));`,
+        );
+      shader.fragmentShader =
+        "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize;\n" +
+        shader.fragmentShader
+          .replace(
+            "#include <color_fragment>",
+            `#include <color_fragment>
+        vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
+        vec2 q=abs(fract(bay)-.5);
+        float aa=clamp(length(fwidth(bay)),.003,.14);
+        float arch=max(q.x-.21,max(.5-fract(bay.y)-.26,length(vec2(q.x,max(fract(bay.y)-.57,0.)))-.21));
+        float opening=(1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r);
+        float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
+        float band=smoothstep(.455-aa,.49,q.y);
+        float grain=fract(dot(floor(wallPos*7.),vec3(.103,.713,.371)));
+        diffuseColor.rgb*=.76+.09*grain+.14*wallLocal.y;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.022,.032,.045),opening);
+        float occupied=fract(dot(floor(bay),vec2(.371,.613))+floor(wallPos.y*.01)*.43+wallSize.x*.719);
+        float grille=smoothstep(.009,.009+aa,q.x)*smoothstep(.009,.009+aa,q.y);`,
+          )
+          .replace(
+            "#include <emissivemap_fragment>",
+            `#include <emissivemap_fragment>
+        totalEmissiveRadiance+=vec3(.65,.37,.16)*opening*grille*uNight.x*uNight.w*smoothstep(.52,.7,occupied);`,
+          );
+    };
     const grid = field.lattice();
     this.heights = new THREE.DataTexture(grid, 1001, 1001, THREE.RedFormat, THREE.FloatType);
     this.heights.name = "Jaipur · ground vertices";
@@ -141,7 +181,15 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
   register(group: THREE.Group, mesh: THREE.Mesh, i: number, j: number, ring: number) {
     const origin = new THREE.Vector2(i * SIDE - 4000, j * SIDE - 4000);
     const mask = maskTexture();
-    const surface = terrainMaterial(this.prototype, origin, mask, this.rain, this.roads, this.night, this.groundLayers);
+    const surface = terrainMaterial(
+      this.prototype,
+      origin,
+      mask,
+      this.rain,
+      this.roads,
+      this.night,
+      this.groundLayers,
+    );
     mesh.material = surface;
     this.byGroup.set(group, {
       i,
@@ -156,9 +204,33 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     });
   }
 
-  populate(group: THREE.Object3D, baked: BakedChunkResult, recipes: ReadonlyMap<string, RenderRecipe>) {
+  populate(
+    group: THREE.Object3D,
+    baked: BakedChunkResult,
+    recipes: ReadonlyMap<string, RenderRecipe>,
+    buildings = true,
+  ) {
     const tile = this.byGroup.get(group);
     if (!tile || tile.initialized) return;
+    if (tile.edge >= 256) {
+      const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));
+      if (walls.length) {
+        const batch = new THREE.InstancedMesh(this.stoneBox, this.plaster, walls.length);
+        const matrix = new THREE.Matrix4(),
+          tint = new THREE.Color();
+        walls.forEach(({ x, y, z, c, s, w, h, d, stone }, i) => {
+          matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
+          batch.setMatrixAt(i, matrix);
+          batch.setColorAt(i, tint.set(stone ? 0x85533d : 0xc58269));
+        });
+        batch.name = "Recessed masonry";
+        batch.visible = buildings;
+        batch.userData.layer = "buildings";
+        batch.castShadow = tile.edge === 768;
+        batch.receiveShadow = true;
+        group.add(batch);
+      }
+    }
     const spans: number[] = [],
       fringe: number[] = [],
       roads: number[] = [],
@@ -279,6 +351,8 @@ transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.
     this.ranges.removeFromParent();
     this.ranges.geometry.dispose();
     this.ranges.material.dispose();
+    this.stoneBox.dispose();
+    this.plaster.dispose();
     this.heights.dispose();
     this.overlay.dispose();
   }

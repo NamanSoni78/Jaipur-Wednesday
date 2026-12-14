@@ -861,7 +861,7 @@ export class Part2Loader {
       if (!entry || entry.baked.layers.length === 0) return false;
       if (this.disposed || !parent.parent) return false;
 
-      this.terrain?.populate(parent, entry.baked, entry.recipes);
+      this.terrain?.populate(parent, entry.baked, entry.recipes, this.layerVisible("buildings"));
       const terrain = this.terrain;
       const visual = terrain && ring === 1
         ? joinRoadSpans(entry.baked, entry.recipes, (x,z) => terrain.field.heightAt(x,z))
