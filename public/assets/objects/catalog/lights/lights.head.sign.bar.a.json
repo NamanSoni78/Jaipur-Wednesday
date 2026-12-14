@@ -20,9 +20,9 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#363b40",
-      "roughness": 0.52,
-      "metalness": 0.72
+      "color": "#5c6670",
+      "roughness": 0.48,
+      "metalness": 0.24
     },
     {
       "tex": "samples/steel_brush_a",
@@ -151,24 +151,18 @@
   ],
   "lod1": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.012,
-        0.012,
-        0.56
+        0.08,
+        0.1,
+        0.025
       ],
       "pos": [
         -0.42,
         0.054,
-        -0.0177
+        -0.2977
       ],
-      "seg": 4,
       "mat": 1,
-      "rot": [
-        90.0,
-        0.0,
-        0.0
-      ],
       "mirror": "x"
     },
     {
@@ -211,6 +205,21 @@
     }
   ],
   "lod2": [
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.1,
+        0.025
+      ],
+      "pos": [
+        -0.42,
+        0.054,
+        -0.2977
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
     {
       "op": "box",
       "size": [

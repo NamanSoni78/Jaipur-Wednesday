@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "lights/cast_iron_heritage_a",
-      "color": "#2a2e34",
-      "roughness": 0.62,
-      "metalness": 0.72
+      "color": "#545c66",
+      "roughness": 0.5,
+      "metalness": 0.24
     },
     {
       "color": "#fff4dc",
@@ -153,6 +153,21 @@
   ],
   "lod1": [
     {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.474,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
       "op": "cone",
       "size": [
         0.14,
@@ -197,6 +212,22 @@
   ],
   "lod2": [
     {
+      "op": "cyl",
+      "size": [
+        0.006,
+        0.006,
+        0.22
+      ],
+      "pos": [
+        0.0,
+        0.474,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 0,
+      "capped": false
+    },
+    {
       "op": "cone",
       "size": [
         0.14,
@@ -224,20 +255,6 @@
         0.0
       ],
       "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.19,
-        0.028,
-        0.19
-      ],
-      "pos": [
-        0.0,
-        0.014,
-        0.0
-      ],
-      "mat": 0
     }
   ],
   "anchors": {
