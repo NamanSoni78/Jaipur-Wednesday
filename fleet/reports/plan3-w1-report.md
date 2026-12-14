@@ -244,3 +244,7 @@ SMOKE TEST: ALL PASS
 ## Follow-up on low detail and road materials
 
 The 12-scene smoke suite passed with the new asphalt shading and nearby window detail. TypeScript, production build and 12 Node tests passed. Four additional [camera checks](../../research/qa/plan3/probe15) bring the ledger to 383. Rail passed. Ajmer now retains glazing at night on Potato. The bazaar repair patches no longer appear black. The three road views still fail on line endings, a truncated kerb or crossing overlap. Near shells can cost extra vertices on low tiers. Hardware impact remains unmeasured.
+
+## Road continuity follow-up
+
+In the near ring, matching short runs with a shared road source can extend to the midpoint of gaps up to 12 m. The visual transforms are copies. F4 and the CLI retain the original samples. The [three comparisons](../../research/qa/plan3/probe16) bring the review count to 386. The Ajmer night view now carries the white and yellow markings across the gap. The daylight close-up still has a separate interrupted white edge where rd81 and rd85 overlap. The bazaar sidewalk overlaps a crossing. Both remain visual failures. Check the overlapping placements in Part 5. The build, TypeScript, 13 unit tests and all 12 SwiftShader smoke scenes passed. No hardware measurement was available.

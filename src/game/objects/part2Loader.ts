@@ -21,6 +21,7 @@ import { objectLibrary } from "./library";
 import type { Lod } from "./interpreter";
 import type { PlaceableRecipe } from "./types";
 import type { Buckets, PackedCity, PackedRecipe, RenderRecipe } from "./packedCity";
+import { joinRoadSpans } from "./roadSpans";
 import type { TerrainSystem } from "@/engine/terrain";
 import { roadGrid } from "./roadGrid";
 import { sourceGeometry, SourceCatalog } from "./sourceCity";
@@ -861,7 +862,11 @@ export class Part2Loader {
       if (this.disposed || !parent.parent) return false;
 
       this.terrain?.populate(parent, entry.baked, entry.recipes);
-      const baked = this.packed?.visibility ? residentGroups(entry.baked, minimum) : entry.baked;
+      const terrain = this.terrain;
+      const visual = terrain && ring === 1
+        ? joinRoadSpans(entry.baked, entry.recipes, (x,z) => terrain.field.heightAt(x,z))
+        : entry.baked;
+      const baked = this.packed?.visibility ? residentGroups(visual, minimum) : visual;
       const lod = this.lodForRing(ring);
       let recipes = entry.recipes;
       let delivered = new Map<string, Buckets>();

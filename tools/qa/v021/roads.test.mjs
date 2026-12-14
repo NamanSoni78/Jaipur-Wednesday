@@ -39,3 +39,22 @@ test("road stamp joins consecutive ends across the 400 m boundary, preserving wi
   assert.ok(right[(409 % 400) * 400 + 10] >= 128);
   assert.ok(right[18 * 400 + 10] < 128);
 });
+
+import { joinRoadSpans } from "../../../src/game/objects/roadSpans.ts";
+
+test("paint meets on the same parent road without moving the grade samples", () => {
+  const recipeId = "roads.seg.test";
+  const recipes = new Map([[recipeId, { slab: [14, 0.08, 5] }]]);
+  const matrix = z => [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,z,1];
+  const matrices = Float32Array.from([...matrix(0), ...matrix(16)]);
+  const sources = Uint32Array.of(0x80000052,0x80000052);
+  const chunk = {layers:[{layer:"roads",groups:[{recipeId,count:2,matrices,sources}]}]};
+  const out = joinRoadSpans(chunk,recipes,()=>0).layers[0].groups[0].matrices;
+  assert.ok(Math.abs(out[14]+2.5*out[10]-8)<1e-5);
+  assert.ok(Math.abs(out[30]-2.5*out[26]-8)<1e-5);
+  assert.equal(matrices[14],0);
+  assert.equal(matrices[30],16);
+  assert.equal(joinRoadSpans(chunk,recipes,()=>-3),chunk);
+  sources[1]++;
+  assert.equal(joinRoadSpans(chunk,recipes,()=>0),chunk);
+});
