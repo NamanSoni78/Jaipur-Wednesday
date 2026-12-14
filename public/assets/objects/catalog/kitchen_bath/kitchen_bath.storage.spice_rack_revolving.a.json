@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -31,9 +31,9 @@
     },
     {
       "tex": "kitchen_bath/glass_jar_a",
-      "color": "#e4f0f4",
-      "roughness": 0.1,
-      "metalness": 0.0,
+      "color": "#eef6fc",
+      "roughness": 0.14,
+      "metalness": 0.1,
       "transparent": true,
       "opacity": 0.4,
       "side": "double"
@@ -1187,5 +1187,55 @@
       "capped": false
     }
   ],
-  "notes": "2-tier rotating countertop spice carousel rack stocked with 8 glass masala jars."
+  "notes": "2-tier rotating countertop spice carousel rack stocked with 8 glass masala jars.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

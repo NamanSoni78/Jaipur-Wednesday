@@ -18,22 +18,24 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88,
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
       "side": "double"
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
       "tex": "samples/plastic_worn_a",
       "color": "#202124",
       "roughness": 0.42,
-      "metalness": 0.05
+      "metalness": 0.05,
+      "side": "double"
     }
   ],
   "parts": [
@@ -290,5 +292,31 @@
       ]
     }
   ],
-  "notes": "Stainless steel curry serving donga with side loop handles, slotted domed lid, and serving ladle handle."
+  "notes": "Stainless steel curry serving donga with side loop handles, slotted domed lid, and serving ladle handle.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

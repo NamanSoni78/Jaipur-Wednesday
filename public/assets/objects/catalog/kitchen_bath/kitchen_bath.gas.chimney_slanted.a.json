@@ -20,29 +20,29 @@
   ],
   "materials": [
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#2c2f34",
-      "roughness": 0.36,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#e8eef4",
+      "roughness": 0.25,
+      "metalness": 0.5
     },
     {
       "tex": "kitchen_bath/glass_stove_top_a",
-      "color": "#1b1e22",
-      "roughness": 0.14,
-      "metalness": 0.12
+      "color": "#38424e",
+      "roughness": 0.16,
+      "metalness": 0.26
     },
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#c8ccd0",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.25,
+      "metalness": 0.5
     },
     {
       "color": "#44b8ff",
       "roughness": 0.3,
       "metalness": 0.0,
       "emissive": "#44b8ff",
-      "emissiveIntensity": 2.0
+      "emissiveIntensity": 2.4
     },
     {
       "color": "#ffe2a8",
@@ -235,5 +235,37 @@
       -0.12
     ]
   },
-  "notes": "60cm slanted autoclean black-glass Indian kitchen chimney with oil collector tray, touch LED control bar, and warm underside task lights."
+  "notes": "60cm slanted autoclean black-glass Indian kitchen chimney with oil collector tray, touch LED control bar, and warm underside task lights.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#e8eef4",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_lived_in",
+      "partColors": [
+        "#d6c8b6",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_aged",
+      "partColors": [
+        "#c4b8a8",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

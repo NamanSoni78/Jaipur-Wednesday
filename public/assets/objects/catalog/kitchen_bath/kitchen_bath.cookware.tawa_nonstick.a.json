@@ -17,9 +17,9 @@
   "materials": [
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#25272a",
-      "roughness": 0.42,
-      "metalness": 0.3,
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36,
       "side": "double"
     },
     {
@@ -30,9 +30,9 @@
     },
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     }
   ],
   "parts": [
@@ -163,5 +163,31 @@
       ]
     }
   ],
-  "notes": "28cm flat non-stick roti/dosa tawa with riveted metal collar and black bakelite handle."
+  "notes": "28cm flat non-stick roti/dosa tawa with riveted metal collar and black bakelite handle.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#585e68",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

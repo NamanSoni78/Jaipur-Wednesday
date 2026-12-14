@@ -19,16 +19,16 @@
   ],
   "materials": [
     {
-      "tex": "kitchen_bath/copper_hammered_a",
-      "color": "#c87246",
-      "roughness": 0.34,
-      "metalness": 0.88
+      "tex": "kitchen_bath/brass_hammered_a",
+      "color": "#f5cb5c",
+      "roughness": 0.28,
+      "metalness": 0.5
     },
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#c8ccd0",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.25,
+      "metalness": 0.5
     },
     {
       "tex": "samples/paint_worn_a",
@@ -302,5 +302,40 @@
       "mat": 3
     }
   ],
-  "notes": "Indian piped natural gas (PNG) copper+steel wall manifold with yellow isolation shutoff valve, brackets, and diaphragm meter box."
+  "notes": "Indian piped natural gas (PNG) copper+steel wall manifold with yellow isolation shutoff valve, brackets, and diaphragm meter box.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#f5cb5c",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_lived_in",
+      "partColors": [
+        "#d6c8b6",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_aged",
+      "partColors": [
+        "#c4b8a8",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

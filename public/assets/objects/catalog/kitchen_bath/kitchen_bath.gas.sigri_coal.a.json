@@ -20,9 +20,9 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_soot_a",
-      "color": "#4c4a48",
-      "roughness": 0.78,
-      "metalness": 0.62
+      "color": "#787e88",
+      "roughness": 0.56,
+      "metalness": 0.36
     },
     {
       "tex": "samples/rust_metal_a",
@@ -32,22 +32,24 @@
     },
     {
       "tex": "kitchen_bath/wood_ash_a",
-      "color": "#c8c6c0",
+      "color": "#8a5038",
       "roughness": 0.98,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "emissive": "#ff5a10",
+      "emissiveIntensity": 1.8
     },
     {
-      "color": "#ff4810",
+      "color": "#ff8828",
       "roughness": 0.3,
       "metalness": 0.0,
-      "emissive": "#ff4810",
-      "emissiveIntensity": 2.2
+      "emissive": "#ff7218",
+      "emissiveIntensity": 2.8
     },
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#2c2d2f",
-      "roughness": 0.72,
-      "metalness": 0.55
+      "color": "#525862",
+      "roughness": 0.52,
+      "metalness": 0.38
     }
   ],
   "parts": [
@@ -271,5 +273,37 @@
       0.0
     ]
   },
-  "notes": "Portable sheet-iron Rajasthani sigri/angithi charcoal brazier with draft door, glowing coal ember & ash bed (wood_ash_a), pot lugs, and wire bail handle."
+  "notes": "Portable sheet-iron Rajasthani sigri/angithi charcoal brazier with draft door, glowing coal ember & ash bed (wood_ash_a), pot lugs, and wire bail handle.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#787e88",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_lived_in",
+      "partColors": [
+        "#d6c8b6",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_aged",
+      "partColors": [
+        "#c4b8a8",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

@@ -21,13 +21,15 @@
       "tex": "kitchen_bath/pickle_jar_barni_a",
       "color": "#ffffff",
       "roughness": 0.28,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/ceramic_glazed_a",
       "color": "#5e361d",
       "roughness": 0.28,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     }
   ],
   "parts": [
@@ -224,5 +226,28 @@
       "seg": 4
     }
   ],
-  "notes": "5kg large bulbous glazed ceramic pickle barni with side lug ears and heavy ceramic lid."
+  "notes": "5kg large bulbous glazed ceramic pickle barni with side lug ears and heavy ceramic lid.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null
+      ]
+    }
+  ]
 }

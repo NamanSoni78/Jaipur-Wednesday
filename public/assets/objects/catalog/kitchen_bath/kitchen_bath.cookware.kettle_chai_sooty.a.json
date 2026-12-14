@@ -20,15 +20,15 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_soot_a",
-      "color": "#98948e",
-      "roughness": 0.62,
-      "metalness": 0.65
+      "color": "#888e96",
+      "roughness": 0.54,
+      "metalness": 0.36
     },
     {
       "tex": "kitchen_bath/steel_soot_a",
-      "color": "#b8b5b0",
-      "roughness": 0.58,
-      "metalness": 0.65
+      "color": "#888e96",
+      "roughness": 0.54,
+      "metalness": 0.36
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -334,5 +334,31 @@
       ]
     }
   ],
-  "notes": "Fire-blackened soot-coated dhaba/tapri chai kettle with curved gooseneck spout and wire bail handle."
+  "notes": "Fire-blackened soot-coated dhaba/tapri chai kettle with curved gooseneck spout and wire bail handle.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#888e96",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

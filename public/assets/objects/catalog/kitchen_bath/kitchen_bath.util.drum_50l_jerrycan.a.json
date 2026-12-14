@@ -20,19 +20,22 @@
       "tex": "kitchen_bath/plastic_bucket_a",
       "color": "#1d5da8",
       "roughness": 0.45,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/plastic_bucket_a",
       "color": "#164985",
       "roughness": 0.5,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/plastic_bucket_a",
       "color": "#e8e4d8",
       "roughness": 0.4,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     }
   ],
   "parts": [
@@ -169,5 +172,31 @@
       "mat": 0
     }
   ],
-  "notes": "50L rectangular blue HDPE water jerrycan with molded top carry handles and screw cap."
+  "notes": "50L rectangular blue HDPE water jerrycan with molded top carry handles and screw cap.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#1d5da8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cobalt_hdpe",
+      "partColors": [
+        "#2e76d4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_weathered",
+      "partColors": [
+        "#c8d0d8",
+        null,
+        null
+      ]
+    }
+  ]
 }

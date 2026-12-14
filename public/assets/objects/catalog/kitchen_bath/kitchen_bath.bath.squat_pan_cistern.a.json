@@ -18,9 +18,9 @@
   "materials": [
     {
       "tex": "kitchen_bath/ceramic_glazed_a",
-      "color": "#eeeae0",
+      "color": "#f4f2ec",
       "roughness": 0.22,
-      "metalness": 0.0
+      "metalness": 0.04
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -30,9 +30,9 @@
     },
     {
       "tex": "kitchen_bath/ceramic_glazed_a",
-      "color": "#dedad0",
+      "color": "#f4f2ec",
       "roughness": 0.22,
-      "metalness": 0.0
+      "metalness": 0.04
     },
     {
       "tex": "kitchen_bath/plastic_bucket_a",
@@ -41,10 +41,10 @@
       "metalness": 0.0
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     }
   ],
   "parts": [
@@ -438,5 +438,37 @@
       "mat": 3
     }
   ],
-  "notes": "Indian Orissa squat pan paired with a high wall-mounted plastic flush cistern and vertical PVC flush pipe."
+  "notes": "Indian Orissa squat pan paired with a high wall-mounted plastic flush cistern and vertical PVC flush pipe.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#f4f2ec",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

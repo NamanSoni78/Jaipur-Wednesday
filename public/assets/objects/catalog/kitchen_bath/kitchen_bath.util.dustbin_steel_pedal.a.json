@@ -17,22 +17,25 @@
   ],
   "materials": [
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dadd",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
       "tex": "samples/plastic_worn_a",
       "color": "#1c1e22",
       "roughness": 0.42,
-      "metalness": 0.05
+      "metalness": 0.05,
+      "side": "double"
     }
   ],
   "parts": [
@@ -144,5 +147,31 @@
       "seg": 4
     }
   ],
-  "notes": "12L cylindrical brushed stainless steel kitchen pedal dustbin with rubber base."
+  "notes": "12L cylindrical brushed stainless steel kitchen pedal dustbin with rubber base.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cobalt_hdpe",
+      "partColors": [
+        "#2e76d4",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_weathered",
+      "partColors": [
+        "#c8d0d8",
+        null,
+        null
+      ]
+    }
+  ]
 }

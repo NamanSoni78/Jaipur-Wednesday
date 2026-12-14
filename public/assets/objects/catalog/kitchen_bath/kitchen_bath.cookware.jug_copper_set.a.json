@@ -19,16 +19,17 @@
   "materials": [
     {
       "tex": "kitchen_bath/copper_hammered_a",
-      "color": "#c97348",
-      "roughness": 0.34,
-      "metalness": 0.88,
+      "color": "#f2a06c",
+      "roughness": 0.28,
+      "metalness": 0.42,
       "side": "double"
     },
     {
       "tex": "kitchen_bath/copper_hammered_a",
-      "color": "#b8663e",
-      "roughness": 0.38,
-      "metalness": 0.88
+      "color": "#f2a06c",
+      "roughness": 0.28,
+      "metalness": 0.42,
+      "side": "double"
     }
   ],
   "parts": [
@@ -416,5 +417,28 @@
       ]
     }
   ],
-  "notes": "Hammered copper water carafe jug with two matching copper tumblers arranged on a round copper tray."
+  "notes": "Hammered copper water carafe jug with two matching copper tumblers arranged on a round copper tray.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#f2a06c",
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null
+      ]
+    }
+  ]
 }

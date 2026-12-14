@@ -18,15 +18,15 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dadd",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     }
   ],
   "parts": [
@@ -193,5 +193,28 @@
       "seg": 4
     }
   ],
-  "notes": "Traditional stainless/galvanized steel Indian balti bucket with riveted side ears and wire bail handle."
+  "notes": "Traditional stainless/galvanized steel Indian balti bucket with riveted side ears and wire bail handle.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#f2f6fa",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null
+      ]
+    }
+  ]
 }

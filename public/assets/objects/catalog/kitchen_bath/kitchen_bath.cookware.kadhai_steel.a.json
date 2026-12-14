@@ -17,22 +17,24 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88,
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
       "side": "double"
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#c4c8cc",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     }
   ],
   "parts": [
@@ -203,5 +205,31 @@
       ]
     }
   ],
-  "notes": "26cm deep curved stainless steel kadhai with twin riveted chrome loop handles."
+  "notes": "26cm deep curved stainless steel kadhai with twin riveted chrome loop handles.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

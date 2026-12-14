@@ -22,13 +22,15 @@
       "tex": "samples/rust_metal_a",
       "color": "#8c563a",
       "roughness": 0.82,
-      "metalness": 0.45
+      "metalness": 0.45,
+      "side": "double"
     },
     {
       "tex": "samples/rust_metal_a",
       "color": "#52423c",
       "roughness": 0.86,
-      "metalness": 0.45
+      "metalness": 0.45,
+      "side": "double"
     }
   ],
   "parts": [
@@ -385,5 +387,28 @@
       "mat": 0
     }
   ],
-  "notes": "Aged wrought-iron 3-legged tripod stand for an earthen water matka."
+  "notes": "Aged wrought-iron 3-legged tripod stand for an earthen water matka.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#8c563a",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null
+      ]
+    }
+  ]
 }

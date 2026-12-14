@@ -18,16 +18,16 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88,
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
       "side": "double"
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     }
   ],
   "parts": [
@@ -219,5 +219,28 @@
       ]
     }
   ],
-  "notes": "1.5L stainless steel dining water jug with hinged lid, pour lip, and curved tubular handle."
+  "notes": "1.5L stainless steel dining water jug with hinged lid, pour lip, and curved tubular handle.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#eef3f8",
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null
+      ]
+    }
+  ]
 }

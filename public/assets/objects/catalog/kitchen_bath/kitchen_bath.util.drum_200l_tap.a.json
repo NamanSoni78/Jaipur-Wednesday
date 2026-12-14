@@ -19,33 +19,38 @@
   "materials": [
     {
       "tex": "kitchen_bath/plastic_bucket_a",
-      "color": "#1d5da8",
-      "roughness": 0.45,
-      "metalness": 0.0
+      "color": "#2874d6",
+      "roughness": 0.36,
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/plastic_bucket_a",
-      "color": "#164985",
-      "roughness": 0.5,
-      "metalness": 0.0
+      "color": "#2874d6",
+      "roughness": 0.36,
+      "metalness": 0.0,
+      "side": "double"
     },
     {
-      "tex": "samples/plastic_worn_a",
-      "color": "#1c1e22",
-      "roughness": 0.42,
-      "metalness": 0.05
+      "tex": "kitchen_bath/plastic_bucket_a",
+      "color": "#2874d6",
+      "roughness": 0.36,
+      "metalness": 0.05,
+      "side": "double"
     },
     {
-      "tex": "kitchen_bath/brass_aged_a",
-      "color": "#d4a442",
-      "roughness": 0.34,
-      "metalness": 0.88
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/stone_kota_a",
       "color": "#8b968d",
       "roughness": 0.55,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     }
   ],
   "parts": [
@@ -287,5 +292,37 @@
       "seg": 4
     }
   ],
-  "notes": "200L blue HDPE water drum raised on stone blocks and fitted with a brass dispensing tap near the base."
+  "notes": "200L blue HDPE water drum raised on stone blocks and fitted with a brass dispensing tap near the base.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#2874d6",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "cobalt_hdpe",
+      "partColors": [
+        "#2e76d4",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "sun_weathered",
+      "partColors": [
+        "#c8d0d8",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

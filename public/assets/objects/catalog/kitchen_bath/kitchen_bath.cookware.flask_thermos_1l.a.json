@@ -18,9 +18,9 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -29,10 +29,10 @@
       "metalness": 0.05
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     }
   ],
   "parts": [
@@ -197,5 +197,31 @@
       ]
     }
   ],
-  "notes": "1-litre insulated Milton-style stainless steel vacuum thermos flask with screw-on cup-cap."
+  "notes": "1-litre insulated Milton-style stainless steel vacuum thermos flask with screw-on cup-cap.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null
+      ]
+    }
+  ]
 }

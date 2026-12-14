@@ -17,17 +17,18 @@
   ],
   "materials": [
     {
-      "tex": "kitchen_bath/brass_aged_a",
-      "color": "#d4a442",
-      "roughness": 0.34,
-      "metalness": 0.88,
+      "tex": "kitchen_bath/brass_hammered_a",
+      "color": "#f8d46a",
+      "roughness": 0.28,
+      "metalness": 0.42,
       "side": "double"
     },
     {
-      "tex": "kitchen_bath/brass_aged_a",
-      "color": "#c49438",
-      "roughness": 0.38,
-      "metalness": 0.88
+      "tex": "kitchen_bath/brass_hammered_a",
+      "color": "#f8d46a",
+      "roughness": 0.28,
+      "metalness": 0.42,
+      "side": "double"
     }
   ],
   "parts": [
@@ -238,5 +239,28 @@
       ]
     }
   ],
-  "notes": "Wide-bellied traditional aged brass biryani handi with narrow neck and fitted domed lid."
+  "notes": "Wide-bellied traditional aged brass biryani handi with narrow neck and fitted domed lid.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#f8d46a",
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null
+      ]
+    }
+  ]
 }

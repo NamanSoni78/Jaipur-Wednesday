@@ -18,17 +18,17 @@
   ],
   "materials": [
     {
-      "tex": "kitchen_bath/brass_aged_a",
-      "color": "#d4a442",
-      "roughness": 0.34,
-      "metalness": 0.88,
+      "tex": "kitchen_bath/brass_hammered_a",
+      "color": "#f8d46a",
+      "roughness": 0.28,
+      "metalness": 0.42,
       "side": "double"
     },
     {
-      "tex": "kitchen_bath/brass_aged_a",
-      "color": "#c4943a",
-      "roughness": 0.38,
-      "metalness": 0.88,
+      "tex": "kitchen_bath/brass_hammered_a",
+      "color": "#f8d46a",
+      "roughness": 0.28,
+      "metalness": 0.42,
       "side": "double"
     }
   ],
@@ -218,5 +218,28 @@
       ]
     }
   ],
-  "notes": "Traditional South Indian brass filter-coffee dabara saucer-bowl with flared brass tumbler nested inside."
+  "notes": "Traditional South Indian brass filter-coffee dabara saucer-bowl with flared brass tumbler nested inside.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#f8d46a",
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null
+      ]
+    }
+  ]
 }

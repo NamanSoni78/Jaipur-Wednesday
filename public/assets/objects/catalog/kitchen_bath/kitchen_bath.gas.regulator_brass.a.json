@@ -18,10 +18,10 @@
   ],
   "materials": [
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#c8ccd0",
-      "roughness": 0.32,
-      "metalness": 0.85
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.25,
+      "metalness": 0.5
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -30,10 +30,10 @@
       "metalness": 0.05
     },
     {
-      "tex": "kitchen_bath/brass_aged_a",
-      "color": "#d4a442",
-      "roughness": 0.34,
-      "metalness": 0.88
+      "tex": "kitchen_bath/brass_hammered_a",
+      "color": "#f5cb5c",
+      "roughness": 0.28,
+      "metalness": 0.5
     }
   ],
   "parts": [
@@ -217,5 +217,31 @@
       "mat": 0
     }
   ],
-  "notes": "Standalone Indian domestic clip-on LPG pressure regulator with brushed metal body, black ON/OFF rotary knob, locking collar, and brass hose barb."
+  "notes": "Standalone Indian domestic clip-on LPG pressure regulator with brushed metal body, black ON/OFF rotary knob, locking collar, and brass hose barb.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_lived_in",
+      "partColors": [
+        "#d6c8b6",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_aged",
+      "partColors": [
+        "#c4b8a8",
+        null,
+        null
+      ]
+    }
+  ]
 }

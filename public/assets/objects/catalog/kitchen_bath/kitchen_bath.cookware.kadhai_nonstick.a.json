@@ -18,16 +18,17 @@
   "materials": [
     {
       "tex": "kitchen_bath/cast_iron_tawa_a",
-      "color": "#282a2e",
-      "roughness": 0.46,
-      "metalness": 0.35,
+      "color": "#585e68",
+      "roughness": 0.5,
+      "metalness": 0.36,
       "side": "double"
     },
     {
       "tex": "samples/plastic_worn_a",
       "color": "#202124",
       "roughness": 0.42,
-      "metalness": 0.05
+      "metalness": 0.05,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/glass_jar_a",
@@ -40,9 +41,10 @@
     },
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
+      "side": "double"
     }
   ],
   "parts": [
@@ -282,5 +284,34 @@
       ]
     }
   ],
-  "notes": "25cm non-stick coated black kadhai with contoured bakelite side handles and clear tempered glass lid."
+  "notes": "25cm non-stick coated black kadhai with contoured bakelite side handles and clear tempered glass lid.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#585e68",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }

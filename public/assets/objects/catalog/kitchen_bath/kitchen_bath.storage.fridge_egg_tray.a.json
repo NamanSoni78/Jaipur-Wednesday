@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "kitchen_bath/glass_jar_a",
-      "color": "#e6f2f6",
-      "roughness": 0.16,
-      "metalness": 0.0,
+      "color": "#eef6fc",
+      "roughness": 0.14,
+      "metalness": 0.1,
       "transparent": true,
       "opacity": 0.42,
       "side": "double"
@@ -301,5 +301,31 @@
       "mat": 2
     }
   ],
-  "notes": "Covered clear plastic 12-egg refrigerator organizer box with 12 eggs nested inside."
+  "notes": "Covered clear plastic 12-egg refrigerator organizer box with 12 eggs nested inside.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#eef6fc",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null,
+        null
+      ]
+    }
+  ]
 }

@@ -18,16 +18,18 @@
   ],
   "materials": [
     {
-      "tex": "kitchen_bath/brass_aged_a",
-      "color": "#cfa03c",
-      "roughness": 0.34,
-      "metalness": 0.88
+      "tex": "kitchen_bath/brass_hammered_a",
+      "color": "#f8d46a",
+      "roughness": 0.26,
+      "metalness": 0.44,
+      "side": "double"
     },
     {
-      "tex": "kitchen_bath/brass_aged_a",
-      "color": "#a87a28",
-      "roughness": 0.46,
-      "metalness": 0.88
+      "tex": "kitchen_bath/brass_hammered_a",
+      "color": "#f8d46a",
+      "roughness": 0.26,
+      "metalness": 0.44,
+      "side": "double"
     }
   ],
   "parts": [
@@ -244,5 +246,28 @@
       "seg": 4
     }
   ],
-  "notes": "Traditional Rajasthani hammered antique brass 7-pot masala dabba with stepped dome lid and turned brass finial."
+  "notes": "Traditional Rajasthani hammered antique brass 7-pot masala dabba with stepped dome lid and turned brass finial.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#f8d46a",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null
+      ]
+    }
+  ]
 }

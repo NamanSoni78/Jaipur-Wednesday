@@ -20,7 +20,7 @@
       "tex": "kitchen_bath/ceramic_glazed_a",
       "color": "#f4f2ec",
       "roughness": 0.22,
-      "metalness": 0.0
+      "metalness": 0.04
     },
     {
       "tex": "kitchen_bath/plastic_bucket_a",
@@ -29,10 +29,10 @@
       "metalness": 0.0
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#f2f6fa",
+      "roughness": 0.2,
+      "metalness": 0.48
     }
   ],
   "parts": [
@@ -253,5 +253,31 @@
       "seg": 4
     }
   ],
-  "notes": "Modern cantilevered wall-hung ceramic commode with recessed chrome dual-flush wall plate."
+  "notes": "Modern cantilevered wall-hung ceramic commode with recessed chrome dual-flush wall plate.",
+  "variants": [
+    {
+      "name": "classic",
+      "partColors": [
+        "#f4f2ec",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_cobalt",
+      "partColors": [
+        "#3a78c8",
+        null,
+        null
+      ]
+    },
+    {
+      "name": "ivory_warm",
+      "partColors": [
+        "#efe8dc",
+        null,
+        null
+      ]
+    }
+  ]
 }

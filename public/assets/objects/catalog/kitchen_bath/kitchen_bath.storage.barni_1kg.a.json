@@ -21,13 +21,15 @@
       "tex": "kitchen_bath/pickle_jar_barni_a",
       "color": "#ffffff",
       "roughness": 0.28,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     },
     {
       "tex": "kitchen_bath/ceramic_glazed_a",
       "color": "#6a3f24",
       "roughness": 0.26,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "side": "double"
     }
   ],
   "parts": [
@@ -204,5 +206,28 @@
       "seg": 4
     }
   ],
-  "notes": "1kg classic Indian brown-and-cream glazed ceramic pickle barni jar with knobbed ceramic lid."
+  "notes": "1kg classic Indian brown-and-cream glazed ceramic pickle barni jar with knobbed ceramic lid.",
+  "variants": [
+    {
+      "name": "standard",
+      "partColors": [
+        "#ffffff",
+        null
+      ]
+    },
+    {
+      "name": "terracotta_warm",
+      "partColors": [
+        "#d47c54",
+        null
+      ]
+    },
+    {
+      "name": "aged_home",
+      "partColors": [
+        "#d2d8de",
+        null
+      ]
+    }
+  ]
 }

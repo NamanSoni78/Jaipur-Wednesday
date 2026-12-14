@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "kitchen_bath/steel_utensil_a",
-      "color": "#e2e5e8",
-      "roughness": 0.28,
-      "metalness": 0.88,
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46,
       "side": "double"
     },
     {
@@ -31,10 +31,10 @@
       "metalness": 0.05
     },
     {
-      "tex": "kitchen_bath/chrome_worn_a",
-      "color": "#eef2f5",
-      "roughness": 0.18,
-      "metalness": 0.95
+      "tex": "kitchen_bath/steel_utensil_a",
+      "color": "#eef3f8",
+      "roughness": 0.24,
+      "metalness": 0.46
     },
     {
       "tex": "kitchen_bath/rubber_hose_a",
@@ -269,5 +269,34 @@
       ]
     }
   ],
-  "notes": "Standalone Indian pressure cooker lid with black rubber gasket, bakelite handle, safety valve, and chrome whistle."
+  "notes": "Standalone Indian pressure cooker lid with black rubber gasket, bakelite handle, safety valve, and chrome whistle.",
+  "variants": [
+    {
+      "name": "polished",
+      "partColors": [
+        "#eef3f8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "warm_brass_tint",
+      "partColors": [
+        "#f4cf6e",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "lived_in",
+      "partColors": [
+        "#d4dae0",
+        null,
+        null,
+        null
+      ]
+    }
+  ]
 }
