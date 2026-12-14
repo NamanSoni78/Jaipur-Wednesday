@@ -122,3 +122,121 @@ jobs:
           curl --retry 30 --retry-connrefused --fail http://localhost:3155/jw/manifest
           EXPECT_BACKEND=wasm-bc7 node tools/qa/v020_smoke.mjs
 ```
+
+## Review checkpoint
+
+**Draft.** The release gates remain open. All 379 individually reviewed frames have distinct SHA-256 hashes verified against the committed WebP files. The third sweep loaded all 70 views, but only 10 passed the full visual rubric. That sweep predates the palace lighting, cab detail, reflection filtering and shop glazing corrections. A complete replacement grid and post-change ObjectLab comparison are outstanding. Open defects include changes of asphalt texture at slab ends, unsupported upper walls on the fort approach and missing glazing on simplified buildings. The new optional JWS1 section carries source references for diagnosing related placements without changing the JSON.
+
+The [earlier](../../research/qa/plan3/runs/native-cpu11) and [later](../../research/qa/plan3/runs/native-cpu13) Node loader fixtures used native preset distances. Geometry includes vertex and index buffers across all assembled batches. Culling time is the median while moving the camera. CPU contention varied. Visible counts and triangle totals agreed in every initial and moved view.
+
+| Camera | Geometry MiB before → after | Cull ms before → after | Initial visible instances |
+| --- | ---: | ---: | ---: |
+| Walled high | 105.57 → 57.12 | 1.841 → 0.325 | 4570 |
+| Bazaar high | 131.79 → 89.58 | 1.925 → 0.519 | 6948 |
+| Walled ultra | 147.37 → 68.28 | 8.288 → 0.392 | 4575 |
+| Bazaar ultra | 170.86 → 97.61 | 3.316 → 0.526 | 7145 |
+
+| Additional subsystem | Storage or limit |
+| --- | ---: |
+| BC7 object textures, full mip chains | 7.55 MiB |
+| BC7 terrain colors and terrain/water normals | 2.67 MiB |
+| Material parameter table | 2 MiB |
+| Height lattice | 3.82 MiB |
+| Worker decoded mesh pages | 24 MiB potato, 56 MiB otherwise |
+
+[GPU readback](../../research/qa/plan3/runs/readback12) sampled 40 layers. All four tests reported zero mismatching channels. These figures exclude driver overhead and browser memory. A GTX 1650 and integrated GPU were unavailable. Sustained 60/30 FPS, 25 ms p99, tab caps and hitch-free border transitions remain unverified.
+
+### Interim paired cameras
+
+The third sweep shared SwiftShader with other tests. The original production views never settled. No valid speedup or regression inference can be drawn from these FPS rows.
+
+| Camera | V0.20 FPS / p99 ms / heap / PSS | Candidate FPS / p99 ms / heap / PSS | Status |
+| --- | --- | --- | --- |
+| walled-potato-day | 1.12 / 950 / 112 / 490 | 0.89 / 1183.3 / 75 / 454 | baseline incomplete |
+| walled-potato-golden | 0.67 / 1816.6 / 106 / 376 | 0.86 / 1566.6 / 79 / 451 | baseline incomplete |
+| walled-potato-night | 0.97 / 1116.5 / 139 / 515 | 1 / 1066.5 / 82 / 487 | baseline incomplete |
+| walled-high-day | 0.46 / 2316.5 / 129 / 383 | 0.85 / 1666.6 / 145 / 599 | baseline incomplete |
+| walled-high-golden | 0.31 / 6849.7 / 126 / 397 | 0.59 / 1883.3 / 131 / 646 | baseline incomplete |
+| walled-high-night | 0.41 / 2649.8 / 131 / 382 | 0.63 / 1866.6 / 140 / 644 | baseline incomplete |
+| walled-ultra-day | 0.41 / 3099.8 / 174 / 446 | 0.53 / 2366.6 / 114 / 557 | baseline incomplete |
+| walled-ultra-golden | 0.48 / 2566.5 / 160 / 430 | 0.51 / 2316.6 / 114 / 436 | baseline incomplete |
+| walled-ultra-night | 0.36 / 3616.5 / 168 / 433 | 0.61 / 2166.5 / 133 / 470 | baseline incomplete |
+| bazaar-potato-day | 1.08 / 1049.9 / 166 / 509 | 0.85 / 1283.3 / 104 / 566 | baseline incomplete |
+| bazaar-potato-golden | 1.15 / 983.3 / 152 / 518 | 0.77 / 1400 / 94 / 493 | baseline incomplete |
+| bazaar-potato-night | 0.8 / 1399.9 / 162 / 493 | 0.74 / 1433.2 / 95 / 528 | baseline incomplete |
+| bazaar-high-day | 0.6 / 1900 / 140 / 421 | 0.55 / 1916.6 / 190 / 685 | baseline incomplete |
+| bazaar-high-golden | 0.58 / 2033.2 / 130 / 417 | 0.39 / 2799.8 / 130 / 440 | baseline incomplete |
+| bazaar-high-night | 0.51 / 2150 / 97 / 380 | 0.24 / 5783.2 / 130 / 427 | baseline incomplete |
+| bazaar-ultra-day | 0.41 / 2583.3 / 177 / 442 | 0.27 / 4366.5 / 136 / 464 | baseline incomplete |
+| bazaar-ultra-golden | 0.44 / 2633.2 / 179 / 445 | 0.26 / 5183.2 / 136 / 493 | baseline incomplete |
+| bazaar-ultra-night | 0.41 / 2866.5 / 191 / 510 | 0.26 / 4216.5 / 135 / 431 | baseline incomplete |
+| jal-potato-day | 1.5 / 833.3 / 60 / 277 | 0.48 / 2149.9 / 49 / 257 | baseline incomplete |
+| jal-potato-golden | 1.63 / 750 / 59 / 286 | 0.49 / 2300 / 49 / 254 | baseline incomplete |
+| jal-potato-night | 1.4 / 883.3 / 61 / 283 | 0.56 / 2066.6 / 55 / 344 | baseline incomplete |
+| jal-high-day | 0.64 / 1749.9 / 87 / 330 | 0.3 / 5583.2 / 80 / 359 | baseline incomplete |
+| jal-high-golden | 0.65 / 1716.6 / 87 / 301 | 0.22 / 5316.5 / 80 / 350 | baseline incomplete |
+| jal-high-night | 0.5 / 2133.3 / 92 / 308 | 0.35 / 3133.2 / 80 / 334 | baseline incomplete |
+| jal-ultra-day | 0.59 / 1883.3 / 130 / 343 | 0.33 / 3666.5 / 81 / 354 | baseline incomplete |
+| jal-ultra-golden | 0.52 / 2383.3 / 133 / 347 | 0.2 / 6433.1 / 80 / 336 | baseline incomplete |
+| jal-ultra-night | 0.51 / 2449.9 / 125 / 342 | 0.31 / 3833.2 / 81 / 350 | baseline incomplete |
+| nahargarh-potato-day | 0.88 / 1249.9 / 98 / 375 | 0.37 / 3033.2 / 65 / 286 | baseline incomplete |
+| nahargarh-potato-golden | 0.9 / 1233.3 / 115 / 460 | 0.43 / 2900 / 79 / 359 | baseline incomplete |
+| nahargarh-potato-night | 0.78 / 1400 / 150 / 471 | 0.39 / 3549.8 / 65 / 286 | baseline incomplete |
+| nahargarh-high-day | 0.51 / 2583.2 / 129 / 397 | 0.24 / 5133.1 / 125 / 488 | baseline incomplete |
+| nahargarh-high-golden | 0.43 / 2916.6 / 139 / 403 | 0.26 / 4399.9 / 110 / 400 | baseline incomplete |
+| nahargarh-high-night | 0.39 / 2999.8 / 145 / 411 | 0.27 / 4316.5 / 111 / 412 | baseline incomplete |
+| nahargarh-ultra-day | 0.4 / 3449.9 / 180 / 445 | 0.19 / 7199.7 / 127 / 439 | baseline incomplete |
+| nahargarh-ultra-golden | 0.35 / 3049.8 / 187 / 456 | 0.13 / 11416.2 / 133 / 448 | baseline incomplete |
+| nahargarh-ultra-night | 0.36 / 3316.5 / 178 / 433 | 0.24 / 5316.4 / 131 / 463 | baseline incomplete |
+| ajmer-potato-day | 1.49 / 766.5 / 67 / 343 | 0.47 / 2249.9 / 54 / 250 | baseline incomplete |
+| ajmer-potato-golden | 1.28 / 933.3 / 69 / 310 | 0.48 / 2516.6 / 55 / 258 | baseline incomplete |
+| ajmer-potato-night | 1.03 / 1116.5 / 68 / 306 | 0.42 / 2866.6 / 56 / 271 | baseline incomplete |
+| ajmer-high-day | 0.41 / 2816.6 / 143 / 441 | 0.23 / 5783.1 / 131 / 419 | baseline incomplete |
+| ajmer-high-golden | 0.39 / 2799.9 / 137 / 376 | 0.32 / 3983.2 / 130 / 407 | baseline incomplete |
+| ajmer-high-night | 0.35 / 3199.8 / 130 / 363 | 0.17 / 6899.8 / 117 / 366 | baseline incomplete |
+| ajmer-ultra-day | 0.39 / 2899.9 / 176 / 413 | 0.31 / 3799.8 / 116 / 352 | baseline incomplete |
+| ajmer-ultra-golden | 0.38 / 3049.9 / 170 / 412 | 0.22 / 6633 / 119 / 361 | baseline incomplete |
+| ajmer-ultra-night | 0.3 / 4266.4 / 166 / 417 | 0.33 / 3166.5 / 119 / 393 | baseline incomplete |
+| rail-potato-day | 1.59 / 1183.3 / 47 / 259 | 0.53 / 2199.9 / 46 / 362 | baseline incomplete |
+| rail-potato-golden | 1.66 / 700 / 46 / 330 | 0.85 / 1349.9 / 47 / 347 | baseline incomplete |
+| rail-potato-night | 1.54 / 733.3 / 46 / 263 | 0.75 / 2616.6 / 42 / 360 | baseline incomplete |
+| rail-high-day | 0.59 / 1833.3 / 75 / 290 | 0.56 / 1866.5 / 72 / 448 | baseline incomplete |
+| rail-high-golden | 0.58 / 1966.6 / 75 / 276 | 0.69 / 1566.7 / 76 / 430 | baseline incomplete |
+| rail-high-night | 0.57 / 1933.2 / 74 / 278 | 0.65 / 1583.2 / 73 / 457 | baseline incomplete |
+| rail-ultra-day | 0.62 / 1700 / 110 / 319 | 0.65 / 1716.7 / 76 / 446 | baseline incomplete |
+| rail-ultra-golden | 0.58 / 1933.2 / 109 / 323 | 0.62 / 1716.5 / 72 / 459 | baseline incomplete |
+| rail-ultra-night | 0.56 / 2000 / 110 / 316 | 0.6 / 1783.2 / 72 / 449 | baseline incomplete |
+| water-high-dawn | 0.51 / 2249.9 / 104 / 342 | 0.65 / 1733.3 / 98 / 499 | baseline incomplete |
+| water-high-golden | 0.52 / 2266.6 / 103 / 336 | 0.71 / 1566.6 / 100 / 480 | baseline incomplete |
+| water-high-night | 0.47 / 2466.5 / 106 / 342 | 0.67 / 1650 / 101 / 465 | baseline incomplete |
+| glass-high-day | 0.51 / 2083.2 / 91 / 346 | 0.63 / 1683.2 / 93 / 506 | baseline incomplete |
+| ground-high-day | 0.39 / 3099.9 / 134 / 367 | 0.57 / 1899.9 / 125 / 497 | baseline incomplete |
+| window-high-night | 0.29 / 3766.5 / 112 / 337 | 0.57 / 1983.2 / 127 / 528 | baseline incomplete |
+| pool-high-night | 0.34 / 3716.5 / 126 / 385 | 0.6 / 1799.9 / 122 / 507 | baseline incomplete |
+| market-high-night | 0.44 / 2749.9 / 140 / 440 | 0.53 / 2033.3 / 192 / 710 | baseline incomplete |
+| viaduct-high-golden | 0.76 / 1449.9 / 59 / 283 | 0.7 / 1616.5 / 59 / 443 | baseline incomplete |
+| science-high-night | 0.49 / 2316.7 / 135 / 392 | 0.57 / 1883.2 / 113 / 507 | baseline incomplete |
+| walled-low-day | 0.78 / 1416.7 / 117 / 392 | 0.8 / 1333.2 / 94 / 480 | baseline incomplete |
+| bazaar-low-golden | 0.78 / 1449.9 / 149 / 500 | 0.77 / 1349.9 / 98 / 521 | baseline incomplete |
+| jal-low-night | 1.31 / 883.3 / 65 / 294 | 0.89 / 1516.6 / 70 / 388 | baseline incomplete |
+| nahargarh-low-day | 0.68 / 1749.9 / 141 / 517 | 0.69 / 1650 / 83 / 461 | baseline incomplete |
+| ajmer-low-golden | 0.89 / 1249.9 / 81 / 304 | 0.78 / 1399.9 / 76 / 383 | baseline incomplete |
+| rail-low-night | 1.33 / 833.3 / 52 / 277 | 0.81 / 1616.7 / 62 / 364 | baseline incomplete |
+
+Heap and renderer PSS are in MiB and overlap. 0 settled pairs, 0 slower.
+
+## Latest verification
+
+TypeScript exited 0 with no diagnostics. The production build generated all five static pages. Rust formatting, Clippy with warnings denied, 18 Rust tests and 12 Node tests passed. The [run logs](../../research/qa/plan3/runs/) include build14, rust14, unit14, parity14, bench14 and smoke14. The 512 px SwiftShader smoke test completed 12 scenes. Benchmark medians below use nine timed iterations with the residency calculation enabled while smoke was running.
+
+```text
+Catalog with atlas 3.757s
+Source archive 8129 files · 25 pages · total 8.268s
+Worker bounds, provenance and canonical bytes PASS 112922 groups
+WASM transforms, tints, layers and bounds PASS 400 chunks 895781 placements f460b9c94f029ade5c4f911aec2ac6a3fe7027f834afffb7c027ccc8462a50d6
+JWPK parity PASS
+c11_15 6641 placements 1455 recipes meshAndChunk median ms wall { js: 185.862, wasm: 17.026, speedup: 10.916 } CPU { js: 115.385, wasm: 9.999, speedup: 11.54 }
+c11_9 17862 placements 262 recipes meshAndChunk median ms wall { js: 52.606, wasm: 3.342, speedup: 15.741 } CPU { js: 32.316, wasm: 3.158, speedup: 10.233 }
+c12_15 8471 placements 1338 recipes meshAndChunk median ms wall { js: 141.044, wasm: 11.427, speedup: 12.343 } CPU { js: 102.632, wasm: 9.88, speedup: 10.388 }
+SMOKE TEST: ALL PASS
+```
