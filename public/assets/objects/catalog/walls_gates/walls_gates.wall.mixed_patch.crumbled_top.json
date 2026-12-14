@@ -106,8 +106,12 @@
       "mat": 0,
       "uv": {
         "scale": [
-          3,
-          1
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
         ]
       }
     },
@@ -185,6 +189,36 @@
         -4
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        1.9008,
+        0.1305
+      ],
+      "pos": [
+        -1.4,
+        0.9504,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.08,
+        0.145
+      ],
+      "pos": [
+        -1.39,
+        1.944,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -192,15 +226,15 @@
       "op": "box",
       "size": [
         3.0,
-        1.6,
-        0.23
+        0.22,
+        0.27
       ],
       "pos": [
         0,
-        0.8,
+        0.11,
         0
       ],
-      "mat": 0,
+      "mat": 1,
       "uv": {
         "scale": [
           3,
@@ -211,13 +245,37 @@
     {
       "op": "box",
       "size": [
+        3.0,
+        1.38,
+        0.23
+      ],
+      "pos": [
+        0,
+        0.91,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
         1.05,
-        0.48,
+        0.42,
         0.23
       ],
       "pos": [
         -0.975,
-        1.84,
+        1.81,
         0
       ],
       "mat": 0
@@ -226,12 +284,12 @@
       "op": "box",
       "size": [
         0.88,
-        0.48,
+        0.44,
         0.23
       ],
       "pos": [
         1.06,
-        1.84,
+        1.82,
         0
       ],
       "mat": 0
@@ -242,30 +300,46 @@
       "op": "box",
       "size": [
         3.0,
-        1.64,
-        0.23
+        0.22,
+        0.27
       ],
       "pos": [
         0,
-        0.82,
+        0.11,
         0
       ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        1.0,
-        0.42,
+        3.0,
+        1.38,
         0.23
       ],
       "pos": [
-        -1.0,
-        1.85,
+        0,
+        0.91,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     }
   ],
-  "notes": "Weathered 3m boundary wall with missing central coping and crumbled upper brick/plaster courses. Adds lived-in silhouette breakup along long Jaipur streets."
+  "notes": "Weathered 3m boundary wall with missing central coping and crumbled upper brick/plaster courses. Adds lived-in silhouette breakup along long Jaipur streets. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

@@ -9,7 +9,7 @@
     "garage",
     "commercial",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     2.2,
@@ -19,52 +19,53 @@
   "materials": [
     {
       "tex": "walls_gates/shutter_slats_a",
-      "color": "#8c9296",
-      "roughness": 0.48,
-      "metalness": 0.72
+      "color": "#e2e8ee",
+      "roughness": 0.32,
+      "metalness": 0.38
     },
     {
-      "tex": "samples/paint_worn_a",
-      "color": "#3a4654",
-      "roughness": 0.52,
-      "metalness": 0.68
+      "tex": "walls_gates/metal_sheet_painted_a",
+      "color": "#c2ccd6",
+      "roughness": 0.36,
+      "metalness": 0.38
     },
     {
-      "color": "#c89e34",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f4d878",
+      "roughness": 0.24,
+      "metalness": 0.42,
+      "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
   "variants": [
     {
       "name": "galvanized_grey",
       "partColors": [
-        "#a8b0b6",
-        "#3a4654",
+        "#d8e0e8",
+        "#9aa6b4",
         null
       ]
     },
     {
       "name": "jaipur_blue",
       "partColors": [
-        "#4c6c8e",
-        "#2c4664",
+        "#53769c",
+        "#5578a1",
         null
       ]
     },
     {
       "name": "heritage_green",
       "partColors": [
-        "#4a6e54",
-        "#2e4a36",
+        "#568062",
+        "#597f63",
         null
       ]
     },
     {
       "name": "terracotta_brown",
       "partColors": [
-        "#8a5844",
-        "#5c3a2c",
+        "#9a624c",
+        "#966855",
         null
       ]
     },
@@ -72,7 +73,7 @@
       "name": "cream_painted",
       "partColors": [
         "#d8d0bc",
-        "#6e685c",
+        "#767063",
         null
       ]
     }
@@ -82,13 +83,293 @@
       "op": "box",
       "size": [
         2.2,
-        0.3,
-        0.28
+        0.32,
+        0.3384
       ],
       "pos": [
-        0,
-        2.2,
-        0.04
+        0.0,
+        2.19,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2.0,
+          0.5
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.144,
+        0.144,
+        2.156
+      ],
+      "pos": [
+        0.0,
+        2.19,
+        0.0216
+      ],
+      "mat": 0,
+      "seg": 12,
+      "rot": [
+        0.0,
+        0.0,
+        90.0
+      ]
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.03,
+        0.2016
+      ],
+      "pos": [
+        -1.065,
+        1.015,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          0.3,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        2.03,
+        0.2016
+      ],
+      "pos": [
+        1.065,
+        1.015,
+        0.0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          0.3,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        1.0556,
+        0.0864
+      ],
+      "pos": [
+        0.0,
+        1.5022,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.0563,
+        0.1368
+      ],
+      "pos": [
+        0.0,
+        1.033,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.0563,
+        0.1368
+      ],
+      "pos": [
+        0.0,
+        1.1503,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.0563,
+        0.1368
+      ],
+      "pos": [
+        0.0,
+        1.2676,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.0563,
+        0.1368
+      ],
+      "pos": [
+        0.0,
+        1.3849,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.0563,
+        0.1368
+      ],
+      "pos": [
+        0.0,
+        1.5022,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.0563,
+        0.1368
+      ],
+      "pos": [
+        0.0,
+        1.6195,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.0563,
+        0.1368
+      ],
+      "pos": [
+        0.0,
+        1.7368,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.0563,
+        0.1368
+      ],
+      "pos": [
+        0.0,
+        1.8541,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.06,
+        0.0563,
+        0.1368
+      ],
+      "pos": [
+        0.0,
+        1.9714,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2.0,
+          0.2
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.08,
+        0.06,
+        0.2232
+      ],
+      "pos": [
+        0.0,
+        1.0044,
+        0.0
       ],
       "mat": 1
     },
@@ -96,65 +377,87 @@
       "op": "box",
       "size": [
         0.06,
-        2.0500000000000003,
-        0.09
+        0.09,
+        0.2808
       ],
       "pos": [
-        -1.07,
-        1.025,
-        0
-      ],
-      "mat": 1,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        2.1,
-        0.9225,
-        0.035
-      ],
-      "pos": [
-        0,
-        1.5887,
-        0
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          2,
-          2
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        2.12,
-        0.055,
-        0.07
-      ],
-      "pos": [
-        0,
-        1.155,
-        0.015
+        -0.7004,
+        1.0344,
+        0.0
       ],
       "mat": 1
     },
     {
+      "op": "tube",
+      "path": [
+        [
+          -0.3752,
+          1.1944,
+          0.0576
+        ],
+        [
+          -0.3752,
+          1.1944,
+          0.1296
+        ],
+        [
+          -0.2552,
+          1.1944,
+          0.1296
+        ],
+        [
+          -0.2552,
+          1.1944,
+          0.0576
+        ]
+      ],
+      "r": 0.011,
+      "mat": 1,
+      "seg": 4,
+      "mirror": "z"
+    },
+    {
       "op": "box",
       "size": [
-        0.14,
-        0.03,
-        0.05
+        0.06,
+        0.09,
+        0.2808
       ],
       "pos": [
-        -0.616,
-        1.1875,
-        0.045
+        0.7004,
+        1.0344,
+        0.0
       ],
-      "mat": 2,
-      "mirror": "x"
+      "mat": 1
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          0.2552,
+          1.1944,
+          0.0576
+        ],
+        [
+          0.2552,
+          1.1944,
+          0.1296
+        ],
+        [
+          0.3752,
+          1.1944,
+          0.1296
+        ],
+        [
+          0.3752,
+          1.1944,
+          0.0576
+        ]
+      ],
+      "r": 0.011,
+      "mat": 1,
+      "seg": 4,
+      "mirror": "z"
     }
   ],
   "lod1": [
@@ -175,9 +478,9 @@
     {
       "op": "box",
       "size": [
-        2.12,
+        2.1,
         0.9225,
-        0.04
+        0.035
       ],
       "pos": [
         0,
@@ -188,7 +491,7 @@
       "uv": {
         "scale": [
           2,
-          3
+          2
         ]
       }
     }
@@ -199,7 +502,7 @@
       "size": [
         2.2,
         0.3,
-        0.26
+        0.28
       ],
       "pos": [
         0,
@@ -211,17 +514,23 @@
     {
       "op": "box",
       "size": [
-        2.2,
+        2.1,
         0.9225,
-        0.04
+        0.035
       ],
       "pos": [
         0,
         1.5887,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          2
+        ]
+      }
     }
   ],
-  "notes": "Compact compound/garage rolling steel shutter (2.2m W x 2.35m H, half_open_220) with top drum hood box, guide channels, bottom pull bar, and padlock hasps."
+  "notes": "Compact compound/garage rolling steel shutter (2.2m W x 2.35m H, half_open_220) with top drum hood box, guide channels, bottom pull bar, and padlock hasps. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

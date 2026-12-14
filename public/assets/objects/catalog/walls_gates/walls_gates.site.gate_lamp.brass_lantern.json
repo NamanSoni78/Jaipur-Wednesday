@@ -9,7 +9,7 @@
     "lighting",
     "emissive",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.36,
@@ -18,131 +18,300 @@
   ],
   "materials": [
     {
-      "color": "#b89034",
-      "roughness": 0.35,
-      "metalness": 0.85
+      "tex": "walls_gates/metal_brass_aged_a",
+      "color": "#f4d878",
+      "roughness": 0.24,
+      "metalness": 0.42
     },
     {
-      "color": "#fff5d8",
-      "roughness": 0.15,
+      "color": "#f4dca8",
+      "roughness": 0.16,
       "metalness": 0.0,
-      "emissive": "#ffca78",
-      "emissiveIntensity": 2.8
+      "emissive": "#ffaa44",
+      "emissiveIntensity": 1.15,
+      "transparent": true,
+      "opacity": 0.72
+    },
+    {
+      "tex": "walls_gates/metal_brass_aged_a",
+      "color": "#f4d878",
+      "roughness": 0.24,
+      "metalness": 0.42
+    },
+    {
+      "color": "#fff2cc",
+      "emissive": "#ffae42",
+      "emissiveIntensity": 3.4,
+      "roughness": 0.15
     }
   ],
   "variants": [
     {
       "name": "warm_amber",
       "partColors": [
-        null,
-        "#ffefc8"
+        "#f6dc82",
+        "#f4dca8",
+        "#f6dc82",
+        null
       ]
     },
     {
       "name": "cool_led",
       "partColors": [
-        null,
-        "#e2f0ff"
+        "#f6dc82",
+        "#d6ecff",
+        "#f6dc82",
+        null
       ]
     },
     {
       "name": "brass_warm",
       "partColors": [
-        "#c49a38",
-        "#ffdfa0"
+        "#f6dc82",
+        "#f4dca8",
+        "#f6dc82",
+        null
       ]
     }
   ],
   "parts": [
     {
-      "op": "box",
-      "size": [
-        0.18,
-        0.05,
-        0.18
+      "op": "lathe",
+      "profile": [
+        [
+          0.1505,
+          0.0
+        ],
+        [
+          0.1426,
+          0.032
+        ],
+        [
+          0.0824,
+          0.0629
+        ],
+        [
+          0.057,
+          0.0938
+        ],
+        [
+          0.1077,
+          0.1144
+        ]
       ],
       "pos": [
-        0,
-        0.025,
-        0
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 16
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1014,
+        0.076,
+        0.1936
+      ],
+      "pos": [
+        0.0,
+        0.2112,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0253,
+        0.0317,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        0.1694,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.0348
+      ],
+      "pos": [
+        0.0,
+        0.2073,
+        0.0
+      ],
+      "mat": 3,
+      "seg": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.114,
+        0.1077,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        0.1304,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 16
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1172,
+        0.1172,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.296,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 16
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.2036,
+        0.024
+      ],
+      "pos": [
+        0.0672,
+        0.2112,
+        0.0672
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.18,
-        0.24,
-        0.18
+        0.024,
+        0.2036,
+        0.024
       ],
       "pos": [
-        0,
-        0.17,
-        0
+        -0.0672,
+        0.2112,
+        0.0672
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.025,
-        0.26,
-        0.025
-      ],
-      "pos": [
-        -0.09,
-        0.17,
-        0.09
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.025,
-        0.26,
-        0.025
-      ],
-      "pos": [
-        -0.09,
-        0.17,
-        -0.09
-      ],
-      "mat": 0,
-      "mirror": "x"
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.18,
-        0.12
-      ],
-      "pos": [
-        0,
-        0.35,
-        0
-      ],
-      "rot": [
-        0,
-        45,
-        0
-      ],
-      "seg": 4,
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.2036,
+        0.024
+      ],
+      "pos": [
+        -0.0672,
+        0.2112,
+        -0.0672
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.024,
+        0.2036,
+        0.024
+      ],
+      "pos": [
+        0.0672,
+        0.2112,
+        -0.0672
+      ],
+      "mat": 0
+    },
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.1521,
+          0.0
+        ],
+        [
+          0.1362,
+          0.029
+        ],
+        [
+          0.0824,
+          0.0686
+        ],
+        [
+          0.0348,
+          0.0977
+        ],
+        [
+          0.0444,
+          0.1109
+        ],
+        [
+          0.0,
+          0.132
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.308,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 16
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.18,
-        0.264,
-        0.18
+        0.245,
+        0.037,
+        0.245
       ],
       "pos": [
         0,
-        0.22,
+        0.019,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.206,
+        0.025,
+        0.206
+      ],
+      "pos": [
+        0,
+        0.05,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.181,
+        0.211,
+        0.181
+      ],
+      "pos": [
+        0,
+        0.167,
         0
       ],
       "mat": 1
@@ -150,13 +319,46 @@
     {
       "op": "box",
       "size": [
-        0.2,
-        0.05,
-        0.2
+        0.211,
+        0.018,
+        0.211
       ],
       "pos": [
         0,
-        0.025,
+        0.167,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.331,
+        0.022,
+        0.331
+      ],
+      "pos": [
+        0,
+        0.284,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.158,
+        0.109
+      ],
+      "seg": 4,
+      "pos": [
+        0,
+        0.348,
+        0
+      ],
+      "rot": [
+        0,
+        45,
         0
       ],
       "mat": 0
@@ -166,16 +368,64 @@
     {
       "op": "box",
       "size": [
-        0.18,
-        0.308,
-        0.18
+        0.245,
+        0.037,
+        0.245
       ],
       "pos": [
         0,
-        0.198,
+        0.019,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.181,
+        0.211,
+        0.181
+      ],
+      "pos": [
+        0,
+        0.167,
         0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.331,
+        0.022,
+        0.331
+      ],
+      "pos": [
+        0,
+        0.284,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.158,
+        0.109
+      ],
+      "seg": 4,
+      "pos": [
+        0,
+        0.348,
+        0
+      ],
+      "rot": [
+        0,
+        45,
+        0
+      ],
+      "mat": 0,
+      "capped": false
     }
   ],
   "anchors": {
@@ -185,5 +435,5 @@
       0.0
     ]
   },
-  "notes": "Small modular gate pillar / compound wall lamp (brass_lantern) with warm emissive lens and lightEmit anchor for NIGHT lighting."
+  "notes": "Small modular gate pillar / compound wall lamp (brass_lantern) with warm emissive lens and lightEmit anchor for NIGHT lighting. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

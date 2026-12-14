@@ -8,7 +8,7 @@
     "striped",
     "municipal",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     0.5,
@@ -24,7 +24,7 @@
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#a8a094",
+      "color": "#d4ccc0",
       "roughness": 0.92,
       "metalness": 0.0
     },
@@ -70,6 +70,252 @@
     }
   ],
   "parts": [
+    {
+      "op": "box",
+      "size": [
+        0.49,
+        0.1212,
+        0.49
+      ],
+      "pos": [
+        0.0,
+        0.0606,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.0878,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        0.1651,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.38,
+        1.511,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.9645,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.8
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0684,
+        1.511,
+        0.0684
+      ],
+      "pos": [
+        -0.1661,
+        0.9645,
+        -0.1661
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0684,
+        1.511,
+        0.0684
+      ],
+      "pos": [
+        -0.1661,
+        0.9645,
+        0.1661
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0684,
+        1.511,
+        0.0684
+      ],
+      "pos": [
+        0.1661,
+        0.9645,
+        -0.1661
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.0684,
+        1.511,
+        0.0684
+      ],
+      "pos": [
+        0.1661,
+        0.9645,
+        0.1661
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.405,
+        0.2357,
+        0.405
+      ],
+      "pos": [
+        0.0,
+        0.3601,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.405,
+        0.2357,
+        0.405
+      ],
+      "pos": [
+        0.0,
+        0.6623,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.405,
+        0.2357,
+        0.405
+      ],
+      "pos": [
+        0.0,
+        0.9645,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.405,
+        0.2357,
+        0.405
+      ],
+      "pos": [
+        0.0,
+        1.2667,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.405,
+        0.2357,
+        0.405
+      ],
+      "pos": [
+        0.0,
+        1.5689,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.43,
+        0.0504,
+        0.43
+      ],
+      "pos": [
+        0.0,
+        1.7452,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.5,
+        0.0756,
+        0.5
+      ],
+      "pos": [
+        0.0,
+        1.8082,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.054,
+        0.44
+      ],
+      "pos": [
+        0.0,
+        1.873,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.058,
+        0.065,
+        0.47
+      ],
+      "pos": [
+        -0.1064,
+        1.73,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.058,
+        0.065,
+        0.47
+      ],
+      "pos": [
+        0.1064,
+        1.73,
+        0.0
+      ],
+      "mat": 2
+    }
+  ],
+  "lod1": [
     {
       "op": "box",
       "size": [
@@ -119,53 +365,31 @@
       "mat": 2
     }
   ],
-  "lod1": [
-    {
-      "op": "box",
-      "size": [
-        0.42,
-        1.8,
-        0.42
-      ],
-      "pos": [
-        0,
-        0.9,
-        0
-      ],
-      "mat": 0,
-      "uv": {
-        "scale": [
-          1,
-          2
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        0.5,
-        0.1,
-        0.5
-      ],
-      "pos": [
-        0,
-        1.85,
-        0
-      ],
-      "mat": 2
-    }
-  ],
   "lod2": [
     {
       "op": "box",
       "size": [
+        0.48,
+        0.2,
+        0.48
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
         0.42,
-        1.9,
+        1.6,
         0.42
       ],
       "pos": [
         0,
-        0.95,
+        1.0,
         0
       ],
       "mat": 0,
@@ -177,5 +401,5 @@
       }
     }
   ],
-  "notes": "Jaipur roadside / municipal painted-stripe gate pillar (1.9m H) for driveway visibility at night and tight lane corners."
+  "notes": "Jaipur roadside / municipal painted-stripe gate pillar (1.9m H) for driveway visibility at night and tight lane corners. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

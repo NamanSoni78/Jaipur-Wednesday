@@ -19,12 +19,12 @@
     {
       "tex": "walls_gates/sandstone_pink_carved_a",
       "color": "#ffffff",
-      "roughness": 0.84,
+      "roughness": 0.82,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#a89e90",
+      "color": "#d4ccc0",
       "roughness": 0.92,
       "metalness": 0.0
     }
@@ -119,6 +119,35 @@
           1
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.025,
+        0.3116
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.0984,
+        0.37
+      ],
+      "pos": [
+        -0.75,
+        0.054,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -134,21 +163,53 @@
         0.015,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         3.0,
-        0.08,
+        0.06,
         0.38
       ],
       "pos": [
         0,
-        0.07,
+        0.06,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.025,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.1025,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     }
   ],
   "lod2": [
@@ -156,16 +217,62 @@
       "op": "box",
       "size": [
         3.0,
-        0.11,
+        0.03,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.015,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.06,
         0.38
       ],
       "pos": [
         0,
-        0.055,
+        0.06,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.025,
+        0.32
+      ],
+      "pos": [
+        0,
+        0.1025,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     }
   ],
-  "notes": "Overhanging Dholpur/Kota stone slab wall coping (weathered_3m) with chamfered upper edge and mortar bed."
+  "notes": "Overhanging Dholpur/Kota stone slab wall coping (weathered_3m) with chamfered upper edge and mortar bed. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

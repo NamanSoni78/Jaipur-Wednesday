@@ -24,7 +24,7 @@
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#b4aca0",
+      "color": "#d4ccc0",
       "roughness": 0.92,
       "metalness": 0.0
     }
@@ -126,6 +126,20 @@
       ],
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        2.82,
+        0.03,
+        0.9776
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
@@ -134,14 +148,20 @@
       "size": [
         3.0,
         0.16,
-        0.36
+        0.34
       ],
       "pos": [
         0,
         0.08,
-        -0.32
+        -0.33
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "box",
@@ -160,7 +180,27 @@
         0,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.08,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.02
+      ],
+      "mat": 1
     }
   ],
   "lod2": [
@@ -168,16 +208,61 @@
       "op": "box",
       "size": [
         3.0,
-        0.15,
-        0.96
+        0.16,
+        0.34
       ],
       "pos": [
         0,
-        0.075,
+        0.08,
+        -0.33
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.08,
+        0.72
+      ],
+      "pos": [
+        0,
+        0.09,
+        0.14
+      ],
+      "rot": [
+        10.5,
+        0,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.96,
+        0.08,
+        0.5
+      ],
+      "pos": [
+        0,
+        0.04,
+        0.02
+      ],
+      "mat": 1
     }
   ],
-  "notes": "Compound gate driveway threshold ramp (concrete_3m, 3.0m W x 1.0m D) bridging street gutter/drain to raised Jaipur house compound."
+  "notes": "Compound gate driveway threshold ramp (concrete_3m, 3.0m W x 1.0m D) bridging street gutter/drain to raised Jaipur house compound. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

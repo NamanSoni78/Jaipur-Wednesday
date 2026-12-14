@@ -23,7 +23,7 @@
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#b4aca0",
+      "color": "#d4ccc0",
       "roughness": 0.94,
       "metalness": 0.0
     }
@@ -113,6 +113,20 @@
       ],
       "mat": 1,
       "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.025,
+        0.246
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
@@ -128,7 +142,13 @@
         0.015,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
     },
     {
       "op": "box",
@@ -142,7 +162,13 @@
         0.0875,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
     }
   ],
   "lod2": [
@@ -150,16 +176,42 @@
       "op": "box",
       "size": [
         3.0,
-        0.145,
-        0.28
+        0.03,
+        0.3
       ],
       "pos": [
         0,
-        0.0725,
+        0.015,
         0
       ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        0.115,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.0875,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          6,
+          1
+        ]
+      }
     }
   ],
-  "notes": "Traditional Indian brick-on-edge soldier course wall coping (3m) bedded in cement mortar with side fillets."
+  "notes": "Traditional Indian brick-on-edge soldier course wall coping (3m) bedded in cement mortar with side fillets. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

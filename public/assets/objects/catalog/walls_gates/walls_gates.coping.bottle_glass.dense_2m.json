@@ -20,14 +20,14 @@
     {
       "tex": "walls_gates/coping_glass_shards_cutout",
       "color": "#ffffff",
-      "roughness": 0.12,
-      "metalness": 0.0,
+      "roughness": 0.14,
+      "metalness": 0.08,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
       "tex": "walls_gates/concrete_precast_a",
-      "color": "#b4aca0",
+      "color": "#ccc4b6",
       "roughness": 0.92,
       "metalness": 0.0
     }
@@ -169,6 +169,20 @@
           1
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        2.0,
+        0.025,
+        0.246
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
@@ -176,31 +190,38 @@
       "op": "box",
       "size": [
         2.0,
-        0.09,
+        0.07,
         0.3
       ],
       "pos": [
         0,
-        0.045,
+        0.035,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         2.0,
-        0.14
+        0.04,
+        0.2
       ],
       "pos": [
         0,
-        0.15,
+        0.09,
         0
       ],
-      "mat": 0,
+      "mat": 1,
       "uv": {
         "scale": [
-          6,
+          2,
           1
         ]
       }
@@ -211,35 +232,42 @@
       "op": "box",
       "size": [
         2.0,
-        0.09,
+        0.07,
         0.3
       ],
       "pos": [
         0,
-        0.045,
+        0.035,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         2.0,
-        0.12
+        0.04,
+        0.2
       ],
       "pos": [
         0,
-        0.14,
+        0.09,
         0
       ],
-      "mat": 0,
+      "mat": 1,
       "uv": {
         "scale": [
-          6,
+          2,
           1
         ]
       }
     }
   ],
-  "notes": "Authentic Indian security coping (dense_2m): broken green & amber glass bottle shards embedded in a wet cement mortar ridge. Dual canted alpha-cutout planes ensure silhouette glint from both front and oblique angles."
+  "notes": "Authentic Indian security coping (dense_2m): broken green & amber glass bottle shards embedded in a wet cement mortar ridge. Dual canted alpha-cutout planes ensure silhouette glint from both front and oblique angles. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

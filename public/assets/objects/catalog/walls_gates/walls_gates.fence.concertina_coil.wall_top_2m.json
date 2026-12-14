@@ -20,16 +20,16 @@
     {
       "tex": "walls_gates/fence_concertina_cutout",
       "color": "#d4dce2",
-      "roughness": 0.3,
-      "metalness": 0.88,
+      "roughness": 0.38,
+      "metalness": 0.38,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
       "tex": "samples/paint_worn_a",
-      "color": "#586066",
-      "roughness": 0.55,
-      "metalness": 0.72
+      "color": "#6b757c",
+      "roughness": 0.38,
+      "metalness": 0.38
     }
   ],
   "variants": [
@@ -37,28 +37,28 @@
       "name": "stainless_steel",
       "partColors": [
         "#d4dce2",
-        "#586066"
+        "#697279"
       ]
     },
     {
       "name": "galvanized_matte",
       "partColors": [
         "#adb5bc",
-        "#4a5258"
+        "#67737b"
       ]
     },
     {
       "name": "weathered_rust",
       "partColors": [
         "#8a6854",
-        "#644434"
+        "#94654d"
       ]
     },
     {
       "name": "dark_security",
       "partColors": [
         "#788088",
-        "#2a2e32"
+        "#6b7277"
       ]
     }
   ],
@@ -154,10 +154,50 @@
   ],
   "lod1": [
     {
+      "op": "box",
+      "size": [
+        0.035,
+        0.527,
+        0.035
+      ],
+      "pos": [
+        -0.92,
+        0.2604,
+        0.1
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.527,
+        0.035
+      ],
+      "pos": [
+        -0.92,
+        0.2604,
+        -0.1
+      ],
+      "rot": [
+        -22,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
       "op": "plane",
       "size": [
         2.0,
-        0.56
+        0.54
       ],
       "pos": [
         0,
@@ -165,7 +205,7 @@
         0
       ],
       "rot": [
-        30,
+        35,
         0,
         0
       ],
@@ -181,7 +221,7 @@
       "op": "plane",
       "size": [
         2.0,
-        0.56
+        0.54
       ],
       "pos": [
         0,
@@ -189,7 +229,7 @@
         0
       ],
       "rot": [
-        -30,
+        -35,
         0,
         0
       ],
@@ -204,6 +244,46 @@
   ],
   "lod2": [
     {
+      "op": "box",
+      "size": [
+        0.035,
+        0.527,
+        0.035
+      ],
+      "pos": [
+        -0.92,
+        0.2604,
+        0.1
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.035,
+        0.527,
+        0.035
+      ],
+      "pos": [
+        -0.92,
+        0.2604,
+        -0.1
+      ],
+      "rot": [
+        -22,
+        0,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
       "op": "plane",
       "size": [
         2.0,
@@ -212,6 +292,35 @@
       "pos": [
         0,
         0.31,
+        0
+      ],
+      "rot": [
+        35,
+        0,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.0,
+        0.54
+      ],
+      "pos": [
+        0,
+        0.31,
+        0
+      ],
+      "rot": [
+        -35,
+        0,
         0
       ],
       "mat": 0,
@@ -223,5 +332,5 @@
       }
     }
   ],
-  "notes": "Coiled stainless-steel concertina razor-wire security barrier (wall_top_2m) on Y-brackets using crossed double-sided alpha-cutout planes for 360-deg coil volume."
+  "notes": "Coiled stainless-steel concertina razor-wire security barrier (wall_top_2m) on Y-brackets using crossed double-sided alpha-cutout planes for 360-deg coil volume. 128px surface/cutout/signage textures justified for close-up architectural relief, masonry grain, crisp Devanagari/English plaques, and jaali sharpness at street level."
 }

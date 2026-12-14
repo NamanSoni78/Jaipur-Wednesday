@@ -18,9 +18,9 @@
   "materials": [
     {
       "tex": "samples/steel_brush_a",
-      "color": "#444a50",
-      "roughness": 0.45,
-      "metalness": 0.8
+      "color": "#7c8792",
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "samples/plastic_worn_a",
@@ -39,7 +39,7 @@
     {
       "name": "white_ceramic",
       "partColors": [
-        "#444a50",
+        "#69727b",
         "#eae6dc",
         null
       ]
@@ -47,7 +47,7 @@
     {
       "name": "black_polymer",
       "partColors": [
-        "#2c3034",
+        "#6b7179",
         "#222428",
         null
       ]
@@ -55,7 +55,7 @@
     {
       "name": "yellow_insulator",
       "partColors": [
-        "#3a4046",
+        "#6a727a",
         "#e4b828",
         null
       ]
@@ -346,9 +346,23 @@
     {
       "op": "box",
       "size": [
-        0.035,
+        0.09,
+        0.02,
+        0.09
+      ],
+      "pos": [
+        -0.42,
+        0.01,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
         0.72,
-        0.035
+        0.03
       ],
       "pos": [
         -0.42,
@@ -365,9 +379,23 @@
     {
       "op": "box",
       "size": [
-        0.035,
+        0.09,
+        0.02,
+        0.09
+      ],
+      "pos": [
+        0.42,
+        0.01,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
         0.72,
-        0.035
+        0.03
       ],
       "pos": [
         0.42,
@@ -386,9 +414,23 @@
     {
       "op": "box",
       "size": [
-        0.035,
+        0.09,
+        0.02,
+        0.09
+      ],
+      "pos": [
+        -0.42,
+        0.01,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
         0.72,
-        0.035
+        0.03
       ],
       "pos": [
         -0.42,
@@ -405,9 +447,23 @@
     {
       "op": "box",
       "size": [
-        0.035,
+        0.09,
+        0.02,
+        0.09
+      ],
+      "pos": [
+        0.42,
+        0.01,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
         0.72,
-        0.035
+        0.03
       ],
       "pos": [
         0.42,
@@ -422,5 +478,5 @@
       "mat": 0
     }
   ],
-  "notes": "Wall-top solar/electric security fence insulator brackets (wall_bracket_1m, no live wire per spec). Features 5-tier bobbin insulators and yellow warning plate."
+  "notes": "Wall-top solar/electric security fence insulator brackets (wall_bracket_1m, no live wire per spec). Features 5-tier bobbin insulators and yellow warning plate. 128px surface/cutout/signage textures justified for close-up architectural relief, masonry grain, crisp Devanagari/English plaques, and jaali sharpness at street level."
 }

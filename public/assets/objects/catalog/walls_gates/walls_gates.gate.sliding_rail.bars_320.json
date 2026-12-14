@@ -19,23 +19,23 @@
   "materials": [
     {
       "tex": "walls_gates/metal_sheet_painted_a",
-      "color": "#2e343a",
-      "roughness": 0.48,
-      "metalness": 0.68
+      "color": "#6b757e",
+      "roughness": 0.36,
+      "metalness": 0.36
     },
     {
       "tex": "walls_gates/fence_railing_circles_cutout",
-      "color": "#3c4248",
-      "roughness": 0.48,
-      "metalness": 0.72,
+      "color": "#88929e",
+      "roughness": 0.38,
+      "metalness": 0.34,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#b4bcc4",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "walls_gates/sign_beware_dog_a",
@@ -48,8 +48,8 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#2b3036",
-        "#3a4046",
+        "#8894a2",
+        "#8894a2",
         null,
         null
       ]
@@ -57,8 +57,8 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446e",
-        "#365682",
+        "#5075ae",
+        "#4a76b3",
         null,
         null
       ]
@@ -66,8 +66,8 @@
     {
       "name": "heritage_green",
       "partColors": [
-        "#2a4a36",
-        "#365c44",
+        "#548165",
+        "#4e8562",
         null,
         null
       ]
@@ -75,8 +75,8 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#6c2a28",
-        "#7d3634",
+        "#b15553",
+        "#bb514e",
         null,
         null
       ]
@@ -84,8 +84,8 @@
     {
       "name": "weathered_brown",
       "partColors": [
-        "#563c2e",
-        "#6a4c3a",
+        "#8e6b58",
+        "#8f674e",
         null,
         null
       ]
@@ -249,6 +249,454 @@
           1
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.2,
+        0.035,
+        0.12
+      ],
+      "pos": [
+        0.0,
+        0.018,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.045,
+        0.045,
+        0.06
+      ],
+      "pos": [
+        -1.32,
+        0.06,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 10,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.26,
+        0.09
+      ],
+      "pos": [
+        -1.36,
+        1.02,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.3
+      ],
+      "pos": [
+        -1.36,
+        1.02,
+        0.055
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.3
+      ],
+      "pos": [
+        -1.36,
+        1.02,
+        -0.055
+      ],
+      "mat": 2,
+      "seg": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.09,
+        0.09,
+        0.13
+      ],
+      "pos": [
+        -1.55,
+        0.045,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        0.11,
+        0.11
+      ],
+      "pos": [
+        -1.32,
+        0.08,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.09,
+        0.13
+      ],
+      "pos": [
+        1.48,
+        1.83,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        3.12,
+        0.032,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.635,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.12,
+        0.032,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        1.785,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.71
+      ],
+      "pos": [
+        -0.14,
+        0.975,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.022
+      ],
+      "pos": [
+        -0.14,
+        1.71,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -0.14,
+        1.905,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.71
+      ],
+      "pos": [
+        -0.37,
+        0.975,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.022
+      ],
+      "pos": [
+        -0.37,
+        1.71,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -0.37,
+        1.905,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.71
+      ],
+      "pos": [
+        -0.6,
+        0.975,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.022
+      ],
+      "pos": [
+        -0.6,
+        1.71,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -0.6,
+        1.905,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.71
+      ],
+      "pos": [
+        -0.83,
+        0.975,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.022
+      ],
+      "pos": [
+        -0.83,
+        1.71,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -0.83,
+        1.905,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.71
+      ],
+      "pos": [
+        -1.06,
+        0.975,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.022
+      ],
+      "pos": [
+        -1.06,
+        1.71,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -1.06,
+        1.905,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.014,
+        0.014,
+        1.71
+      ],
+      "pos": [
+        -1.29,
+        0.975,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.048,
+        0.048,
+        0.022
+      ],
+      "pos": [
+        -1.29,
+        1.71,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -256,12 +704,12 @@
       "op": "box",
       "size": [
         3.2,
-        0.04,
+        0.035,
         0.09
       ],
       "pos": [
         0,
-        0.02,
+        0.0175,
         0
       ],
       "mat": 2
@@ -275,7 +723,49 @@
       ],
       "pos": [
         0.0,
+        0.13,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.1,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.0,
         1.9,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        1.79,
+        0.07
+      ],
+      "pos": [
+        -1.515,
+        1.015,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        1.79,
+        0.07
+      ],
+      "pos": [
+        1.515,
+        1.015,
         0
       ],
       "mat": 0
@@ -283,8 +773,8 @@
     {
       "op": "plane",
       "size": [
-        3.1,
-        1.75
+        2.96,
+        1.69
       ],
       "pos": [
         0.0,
@@ -305,21 +795,77 @@
       "op": "box",
       "size": [
         3.2,
-        0.04,
+        0.035,
         0.09
       ],
       "pos": [
         0,
-        0.02,
+        0.0175,
         0
       ],
       "mat": 2
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
         3.1,
-        1.79
+        0.08,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        0.13,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        3.1,
+        0.07,
+        0.07
+      ],
+      "pos": [
+        0.0,
+        1.9,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        1.79,
+        0.07
+      ],
+      "pos": [
+        -1.515,
+        1.015,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        1.79,
+        0.07
+      ],
+      "pos": [
+        1.515,
+        1.015,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "plane",
+      "size": [
+        2.96,
+        1.69
       ],
       "pos": [
         0.0,
@@ -335,5 +881,5 @@
       }
     }
   ],
-  "notes": "Heavy Indian sliding compound gate on ground steel track rail (3.2m span, 1.95m H) with V-groove caster rollers, guide bracket, and end bumper stoppers."
+  "notes": "Heavy Indian sliding compound gate on ground steel track rail (3.2m span, 1.95m H) with V-groove caster rollers, guide bracket, and end bumper stoppers. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

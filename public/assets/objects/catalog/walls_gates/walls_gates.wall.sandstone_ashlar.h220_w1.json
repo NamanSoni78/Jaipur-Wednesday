@@ -9,8 +9,8 @@
     "exterior",
     "modular",
     "sandstone_ashlar",
-    "class:default",
-    "residential"
+    "residential",
+    "class:detail"
   ],
   "bbox": [
     1.0,
@@ -21,7 +21,7 @@
     {
       "tex": "walls_gates/sandstone_pink_carved_a",
       "color": "#ffffff",
-      "roughness": 0.84,
+      "roughness": 0.82,
       "metalness": 0.0
     },
     {
@@ -76,95 +76,513 @@
       "op": "box",
       "size": [
         1.0,
-        0.18,
-        0.32
+        0.132,
+        0.3332
       ],
       "pos": [
-        0,
-        0.09,
-        0
-      ],
-      "mat": 1,
-      "uv": {
-        "scale": [
-          1,
-          1
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.03,
-        0.3
-      ],
-      "pos": [
-        0,
-        0.195,
-        0
+        0.0,
+        0.066,
+        0.0
       ],
       "mat": 1
     },
     {
       "op": "box",
       "size": [
-        1.0,
-        1.94,
-        0.28
+        0.996,
+        0.108,
+        0.2992
       ],
       "pos": [
-        0,
-        1.15,
-        0
+        0.0,
+        0.186,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.98,
+        1.79,
+        0.2244
+      ],
+      "pos": [
+        0.0,
+        1.135,
+        0.0
       ],
       "mat": 0,
       "uv": {
         "scale": [
-          1,
-          2
+          1.0,
+          1.8
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        1.79,
+        0.2856
+      ],
+      "pos": [
+        -0.384,
+        1.135,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.228,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        -0.384,
+        0.419,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.195,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        -0.384,
+        0.777,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.228,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        -0.384,
+        1.135,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.195,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        -0.384,
+        1.493,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.228,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        -0.384,
+        1.851,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.18,
+        1.79,
+        0.2856
+      ],
+      "pos": [
+        0.384,
+        1.135,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.228,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        0.384,
+        0.419,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.195,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        0.384,
+        0.777,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.228,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        0.384,
+        1.135,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.195,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        0.384,
+        1.493,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.228,
+        0.3079,
+        0.306
+      ],
+      "pos": [
+        0.384,
+        1.851,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.588,
+        0.06,
+        0.05
+      ],
+      "pos": [
+        0.0,
+        0.36,
+        0.1342
+      ],
+      "mat": 2,
+      "mirror": "z"
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.264,
+          0.0
+        ],
+        [
+          -0.2323,
+          0.168
+        ],
+        [
+          -0.169,
+          0.272
+        ],
+        [
+          -0.095,
+          0.312
+        ],
+        [
+          -0.037,
+          0.36
+        ],
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          0.435
+        ],
+        [
+          -0.264,
+          0.435
+        ]
+      ],
+      "depth": 0.044,
+      "pos": [
+        0.0,
+        1.51,
+        0.1122
+      ],
+      "mat": 2
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.037,
+          0.36
+        ],
+        [
+          0.095,
+          0.312
+        ],
+        [
+          0.169,
+          0.272
+        ],
+        [
+          0.2323,
+          0.168
+        ],
+        [
+          0.264,
+          0.0
+        ],
+        [
+          0.264,
+          0.435
+        ],
+        [
+          0.0,
+          0.435
+        ]
+      ],
+      "depth": 0.044,
+      "pos": [
+        0.0,
+        1.51,
+        0.1122
+      ],
+      "mat": 2
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          -0.264,
+          0.0
+        ],
+        [
+          -0.2323,
+          0.168
+        ],
+        [
+          -0.169,
+          0.272
+        ],
+        [
+          -0.095,
+          0.312
+        ],
+        [
+          -0.037,
+          0.36
+        ],
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.0,
+          0.435
+        ],
+        [
+          -0.264,
+          0.435
+        ]
+      ],
+      "depth": 0.044,
+      "pos": [
+        0.0,
+        1.51,
+        -0.1562
+      ],
+      "mat": 2
+    },
+    {
+      "op": "extrude",
+      "shape": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.037,
+          0.36
+        ],
+        [
+          0.095,
+          0.312
+        ],
+        [
+          0.169,
+          0.272
+        ],
+        [
+          0.2323,
+          0.168
+        ],
+        [
+          0.264,
+          0.0
+        ],
+        [
+          0.264,
+          0.435
+        ],
+        [
+          0.0,
+          0.435
+        ]
+      ],
+      "depth": 0.044,
+      "pos": [
+        0.0,
+        1.51,
+        -0.1562
+      ],
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.09,
+        0.09,
+        0.032
+      ],
+      "pos": [
+        0.0,
+        1.598,
+        0.1282
+      ],
+      "mat": 2,
+      "seg": 12,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "mirror": "z"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.065,
+        0.3264
+      ],
+      "pos": [
+        -0.1999,
+        2.062,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.065,
+        0.3264
+      ],
+      "pos": [
+        0.0,
+        2.062,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.07,
+        0.065,
+        0.3264
+      ],
+      "pos": [
+        0.1999,
+        2.062,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.07,
+        0.3196
+      ],
+      "pos": [
+        0.0,
+        2.065,
+        0.0
+      ],
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
         1.0,
         0.055,
-        0.305
+        0.34
       ],
       "pos": [
-        0,
-        1.96,
-        0
+        0.0,
+        2.1275,
+        0.0
       ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          1,
-          1
-        ]
-      }
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        1.0,
-        0.08,
-        0.34
+        0.99,
+        0.045,
+        0.2584
       ],
       "pos": [
-        0,
-        2.16,
-        0
+        0.0,
+        2.1775,
+        0.0
       ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          1,
-          1
-        ]
-      }
+      "mat": 1
     }
   ],
   "lod1": [
@@ -203,28 +621,12 @@
       "mat": 0,
       "uv": {
         "scale": [
-          1,
-          2
-        ]
-      }
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.08,
-        0.34
-      ],
-      "pos": [
-        0,
-        2.16,
-        0
-      ],
-      "mat": 2,
-      "uv": {
-        "scale": [
-          1,
-          1
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
         ]
       }
     }
@@ -234,19 +636,19 @@
       "op": "box",
       "size": [
         1.0,
-        2.12,
-        0.28
+        0.18,
+        0.32
       ],
       "pos": [
         0,
-        1.06,
+        0.09,
         0
       ],
-      "mat": 0,
+      "mat": 1,
       "uv": {
         "scale": [
           1,
-          2
+          1
         ]
       }
     },
@@ -254,15 +656,25 @@
       "op": "box",
       "size": [
         1.0,
-        0.08,
-        0.34
+        1.94,
+        0.28
       ],
       "pos": [
         0,
-        2.16,
+        1.15,
         0
       ],
-      "mat": 2
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     }
   ],
   "anchors": {
@@ -282,5 +694,5 @@
       0.0
     ]
   },
-  "notes": "Jaipur street boundary wall module (2.2m tall x 1m wide, 28cm core / 34cm coping). Seamless edge-to-edge tiling for Part-2 compound runs. Reference: real Jaipur residential & old-city street compound walls (Bapu Nagar, Johari Bazaar, Civil Lines). Includes seepage plinth, body masonry/plaster, architectural relief band, and overhanging coping. LOD1 keeps plinth+body+coping; LOD2 keeps body+coping silhouette."
+  "notes": "Jaipur street boundary wall module (2.2m tall x 1m wide, 28cm core / 34cm coping). Seamless edge-to-edge tiling for Part-2 compound runs. Reference: real Jaipur residential & old-city street compound walls (Bapu Nagar, Johari Bazaar, Civil Lines). Includes seepage plinth, body masonry/plaster, architectural relief band, and overhanging coping. LOD1 keeps plinth+body+coping; LOD2 keeps body+coping silhouette. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

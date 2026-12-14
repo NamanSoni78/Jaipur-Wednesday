@@ -20,7 +20,7 @@
     {
       "tex": "walls_gates/stone_rubble_aravalli_a",
       "color": "#ffffff",
-      "roughness": 0.94,
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
@@ -106,8 +106,12 @@
       "mat": 0,
       "uv": {
         "scale": [
-          3,
-          2
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
         ]
       }
     },
@@ -173,19 +177,43 @@
       "op": "box",
       "size": [
         3.0,
-        2.12,
+        0.22,
+        0.34
+      ],
+      "pos": [
+        0,
+        0.11,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        3.0,
+        1.9,
         0.3
       ],
       "pos": [
         0,
-        1.06,
+        1.17,
         0
       ],
       "mat": 0,
       "uv": {
         "scale": [
-          3,
-          2
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
         ]
       }
     },
@@ -202,20 +230,6 @@
         0
       ],
       "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        3.0,
-        0.08,
-        0.36
-      ],
-      "pos": [
-        0,
-        2.16,
-        0
-      ],
-      "mat": 2
     }
   ],
   "lod2": [
@@ -223,19 +237,19 @@
       "op": "box",
       "size": [
         3.0,
-        2.12,
-        0.3
+        0.22,
+        0.34
       ],
       "pos": [
         0,
-        1.06,
+        0.11,
         0
       ],
-      "mat": 0,
+      "mat": 1,
       "uv": {
         "scale": [
           3,
-          2
+          1
         ]
       }
     },
@@ -243,16 +257,26 @@
       "op": "box",
       "size": [
         3.0,
-        0.08,
-        0.36
+        1.9,
+        0.3
       ],
       "pos": [
         0,
-        2.16,
+        1.17,
         0
       ],
-      "mat": 2
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.5,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     }
   ],
-  "notes": "2.2m x 3m boundary wall showing realistic Jaipur maintenance: proud grey cement plaster repair patch, secondary base patch, and spliced two-tone coping."
+  "notes": "2.2m x 3m boundary wall showing realistic Jaipur maintenance: proud grey cement plaster repair patch, secondary base patch, and spliced two-tone coping. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

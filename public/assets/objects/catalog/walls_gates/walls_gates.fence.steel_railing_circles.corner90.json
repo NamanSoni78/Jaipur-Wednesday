@@ -19,62 +19,63 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#24282e",
-      "roughness": 0.46,
-      "metalness": 0.74
+      "color": "#78828e",
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "walls_gates/fence_railing_circles_cutout",
-      "color": "#343a40",
-      "roughness": 0.46,
-      "metalness": 0.76,
+      "color": "#88929e",
+      "roughness": 0.38,
+      "metalness": 0.34,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#c89e34",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f4d878",
+      "roughness": 0.24,
+      "metalness": 0.42,
+      "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
   "variants": [
     {
       "name": "charcoal_black",
       "partColors": [
-        "#282c30",
-        "#343a40",
+        "#8894a2",
+        "#8894a2",
         null
       ]
     },
     {
       "name": "park_green",
       "partColors": [
-        "#284834",
-        "#345c44",
+        "#548165",
+        "#4b8663",
         null
       ]
     },
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446c",
-        "#345684",
+        "#5075ab",
+        "#4877b7",
         null
       ]
     },
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#682a28",
-        "#7c3634",
+        "#ae5654",
+        "#ba514e",
         null
       ]
     },
     {
       "name": "rusted_iron",
       "partColors": [
-        "#6e4634",
-        "#7e523c",
+        "#9a6249",
+        "#996349",
         null
       ]
     }
@@ -149,14 +150,87 @@
           1
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.035,
+        0.075
+      ],
+      "pos": [
+        -0.535,
+        0.14,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.035,
+        0.075
+      ],
+      "pos": [
+        -0.535,
+        1.27,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.032,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.705,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.055
+      ],
+      "pos": [
+        -0.535,
+        1.38,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
+      "op": "box",
+      "size": [
+        0.06,
+        1.35,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.675,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
       "op": "plane",
       "size": [
-        1.06,
-        1.35
+        1.04,
+        1.23
       ],
       "pos": [
         0,
@@ -174,8 +248,8 @@
     {
       "op": "plane",
       "size": [
-        1.06,
-        1.35
+        1.04,
+        1.23
       ],
       "pos": [
         -0.52,
@@ -198,10 +272,24 @@
   ],
   "lod2": [
     {
+      "op": "box",
+      "size": [
+        0.06,
+        1.35,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.675,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
       "op": "plane",
       "size": [
-        1.06,
-        1.35
+        1.04,
+        1.23
       ],
       "pos": [
         0,
@@ -219,8 +307,8 @@
     {
       "op": "plane",
       "size": [
-        1.06,
-        1.35
+        1.04,
+        1.23
       ],
       "pos": [
         -0.52,
@@ -241,5 +329,5 @@
       }
     }
   ],
-  "notes": "Classic Jaipur municipal park & bungalow wrought-iron railing (corner90) with interlocking rings or cast-iron spear pickets and brass post finials."
+  "notes": "Classic Jaipur municipal park & bungalow wrought-iron railing (corner90) with interlocking rings or cast-iron spear pickets and brass post finials. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

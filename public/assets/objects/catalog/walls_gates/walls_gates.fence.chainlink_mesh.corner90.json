@@ -19,14 +19,14 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#8e969e",
-      "roughness": 0.45,
-      "metalness": 0.72
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "walls_gates/fence_chainlink_cutout",
       "color": "#c8d0d6",
-      "roughness": 0.48,
-      "metalness": 0.75,
+      "roughness": 0.38,
+      "metalness": 0.38,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -49,16 +49,16 @@
     {
       "name": "pvc_green",
       "partColors": [
-        "#2e5a3a",
-        "#3a6e48",
+        "#478a59",
+        "#48895a",
         null
       ]
     },
     {
       "name": "rusted_weathered",
       "partColors": [
-        "#785440",
-        "#8a624c",
+        "#92664e",
+        "#90664f",
         null
       ]
     },
@@ -129,6 +129,36 @@
           4
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.14,
+        0.14
+      ],
+      "pos": [
+        -0.52,
+        0.07,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.09
+      ],
+      "pos": [
+        -0.52,
+        0.9,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -144,7 +174,7 @@
         0.9,
         -0.52
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 0
     },
     {
@@ -193,6 +223,21 @@
   ],
   "lod2": [
     {
+      "op": "cyl",
+      "size": [
+        0.032,
+        0.032,
+        1.8
+      ],
+      "pos": [
+        -0.52,
+        0.9,
+        -0.52
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
       "op": "plane",
       "size": [
         1.04,
@@ -236,5 +281,5 @@
       }
     }
   ],
-  "notes": "Galvanized diamond chain-link perimeter fence (corner90) on steel/concrete posts. Common around Jaipur JDA parks, schools, and empty plots."
+  "notes": "Galvanized diamond chain-link perimeter fence (corner90) on steel/concrete posts. Common around Jaipur JDA parks, schools, and empty plots. 128px surface/cutout/signage textures justified for close-up architectural relief, masonry grain, crisp Devanagari/English plaques, and jaali sharpness at street level."
 }

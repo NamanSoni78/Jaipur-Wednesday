@@ -24,7 +24,7 @@
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#a8a094",
+      "color": "#d4ccc0",
       "roughness": 0.92,
       "metalness": 0.0
     }
@@ -94,39 +94,95 @@
           1
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1186,
+        0.03,
+        0.5264
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
+        0.18,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        -0.455,
+        0.06,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
         1.15,
-        0.19,
+        0.07,
         0.52
       ],
       "pos": [
         0,
-        0.095,
+        0.155,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
+        0.18,
+        0.12,
+        0.52
+      ],
+      "pos": [
+        -0.455,
+        0.06,
+        0
+      ],
+      "mat": 1,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
         1.15,
-        0.19,
+        0.07,
         0.52
       ],
       "pos": [
         0,
-        0.095,
+        0.155,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     }
   ],
-  "notes": "Pedestrian wicket gate step-stone / drain-crossing slab (kota_single, 1.15m W). Ubiquitous across Jaipur residential lanes over roadside stormwater channels."
+  "notes": "Pedestrian wicket gate step-stone / drain-crossing slab (kota_single, 1.15m W). Ubiquitous across Jaipur residential lanes over roadside stormwater channels. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

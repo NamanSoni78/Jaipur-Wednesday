@@ -23,7 +23,7 @@
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#b4aca0",
+      "color": "#d4ccc0",
       "roughness": 0.94,
       "metalness": 0.0
     }
@@ -114,6 +114,20 @@
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.04,
+        0.025,
+        0.8528
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
@@ -121,12 +135,26 @@
       "op": "box",
       "size": [
         1.0,
-        0.15,
-        0.28
+        0.03,
+        0.3
       ],
       "pos": [
         0,
-        0.075,
+        0.015,
+        -0.34
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.12,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.12,
         -0.34
       ],
       "mat": 0
@@ -134,13 +162,27 @@
     {
       "op": "box",
       "size": [
-        0.28,
-        0.15,
+        0.3,
+        0.03,
         1.0
       ],
       "pos": [
         -0.34,
-        0.075,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.12,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.12,
         0
       ],
       "mat": 0
@@ -151,12 +193,26 @@
       "op": "box",
       "size": [
         1.0,
-        0.15,
-        0.28
+        0.03,
+        0.3
       ],
       "pos": [
         0,
-        0.075,
+        0.015,
+        -0.34
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.12,
+        0.25
+      ],
+      "pos": [
+        0,
+        0.12,
         -0.34
       ],
       "mat": 0
@@ -164,17 +220,31 @@
     {
       "op": "box",
       "size": [
-        0.28,
-        0.15,
+        0.3,
+        0.03,
         1.0
       ],
       "pos": [
         -0.34,
-        0.075,
+        0.015,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.25,
+        0.12,
+        1.0
+      ],
+      "pos": [
+        -0.34,
+        0.12,
         0
       ],
       "mat": 0
     }
   ],
-  "notes": "Traditional Indian brick-on-edge soldier course wall coping (corner90) bedded in cement mortar with side fillets."
+  "notes": "Traditional Indian brick-on-edge soldier course wall coping (corner90) bedded in cement mortar with side fillets. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

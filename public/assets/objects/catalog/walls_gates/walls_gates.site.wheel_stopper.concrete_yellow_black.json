@@ -24,9 +24,9 @@
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#484e54",
-      "roughness": 0.45,
-      "metalness": 0.8
+      "color": "#7c8791",
+      "roughness": 0.38,
+      "metalness": 0.38
     }
   ],
   "variants": [
@@ -108,6 +108,20 @@
       "seg": 6,
       "mat": 1,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.551,
+        0.03,
+        0.188
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
@@ -115,15 +129,41 @@
       "op": "box",
       "size": [
         1.65,
-        0.13,
+        0.07,
         0.18
       ],
       "pos": [
         0,
-        0.065,
+        0.035,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.61,
+        0.06,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     }
   ],
   "lod2": [
@@ -131,16 +171,42 @@
       "op": "box",
       "size": [
         1.65,
-        0.13,
+        0.07,
         0.18
       ],
       "pos": [
         0,
-        0.065,
+        0.035,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.61,
+        0.06,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.1,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          1
+        ]
+      }
     }
   ],
-  "notes": "Driveway/parking bay wheel-stopper (concrete_yellow_black, 1.65m W) anchored with steel rebar pins."
+  "notes": "Driveway/parking bay wheel-stopper (concrete_yellow_black, 1.65m W) anchored with steel rebar pins. 128px surface/cutout/signage textures justified for close-up architectural relief, masonry grain, crisp Devanagari/English plaques, and jaali sharpness at street level."
 }

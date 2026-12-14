@@ -18,7 +18,7 @@
   "materials": [
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#d8d4cc",
+      "color": "#d4ccc0",
       "roughness": 0.86,
       "metalness": 0.0
     },
@@ -109,35 +109,66 @@
     {
       "op": "cyl",
       "size": [
-        0.104,
-        0.117,
-        0.9
+        0.13,
+        0.1365,
+        0.18
       ],
       "pos": [
         0,
-        0.45,
+        0.09,
         0
       ],
-      "seg": 6,
+      "seg": 4,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1092,
+        0.1248,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.51,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.104,
-        0.117,
-        0.9
+        0.13,
+        0.1365,
+        0.18
       ],
       "pos": [
         0,
-        0.45,
+        0.09,
         0
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 0,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1092,
+        0.1248,
+        0.66
+      ],
+      "pos": [
+        0,
+        0.51,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
-  "notes": "Jaipur street & driveway entrance bollard (concrete_oct, 0.90m H) protecting gate pillars and footpaths."
+  "notes": "Jaipur street & driveway entrance bollard (concrete_oct, 0.90m H) protecting gate pillars and footpaths. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

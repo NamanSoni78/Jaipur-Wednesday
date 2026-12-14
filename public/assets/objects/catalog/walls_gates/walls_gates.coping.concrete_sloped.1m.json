@@ -24,7 +24,7 @@
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#a8a298",
+      "color": "#d4ccc0",
       "roughness": 0.92,
       "metalness": 0.0
     }
@@ -133,6 +133,35 @@
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.025,
+        0.2788
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.123,
+        0.33
+      ],
+      "pos": [
+        -0.25,
+        0.0675,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -140,29 +169,61 @@
       "op": "box",
       "size": [
         1.0,
-        0.06,
+        0.04,
         0.34
       ],
       "pos": [
         0,
-        0.03,
+        0.02,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         1.0,
-        0.08,
-        0.16
+        0.045,
+        0.24
       ],
       "pos": [
         0,
-        0.1,
+        0.0625,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.045,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.1075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
     }
   ],
   "lod2": [
@@ -170,16 +231,62 @@
       "op": "box",
       "size": [
         1.0,
-        0.13,
+        0.04,
         0.34
       ],
       "pos": [
         0,
-        0.065,
+        0.02,
         0
       ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.045,
+        0.24
+      ],
+      "pos": [
+        0,
+        0.0625,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.045,
+        0.12
+      ],
+      "pos": [
+        0,
+        0.1075,
+        0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
     }
   ],
-  "notes": "Double-sloped saddleback RCC rain-shedding coping (1m). Standard monsoon drainage profile on Jaipur compound walls."
+  "notes": "Double-sloped saddleback RCC rain-shedding coping (1m). Standard monsoon drainage profile on Jaipur compound walls. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

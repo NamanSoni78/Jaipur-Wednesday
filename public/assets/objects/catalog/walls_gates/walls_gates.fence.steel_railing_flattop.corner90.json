@@ -19,15 +19,15 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#2d3238",
-      "roughness": 0.45,
-      "metalness": 0.75
+      "color": "#6b747e",
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#b8c0c6",
-      "roughness": 0.3,
-      "metalness": 0.88
+      "roughness": 0.42,
+      "metalness": 0.24
     },
     {
       "tex": "walls_gates/concrete_precast_a",
@@ -40,40 +40,40 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#282c30",
-        "#343a40",
+        "#8894a2",
+        "#8894a2",
         null
       ]
     },
     {
       "name": "park_green",
       "partColors": [
-        "#284834",
-        "#345c44",
+        "#548165",
+        "#4b8663",
         null
       ]
     },
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446c",
-        "#345684",
+        "#5075ab",
+        "#4877b7",
         null
       ]
     },
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#682a28",
-        "#7c3634",
+        "#ae5654",
+        "#ba514e",
         null
       ]
     },
     {
       "name": "rusted_iron",
       "partColors": [
-        "#6e4634",
-        "#7e523c",
+        "#9a6249",
+        "#996349",
         null
       ]
     }
@@ -176,15 +176,88 @@
         0
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.035,
+        0.075
+      ],
+      "pos": [
+        -0.535,
+        0.14,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.075,
+        0.035,
+        0.075
+      ],
+      "pos": [
+        -0.535,
+        1.01,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.1,
+        0.032,
+        0.038
+      ],
+      "pos": [
+        0.0,
+        0.575,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.024,
+        0.055
+      ],
+      "pos": [
+        -0.535,
+        1.12,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
+        0.06,
+        1.15,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.575,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         1.08,
-        0.05,
-        0.05
+        0.045,
+        0.045
       ],
       "pos": [
         0,
@@ -196,8 +269,36 @@
     {
       "op": "box",
       "size": [
-        0.05,
-        0.05,
+        1.08,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.6325,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.08,
+        0.04,
+        0.04
+      ],
+      "pos": [
+        0,
+        0.14,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.045,
         1.08
       ],
       "pos": [
@@ -210,14 +311,28 @@
     {
       "op": "box",
       "size": [
-        0.06,
-        1.15,
-        0.06
+        0.04,
+        0.04,
+        1.08
       ],
       "pos": [
         -0.52,
-        0.575,
-        -0.52
+        0.6325,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        1.08
+      ],
+      "pos": [
+        -0.52,
+        0.14,
+        0
       ],
       "mat": 0
     }
@@ -226,9 +341,23 @@
     {
       "op": "box",
       "size": [
+        0.06,
+        1.15,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.575,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         1.08,
-        0.05,
-        0.05
+        0.045,
+        0.045
       ],
       "pos": [
         0,
@@ -240,8 +369,8 @@
     {
       "op": "box",
       "size": [
-        0.05,
-        0.05,
+        0.045,
+        0.045,
         1.08
       ],
       "pos": [
@@ -254,17 +383,31 @@
     {
       "op": "box",
       "size": [
-        0.06,
-        1.15,
-        0.06
+        0.04,
+        0.04,
+        1.08
       ],
       "pos": [
         -0.52,
-        0.575,
-        -0.52
+        0.6325,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.04,
+        0.04,
+        1.08
+      ],
+      "pos": [
+        -0.52,
+        0.14,
+        0
       ],
       "mat": 0
     }
   ],
-  "notes": "Modern flat-top tubular/slat steel perimeter railing (corner90) with brushed stainless top handrail. Common along Malviya Nagar & C-Scheme residences."
+  "notes": "Modern flat-top tubular/slat steel perimeter railing (corner90) with brushed stainless top handrail. Common along Malviya Nagar & C-Scheme residences. 128px surface/cutout/signage textures justified for close-up architectural relief, masonry grain, crisp Devanagari/English plaques, and jaali sharpness at street level."
 }

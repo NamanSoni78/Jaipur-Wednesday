@@ -18,15 +18,15 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#586066",
-      "roughness": 0.55,
-      "metalness": 0.7
+      "color": "#6b757c",
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "walls_gates/fence_barbed_cutout",
       "color": "#c8ced4",
-      "roughness": 0.55,
-      "metalness": 0.72,
+      "roughness": 0.38,
+      "metalness": 0.38,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -49,15 +49,15 @@
     {
       "name": "rusted_wire",
       "partColors": [
-        "#744c38",
-        "#8a6048",
+        "#986449",
+        "#92664c",
         null
       ]
     },
     {
       "name": "green_posts",
       "partColors": [
-        "#2e4e3a",
+        "#588368",
         "#c6ccd2",
         null
       ]
@@ -128,6 +128,36 @@
           2
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.14,
+        0.14
+      ],
+      "pos": [
+        -0.52,
+        0.07,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.09
+      ],
+      "pos": [
+        -0.52,
+        0.85,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -191,6 +221,20 @@
   ],
   "lod2": [
     {
+      "op": "box",
+      "size": [
+        0.06,
+        1.7,
+        0.06
+      ],
+      "pos": [
+        -0.52,
+        0.85,
+        -0.52
+      ],
+      "mat": 0
+    },
+    {
       "op": "plane",
       "size": [
         1.04,
@@ -234,5 +278,5 @@
       }
     }
   ],
-  "notes": "Tensioned barbed-wire security fence on angle-iron posts (corner90). Standard perimeter for Jaipur vacant plots, defense/cantonment edges, and compound wall tops."
+  "notes": "Tensioned barbed-wire security fence on angle-iron posts (corner90). Standard perimeter for Jaipur vacant plots, defense/cantonment edges, and compound wall tops. 128px surface/cutout/signage textures justified for close-up architectural relief, masonry grain, crisp Devanagari/English plaques, and jaali sharpness at street level."
 }

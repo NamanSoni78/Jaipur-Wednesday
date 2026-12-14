@@ -12,9 +12,9 @@
     "class:default"
   ],
   "bbox": [
-    0.7,
-    1.12,
-    0.36
+    0.74,
+    1.16,
+    0.38
   ],
   "materials": [
     {
@@ -25,16 +25,17 @@
     },
     {
       "tex": "walls_gates/plaque_house_num_a",
-      "color": "#ffffff",
+      "color": "#f4dca8",
       "roughness": 0.25,
       "metalness": 0.1,
-      "emissive": "#ffcf78",
-      "emissiveIntensity": 1.6
+      "emissive": "#ffba58",
+      "emissiveIntensity": 2.2
     },
     {
-      "color": "#c8a038",
-      "roughness": 0.35,
-      "metalness": 0.88
+      "color": "#f4d878",
+      "roughness": 0.24,
+      "metalness": 0.42,
+      "tex": "walls_gates/metal_brass_aged_a"
     }
   ],
   "variants": [
@@ -140,52 +141,180 @@
         0.152
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.05,
+        0.38
+      ],
+      "pos": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.72,
+        0.04,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        1.14,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.02,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.8644,
+        0.154
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.02,
+        0.024
+      ],
+      "pos": [
+        0.0,
+        0.5244,
+        0.154
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.34,
+        0.024
+      ],
+      "pos": [
+        -0.22,
+        0.6944,
+        0.154
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.011
+      ],
+      "pos": [
+        -0.22,
+        0.8644,
+        0.166
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.011
+      ],
+      "pos": [
+        -0.22,
+        0.5244,
+        0.166
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.62,
-        1.12,
-        0.28
+        0.7,
+        0.16,
+        0.34
       ],
       "pos": [
         0,
-        0.56,
+        0.08,
         0
       ],
       "mat": 0
     },
     {
-      "op": "plane",
+      "op": "box",
       "size": [
-        0.4,
-        0.3
+        0.62,
+        0.88,
+        0.26
       ],
       "pos": [
         0,
-        0.6944,
-        0.145
+        0.6,
+        0
       ],
-      "mat": 1
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.08,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.08,
+        0
+      ],
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.62,
-        1.12,
-        0.28
+        0.7,
+        0.16,
+        0.34
       ],
       "pos": [
         0,
-        0.56,
+        0.08,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.62,
+        0.88,
+        0.26
+      ],
+      "pos": [
+        0,
+        0.6,
         0
       ],
       "mat": 0
     }
   ],
-  "notes": "Standalone Jaipur house name-block / address pedestal (modern_backlit, 1.12m H) positioned beside residential compound gates."
+  "notes": "Standalone Jaipur house name-block / address pedestal (modern_backlit, 1.12m H) positioned beside residential compound gates. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

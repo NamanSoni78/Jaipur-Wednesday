@@ -18,15 +18,15 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#586066",
-      "roughness": 0.55,
-      "metalness": 0.7
+      "color": "#6b757c",
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "walls_gates/fence_barbed_cutout",
       "color": "#c8ced4",
-      "roughness": 0.55,
-      "metalness": 0.72,
+      "roughness": 0.38,
+      "metalness": 0.38,
       "alphaTest": 0.5,
       "side": "double"
     },
@@ -49,15 +49,15 @@
     {
       "name": "rusted_wire",
       "partColors": [
-        "#744c38",
-        "#8a6048",
+        "#986449",
+        "#92664c",
         null
       ]
     },
     {
       "name": "green_posts",
       "partColors": [
-        "#2e4e3a",
+        "#588368",
         "#c6ccd2",
         null
       ]
@@ -164,19 +164,84 @@
           1
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.12,
+        0.14,
+        0.14
+      ],
+      "pos": [
+        -0.95,
+        0.07,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.08,
+        0.04,
+        0.09
+      ],
+      "pos": [
+        -0.95,
+        0.85,
+        0.0
+      ],
+      "mat": 2,
+      "mirror": "x"
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
+        0.16,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        -0.92,
+        0.06,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
         0.055,
-        1.7,
+        1.45,
         0.055
       ],
       "pos": [
         -0.92,
-        0.85,
+        0.725,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.045,
+        0.34,
+        0.045
+      ],
+      "pos": [
+        -0.92,
+        1.52,
+        0.07
+      ],
+      "rot": [
+        25,
+        0,
         0
       ],
       "mat": 0,
@@ -185,12 +250,12 @@
     {
       "op": "plane",
       "size": [
-        2.0,
-        1.54
+        1.92,
+        1.4
       ],
       "pos": [
         0,
-        0.89,
+        0.86,
         0
       ],
       "mat": 1,
@@ -198,20 +263,74 @@
         "scale": [
           2,
           2
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        1.92,
+        0.3
+      ],
+      "pos": [
+        0,
+        1.52,
+        0.07
+      ],
+      "rot": [
+        25,
+        0,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          2,
+          1
         ]
       }
     }
   ],
   "lod2": [
     {
+      "op": "box",
+      "size": [
+        0.16,
+        0.12,
+        0.16
+      ],
+      "pos": [
+        -0.92,
+        0.06,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.055,
+        1.45,
+        0.055
+      ],
+      "pos": [
+        -0.92,
+        0.725,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
       "op": "plane",
       "size": [
-        2.0,
-        1.7
+        1.92,
+        1.4
       ],
       "pos": [
         0,
-        0.85,
+        0.86,
         0
       ],
       "mat": 1,
@@ -223,5 +342,5 @@
       }
     }
   ],
-  "notes": "Tensioned barbed-wire security fence on angle-iron posts (2m). Standard perimeter for Jaipur vacant plots, defense/cantonment edges, and compound wall tops."
+  "notes": "Tensioned barbed-wire security fence on angle-iron posts (2m). Standard perimeter for Jaipur vacant plots, defense/cantonment edges, and compound wall tops. 128px surface/cutout/signage textures justified for close-up architectural relief, masonry grain, crisp Devanagari/English plaques, and jaali sharpness at street level."
 }

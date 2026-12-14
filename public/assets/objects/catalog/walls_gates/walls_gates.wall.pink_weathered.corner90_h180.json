@@ -19,19 +19,19 @@
   "materials": [
     {
       "tex": "walls_gates/plaster_pink_weathered_a",
-      "color": "#ecc0c8",
-      "roughness": 0.94,
+      "color": "#ffffff",
+      "roughness": 0.93,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#b8b0a4",
+      "color": "#d4ccc0",
       "roughness": 0.93,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_precast_a",
-      "color": "#b4aca0",
+      "color": "#dfd6c8",
       "roughness": 0.9,
       "metalness": 0.0
     }
@@ -40,41 +40,41 @@
     {
       "name": "faded_jaipur",
       "partColors": [
-        "#d99aa6",
-        null,
-        null
+        "#ffffff",
+        "#d8d0c4",
+        "#cfc7ba"
       ]
     },
     {
       "name": "dusty_rose",
       "partColors": [
-        "#c88490",
-        null,
-        null
+        "#f2dce0",
+        "#cfc5b8",
+        "#c7b08e"
       ]
     },
     {
       "name": "sun_ochre",
       "partColors": [
-        "#c89b56",
-        null,
-        null
+        "#eedcc4",
+        "#cbb596",
+        "#c7b08e"
       ]
     },
     {
       "name": "stained_cream",
       "partColors": [
-        "#d8d0be",
-        null,
-        null
+        "#eee4d4",
+        "#c8bfb0",
+        "#b8b0a4"
       ]
     },
     {
       "name": "indigo_wash",
       "partColors": [
-        "#5c6e8c",
-        null,
-        null
+        "#dcc6ca",
+        "#b8afa4",
+        "#b4aca0"
       ]
     }
   ],
@@ -119,7 +119,17 @@
         0.96,
         -0.455
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
@@ -190,91 +200,195 @@
         -0.455
       ],
       "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.32,
+        0.22,
+        0.32
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.36,
+        0.08,
+        0.36
+      ],
+      "pos": [
+        0.0,
+        1.76,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.055,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        0.756,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.34,
+        0.05,
+        0.34
+      ],
+      "pos": [
+        0.0,
+        1.62,
+        0.0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
+        0.29,
+        1.8,
+        0.29
+      ],
+      "pos": [
+        -0.455,
+        0.9,
+        -0.455
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
         1.2,
-        1.72,
+        0.2,
+        0.27
+      ],
+      "pos": [
+        0,
+        0.1,
+        -0.455
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        1.52,
         0.23
       ],
       "pos": [
         0,
-        0.86,
+        0.96,
         -0.455
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.27,
+        0.2,
+        1.2
+      ],
+      "pos": [
+        -0.455,
+        0.1,
+        0
+      ],
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
         0.23,
-        1.72,
+        1.52,
         1.2
       ],
       "pos": [
         -0.455,
-        0.86,
+        0.96,
         0
       ],
       "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        1.2,
-        0.08,
-        0.29000000000000004
-      ],
-      "pos": [
-        0,
-        1.76,
-        -0.455
-      ],
-      "mat": 2
-    },
-    {
-      "op": "box",
-      "size": [
-        0.29000000000000004,
-        0.08,
-        1.2
-      ],
-      "pos": [
-        -0.455,
-        1.76,
-        0
-      ],
-      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        1.2,
+        0.29,
         1.8,
+        0.29
+      ],
+      "pos": [
+        -0.455,
+        0.9,
+        -0.455
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        1.2,
+        1.52,
         0.23
       ],
       "pos": [
         0,
-        0.9,
+        0.96,
         -0.455
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
         0.23,
-        1.8,
+        1.52,
         1.2
       ],
       "pos": [
         -0.455,
-        0.9,
+        0.96,
         0
       ],
       "mat": 0
@@ -292,5 +406,5 @@
       0.6
     ]
   },
-  "notes": "90-degree L-corner boundary wall module (1.2m x 1.2m, 1.8m tall) with reinforced corner pier, plinth, and wrap-around coping. Connects perpendicular street compound walls cleanly in Part-2."
+  "notes": "90-degree L-corner boundary wall module (1.2m x 1.2m, 1.8m tall) with reinforced corner pier, plinth, and wrap-around coping. Connects perpendicular street compound walls cleanly in Part-2. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

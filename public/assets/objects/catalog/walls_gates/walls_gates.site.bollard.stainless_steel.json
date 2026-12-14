@@ -19,14 +19,14 @@
     {
       "tex": "samples/steel_brush_a",
       "color": "#ffffff",
-      "roughness": 0.3,
-      "metalness": 0.85
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "walls_gates/bollard_reflective_a",
       "color": "#ffffff",
       "roughness": 0.45,
-      "metalness": 0.4
+      "metalness": 0.24
     }
   ],
   "variants": [
@@ -54,12 +54,81 @@
     {
       "name": "charcoal",
       "partColors": [
-        "#383e44",
+        "#69727a",
         null
       ]
     }
   ],
   "parts": [
+    {
+      "op": "lathe",
+      "profile": [
+        [
+          0.098,
+          0.0
+        ],
+        [
+          0.098,
+          0.0552
+        ],
+        [
+          0.08,
+          0.092
+        ],
+        [
+          0.068,
+          0.1656
+        ],
+        [
+          0.058,
+          0.6256
+        ],
+        [
+          0.072,
+          0.6808
+        ],
+        [
+          0.054,
+          0.736
+        ],
+        [
+          0.066,
+          0.8096
+        ],
+        [
+          0.045,
+          0.874
+        ],
+        [
+          0.0,
+          0.92
+        ]
+      ],
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 12
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.074,
+        0.074,
+        0.0322
+      ],
+      "pos": [
+        0.0,
+        0.6808,
+        0.0
+      ],
+      "mat": 1,
+      "seg": 12
+    }
+  ],
+  "lod1": [
     {
       "op": "cyl",
       "size": [
@@ -72,7 +141,7 @@
         0.03,
         0
       ],
-      "seg": 10,
+      "seg": 5,
       "mat": 1
     },
     {
@@ -87,7 +156,7 @@
         0.45,
         0
       ],
-      "seg": 10,
+      "seg": 5,
       "mat": 0
     },
     {
@@ -100,34 +169,33 @@
         0.84,
         0
       ],
-      "seg": 8,
+      "seg": 4,
       "mat": 1
-    }
-  ],
-  "lod1": [
-    {
-      "op": "cyl",
-      "size": [
-        0.056,
-        0.063,
-        0.9
-      ],
-      "pos": [
-        0,
-        0.45,
-        0
-      ],
-      "seg": 6,
-      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "cyl",
       "size": [
-        0.056,
-        0.063,
-        0.9
+        0.077,
+        0.0805,
+        0.06
+      ],
+      "pos": [
+        0,
+        0.03,
+        0
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.0546,
+        0.0588,
+        0.78
       ],
       "pos": [
         0,
@@ -138,5 +206,5 @@
       "mat": 0
     }
   ],
-  "notes": "Jaipur street & driveway entrance bollard (stainless_steel, 0.90m H) protecting gate pillars and footpaths."
+  "notes": "Jaipur street & driveway entrance bollard (stainless_steel, 0.90m H) protecting gate pillars and footpaths. 128px surface/cutout/signage textures justified for close-up architectural relief, masonry grain, crisp Devanagari/English plaques, and jaali sharpness at street level."
 }

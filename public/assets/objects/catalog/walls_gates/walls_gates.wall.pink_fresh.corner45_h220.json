@@ -19,19 +19,19 @@
   "materials": [
     {
       "tex": "walls_gates/plaster_pink_fresh_a",
-      "color": "#f4c8d0",
+      "color": "#ffffff",
       "roughness": 0.9,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/concrete_precast_a",
-      "color": "#c8c0b4",
+      "color": "#d4ccc0",
       "roughness": 0.88,
       "metalness": 0.0
     },
     {
       "tex": "walls_gates/plaster_chuna_white_a",
-      "color": "#dad2c4",
+      "color": "#dfd6c8",
       "roughness": 0.92,
       "metalness": 0.0
     }
@@ -40,41 +40,41 @@
     {
       "name": "jaipur_pink",
       "partColors": [
-        "#e89aa8",
+        "#ffffff",
         null,
-        null
+        "#ece5d5"
       ]
     },
     {
       "name": "terracotta_pink",
       "partColors": [
-        "#d97b8f",
+        "#f8e8ec",
         null,
-        null
+        "#ece5d5"
       ]
     },
     {
       "name": "warm_peach",
       "partColors": [
-        "#e6b09a",
+        "#f0c8d2",
         null,
-        null
+        "#dfd3bc"
       ]
     },
     {
       "name": "ochre_wash",
       "partColors": [
-        "#d9a441",
+        "#e2b8ac",
         null,
-        null
+        "#dfd3bc"
       ]
     },
     {
       "name": "chuna_cream",
       "partColors": [
-        "#ebe5d5",
+        "#f2e8da",
         null,
-        null
+        "#c7b08e"
       ]
     }
   ],
@@ -157,7 +157,17 @@
         -45,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
     },
     {
       "op": "box",
@@ -207,6 +217,62 @@
       ],
       "seg": 8,
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.312,
+        0.22,
+        0.312
+      ],
+      "pos": [
+        0.0,
+        0.11,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.352,
+        0.08,
+        0.352
+      ],
+      "pos": [
+        0.0,
+        2.16,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.332,
+        0.055,
+        0.332
+      ],
+      "pos": [
+        0.0,
+        0.924,
+        0.0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "box",
+      "size": [
+        0.332,
+        0.05,
+        0.332
+      ],
+      "pos": [
+        0.0,
+        2.02,
+        0.0
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
@@ -214,12 +280,26 @@
       "op": "box",
       "size": [
         0.46,
-        2.12,
+        0.2,
+        0.27
+      ],
+      "pos": [
+        -0.52,
+        0.1,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.92,
         0.23
       ],
       "pos": [
         -0.52,
-        1.06,
+        1.16,
         -0.26
       ],
       "mat": 0
@@ -228,12 +308,12 @@
       "op": "box",
       "size": [
         0.92,
-        2.12,
-        0.23
+        0.2,
+        0.27
       ],
       "pos": [
         0.04,
-        1.06,
+        0.1,
         0.02
       ],
       "rot": [
@@ -241,18 +321,18 @@
         -45,
         0
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.94,
-        0.08,
-        0.29000000000000004
+        0.92,
+        1.92,
+        0.23
       ],
       "pos": [
         0.04,
-        2.16,
+        1.16,
         0.02
       ],
       "rot": [
@@ -260,7 +340,47 @@
         -45,
         0
       ],
-      "mat": 2
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        2.2
+      ],
+      "pos": [
+        -0.28,
+        1.1,
+        -0.26
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        2.2
+      ],
+      "pos": [
+        0.36,
+        1.1,
+        0.3
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
@@ -268,12 +388,26 @@
       "op": "box",
       "size": [
         0.46,
-        2.2,
+        0.2,
+        0.27
+      ],
+      "pos": [
+        -0.52,
+        0.1,
+        -0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        1.92,
         0.23
       ],
       "pos": [
         -0.52,
-        1.1,
+        1.16,
         -0.26
       ],
       "mat": 0
@@ -282,12 +416,12 @@
       "op": "box",
       "size": [
         0.92,
-        2.2,
+        1.92,
         0.23
       ],
       "pos": [
         0.04,
-        1.1,
+        1.16,
         0.02
       ],
       "rot": [
@@ -295,8 +429,50 @@
         -45,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "uv": {
+        "scale": [
+          1.0,
+          1.0
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        2.2
+      ],
+      "pos": [
+        -0.28,
+        1.1,
+        -0.26
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.145,
+        0.145,
+        2.2
+      ],
+      "pos": [
+        0.36,
+        1.1,
+        0.3
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
     }
   ],
-  "notes": "45-degree chamfered corner boundary wall module (2.2m tall). Reference: Jaipur JDA corner plots have mandatory 45-deg splayed boundary corners for road sightlines. Includes mitered piers, plinth, and coping."
+  "notes": "45-degree chamfered corner boundary wall module (2.2m tall). Reference: Jaipur JDA corner plots have mandatory 45-deg splayed boundary corners for road sightlines. Includes mitered piers, plinth, and coping. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

@@ -9,7 +9,7 @@
     "iron",
     "spikes",
     "exterior",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.0,
@@ -19,9 +19,9 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#2a2e32",
-      "roughness": 0.52,
-      "metalness": 0.65
+      "color": "#78828e",
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "walls_gates/concrete_precast_a",
@@ -34,33 +34,361 @@
     {
       "name": "black_enamel",
       "partColors": [
-        "#282c30",
+        "#69717c",
         null
       ]
     },
     {
       "name": "forest_green",
       "partColors": [
-        "#2d4838",
+        "#5b7b6e",
         null
       ]
     },
     {
       "name": "rusted_iron",
       "partColors": [
-        "#7a4834",
+        "#a25f45",
         null
       ]
     },
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#6c2e2c",
+        "#bc504d",
         null
       ]
     }
   ],
   "parts": [
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.028,
+        0.06
+      ],
+      "pos": [
+        0.0,
+        0.014,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.262
+      ],
+      "pos": [
+        -0.4167,
+        0.159,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        -0.4167,
+        0.1171,
+        0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        -0.4167,
+        0.1171,
+        -0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        -26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.262
+      ],
+      "pos": [
+        -0.25,
+        0.159,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        -0.25,
+        0.1171,
+        0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        -0.25,
+        0.1171,
+        -0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        -26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.262
+      ],
+      "pos": [
+        -0.0833,
+        0.159,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        -0.0833,
+        0.1171,
+        0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        -0.0833,
+        0.1171,
+        -0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        -26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.262
+      ],
+      "pos": [
+        0.0833,
+        0.159,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        0.0833,
+        0.1171,
+        0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        0.0833,
+        0.1171,
+        -0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        -26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.262
+      ],
+      "pos": [
+        0.25,
+        0.159,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        0.25,
+        0.1171,
+        0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        0.25,
+        0.1171,
+        -0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        -26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.014,
+        0.262
+      ],
+      "pos": [
+        0.4167,
+        0.159,
+        0.0
+      ],
+      "mat": 0,
+      "seg": 4
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        0.4167,
+        0.1171,
+        0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        26.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.01,
+        0.1886
+      ],
+      "pos": [
+        0.4167,
+        0.1171,
+        -0.028
+      ],
+      "mat": 1,
+      "seg": 4,
+      "rot": [
+        -26.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "lod1": [
     {
       "op": "box",
       "size": [
@@ -80,119 +408,6 @@
           1
         ]
       }
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.025,
-        0.05
-      ],
-      "pos": [
-        0,
-        0.0825,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.018,
-        0.18
-      ],
-      "pos": [
-        -0.375,
-        0.185,
-        0
-      ],
-      "seg": 4,
-      "mat": 0
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.018,
-        0.18
-      ],
-      "pos": [
-        -0.125,
-        0.185,
-        0
-      ],
-      "seg": 4,
-      "mat": 0
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.018,
-        0.18
-      ],
-      "pos": [
-        0.125,
-        0.185,
-        0
-      ],
-      "seg": 4,
-      "mat": 0
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.018,
-        0.18
-      ],
-      "pos": [
-        0.375,
-        0.185,
-        0
-      ],
-      "seg": 4,
-      "mat": 0
-    }
-  ],
-  "lod1": [
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.07,
-        0.3
-      ],
-      "pos": [
-        0,
-        0.035,
-        0
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.025,
-        0.05
-      ],
-      "pos": [
-        0,
-        0.0825,
-        0
-      ],
-      "mat": 0
-    },
-    {
-      "op": "plane",
-      "size": [
-        1.0,
-        0.18
-      ],
-      "pos": [
-        0,
-        0.185,
-        0
-      ],
-      "mat": 0
     }
   ],
   "lod2": [
@@ -208,22 +423,14 @@
         0.035,
         0
       ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        1.0,
-        0.12,
-        0.04
-      ],
-      "pos": [
-        0,
-        0.13,
-        0
-      ],
-      "mat": 0
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
     }
   ],
-  "notes": "Wall-top cast-iron anti-climb security spikes welded to steel flat bar on concrete coping (1m). Ubiquitous on Jaipur bungalows and apartments."
+  "notes": "Wall-top cast-iron anti-climb security spikes welded to steel flat bar on concrete coping (1m). Ubiquitous on Jaipur bungalows and apartments. 128px surface/cutout/signage textures justified for close-up architectural relief, masonry grain, crisp Devanagari/English plaques, and jaali sharpness at street level."
 }

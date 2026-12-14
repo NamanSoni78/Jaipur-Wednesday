@@ -18,22 +18,23 @@
   "materials": [
     {
       "tex": "samples/paint_worn_a",
-      "color": "#2b3036",
-      "roughness": 0.48,
-      "metalness": 0.65
+      "color": "#6c747e",
+      "roughness": 0.38,
+      "metalness": 0.38
     },
     {
       "tex": "walls_gates/fence_railing_circles_cutout",
-      "color": "#3c4248",
-      "roughness": 0.5,
-      "metalness": 0.7,
+      "color": "#88929e",
+      "roughness": 0.38,
+      "metalness": 0.34,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
-      "color": "#c8a236",
-      "roughness": 0.35,
-      "metalness": 0.9
+      "color": "#f4d878",
+      "roughness": 0.24,
+      "metalness": 0.42,
+      "tex": "walls_gates/metal_brass_aged_a"
     },
     {
       "tex": "samples/steel_brush_a",
@@ -46,8 +47,8 @@
     {
       "name": "charcoal_black",
       "partColors": [
-        "#2b3036",
-        "#3a4046",
+        "#8894a2",
+        "#8894a2",
         null,
         null
       ]
@@ -55,8 +56,8 @@
     {
       "name": "jaipur_royal_blue",
       "partColors": [
-        "#28446e",
-        "#365682",
+        "#5075ae",
+        "#4a76b3",
         null,
         null
       ]
@@ -64,8 +65,8 @@
     {
       "name": "heritage_green",
       "partColors": [
-        "#2a4a36",
-        "#365c44",
+        "#548165",
+        "#4e8562",
         null,
         null
       ]
@@ -73,8 +74,8 @@
     {
       "name": "oxide_maroon",
       "partColors": [
-        "#6c2a28",
-        "#7d3634",
+        "#b15553",
+        "#bb514e",
         null,
         null
       ]
@@ -82,8 +83,8 @@
     {
       "name": "weathered_brown",
       "partColors": [
-        "#563c2e",
-        "#6a4c3a",
+        "#8e6b58",
+        "#8f674e",
         null,
         null
       ]
@@ -275,36 +276,341 @@
         0
       ],
       "mat": 2
-    }
-  ],
-  "lod1": [
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.14
+      ],
+      "pos": [
+        -1.975,
+        0.32,
+        0.025
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.14
+      ],
+      "pos": [
+        -1.975,
+        1.025,
+        0.025
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.02,
+        0.14
+      ],
+      "pos": [
+        -1.975,
+        1.64,
+        0.025
+      ],
+      "mat": 2,
+      "seg": 8,
+      "mirror": "x"
+    },
     {
       "op": "box",
       "size": [
-        4.0,
-        0.06,
-        0.06
+        0.16,
+        0.24,
+        0.085
       ],
       "pos": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.28
+      ],
+      "pos": [
+        -0.11,
+        1.0,
+        0.05
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.015,
+        0.015,
+        0.28
+      ],
+      "pos": [
+        -0.11,
+        1.0,
+        -0.05
+      ],
+      "mat": 2,
+      "seg": 6,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -0.16,
+        2.005,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -0.6,
+        2.005,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -1.04,
+        2.005,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -1.48,
+        2.005,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.02,
+        0.075
+      ],
+      "pos": [
+        -1.92,
+        2.005,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.022
+      ],
+      "pos": [
+        -0.14,
+        1.79,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 10,
+      "rot": [
+        90,
         0,
-        0.14,
         0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.14,
+        1.965,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.022
+      ],
+      "pos": [
+        -0.496,
+        1.79,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 10,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.018
+      ],
+      "pos": [
+        -0.496,
+        1.965,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 5,
+      "mirror": "x"
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.055,
+        0.055,
+        0.022
+      ],
+      "pos": [
+        -0.852,
+        1.79,
+        0.0
+      ],
+      "mat": 2,
+      "seg": 10,
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        3.94,
+        0.032,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        1.71,
+        0.0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        4.0,
+        3.94,
+        0.032,
+        0.055
+      ],
+      "pos": [
+        0.0,
+        1.87,
+        0.0
+      ],
+      "mat": 0
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        1.98,
         0.06,
         0.06
       ],
       "pos": [
-        0,
+        -1.0,
+        0.14,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.98,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        -1.0,
+        0.984,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.98,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        -1.0,
         1.99,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "box",
@@ -322,20 +628,51 @@
       "mirror": "x"
     },
     {
+      "op": "box",
+      "size": [
+        0.05,
+        1.97,
+        0.06
+      ],
+      "pos": [
+        -0.035,
+        1.055,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.03,
+        1.83,
+        0.03
+      ],
+      "pos": [
+        -1.0,
+        1.055,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
       "op": "plane",
       "size": [
-        3.88,
+        1.9,
         1.81
       ],
       "pos": [
-        0,
+        -1.0,
         1.055,
         0
       ],
       "mat": 1,
+      "mirror": "x",
       "uv": {
         "scale": [
-          4,
+          2,
           1
         ]
       }
@@ -345,32 +682,94 @@
     {
       "op": "box",
       "size": [
-        4.0,
-        0.07,
+        1.98,
+        0.06,
         0.06
       ],
       "pos": [
-        0,
+        -1.0,
+        0.14,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.98,
+        0.05,
+        0.05
+      ],
+      "pos": [
+        -1.0,
+        0.984,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        1.98,
+        0.06,
+        0.06
+      ],
+      "pos": [
+        -1.0,
         1.99,
         0
       ],
-      "mat": 0
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        1.97,
+        0.06
+      ],
+      "pos": [
+        -1.96,
+        1.055,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.05,
+        1.97,
+        0.06
+      ],
+      "pos": [
+        -0.035,
+        1.055,
+        0
+      ],
+      "mat": 0,
+      "mirror": "x"
     },
     {
       "op": "plane",
       "size": [
-        4.0,
-        1.93
+        1.9,
+        1.81
       ],
       "pos": [
-        0,
-        1.025,
+        -1.0,
+        1.055,
         0
       ],
       "mat": 1,
+      "mirror": "x",
       "uv": {
         "scale": [
-          4,
+          2,
           1
         ]
       }
@@ -388,5 +787,5 @@
       0.0
     ]
   },
-  "notes": "Double-leaf mild-steel bar driveway gate (4.0m W x 2.05m H, w400_fresh). Includes box-section stiles, geometric bar infill, brass hinges, slide latch, and ground center stopper."
+  "notes": "Double-leaf mild-steel bar driveway gate (4.0m W x 2.05m H, w400_fresh). Includes box-section stiles, geometric bar infill, brass hinges, slide latch, and ground center stopper. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

@@ -18,7 +18,7 @@
   "materials": [
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#ffffff",
+      "color": "#d4ccc0",
       "roughness": 0.86,
       "metalness": 0.0
     },
@@ -117,37 +117,95 @@
   ],
   "lod1": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.104,
-        0.117,
-        0.8
+        0.24,
+        0.08,
+        0.24
       ],
       "pos": [
         0,
-        0.4,
+        0.04,
         0
       ],
-      "seg": 6,
       "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.11,
+        0.7
+      ],
+      "pos": [
+        0.08,
+        0.38,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -16
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.1,
+        0.1,
+        0.14
+      ],
+      "pos": [
+        0.12,
+        0.56,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -16
+      ],
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.104,
-        0.117,
-        0.8
+        0.24,
+        0.08,
+        0.24
       ],
       "pos": [
         0,
-        0.4,
+        0.04,
         0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.095,
+        0.11,
+        0.7
+      ],
+      "pos": [
+        0.08,
+        0.38,
+        0
+      ],
+      "rot": [
+        0,
+        0,
+        -16
       ],
       "seg": 4,
       "mat": 0
     }
   ],
-  "notes": "Jaipur street & driveway entrance bollard (damaged_tilted, 0.80m H) protecting gate pillars and footpaths."
+  "notes": "Jaipur street & driveway entrance bollard (damaged_tilted, 0.80m H) protecting gate pillars and footpaths. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

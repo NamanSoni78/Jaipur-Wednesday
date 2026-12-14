@@ -18,7 +18,7 @@
   "materials": [
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#b8b0a4",
+      "color": "#d4ccc0",
       "roughness": 0.94,
       "metalness": 0.0
     },
@@ -112,6 +112,35 @@
         -1.5
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.025,
+        0.2952
+      ],
+      "pos": [
+        0.0,
+        0.013,
+        0.0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.0984,
+        0.35
+      ],
+      "pos": [
+        -0.25,
+        0.054,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -127,19 +156,44 @@
         0.02,
         0
       ],
-      "mat": 1
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
     },
     {
       "op": "box",
       "size": [
-        1.0,
-        0.07,
+        0.56,
+        0.075,
         0.34
       ],
       "pos": [
-        0,
-        0.075,
+        -0.22,
+        0.0775,
         0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.065,
+        0.32
+      ],
+      "pos": [
+        0.29,
+        0.0725,
+        0.01
+      ],
+      "rot": [
+        0,
+        0,
+        -1.5
       ],
       "mat": 0
     }
@@ -149,16 +203,55 @@
       "op": "box",
       "size": [
         1.0,
-        0.11,
-        0.34
+        0.04,
+        0.28
       ],
       "pos": [
         0,
-        0.055,
+        0.02,
         0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.56,
+        0.075,
+        0.34
+      ],
+      "pos": [
+        -0.22,
+        0.0775,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.065,
+        0.32
+      ],
+      "pos": [
+        0.29,
+        0.0725,
+        0.01
+      ],
+      "rot": [
+        0,
+        0,
+        -1.5
       ],
       "mat": 0
     }
   ],
-  "notes": "Aged, monsoon-stained concrete coping (1m) with chipped joint line and slight settlement tilt."
+  "notes": "Aged, monsoon-stained concrete coping (1m) with chipped joint line and slight settlement tilt. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

@@ -25,7 +25,7 @@
     },
     {
       "tex": "walls_gates/concrete_seepage_base_a",
-      "color": "#a8a094",
+      "color": "#d4ccc0",
       "roughness": 0.92,
       "metalness": 0.0
     }
@@ -103,22 +103,64 @@
       ],
       "seg": 8,
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4324,
+        0.03,
+        0.4324
+      ],
+      "pos": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "cyl",
       "size": [
-        0.11,
-        0.2,
-        0.52
+        0.16,
+        0.22,
+        0.18
       ],
       "pos": [
         0,
-        0.26,
+        0.09,
         0
       ],
-      "seg": 6,
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.16,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.32,
+        0
+      ],
+      "seg": 4,
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.11
+      ],
+      "pos": [
+        0,
+        0.44,
+        0
+      ],
+      "seg": 4,
       "mat": 0
     }
   ],
@@ -126,18 +168,33 @@
     {
       "op": "cyl",
       "size": [
-        0.12,
-        0.2,
-        0.52
+        0.16,
+        0.22,
+        0.18
       ],
       "pos": [
         0,
-        0.26,
+        0.09,
+        0
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.16,
+        0.28
+      ],
+      "pos": [
+        0,
+        0.32,
         0
       ],
       "seg": 4,
       "mat": 0
     }
   ],
-  "notes": "Traditional Jaipur corner guard stone / wheel fender (double_kerb_fender) placed at narrow bazaar lane & gate pillar corners to deflect turning carts and cars."
+  "notes": "Traditional Jaipur corner guard stone / wheel fender (double_kerb_fender) placed at narrow bazaar lane & gate pillar corners to deflect turning carts and cars. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }

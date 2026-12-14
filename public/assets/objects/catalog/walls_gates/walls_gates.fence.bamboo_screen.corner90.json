@@ -25,8 +25,8 @@
     },
     {
       "tex": "walls_gates/wood_gate_aged_a",
-      "color": "#8c6e46",
-      "roughness": 0.88,
+      "color": "#b58e5a",
+      "roughness": 0.5,
       "metalness": 0.0
     }
   ],
@@ -35,28 +35,28 @@
       "name": "golden_natural",
       "partColors": [
         "#ffffff",
-        "#8c7048"
+        "#ad8a59"
       ]
     },
     {
       "name": "sun_bleached",
       "partColors": [
         "#d8ceb8",
-        "#9a8a6e"
+        "#9e8d71"
       ]
     },
     {
       "name": "aged_brown",
       "partColors": [
         "#b4926a",
-        "#6e5238"
+        "#b4865b"
       ]
     },
     {
       "name": "fresh_greenish",
       "partColors": [
         "#b8c88a",
-        "#788450"
+        "#8c9a5d"
       ]
     }
   ],
@@ -115,9 +115,144 @@
           2
         ]
       }
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        0.03
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        0.22,
+        -0.03
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        0.858,
+        0.03
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        0.858,
+        -0.03
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        0.03
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.022,
+        0.022,
+        1.12
+      ],
+      "pos": [
+        0.0,
+        1.43,
+        -0.03
+      ],
+      "mat": 1,
+      "seg": 6,
+      "rot": [
+        0,
+        0,
+        90
+      ]
     }
   ],
   "lod1": [
+    {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        1.65
+      ],
+      "pos": [
+        -0.52,
+        0.825,
+        -0.52
+      ],
+      "seg": 4,
+      "mat": 1
+    },
     {
       "op": "box",
       "size": [
@@ -161,6 +296,22 @@
   ],
   "lod2": [
     {
+      "op": "cyl",
+      "size": [
+        0.04,
+        0.045,
+        1.65
+      ],
+      "pos": [
+        -0.52,
+        0.825,
+        -0.52
+      ],
+      "seg": 4,
+      "mat": 1,
+      "capped": false
+    },
+    {
       "op": "box",
       "size": [
         1.04,
@@ -201,5 +352,5 @@
       }
     }
   ],
-  "notes": "Traditional tied bamboo pole fence screen (corner90) with structural binder culms. Seen around Jaipur plant nurseries, roadside dhabas, and outskirts plots."
+  "notes": "Traditional tied bamboo pole fence screen (corner90) with structural binder culms. Seen around Jaipur plant nurseries, roadside dhabas, and outskirts plots. 128px surface/cutout textures justified for close-up architectural relief, masonry grain, and jaali sharpness at street level."
 }
