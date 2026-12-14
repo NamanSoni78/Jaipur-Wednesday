@@ -17,49 +17,58 @@
   ],
   "materials": [
     {
-      "tex": "street/postbox_red_worn_a",
-      "color": "#c42b24",
+      "tex": "street/hdpe_molded_a",
+      "color": "#c83228",
+      "roughness": 0.42,
+      "metalness": 0.24
+    },
+    {
+      "tex": "street/hdpe_molded_a",
+      "color": "#f0b828",
+      "roughness": 0.4,
+      "metalness": 0.22
+    },
+    {
+      "tex": "street/water_atm_panel_a",
+      "color": "#ffffff",
+      "roughness": 0.22,
+      "metalness": 0.05,
+      "emissive": "#2a3c48",
+      "emissiveIntensity": 0.32
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#424a52",
       "roughness": 0.48,
-      "metalness": 0.55
-    },
-    {
-      "tex": "street/pco_yellow_worn_a",
-      "color": "#e3b424",
-      "roughness": 0.5,
-      "metalness": 0.55
-    },
-    {
-      "color": "#c4f2ff",
-      "roughness": 0.15,
-      "metalness": 0.0,
-      "emissive": "#5cd6ff",
-      "emissiveIntensity": 2.0
-    },
-    {
-      "tex": "street/control_cabinet_a",
-      "color": "#2d3238",
-      "roughness": 0.45,
-      "metalness": 0.68
+      "metalness": 0.4
     },
     {
       "tex": "street/concrete_weathered_a",
-      "color": "#b6b2a8",
-      "roughness": 0.9,
+      "color": "#bcb8ae",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#d8dde0",
-      "roughness": 0.22,
-      "metalness": 0.92
+      "color": "#dce4ec",
+      "roughness": 0.28,
+      "metalness": 0.5
+    },
+    {
+      "color": "#fff5dc",
+      "roughness": 0.18,
+      "metalness": 0.0,
+      "emissive": "#ffd480",
+      "emissiveIntensity": 2.3
     }
   ],
   "variants": [
     {
-      "name": "india_post_red_yellow",
+      "name": "jaipur_red",
       "partColors": [
-        "#c42b24",
-        "#e3b424",
+        "#c83228",
+        "#f0b828",
+        null,
         null,
         null,
         null,
@@ -67,23 +76,37 @@
       ]
     },
     {
-      "name": "deep_red_ochre",
+      "name": "jmc_blue",
       "partColors": [
-        "#a3201c",
-        "#d49f22",
+        "#1e6eb4",
+        "#dce4ec",
         null,
         null,
-        "#a8a397",
+        null,
+        null,
         null
       ]
     },
     {
-      "name": "modern_crimson",
+      "name": "heritage_green",
       "partColors": [
-        "#d1362a",
-        "#ebd044",
+        "#2a784c",
+        "#f0b828",
         null,
-        "#22262b",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "saffron_cream",
+      "partColors": [
+        "#d86424",
+        "#efe6d2",
+        null,
+        null,
+        null,
         null,
         null
       ]
@@ -93,114 +116,201 @@
     {
       "op": "box",
       "size": [
-        0.76,
-        0.08,
-        0.6
+        0.75,
+        0.1,
+        0.59
       ],
       "pos": [
-        0.0,
-        0.04,
-        0.0
+        0,
+        0.05,
+        0
       ],
       "mat": 4
     },
     {
       "op": "box",
       "size": [
-        0.68,
-        1.5,
-        0.5
+        0.66,
+        1.42,
+        0.46
       ],
       "pos": [
-        0.0,
-        0.83,
-        0.0
+        0,
+        0.81,
+        -0.04
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.74,
-        0.14,
-        0.56
-      ],
-      "pos": [
-        0.0,
-        1.61,
-        0.02
-      ],
-      "mat": 1
-    },
-    {
-      "op": "box",
-      "size": [
-        0.54,
-        0.84,
+        0.56,
+        1.24,
         0.03
       ],
       "pos": [
-        0.0,
-        1.06,
-        0.255
+        0,
+        0.84,
+        0.2
       ],
-      "mat": 3
+      "mat": 5
     },
     {
       "op": "box",
       "size": [
-        0.36,
-        0.24,
+        0.46,
+        0.38,
         0.02
       ],
       "pos": [
-        0.0,
-        1.28,
-        0.272
+        0,
+        1.22,
+        0.22
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.2,
+        0.46,
+        0.18,
+        0.05
+      ],
+      "pos": [
+        0,
+        0.9,
+        0.23
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
         0.16,
-        0.025
+        0.1,
+        0.02
       ],
       "pos": [
-        -0.12,
-        1.0,
-        0.272
+        -0.11,
+        0.9,
+        0.26
       ],
       "mat": 5
     },
     {
       "op": "box",
       "size": [
-        0.14,
-        0.2,
-        0.025
-      ],
-      "pos": [
-        0.14,
-        1.0,
-        0.272
-      ],
-      "mat": 5
-    },
-    {
-      "op": "box",
-      "size": [
-        0.36,
         0.12,
+        0.1,
+        0.02
+      ],
+      "pos": [
+        0.13,
+        0.9,
+        0.26
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.26,
         0.06
       ],
       "pos": [
-        0.0,
-        0.72,
-        0.265
+        0,
+        0.58,
+        0.22
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.4,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.62,
+        0.255
       ],
       "mat": 5
+    },
+    {
+      "op": "box",
+      "size": [
+        0.76,
+        0.14,
+        0.58
+      ],
+      "pos": [
+        0,
+        1.59,
+        0.01
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.58,
+        0.025,
+        0.04
+      ],
+      "pos": [
+        0,
+        1.51,
+        0.25
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.03,
+        0.3
+      ],
+      "pos": [
+        0.335,
+        0.42,
+        -0.04
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.03,
+        0.3
+      ],
+      "pos": [
+        0.335,
+        0.5,
+        -0.04
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.02,
+        0.03,
+        0.3
+      ],
+      "pos": [
+        0.335,
+        0.58,
+        -0.04
+      ],
+      "mat": 3,
+      "mirror": "x"
     }
   ],
   "lod1": [
@@ -284,5 +394,27 @@
       0.29
     ]
   },
-  "notes": "Ref: India Post automated stamp & postcard vending kiosk (0.76m x 1.68m x 0.60m, MI Road GPO / Jaipur Junction), with red cabinet, yellow visor, emissive LCD display, coin acceptor, and stainless dispenser tray."
+  "notes": "Ref: India Post automated stamp & postcard vending kiosk (0.76m x 1.68m x 0.60m, MI Road GPO / Jaipur Junction), with red cabinet, yellow visor, emissive LCD display, coin acceptor, and stainless dispenser tray.",
+  "class": "detail",
+  "lods": [
+    {
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "parts": [
+        0,
+        1,
+        9
+      ]
+    }
+  ]
 }

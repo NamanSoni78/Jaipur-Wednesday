@@ -18,49 +18,55 @@
   ],
   "materials": [
     {
-      "tex": "street/control_cabinet_a",
-      "color": "#3d4650",
-      "roughness": 0.48,
-      "metalness": 0.68
+      "tex": "samples/steel_brush_a",
+      "color": "#dce4ec",
+      "roughness": 0.28,
+      "metalness": 0.5
     },
     {
-      "tex": "street/metal_painted_chipped_a",
-      "color": "#1d5f99",
-      "roughness": 0.56,
-      "metalness": 0.58
+      "tex": "street/hdpe_molded_a",
+      "color": "#1c74c2",
+      "roughness": 0.4,
+      "metalness": 0.26
     },
     {
-      "color": "#c4ffd8",
-      "roughness": 0.15,
+      "color": "#d0ffe8",
+      "roughness": 0.16,
       "metalness": 0.0,
-      "emissive": "#48e88c",
-      "emissiveIntensity": 2.0
+      "emissive": "#44e098",
+      "emissiveIntensity": 2.1
     },
     {
       "tex": "street/concrete_weathered_a",
-      "color": "#b6b2a8",
-      "roughness": 0.9,
+      "color": "#bcb8ae",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
       "tex": "street/hazard_stripe_yb",
       "color": "#ffffff",
-      "roughness": 0.52,
-      "metalness": 0.45
+      "roughness": 0.46,
+      "metalness": 0.18
     },
     {
-      "tex": "samples/steel_brush_a",
-      "color": "#d8dde0",
+      "color": "#1e4c8c",
       "roughness": 0.22,
-      "metalness": 0.92
+      "metalness": 0.42
+    },
+    {
+      "tex": "street/cast_iron_aged_a",
+      "color": "#424a52",
+      "roughness": 0.48,
+      "metalness": 0.4
     }
   ],
   "variants": [
     {
-      "name": "smart_city_slate",
+      "name": "jmc_blue",
       "partColors": [
-        "#3d4650",
-        "#1d5f99",
+        null,
+        "#1c74c2",
+        null,
         null,
         null,
         null,
@@ -68,10 +74,11 @@
       ]
     },
     {
-      "name": "jmc_charcoal",
+      "name": "metro_teal",
       "partColors": [
-        "#2e3338",
-        "#247378",
+        null,
+        "#168684",
+        null,
         null,
         null,
         null,
@@ -79,12 +86,25 @@
       ]
     },
     {
-      "name": "civic_blue",
+      "name": "heritage_green",
       "partColors": [
-        "#334f6b",
-        "#d9a626",
         null,
-        "#a8a397",
+        "#28764c",
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_red",
+      "partColors": [
+        null,
+        "#c2342c",
+        null,
+        null,
+        null,
         null,
         null
       ]
@@ -94,28 +114,28 @@
     {
       "op": "box",
       "size": [
-        0.52,
+        0.51,
         0.08,
-        0.46
+        0.45
       ],
       "pos": [
-        0.0,
+        0,
         0.04,
-        0.0
+        0
       ],
       "mat": 3
     },
     {
       "op": "box",
       "size": [
-        0.44,
+        0.42,
         0.14,
-        0.4
+        0.36
       ],
       "pos": [
-        0.0,
+        0,
         0.15,
-        0.0
+        0
       ],
       "mat": 4
     },
@@ -123,29 +143,29 @@
       "op": "box",
       "size": [
         0.38,
-        1.32,
-        0.34
+        1.24,
+        0.3
       ],
       "pos": [
-        0.0,
-        0.88,
-        0.0
+        0,
+        0.84,
+        -0.02
       ],
-      "mat": 0
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
-        0.34,
-        0.2,
-        0.025
+        0.32,
+        1.1,
+        0.03
       ],
       "pos": [
-        0.0,
-        1.38,
-        0.175
+        0,
+        0.86,
+        0.135
       ],
-      "mat": 1
+      "mat": 0
     },
     {
       "op": "box",
@@ -155,9 +175,23 @@
         0.02
       ],
       "pos": [
-        0.0,
-        1.14,
-        0.175
+        0,
+        1.18,
+        0.155
+      ],
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.2,
+        0.14,
+        0.02
+      ],
+      "pos": [
+        0,
+        1.18,
+        0.165
       ],
       "mat": 2
     },
@@ -165,63 +199,138 @@
       "op": "box",
       "size": [
         0.24,
-        0.14,
-        0.022
+        0.18,
+        0.03
       ],
       "pos": [
-        0.0,
-        0.92,
-        0.175
+        0,
+        0.94,
+        0.16
       ],
-      "mat": 5
+      "mat": 6
+    },
+    {
+      "op": "box",
+      "size": [
+        0.1,
+        0.12,
+        0.02
+      ],
+      "pos": [
+        -0.05,
+        0.94,
+        0.18
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.1,
+        0.02
+      ],
+      "pos": [
+        0.07,
+        0.94,
+        0.18
+      ],
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
         0.22,
-        0.08,
-        0.035
+        0.12,
+        0.04
       ],
       "pos": [
-        0.0,
-        0.72,
-        0.18
+        0,
+        0.68,
+        0.16
       ],
-      "mat": 5
+      "mat": 6
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.024,
-        0.024,
-        0.12
+        0.18,
+        0.03,
+        0.05
       ],
       "pos": [
-        0.0,
-        1.58,
-        0.0
+        0,
+        0.63,
+        0.175
       ],
-      "seg": 6,
-      "mat": 5
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
         0.42,
-        0.035,
+        0.05,
+        0.34
+      ],
+      "pos": [
+        0,
+        1.485,
+        -0.02
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.03,
+        0.03,
+        0.14
+      ],
+      "pos": [
+        0,
+        1.56,
+        -0.02
+      ],
+      "mat": 6,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.46,
+        0.03,
         0.36
       ],
       "pos": [
-        0.0,
+        0,
         1.66,
         0.0
       ],
-      "mat": 1,
       "rot": [
-        20.0,
-        0.0,
-        0.0
-      ]
+        22,
+        0,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.42,
+        0.02,
+        0.32
+      ],
+      "pos": [
+        0,
+        1.675,
+        0.005
+      ],
+      "rot": [
+        22,
+        0,
+        0
+      ],
+      "mat": 5
     }
   ],
   "lod1": [
@@ -305,5 +414,27 @@
       0.2
     ]
   },
-  "notes": "Ref: Jaipur Smart City solar-powered street parking pay-and-display ticket machine (0.52m x 1.73m x 0.46m, MI Road / Johari Bazar smart parking zones) with emissive LCD screen, angled rooftop solar panel, and hazard-striped base collar."
+  "notes": "Ref: Jaipur Smart City solar-powered street parking pay-and-display ticket machine (0.52m x 1.73m x 0.46m, MI Road / Johari Bazar smart parking zones) with emissive LCD screen, angled rooftop solar panel, and hazard-striped base collar.",
+  "class": "detail",
+  "lods": [
+    {
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        11,
+        13,
+        14
+      ]
+    },
+    {
+      "parts": [
+        0,
+        2,
+        13
+      ]
+    }
+  ]
 }
