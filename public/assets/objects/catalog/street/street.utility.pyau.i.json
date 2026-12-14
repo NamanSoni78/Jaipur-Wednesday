@@ -17,55 +17,74 @@
   ],
   "materials": [
     {
-      "tex": "street/metal_painted_chipped_a",
-      "color": "#2c6c9e",
-      "roughness": 0.56,
-      "metalness": 0.58
+      "tex": "street/hdpe_molded_a",
+      "color": "#2276b8",
+      "roughness": 0.42,
+      "metalness": 0.26
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#d8dde0",
-      "roughness": 0.22,
-      "metalness": 0.92
+      "color": "#dce4ec",
+      "roughness": 0.28,
+      "metalness": 0.5
     },
     {
       "tex": "street/concrete_weathered_a",
-      "color": "#b6b2a8",
-      "roughness": 0.9,
+      "color": "#bcb8ae",
+      "roughness": 0.88,
       "metalness": 0.0
     },
     {
-      "tex": "street/control_cabinet_a",
-      "color": "#3a454f",
-      "roughness": 0.55,
-      "metalness": 0.65
+      "tex": "street/cast_iron_aged_a",
+      "color": "#424a52",
+      "roughness": 0.48,
+      "metalness": 0.4
+    },
+    {
+      "tex": "samples/steel_brush_a",
+      "color": "#f0f6fc",
+      "roughness": 0.18,
+      "metalness": 0.54
     }
   ],
   "variants": [
     {
-      "name": "municipal_blue",
+      "name": "jmc_blue",
       "partColors": [
-        "#2c6c9e",
+        "#2276b8",
+        null,
         null,
         null,
         null
       ]
     },
     {
-      "name": "cream_enamel",
+      "name": "jal_teal",
       "partColors": [
-        "#d9d2be",
+        "#1a8a86",
         null,
         null,
-        "#4d5257"
+        null,
+        null
       ]
     },
     {
-      "name": "jmc_green",
+      "name": "municipal_green",
       "partColors": [
-        "#33734a",
+        "#2e7c4e",
         null,
-        "#a8a397",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "jaipur_ochre",
+      "partColors": [
+        "#d4982a",
+        null,
+        null,
+        null,
         null
       ]
     }
@@ -74,94 +93,230 @@
     {
       "op": "box",
       "size": [
-        0.9,
-        0.08,
-        0.66
+        0.89,
+        0.1,
+        0.76
       ],
       "pos": [
-        0.0,
-        0.04,
-        -0.055
+        0,
+        0.05,
+        0
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.84,
-        1.32,
-        0.58
+        0.82,
+        1.24,
+        0.54
       ],
       "pos": [
-        0.0,
-        0.74,
-        -0.055
+        0,
+        0.72,
+        -0.07
       ],
       "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.68,
+        0.52,
+        0.03
+      ],
+      "pos": [
+        0,
+        0.96,
+        0.205
+      ],
+      "mat": 1
     },
     {
       "op": "box",
       "size": [
         0.88,
-        0.05,
+        0.08,
         0.62
       ],
       "pos": [
-        0.0,
-        1.425,
-        -0.055
-      ],
-      "mat": 0
-    },
-    {
-      "op": "box",
-      "size": [
-        0.74,
-        0.14,
-        0.2
-      ],
-      "pos": [
-        0.0,
-        0.64,
-        0.285
+        0,
+        1.38,
+        -0.05
       ],
       "mat": 1
     },
     {
+      "op": "box",
+      "size": [
+        0.72,
+        0.08,
+        0.18
+      ],
+      "pos": [
+        0,
+        0.64,
+        0.27
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.64,
+        0.02,
+        0.13
+      ],
+      "pos": [
+        0,
+        0.685,
+        0.27
+      ],
+      "mat": 3
+    },
+    {
       "op": "cyl",
       "size": [
-        0.014,
-        0.014,
-        0.08
+        0.016,
+        0.016,
+        0.09
+      ],
+      "pos": [
+        -0.18,
+        0.92,
+        0.25
+      ],
+      "mat": 4,
+      "seg": 8,
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.016,
+        0.016,
+        0.09
       ],
       "pos": [
         0.18,
-        0.84,
-        0.265
+        0.92,
+        0.25
       ],
-      "seg": 5,
-      "mat": 1,
+      "mat": 4,
+      "seg": 8,
       "rot": [
-        90.0,
-        0.0,
-        0.0
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.05
       ],
+      "pos": [
+        -0.18,
+        0.89,
+        0.285
+      ],
+      "mat": 4,
+      "seg": 8
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.012,
+        0.012,
+        0.05
+      ],
+      "pos": [
+        0.18,
+        0.89,
+        0.285
+      ],
+      "mat": 4,
+      "seg": 8
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.035,
+        0.36
+      ],
+      "pos": [
+        0.415,
+        0.32,
+        -0.07
+      ],
+      "mat": 3,
       "mirror": "x"
     },
     {
       "op": "box",
       "size": [
-        0.02,
-        0.42,
+        0.025,
+        0.035,
         0.36
       ],
       "pos": [
-        0.425,
-        0.48,
-        -0.055
+        0.415,
+        0.4,
+        -0.07
       ],
       "mat": 3,
       "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.035,
+        0.36
+      ],
+      "pos": [
+        0.415,
+        0.48,
+        -0.07
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.025,
+        0.035,
+        0.36
+      ],
+      "pos": [
+        0.415,
+        0.56,
+        -0.07
+      ],
+      "mat": 3,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.66,
+        0.36,
+        0.02
+      ],
+      "pos": [
+        0,
+        0.34,
+        0.205
+      ],
+      "mat": 3
     }
   ],
   "lod1": [
@@ -224,5 +379,25 @@
       "mat": 0
     }
   ],
-  "notes": "Ref: Municipal blue-painted electric chilled water cooler cabinet (0.90m x 1.45m x 0.68m) placed at Jaipur bus stands and civic offices, with twin chrome push-taps and stainless drip tray."
+  "notes": "Ref: Municipal blue-painted electric chilled water cooler cabinet (0.90m x 1.45m x 0.68m) placed at Jaipur bus stands and civic offices, with twin chrome push-taps and stainless drip tray.",
+  "class": "detail",
+  "lods": [
+    {
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        14
+      ]
+    },
+    {
+      "parts": [
+        0,
+        1,
+        3
+      ]
+    }
+  ]
 }

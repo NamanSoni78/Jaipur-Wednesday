@@ -18,16 +18,18 @@
   ],
   "materials": [
     {
-      "tex": "street/pco_yellow_worn_a",
-      "color": "#e0b024",
-      "roughness": 0.5,
-      "metalness": 0.55
+      "tex": "street/hdpe_molded_a",
+      "color": "#f2c424",
+      "roughness": 0.4,
+      "metalness": 0.22
     },
     {
       "tex": "street/pco_sign_a",
       "color": "#ffffff",
-      "roughness": 0.42,
-      "metalness": 0.15
+      "roughness": 0.36,
+      "metalness": 0.08,
+      "emissive": "#4a3818",
+      "emissiveIntensity": 0.32
     },
     {
       "color": "#cbe2e8",
@@ -38,11 +40,11 @@
       "side": "double"
     },
     {
-      "color": "#f2fbff",
-      "roughness": 0.2,
+      "color": "#fff8e0",
+      "roughness": 0.18,
       "metalness": 0.0,
-      "emissive": "#d8f2ff",
-      "emissiveIntensity": 2.6
+      "emissive": "#ffe08a",
+      "emissiveIntensity": 2.4
     },
     {
       "tex": "street/concrete_weathered_a",
@@ -52,9 +54,9 @@
     },
     {
       "tex": "street/cast_iron_aged_a",
-      "color": "#282a2e",
-      "roughness": 0.68,
-      "metalness": 0.65
+      "color": "#484e56",
+      "roughness": 0.46,
+      "metalness": 0.38
     }
   ],
   "variants": [
@@ -497,5 +499,38 @@
       0
     ]
   },
-  "notes": "Ref: Iconic Indian STD/ISD/PCO glass-and-metal street telephone cabin (1.10m x 2.33m x 1.10m) — yellow frame, STD/ISD/PCO red-yellow header signage, interior phone & billing meter, and glowing overhead fluorescent tube light."
+  "notes": "Ref: Iconic Indian STD/ISD/PCO glass-and-metal street telephone cabin (1.10m x 2.33m x 1.10m) \u2014 yellow frame, STD/ISD/PCO red-yellow header signage, interior phone & billing meter, and glowing overhead fluorescent tube light.",
+  "lods": [
+    {
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        18
+      ]
+    },
+    {
+      "parts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
 }
