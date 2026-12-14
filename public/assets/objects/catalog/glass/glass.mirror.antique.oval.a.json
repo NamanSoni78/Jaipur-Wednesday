@@ -18,15 +18,15 @@
   "materials": [
     {
       "tex": "glass/mirror_antique_a",
-      "color": "#d8d6c8",
-      "roughness": 0.14,
-      "metalness": 0.82
+      "color": "#fffdec",
+      "roughness": 0.16,
+      "metalness": 0.42
     },
     {
       "tex": "glass/frame_brass_ornate_a",
-      "color": "#a68428",
-      "roughness": 0.3,
-      "metalness": 0.88
+      "color": "#e2b94c",
+      "roughness": 0.25,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -34,21 +34,21 @@
       "name": "aged_brass",
       "partColors": [
         null,
-        "#a68428"
+        "#edbf40"
       ]
     },
     {
       "name": "patina_bronze",
       "partColors": [
         null,
-        "#68563c"
+        "#dab889"
       ]
     },
     {
       "name": "gilt_gold",
       "partColors": [
         null,
-        "#d4af37"
+        "#e6be3c"
       ]
     }
   ],
@@ -189,6 +189,51 @@
         0.012
       ],
       "mat": 0
+    },
+    {
+      "id": "p3_mir_top",
+      "pos": [
+        0,
+        0.7789999999999999,
+        0
+      ],
+      "size": [
+        0.49879999999999997,
+        0.045,
+        0.046000000000000006
+      ],
+      "mat": 1,
+      "op": "box"
+    },
+    {
+      "id": "p3_mir_bot",
+      "pos": [
+        0,
+        0.041,
+        0
+      ],
+      "size": [
+        0.49879999999999997,
+        0.045,
+        0.046000000000000006
+      ],
+      "mat": 1,
+      "op": "box"
+    },
+    {
+      "id": "p3_mir_crest",
+      "pos": [
+        0,
+        0.787,
+        0
+      ],
+      "mat": 1,
+      "op": "box",
+      "size": [
+        0.209,
+        0.055,
+        0.046
+      ]
     }
   ],
   "lod1": [

@@ -18,48 +18,64 @@
   "materials": [
     {
       "tex": "stairs_balconies/iron_forged_a",
-      "color": "#323840",
-      "roughness": 0.55,
-      "metalness": 0.72
+      "color": "#c2cad4",
+      "roughness": 0.46,
+      "metalness": 0.28
     },
     {
       "tex": "stairs_balconies/creeper_vine_cutout",
       "color": "#ffffff",
-      "roughness": 0.82,
+      "roughness": 0.72,
       "metalness": 0.0,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#dce0e4",
+      "color": "#e9f1fa",
       "roughness": 0.22,
-      "metalness": 0.94
+      "metalness": 0.42
+    },
+    {
+      "color": "#e84288",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff6ba6",
+      "roughness": 0.7,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "bougainvillea_magenta",
       "partColors": [
-        "#323840",
+        "#b8c0ca",
         "#ffffff",
-        "#dce0e4"
+        "#edf2f6",
+        null,
+        null
       ]
     },
     {
       "name": "orange_trumpet_vine",
       "partColors": [
-        "#323840",
-        "#f4c88c",
-        "#dce0e4"
+        "#b8c0ca",
+        "#ffe4c0",
+        "#edf2f6",
+        null,
+        null
       ]
     },
     {
       "name": "lush_green_moneyplant",
       "partColors": [
-        "#2d4a38",
-        "#cde6c8",
-        "#dce0e4"
+        "#b8c0ca",
+        "#e3ffde",
+        "#edf2f6",
+        null,
+        null
       ]
     }
   ],
@@ -215,6 +231,81 @@
           2
         ]
       }
+    },
+    {
+      "id": "p3_boug_0",
+      "pos": [
+        -0.7480000000000001,
+        2.2439999999999998,
+        0.728
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 3,
+      "op": "box"
+    },
+    {
+      "id": "p3_boug_1",
+      "pos": [
+        0.66,
+        2.2439999999999998,
+        0.6719999999999999
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 4,
+      "op": "box"
+    },
+    {
+      "id": "p3_boug_2",
+      "pos": [
+        -0.48400000000000004,
+        2.2439999999999998,
+        -0.6719999999999999
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 3,
+      "op": "box"
+    },
+    {
+      "id": "p3_boug_3",
+      "pos": [
+        0.7480000000000001,
+        2.2439999999999998,
+        -0.5599999999999999
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 4,
+      "op": "box"
+    },
+    {
+      "id": "p3_boug_4",
+      "pos": [
+        0.0,
+        2.2439999999999998,
+        0.504
+      ],
+      "size": [
+        0.34,
+        0.18,
+        0.28
+      ],
+      "mat": 3,
+      "op": "box"
     }
   ],
   "lod1": [

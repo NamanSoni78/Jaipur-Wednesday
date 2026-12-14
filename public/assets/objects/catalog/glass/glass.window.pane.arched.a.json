@@ -20,23 +20,25 @@
     {
       "tex": "glass/stained_jaali_b",
       "color": "#ffffff",
-      "roughness": 0.12,
+      "roughness": 0.08,
       "metalness": 0.05,
       "transparent": true,
-      "opacity": 0.72,
-      "side": "front"
+      "opacity": 0.76,
+      "side": "front",
+      "emissive": "#3a2410",
+      "emissiveIntensity": 0.32
     },
     {
       "tex": "glass/frame_sheesham_a",
-      "color": "#6e4226",
+      "color": "#f49b63",
       "roughness": 0.72,
       "metalness": 0.0
     },
     {
       "tex": "glass/frame_brass_ornate_a",
-      "color": "#c9a227",
-      "roughness": 0.32,
-      "metalness": 0.88
+      "color": "#e2b94c",
+      "roughness": 0.25,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -44,24 +46,24 @@
       "name": "sheesham_brown",
       "partColors": [
         null,
-        "#6e4226",
-        "#c9a227"
+        "#f49b63",
+        "#edc035"
       ]
     },
     {
       "name": "jaipur_pink",
       "partColors": [
         null,
-        "#d97b8f",
-        "#d4b040"
+        "#f499ac",
+        "#e6bf45"
       ]
     },
     {
       "name": "sandstone",
       "partColors": [
         null,
-        "#c6a47c",
-        "#b08e30"
+        "#cfab82",
+        "#e6b93f"
       ]
     },
     {
@@ -69,7 +71,7 @@
       "partColors": [
         null,
         "#ebe4d6",
-        "#c9a227"
+        "#edc035"
       ]
     }
   ],
@@ -206,6 +208,59 @@
       ],
       "seg": 8,
       "mat": 2
+    },
+    {
+      "op": "tube",
+      "path": [
+        [
+          -0.48,
+          0.86,
+          0
+        ],
+        [
+          -0.44,
+          1.05,
+          0
+        ],
+        [
+          -0.31,
+          1.22,
+          0
+        ],
+        [
+          -0.15,
+          1.33,
+          0
+        ],
+        [
+          0,
+          1.375,
+          0
+        ],
+        [
+          0.15,
+          1.33,
+          0
+        ],
+        [
+          0.31,
+          1.22,
+          0
+        ],
+        [
+          0.44,
+          1.05,
+          0
+        ],
+        [
+          0.48,
+          0.86,
+          0
+        ]
+      ],
+      "r": 0.025,
+      "seg": 8,
+      "mat": 1
     }
   ],
   "lod1": [

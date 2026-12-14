@@ -18,48 +18,64 @@
   "materials": [
     {
       "tex": "stairs_balconies/iron_forged_a",
-      "color": "#323840",
-      "roughness": 0.55,
-      "metalness": 0.72
+      "color": "#c2cad4",
+      "roughness": 0.46,
+      "metalness": 0.28
     },
     {
       "tex": "stairs_balconies/creeper_vine_cutout",
       "color": "#ffffff",
-      "roughness": 0.82,
+      "roughness": 0.72,
       "metalness": 0.0,
       "alphaTest": 0.5,
       "side": "double"
     },
     {
       "tex": "samples/steel_brush_a",
-      "color": "#dce0e4",
+      "color": "#e9f1fa",
       "roughness": 0.22,
-      "metalness": 0.94
+      "metalness": 0.42
+    },
+    {
+      "color": "#e84288",
+      "roughness": 0.72,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ff6ba6",
+      "roughness": 0.7,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "bougainvillea_magenta",
       "partColors": [
-        "#323840",
+        "#b8c0ca",
         "#ffffff",
-        "#dce0e4"
+        "#edf2f6",
+        null,
+        null
       ]
     },
     {
       "name": "orange_trumpet_vine",
       "partColors": [
-        "#323840",
-        "#f4c88c",
-        "#dce0e4"
+        "#b8c0ca",
+        "#ffe4c0",
+        "#edf2f6",
+        null,
+        null
       ]
     },
     {
       "name": "lush_green_moneyplant",
       "partColors": [
-        "#2d4a38",
-        "#cde6c8",
-        "#dce0e4"
+        "#b8c0ca",
+        "#e3ffde",
+        "#edf2f6",
+        null,
+        null
       ]
     }
   ],
@@ -186,7 +202,7 @@
       "mat": 1,
       "uv": {
         "scale": [
-          2,
+          4.5,
           1
         ]
       }
@@ -215,6 +231,188 @@
           2
         ]
       }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.03,
+        0.22
+      ],
+      "pos": [
+        -1.38,
+        0.015,
+        -1.08
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.22,
+        0.03,
+        0.22
+      ],
+      "pos": [
+        -1.38,
+        0.015,
+        1.08
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        1.35
+      ],
+      "pos": [
+        -1.18,
+        1.85,
+        0.96
+      ],
+      "rot": [
+        0,
+        35,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1.8
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.56,
+        1.35
+      ],
+      "pos": [
+        1.18,
+        1.85,
+        0.96
+      ],
+      "rot": [
+        0,
+        -35,
+        0
+      ],
+      "mat": 1,
+      "uv": {
+        "scale": [
+          1,
+          1.8
+        ]
+      }
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.085
+      ],
+      "pos": [
+        -1.05,
+        2.46,
+        1.08
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.07
+      ],
+      "pos": [
+        -0.94,
+        2.38,
+        1.12
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.08
+      ],
+      "pos": [
+        -0.22,
+        2.48,
+        1.1
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.068
+      ],
+      "pos": [
+        -0.1,
+        2.4,
+        1.13
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.085
+      ],
+      "pos": [
+        0.76,
+        2.46,
+        1.08
+      ],
+      "seg": 5,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.07
+      ],
+      "pos": [
+        0.88,
+        2.38,
+        1.12
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.075
+      ],
+      "pos": [
+        -1.34,
+        2.02,
+        1.06
+      ],
+      "seg": 5,
+      "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.075
+      ],
+      "pos": [
+        1.34,
+        1.94,
+        1.06
+      ],
+      "seg": 5,
+      "mat": 3
     }
   ],
   "lod1": [
@@ -433,5 +631,6 @@
       0.0
     ]
   },
-  "notes": "Ref: Iconic Jaipur garden & café steel-wire pergola covered in magenta bougainvillea vine drapes (crossover with W6 creepers)."
+  "notes": "Ref: Iconic Jaipur garden & caf\u00e9 steel-wire pergola covered in magenta bougainvillea vine drapes (crossover with W6 creepers).",
+  "class": "detail"
 }

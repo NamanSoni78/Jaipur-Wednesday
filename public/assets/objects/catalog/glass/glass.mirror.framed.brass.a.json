@@ -20,14 +20,14 @@
     {
       "tex": "glass/mirror_silver_a",
       "color": "#e6eff4",
-      "roughness": 0.05,
-      "metalness": 0.95
+      "roughness": 0.06,
+      "metalness": 0.42
     },
     {
       "tex": "glass/frame_brass_ornate_a",
-      "color": "#c9a227",
-      "roughness": 0.3,
-      "metalness": 0.88
+      "color": "#e2b94c",
+      "roughness": 0.25,
+      "metalness": 0.42
     }
   ],
   "variants": [
@@ -35,21 +35,21 @@
       "name": "antique_brass",
       "partColors": [
         null,
-        "#c9a227"
+        "#edc035"
       ]
     },
     {
       "name": "aged_copper",
       "partColors": [
         null,
-        "#b56c48"
+        "#ffa87c"
       ]
     },
     {
       "name": "oxidized_bronze",
       "partColors": [
         null,
-        "#6e5c3e"
+        "#debd87"
       ]
     }
   ],
@@ -150,6 +150,51 @@
         0.012
       ],
       "mat": 0
+    },
+    {
+      "id": "p3_mir_top",
+      "pos": [
+        0,
+        0.9025,
+        0
+      ],
+      "size": [
+        0.559,
+        0.045,
+        0.046000000000000006
+      ],
+      "mat": 1,
+      "op": "box"
+    },
+    {
+      "id": "p3_mir_bot",
+      "pos": [
+        0,
+        0.0475,
+        0
+      ],
+      "size": [
+        0.559,
+        0.045,
+        0.046000000000000006
+      ],
+      "mat": 1,
+      "op": "box"
+    },
+    {
+      "id": "p3_mir_crest",
+      "pos": [
+        0,
+        0.912,
+        0
+      ],
+      "mat": 1,
+      "op": "box",
+      "size": [
+        0.234,
+        0.055,
+        0.046
+      ]
     }
   ],
   "lod1": [
