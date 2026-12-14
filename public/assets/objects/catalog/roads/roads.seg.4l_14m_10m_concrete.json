@@ -1,0 +1,289 @@
+{
+  "id": "roads.seg.4l_14m_10m_concrete",
+  "label": "4-Lane 14m x 10m CC Concrete Arterial",
+  "category": "roads",
+  "tags": [
+    "road",
+    "seg",
+    "concrete",
+    "cc-road",
+    "4-lane",
+    "arterial",
+    "jaipur"
+  ],
+  "bbox": [
+    15.3,
+    0.42,
+    10.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/concrete_road_a",
+      "color": "#d8d3c8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/kerb_bw_a",
+      "color": "#ded9ce",
+      "roughness": 0.88,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8e3d6",
+      "roughness": 0.78,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c8c2b6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_cc",
+      "partColors": [
+        "#d8d3c8",
+        "#ded9ce",
+        "#e8e3d6",
+        "#c8c2b6"
+      ]
+    },
+    {
+      "name": "fresh_cc",
+      "partColors": [
+        "#e2ddd2",
+        "#e6e2d8",
+        "#f0ece0",
+        "#d0cac0"
+      ]
+    },
+    {
+      "name": "dusty_cc",
+      "partColors": [
+        "#d6cbb8",
+        "#d2c8b8",
+        "#ddd6c6",
+        "#c4b8a4"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        15.0,
+        0.12,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.26,
+        10.0
+      ],
+      "pos": [
+        -7.575,
+        0.13,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.42,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        -4.0,
+        0.124,
+        -3.75
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        -4.0,
+        0.124,
+        -1.25
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        -4.0,
+        0.124,
+        1.25
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        -4.0,
+        0.124,
+        3.75
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        15.0,
+        0.12,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        1.0,
+        0.42,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.21,
+        0.0
+      ],
+      "mat": 3,
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        15.0,
+        0.12,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          4,
+          3
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "north": [
+      0,
+      0.12,
+      -5.0
+    ],
+    "south": [
+      0,
+      0.12,
+      5.0
+    ]
+  },
+  "notes": "Part 4 W12 addition: Jaipur 4-lane CC concrete arterial with 0.12m raised slab, 0.26m B&W kerbs, and 0.42m center median."
+}

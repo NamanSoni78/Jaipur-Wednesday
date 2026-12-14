@@ -1,0 +1,254 @@
+{
+  "id": "roads.seg.2l_7m_10m_concrete",
+  "label": "2-Lane 7m x 10m CC Concrete Road",
+  "category": "roads",
+  "tags": [
+    "road",
+    "seg",
+    "concrete",
+    "cc-road",
+    "2-lane",
+    "jaipur"
+  ],
+  "bbox": [
+    7.3,
+    0.26,
+    10.0
+  ],
+  "materials": [
+    {
+      "tex": "roads/concrete_road_a",
+      "color": "#d8d3c8",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "tex": "roads/concrete_kerb_a",
+      "color": "#c8c2b6",
+      "roughness": 0.9,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8e3d6",
+      "roughness": 0.78,
+      "metalness": 0.0
+    }
+  ],
+  "variants": [
+    {
+      "name": "weathered_cc",
+      "partColors": [
+        "#d8d3c8",
+        "#c8c2b6",
+        "#e8e3d6"
+      ]
+    },
+    {
+      "name": "fresh_cc",
+      "partColors": [
+        "#e2ddd2",
+        "#d0cac0",
+        "#f0ece0"
+      ]
+    },
+    {
+      "name": "dusty_cc",
+      "partColors": [
+        "#d6cbb8",
+        "#c4b8a4",
+        "#ddd6c6"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "op": "box",
+      "size": [
+        7.0,
+        0.12,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "op": "box",
+      "size": [
+        0.15,
+        0.26,
+        10.0
+      ],
+      "pos": [
+        -3.575,
+        0.13,
+        0.0
+      ],
+      "mat": 1,
+      "mirror": "x",
+      "uv": {
+        "scale": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.124,
+        -3.75
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.124,
+        -1.25
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.124,
+        1.25
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        1.2
+      ],
+      "pos": [
+        0.0,
+        0.124,
+        3.75
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2
+    },
+    {
+      "op": "plane",
+      "size": [
+        0.12,
+        10.0
+      ],
+      "pos": [
+        -3.28,
+        0.124,
+        0.0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
+      "mat": 2,
+      "mirror": "x"
+    }
+  ],
+  "lod1": [
+    {
+      "op": "box",
+      "size": [
+        7.0,
+        0.12,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "lod2": [
+    {
+      "op": "box",
+      "size": [
+        7.0,
+        0.12,
+        10.0
+      ],
+      "pos": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "mat": 0,
+      "uv": {
+        "scale": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "anchors": {
+    "north": [
+      0,
+      0.12,
+      -5.0
+    ],
+    "south": [
+      0,
+      0.12,
+      5.0
+    ]
+  },
+  "notes": "Part 4 W12 addition: Jaipur brushed cement-concrete (CC) 2-lane road segment on raised 0.12m plinth with 0.26m kerbs."
+}

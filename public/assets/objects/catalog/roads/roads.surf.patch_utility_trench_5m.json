@@ -1,6 +1,6 @@
 {
   "id": "roads.surf.patch_utility_trench_5m",
-  "label": "Backfilled Utility Trench Tar Patch (0.9m × 5.0m)",
+  "label": "Backfilled Utility Trench Tar Patch (0.9m \u00d7 5.0m)",
   "category": "roads",
   "tags": [
     "roads",
@@ -10,18 +10,22 @@
     "exterior",
     "class:default"
   ],
-  "bbox": [1.04, 0.02, 5.14],
+  "bbox": [
+    1.04,
+    0.02,
+    5.14
+  ],
   "materials": [
     {
       "tex": "roads/asphalt_fresh_a",
-      "color": "#5c5a57",
-      "roughness": 0.9,
+      "color": "#bab6ae",
+      "roughness": 0.86,
       "metalness": 0.0
     },
     {
       "tex": "roads/asphalt_cracked_a",
-      "color": "#6e685e",
-      "roughness": 0.94,
+      "color": "#a8a298",
+      "roughness": 0.92,
       "metalness": 0.0
     }
   ],
@@ -58,40 +62,84 @@
   "parts": [
     {
       "op": "box",
-      "size": [0.9, 0.016, 5.0],
-      "pos": [0, 0.008, 0],
+      "size": [
+        0.9,
+        0.016,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
       "mat": 0,
       "uv": {
-        "scale": [1, 3]
+        "scale": [
+          1,
+          3
+        ]
       }
     },
     {
       "op": "plane",
-      "size": [1.04, 5.14],
-      "pos": [0, 0.004, 0],
-      "rot": [-90, 0, 0],
+      "size": [
+        1.04,
+        5.14
+      ],
+      "pos": [
+        0,
+        0.004,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
       "mat": 1
     }
   ],
   "lod1": [
     {
       "op": "box",
-      "size": [0.9, 0.016, 5.0],
-      "pos": [0, 0.008, 0],
+      "size": [
+        0.9,
+        0.016,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
       "mat": 0,
       "uv": {
-        "scale": [1, 3]
+        "scale": [
+          1,
+          3
+        ]
       }
     }
   ],
   "lod2": [
     {
       "op": "plane",
-      "size": [0.9, 5.0],
-      "pos": [0, 0.008, 0],
-      "rot": [-90, 0, 0],
+      "size": [
+        0.9,
+        5.0
+      ],
+      "pos": [
+        0,
+        0.008,
+        0
+      ],
+      "rot": [
+        -90,
+        0,
+        0
+      ],
       "mat": 0
     }
   ],
-  "notes": "Slightly proud (16mm) rectangular bituminous road repair patch (0.9m × 5.0m) with cracked perimeter seam."
+  "notes": "Slightly proud (16mm) rectangular bituminous road repair patch (0.9m \u00d7 5.0m) with cracked perimeter seam."
 }
