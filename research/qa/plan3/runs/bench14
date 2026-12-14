@@ -1,0 +1,10 @@
+
+> jaipur-wednesday@0.19.0 bench:wasm
+> node tools/qa/v021/bench.mjs
+
+c11_15 6641 placements 1455 recipes meshAndChunk median ms wall { js: 185.862, wasm: 17.026, speedup: 10.916 } CPU { js: 115.385, wasm: 9.999, speedup: 11.54 }
+c11_15 6641 placements 1455 recipes chunkOnly median ms wall { js: 12.455, wasm: 0.597, speedup: 20.863 } CPU { js: 6.914, wasm: 0.5, speedup: 13.828 }
+c11_9 17862 placements 262 recipes meshAndChunk median ms wall { js: 52.606, wasm: 3.342, speedup: 15.741 } CPU { js: 32.316, wasm: 3.158, speedup: 10.233 }
+c11_9 17862 placements 262 recipes chunkOnly median ms wall { js: 18.674, wasm: 2.697, speedup: 6.924 } CPU { js: 11.413, wasm: 1.145, speedup: 9.968 }
+c12_15 8471 placements 1338 recipes meshAndChunk median ms wall { js: 141.044, wasm: 11.427, speedup: 12.343 } CPU { js: 102.632, wasm: 9.88, speedup: 10.388 }
+c12_15 8471 placements 1338 recipes chunkOnly median ms wall { js: 12.594, wasm: 0.757, speedup: 16.637 } CPU { js: 8.968, wasm: 0.75, speedup: 11.957 }

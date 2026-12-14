@@ -28,6 +28,10 @@ export interface WorkerRecipeMeta {
 }
 
 export interface BakedRecipeGroup {
+  /** Optional worker bound on view distance from the centre of the tile. */
+  reach?: number;
+  /** bN = N+1, rdN = high bit plus N+1, other provenance = 0. */
+  sources?: Uint32Array;
   recipeId: string;
   count: number;
   /** 16 floats per instance (column-major Three.js Matrix4) */
@@ -53,7 +57,18 @@ export interface BakedChunkResult {
   layers: BakedLayerChunk[];
 }
 
+function sourceTag(p: Part2Placement) {
+  const src = p.src;
+  if (!src || typeof src !== "string") return 0;
+  const road = src.startsWith("rd");
+  if (!road && !src.startsWith("b")) return 0;
+  const part = src.slice(road ? 2 : 1);
+  const id = Number(part);
+  return /^[0-9]+$/.test(part) && id < 0x7fffffff ? id + 1 + (road ? 0x80000000 : 0) : 0;
+}
+
 const WORKER_SOURCE = /* js */ `
+const sourceTag = ${sourceTag.toString()};
 const DEG = Math.PI / 180;
 const QUADRANT_SPLIT_THRESHOLD = 3000;
 
@@ -154,8 +169,9 @@ function bakePartition(layer, quadrant, list, recipeMeta, transfer) {
       }
     }
 
-    transfer.push(matrices.buffer, colors.buffer);
-    groups.push({ recipeId, count, matrices, colors });
+    const sources = Uint32Array.from(rList, sourceTag);
+    transfer.push(matrices.buffer, colors.buffer, sources.buffer);
+    groups.push({ recipeId, count, matrices, colors, sources });
     totalInstances += count;
   }
 
@@ -232,6 +248,8 @@ self.onmessage = function(ev) {
 `;
 
 interface PendingJob {
+  worker: Worker;
+  retry: () => void;
   resolve: (r: BakedChunkResult) => void;
   reject: (err: unknown) => void;
 }
@@ -265,9 +283,20 @@ export class Part2BakePool {
               job.resolve(result);
             }
           };
-          w.onerror = (err) => {
-            console.warn("[part2Worker] worker error", err);
+          const fallback = () => {
+            const index = this.workers.indexOf(w);
+            if (index < 0) return;
+            this.workers.splice(index, 1);
+            this.rr = 0;
+            w.terminate();
+            for (const [id, job] of this.pending) {
+              if (job.worker !== w) continue;
+              this.pending.delete(id);
+              job.retry();
+            }
           };
+          w.onerror = fallback;
+          w.onmessageerror = fallback;
           this.workers.push(w);
         }
       } catch {
@@ -288,8 +317,16 @@ export class Part2BakePool {
     const worker = this.workers[this.rr];
     this.rr = (this.rr + 1) % this.workers.length;
     return new Promise<BakedChunkResult>((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
-      worker.postMessage({ id, key, placements, recipeMeta });
+      const retry = () => {
+        try { resolve(this.bakeSync(key, placements, recipeMeta)); }
+        catch (e) { reject(e); }
+      };
+      this.pending.set(id, { worker, resolve, reject, retry });
+      try { worker.postMessage({ id, key, placements, recipeMeta }); }
+      catch {
+        this.pending.delete(id);
+        retry();
+      }
     });
   }
 
@@ -390,7 +427,8 @@ export class Part2BakePool {
             colors[ci + 2] = 1;
           }
         }
-        groups.push({ recipeId, count, matrices, colors });
+        const sources = Uint32Array.from(rList, sourceTag);
+        groups.push({ recipeId, count, matrices, colors, sources });
         totalInstances += count;
       }
 
@@ -435,6 +473,7 @@ export class Part2BakePool {
   dispose(): void {
     for (const w of this.workers) w.terminate();
     this.workers.length = 0;
+    for (const job of this.pending.values()) job.reject(new Error("Worker closed"));
     this.pending.clear();
     if (this.blobUrl) URL.revokeObjectURL(this.blobUrl);
   }

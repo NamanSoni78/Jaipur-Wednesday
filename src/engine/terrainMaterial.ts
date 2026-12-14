@@ -1,0 +1,187 @@
+import { lightFieldGLSL, type NightField } from "./nightField";
+import * as THREE from "three";
+
+// Four-by-four 512px tiles in the V2 ground atlas. Compute gradients before
+// wrapping. Near the horizon blend toward the tile centre to avoid bleeding
+// into the empty atlas rows in coarse mip levels.
+const terrainCommon = `
+varying vec4 vTerrain;
+varying vec3 vLandUse;
+uniform highp sampler2D uRoadDistance;
+uniform vec2 uTerrainOrigin;
+uniform float uRoadsEnabled;
+uniform float uRain;
+
+float jwHash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * vec3(.1031,.11369,.13787));
+  p3 += dot(p3, p3.yzx + 19.19);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float jwNoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f*f*(3.0-2.0*f);
+  return mix(mix(jwHash(i),jwHash(i+vec2(1.,0.)),f.x),
+             mix(jwHash(i+vec2(0.,1.)),jwHash(i+vec2(1.)),f.x),f.y);
+}
+#ifdef JW_GROUND_TILES
+uniform highp sampler2DArray uGroundLayers;
+vec3 terrainTile(vec2 tile, vec2 q) {
+  return texture(uGroundLayers, vec3(q, tile.x+4.*tile.y)).rgb;
+}
+#elif defined(USE_MAP)
+vec3 terrainTile(vec2 tile, vec2 q) {
+  vec2 dx=dFdx(q), dy=dFdy(q);
+  float size=max(length(dx),length(dy));
+  float inset=clamp(0.004 + size * 0.6, 0.004, 0.46);
+  vec2 p=(tile + mix(vec2(inset),vec2(1.-inset),fract(q)))*0.25;
+  float rate=min(1.0,0.25/max(1.e-5,size));
+  return textureGrad(map, p, dx*(.25*rate), dy*(.25*rate)).rgb;
+}
+#else
+vec3 terrainTile(vec2 tile, vec2 q) { return vec3(.39,.34,.27); }
+#endif
+
+// Dressed Jaipur sandstone paving with staggered joints and occasional
+// replacement slabs. Fade the joint lines once smaller than a pixel.
+vec3 paving(vec2 p, vec3 aggregate, float detail) {
+  vec2 tile=mat2(.959,.283,-.283,.959)*p/vec2(.76,.42);
+  tile.x+=mod(floor(tile.y),2.)*.5;
+  float grain=jwHash(floor(tile));
+  vec2 dist=abs(fract(tile)-.5);
+  vec2 footprint=max(fwidth(tile),vec2(.001));
+  vec2 rim=smoothstep(vec2(.481)-footprint*.42,vec2(.495)+footprint*.42,dist);
+  float joint=max(rim.x,rim.y)*(1.-smoothstep(.08,.65,max(footprint.x,footprint.y)));
+  vec3 stone=mix(vec3(.26,.258,.241),vec3(.395,.306,.239),grain*detail);
+  return stone*(.78+aggregate*.62)*(1.-joint*.34);
+}
+`;
+
+const terrainColor = `
+vec2 world=vTerrain.xz;
+float viewM=length(vViewPosition);
+float nearField=1.-smoothstep(26.,85.,viewM);
+float slope=1.-clamp(vTerrain.w,0.,1.);
+float broad=jwNoise(world*.022);
+float medium=jwNoise(world*.174+vec2(9.77,-23.2));
+float grit=jwNoise(world*2.18);
+float cover=clamp(.59*broad+.32*medium+.09*grit,0.,1.);
+mat2 turn=mat2(.8137,.5812,-.5812,.8137);
+vec3 gritColor=terrainTile(vec2(0.,1.),turn*world*.16);
+vec3 hardpack=terrainTile(vec2(2.,0.),world*.23);
+vec3 loam=terrainTile(vec2(1.,0.),turn*world*.087);
+vec3 grass=terrainTile(vec2(3.,0.),world*.132);
+vec3 leaves=terrainTile(vec2(1.,1.),turn*world*.24);
+
+float roadMetres=(texture2D(uRoadDistance,(world-uTerrainOrigin)/400.).r*255.-128.)*.03125;
+float asphalt=smoothstep(-.28,.06,roadMetres)*uRoadsEnabled;
+float shoulder=smoothstep(-3.5+.85*medium,-.52,roadMetres)*uRoadsEnabled;
+float outcrop=smoothstep(83.,164.,vTerrain.y);
+float scree=smoothstep(.027,.16,slope + .048*(medium-.5)+outcrop*(.025+.14*(broad-.5)));
+float grove=vLandUse.y*(1.-scree);
+float urban=clamp(vLandUse.x*.87+shoulder,0.,1.)*(1.-scree);
+float meadow=smoothstep(.29,.63,cover + grove*.18 - urban*.23 - vLandUse.z*.22 - outcrop*.075);
+vec3 dry=loam*vec3(.82,.93,1.04);
+vec3 scrub=grass*mix(vec3(.49,.71,.51),vec3(.86,1.14,.72),medium);
+vec3 field=mix(dry,scrub,meadow);
+field=mix(field,leaves*vec3(.66,.95,.76),grove*(.22+.46*medium));
+float strata=sin(vTerrain.y*1.8 + broad*7. + medium*2.6);
+vec3 quartzite=mix(gritColor*.76,hardpack*.74,.48+.39*strata)*vec3(1.,.982,.967);
+vec3 terrain=mix(field,quartzite,scree);
+vec3 worn=mix(hardpack,gritColor,.44)*vec3(.71,.79,.84);
+vec3 paved=paving(world,gritColor,nearField);
+vec3 urbanGround=mix(worn,paved,smoothstep(.32,.62,cover+.19*shoulder));
+terrain=mix(terrain,urbanGround,urban);
+terrain=mix(terrain,mix(gritColor*vec3(.61,.69,.76),paved,urban*.85),shoulder);
+terrain*=.87 + .16*broad + .07*grit*nearField;
+terrain*=1.-.26*shoulder*smoothstep(-.65,-.06,roadMetres);
+// Continue the street aggregate in world space through joints and bends.
+float aggregate=fract(52.982*fract(dot(floor(world*35.),vec2(.06711056,.00583715))))-.5;
+float wear=.88+.17*medium+.09*broad+.21*(grit-.5)*nearField;
+vec3 tar=vec3(.054,.059,.064)*(wear+.24*aggregate*(1.-smoothstep(9.,56.,viewM))+.32*(gritColor.r-.3));
+terrain=mix(terrain,tar,asphalt);
+float damp=clamp(uRain*(.48+medium*.72+asphalt*.3),0.,1.);
+diffuseColor.rgb*=terrain*(1.-.28*damp);
+`;
+
+export function terrainMaterial(
+  prototype: THREE.MeshStandardMaterial,
+  origin: THREE.Vector2,
+  distance: THREE.DataTexture,
+  rain: THREE.IUniform<number>,
+  roads: THREE.IUniform<number>,
+  night: NightField,
+  groundLayers?: THREE.CompressedArrayTexture,
+) {
+  const material = prototype.clone();
+  if (groundLayers) material.defines = { ...material.defines, JW_GROUND_TILES: 1 };
+  material.customProgramCacheKey = () => (groundLayers ? "jw-ground-array-v1" : "jw-ground-splat-v1");
+  material.onBeforeCompile = (shader) => {
+    night.bind(shader.uniforms);
+    if (groundLayers) shader.uniforms.uGroundLayers = { value: groundLayers };
+    shader.uniforms.uTerrainOrigin = { value: origin };
+    shader.uniforms.uRoadDistance = { value: distance };
+    shader.uniforms.uRain = rain;
+    shader.uniforms.uRoadsEnabled = roads;
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+varying vec4 vTerrain;
+varying vec3 vLandUse;`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+vTerrain = vec4(position, normal.y);
+vec2 tile=floor(uv*4.);
+float city=float(tile.x==2. && tile.y==0.);
+float forest=float(tile.x==1. && tile.y==1.);
+float shore=float(tile.x==1. && tile.y==0.);
+#ifdef USE_COLOR
+  // The terrain worker smooths land-use tints across zone borders.
+  float blueRatio=color.b/max(.01,color.g);
+  float redRatio=color.r/max(.01,color.g);
+  city=mix(city,smoothstep(.745,.938,blueRatio)*smoothstep(.85,1.01,redRatio),.73);
+  forest=mix(forest,1.-smoothstep(.66,.95,redRatio),.79);
+#endif
+vLandUse=vec3(city,forest,shore);`,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <map_pars_fragment>",
+        `#include <map_pars_fragment>
+${terrainCommon}
+${lightFieldGLSL}`,
+      )
+      .replace("#include <map_fragment>", terrainColor)
+      .replace("#include <color_fragment>", "")
+      .replace(
+        "#include <emissivemap_fragment>",
+        `#include <emissivemap_fragment>
+totalEmissiveRadiance += diffuseColor.rgb * poolAt(vTerrain.xyz, normal * mat3(viewMatrix));`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+roughnessFactor = mix(.94-.13*asphalt, .47-.19*asphalt, damp);`,
+      )
+      .replace(
+        "#include <normal_fragment_maps>",
+        `
+#ifdef USE_NORMALMAP_TANGENTSPACE
+  // Surface detail follows the same world axes at all three stream rings.
+  vec2 u = world * .235;
+  vec2 uDx = dFdx(u), uDy = dFdy(u);
+#ifdef JW_GROUND_TILES
+  vec3 micro = textureGrad(normalMap,u,uDx,uDy).xyz*2.-1.;
+#else
+  vec2 packedUV = (vec2(2.,0.)+.015+.97*fract(u))*.25;
+  vec3 micro = textureGrad(normalMap,packedUV,uDx*.25,uDy*.25).xyz*2.-1.;
+#endif
+  vec3 delta = mat3(viewMatrix)*vec3(micro.x,0.,-micro.y);
+  normal = normalize(normal+delta*(.055+.14*scree+.04*grit)*nearField);
+#endif`,
+      );
+  };
+  return material;
+}

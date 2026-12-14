@@ -34,6 +34,8 @@ import type {
 } from "./types";
 import type { MaterialLibrary } from "./materials";
 import type { WaterSystem } from "./water";
+import type { PackedCity } from "../game/objects/packedCity";
+import type { TerrainSystem } from "./terrain";
 import type { Heightfield } from "./heightfield";
 import { resolveUrl } from "./manifest";
 import {
@@ -47,12 +49,10 @@ import {
 const R1_MAX_M = 580;
 const R2_MAX_M = 1250;
 const R1_MIN_M = 290; // guarantees camera's own chunk (center <= 283 m) is always R1
-/** adaptive upload thresholds (W13): 0 uploads on heavy frames with a small
- * backlog; W16/PERF-A: fast-frame backlog drains are additionally bounded by
+/** Adaptive upload thresholds: fast-frame backlog drains are additionally bounded by
  * the hard wall-clock budget below, not by a fixed chunk count */
 const UPLOAD_BACKLOG_THRESHOLD = 6;
 const FAST_FRAME_MS = 12;
-const SLOW_FRAME_MS = 24;
 const BUILD_SAMPLE_WINDOW = 64;
 /** chunk-center distance past R3 before we tear a chunk down */
 const DISPOSE_MARGIN_M = 150;
@@ -194,6 +194,10 @@ export class ChunkStreamer {
   private readonly inFlight = new Map<number, ChunkRec>(); // key -> rec
   private readonly uploadQueue: WorkerDone[] = [];
   private pendingList: ChunkRec[] = [];
+  // Old chunks stay resident until their replacements are ready to draw.
+  private readonly predecessors = new Map<THREE.Group, THREE.Group>();
+  private idleHandle: ReturnType<typeof setTimeout> | undefined;
+  private slowFrame = false;
   private readonly proto = buildPropPrototypes();
 
   /** P2 (PART2-WORLD-SPEC §9): handmade-world runtime. No zones → no-ops. */
@@ -244,7 +248,9 @@ export class ChunkStreamer {
     layers: LayerToggles,
     renderDistanceM: number,
     cb: StreamerCallbacks,
+    private readonly terrain: TerrainSystem,
     part2Quality?: Partial<Part2QualityConfig>,
+    packed?: PackedCity,
   ) {
     this.scene = scene;
     this.manifest = manifest;
@@ -252,6 +258,7 @@ export class ChunkStreamer {
     this.water = water;
     this.cb = cb;
     this.layers = { ...layers };
+    this.terrain.roads.value = Number(layers.roads);
     this.gridN = manifest.gridN;
     this.chunkSizeM = manifest.chunkSizeM;
     this.halfSizeM = manifest.sizeM / 2;
@@ -295,7 +302,7 @@ export class ChunkStreamer {
 
     // P2 (SPEC §9): init() fetches /world/part2/zones.json once — an absent
     // index resolves immediately (zero behavior change when no zones exist).
-    this.part2 = new Part2Loader((layer) => this.layerVisible(layer), part2Quality);
+    this.part2 = new Part2Loader((layer) => this.layerVisible(layer), part2Quality, packed, terrain);
     void this.part2
       .init()
       .catch(() => undefined)
@@ -340,8 +347,7 @@ export class ChunkStreamer {
 
   /**
    * Adaptive frame-time-aware geometry upload drain (W13, hardened W16/PERF-A):
-   * - lastFrameMs > 24 ms and queue <= 6 -> 0 uploads (avoid stacking a hitch)
-   * - otherwise at least 1 upload per frame (safety valve prevents starvation)
+   * - keep draining even when every frame exceeds 24 ms (iGPU, software GL)
    * - W16: beyond the first upload, the drain is bounded by a hard wall-clock
    *   budget (UPLOAD_TIME_BUDGET_MS) plus a per-frame cap instead of a fixed
    *   chunk count, so a burst of worker completions can never stack enough
@@ -350,40 +356,74 @@ export class ChunkStreamer {
    * Stale/disposed queue entries are skipped without consuming upload budget.
    */
   processUploads(lastFrameMs = 16.6): number {
+    this.slowFrame = lastFrameMs > 40;
+    const uploaded = this.drain(lastFrameMs, UPLOAD_TIME_BUDGET_MS);
+    this.schedulePreparation();
+    return uploaded;
+  }
+
+  // BatchedMesh assembly is CPU work. While the GPU is busy with a long
+  // frame, keep preparing nearby chunks in short, cancellable tasks. The
+  // renderer remains the sole owner of actual WebGL uploads at draw time.
+  private schedulePreparation() {
+    if (this.disposed || this.idleHandle !== undefined || !this.slowFrame || this.speedMps >= 5) return;
+    if (!this.uploadQueue.length && !this.part2.debug.uploadQueueDepth && !this.terrain.pending) return;
+    this.idleHandle = setTimeout(this.prepareBetweenFrames, 12);
+  }
+
+  private readonly prepareBetweenFrames = () => {
+    this.idleHandle = undefined;
+    if (this.disposed || !this.slowFrame || this.speedMps >= 5) return;
+    this.drain(0, 3);
+    this.schedulePreparation();
+  };
+
+  private drain(lastFrameMs: number, budget: number) {
     const start = performance.now();
     const depth = this.uploadQueue.length;
+    // A long frame coincident with streaming, independently of the cause.
+    if (lastFrameMs > 100 && (depth || this.part2.debug.uploadQueueDepth || this.part2.debug.pendingBuilds)) {
+      this.streamHitches++;
+    }
     let uploaded = 0;
     if (depth > 0) {
       let allowed = 1; // W13 safety valve: exactly one upload
-      if (lastFrameMs > SLOW_FRAME_MS && depth <= UPLOAD_BACKLOG_THRESHOLD) {
-        allowed = 0; // heavy frame + small backlog: add no upload cost at all
-      } else if (lastFrameMs < FAST_FRAME_MS && depth > UPLOAD_BACKLOG_THRESHOLD) {
+      if (lastFrameMs < FAST_FRAME_MS && depth > UPLOAD_BACKLOG_THRESHOLD) {
         allowed = MAX_UPLOADS_PER_FRAME; // fast frame + backlog: drain within budget
       }
       while (uploaded < allowed && this.uploadQueue.length > 0) {
-        if (uploaded > 0 && performance.now() - start > UPLOAD_TIME_BUDGET_MS) break;
+        if (uploaded > 0 && performance.now() - start > budget) break;
         const data = this.uploadQueue.shift();
         if (!data) break;
         const rec = this.chunks.get(this.key(data.i, data.j));
         if (!rec || rec.status === "disposed") continue;
         const group = this.buildGroup(data);
-        if (rec.group) this.disposeGroup(rec.group);
+        if (rec.group) {
+          if (group && group.userData.handmade) {
+            group.visible = false;
+            this.predecessors.set(group, rec.group);
+          } else {
+            this.disposeGroup(rec.group);
+          }
+        }
         rec.group = group;
         rec.builtRing = data.ring;
         if (group) this.scene.add(group);
         rec.status = "ready";
+        if (!group?.userData.handmade) this.noteInitialProgress(rec.key);
         if (data.ring === 1) this.ring1Dirty = true;
         uploaded++;
       }
-      if (uploaded > 1) this.streamHitches++;
     }
     // W31: drain Part-2 BatchedMesh uploads inside the SAME 5 ms wall-clock budget
+    if (this.terrain.pending && performance.now() - start < budget * .8) this.terrain.prepare();
     const spent = performance.now() - start;
-    const p2Budget = Math.max(0, UPLOAD_TIME_BUDGET_MS - spent);
+    const p2Budget = Math.max(0, budget - spent);
     if (p2Budget > 0.3) {
       const p2Attached = this.part2.processUploads(p2Budget, this.prevCamPos.x, this.prevCamPos.z);
       if (p2Attached > 0) this.ring1Dirty = true;
     }
+    this.dispatch();
     return uploaded;
   }
 
@@ -421,7 +461,14 @@ export class ChunkStreamer {
     this.r1M = r1;
     this.r2M = r2;
     this.r3M = r3;
+    this.terrain.setDistance(r3);
     this.disposeM = this.r3M + DISPOSE_MARGIN_M;
+  }
+
+  // Start promotions 80 metres before a pruned group could become visible.
+  // Re-evaluate the bound if the user shrinks the preset or view distance.
+  private innerLimit(ring: ChunkRing) {
+    return ring === 1 ? 0 : Math.max(0, (ring === 2 ? this.r1M : this.r2M) - 80);
   }
 
   setRenderDistance(d: number): void {
@@ -444,10 +491,13 @@ export class ChunkStreamer {
 
   setLayers(layers: LayerToggles): void {
     this.layers = { ...layers };
+    this.terrain.roads.value = Number(layers.roads);
     for (const rec of this.chunks.values()) {
       if (rec.group) this.applyLayerVisibility(rec.group);
     }
   }
+
+  get deliveryStats() { return this.part2.debug; }
 
   getStats(): StreamerStats {
     let r1 = 0;
@@ -481,7 +531,7 @@ export class ChunkStreamer {
       r3,
       inFlight,
       queued,
-      uploadQueueDepth: this.uploadQueue.length,
+      uploadQueueDepth: this.uploadQueue.length + this.terrain.pending,
       maxUploadQueueDepth: this.maxUploadQueueDepth,
       streamHitches: this.streamHitches,
       workerBuildAvgMs,
@@ -523,7 +573,7 @@ export class ChunkStreamer {
 
   /** safety valve: engine may force the initial set complete (watchdog) */
   forceInitialComplete(): void {
-    if (this.initialPending && this.initialPending.size > 0) {
+    if (!this.initialFired) {
       this.initialPending = null;
       this.fireInitialComplete();
     }
@@ -532,6 +582,7 @@ export class ChunkStreamer {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    if (this.idleHandle !== undefined) clearTimeout(this.idleHandle);
     for (const rec of this.chunks.values()) {
       if (rec.group) this.disposeGroup(rec.group);
       rec.status = "disposed";
@@ -670,12 +721,14 @@ export class ChunkStreamer {
             rec.group = null;
             rec.prefetchUntilS = prefetched ? nowS + PREFETCH_HOLD_S : 0;
             pending.push(rec);
-          } else if (wantFinal < rec.builtRing) {
+          } else if (wantFinal < rec.builtRing || (
+            rec.builtRing && rec.group?.userData.innerLimit > this.innerLimit(rec.builtRing)
+          )) {
             // camera (or its predicted position) came closer: rebuild at
             // higher detail, keep old group visible until the new one lands
             // (no holes)
             rec.status = "wanted";
-            rec.wantedRing = wantFinal;
+            rec.wantedRing = Math.min(wantFinal, rec.builtRing) as ChunkRing;
             rec.prefetchUntilS = prefetched ? nowS + PREFETCH_HOLD_S : 0;
             pending.push(rec);
           }
@@ -749,8 +802,11 @@ export class ChunkStreamer {
   private dispatch(): void {
     // P2: hold dispatch only until the part2 zone index settles (≤ 4 s
     // timeout inside Part2Loader.init) — after that, streaming always runs
-    if (!this.part2Settled) return;
-    while (this.inFlight.size < this.maxInFlight && this.pendingList.length > 0) {
+    if (this.disposed || !this.part2Settled) return;
+    // Backpressure across both workers, including any ongoing page decodes.
+    // An ultra spawn should never enqueue the entire disk at once.
+    const available = 16 - this.uploadQueue.length - this.part2.debug.pendingBuilds - this.part2.debug.uploadQueueDepth;
+    while (this.inFlight.size < Math.min(this.maxInFlight, available) && this.pendingList.length > 0) {
       const rec = this.pendingList.shift();
       if (!rec) return;
       if (rec.status !== "queued") continue; // stale entry
@@ -789,7 +845,8 @@ export class ChunkStreamer {
     if (this.uploadQueue.length > this.maxUploadQueueDepth) {
       this.maxUploadQueueDepth = this.uploadQueue.length;
     }
-    this.noteInitialProgress(key);
+    this.dispatch();
+    this.schedulePreparation();
   }
 
   private noteInitialProgress(key: number): void {
@@ -880,7 +937,10 @@ export class ChunkStreamer {
     group.userData.chunk = true;
 
     const ground = this.makeMesh(d.ground, this.materials.ground, "ground", false, true);
-    if (ground) group.add(ground);
+    if (ground) {
+      this.terrain.register(group, ground, d.i, d.j, d.ring);
+      group.add(ground);
+    }
 
     // buildings + roofs share the "buildings" layer toggle
     const buildings = sup?.buildings
@@ -896,6 +956,7 @@ export class ChunkStreamer {
     const roofs = sup?.buildings
       ? null
       : this.makeMesh(d.roofs, this.materials.roofs, "buildings", castShadows, true);
+    if (buildings || roofs) this.materials.useLegacy("buildings");
     if (roofs) {
       roofs.userData.layerKey = "roofs";
       group.add(roofs);
@@ -904,12 +965,16 @@ export class ChunkStreamer {
     const roads = sup?.roads
       ? null
       : this.makeMesh(d.roads, this.materials.roads, "roads", false, true);
-    if (roads) group.add(roads);
+    if (roads) {
+      this.materials.useLegacy("roads");
+      group.add(roads);
+    }
 
     if (d.water) {
       const waterGeo = this.toGeometry(d.water);
       if (waterGeo) {
         const waterMesh = new THREE.Mesh(waterGeo, this.water.material);
+        this.water.probe.observe(waterMesh);
         waterMesh.userData.layer = "water";
         waterMesh.receiveShadow = false;
         waterMesh.visible = this.layers.water;
@@ -1034,28 +1099,52 @@ export class ChunkStreamer {
           );
     if (chhatri) group.add(chhatri);
 
-    // P2: handmade placements — one InstancedMesh per (recipe × variant ×
-    // material part), attached as DIRECT children so disposeGroup() frees
-    // their instance buffers while the shared cached geometries survive.
-    // Resolves as a microtask when prefetched, after the fetch otherwise
-    // (progressive zone load); a chunk streamed out mid-fetch attaches nothing.
-    if (sup || this.part2.hasContentFor(d.i, d.j)) void this.part2.attachChunkGroup(group, d.i, d.j, d.ring);
-
-    if (group.children.length === 0) return null;
+    // Signal readiness only after the last handmade bucket has landed,
+    // including during a ring upgrade. Do not punch a hole at the border.
+    if (sup || this.part2.hasContentFor(d.i, d.j)) {
+      group.userData.handmade = true;
+      const key = this.key(d.i, d.j);
+      const done = () => {
+        if (this.disposed || !group.parent) return;
+        const previous = this.predecessors.get(group);
+        if (previous) {
+          this.predecessors.delete(group);
+          this.disposeGroup(previous);
+          group.visible = true;
+        }
+        this.noteInitialProgress(key);
+      };
+      const minimum = this.innerLimit(d.ring);
+      group.userData.innerLimit = minimum;
+      void this.part2.attachChunkGroup(group, d.i, d.j, d.ring, done, minimum).then(queued => {
+        if (!queued) done();
+        else this.schedulePreparation();
+      });
+    } else if (group.children.length === 0) return null;
     return group;
   }
 
   private applyLayerVisibility(group: THREE.Group): void {
     for (const child of group.children) {
       const layer = child.userData.layer as string | undefined;
-      if (layer) child.visible = this.layerVisible(layer);
+      if (layer) {
+        const on = this.layerVisible(layer);
+        if (child.userData.part2) child.userData.layerOn = on;
+        child.visible = on && child.userData.visibleCount !== 0;
+      }
     }
   }
 
   /** geometry disposal — shared prototype geometries are never disposed here
    *  (only InstancedMesh instance buffers via mesh.dispose()) */
   private disposeGroup(group: THREE.Group): void {
+    const previous = this.predecessors.get(group);
+    if (previous) {
+      this.predecessors.delete(group);
+      this.disposeGroup(previous);
+    }
     this.scene.remove(group);
+    this.terrain.unregister(group);
     this.part2.onGroupDisposed(group);
     for (const child of group.children) {
       const mesh = child as THREE.Mesh;

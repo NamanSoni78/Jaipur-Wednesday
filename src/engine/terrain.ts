@@ -1,0 +1,359 @@
+import type { NightField } from "./nightField";
+import * as THREE from "three";
+import { coverRoadJoints } from "./roadJoints";
+import { masonry } from "./masonry";
+import { GradeOverlay } from "./gradeOverlay";
+import type { Heightfield } from "./heightfield";
+import { terrainMaterial } from "./terrainMaterial";
+import type { BakedChunkResult } from "@/game/objects/part2Worker";
+import type { RenderRecipe } from "@/game/objects/packedCity";
+
+const SIDE = 400;
+const key = (i: number, j: number) => i * 32 + j;
+const EMPTY = new Float64Array(0);
+
+interface Tile {
+  i: number;
+  j: number;
+  origin: THREE.Vector2;
+  mask: THREE.DataTexture;
+  surface: THREE.Material;
+  edge: number;
+  spans: Float64Array;
+  fringe: Float64Array;
+  initialized: boolean;
+}
+
+function slabDimensions(r: RenderRecipe) {
+  if ("slab" in r) return r.slab;
+  if (!r.id.startsWith("roads.seg.")) return null;
+  const p = r.parts[0];
+  const size = p?.size;
+  if (!size || p.op !== "box") return null;
+  return [size[0], (p.pos?.[1] ?? 0) + size[1] * 0.5, size[2]];
+}
+
+// Use the same root whitelist as jw-bake. Balconies, signs, windows and
+// other intentionally raised props would otherwise dominate the report.
+function isRoot(r: RenderRecipe) {
+  return (
+    r.category === "vegetation" ||
+    r.category === "vehicles" ||
+    r.id.startsWith("lights.post.") ||
+    /^handmade_z\w+\.bldg\./.test(r.id)
+  );
+}
+
+function maskTexture() {
+  const m = new THREE.DataTexture(new Uint8Array(1), 1, 1, THREE.RedFormat);
+  m.minFilter = m.magFilter = THREE.LinearFilter;
+  m.needsUpdate = true;
+  return m;
+}
+
+/** One world-height texture and one road-distance tile per resident chunk.
+ * The silhouette uses a decimation of the real DEM outside the streaming
+ * radius. Tiles only own their distance map and a view of shared materials. */
+export class TerrainSystem {
+  private readonly stoneBox = new THREE.BoxGeometry();
+  private readonly plaster = new THREE.MeshStandardMaterial({ roughness: 0.91 });
+  readonly heights: THREE.DataTexture;
+  readonly rain = { value: 0 };
+  readonly roads = { value: 1 };
+  readonly overlay: GradeOverlay;
+  private readonly byGroup = new Map<THREE.Object3D, Tile>();
+  private readonly tiles = new Map<number, Tile>();
+  private readonly dirty = new Set<Tile>();
+  private readonly ranges: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
+  private readonly distance = { value: 800 };
+
+  constructor(
+    readonly field: Heightfield,
+    private readonly scene: THREE.Scene,
+    private readonly prototype: THREE.MeshStandardMaterial,
+    host: HTMLElement,
+    readonly night: NightField,
+    private readonly groundLayers?: THREE.CompressedArrayTexture,
+  ) {
+    this.overlay = new GradeOverlay(field, host);
+    this.plaster.onBeforeCompile = (shader) => {
+      shader.uniforms.uNight = { value: this.night.phase };
+      shader.vertexShader =
+        "varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize;\n" +
+        shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>
+        wallPos=(instanceMatrix*vec4(position,1.)).xyz;
+        wallSize=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz));
+        wallLocal=vec3(position.xy+.5,abs(normal.z));`,
+        );
+      shader.fragmentShader =
+        "uniform vec4 uNight; varying vec3 wallPos; varying vec3 wallLocal; varying vec2 wallSize;\n" +
+        shader.fragmentShader
+          .replace(
+            "#include <color_fragment>",
+            `#include <color_fragment>
+        vec2 bay=wallLocal.xy*max(vec2(1.),floor(wallSize/vec2(2.3,3.1)+.5));
+        vec2 q=abs(fract(bay)-.5);
+        float aa=clamp(length(fwidth(bay)),.003,.14);
+        float arch=max(q.x-.21,max(.5-fract(bay.y)-.26,length(vec2(q.x,max(fract(bay.y)-.57,0.)))-.21));
+        float opening=(1.-smoothstep(-aa,aa,arch))*wallLocal.z*step(.25,diffuseColor.r);
+        float trim=1.-smoothstep(.023,.023+aa,abs(arch-.035));
+        float band=smoothstep(.455-aa,.49,q.y);
+        float grain=fract(dot(floor(wallPos*7.),vec3(.103,.713,.371)));
+        diffuseColor.rgb*=.76+.09*grain+.14*wallLocal.y;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.47,.34),.55*max(trim*wallLocal.z,band));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.022,.032,.045),opening);
+        float occupied=fract(dot(floor(bay),vec2(.371,.613))+floor(wallPos.y*.01)*.43+wallSize.x*.719);
+        float grille=smoothstep(.009,.009+aa,q.x)*smoothstep(.009,.009+aa,q.y);`,
+          )
+          .replace(
+            "#include <emissivemap_fragment>",
+            `#include <emissivemap_fragment>
+        totalEmissiveRadiance+=vec3(.65,.37,.16)*opening*grille*uNight.x*uNight.w*smoothstep(.52,.7,occupied);`,
+          );
+    };
+    const grid = field.lattice();
+    this.heights = new THREE.DataTexture(grid, 1001, 1001, THREE.RedFormat, THREE.FloatType);
+    this.heights.name = "Jaipur · ground vertices";
+    this.heights.needsUpdate = true;
+
+    const n = 125;
+    const terrain = new THREE.PlaneGeometry(8000, 8000, n, n);
+    terrain.rotateX(-Math.PI * 0.5);
+    const vertex = terrain.getAttribute("position");
+    const colors = new Float32Array(vertex.count * 3);
+    const base = new THREE.Color(),
+      ridge = new THREE.Color(0x727b68),
+      city = new THREE.Color(0xb3a394);
+    for (let j = 0; j <= n; j++)
+      for (let i = 0; i <= n; i++) {
+        const idx = j * (n + 1) + i;
+        const value = grid[j * 8 * 1001 + i * 8];
+        vertex.setY(idx, value - 2);
+        const mountain = THREE.MathUtils.smoothstep(value, 78, 172);
+        base
+          .copy(city)
+          .lerp(ridge, mountain)
+          .toArray(colors, idx * 3);
+      }
+    terrain.computeVertexNormals();
+    terrain.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    const distant = new THREE.MeshBasicMaterial({ vertexColors: true, fog: true });
+    distant.onBeforeCompile = (shader) => {
+      shader.uniforms.uFarStart = this.distance;
+      shader.uniforms.uHillSky = { value: scene.fog?.color ?? new THREE.Color(0xadc3cf) };
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform float uFarStart; varying float vHill; varying float vSlope;",
+        )
+        .replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>
+float dist=distance(position.xz,cameraPosition.xz);
+vHill=smoothstep(max(130.,uFarStart-470.),uFarStart+1150.,dist);
+vSlope=clamp(dot(normal,normalize(vec3(-.45,1.,-.3))),0.,1.);
+transformed.y-=28.*(1.-smoothstep(max(35.,uFarStart-680.),max(85.,uFarStart-430.),dist));`,
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          "#include <common>",
+          "#include <common>\nuniform vec3 uHillSky; varying float vHill; varying float vSlope;",
+        )
+        .replace(
+          "#include <opaque_fragment>",
+          `outgoingLight = mix(outgoingLight * (.55+.52*vSlope) *
+          (0.09+.98*min(1.,dot(uHillSky,vec3(.41,1.18,.41)))),uHillSky,.16+.63*vHill);
+#include <opaque_fragment>`,
+        );
+    };
+    this.ranges = new THREE.Mesh(terrain, distant);
+    this.ranges.name = "Jaipur · outer Aravalli relief";
+    this.ranges.renderOrder = 2;
+    scene.add(this.ranges);
+  }
+
+  setDistance(value: number) {
+    this.distance.value = value;
+  }
+
+  register(group: THREE.Group, mesh: THREE.Mesh, i: number, j: number, ring: number) {
+    const origin = new THREE.Vector2(i * SIDE - 4000, j * SIDE - 4000);
+    const mask = maskTexture();
+    const surface = terrainMaterial(
+      this.prototype,
+      origin,
+      mask,
+      this.rain,
+      this.roads,
+      this.night,
+      this.groundLayers,
+    );
+    mesh.material = surface;
+    this.byGroup.set(group, {
+      i,
+      j,
+      origin,
+      mask,
+      surface,
+      edge: ring === 1 ? 768 : ring === 2 ? 256 : 128,
+      spans: EMPTY,
+      fringe: EMPTY,
+      initialized: false,
+    });
+  }
+
+  populate(
+    group: THREE.Object3D,
+    baked: BakedChunkResult,
+    recipes: ReadonlyMap<string, RenderRecipe>,
+    buildings = true,
+  ) {
+    const tile = this.byGroup.get(group);
+    if (!tile || tile.initialized) return;
+    if (tile.edge >= 256) {
+      const walls = masonry(baked, recipes, (x, z) => this.field.heightAt(x, z));
+      if (walls.length) {
+        const batch = new THREE.InstancedMesh(this.stoneBox, this.plaster, walls.length);
+        const matrix = new THREE.Matrix4(),
+          tint = new THREE.Color();
+        walls.forEach(({ x, y, z, c, s, w, h, d, stone }, i) => {
+          matrix.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
+          batch.setMatrixAt(i, matrix);
+          batch.setColorAt(i, tint.set(stone ? 0x85533d : 0xc58269));
+        });
+        batch.name = "Recessed masonry";
+        batch.visible = buildings;
+        batch.userData.layer = "buildings";
+        batch.castShadow = tile.edge === 768;
+        batch.receiveShadow = true;
+        group.add(batch);
+      }
+    }
+    const spans: number[] = [],
+      fringe: number[] = [],
+      roads: number[] = [],
+      roots: number[] = [];
+    for (const layer of baked.layers)
+      for (const entry of layer.groups) {
+        const recipe = recipes.get(entry.recipeId);
+        if (!recipe) continue;
+        const slab = slabDimensions(recipe);
+        if (!slab && !isRoot(recipe)) continue;
+        const m = entry.matrices;
+        for (let a = 0; a < m.length; a += 16) {
+          const x = m[a + 12],
+            y = m[a + 13],
+            z = m[a + 14];
+          if (!slab) {
+            roots.push(x, y, z, 0, 0, 0, 0);
+            continue;
+          }
+          const sx = Math.hypot(m[a], m[a + 2]),
+            sz = Math.hypot(m[a + 8], m[a + 10]);
+          if (!sx || !sz) continue;
+          const width = slab[0] * sx,
+            depth = slab[2] * sz;
+          const c = m[a] / sx,
+            s = -m[a + 2] / sx;
+          roads.push(x, y, z, (Math.atan2(s, c) * 180) / Math.PI, width, slab[1] * m[a + 5], depth);
+          // A genuine raised deck must neither paint asphalt on the valley
+          // floor nor be pulled down by the road vertex shader.
+          if (Math.abs(y - this.field.heightAt(x, z)) > 1.25) continue;
+          spans.push(x, z, c, s, width, depth);
+          const dx = x - tile.origin.x,
+            dz = z - tile.origin.y;
+          if (Math.min(dx, dz, SIDE - dx, SIDE - dz) < 0.5 * (width + depth) + 18)
+            fringe.push(x, z, c, s, width, depth);
+        }
+      }
+    this.overlay.add(group, { roads: Float64Array.from(roads), roots: Float64Array.from(roots) });
+    tile.spans = Float64Array.from(spans);
+    tile.fringe = Float64Array.from(fringe);
+    tile.initialized = true;
+    this.tiles.set(key(tile.i, tile.j), tile);
+    this.invalidate(tile);
+  }
+
+  private invalidate(tile: Tile) {
+    if (tile.fringe.length === 0) {
+      if (this.tiles.get(key(tile.i, tile.j)) === tile) this.dirty.add(tile);
+      return;
+    }
+    for (let i = tile.i - 1; i <= tile.i + 1; i++)
+      for (let j = tile.j - 1; j <= tile.j + 1; j++) {
+        const t = this.tiles.get(key(i, j));
+        if (t) this.dirty.add(t);
+      }
+  }
+
+  get pending() {
+    return this.dirty.size;
+  }
+
+  /** Stamp one tile per preparation slice. Neighbour fringe records avoid
+   * cutting a long or rotated road at a chunk boundary. */
+  prepare() {
+    const tile = this.dirty.values().next().value as Tile | undefined;
+    if (!tile) return;
+    this.dirty.delete(tile);
+    const lists = [tile.spans];
+    let length = tile.spans.length;
+    for (let i = tile.i - 1; i <= tile.i + 1; i++)
+      for (let j = tile.j - 1; j <= tile.j + 1; j++) {
+        const t = this.tiles.get(key(i, j));
+        if (t && t !== tile && t.fringe.length) {
+          lists.push(t.fringe);
+          length += t.fringe.length;
+        }
+      }
+    const boxes = lists.length === 1 ? tile.spans : new Float64Array(length);
+    if (lists.length > 1) {
+      let k = 0;
+      for (const list of lists) {
+        boxes.set(list, k);
+        k += list.length;
+      }
+    }
+    const n = tile.edge;
+    if (length === 0 && tile.mask.image.width === 1) return;
+    const data = this.field.roadMask(tile.origin.x, tile.origin.y, n, coverRoadJoints(boxes));
+    if (tile.mask.image.width !== n) tile.mask.dispose();
+    tile.mask.image = { width: n, height: n, data };
+    tile.mask.needsUpdate = true;
+  }
+
+  unregister(group: THREE.Group) {
+    const tile = this.byGroup.get(group);
+    if (!tile) return;
+    const id = key(tile.i, tile.j);
+    if (this.tiles.get(id) === tile) {
+      this.tiles.delete(id);
+      this.invalidate(tile);
+    }
+    this.dirty.delete(tile);
+    this.byGroup.delete(group);
+    this.overlay.remove(group);
+    this.night.version++;
+    tile.mask.dispose();
+    tile.surface.dispose();
+  }
+
+  dispose() {
+    for (const tile of this.byGroup.values()) {
+      tile.mask.dispose();
+      tile.surface.dispose();
+    }
+    this.tiles.clear();
+    this.dirty.clear();
+    this.byGroup.clear();
+    this.ranges.removeFromParent();
+    this.ranges.geometry.dispose();
+    this.ranges.material.dispose();
+    this.stoneBox.dispose();
+    this.plaster.dispose();
+    this.heights.dispose();
+    this.overlay.dispose();
+  }
+}

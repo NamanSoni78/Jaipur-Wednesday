@@ -8,6 +8,8 @@
 import * as THREE from "three";
 import type { AtlasManifest } from "./types";
 import { resolveUrl } from "./manifest";
+import { bc7Levels } from "@/wasm/texture";
+import { loadKernel, requestAsset, type Delivery, type TileSchedule } from "@/wasm/runtime";
 
 export interface MaterialLibrary {
   buildings: THREE.MeshStandardMaterial;
@@ -21,7 +23,9 @@ export interface MaterialLibrary {
   tank: THREE.MeshStandardMaterial;
   chhatri: THREE.MeshStandardMaterial;
   waterNormal: THREE.Texture | null;
+  groundLayers?: THREE.CompressedArrayTexture;
   textures: THREE.Texture[];
+  useLegacy: (layer: "buildings" | "roads") => void;
   setWindowGlow: (intensity: number) => void;
   setBulbGlow: (intensity: number) => void;
   dispose: () => void;
@@ -29,29 +33,15 @@ export interface MaterialLibrary {
 
 const BULB_BASE = 1.85;
 
-/**
- * W32 V2: Zero-extra-draw-call procedural world-space micro-detail for terrain
- * and roads. Breaks up flat muddy ground blankets into Aravalli ochre sand,
- * dry Rajasthan scrub patches, and steep-slope weathered quartzite-granite
- * strata; adds sun-worn asphalt aggregate + wheel-track wear to roads.
- */
-function attachTerrainMicroDetail(
-  mat: THREE.MeshStandardMaterial,
-  isRoad: boolean,
-): void {
-  mat.customProgramCacheKey = () => (isRoad ? "w32-road-micro-v2" : "w32-ground-micro-v2");
-  mat.onBeforeCompile = (shader) => {
-    shader.vertexShader =
-      `varying vec3 vW32Pos;\nvarying vec3 vW32Norm;\n` +
-      shader.vertexShader.replace(
-        "#include <worldpos_vertex>",
-        `#include <worldpos_vertex>
-         vW32Pos = (modelMatrix * vec4(transformed, 1.0)).xyz;
-         vW32Norm = normalize(mat3(modelMatrix) * objectNormal);`,
-      );
-
-    const fragPatch = isRoad
-      ? `#include <color_fragment>
+// The legacy procedural road layer is still supported when a zone opts out.
+function attachRoadDetail(mat: THREE.MeshStandardMaterial) {
+  mat.customProgramCacheKey = () => "jw-road-micro";
+  mat.onBeforeCompile = shader => {
+    shader.vertexShader = `varying vec3 vW32Pos;\n` + shader.vertexShader.replace(
+      "#include <worldpos_vertex>",
+      "#include <worldpos_vertex>\n vW32Pos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+    );
+    const fragPatch = `#include <color_fragment>
          {
            // Sun-worn Jaipur asphalt aggregate grain + dual wheel-track tonal wear
            vec2 p = vW32Pos.xz;
@@ -66,36 +56,9 @@ function attachTerrainMicroDetail(
              vec3 sunWorn = vec3(0.068, 0.064, 0.059) * (1.0 + grit * 1.4);
              diffuseColor.rgb = mix(diffuseColor.rgb, max(diffuseColor.rgb, sunWorn), 0.72);
            }
-         }`
-      : `#include <color_fragment>
-         {
-           // Aravalli multi-scale mineral grit, dry scrub mottling & steep-slope quartzite rock
-           vec2 p = vW32Pos.xz;
-           float macroS = sin(p.x * 0.022 + p.y * 0.019) * cos(p.x * 0.015 - p.y * 0.026);
-           float medS   = sin(p.x * 0.13 - p.y * 0.11 + macroS * 2.0) * cos(p.x * 0.17 + p.y * 0.09);
-           float fineG  = sin(p.x * 2.9 + p.y * 3.7) * cos(p.x * 4.1 - p.y * 2.3);
-           float microG = sin(p.x * 9.3 - p.y * 8.1) * cos(p.x * 10.7 + p.y * 9.9);
-
-           // Warm Aravalli ochre sand vs dry olive-sage Rajasthan scrub variation
-           vec3 ochreSand = vec3(0.46, 0.34, 0.21);
-           vec3 dryScrub  = vec3(0.18, 0.22, 0.12);
-           float scrubMask = smoothstep(0.15, 0.72, macroS * 0.65 + medS * 0.35);
-           diffuseColor.rgb = mix(diffuseColor.rgb, mix(ochreSand, dryScrub, scrubMask), 0.24);
-
-           // Steep-slope weathered Aravalli quartzite-granite strata (Nahargarh / Jaigarh hills)
-           float slope = 1.0 - clamp(abs(vW32Norm.y), 0.0, 1.0);
-           float rockMask = smoothstep(0.12, 0.42, slope);
-           float strata = 0.84 + 0.22 * sin(vW32Pos.y * 0.85 + macroS * 3.2) + 0.10 * fineG;
-           vec3 quartzite = vec3(0.32, 0.26, 0.21) * strata;
-           diffuseColor.rgb = mix(diffuseColor.rgb, quartzite, rockMask * 0.68);
-
-           // Tactile mineral micro-grit
-           diffuseColor.rgb *= (1.0 + medS * 0.065 + fineG * 0.055 + microG * 0.035);
          }`;
-
-    shader.fragmentShader =
-      `varying vec3 vW32Pos;\nvarying vec3 vW32Norm;\n` +
-      shader.fragmentShader.replace("#include <color_fragment>", fragPatch);
+    shader.fragmentShader = `varying vec3 vW32Pos;\n` +
+       shader.fragmentShader.replace("#include <color_fragment>", fragPatch);
   };
 }
 
@@ -128,9 +91,49 @@ function loadTexture(
   });
 }
 
+async function loadGroundArrays(renderer: THREE.WebGLRenderer, delivery: Delivery, anisotropy: number) {
+  const packs = delivery.packs;
+  if (!packs?.terrain || !delivery.compressed || !renderer.extensions.has("EXT_texture_compression_bptc")) return;
+  const { color, normals } = packs.terrain;
+  if (color.item !== 512 || color.layers !== 6 || normals.item !== 513 || normals.layers !== 2) {
+    throw Error("Unrecognized terrain schedule");
+  }
+  async function read(tile: TileSchedule, generation: number) {
+    const [data, kernel] = await Promise.all([requestAsset("a" + tile.item, generation), loadKernel()]);
+    return bc7Levels(tile, kernel.decode_atlas(data, generation, tile.item));
+  }
+  const [albedo, normal] = await Promise.all([read(color, packs.generation), read(normals, packs.generation)]);
+  const layers = new THREE.CompressedArrayTexture(
+    albedo.levels, albedo.edge, albedo.edge, albedo.depth, THREE.RGBA_BPTC_Format,
+  );
+  layers.name = "Jaipur · terrain";
+  layers.colorSpace = THREE.SRGBColorSpace;
+  function normalMap(layer: number) {
+    const mips = normal.levels.map(({ width, height, data }) => {
+      const stride = data.byteLength / normal.depth;
+      return { width, height, data: data.subarray(layer * stride, (layer + 1) * stride) };
+    });
+    return new THREE.CompressedTexture(mips, normal.edge, normal.edge, THREE.RGBA_BPTC_Format);
+  }
+  const ground = normalMap(0), water = normalMap(1);
+  ground.name = "Jaipur · terrain normals";
+  water.name = "Jaipur · water normals";
+  for (const t of [layers, ground, water]) {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.generateMipmaps = false;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    t.anisotropy = anisotropy;
+    t.needsUpdate = true;
+  }
+  return { layers, ground, water };
+}
+
 export async function createMaterialLibrary(
   atlas: AtlasManifest,
   maxAnisotropy: number,
+  renderer?: THREE.WebGLRenderer,
+  delivery?: Delivery,
 ): Promise<MaterialLibrary> {
   const base = resolveUrl("world/atlas/");
   const anisotropy = Math.min(4, maxAnisotropy);
@@ -147,46 +150,67 @@ export async function createMaterialLibrary(
     });
   };
 
-  const facadeAlbedo = await load(atlas.facades.images.albedo, true);
-  const facadeNormal = await load(atlas.facades.images.normal, false);
-  const facadeRough = await load(atlas.facades.images.rough, false);
-  const facadeEmissive = await load(atlas.facades.images.emissive, true);
-  const roofAlbedo = await load(atlas.roofs.images.albedo, true);
-  const roofNormal = await load(atlas.roofs.images.normal, false);
-  const roadAlbedo = await load(atlas.roads.images.albedo, true);
-  const roadNormal = await load(atlas.roads.images.normal, false);
-  const groundAlbedo = await load(atlas.ground.images.albedo, true);
-  const groundNormal = await load(atlas.ground.images.normal, false);
-  const waterNormal = await load(atlas.water.normal, false, true);
+  const packed = renderer && delivery
+    ? await loadGroundArrays(renderer, delivery, anisotropy).catch((e) => {
+        console.warn("[terrain] using PNG sources", e);
+        return undefined;
+      })
+    : undefined;
+  if (packed) textures.push(packed.layers, packed.ground, packed.water);
+  const [groundAlbedo, groundNormal, waterNormal] = packed ? [null, packed.ground, packed.water] : await Promise.all([
+    load(atlas.ground.images.albedo, true),
+    load(atlas.ground.images.normal, false),
+    load(atlas.water.normal, false, true),
+  ]);
+  let closed = false;
+  const requested = new Set<string>();
+  // At V0.20 all owned chunks suppress the legacy facade, roof and road
+  // meshes. Only pay for those large atlases when a fallback layer is used.
+  function bind(mat: THREE.MeshStandardMaterial, slot: "map" | "normalMap" | "roughnessMap" | "emissiveMap",
+    path: string | undefined) {
+    void load(path, slot === "map" || slot === "emissiveMap").then(tex => {
+      if (!tex) return;
+      if (closed) { tex.dispose(); return; }
+      mat[slot] = tex;
+      mat.needsUpdate = true;
+    }).catch(e => console.warn("[legacy atlas]", e));
+  }
+  function useLegacy(layer: "buildings" | "roads") {
+    if (requested.has(layer)) return;
+    requested.add(layer);
+    if (layer === "roads") {
+      bind(roads, "map", atlas.roads.images.albedo);
+      bind(roads, "normalMap", atlas.roads.images.normal);
+      return;
+    }
+    bind(buildings, "map", atlas.facades.images.albedo);
+    bind(buildings, "normalMap", atlas.facades.images.normal);
+    bind(buildings, "roughnessMap", atlas.facades.images.rough);
+    bind(buildings, "emissiveMap", atlas.facades.images.emissive);
+    bind(roofs, "map", atlas.roofs.images.albedo);
+    bind(roofs, "normalMap", atlas.roofs.images.normal);
+  }
 
   const buildings = new THREE.MeshStandardMaterial({
     name: "buildings",
-    map: facadeAlbedo ?? undefined,
-    normalMap: facadeNormal ?? undefined,
-    roughnessMap: facadeRough ?? undefined,
-    emissiveMap: facadeEmissive ?? undefined,
     emissive: new THREE.Color(0xffffff),
     emissiveIntensity: 0.45,
     vertexColors: true,
     roughness: 1.0,
     metalness: 0.0,
   });
-  if (buildings.normalMap) buildings.normalScale.set(1.45, 1.45);
+  buildings.normalScale.set(1.45, 1.45);
 
   const roofs = new THREE.MeshStandardMaterial({
     name: "roofs",
-    map: roofAlbedo ?? undefined,
-    normalMap: roofNormal ?? undefined,
     vertexColors: true,
     roughness: 0.95,
     metalness: 0.0,
   });
-  if (roofs.normalMap) roofs.normalScale.set(1.1, 1.1);
+  roofs.normalScale.set(1.1, 1.1);
 
   const roads = new THREE.MeshStandardMaterial({
     name: "roads",
-    map: roadAlbedo ?? undefined,
-    normalMap: roadNormal ?? undefined,
     vertexColors: true,
     roughness: 0.86,
     metalness: 0.0,
@@ -194,8 +218,8 @@ export async function createMaterialLibrary(
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2,
   });
-  if (roads.normalMap) roads.normalScale.set(1.2, 1.2);
-  attachTerrainMicroDetail(roads, true);
+  roads.normalScale.set(1.2, 1.2);
+  attachRoadDetail(roads);
 
   const ground = new THREE.MeshStandardMaterial({
     name: "ground",
@@ -206,7 +230,7 @@ export async function createMaterialLibrary(
     metalness: 0.0,
   });
   if (ground.normalMap) ground.normalScale.set(1.05, 1.05);
-  attachTerrainMicroDetail(ground, false);
+  // TerrainSystem creates a shared shader with per-chunk shoulder uniforms.
 
   const treeTrunk = new THREE.MeshStandardMaterial({
     name: "treeTrunk",
@@ -258,7 +282,9 @@ export async function createMaterialLibrary(
     tank,
     chhatri,
     waterNormal,
+    groundLayers: packed?.layers,
     textures,
+    useLegacy,
     setWindowGlow: (intensity: number) => {
       buildings.emissiveIntensity = intensity;
     },
@@ -266,6 +292,7 @@ export async function createMaterialLibrary(
       bulb.emissiveIntensity = BULB_BASE + intensity;
     },
     dispose: () => {
+      closed = true;
       buildings.dispose();
       roofs.dispose();
       roads.dispose();
