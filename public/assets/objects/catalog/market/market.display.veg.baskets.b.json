@@ -27,6 +27,16 @@
       "roughness": 0.88,
       "metalness": 0.0,
       "tex": "market/produce_greens_a"
+    },
+    {
+      "color": "#d63228",
+      "roughness": 0.38,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c89e5c",
+      "roughness": 0.78,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -34,21 +44,27 @@
       "name": "golden_bamboo",
       "partColors": [
         "#d6ba78",
-        null
+        null,
+        "#d63228",
+        "#c89e5c"
       ]
     },
     {
       "name": "aged_rattan",
       "partColors": [
         "#a88852",
-        null
+        null,
+        "#d63228",
+        "#c89e5c"
       ]
     },
     {
       "name": "dark_cane",
       "partColors": [
         "#8c6d40",
-        null
+        null,
+        "#d63228",
+        "#c89e5c"
       ]
     }
   ],
@@ -101,6 +117,97 @@
         0.0,
         0.0
       ]
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0.185,
+        0.24,
+        -0.1
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0.305,
+        0.24,
+        -0.11
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0.355,
+        0.24,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0.205,
+        0.24,
+        0.02
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0.285,
+        0.24,
+        0.03
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0.265,
+        0.29,
+        -0.04
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0.225,
+        0.28,
+        -0.05
+      ],
+      "seg": 4,
+      "mat": 3
     }
   ],
   "lod1": [

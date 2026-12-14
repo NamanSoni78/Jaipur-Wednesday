@@ -25,7 +25,7 @@
       "tex": "samples/teak_panel_b"
     },
     {
-      "color": "#5c3d22",
+      "color": "#865b35",
       "roughness": 0.8,
       "metalness": 0.0,
       "tex": "samples/teak_panel_b"
@@ -37,7 +37,7 @@
       "tex": "samples/steel_brush_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#646364",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
@@ -84,6 +84,18 @@
       "metalness": 0.0,
       "emissive": "#ffbb66",
       "emissiveIntensity": 2.5
+    },
+    {
+      "color": "#ffd28a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffbe5c",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.85
     }
   ],
   "variants": [
@@ -100,6 +112,8 @@
         null,
         null,
         "#2868b0",
+        null,
+        null,
         null
       ]
     },
@@ -116,6 +130,8 @@
         null,
         null,
         "#c4302b",
+        null,
+        null,
         null
       ]
     },
@@ -132,6 +148,8 @@
         null,
         null,
         "#2e7a3a",
+        null,
+        null,
         null
       ]
     },
@@ -148,6 +166,8 @@
         null,
         null,
         "#d9a628",
+        null,
+        null,
         null
       ]
     }
@@ -527,6 +547,34 @@
         0.38
       ],
       "mat": 9
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.07,
+        0.09,
+        0.16
+      ],
+      "pos": [
+        -0.35,
+        0.96,
+        0.08
+      ],
+      "seg": 8,
+      "mat": 12
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0,
+        1.674,
+        0.18
+      ],
+      "seg": 6,
+      "mat": 11
     }
   ],
   "lod1": [
@@ -767,5 +815,5 @@
       -0.2
     ]
   },
-  "notes": "HERO complete Jaipur chai tapri bundle (Gulab Ji / Sahu Chai inspired): wooden counter, 2-burner stove, brass tea kettle, milk pan, 3 glass biscuit jars, kulhad clay-cup stacks, LPG cylinder, Jaipur Chai rate board, warm bulb, and customer plank bench on blue plastic crates."
+  "notes": "HERO complete Jaipur chai tapri bundle (Gulab Ji / Sahu Chai inspired): wooden counter, 2-burner stove, brass tea kettle, milk pan, 3 glass biscuit jars, kulhad clay-cup stacks, LPG cylinder, Jaipur Chai rate board, warm bulb, and customer plank bench on blue plastic crates. Polished W15: lifted weathered wood/metal albedos, added calibrated warm 3000K night bulb/burner glow."
 }

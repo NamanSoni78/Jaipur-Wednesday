@@ -24,13 +24,13 @@
       "tex": "samples/steel_brush_a"
     },
     {
-      "color": "#b52a2a",
+      "color": "#ca3834",
       "roughness": 0.58,
       "metalness": 0.15,
       "tex": "samples/paint_worn_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#646364",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
@@ -63,7 +63,26 @@
       "roughness": 0.3,
       "metalness": 0.0,
       "emissive": "#ff6622",
-      "emissiveIntensity": 1.8
+      "emissiveIntensity": 2.4
+    },
+    {
+      "color": "#ffd28a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffbe5c",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.85
+    },
+    {
+      "color": "#ff6a1a",
+      "roughness": 0.3,
+      "metalness": 0.0,
+      "emissive": "#ff5500",
+      "emissiveIntensity": 2.8
     }
   ],
   "variants": [
@@ -72,6 +91,9 @@
       "partColors": [
         null,
         "#b52a2a",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -90,6 +112,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -103,6 +128,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -111,6 +139,9 @@
       "partColors": [
         null,
         "#33527a",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -674,6 +705,36 @@
       ],
       "seg": 6,
       "mat": 5
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.04
+      ],
+      "pos": [
+        -0.15,
+        0.78,
+        0.0
+      ],
+      "seg": 8,
+      "mat": 10
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.08,
+        0.06,
+        0.08
+      ],
+      "pos": [
+        0.35,
+        0.8,
+        0.12
+      ],
+      "seg": 8,
+      "mat": 9
     }
   ],
   "lod1": [
@@ -779,5 +840,5 @@
       "mat": 0
     }
   ],
-  "notes": "Jaipur evening street-food pav-bhaji cart (Masala Chowk / Raja Park style): brushed stainless deck, 76cm flat iron tava with spiced bhaji mound, stacked pav buns, and red LPG cylinder mounted below."
+  "notes": "Jaipur evening street-food pav-bhaji cart (Masala Chowk / Raja Park style): brushed stainless deck, 76cm flat iron tava with spiced bhaji mound, stacked pav buns, and red LPG cylinder mounted below. Polished W15: lifted weathered wood/metal albedos, added calibrated warm 3000K night bulb/burner glow."
 }

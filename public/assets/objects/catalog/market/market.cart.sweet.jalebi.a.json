@@ -30,7 +30,7 @@
       "tex": "samples/paint_worn_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#69686a",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
@@ -57,6 +57,22 @@
       "color": "#c9a227",
       "roughness": 0.3,
       "metalness": 0.9
+    },
+    {
+      "color": "#f07218",
+      "roughness": 0.32,
+      "metalness": 0.05
+    },
+    {
+      "tex": "market/mithai_tray_a",
+      "color": "#ffffff",
+      "roughness": 0.45,
+      "metalness": 0.05
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.3,
+      "metalness": 0.85
     }
   ],
   "variants": [
@@ -65,6 +81,9 @@
       "partColors": [
         null,
         "#b85d3b",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -81,6 +100,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -93,6 +115,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -101,6 +126,9 @@
       "partColors": [
         null,
         "#3f7f86",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -242,7 +270,7 @@
         0.3,
         -0.349
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 1,
       "rot": [
         0.0,
@@ -376,7 +404,7 @@
         0.3,
         0.291
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 1,
       "rot": [
         0.0,
@@ -563,7 +591,7 @@
         0.83,
         -0.029
       ],
-      "seg": 8,
+      "seg": 6,
       "mat": 3
     },
     {
@@ -578,7 +606,7 @@
         0.745,
         -0.209
       ],
-      "seg": 8,
+      "seg": 6,
       "mat": 6
     },
     {
@@ -622,6 +650,139 @@
       ],
       "seg": 6,
       "mat": 4
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.22,
+        0.2,
+        0.03
+      ],
+      "pos": [
+        -0.3,
+        0.73,
+        0.02
+      ],
+      "seg": 6,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        -0.37,
+        0.778,
+        -0.015
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        -0.37,
+        0.778,
+        0.055
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        -0.3,
+        0.778,
+        -0.015
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        -0.3,
+        0.778,
+        0.055
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        -0.23,
+        0.778,
+        -0.015
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        -0.23,
+        0.778,
+        0.055
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        -0.335,
+        0.837,
+        0.02
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.038
+      ],
+      "pos": [
+        -0.265,
+        0.837,
+        0.02
+      ],
+      "seg": 4,
+      "mat": 7
+    },
+    {
+      "op": "box",
+      "size": [
+        0.44,
+        0.06,
+        0.34
+      ],
+      "pos": [
+        0.3,
+        0.76,
+        0.0
+      ],
+      "mat": 8
     }
   ],
   "lod1": [
@@ -679,7 +840,7 @@
         0.3,
         -0.349
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1,
       "rot": [
         0.0,
@@ -702,7 +863,7 @@
         0.3,
         0.291
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1,
       "rot": [
         0.0,
@@ -837,5 +998,5 @@
       "mat": 5
     }
   ],
-  "notes": "Jaipur morning breakfast cart (Johari Bazaar / Rawat style): wide iron jalebi frying tawi, brass chashni syrup tub, and glass-front showcase stacked with orange jalebi and golden pyaz kachori."
+  "notes": "Jaipur morning breakfast cart (Johari Bazaar / Rawat style): wide iron jalebi frying tawi, brass chashni syrup tub, and glass-front showcase stacked with orange jalebi and golden pyaz kachori. Rebuilt W15: added glossy orange jalebi mound on brass thali and mithai_tray_a showcase."
 }

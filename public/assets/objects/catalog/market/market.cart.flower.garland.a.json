@@ -30,7 +30,7 @@
       "tex": "market/cart_wood_painted_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#646364",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
@@ -61,6 +61,21 @@
       "color": "#3e7c32",
       "roughness": 0.85,
       "metalness": 0.0
+    },
+    {
+      "color": "#e88a14",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "color": "#f2c629",
+      "roughness": 0.8,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c92b3a",
+      "roughness": 0.75,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -69,6 +84,9 @@
       "partColors": [
         null,
         "#3f7f86",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -87,6 +105,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -95,6 +116,9 @@
       "partColors": [
         null,
         "#7a2e2e",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -113,6 +137,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -121,6 +148,9 @@
       "partColors": [
         null,
         "#d97b8f",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -263,7 +293,7 @@
         0.3,
         -0.3408
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 1,
       "rot": [
         0.0,
@@ -397,7 +427,7 @@
         0.3,
         0.2864
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 1,
       "rot": [
         0.0,
@@ -693,34 +723,20 @@
         0.795,
         0.1128
       ],
-      "seg": 7,
-      "mat": 3
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.24,
-        0.16
-      ],
-      "pos": [
-        -0.38,
-        0.97,
-        0.1128
-      ],
       "seg": 6,
-      "mat": 4
+      "mat": 3
     },
     {
       "op": "sphere",
       "size": [
-        0.1008
+        0.134
       ],
       "pos": [
         -0.38,
         1.0052,
         0.1128
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 4
     },
     {
@@ -735,35 +751,8 @@
         0.795,
         0.1128
       ],
-      "seg": 7,
-      "mat": 3
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.24,
-        0.16
-      ],
-      "pos": [
-        0.24,
-        0.97,
-        0.1128
-      ],
       "seg": 6,
-      "mat": 6
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.1008
-      ],
-      "pos": [
-        0.24,
-        1.0052,
-        0.1128
-      ],
-      "seg": 5,
-      "mat": 6
+      "mat": 3
     },
     {
       "op": "box",
@@ -778,6 +767,123 @@
         -0.0872
       ],
       "mat": 7
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.061
+      ],
+      "pos": [
+        -0.34,
+        0.785,
+        0.042
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.061
+      ],
+      "pos": [
+        -0.382,
+        0.855,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.061
+      ],
+      "pos": [
+        0.34,
+        0.785,
+        -0.042
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.061
+      ],
+      "pos": [
+        0.423,
+        0.785,
+        -0.042
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.056
+      ],
+      "pos": [
+        -0.42,
+        1.72,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.056
+      ],
+      "pos": [
+        -0.42,
+        1.36,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.056
+      ],
+      "pos": [
+        -0.21,
+        1.36,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.056
+      ],
+      "pos": [
+        -0.21,
+        1.24,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.056
+      ],
+      "pos": [
+        0.0,
+        1.24,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 8
     }
   ],
   "lod1": [
@@ -893,7 +999,7 @@
         0.3,
         -0.3408
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1,
       "rot": [
         0.0,
@@ -916,7 +1022,7 @@
         0.3,
         0.2864
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1,
       "rot": [
         0.0,
@@ -1048,23 +1154,9 @@
       "mat": 3
     },
     {
-      "op": "cone",
-      "size": [
-        0.24,
-        0.16
-      ],
-      "pos": [
-        -0.38,
-        0.97,
-        0.1128
-      ],
-      "seg": 4,
-      "mat": 4
-    },
-    {
       "op": "sphere",
       "size": [
-        0.1008
+        0.134
       ],
       "pos": [
         -0.38,
@@ -1088,33 +1180,6 @@
       ],
       "seg": 4,
       "mat": 3
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.24,
-        0.16
-      ],
-      "pos": [
-        0.24,
-        0.97,
-        0.1128
-      ],
-      "seg": 4,
-      "mat": 6
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.1008
-      ],
-      "pos": [
-        0.24,
-        1.0052,
-        0.1128
-      ],
-      "seg": 4,
-      "mat": 6
     },
     {
       "op": "box",
@@ -1236,6 +1301,19 @@
       "mat": 3
     },
     {
+      "op": "sphere",
+      "size": [
+        0.134
+      ],
+      "pos": [
+        -0.38,
+        1.0052,
+        0.1128
+      ],
+      "seg": 4,
+      "mat": 4
+    },
+    {
       "op": "cyl",
       "size": [
         0.28,
@@ -1251,5 +1329,5 @@
       "mat": 3
     }
   ],
-  "notes": "Vibrant Jaipur Phool Mandi / Govind Dev Ji temple-road flower cart with overhead wooden bar dripping with 7 orange/yellow marigold and rose garlands, plus bamboo flower baskets."
+  "notes": "Vibrant Jaipur Phool Mandi / Govind Dev Ji temple-road flower cart with overhead wooden bar dripping with 7 orange/yellow marigold and rose garlands, plus bamboo flower baskets. Rebuilt W15: replaced blob cones with composed marigold/rose heaps and 3D hanging bead garlands."
 }

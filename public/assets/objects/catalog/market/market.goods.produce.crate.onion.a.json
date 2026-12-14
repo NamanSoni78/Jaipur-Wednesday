@@ -17,107 +17,257 @@
   ],
   "materials": [
     {
-      "color": "#d6c4a4",
-      "roughness": 0.88,
+      "color": "#b89668",
+      "roughness": 0.86,
       "metalness": 0.0,
       "tex": "market/wood_crate_a"
     },
     {
-      "color": "#8a2e44",
-      "roughness": 0.68,
-      "metalness": 0.0,
-      "tex": "samples/paint_worn_a"
+      "color": "#943248",
+      "roughness": 0.62,
+      "metalness": 0.0
+    },
+    {
+      "color": "#ad4256",
+      "roughness": 0.6,
+      "metalness": 0.0
+    },
+    {
+      "color": "#7d283c",
+      "roughness": 0.66,
+      "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "box",
       "size": [
-        0.52,
-        0.24,
-        0.38
+        0.5,
+        0.23,
+        0.36
       ],
       "pos": [
-        0.0,
-        0.12,
-        0.0
+        0,
+        0.115,
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.46,
-        0.08,
-        0.32
+        0.51,
+        0.025,
+        0.37
       ],
       "pos": [
-        0.0,
-        0.26,
-        0.0
+        0,
+        0.235,
+        0
       ],
+      "mat": 0
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.068
+      ],
+      "pos": [
+        -0.16,
+        0.28,
+        -0.08
+      ],
+      "seg": 4,
       "mat": 1
     },
     {
-      "op": "cone",
+      "op": "sphere",
       "size": [
-        0.18,
-        0.1
+        0.07
+      ],
+      "pos": [
+        -0.02,
+        0.28,
+        -0.09
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.068
+      ],
+      "pos": [
+        0.14,
+        0.28,
+        -0.07
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.07
+      ],
+      "pos": [
+        -0.15,
+        0.28,
+        0.08
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.068
+      ],
+      "pos": [
+        0.01,
+        0.28,
+        0.08
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.068
+      ],
+      "pos": [
+        0.15,
+        0.28,
+        0.08
+      ],
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.062
+      ],
+      "pos": [
+        -0.08,
+        0.32,
+        0.0
+      ],
+      "seg": 4,
+      "mat": 3
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.062
+      ],
+      "pos": [
+        0.07,
+        0.32,
+        0.01
+      ],
+      "seg": 4,
+      "mat": 1
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.052
       ],
       "pos": [
         0.0,
         0.33,
-        0.0
+        -0.02
       ],
-      "seg": 7,
-      "mat": 1
+      "seg": 4,
+      "mat": 2
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        0.52,
-        0.24,
-        0.38
+        0.5,
+        0.23,
+        0.36
       ],
       "pos": [
-        0.0,
-        0.12,
-        0.0
+        0,
+        0.115,
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.46,
-        0.08,
-        0.32
+        0.51,
+        0.025,
+        0.37
       ],
       "pos": [
-        0.0,
-        0.26,
-        0.0
+        0,
+        0.235,
+        0
       ],
-      "mat": 1
+      "mat": 0
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.52,
-        0.24,
-        0.38
+        0.5,
+        0.23,
+        0.36
       ],
       "pos": [
-        0.0,
-        0.12,
-        0.0
+        0,
+        0.115,
+        0
       ],
       "mat": 0
     }
   ],
-  "notes": "Slatted wooden vegetable crate filled with Nashik/Alwar purple-red onions."
+  "notes": "Slatted wooden vegetable crate filled with Nashik/Alwar purple-red onions.",
+  "variants": [
+    {
+      "name": "nashik_red",
+      "partColors": [
+        null,
+        "#943248",
+        "#ad4256",
+        "#7d283c"
+      ]
+    },
+    {
+      "name": "white_onion",
+      "partColors": [
+        null,
+        "#e6dfd0",
+        "#dcd2be",
+        "#c9beaa"
+      ]
+    },
+    {
+      "name": "golden_shallot",
+      "partColors": [
+        "#a88658",
+        "#c88642",
+        "#d89c54",
+        "#a86830"
+      ]
+    },
+    {
+      "name": "aged_crate",
+      "partColors": [
+        "#9c7c52",
+        "#943248",
+        "#b4485c",
+        "#782438"
+      ]
+    }
+  ]
 }

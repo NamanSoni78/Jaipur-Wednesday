@@ -17,101 +17,208 @@
   ],
   "materials": [
     {
-      "color": "#744824",
-      "roughness": 0.8,
+      "color": "#6e4624",
+      "roughness": 0.78,
       "metalness": 0.0,
       "tex": "samples/teak_panel_b"
     },
     {
-      "color": "#b87c44",
-      "roughness": 0.78,
-      "metalness": 0.0
-    },
-    {
-      "color": "#ece0be",
-      "roughness": 0.72,
-      "metalness": 0.0
-    },
-    {
-      "color": "#88a452",
+      "color": "#e6cba4",
       "roughness": 0.75,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "tex": "market/dryfruit_mix_a"
     },
     {
-      "color": "#8a5828",
+      "color": "#b4c878",
       "roughness": 0.75,
-      "metalness": 0.0
+      "metalness": 0.0,
+      "tex": "market/dryfruit_mix_a"
+    },
+    {
+      "color": "#d49a5c",
+      "roughness": 0.75,
+      "metalness": 0.0,
+      "tex": "market/dryfruit_mix_a"
+    },
+    {
+      "color": "#c9a238",
+      "roughness": 0.36,
+      "metalness": 0.52
     }
   ],
   "parts": [
     {
       "op": "box",
       "size": [
-        0.76,
-        0.09,
-        0.44
+        0.74,
+        0.022,
+        0.42
       ],
       "pos": [
-        0.0,
-        0.045,
-        0.0
+        0,
+        0.011,
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.32,
-        0.05,
-        0.17
+        0.74,
+        0.065,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.036,
+        0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.065,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.036,
+        -0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.065,
+        0.42
+      ],
+      "pos": [
+        0.36,
+        0.036,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.065,
+        0.42
+      ],
+      "pos": [
+        -0.36,
+        0.036,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.018,
+        0.06,
+        0.39
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.71,
+        0.06,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.105,
+        0.085
       ],
       "pos": [
         -0.18,
-        0.1,
+        0.065,
         -0.1
       ],
+      "seg": 6,
       "mat": 1
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.32,
-        0.05,
-        0.17
+        0.105,
+        0.088
       ],
       "pos": [
         0.18,
-        0.1,
+        0.065,
         -0.1
       ],
+      "seg": 6,
       "mat": 2
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.32,
-        0.05,
-        0.17
+        0.105,
+        0.085
       ],
       "pos": [
         -0.18,
-        0.1,
+        0.065,
         0.1
       ],
+      "seg": 6,
       "mat": 3
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.32,
-        0.05,
-        0.17
+        0.105,
+        0.086
       ],
       "pos": [
         0.18,
-        0.1,
+        0.065,
         0.1
       ],
+      "seg": 6,
+      "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.02,
+        0.024,
+        0.09
+      ],
+      "pos": [
+        0.24,
+        0.088,
+        0.12
+      ],
+      "rot": [
+        0,
+        35,
+        78
+      ],
+      "seg": 6,
       "mat": 4
     }
   ],
@@ -119,89 +226,201 @@
     {
       "op": "box",
       "size": [
-        0.76,
-        0.09,
-        0.44
+        0.74,
+        0.022,
+        0.42
       ],
       "pos": [
-        0.0,
-        0.045,
-        0.0
+        0,
+        0.011,
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.32,
-        0.05,
-        0.17
+        0.74,
+        0.065,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.036,
+        0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.74,
+        0.065,
+        0.022
+      ],
+      "pos": [
+        0,
+        0.036,
+        -0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.065,
+        0.42
+      ],
+      "pos": [
+        0.36,
+        0.036,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.022,
+        0.065,
+        0.42
+      ],
+      "pos": [
+        -0.36,
+        0.036,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.71,
+        0.06,
+        0.018
+      ],
+      "pos": [
+        0,
+        0.035,
+        0
+      ],
+      "mat": 0
+    },
+    {
+      "op": "cone",
+      "size": [
+        0.105,
+        0.085
       ],
       "pos": [
         -0.18,
-        0.1,
+        0.065,
         -0.1
       ],
+      "seg": 4,
       "mat": 1
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.32,
-        0.05,
-        0.17
+        0.105,
+        0.088
       ],
       "pos": [
         0.18,
-        0.1,
+        0.065,
         -0.1
       ],
+      "seg": 4,
       "mat": 2
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.32,
-        0.05,
-        0.17
+        0.105,
+        0.085
       ],
       "pos": [
         -0.18,
-        0.1,
+        0.065,
         0.1
       ],
+      "seg": 4,
       "mat": 3
     },
     {
-      "op": "box",
+      "op": "cone",
       "size": [
-        0.32,
-        0.05,
-        0.17
+        0.105,
+        0.086
       ],
       "pos": [
         0.18,
-        0.1,
+        0.065,
         0.1
       ],
-      "mat": 4
+      "seg": 4,
+      "mat": 1
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.76,
-        0.09,
-        0.44
+        0.74,
+        0.022,
+        0.42
       ],
       "pos": [
-        0.0,
-        0.045,
-        0.0
+        0,
+        0.011,
+        0
       ],
       "mat": 0
     }
   ],
-  "notes": "Four-compartment wooden kirana dry-fruit showcase box filled with almonds, cashews, green pistachios, and kishmish raisins."
+  "notes": "Four-compartment wooden kirana dry-fruit showcase box filled with almonds, cashews, green pistachios, and kishmish raisins.",
+  "variants": [
+    {
+      "name": "teak_assorted",
+      "partColors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "rosewood_festive",
+      "partColors": [
+        "#542e1e",
+        "#f0dbb8",
+        "#9ec26a",
+        "#c87e42",
+        null
+      ]
+    },
+    {
+      "name": "jaipur_painted",
+      "partColors": [
+        "#8a3228",
+        "#e8d2ac",
+        "#b4c878",
+        "#d89c54",
+        null
+      ]
+    },
+    {
+      "name": "natural_mango",
+      "partColors": [
+        "#94683a",
+        "#e6cba4",
+        "#a8be6c",
+        "#c88848",
+        null
+      ]
+    }
+  ]
 }

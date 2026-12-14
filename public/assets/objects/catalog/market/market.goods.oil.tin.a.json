@@ -17,54 +17,63 @@
   ],
   "materials": [
     {
-      "color": "#e6b820",
-      "roughness": 0.35,
-      "metalness": 0.75,
+      "color": "#e2b228",
+      "roughness": 0.42,
+      "metalness": 0.28,
       "tex": "samples/paint_worn_a"
     },
     {
-      "color": "#d4d8dc",
-      "roughness": 0.28,
-      "metalness": 0.88,
+      "color": "#cfd6dc",
+      "roughness": 0.34,
+      "metalness": 0.48,
       "tex": "samples/steel_brush_a"
     },
     {
-      "color": "#c42828",
-      "roughness": 0.4,
-      "metalness": 0.6,
+      "color": "#c43227",
+      "roughness": 0.5,
+      "metalness": 0.12,
       "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#ece5d5",
+      "roughness": 0.62,
+      "metalness": 0.0
     }
   ],
   "variants": [
     {
       "name": "mustard_gold",
       "partColors": [
-        "#e6b820",
+        "#e2b228",
         null,
+        "#c43227",
         null
       ]
     },
     {
-      "name": "fortune_green",
+      "name": "groundnut_red",
       "partColors": [
-        "#2e8a42",
+        "#c8382c",
         null,
+        "#e0a624",
         null
       ]
     },
     {
-      "name": "saras_blue",
+      "name": "refined_green",
       "partColors": [
-        "#1e64a8",
+        "#2e7d52",
         null,
+        "#e0a624",
         null
       ]
     },
     {
-      "name": "plain_tin",
+      "name": "tinplate_plain",
       "partColors": [
-        "#c8ced4",
+        "#cfd6dc",
         null,
+        "#2662b4",
         null
       ]
     }
@@ -73,71 +82,99 @@
     {
       "op": "box",
       "size": [
-        0.24,
-        0.35,
-        0.24
+        0.23,
+        0.33,
+        0.23
       ],
       "pos": [
-        0.0,
+        0,
         0.175,
-        0.0
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.245,
-        0.1,
-        0.245
+        0.236,
+        0.018,
+        0.236
       ],
       "pos": [
-        0.0,
+        0,
+        0.009,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.236,
+        0.018,
+        0.236
+      ],
+      "pos": [
+        0,
+        0.342,
+        0
+      ],
+      "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.234,
+        0.11,
+        0.234
+      ],
+      "pos": [
+        0,
         0.18,
-        0.0
+        0
       ],
       "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.244,
-        0.015,
-        0.244
+        0.236,
+        0.025,
+        0.236
       ],
       "pos": [
-        0.0,
-        0.355,
-        0.0
+        0,
+        0.245,
+        0
       ],
-      "mat": 1
+      "mat": 3
     },
     {
       "op": "cyl",
       "size": [
-        0.025,
-        0.025,
-        0.025
+        0.028,
+        0.028,
+        0.028
       ],
       "pos": [
-        0.06,
-        0.37,
-        0.06
+        0.055,
+        0.364,
+        0.055
       ],
-      "seg": 6,
-      "mat": 1
+      "seg": 8,
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.1,
-        0.03,
-        0.015
+        0.09,
+        0.014,
+        0.014
       ],
       "pos": [
-        -0.02,
-        0.37,
-        0.0
+        -0.03,
+        0.372,
+        -0.02
       ],
       "mat": 1
     }
@@ -146,28 +183,28 @@
     {
       "op": "box",
       "size": [
-        0.24,
-        0.35,
-        0.24
+        0.23,
+        0.33,
+        0.23
       ],
       "pos": [
-        0.0,
+        0,
         0.175,
-        0.0
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.245,
-        0.1,
-        0.245
+        0.234,
+        0.11,
+        0.234
       ],
       "pos": [
-        0.0,
+        0,
         0.18,
-        0.0
+        0
       ],
       "mat": 2
     }
@@ -176,28 +213,28 @@
     {
       "op": "box",
       "size": [
-        0.24,
-        0.35,
-        0.24
+        0.23,
+        0.33,
+        0.23
       ],
       "pos": [
-        0.0,
+        0,
         0.175,
-        0.0
+        0
       ],
       "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.245,
-        0.1,
-        0.245
+        0.234,
+        0.11,
+        0.234
       ],
       "pos": [
-        0.0,
+        0,
         0.18,
-        0.0
+        0
       ],
       "mat": 2
     }

@@ -26,6 +26,18 @@
       "roughness": 0.65,
       "metalness": 0.0,
       "tex": "market/magazine_rack_a"
+    },
+    {
+      "color": "#c43227",
+      "roughness": 0.45,
+      "metalness": 0.1,
+      "tex": "samples/paint_worn_a"
+    },
+    {
+      "color": "#d4dae0",
+      "roughness": 0.36,
+      "metalness": 0.48,
+      "tex": "samples/steel_brush_a"
     }
   ],
   "variants": [
@@ -33,6 +45,8 @@
       "name": "chrome_steel",
       "partColors": [
         "#c8ced4",
+        null,
+        "#c43227",
         null
       ]
     },
@@ -40,6 +54,8 @@
       "name": "charcoal_iron",
       "partColors": [
         "#34363a",
+        null,
+        "#c43227",
         null
       ]
     },
@@ -47,6 +63,8 @@
       "name": "teal_paint",
       "partColors": [
         "#3f7f86",
+        null,
+        "#c43227",
         null
       ]
     },
@@ -54,6 +72,8 @@
       "name": "maroon_paint",
       "partColors": [
         "#7a2e2e",
+        null,
+        "#c43227",
         null
       ]
     }
@@ -102,6 +122,77 @@
         0.0
       ],
       "mat": 1
+    },
+    {
+      "op": "box",
+      "size": [
+        0.43,
+        0.014,
+        0.43
+      ],
+      "pos": [
+        0,
+        0.55,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.43,
+        0.014,
+        0.43
+      ],
+      "pos": [
+        0,
+        0.85,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.43,
+        0.014,
+        0.43
+      ],
+      "pos": [
+        0,
+        1.15,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "box",
+      "size": [
+        0.43,
+        0.014,
+        0.43
+      ],
+      "pos": [
+        0,
+        1.45,
+        0
+      ],
+      "mat": 3
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.09
+      ],
+      "pos": [
+        0,
+        1.444,
+        0
+      ],
+      "seg": 8,
+      "mat": 2
     }
   ],
   "lod1": [

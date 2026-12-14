@@ -17,134 +17,174 @@
   ],
   "materials": [
     {
-      "color": "#d8bc74",
-      "roughness": 0.95,
+      "color": "#d4c49c",
+      "roughness": 0.88,
+      "metalness": 0.0,
+      "tex": "market/tarp_striped_a"
+    },
+    {
+      "color": "#2f6e38",
+      "roughness": 0.44,
       "metalness": 0.0
     },
     {
-      "color": "#245e2e",
-      "roughness": 0.38,
-      "metalness": 0.0,
-      "tex": "market/tarp_striped_a"
+      "color": "#448c44",
+      "roughness": 0.44,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d83438",
+      "roughness": 0.35,
+      "metalness": 0.0
     }
   ],
   "parts": [
     {
       "op": "box",
       "size": [
-        1.18,
-        0.04,
-        0.92
+        0.88,
+        0.025,
+        0.72
       ],
       "pos": [
-        0.0,
-        0.02,
-        0.0
+        0,
+        0.012,
+        0
       ],
       "mat": 0
     },
     {
       "op": "sphere",
       "size": [
-        0.16
+        0.13
       ],
       "pos": [
-        -0.3,
-        0.18,
-        -0.18
-      ],
-      "seg": 5,
-      "mat": 1
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.16
-      ],
-      "pos": [
-        0.04,
-        0.18,
-        -0.2
-      ],
-      "seg": 5,
-      "mat": 1
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.16
-      ],
-      "pos": [
-        0.36,
-        0.18,
+        -0.22,
+        0.14,
         -0.14
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 1
     },
     {
       "op": "sphere",
       "size": [
-        0.16
+        0.135
       ],
       "pos": [
-        -0.18,
-        0.18,
-        0.18
+        0.02,
+        0.145,
+        -0.16
       ],
-      "seg": 5,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.125
+      ],
+      "pos": [
+        0.24,
+        0.135,
+        -0.12
+      ],
+      "seg": 4,
       "mat": 1
     },
     {
       "op": "sphere",
       "size": [
-        0.16
+        0.13
       ],
       "pos": [
-        0.18,
-        0.18,
-        0.18
+        -0.16,
+        0.14,
+        0.14
       ],
-      "seg": 5,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.135
+      ],
+      "pos": [
+        0.1,
+        0.145,
+        0.14
+      ],
+      "seg": 4,
       "mat": 1
     },
     {
       "op": "sphere",
       "size": [
-        0.16
+        0.125
       ],
       "pos": [
-        0.0,
-        0.4,
+        -0.05,
+        0.32,
         0.0
       ],
-      "seg": 5,
+      "seg": 4,
+      "mat": 2
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.11,
+        0.09,
+        0.06
+      ],
+      "pos": [
+        0.24,
+        0.055,
+        0.16
+      ],
+      "seg": 6,
       "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.098,
+        0.098,
+        0.015
+      ],
+      "pos": [
+        0.24,
+        0.09,
+        0.16
+      ],
+      "seg": 6,
+      "mat": 3
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
-        1.18,
-        0.04,
-        0.92
+        0.88,
+        0.025,
+        0.72
       ],
       "pos": [
-        0.0,
-        0.02,
-        0.0
+        0,
+        0.012,
+        0
       ],
       "mat": 0
     },
     {
       "op": "sphere",
       "size": [
-        0.16
+        0.13
       ],
       "pos": [
-        0.36,
-        0.18,
+        -0.22,
+        0.14,
         -0.14
       ],
       "seg": 4,
@@ -153,38 +193,38 @@
     {
       "op": "sphere",
       "size": [
-        0.16
+        0.135
       ],
       "pos": [
-        -0.18,
-        0.18,
-        0.18
+        0.02,
+        0.145,
+        -0.16
       ],
       "seg": 4,
-      "mat": 1
+      "mat": 2
     },
     {
       "op": "sphere",
       "size": [
-        0.16
+        0.13
       ],
       "pos": [
-        0.18,
-        0.18,
-        0.18
+        -0.16,
+        0.14,
+        0.14
       ],
       "seg": 4,
-      "mat": 1
+      "mat": 2
     },
     {
       "op": "sphere",
       "size": [
-        0.16
+        0.135
       ],
       "pos": [
-        0.0,
-        0.4,
-        0.0
+        0.1,
+        0.145,
+        0.14
       ],
       "seg": 4,
       "mat": 1
@@ -194,30 +234,68 @@
     {
       "op": "box",
       "size": [
-        1.18,
-        0.04,
-        0.92
+        0.88,
+        0.025,
+        0.72
       ],
       "pos": [
-        0.0,
-        0.02,
-        0.0
+        0,
+        0.012,
+        0
       ],
       "mat": 0
     },
     {
       "op": "sphere",
       "size": [
-        0.16
+        0.135
       ],
       "pos": [
-        0.0,
-        0.4,
-        0.0
+        0.1,
+        0.145,
+        0.14
       ],
       "seg": 4,
       "mat": 1
     }
   ],
-  "notes": "Jaipur summer roadside pile of 6 dark-green striped watermelons cushioned on golden straw."
+  "notes": "Jaipur summer roadside pile of 6 dark-green striped watermelons cushioned on golden straw.",
+  "variants": [
+    {
+      "name": "striped_tarbuj",
+      "partColors": [
+        null,
+        "#2f6e38",
+        "#448c44",
+        "#d83438"
+      ]
+    },
+    {
+      "name": "blue_tarp",
+      "partColors": [
+        "#3b6ca8",
+        "#2f6e38",
+        "#489248",
+        "#d83438"
+      ]
+    },
+    {
+      "name": "saffron_tarp",
+      "partColors": [
+        "#e09224",
+        "#2a6432",
+        "#3e8440",
+        "#d42c32"
+      ]
+    },
+    {
+      "name": "jute_mat",
+      "partColors": [
+        "#c4a87a",
+        "#32723a",
+        "#488e46",
+        "#d83438"
+      ]
+    }
+  ]
 }

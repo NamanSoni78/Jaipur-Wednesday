@@ -17,55 +17,70 @@
   ],
   "materials": [
     {
-      "color": "#1e6bb8",
-      "roughness": 0.45,
-      "metalness": 0.0,
-      "tex": "samples/plastic_worn_a"
-    },
-    {
-      "color": "#f2f4f8",
-      "roughness": 0.45,
-      "metalness": 0.0,
-      "tex": "samples/plastic_worn_a"
-    },
-    {
-      "color": "#3a3c40",
-      "roughness": 0.62,
-      "metalness": 0.7,
+      "color": "#646e78",
+      "roughness": 0.56,
+      "metalness": 0.44,
       "tex": "samples/rust_metal_a"
     },
     {
-      "color": "#d8f0ff",
-      "roughness": 0.1,
+      "color": "#2878c4",
+      "roughness": 0.42,
       "metalness": 0.0,
-      "transparent": true,
-      "opacity": 0.5,
-      "side": "double"
+      "tex": "samples/plastic_worn_a"
+    },
+    {
+      "color": "#ece8dc",
+      "roughness": 0.48,
+      "metalness": 0.0
+    },
+    {
+      "color": "#c83228",
+      "roughness": 0.45,
+      "metalness": 0.0
+    },
+    {
+      "color": "#d4dae0",
+      "roughness": 0.34,
+      "metalness": 0.48,
+      "tex": "samples/steel_brush_a"
     }
   ],
   "variants": [
     {
-      "name": "camper_blue",
+      "name": "blue_camper",
       "partColors": [
-        "#1e6bb8",
+        null,
+        "#2878c4",
         null,
         null,
         null
       ]
     },
     {
-      "name": "camper_red",
+      "name": "red_camper",
       "partColors": [
-        "#c82e2a",
+        "#7a5c44",
+        "#c8382c",
+        null,
+        "#e0a624",
+        null
+      ]
+    },
+    {
+      "name": "teal_camper",
+      "partColors": [
+        null,
+        "#2c8c8e",
         null,
         null,
         null
       ]
     },
     {
-      "name": "camper_teal",
+      "name": "painted_stand",
       "partColors": [
-        "#3f7f86",
+        "#2e7356",
+        "#2878c4",
         null,
         null,
         null
@@ -76,73 +91,98 @@
     {
       "op": "box",
       "size": [
+        0.032,
+        0.62,
+        0.032
+      ],
+      "pos": [
+        -0.2,
+        0.31,
+        -0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.62,
+        0.032
+      ],
+      "pos": [
+        0.2,
+        0.31,
+        -0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.62,
+        0.032
+      ],
+      "pos": [
+        -0.2,
+        0.31,
+        0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
+        0.032,
+        0.62,
+        0.032
+      ],
+      "pos": [
+        0.2,
+        0.31,
+        0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.46,
-        0.04,
+        0.03,
         0.46
       ],
       "pos": [
-        0.0,
-        0.54,
-        -0.01
+        0,
+        0.625,
+        0
       ],
-      "mat": 2
+      "mat": 0
     },
     {
       "op": "box",
       "size": [
-        0.035,
-        0.54,
-        0.035
+        0.42,
+        0.025,
+        0.42
       ],
       "pos": [
-        -0.2,
-        0.27,
-        -0.21
+        0,
+        0.24,
+        0
       ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "box",
-      "size": [
-        0.035,
-        0.54,
-        0.035
-      ],
-      "pos": [
-        -0.2,
-        0.27,
-        0.19
-      ],
-      "mat": 2,
-      "mirror": "x"
-    },
-    {
-      "op": "cyl",
-      "size": [
-        0.18,
-        0.18,
-        0.44
-      ],
-      "pos": [
-        0.0,
-        0.78,
-        -0.01
-      ],
-      "seg": 8,
       "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.19,
-        0.19,
-        0.05
+        0.15,
+        0.14,
+        0.39
       ],
       "pos": [
-        0.0,
-        1.02,
-        -0.01
+        0,
+        0.815,
+        -0.02
       ],
       "seg": 8,
       "mat": 1
@@ -150,141 +190,165 @@
     {
       "op": "cyl",
       "size": [
-        0.016,
-        0.016,
-        0.08
+        0.16,
+        0.16,
+        0.05
       ],
       "pos": [
-        0.0,
-        0.62,
-        0.2
+        0,
+        1.02,
+        -0.02
       ],
-      "seg": 5,
-      "mat": 1,
-      "rot": [
-        90.0,
-        0.0,
-        0.0
-      ]
+      "seg": 8,
+      "mat": 2
     },
     {
       "op": "box",
       "size": [
-        0.08,
-        0.03,
-        0.11
+        0.035,
+        0.035,
+        0.055
       ],
       "pos": [
-        -0.1,
-        0.575,
-        0.15
+        0,
+        0.7,
+        0.145
       ],
       "mat": 3
     },
     {
-      "op": "box",
+      "op": "cyl",
       "size": [
-        0.08,
-        0.03,
-        0.11
+        0.034,
+        0.028,
+        0.09
       ],
       "pos": [
-        0.0,
-        0.575,
-        0.15
+        -0.14,
+        0.685,
+        0.14
       ],
-      "mat": 3
+      "seg": 6,
+      "mat": 4
     },
     {
       "op": "box",
       "size": [
-        0.08,
-        0.03,
-        0.11
-      ],
-      "pos": [
         0.1,
-        0.575,
-        0.15
+        0.035,
+        0.07
       ],
-      "mat": 3
+      "pos": [
+        0.12,
+        0.658,
+        0.13
+      ],
+      "mat": 2
     }
   ],
   "lod1": [
     {
       "op": "box",
       "size": [
+        0.032,
+        0.62,
+        0.032
+      ],
+      "pos": [
+        -0.2,
+        0.31,
+        -0.2
+      ],
+      "mat": 0
+    },
+    {
+      "op": "box",
+      "size": [
         0.46,
-        0.04,
+        0.03,
         0.46
       ],
       "pos": [
-        0.0,
-        0.54,
-        -0.01
+        0,
+        0.625,
+        0
       ],
-      "mat": 2
+      "mat": 0
     },
     {
-      "op": "cyl",
+      "op": "box",
       "size": [
-        0.18,
-        0.18,
-        0.44
+        0.42,
+        0.025,
+        0.42
       ],
       "pos": [
-        0.0,
-        0.78,
-        -0.01
+        0,
+        0.24,
+        0
       ],
-      "seg": 4,
       "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.19,
-        0.19,
-        0.05
+        0.15,
+        0.14,
+        0.39
       ],
       "pos": [
-        0.0,
-        1.02,
-        -0.01
+        0,
+        0.815,
+        -0.02
       ],
       "seg": 4,
       "mat": 1
+    },
+    {
+      "op": "cyl",
+      "size": [
+        0.16,
+        0.16,
+        0.05
+      ],
+      "pos": [
+        0,
+        1.02,
+        -0.02
+      ],
+      "seg": 4,
+      "mat": 2
     }
   ],
   "lod2": [
     {
       "op": "box",
       "size": [
-        0.46,
-        0.04,
-        0.46
+        0.032,
+        0.62,
+        0.032
       ],
       "pos": [
-        0.0,
-        0.54,
-        -0.01
+        -0.2,
+        0.31,
+        -0.2
       ],
-      "mat": 2
+      "mat": 0
     },
     {
       "op": "cyl",
       "size": [
-        0.18,
-        0.18,
-        0.44
+        0.15,
+        0.14,
+        0.39
       ],
       "pos": [
-        0.0,
-        0.78,
-        -0.01
+        0,
+        0.815,
+        -0.02
       ],
       "seg": 4,
-      "mat": 0
+      "mat": 1
     }
   ],
   "notes": "Jaipur summer roadside chilled drinking-water stand: iron frame, 20L blue insulated water camper with tap, and clear plastic water pouches."

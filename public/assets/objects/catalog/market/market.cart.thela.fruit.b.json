@@ -24,19 +24,19 @@
       "tex": "samples/teak_panel_b"
     },
     {
-      "color": "#7a2e2e",
+      "color": "#a84642",
       "roughness": 0.58,
       "metalness": 0.15,
       "tex": "samples/paint_worn_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#646364",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
     },
     {
-      "color": "#242428",
+      "color": "#656167",
       "roughness": 0.92,
       "metalness": 0.0,
       "tex": "samples/fabric_weave_a",
@@ -64,6 +64,21 @@
       "roughness": 0.35,
       "metalness": 0.0,
       "tex": "market/produce_tomato_a"
+    },
+    {
+      "color": "#c92e28",
+      "roughness": 0.65,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e88a1e",
+      "roughness": 0.65,
+      "metalness": 0.0
+    },
+    {
+      "color": "#e8c228",
+      "roughness": 0.65,
+      "metalness": 0.0
     }
   ],
   "variants": [
@@ -74,6 +89,9 @@
         null,
         null,
         "#242428",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -90,6 +108,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -103,6 +124,9 @@
         null,
         null,
         null,
+        null,
+        null,
+        null,
         null
       ]
     },
@@ -113,6 +137,9 @@
         null,
         null,
         "#b52a2a",
+        null,
+        null,
+        null,
         null,
         null,
         null,
@@ -253,7 +280,7 @@
         0.31,
         -0.303
       ],
-      "seg": 10,
+      "seg": 6,
       "mat": 1,
       "rot": [
         0.0,
@@ -449,7 +476,7 @@
         2.242,
         -0.0679
       ],
-      "seg": 8,
+      "seg": 6,
       "mat": 3,
       "rot": [
         4.0,
@@ -470,7 +497,7 @@
         2.0635,
         -0.0679
       ],
-      "seg": 8,
+      "seg": 6,
       "mat": 4,
       "rot": [
         4.0,
@@ -482,68 +509,27 @@
     {
       "op": "sphere",
       "size": [
-        0.035
+        0.039
       ],
       "pos": [
         0.0,
         2.4415,
         -0.0679
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 4
     },
     {
-      "op": "cone",
-      "size": [
-        0.23,
-        0.22
-      ],
-      "pos": [
-        -0.46,
-        0.795,
-        -0.203
-      ],
-      "seg": 6,
-      "mat": 6
-    },
-    {
       "op": "sphere",
       "size": [
-        0.0966
-      ],
-      "pos": [
-        -0.46,
-        0.8434,
-        -0.203
-      ],
-      "seg": 5,
-      "mat": 6
-    },
-    {
-      "op": "cone",
-      "size": [
-        0.23,
-        0.22
-      ],
-      "pos": [
-        0.46,
-        0.795,
-        -0.203
-      ],
-      "seg": 6,
-      "mat": 7
-    },
-    {
-      "op": "sphere",
-      "size": [
-        0.0966
+        0.106
       ],
       "pos": [
         0.46,
         0.8434,
         -0.203
       ],
-      "seg": 5,
+      "seg": 4,
       "mat": 7
     },
     {
@@ -625,6 +611,214 @@
       ],
       "seg": 4,
       "mat": 2
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.449,
+        0.788,
+        -0.164
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.36,
+        0.788,
+        -0.164
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.36,
+        0.788,
+        -0.076
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.271,
+        0.788,
+        -0.076
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.404,
+        0.862,
+        -0.12
+      ],
+      "seg": 4,
+      "mat": 8
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.049,
+        0.788,
+        -0.164
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.049,
+        0.788,
+        -0.076
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.04,
+        0.788,
+        -0.076
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.129,
+        0.788,
+        -0.164
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        -0.004,
+        0.862,
+        -0.12
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.084,
+        0.862,
+        -0.12
+      ],
+      "seg": 4,
+      "mat": 9
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.291,
+        0.788,
+        0.184
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.38,
+        0.788,
+        0.096
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.469,
+        0.788,
+        0.096
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.469,
+        0.788,
+        0.184
+      ],
+      "seg": 4,
+      "mat": 10
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.053
+      ],
+      "pos": [
+        0.424,
+        0.862,
+        0.14
+      ],
+      "seg": 4,
+      "mat": 10
     }
   ],
   "lod1": [
@@ -741,5 +935,5 @@
       "capped": false
     }
   ],
-  "notes": "Hand-pulled Jaipur fruit thela shaded by a 2.1m market umbrella with a crossbar suspending banana bunches above orange and apple mounds."
+  "notes": "Hand-pulled Jaipur fruit thela shaded by a 2.1m market umbrella with a crossbar suspending banana bunches above orange and apple mounds. Rebuilt W15: replaced smooth blob cones with individually composed produce clusters and lifted weathered cart wood."
 }

@@ -18,19 +18,19 @@
   ],
   "materials": [
     {
-      "color": "#d4d8dc",
+      "color": "#468284",
       "roughness": 0.28,
       "metalness": 0.88,
-      "tex": "samples/steel_brush_a"
+      "tex": "market/cart_wood_painted_a"
     },
     {
-      "color": "#33527a",
+      "color": "#4a6890",
       "roughness": 0.58,
       "metalness": 0.15,
       "tex": "samples/paint_worn_a"
     },
     {
-      "color": "#3a3c40",
+      "color": "#646364",
       "roughness": 0.62,
       "metalness": 0.7,
       "tex": "samples/rust_metal_a"
@@ -51,6 +51,18 @@
       "metalness": 0.0,
       "emissive": "#ffbb55",
       "emissiveIntensity": 2.8
+    },
+    {
+      "color": "#ffd28a",
+      "roughness": 0.2,
+      "metalness": 0.0,
+      "emissive": "#ffbe5c",
+      "emissiveIntensity": 2.8
+    },
+    {
+      "color": "#c9a227",
+      "roughness": 0.35,
+      "metalness": 0.85
     }
   ],
   "variants": [
@@ -59,6 +71,8 @@
       "partColors": [
         null,
         "#3f7f86",
+        null,
+        null,
         null,
         null,
         null,
@@ -73,6 +87,8 @@
         null,
         null,
         null,
+        null,
+        null,
         null
       ]
     },
@@ -81,6 +97,8 @@
       "partColors": [
         null,
         "#7a2e2e",
+        null,
+        null,
         null,
         null,
         null,
@@ -95,6 +113,8 @@
         null,
         null,
         null,
+        null,
+        null,
         null
       ]
     },
@@ -103,6 +123,8 @@
       "partColors": [
         null,
         "#d97b8f",
+        null,
+        null,
         null,
         null,
         null,
@@ -625,6 +647,19 @@
         0.0964
       ],
       "mat": 4
+    },
+    {
+      "op": "sphere",
+      "size": [
+        0.055
+      ],
+      "pos": [
+        0,
+        1.72,
+        0
+      ],
+      "seg": 6,
+      "mat": 6
     }
   ],
   "lod1": [
@@ -943,5 +978,5 @@
       -0.3036
     ]
   },
-  "notes": "Night-time Jaipur egg bhurji cart with overhead iron light arch, glowing warm bulb, bhurji tava, stacked egg crates, and white bread loaves."
+  "notes": "Night-time Jaipur egg bhurji cart with overhead iron light arch, glowing warm bulb, bhurji tava, stacked egg crates, and white bread loaves. Polished W15: lifted weathered wood/metal albedos, added calibrated warm 3000K night bulb/burner glow."
 }
