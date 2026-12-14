@@ -10,7 +10,7 @@
     "balcony",
     "utility",
     "glass",
-    "class:default"
+    "class:detail"
   ],
   "bbox": [
     1.35,
@@ -21,28 +21,28 @@
     {
       "tex": "doors/pvc_door_a",
       "color": "#ebe6da",
-      "roughness": 0.38,
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
       "tex": "doors/pvc_door_a",
       "color": "#d6d0c3",
-      "roughness": 0.42,
+      "roughness": 0.48,
       "metalness": 0.0
     },
     {
       "tex": "samples/steel_brush_a",
       "color": "#d8dce0",
-      "roughness": 0.26,
-      "metalness": 0.9
+      "roughness": 0.24,
+      "metalness": 0.24
     },
     {
       "tex": "doors/glass_frosted_a",
-      "color": "#e4f0f3",
-      "roughness": 0.14,
-      "metalness": 0.0,
+      "color": "#d4eefc",
+      "roughness": 0.06,
+      "metalness": 0.1,
       "transparent": true,
-      "opacity": 0.58,
+      "opacity": 0.46,
       "side": "double"
     }
   ],
@@ -132,12 +132,57 @@
       "op": "box",
       "size": [
         0.581,
-        1.99,
+        1.06,
         0.03
       ],
       "pos": [
         -0.3125,
-        1.015,
+        0.55,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.72,
+        0.03
+      ],
+      "pos": [
+        -0.573,
+        1.44,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.06,
+        0.72,
+        0.03
+      ],
+      "pos": [
+        -0.052,
+        1.44,
+        0.0
+      ],
+      "mat": 0,
+      "mirror": "x"
+    },
+    {
+      "op": "box",
+      "size": [
+        0.581,
+        0.21,
+        0.03
+      ],
+      "pos": [
+        -0.3125,
+        1.905,
         0.0
       ],
       "mat": 0,
